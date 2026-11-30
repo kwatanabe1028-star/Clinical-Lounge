@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高ナトリウム血症 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="高ナトリウム血症 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Hypernatremia</span>
+      <h1 class="lg-pagehead__ttl">高ナトリウム血症 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-04 ・ 優先度 A ・ MKSAP：Electrolyte Disorders ・ 疾患群：腎臓6</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">水が足りないのか、塩が多いのか、水を保てないのか。原因を分けてから、下げる速さを決める。</h2>
+        <p class="kp1__lede">高ナトリウム血症の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>原因を3つに分ける</b><span>水が飲めない・低張の体液を失う（高齢者、意識障害、人工呼吸、下痢、糖尿による浸透圧利尿）、Na が入りすぎる（重炭酸 Na・高張食塩水）、水を保てない（AVP 分泌低下症・腎性尿崩症）。Na &gt; 145 なのに尿が薄ければ尿崩症を考える。日本の手引きは尿量 3,000 mL/日以上（または 40 mL/kg 以上）と尿浸透圧 300 mOsm/kg 以下を検査所見に置く。</span></li>
+        <li><span class="kp1__no">2</span><b>循環を先に戻し、それから水を足す</b><span>血圧が低ければまず等張液、そのあと経口・経管の水か 5% ブドウ糖液などの低張液に替える（オランダの GL）。自由水の不足は 0.6 × 除脂肪体重 ×（Na/140 − 1）でおおよそを見積もるが、式より Na をこまめに測って調整する。日本の GL なし。</span></li>
+        <li><span class="kp1__no">3</span><b>下げる速さに上限を置く</b><span>いつ始まったか分からない・48時間以上続いたものは、24時間で 8〜10 mEq/L までにとどめる（オランダの GL は24時間で 8・48時間で 18、米国の総説は1日 10）。48時間以内に起きた急性なら、最初は 1〜2 mEq/L/時で下げてよい（オランダの GL。米国の総説は1〜2日の水の喪失で Na 145 まで 2/時）。どちらも専門家の意見で、日本の GL なし。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>Na 150 以上で負荷試験をしない</b>：日本の手引きは、Na 150 mEq/L 以上のような著しい脱水のとき、水制限試験も高張食塩水負荷試験も危険なので避けるとしている。検査の時期は手引きに書かれていないが、まず水を足して Na を下げる。</li>
+          <li><b>渇きを感じない尿崩症は簡単に再発する</b>：渇感障害を伴う AVP 分泌低下症では、Na が上がっても水を飲まない。日本の手引きは、体重をもとに毎日の水分量を決めて Na を管理することを提案している（弱い推奨）。</li>
+          <li><b>ブドウ糖液では血糖も測る</b>：Na の入れすぎによる急性の高 Na の症例報告のまとめでは、ブドウ糖液での治療中に高血糖がよく見られた。高血糖は浸透圧利尿で高 Na の原因にもなる（オランダの GL）ので、水を足すあいだ血糖も一緒に測る。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>高ナトリウム血症は、施設から熱を出して運ばれてくる高齢の方や、ICUの患者さんでよく出会います。今日は3つのステップで整理します。
+
+一つ目は、原因を3つに分けることです。高ナトリウム血症は、いつも体液が濃すぎる状態です。原因の一つは、水が足りないことです。のどが渇いても自分で飲めない高齢者や意識の悪い人、下痢や発熱、糖が尿に出て水を失う人に起こります。二つ目は、ナトリウムが入りすぎることで、ICUで重炭酸ナトリウムや高張食塩水を使ったあとに見られます。三つ目は、水を体に保てないこと、つまり尿崩症です。ナトリウムが高いのに尿が薄ければ、抗利尿ホルモンが出ていないか、効いていません。日本の手引きは、一日尿量3000mL以上、尿浸透圧300以下を目安にしています。
+
+二つ目は、循環を先に戻し、それから水を足すことです。血圧が低ければ、まず生理食塩水などの等張液で循環を立て直します。そのあとで、口や胃管から水を入れるか、5%ブドウ糖液に切り替えます。足りない水の量は、脂肪を除いた体重の6割に、ナトリウムを140で割って1を引いた値を掛けて見積もりますが、これは目安です。数時間ごとにナトリウムを測って、入れる量を直します。ブドウ糖液では血糖が上がりやすく、高い血糖は尿から水を失わせる原因にもなるので、血糖も見ます。
+
+三つ目は、下げる速さに上限を置くことです。長く続いた高ナトリウム血症では、脳がすでに濃い状態に慣れています。そこで、二十四時間で8から10くらいまでにとどめるのが一般的です。ただしこれは専門家の意見で、根拠は主に子どものデータです。大人で速く下げて害が出たという確かな報告はないと研究者は述べ、速く下げたほうが生存が多かったという研究もあります。一方で、ICUでは速いほうが死亡が多かったという探索的な解析もあり、まだ決着していません。二日以内に急に上がったものなら、最初は1時間に1から2のペースで下げてかまいません。
+
+日米の違いとしては、高ナトリウム血症そのものの治療については、日本にも米国にも学会の正式なガイドラインがありません。日本の手引きがあるのは尿崩症で、ナトリウムが150以上のような脱水のときは、水制限試験や負荷試験をしないよう注意しています。また、渇きを感じない尿崩症では、体重をもとに毎日の水の量を決めることを提案しています。
+
+まとめると、水が足りないのか、塩が多いのか、水を保てないのか。原因を分けてから、下げる速さを決める。これが高ナトリウム血症の基本です。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>高 Na 血症はいつも高張。脳の細胞から水が抜けるので、急に起きれば症状が出て、長く続けば脳が慣れる。だから原因と経過の長さで、水の入れ方と速さが変わる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>循環を戻し、水を足しながら原因を分ける</b><span>共通の入口のあと、左は日本の AVP 分泌低下症の手引き、右は米国の総説とオランダの GL を流れにしたもの。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血清 Na &gt; 145 mEq/L</span><span class="fc__sub">いつも高張。&gt; 150 を重症とする（米国の総説）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>血圧が低い・循環が悪い？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--info"><span class="fc__t">まず等張液で循環を戻す</span><span class="fc__sub">戻ったら下の流れへ（オランダの GL）</span></div></div></div><div class="fc__arrow"><span>いいえ、または循環が戻った</span></div><div class="fc__box"><span class="fc__t">水を足す</span><span class="fc__sub">経口・経管の水、5% ブドウ糖液などの低張液。Na をこまめに測る。慢性は24時間で 8〜10 まで（オランダの GL・米国の総説。日本の GL なし）</span></div><div class="fc__fork"><span>並行して原因を探す<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（AVP 分泌低下症の手引き 2023）</p><div class="fc__q"><span>多尿と薄い尿？</span><small>尿量 3,000 mL/日以上か 40 mL/kg 以上、尿浸透圧 300 mOsm/kg 以下</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">尿崩症以外の原因を考える</span><span class="fc__sub">高 Na の原因の分け方と下げる速さは日本の GL なし</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">負荷試験は脱水の時期を避ける</span><span class="fc__sub">高張食塩水負荷で AVP が上がらない、または水制限試験＋バソプレシン負荷</span></div></div></div></div></div><p class="fc__foot">Na 150 以上の脱水では、水制限試験も高張食塩水負荷試験も避ける（手引きの注1）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（総説 2015・オランダ GL）</p><div class="fc__q"><span>Na &gt; 145 なのに尿が薄い？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ（尿が濃い）</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">水の不足か Na の過剰</span><span class="fc__sub">飲めない・下痢・発熱・浸透圧利尿、ICU では重炭酸 Na など</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">AVP 欠乏症か AVP 抵抗症</span><span class="fc__sub">高張食塩水で刺激したコペプチン 4.9 pmol/L 以下なら AVP 欠乏症（Refardt 2023）</span></div></div></div></div></div><p class="fc__foot">腎性（AVP 抵抗症）はリチウム・低 K・高 Ca・遺伝性（Refardt 2024）。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>定義と重さ</b>：血清 Na &gt; 145 mEq/L（オランダの GL）、&gt; 150 を重症とする（米国の総説）。内科 ICU の約 9%（Na &gt; 149 で数えた研究）に起こり死亡の増加と関連するが、観察研究で、持病の重さによる部分もある。</li>
+          <li><b>原因は「水の不足」と「Na の過剰」</b>：市中では飲めないことによる水の不足が多い。ICU で起きた高 Na 130例では 50例の水分バランスがプラスで、Na の入れすぎ（重炭酸 Na など）も原因になる（オランダの研究）。</li>
+          <li><b>尿で尿崩症を拾う</b>：Na &gt; 145 なのに尿が薄ければ、AVP（抗利尿ホルモン）が出ないか効かない。日本の AVP 分泌低下症の手引きは、口渇・多飲・多尿に、尿量 3,000 mL/日以上（または 40 mL/kg 以上）、尿浸透圧 300 mOsm/kg 以下を置く。水が飲めていれば Na は正常の上限か少し上のことが多い。</li>
+          <li><b>尿崩症の確かめ方</b>：日本は 5% 食塩水を 0.05 mL/kg/分で 120分入れて AVP が上がらない（回帰直線の傾き &lt; 0.1、または Na 149 のときの推定 AVP &lt; 1.0 pg/mL）ことを見るか、水制限試験とバソプレシン負荷試験を組み合わせる。ガイドラインの CQ 4-1 は、低張性多尿の鑑別に高張食塩水負荷試験を行うことを提案している（弱い推奨）。欧米では高張食塩水で刺激したコペプチン（AVP と一緒に出る物質）が 4.9 pmol/L 以下なら AVP 分泌低下症とし、診断の正確さは 95.6% だった。</li>
+          <li><b>水の入れ方</b>：循環が悪ければ等張液から。そのあとは腸から水を入れ、静脈なら 5% ブドウ糖液や半分の濃さの食塩水を使う。自由水の不足の式（0.6 × 除脂肪体重 ×（Na/140 − 1））は目安で、Na を測って直す。日本の GL なし。</li>
+          <li><b>下げる速さ</b>：慢性は 0.5 mEq/L/時・1日 10 までという意見が広く使われるが、根拠は主に小児のデータで、成人で速い補正による害の確かな報告はないと研究者は述べている。Na ≥ 155 の 4,265例では、0.5 を超える速い補正のほうが30日の生存が多かった。2026年のメタ解析では全体の死亡に差がなく、探索的な解析で ICU では速いほうが死亡が多かった。どれも観察研究。</li>
+          <li><b>AVP 分泌低下症の治療</b>：日本はデスモプレシン。手引きは口腔内崩壊錠 60 µg か点鼻 2.5 µg を1日1回から始め、導入の数日は尿量・Na・体重をなるべく毎日測り、Na が基準の下限を下回らないようにする。添付文書の上限は錠で1回 240 µg・1日 720 µg、維持量が決まるまで入院が望ましい。</li>
+          <li><b>腎性尿崩症</b>：原因はリチウム、低 K、高 Ca、腎の病気と遺伝性（AVPR2・AQP2）。日本の先天性腎性尿崩症の手引きは水分摂取と塩分制限が中心で、サイアザイド・NSAIDs・軽症でのデスモプレシンは「参考」として挙げられ、いずれも保険適用外。オランダの GL はリチウムによるものにアミロライド。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>高 Na 血症そのものの GL なし。日本内分泌学会ほか「間脳下垂体機能障害と先天性腎性尿崩症および関連疾患の診療ガイドライン 2023年版」の AVP 分泌低下症と先天性腎性尿崩症の手引き</td><td>学会の正式な GL なし。オランダの電解質 GL（2012年改訂、推奨の強さの記載なし）と総説（Sterns 2015）</td></tr>
+            <tr><td>下げる速さ</td><td>日本の GL なし</td><td>オランダ：すべての原因で24時間で 8・48時間で 18 まで、48時間以内の急性は最初 1〜2/時。米国の総説：成人は1日 10、1〜2日の水の喪失（尿崩症など）は Na 145 まで 2/時</td></tr>
+            <tr><td>尿崩症の診断</td><td>尿量 3,000 mL/日以上か 40 mL/kg 以上、尿浸透圧 300 以下に、高張食塩水負荷で AVP が上がらない、または水制限試験＋バソプレシン負荷。高張食塩水負荷試験を行うことを提案（弱い推奨）。Na 150 以上では負荷試験をしない</td><td>高張食塩水で刺激したコペプチン 4.9 pmol/L が境目（診断の正確さ 95.6%）。水制限試験の正確さは 70〜77%</td></tr>
+            <tr><td>デスモプレシン</td><td>手引き：錠 60 µg・点鼻 2.5 µg を1日1回から。添付文書：錠は1回 60〜120 µg を1日1〜3回、上限1回 240・1日 720 µg。点鼻は成人1回 5〜10 µg を1日1〜2回</td><td>米国の添付文書：錠は1日 0.1〜0.8 mg を分けて、点鼻は1日 10〜40 µg、注射は1日 2〜4 µg。低 Na の枠付き警告は注射にある</td></tr>
+            <tr><td>腎性尿崩症</td><td>先天性：水分摂取と塩分制限。参考としてサイアザイド・NSAIDs・軽症でのデスモプレシン（いずれも保険適用外）</td><td>オランダ：サイアザイドかアミロライド。リチウムによるものはアミロライド</td></tr>
+            <tr><td>病名</td><td>バソプレシン分泌低下症（中枢性尿崩症）。腎性は「先天性腎性尿崩症」のまま</td><td>2022年の国際声明で AVP 欠乏症（AVP-D）・AVP 抵抗症（AVP-R）へ。日本内分泌学会も賛同</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>88歳の男性。施設に入所していて、3日前から熱があり、ほとんど飲めていない。Na 164 mEq/L、血圧 86/50 mmHg、呼びかけにやっと目を開ける。尿は少なく濃い。最初の24時間をどう組み立てるか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：高 Na の輸液の組み立てと下げる速さは日本の GL なし。手引きで言えるのは、尿が少なく濃いので多尿・薄い尿という尿崩症の検査所見に当たらないこと、Na 150 以上なので水制限試験や高張食塩水負荷試験は避けることまで。</li>
+          <li><b>米国</b>：低血圧があるので、まず等張液で循環を戻し、そのあと低張液で水を足しながら Na を測る（オランダの GL）。いつからか分からないので慢性として扱い、24時間で 8〜10 mEq/L までの低下を目安にする（オランダの GL は 8、米国の総説は 10）。ICU では速い補正で死亡が多いという探索的な解析もあり、目安は守る。</li>
+          <li><b>教えるポイント</b>：循環を戻すのが先、水を足すのはそのあと。原因（飲めない＋発熱）を見て、上限を決めてから下げる（3ステップの2と3）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>間脳下垂体機能障害と先天性腎性尿崩症および関連疾患の診療ガイドライン作成委員会, 日本内分泌学会ほか. 間脳下垂体機能障害と先天性腎性尿崩症および関連疾患の診療ガイドライン 2023年版（4 バソプレシン分泌低下症（中枢性尿崩症）の診断と治療の手引き p.18-20、6 先天性腎性尿崩症の診断と治療の手引き p.24-25、CQ 4-1 p.82、CQ 4-2 p.85）. 日本内分泌学会雑誌 2023;99(Suppl).</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ミニリンメルトOD錠60µg・120µg・240µg（デスモプレシン）2025年6月改訂（第5版）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：デスモプレシン点鼻スプレー2.5µg「フェリング」2025年6月改訂（第4版）</li>
+        <li>Hoorn EJ, Tuut MK, Hoorntje SJ, et al. Dutch guideline for the management of electrolyte disorders—2012 revision. Neth J Med 2013;71(3):153-165.</li>
+        <li>Sterns RH. Disorders of plasma sodium—causes, consequences, and correction. N Engl J Med 2015;372(1):55-65.</li>
+        <li>Feigin E, et al. Rate of correction and all-cause mortality in patients with severe hypernatremia. JAMA Netw Open 2023;6(9):e2335415.</li>
+        <li>Chauhan K, et al. Rate of correction of hypernatremia and health outcomes in critically ill patients. Clin J Am Soc Nephrol 2019;14(5):656-663.</li>
+        <li>You J, et al. Association of serum sodium correction rate with clinical outcomes in adults with hypernatremia: a systematic review and meta-analysis. Kidney Res Clin Pract 2026（Epub 2026年11月）.</li>
+        <li>Lindner G, et al. Hypernatremia in the critically ill is an independent risk factor for mortality. Am J Kidney Dis 2007;50(6):952-957.</li>
+        <li>Hoorn EJ, Betjes MG, Weigel J, Zietse R. Hypernatraemia in critically ill patients: too little water and too much salt. Nephrol Dial Transplant 2008;23(5):1562-1568.</li>
+        <li>Refardt J, et al. Arginine or hypertonic saline-stimulated copeptin to diagnose AVP deficiency. N Engl J Med 2023;389(20):1877-1887.</li>
+        <li>Refardt J, Atila C, Christ-Crain M. New insights on diagnosis and treatment of AVP deficiency. Rev Endocr Metab Disord 2024;25(3):639-649.</li>
+        <li>Arima H, et al.; Working Group for Renaming Diabetes Insipidus. Changing the name of diabetes insipidus: a position statement. J Clin Endocrinol Metab 2023;108(1):1-3.</li>
+        <li>米国 desmopressin acetate 添付文書：錠剤（Nordic Pharma, Rev. 10/2024）、点鼻（Apotex）、注射（Fresenius Kabi, Revised 8/2023）。DailyMed.</li>
+        <li>Goshima T, et al. Treatment of acute hypernatremia caused by sodium overload in adults: a systematic review. Medicine 2022;101(8):e28945.</li>
+      </ol>
+      <p>内容は 2026年11月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
