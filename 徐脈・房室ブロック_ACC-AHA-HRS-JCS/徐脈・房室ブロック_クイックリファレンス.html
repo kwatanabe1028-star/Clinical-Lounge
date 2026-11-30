@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>徐脈・房室ブロック クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 心電図 ---- */
+    .ecg { margin: 0 0 14px; padding: 18px 20px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .ecg figcaption b { display: block; font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); }
+    .ecg figcaption span { font-size: .75rem; color: var(--lg-text-sub); }
+    .ecg__row { margin-top: 16px; }
+    .ecg__nm { margin: 0 0 6px; font-size: .8125rem; line-height: 1.8; }
+    .ecg__nm b { color: var(--lg-ink); }
+    .ecg__nm b:first-child { display: block; font-family: var(--lg-mincho); font-size: .9375rem; }
+    .ecg__svg { display: block; width: 100%; height: auto; border: .5px solid var(--lg-line); }
+    .ecg__svg + .ecg__svg { border-top: 0; }
+    .ecg__tr { fill: none; stroke: var(--lg-ink); stroke-width: .32; stroke-linejoin: round; stroke-linecap: round; }
+    .ecg__rr { fill: none; stroke: var(--lg-green); stroke-width: .3; }
+    .ecg__mk { fill: none; stroke: var(--lg-green); stroke-width: .5; }
+    .ecg__sep { fill: none; stroke: var(--lg-ink); stroke-width: .25; }
+    .ecg text { font-family: var(--lg-en); font-size: 3.6px; letter-spacing: 0; fill: var(--lg-ink); }
+    .ecg text.rr, .ecg text.mk { font-size: 3px; text-anchor: middle; fill: var(--lg-green); }
+    .ecg__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ecg__scroll .ecg__svg { min-width: 720px; }
+    @media (min-width: 900px) { .ecg__row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; } .ecg__row--w { display: block; } }
+    @media (max-width: 640px) { .ecg { padding: 14px 12px; } .ecg__st .ecg__svg text.lead { font-size: 4.6px; } .ecg__st .ecg__svg text.rr, .ecg__st .ecg__svg text.mk { font-size: 4.4px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="徐脈・房室ブロック クイックリファレンス">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Bradycardia &amp; Atrioventricular Block</span>
+      <h1 class="lg-pagehead__ttl">徐脈・房室ブロック クイックリファレンス</h1>
+      <p class="lg-pagehead__sub">
+        なぜ止まる場所で危なさが違うのか、なぜアトロピンが効かない徐脈があるのか、なぜ症状がなくてもペースメーカを入れることがあるのか。
+        日本と米国の考え方を並べて、学ぶ・教えるための1枚です。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">どこで止まっているかと、症状とつながるか。<br>原因を治しても残る徐脈に、ペースメーカを使う。</h2>
+        <p class="kp1__lede">徐脈・房室ブロックの考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>不安定なら、つなぐ</b><span>アトロピン静注（日本 0.5 mg、米国 0.5〜1 mg）、効かなければ交感神経作動薬か経皮ペーシング、そして経静脈ペーシング。ヒス束より下のブロックには、アトロピンが効きにくい</span></li>
+        <li><span class="kp1__no">2</span><b>治せる原因を探す</b><span>β遮断薬・Ca 拮抗薬・ジゴキシンなどの薬、高 K 血症、虚血、甲状腺機能低下、睡眠時無呼吸。薬の中止や原因の治療で治れば、ペースメーカは要らないことが多い（再発に注意）</span></li>
+        <li><span class="kp1__no">3</span><b>場所と症状で植込みを決める</b><span>症状とつながる徐脈は日米ともペースメーカ（日本 I、米国 1。ただし1度は、日本はヒス束内・下のときだけ IIa、米国は1度・ウェンケバッハ型が 2a）。症状のないモビッツ II 型・高度・3度は、米国は症状を問わず 1。日本は、高度・3度で覚醒時の著明な徐脈や長い停止・欠かせない薬などがあれば I、それ以外は条件つきで IIa</span></li>
+      </ol>
+
+      <figure class="dgm" id="dgmBlock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>どこで止まっているかで、危なさとアトロピンの効き方が変わる</b><span>模式図（実際の記録は3章）。房室結節は自律神経の影響を強く受けるので、アトロピンで伝わりやすくなることが多い。ヒス束より下はその影響が小さく、完全房室ブロックに進みやすい（JCS 2018 非薬物GL 表7・表8、ACC/AHA/HRS 2018）</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="洞不全症候群の模式図。洞結節から興奮が出ない、または心房へ伝わらない"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><text x="20" y="104">心室</text><circle class="fo" cx="36" cy="38" r="5"/><circle class="ri" cx="36" cy="38" r="10"/><path class="blk" d="M29 31l14 14M43 31l-14 14"/><path class="thin" d="M44 44C58 52 70 56 77 62" marker-end="url(#dgmAs)"/><path class="thin" d="M80 92V112" marker-end="url(#dgmAs)"/></svg><b>洞不全症候群</b><span>洞結節で止まる・遅い</span><em class="dgm__chip" data-pre="アトロピン：">効くことが多い</em><small>症状とのつながりで決める</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="房室結節でのブロックの模式図。房室結節で伝わりにくくなる"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><text x="20" y="104">心室</text><circle class="fo" cx="36" cy="38" r="5"/><circle class="ri" cx="36" cy="38" r="10"/><path class="go" d="M44 44C58 52 70 56 77 62" marker-end="url(#dgmA)"/><path class="blk" d="M74 71l12 12M86 71l-12 12"/><path class="thin" d="M80 92V112" marker-end="url(#dgmAs)"/><text x="108" y="81">房室結節</text></svg><b>房室結節で止まる</b><span>多くは1度・ウェンケバッハ型</span><em class="dgm__chip" data-pre="アトロピン：">効くことが多い</em><small>進みにくい。原因（薬・迷走神経）を探す</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="ヒス束より下でのブロックの模式図。房室結節は通るが、その下で止まる"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><text x="20" y="104">心室</text><circle class="fo" cx="36" cy="38" r="5"/><circle class="ri" cx="36" cy="38" r="10"/><path class="go" d="M44 44C58 52 70 56 77 62" marker-end="url(#dgmA)"/><path class="go" d="M80 90V100" marker-end="url(#dgmA)"/><path class="blk" d="M74 110l12 12M86 110l-12 12"/><text x="70" y="121" class="e">ヒス束の下</text></svg><b>ヒス束より下で止まる</b><span>モビッツ II 型・交代性脚ブロック</span><em class="dgm__chip is-hot" data-pre="アトロピン：">効かず、悪くなりうる</em><small>完全房室ブロックに進みやすい</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="完全房室ブロックの模式図。心房の興奮は心室に伝わらず、房室接合部か心室から別のリズム（補充調律）が出る"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><text x="20" y="104">心室</text><circle class="fo" cx="36" cy="38" r="5"/><circle class="ri" cx="36" cy="38" r="10"/><path class="thin" d="M44 44C58 52 70 56 77 62" marker-end="url(#dgmAs)"/><path class="blk" d="M74 71l12 12M86 71l-12 12"/><circle class="fo" cx="80" cy="128" r="5"/><circle class="ri" cx="80" cy="128" r="10"/><path class="go" d="M88 126C104 120 112 112 116 104" marker-end="url(#dgmA)"/></svg><b>完全房室ブロック</b><span>心房と心室が別々に打つ</span><em class="dgm__chip" data-pre="アトロピン：">補充調律の場所しだい</em><small>QRS が広いほど下から出ている</small></li></ol></figure>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>2:1 房室ブロックは、型を決められない</b>：PR の延び方を見る拍がないため。QRS の幅・ほかの記録・負荷で、止まる場所を推し量る</li>
+          <li><b>「薬のせい」で終わらせない</b>：長く同じ量で飲んでいた薬で新しく出た房室ブロックは、薬をやめても残るか再発することが多い（米国 2018 徐脈GL §6.4.2）。薬をやめても残る、または薬が欠かせないなら、日米ともペースメーカの対象</li>
+          <li><b>日本では、徐脈の効能がない薬がある</b>：アドレナリン注・ドパミン注は徐脈の効能がなく、テオフィリン・シロスタゾールの内服も保険適用外。徐脈の効能があるのはアトロピン注とイソプレナリン（プロタノール L 注・S 錠）</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>徐脈は、どこで止まっているか、症状とつながるか、治せる原因があるか、の3つで考えます。
+
+心臓の電気は、洞結節から心房、房室結節、ヒス束、左右の脚へと流れます。止まる場所が洞結節なら洞不全症候群、房室結節より下なら房室ブロックです。大事なのは、房室結節とヒス束より下とで性格が違うことです。房室結節は自律神経の影響を強く受けるので、迷走神経が強いと伝わりにくくなり、アトロピンで伝わりやすくなります。1度房室ブロックやウェンケバッハ型の多くはここで、進みにくい。ヒス束より下は自律神経の影響が小さく、アトロピンで心房だけが速くなると、かえって伝導の比が悪くなることがあります。モビッツ II 型や交代性脚ブロックはここで、完全房室ブロックに進みやすい。
+
+1つ目のステップは、不安定ならつなぐことです。日本の薬物治療ガイドラインは、アトロピン 0.5 ミリグラムの静注、効かなければアドレナリンやドパミン、イソプロテレノールの持続点滴とし、ペーシングまでの橋渡しとして IIa です。蘇生ガイドラインは、アトロピンを総量 3 ミリグラムまでとしています。米国は、アトロピン 0.5 から 1 ミリグラムを、3 から 5 分ごと、計 3 ミリグラムまでとしています。どちらも最後は経静脈の一時的ペーシングです。
+
+2つ目は、治せる原因を探すことです。β遮断薬、カルシウム拮抗薬、ジゴキシン、高カリウム血症、虚血、甲状腺機能低下、睡眠時無呼吸。再発しない原因で、完全に治った房室ブロックには、米国はペースメーカを入れないとしています。ただし、長く同じ量で飲んでいた薬で新しく出たブロックは、薬をやめても残ったり再発したりすることが多く、もともと伝導系が弱っていたと考えます。
+
+3つ目は、場所と症状で植込みを決めることです。症状とつながる徐脈には、日本も米国もペースメーカを勧めます。違うのは、症状のないモビッツ II 型、高度、3度房室ブロックです。米国は、治せる原因がなければ症状を問わずクラス1。日本は、高度・3度で覚醒時の著明な徐脈や長い停止、欠かせない薬などがあれば、症状がなくてもクラス I。それ以外は、持続性の3度、またはヒス束より下のブロック、進む心拡大、負荷で良くならない（不変か悪化）、のどれかがあれば IIa です。日本は、症状とのつながりを最も重く見ています。
+
+最後に、植込むならどこを刺激するかです。右室ペーシングが多いと、心室がずれて動き、心機能が落ちることがあります。そこで、ヒス束や左脚の近くを刺激する刺激伝導系ペーシングが広がっています。
+
+止まる場所が下ほど危ない。原因を治しても残り、症状とつながるならペースメーカ。この2つで整理できます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#eval" data-short="原因"><span class="n">2</span>評価：原因を探す</a></li>
+      <li><a href="#ecg" data-short="心電図"><span class="n">3</span>心電図で止まる場所を読む</a></li>
+      <li><a href="#acute" data-short="急性期"><span class="n">4</span>急性期：不安定な徐脈</a></li>
+      <li><a href="#snd" data-short="洞不全"><span class="n">5</span>適応：洞不全・徐脈性AF</a></li>
+      <li><a href="#avb" data-short="房室ブロック"><span class="n">6</span>適応：房室ブロック・脚ブロック</a></li>
+      <li><a href="#pace" data-short="刺激の場所"><span class="n">7</span>どこを刺激するか</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">8</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日米とも、<b>不安定ならつなぐ → 治せる原因を探す → 場所と症状でペースメーカ</b>の順です。違うのは、症状のない高度な房室ブロックの扱い、急性期のアトロピンの量、日本は「必要不可欠な薬による徐脈」を推奨文に書いていることです。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>原因を治し、止まる場所と症状でペースメーカを決める</b><span>日米とも、急性期 → 原因 → 植込みの順。違うのは、症状のない高度な房室ブロックの扱い。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（JCS 2018 非薬物GL 表7〜10）</p><div class="fc__qrow"><div class="fc__q"><span>血行動態が不安定？</span><small>低血圧・ショック・意識障害・心不全</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">急性期の対応</span><span class="fc__sub">4章。原因を探しながら</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">治せる原因を探す</span><span class="fc__sub">薬・虚血・電解質（高 K）・甲状腺・睡眠時無呼吸</span></div><div class="fc__arrow"><span>治療しても残る・治せない</span></div><div class="fc__q"><span>徐脈と症状がつながる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>つながる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ペースメーカ</span> <span class="fc__cls">I/C</span><span class="fc__sub">2度・高度・3度の房室ブロック、洞不全症候群、徐脈性心房細動。必要不可欠な薬によるものを含む</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>症状がない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">どれかがあれば植込む</span> <span class="fc__cls">I/C</span><span class="fc__sub">高度・3度で、覚醒時の著明な徐脈や長い停止（参考 &lt;40/分・&gt;3秒）、欠かせない薬、回復しない術後、房室接合部アブレーション後、進行性の神経筋疾患</span></div><div class="fc__arrow"><span>どれもない</span></div><div class="fc__box"><span class="fc__t">場所と経過で考える</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">持続性の3度。2度・高度は、ヒス束内・下、進行する心拡大、負荷で不変か悪化のどれか</span></div></div></div></div></div><p class="fc__foot">推奨表（表7〜10）から組んだ図で、日本の GL にこの形の1枚の図はない。「血行動態が不安定？」は足した問い。症状と徐脈のつながりがはっきりしない洞不全・徐脈性心房細動は IIa/C（表9・10）。無症状の1度房室ブロックと洞徐脈は適応にならない（p.20〜21）。JRC 蘇生GL 2015 は、高度・3度房室ブロックは症状の有無にかかわらず速やかな経静脈ペーシングが必要とする。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（ACC/AHA/HRS 2018 Figure 6・7）</p><div class="fc__qrow"><div class="fc__q"><span>血行動態が不安定？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">急性期の対応</span><span class="fc__sub">4章</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">治せる原因を探す</span><span class="fc__sub">洞不全はまず原因を治す（1/C-EO）。可逆的で再発しない原因で、完全に治った房室ブロックには植込まない（3: Harm）</span></div><div class="fc__arrow"><span>治療しても残る</span></div><div class="fc__q"><span>どの徐脈？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>モビッツ II・高度・3度</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ペースメーカ</span> <span class="fc__cls">1/B-NR</span><span class="fc__sub">後天性で、治せる原因がなければ症状を問わない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>洞不全・1度・ウェンケバッハ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">症状とつながれば植込む</span> <span class="fc__cls">1/C-LD</span><span class="fc__sub">洞不全症候群。1度・ウェンケバッハ型は 2a/C-LD。症状がなければ植込まない（3: Harm。房室ブロックは房室結節レベルと考えられる場合。進行性の神経筋疾患は除く）</span></div></div></div></div></div><p class="fc__foot">Figure 6（洞不全）と Figure 7（房室ブロック）を1つにまとめ、急性期の問いを足した（§5.3・§6.3・Figure 5 から）。省いた枝：欠かせない薬（洞不全 1）、症状との関連がはっきりしないときの経口テオフィリン（2b）、結節下ブロックの証拠、神経筋疾患・ラミン A/C、機種の選び方。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="eval">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Evaluation</span><span class="lg-secttl__jp">評価：原因を探す</span></div>
+      <p class="why"><b>なぜ</b>徐脈の多くは、伝導系そのものの病気ではなく、<b>外から抑えられて</b>起きます。薬の中止や、電解質・虚血・甲状腺・睡眠時無呼吸の治療で治ることがあり、そのときペースメーカは要りません。同時に、<b>症状が徐脈のときに起きているか</b>を記録でつなげます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>まず12誘導と病歴・薬</b>：洞不全症候群では、詳しい病歴・12誘導・心エコーなどのスクリーニングを行う（日本 I/B、2022 診断GL 表13）。モビッツ II 型・2:1・発作性・高度・3度の房室ブロックには心エコー（日本 I/B、表14）。浸潤性心筋症などが疑われれば高度画像診断（IIa/C）。米国は、新しい左脚ブロックに心エコー（1/B-NR）。</li>
+          <li><b>症状と徐脈をつなぐ</b>：発作の頻度に合わせて、ホルター（日本 I/A）、イベントレコーダ、植込み型ループレコーダ。米国も、伝導障害があり房室ブロックが疑われる症状には心電図モニター（1/C-LD）。</li>
+          <li><b>夜の徐脈は睡眠時無呼吸を探す</b>：房室ブロックの原因になる睡眠呼吸障害の診断（日本 I/B、表14）。米国は、睡眠中の徐脈に睡眠時無呼吸の症状を確かめ（1/B-NR）、見つかれば治療する（1/B-NR）。睡眠中だけの洞徐脈・短い洞停止には植込まない（3: Harm）。</li>
+          <li><b>運動で心拍数が上がるか</b>：洞不全症候群の運動負荷（日本 IIa/B）。房室ブロックで止まる場所を見る運動負荷（日本 IIa/C）。</li>
+          <li><b>電気生理検査は補助</b>：徐脈に対しては日本はどれも IIb/C（表5）。米国は、失神と脚ブロックがあり HV 70 ms 以上か結節下のブロックが出れば植込み（1/C-LD）。日本の参考所見は HV &gt;100 ms（2018 非薬物GL p.20）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：治せる原因と、日本の添付文書で禁忌になる薬</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>原因</th><th>確かめること</th></tr></thead>
+          <tbody>
+            <tr><td>薬</td><td>β遮断薬・非ジヒドロピリジン系 Ca 拮抗薬・ジゴキシン・アミオダロン・イバブラジン・ドネペジル・クロニジン・デクスメデトミジン・フィンゴリモド・オピオイドや鎮静薬</td></tr>
+            <tr><td>電解質・代謝</td><td>高 K 血症、甲状腺機能低下、低体温</td></tr>
+            <tr><td>虚血</td><td>とくに下壁梗塞（房室結節の血流）。急性心筋梗塞の房室ブロックは JCS 急性冠症候群GL 2018（一時的ペーシングは表58）</td></tr>
+            <tr><td>浸潤・炎症</td><td>心サルコイドーシス・アミロイドーシス、心筋炎、心内膜炎。米国は浸潤性心筋症のモビッツ II 型以上に植込み（必要なら除細動機能つき、2a/B-NR）</td></tr>
+            <tr><td>神経・自律神経</td><td>迷走神経の緊張（運動選手・睡眠中・嘔吐）、頭蓋内圧の上昇</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（日本の電子添文）</th><th>禁忌に入る徐脈</th></tr></thead>
+          <tbody>
+            <tr><td>ビソプロロール（錠・テープ）</td><td>高度の徐脈、房室ブロック（II・III 度）、洞房ブロック、洞不全症候群</td></tr>
+            <tr><td>ジルチアゼム（錠・注）</td><td>2度以上の房室ブロック、洞不全症候群（持続性の洞性徐脈 50/分未満など）</td></tr>
+            <tr><td>ベラパミル</td><td>錠：II 度以上の房室ブロック・洞房ブロック。注：高度の徐脈・洞房ブロック・房室ブロック（II・III 度）</td></tr>
+            <tr><td>ジゴキシン（錠・注）</td><td>房室ブロック・洞房ブロック（度数の限定なし）</td></tr>
+            <tr><td>アミオダロン</td><td>錠：重篤な洞不全症候群、2度以上の房室ブロック。注：ペースメーカのない洞性徐脈・洞房ブロック・重度伝導障害・洞不全症候群（心停止時は除く）</td></tr>
+            <tr><td>イバブラジン</td><td>洞不全症候群・洞房ブロック・3度房室ブロック（ペースメーカ使用者を除く）</td></tr>
+            <tr><td>ランジオロール</td><td>II 度以上の房室ブロック、洞不全症候群など</td></tr>
+            <tr><td>ドネペジル・デクスメデトミジン・フィンゴリモド</td><td>禁忌ではない（ドネペジルは洞不全・伝導障害に注意、ほかの2つは警告に徐脈）</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国の徐脈GL は、治せる原因による洞不全症候群は、まず原因を治す（1/C-EO）とする。日本の 2018 非薬物GL は、洞不全症候群・徐脈性心房細動で可逆的な原因が明らかな例を適応から除く。房室ブロックは、薬物GL 2020（p.24）と診断GL 2022（p.37）が、まず可逆的な原因を探して手当てするとする。</p>
+      </div></details>
+    </section>
+
+    <section class="sec" id="ecg">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Reading the ECG</span><span class="lg-secttl__jp">心電図で止まる場所を読む</span></div>
+      <p class="why"><b>なぜ</b>心電図では、P 波（心房）と QRS（心室）の<b>つながり方</b>を見ます。PR がだんだん延びてから落ちるのは房室結節の疲れ方、PR が変わらず急に落ちるのはヒス束より下で途切れる形です。QRS が広い補充調律は、下のほうから出ています。</p>
+      <figure class="ecg" id="fig-ecgblock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ecgS" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#f0dfd6" stroke-width=".1"/></pattern><pattern id="ecgG" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fffdfb"/><rect width="5" height="5" fill="url(#ecgS)"/><path d="M5 0H0V5" fill="none" stroke="#e6c9bb" stroke-width=".18"/></pattern></defs></svg><figcaption><b>心電図で見る：P 波と QRS の関係で、止まる場所を推し量る</b><span>どれも実際の記録（各6秒）。25 mm/秒、10 mm/mV。緑の数字は、測った RR 間隔（秒）。P は P 波（T 波や QRS に重なって測れないものには印がない）。波形：PTB-XL 1.0.3（Wagner ほか、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>、一部改変。<a href="#ref">出典欄</a>）</span></figcaption><div class="ecg__row"><p class="ecg__nm"><b>洞徐脈</b>どの P にも QRS が続く。遅いだけ（RR 1.20〜1.28 秒、約48/分）。</p><div class="ecg__st"><svg class="ecg__svg " viewBox="0 0 150 34" role="img" aria-label="洞徐脈のII誘導。どの P 波にも QRS が続き、RR が長い"><rect width="150" height="34" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">II</text><path class="ecg__tr" d="M0 24.8l0.75 0.1 2.75 -0.1 0.85 -0.14 0.4 -0.71 0.4 0.52 1 0.38 1.2 -0.33 0.35 -1.21 0.4 -5.31 0.15 3.7 0.25 1.95 0.35 -0.03 0.2 0.71 0.35 0.6 0.95 0.12 1.75 -0.04 1.4 -0.21 0.65 -0.26 1.45 -1.15 1.15 0.41 0.7 0.86 0.4 0.28 1 0.31 2.9 -0.15 9.6 0.21 1.4 -0.06 1.35 -0.24 0.4 -0.36 2.5 0.55 0.4 -0.45 0.35 -1.25 0.4 -5.16 0.15 3.69 0.25 2.01 0.85 0.87 1.1 0.24 2.95 -0.31 1 -0.46 1.1 -0.93 1.1 0.24 1.2 1.09 1.1 0.22 5.7 -0.1 1.1 0.2 3.15 -0.11 4 0.16 1.4 -0.05 1.05 -0.3 1.45 0 0.6 0.41 1.15 -0.25 0.35 -0.84 0.1 -0.72 0.4 -4.87 0.1 3.07 0.25 2.6 0.35 -0.19 0.15 0.84 0.35 0.44 2.75 -0.03 1.4 -0.26 1.25 -0.65 0.6 -0.64 1.4 0.19 0.85 0.94 1.2 0.5 0.9 0.11 3.25 -0.2 4.05 0.1 0.95 -0.15 5.9 -0.04 1.4 -0.06 1.35 -0.36 2.5 0.48 0.55 -1.4 0.45 -5.51 0.25 4.71 0.35 0.87 0.15 -0.1 0.25 1.31 1.3 -0.2 1.25 0.18 0.1 0.27 1.35 -0.24 1.55 -0.68 0.2 -0.44 0.55 -0.02 0.1 -0.27 1.1 0.14 0.75 0.9 0.65 0.31 0.15 0.23 1.4 0.05 0.1 0.28 2.1 -0.41 0.6 -0.01 1.1 0.21 1.65 -0.11 4.15 0.11 1.35 -0.16 0.8 0.12 1.95 -0.05 1.4 -0.21 0.45 -0.45 0.8 0 1.2 0.51 0.9 -0.14 0.4 -0.97 0.45 -5.9 0.15 3.15 0.25 2.18 0.05 0.17 0.35 0.2 0.3 0.85 1.3 0.31 2.75 -0.3 1.25 -0.55 0.25 -0.51 0.35 -0.05 0.15 -0.4 0.3 -0.05 1.15 0.19 0.8 1.09 1.15 0.32 1.55 0 1.35 -0.15 4.3 0.2"/><path class="ecg__rr" d="M9.1 32.4H37.1"/><text x="23.1" y="31.0" class="rr">1.20</text><path class="ecg__rr" d="M39.1 32.4H68.4"/><text x="53.8" y="31.0" class="rr">1.25</text><path class="ecg__rr" d="M70.4 32.4H100.4"/><text x="85.4" y="31.0" class="rr">1.28</text><path class="ecg__rr" d="M102.4 32.4H131.2"/><text x="116.8" y="31.0" class="rr">1.23</text><path class="ecg__mk" d="M4.8 19.4v3"/><text x="4.8" y="18.4" class="mk">P</text><path class="ecg__mk" d="M34.5 20.2v3"/><text x="34.5" y="19.2" class="mk">P</text><path class="ecg__mk" d="M65.4 20.3v3"/><text x="65.4" y="19.3" class="mk">P</text><path class="ecg__mk" d="M97.9 20.2v3"/><text x="97.9" y="19.2" class="mk">P</text><path class="ecg__mk" d="M128.4 20.2v3"/><text x="128.4" y="19.2" class="mk">P</text></svg></div></div><div class="ecg__row"><p class="ecg__nm"><b>1度房室ブロック</b>どの P にも QRS が続くが、P から QRS までが長い（記録の報告文は PR 0.24 秒。図の P の頂点から R までは 0.21〜0.23 秒）。</p><div class="ecg__st"><svg class="ecg__svg " viewBox="0 0 150 34" role="img" aria-label="1度房室ブロックのII誘導。P 波から QRS までが長い"><rect width="150" height="34" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">II</text><path class="ecg__tr" d="M0 24.61l0.45 -0.29 0.1 0.28 0.6 -0.11 0.1 0.22 0.35 -0.41 0.1 0.28 0.1 -0.09 0.1 0.26 0.3 0.11 0.85 -0.41 0.15 0.41 0.45 -0.58 0.2 0.75 0.55 -0.75 0.1 0.63 0.25 -0.8 0.25 0.45 0.45 -0.81 0.15 0.06 0.1 -0.36 0.75 0.73 0.4 0.62 0.3 0.07 0.2 -0.26 0.1 0.42 0.6 -0.16 0.1 -0.24 0.15 0.47 0.35 -0.08 0.45 -0.43 0.25 0.58 1.2 -0.45 0.15 -0.21 0.45 -1.89 0.35 -6.21 0.5 10.9 0.65 -2.5 0.8 -0.37 0.15 0.34 0.4 -0.47 0.95 -0.21 0.15 -0.33 0.65 0.24 0.2 -0.61 0.25 0.15 0.25 -0.51 0.25 -0.03 0.25 -0.62 0.8 -1.08 0.35 0.08 1.3 2.42 0.8 0.92 0.25 0.12 0.1 0.26 1.05 0 0.3 -0.18 0.1 0.43 0.35 -0.39 0.4 0.09 0.35 -0.3 0.1 0.48 1.85 -0.49 0.3 0.33 1 -0.09 0.15 0.57 0.4 -0.66 0.1 0.36 0.4 -0.36 0.15 0.5 0.65 -0.25 0.35 -0.46 0.15 0.73 0.35 -0.62 0.15 0.46 1.4 -0.32 0.35 0.36 0.25 -0.74 0.1 0.77 0.45 -0.57 0.55 -0.05 0.6 -0.31 0.6 0.81 0.6 -0.24 0.25 0.54 1.15 -0.4 0.2 0.2 0.6 -0.23 0.1 0.34 0.85 -0.16 0.25 -0.35 0.35 -1.36 0.4 -7.14 0.3 8.17 0.25 3.01 0.15 -1.14 0.35 -1.1 0.35 -0.58 0.15 0.19 1.25 -0.45 0.35 -0.29 0.3 0.63 0.1 -0.36 0.4 -0.29 0.1 -0.22 0.3 0.03 0.15 -0.5 0.35 -0.05 0.15 0.1 0.15 -0.53 0.2 -0.03 0.1 -0.54 0.15 -0.02 0.1 -0.45 0.1 0.25 0.1 -0.44 0.15 0.25 0.1 -0.52 0.55 0.45 0.1 -0.29 0.4 0.73 0.35 1.26 0.35 0.52 0.1 -0.14 0.4 0.83 0.7 -0.03 0.15 0.2 0.25 -0.25 0.15 0.41 0.85 -0.31 0.1 0.32 0.1 -0.12 0.05 0.35 0.35 -0.49 0.25 0 0.1 0.47 0.2 -0.21 0.1 0.33 0.35 -0.75 0.1 0.26 0.15 -0.14 0.1 0.45 0.7 -0.26 0.2 -0.21 0.1 0.48 1.05 -0.23 0.65 0.1 0.5 -0.16 0.25 0.07 0.1 0.24 1.2 -0.11 0.05 0.26 0.85 -0.14 0.25 -0.31 0.15 0.55 1.1 -0.25 0.2 0.38 0.35 -0.7 0.1 0.12 0.45 -0.4 1.15 -0.17 0.2 0.39 0.15 -0.17 0.1 0.58 0.6 -0.29 0.15 0.43 0.15 -0.42 0.1 0.64 0.4 -0.8 0.15 0.55 0.35 0 0.15 -0.14 0.1 0.48 0.55 -0.33 1.15 0.01 0.3 -0.66 0.35 -1.34 0.15 -1.35 0.3 -6.06 0.5 11.65 0.15 -1.14 0.2 -0.4 0.3 -1.36 0.4 -0.16 0.1 0.27 0.8 -0.48 0.15 0.37 0.6 -0.31 0.2 -0.29 0.15 0.44 0.5 -0.53 0.1 0.1 0.1 -0.36 0.35 0.07 0.25 -0.27 0.3 -0.82 0.2 0.15 0.3 -0.72 0.2 -0.12 0.1 -0.47 0.2 0.06 0.1 -0.33 0.4 0.54 0.1 -0.19 0.25 0.4 0.15 0.57 0.75 1.34 0.35 0.94 0.85 0.06 0.1 0.41 0.4 -0.48 0.1 0.23 0.6 -0.07 0.1 0.47 0.1 -0.82 0.1 0.26 0.2 0.05 0.25 -0.12 0.15 0.31 1.35 -0.26 0.1 0.1 0.25 -0.09 0.7 0.09 0.15 0.21 1.05 0 0.85 -0.27 0.1 0.22 0.35 -0.03 0.1 0.29 0.85 -0.2 0.4 -0.36 0.25 0.5 0.3 -0.4 0.4 -0.17 0.1 0.22 0.25 -0.05 0.15 0.4 1.1 -0.2 0.25 -0.3 0.15 0.45 0.35 -0.6 0.1 0.16 0.4 -0.41 0.8 -0.32 0.35 0.92 0.6 -0.25 0.05 -0.15 0.15 0.66 0.7 -0.22 0.2 0.4 1.2 -0.37 0.1 0.38 0.35 -0.4 0.05 0.13 0.85 -0.05 0.55 -2.87 0.35 -5.79 0.45 10.53 0.65 -2.22 0.35 0.02 0.1 -0.37 0.1 0.56 1.85 -0.71 0.1 0.23 0.7 -0.67 0.1 -0.31 0.4 -0.01 0.1 -0.33 0.1 0.2 0.2 -0.69 0.1 0.13 0.1 -0.35 0.1 0.22 0.6 -1.4 0.6 0.4 0.6 1.22 0.4 0.28 0.3 1.19 0.25 -0.28 0.1 0.73 0.2 0.01 0.3 -0.54 0.1 0.39 0.05 -0.31 0.15 0.65 1.35 -0.2 0.1 0.16 0.95 -0.02 0.1 0.23 1.05 -0.71 0.1 0.53 1.45 -0.15 0.1 0.28 0.95 -0.42 0.2 0.44 1.1 -0.03 0.15 -0.21 0.15 0.43 0.25 -0.87 0.2 0.75 2.45 -0.41 0.15 0.31 0.35 -0.22 0.1 0.16 0.5 -0.75 0.7 -0.31 0.2 0.62 0.3 -0.01 0.1 0.16 0.35 0.01 0.25 -0.47 0.2 0.96 1.4 -0.11 0.1 0.14 0.5 -0.55 0.1 0.28 1.1 -0.26 0.45 -1.77 0.4 -7.12 0.5 11.34 0.2 -1.65 0.15 0.42 0.25 -1.15 0.75 -0.39 0.35 -0.64 0.15 0.57 0.45 -0.19 0.1 -0.57 0.1 0.41 0.15 -0.16 0.35 0.34 0.5 -0.74 0.65 0.1 0.1 -0.55 0.05 0.17 0.1 -0.32 0.3 -0.22 0.1 -0.27 0.1 0.29 0.1 -0.79 0.35 -0.01 0.2 -0.88 0.6 0.28 0.35 0.69 0.1 -0.13 0.85 1.92 0.65 0.36 0.15 0.66 1.95 -0.24 0.1 -0.24 0.3 0.7 0.25 -0.12 0.75 -0.01 1.1 -0.36 0.1 0.22 1.3 -0.16 0.1 0.23 0.15 -0.37 0.1 0.79 0.15 -0.73 0.1 0.24 0.35 -0.04 0.15 0.24 1.3 0.01 0.4 -0.56 0.1 0.68 0.55 0.02 1.25 -0.78 0.15 0.4 0.4 -0.13 0.35 -0.59 0.15 0.23 0.2 -0.79 0.35 0.01 0.8 0.99 0.6 -0.01 0.35 0.42 1.5 0 0.6 -0.31 0.65 0.06 0.05 0.22 0.5 -1.78 0.45 -7.39 0.45 10.93 0.35 -0.84 0.25 -1.19 0.35 -0.52 0.25 -0.14 0.4 0.22 0.15 -0.35 0.25 0.43 0.25 -0.59 0.75 0.3"/><path class="ecg__rr" d="M12.5 32.4H37.2"/><text x="24.9" y="31.0" class="rr">1.07</text><path class="ecg__rr" d="M39.2 32.4H64.5"/><text x="51.9" y="31.0" class="rr">1.09</text><path class="ecg__rr" d="M66.5 32.4H92.0"/><text x="79.3" y="31.0" class="rr">1.10</text><path class="ecg__rr" d="M94.0 32.4H119.1"/><text x="106.6" y="31.0" class="rr">1.08</text><path class="ecg__rr" d="M121.1 32.4H145.5"/><text x="133.3" y="31.0" class="rr">1.06</text><path class="ecg__mk" d="M5.7 19.0v3"/><text x="5.7" y="18.0" class="mk">P</text><path class="ecg__mk" d="M32.9 19.9v3"/><text x="32.9" y="18.9" class="mk">P</text><path class="ecg__mk" d="M60.1 20.1v3"/><text x="60.1" y="19.1" class="mk">P</text><path class="ecg__mk" d="M87.6 19.9v3"/><text x="87.6" y="18.9" class="mk">P</text><path class="ecg__mk" d="M114.6 19.8v3"/><text x="114.6" y="18.8" class="mk">P</text><path class="ecg__mk" d="M140.6 19.2v3"/><text x="140.6" y="18.2" class="mk">P</text></svg></div></div><div class="ecg__row"><p class="ecg__nm"><b>2度（ウェンケバッハ型）</b>P の頂点から R までが 0.25 → 0.34 → 0.36 秒と<b>延びて、次の P のあとで QRS が1つ落ちる</b>。くり返すので、QRS が3つずつの組になる。</p><div class="ecg__st"><svg class="ecg__svg " viewBox="0 0 150 34" role="img" aria-label="ウェンケバッハ型2度房室ブロックのIII誘導。P と QRS の間が延びて QRS が落ちる"><rect width="150" height="34" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">III</text><path class="ecg__tr" d="M0 23.95l1.35 0.66 1.4 -0.06 1.1 0.21 0.25 -0.35 3.55 0.06 0.1 -0.27 0.25 0 0.05 -0.13 0.35 0.05 0.1 -0.22 1.25 0.5 0.35 0.39 0.15 -0.14 1.35 0.09 0.9 0.21 0.25 0.25 0.9 -0.21 1.35 0.01 0.35 0.18 1.35 -0.24 0.6 -0.3 1.45 0.31 2.65 -0.15 1.1 0.2 0.7 -0.16 0.1 -0.19 0.4 0.35 1.1 -0.25 0.25 -0.2 1.35 0.36 0.3 -0.35 1.35 0.13 0.25 0.26 0.25 -0.3 0.35 0.5 0.25 -0.92 0.95 0.66 0.4 -0.34 1.35 0.02 0.1 -0.17 1.35 0.15 0.85 0.41 0.65 -0.81 0.25 0.01 0.1 -0.25 0.4 0.01 0.1 -0.25 0.4 0.68 1.4 0.51 0.15 -0.23 0.3 0.5 0.9 -0.23 0.85 0.26 0.4 -0.51 0.35 0.14 0.3 0.98 0.55 -2.47 0.4 0.46 0.3 -5.28 0.4 4.4 0.4 1.22 0.3 0.48 0.6 0.43 0.8 -0.26 0.75 0.14 0.75 -0.44 0.85 0.12 0.15 -0.44 0.65 -0.06 0.1 -0.18 0.2 0.04 0.1 -0.38 0.55 -0.04 0.15 -0.51 0.6 0.3 0.45 0.65 0.75 0.65 2.15 0.41 1.15 -0.07 0.15 0.22 0.85 0 0.4 -0.55 1.35 0.09 1.3 0.4 0.75 -0.09 1.1 -0.27 0.3 -0.49 0.15 -0.1 0.4 0.07 0.1 -0.28 1.6 1.06 0.95 0.2 0.7 -0.07 0.1 0.22 1.45 -0.26 0.15 0.25 0.85 -0.1 0.85 -0.33 0.1 0.57 0.85 -0.38 0.3 -1.63 0.4 0.62 0.35 -5.19 0.25 3.32 0.4 2.02 0.4 0.6 0.8 0.09 0.1 0.17 0.25 -0.3 0.85 0.36 0.65 -0.16 0.15 0.03 0.1 0.27 0.5 -0.65 0.35 0.04 0.1 -0.41 0.7 0.21 0.3 -0.67 0.35 0.01 0.05 0.13 0.1 -0.44 0.55 0.33 0.7 0.21 0.45 0.62 0.4 0.24 0.05 -0.18 0.1 0.28 0.2 -0.18 1.4 0.26 0.25 0.08 0.1 0.22 2.7 -0.34 0.4 -0.46 0.35 0.57 0.25 0.01 0.1 -0.29 0.35 0.51 1.4 -0.36 1 -0.59 0.6 0.14 0.4 0.49 0.1 0.35 1.15 -0.07 0.2 0.34 0.6 -0.15 0.2 0.04 0.05 0.26 2.75 -0.1 1.35 -0.26 0.75 0.05 0.3 0.52 0.45 -2.14 0.35 0.96 0.1 -0.17 0.3 -4.51 0.35 3.24 0.35 1.61 0.05 0.1 0.4 0 0.45 0.55 1.3 0 1.35 -0.19 1.25 -0.55 0.4 -0.51 0.35 0.11 0.15 -0.41 1.5 0.45 0.75 0.65 0.2 -0.01 0.05 0.21 1.45 -0.21 0.15 0.2 1.3 -0.04 1.25 -0.36 0.4 0 0.1 0.2 0.35 0.01 0.15 0.3 0.85 -0.35 1 -0.65 0.15 0.28 0.25 -0.32 0.6 0.39 0.4 0.68 0.85 0.02 0.15 -0.16 0.1 0.46 1.35 -0.04 0.4 -0.61 0.1 0.71 0.2 -0.69 0.15 -0.13 0.15 0.75 2.85 -0.76 0.15 0.43 1.5 0.02 0.1 0.24 1.35 -0.02 0.95 -0.4 0.65 -0.13 0.1 0.33 0.75 -0.1 4.3 -0.02 0.1 0.33 1.55 -0.48 0.15 0.31 1.3 -0.16 0.1 -0.23 0.1 0.35 1.7 -0.19 0.15 -0.15 0.15 0.38 1.3 0.06 2.55 -0.66 0.7 -0.44 0.3 0.25 0.9 0.27 0.15 0.53 0.85 -0.33 0.3 0.49 0.8 -0.47 0.2 0.35 0.6 -0.19 0.15 0.34 1.1 -0.14 0.4 -2.11 0.35 0.51 0.3 -5.5 0.4 4.29 0.4 2.14 0.3 -0.04 0.1 0.16 0.1 -0.14 0.1 0.52 0.1 -0.09 1.25 -0.04 0.25 -0.18 0.1 0.33 0.6 -0.65 0.25 0.6 0.2 -0.22"/><path class="ecg__rr" d="M42.7 32.4H67.9"/><text x="55.3" y="31.0" class="rr">1.09</text><path class="ecg__rr" d="M69.9 32.4H94.8"/><text x="82.3" y="31.0" class="rr">1.07</text><path class="ecg__rr" d="M96.8 32.4H144.6"/><text x="120.7" y="31.0" class="rr">1.99</text><path class="ecg__mk" d="M8.8 19.4v3"/><text x="8.8" y="18.4" class="mk">P</text><path class="ecg__mk" d="M35.5 19.2v3"/><text x="35.5" y="18.2" class="mk">P</text><path class="ecg__mk" d="M60.5 19.4v3"/><text x="60.5" y="18.4" class="mk">P</text><path class="ecg__mk" d="M86.8 20.0v3"/><text x="86.8" y="19.0" class="mk">P</text><path class="ecg__mk" d="M112.2 20.0v3"/><text x="112.2" y="19.0" class="mk">P</text></svg></div></div><div class="ecg__row"><p class="ecg__nm"><b>高度房室ブロック（3:1）</b>P は約 0.53 秒ごとに出る（T 波に重なって見えないものも、同じ間隔で隠れていると考えられる。報告文の心房 111/分と合う）。<b>QRS が続くのは P 3つに1つ</b>で、続くときの P の頂点から R までは 0.21〜0.22 秒でそろう。</p><div class="ecg__st"><svg class="ecg__svg " viewBox="0 0 150 34" role="img" aria-label="3対1の高度房室ブロックのII誘導。P 波3つに QRS が1つ"><rect width="150" height="34" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">II</text><path class="ecg__tr" d="M0 26.77l0.3 0.05 1.15 -0.25 1.6 0 1.5 -0.39 0.3 -1.14 0.9 -2.37 0.35 0.24 0.45 3.31 0.2 0.05 0.3 0.38 1.35 -0.14 0.1 0.16 1.6 -0.02 0.2 -1.3 0.45 -11.38 0.05 -0.45 0.2 -0.2 0.25 0.85 0.55 7.96 0.4 0.4 0.55 3.79 0.3 0.4 0.55 0.03 0.1 0.23 1.35 -0.36 1.65 -0.76 1 -1.33 1.6 -7.98 0.4 1.51 0.85 1.93 1.4 4.25 0.5 0.9 0.55 0.13 0.1 0.24 0.4 -0.04 0.25 0.35 1.25 0.1 0.15 0.2 3.3 -0.06 0.15 0.2 2.7 -0.53 0.25 -0.29 0.15 -0.66 0.85 -2.13 0.15 -0.22 0.05 0.09 0.1 -0.45 0.15 0.35 0.4 3.17 0.75 0.63 1.45 -0.25 1.25 0.01 1.5 -0.31 1.25 0.01 1.65 -0.41 2.25 -0.1 1.1 -0.24 0.25 -0.34 0.2 -1.06 0.25 -0.33 0.6 -1.81 0.2 -0.22 0.15 0.2 0.35 3.23 0.25 0.51 0.45 0.15 0.1 0.16 1.3 -0.06 0.2 0.21 1.05 0.04 0.35 -0.15 0.15 -1.22 0.55 -12.12 0.4 1.02 0.65 8.46 0.1 0.17 0.1 -0.45 0.1 0.02 0.55 3.88 0.35 0.6 1.35 -0.09 0.9 -0.21 0.25 0 0.05 0.13 0.45 -0.38 0.55 -0.09 0.75 -0.89 0.4 -0.81 1.5 -7.6 0.25 0.34 0.25 1.54 0.75 1.34 1.3 4.12 1.05 1.4 0.35 0.01 0.25 0.31 0.6 0.18 0.1 0.19 2.4 0.36 1.35 -0.1 1.7 0.1 1.1 -0.21 0.65 0.02 0.4 -1.39 0.45 -1.02 0.15 -0.08 0.2 -0.82 0.35 0.17 0.05 0.14 0.35 2.89 0.35 0.17 0.1 0.31 0.25 0.17 3 -0.26 0.15 0.23 1.3 -0.02 2.6 -0.65 0.1 0.19 2.5 -0.39 0.2 -0.01 0.1 0.16 0.6 -0.1 0.25 -0.4 0.7 -2.27 0.5 -0.97 0.25 0.42 0.3 2.77 0.2 0.41 0.2 -0.03 0.4 0.52 0.8 0.01 1.05 -0.31 0.2 0.19 0.8 0.03 0.15 -0.41 0.1 -1.2 0.4 -10.34 0.2 -1.62 0.35 1.07 0.65 8.38 0.3 -0.44 0.55 4.02 0.05 0.11 0.35 0.06 0.05 0.13 1.2 -0.28 0.15 -0.01 0.1 0.16 1.85 -0.74 0.35 -0.43 0.25 -0.07 0.25 -0.53 0.2 -0.06 0.4 -1.42 1.3 -6.82 0.3 0.51 0.25 1.33 0.35 0.33 0.25 0.55 1.05 3.31 0.8 1.76 0.75 0.52 0.75 0.32 0.5 -0.04 0.1 -0.17 1.35 0.51 0.15 -0.26 0.45 0.21 1.25 0.1 0.15 -0.25 1.15 0.24 0.6 -0.21 0.35 0.17 0.25 -0.31 1.35 0.15 1.2 -3.27 0.3 -0.33 0.5 3.55 0.6 0.72 2.45 -0.02 0.2 0.15 1.3 0.05 3.55 -0.25 1.95 0 0.85 -0.16 0.35 0.11 0.35 -1.34 0.3 -0.52 0.55 -1.7 0.1 0.13 0.1 -0.2 0.5 3.25 0.5 0.85 0.15 0.11 2.25 -0.08 0.8 0.14 0.2 -1.73 0.4 -10.42 0.2 -1.13 0.2 0.32 0.15 0.72 0.6 8.25 0.05 0.17 0.1 -0.07 0.1 -0.31 0.15 0.31 0.4 3.46 0.45 0.68 0.4 0.01 0.05 0.13 0.45 -0.03 0.95 -0.11 0.85 -0.29 1 -0.59 0.75 -0.89 1.65 -7.81 0.6 1.91 0.4 0.45 0.25 0.62 0.9 2.95 0.55 1.31 0.7 1.14 0.6 0.22 0.3 0.29 0.4 0.08 0.1 0.17 1 0.1 0.1 0.22 0.85 -0.03 0.1 0.14 0.6 -0.04 0.1 0.16 2.7 0"/><path class="ecg__rr" d="M12.2 32.4H50.3"/><text x="31.2" y="31.0" class="rr">1.61</text><path class="ecg__rr" d="M52.3 32.4H90.4"/><text x="71.3" y="31.0" class="rr">1.60</text><path class="ecg__rr" d="M92.4 32.4H130.5"/><text x="111.5" y="31.0" class="rr">1.61</text><path class="ecg__mk" d="M5.8 18.2v3"/><text x="5.8" y="17.2" class="mk">P</text><path class="ecg__mk" d="M32.8 17.6v3"/><text x="32.8" y="16.6" class="mk">P</text><path class="ecg__mk" d="M46.0 16.7v3"/><text x="46.0" y="15.7" class="mk">P</text><path class="ecg__mk" d="M72.7 17.7v3"/><text x="72.7" y="16.7" class="mk">P</text><path class="ecg__mk" d="M86.0 17.0v3"/><text x="86.0" y="16.0" class="mk">P</text><path class="ecg__mk" d="M113.0 15.8v3"/><text x="113.0" y="14.8" class="mk">P</text><path class="ecg__mk" d="M126.2 16.3v3"/><text x="126.2" y="15.3" class="mk">P</text></svg></div></div><div class="ecg__row"><p class="ecg__nm"><b>3度（完全）房室ブロック</b>P（0.63〜0.73 秒ごと）と QRS（1.57 秒ごと）が<b>別々のリズム</b>で打ち、R の直前の P の頂点から R までがそろわない（この6秒で 0.23〜0.73 秒）。</p><div class="ecg__st"><svg class="ecg__svg " viewBox="0 0 150 34" role="img" aria-label="完全房室ブロックのII誘導。P 波と QRS が別々に打つ"><rect width="150" height="34" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">II</text><path class="ecg__tr" d="M0 25.4l2.05 -0.06 0.1 0.16 0.95 -0.15 0.85 -0.01 0.1 0.14 0.85 -0.12 0.8 -0.72 0.1 -0.31 0.9 1.01 0.45 -0.95 0.85 0.41 0.3 0.9 1.55 -0.01 0.1 0.12 2.45 -0.07 0.15 0.16 0.55 0.06 1.25 -0.31 0.35 0.11 1.95 -0.32 0.95 0.02 1.15 -0.36 0.25 -0.4 0.25 -1.95 0.35 2.74 0.2 0.48 0.3 -1.5 0.4 0.63 1.45 -0.06 0.15 0.14 0.7 -0.4 0.15 -0.54 0.35 0.02 0.1 -0.14 0.3 0.49 0.65 0.51 0.25 -0.73 0.2 -0.24 0.55 -0.01 0.3 0.64 0.55 0.38 1.4 -0.37 1.8 0.36 0.1 0.25 3.1 -0.36 0.2 0.24 1.35 -0.03 0.15 0.1 0.35 -0.1 0.2 0.21 5.45 -0.06 0.65 -0.26 0.5 -0.7 0.6 0.31 0.4 0.49 0.5 -0.7 0.4 0.1 0.1 -0.34 0.8 1.35 1.9 0.15 3.4 -0.25 0.15 0.25 1.45 -0.41 1.25 -0.15 0.1 0.16 1.6 -0.42 0.15 0.32 1.2 -0.3 0.8 -0.05 0.25 0.35 1.5 -0.5 0.25 -0.35 0.25 -2.1 0.1 0 0.25 2.67 0.15 0.33 0.4 -1.95 1.55 0.91 0.3 -0.46 0.6 -0.01 0.45 0.85 1.7 0.26 0.25 0 0.15 -0.24 1.7 -0.01 0.3 -0.24 0.6 0.14 0.3 -0.45 3.25 0.55 0.15 -0.25 1.2 0.36 0.15 0.01 0.1 -0.32 0.35 0 1.2 0.66 1.2 -0.27 1.6 0.16 0.9 -0.36 0.25 -0.34 0.1 0.05 0.1 -0.25 0.2 -0.01 0.45 0.46 0.55 0.01 0.25 -0.5 0.65 0.17 0.25 0.69 0.55 0.43 0.15 -0.07 0.1 0.22 1.15 -0.19 0.15 0.38 1.1 -0.2 0.25 0 0.15 0.16 0.55 0.01 1.5 -0.23 0.1 0.17 1.2 -0.36 0.55 0.11 1.6 0 5.5 -0.2 0.75 -0.54 0.35 -0.57 0.6 0.41 0.45 0.68 0.45 -1.36 0.1 0.03 0.3 -2.49 0.3 3.5 0.05 0.13 0.05 -0.18 0.1 0.62 0.3 -1.24 0.45 0.71 1.45 0.2 0.05 0.13 2 -0.18 0.25 0.2 1.4 -0.16 1.2 -0.55 0.85 -0.14 0.05 -0.13 1.35 0.08 1.25 0.36 1.15 -0.14 0.1 -0.22 1.2 0.31 0.15 -0.01 0.1 -0.24 1.35 0.2 0.35 -0.51 0.5 -0.3 0.45 0.45 0.55 0.23 0.1 -0.38 0.2 -0.14 0.65 0.09 0.25 0.65 0.75 0.5 1.35 -0.07 0.1 0.18 1.35 -0.01 1.35 -0.05 1.1 -0.2 0.3 -0.01 0.15 0.15 1.35 -0.45 1.35 0.12 0.3 -0.26 3.1 0.15 0.25 -0.23 1.6 0.04 0.35 -0.56 0.6 -0.44 0.45 0.43 0.55 0.23 0.3 -0.52 0.35 0.2 0.2 -0.4 0.6 1.3 0.1 -0.15 1.3 0.19 0.15 0.25 0.8 -0.13 0.4 -0.44 0.35 -2.26 0.2 1.01 0.1 1.67 0.1 0.63 0.1 -0.05 0.05 0.23 0.25 -1.58 0.45 0.29 1.25 0.15 0.25 -0.21 1.35 0.05 0.35 -0.03 0.1 -0.18 0.8 0.06 0.1 -0.19 1.3 0.19 0.2 -0.08 0.1 -0.23 0.6 0.07 0.2 -0.21 0.6 0.08 0.1 -0.29 2.55 0.66 0.3 -0.08 0.75 -0.77 0.9 0.36"/><path class="ecg__rr" d="M20.4 32.4H57.7"/><text x="39.0" y="31.0" class="rr">1.57</text><path class="ecg__rr" d="M59.7 32.4H96.9"/><text x="78.2" y="31.0" class="rr">1.57</text><path class="ecg__rr" d="M98.9 32.4H136.1"/><text x="117.5" y="31.0" class="rr">1.57</text><path class="ecg__mk" d="M7.5 19.9v3"/><text x="7.5" y="18.9" class="mk">P</text><path class="ecg__mk" d="M25.0 19.6v3"/><text x="25.0" y="18.6" class="mk">P</text><path class="ecg__mk" d="M43.2 19.8v3"/><text x="43.2" y="18.8" class="mk">P</text><path class="ecg__mk" d="M79.5 19.6v3"/><text x="79.5" y="18.6" class="mk">P</text><path class="ecg__mk" d="M115.5 19.5v3"/><text x="115.5" y="18.5" class="mk">P</text><path class="ecg__mk" d="M131.2 19.1v3"/><text x="131.2" y="18.1" class="mk">P</text></svg></div></div></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>1度</b>：PR が 0.2 秒を超え、どの P にも QRS が続く（2022 診断GL p.34）。</li>
+          <li><b>2度 ウェンケバッハ型（モビッツ I 型）</b>：PR が延びて QRS が落ちる。多くは房室結節で、進みにくい。</li>
+          <li><b>2度 モビッツ II 型</b>：PR が変わらず、急に QRS が落ちる。多くはヒス束内・下で、進みやすい（人の確認つきの実記録が見つからず、図は載せていない）。</li>
+          <li><b>2:1 と高度</b>：2:1 は型を決められない。P 2つ以上が続けて落ちる（3:1 以上）のが高度房室ブロック（2022 診断GL p.35）。</li>
+          <li><b>3度（完全）</b>：P と QRS が別々に打つ。補充調律の QRS が狭ければ房室接合部、広ければ心室から。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：止まる場所の見分け方の手がかり</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>手がかり</th><th>房室結節でのブロック</th><th>ヒス束内・下のブロック</th></tr></thead>
+          <tbody>
+            <tr><td>PR の動き</td><td>延びてから落ちる（ウェンケバッハ）</td><td>変わらずに落ちる（モビッツ II）</td></tr>
+            <tr><td>QRS の幅</td><td>狭いことが多い</td><td>脚ブロックを伴い広いことが多い</td></tr>
+            <tr><td>アトロピン・運動</td><td>伝導がよくなるか変わらない</td><td>変わらないか悪くなる（心房だけが速くなる）</td></tr>
+            <tr><td>頸動脈洞マッサージ</td><td>悪くなる</td><td>よくなることがある</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国の徐脈GL §6.4.3（アトロピン・イソプロテレノール・頸動脈洞マッサージの反応）と、日本の 2018 非薬物GL 表7（運動・アトロピン負荷で伝導が不変または悪化）による。日本の診断GL は、症状のない房室結節内のブロックは、3秒以上の停止や 40/分未満がなければ経過観察とする（p.37）。</p>
+      </div></details>
+    </section>
+
+    <section class="sec" id="acute">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Unstable bradycardia</span><span class="lg-secttl__jp">急性期：不安定な徐脈</span></div>
+      <p class="why"><b>なぜ</b>薬は、ペーシングまでの<b>つなぎ</b>です。アトロピンは迷走神経の働きを抑えて房室結節を通りやすくしますが、ヒス束より下には効きにくく、心房だけを速くして<b>かえって伝導の比を悪くする</b>ことがあります。効かなければ、迷わずペーシングに進みます。</p>
+      <!--FLOW:acute--><figure class="fc fc--ch" id="fcAcute"><figcaption class="fc__cap"><b>不安定な徐脈：アトロピン → 薬かペーシング → 経静脈ペーシング</b><span>日本は JCS の薬物GL、米国は徐脈GL の推奨。どちらも、原因（薬・高 K・虚血）の手当てを並行する。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS 2020 薬物GL p.24〜25・表11）</p><div class="fc__box"><span class="fc__t">アトロピン 0.5 mg 静注</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">反復できる（JRC 蘇生GL 2015 は総量 3 mg まで）。房室結節のブロックに効く。ヒス束内・下では、かえって心拍数が落ちうる</span></div><div class="fc__arrow"><span>効かない</span></div><div class="fc__alt"><p class="fc__or">どれか</p><div class="fc__box"><span class="fc__t">交感神経作動薬</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">アドレナリン 2〜10 µg/分、ドパミン 2〜10 µg/kg/分（イソプロテレノールに先立つ選択肢）。イソプロテレノール 0.01〜0.03 µg/kg/分は、ジギタリス中毒・閉塞性肥大型心筋症（特発性肥大性大動脈弁下狭窄症）に禁忌、カテコールアミンと併用禁忌</span></div><div class="fc__box"><span class="fc__t">経皮ペーシング</span><span class="fc__sub">より緊急のとき</span></div></div><div class="fc__arrow"><span>ペースメーカまでつなぐ</span></div><div class="fc__box fc__box--x"><span class="fc__t">経静脈の一時的ペーシング</span><span class="fc__sub">右室にリードを置く</span></div><p class="fc__foot">表11 の推奨は「ペーシングまでの橋渡し」として IIa/C。経皮・経静脈ペーシングの推奨クラスは、この GL の表にない。JRC 蘇生GL 2015（2020 では未評価のトピック）は、高度・3度房室ブロックは症状の有無にかかわらず速やかな経静脈ペーシングが必要とする。JRC 蘇生GL 2025 の徐脈の図は、このページでは確かめていない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（ACC/AHA/HRS 2018 §5.3・§6.3、Table 8）</p><div class="fc__box"><span class="fc__t">アトロピン 0.5〜1 mg 静注</span> <span class="fc__cls">2a/C-LD</span><span class="fc__sub">3〜5分ごと、計 3 mg まで。房室結節のブロックに。心移植後の洞徐脈には使わない（3: Harm）</span></div><div class="fc__arrow"><span>効かない</span></div><div class="fc__alt"><p class="fc__or">どれか</p><div class="fc__box"><span class="fc__t">β作動薬</span> <span class="fc__cls">2b</span><span class="fc__sub">虚血の心配が少ないとき。イソプロテレノール・ドパミン・ドブタミン・アドレナリン</span></div><div class="fc__box"><span class="fc__t">経皮ペーシング</span> <span class="fc__cls">2b</span><span class="fc__sub">経静脈かペースメーカまで</span></div></div><div class="fc__arrow"><span>内科治療が効かない</span></div><div class="fc__box fc__box--x"><span class="fc__t">経静脈の一時的ペーシング</span> <span class="fc__cls">2a</span><span class="fc__sub">房室ブロックは B-NR、洞不全症候群は C-LD</span></div><p class="fc__foot">β作動薬は房室ブロックで 2b/B-NR、洞不全症候群で 2b/C-LD。経皮ペーシングは房室ブロックで 2b/B-R、洞不全症候群で 2b/C-LD。重篤でなく、恒久ペースメーカの適応があり、すぐ植込めるなら、一時ペーシングを経ずに植込む（Figure 5）。AHA 2025 心肺蘇生 GL の徐脈の推奨は、このページでは確かめていない。</p></div></div></figure><!--/FLOW:acute-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>アトロピンの量</b>：日本の薬物GL 2020 は 0.5 mg 静注を反復。JRC 蘇生GL（2015。2020 では未評価のトピックで、2015 の記載が最新）は初回 0.5 mg、総量 3 mg まで。急性冠症候群GL 2018 は、急性冠症候群の徐脈に 0.5〜1 mg を5分ごと、0.04 mg/kg まで。電子添文は 0.5 mg を皮下・筋注、場合により静注、適宜増減（総量・間隔の記載はない）。米国は 0.5〜1 mg を 3〜5分ごと、計 3 mg。心移植後（自律神経の再支配がない）の洞徐脈には、米国は使わない（3: Harm）。</li>
+          <li><b>高度・3度房室ブロック</b>：JRC 蘇生GL 2015 は、症状の有無にかかわらず速やかな経静脈ペーシングが必要とする。アトロピンは、QRS の広い補充調律を伴う3度には効果が期待できない（同）。</li>
+          <li><b>イソプロテレノールの禁忌</b>：プロタノールは、ジギタリス中毒・閉塞性肥大型心筋症（特発性肥大性大動脈弁下狭窄症）に禁忌。アドレナリンなどのカテコールアミンとは併用禁忌（電子添文）。ジゴキシン中毒の徐脈には使わない。</li>
+          <li><b>下壁梗塞の房室ブロック</b>：日本は、アトロピンが効かない房室ブロックにテオフィリン静注（IIb/C、薬物GL 表11。本文は完全房室ブロックにアミノフィリン）。米国は、急性下壁梗塞で症状か血行動態の悪化を伴う2度・3度にアミノフィリン（2b/C-LD。アトロピンの条件はない）。注射剤の徐脈の効能は、このページでは確かめていない。</li>
+          <li><b>原因の手当て</b>：β遮断薬・Ca 拮抗薬の中毒、ジゴキシン中毒、高 K 血症は、それぞれの治療を並行する（米国 Table 8 にグルカゴン・カルシウム・高用量インスリン・ジゴキシン抗体）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：静注薬の量と日本の効能（日本｜米国）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本（JCS 2020 薬物GL・電子添文）</th><th>米国（ACC/AHA/HRS 2018 Table 8）</th></tr></thead>
+          <tbody>
+            <tr><td>アトロピン</td><td>0.5 mg 静注、反復可<span class="sub">効能：迷走神経性徐脈・房室伝導障害、その他の徐脈・房室伝導障害。禁忌：閉塞隅角緑内障・前立腺肥大による排尿障害・麻痺性イレウス</span></td><td>0.5〜1 mg、3〜5分ごと、計 3 mg まで</td></tr>
+            <tr><td>イソプロテレノール</td><td>0.01〜0.03 µg/kg/分（GL）<span class="sub">プロタノール L 注の効能：アダムス・ストークス症候群（徐脈型）の発作時。添文は 0.2〜1.0 mg を 200〜500 mL に溶かし、心拍数を原則 50〜60/分に保つ。禁忌：ジギタリス中毒・閉塞性肥大型心筋症（特発性肥大性大動脈弁下狭窄症）。カテコールアミンと併用禁忌</span></td><td>20〜60 µg 静注のあと 10〜20 µg、または 1〜20 µg/分</td></tr>
+            <tr><td>アドレナリン</td><td>2〜10 µg/分（GL）<span class="sub">徐脈の効能はない（急性低血圧・ショックの補助治療と心停止の補助治療はあるが、心原性ショックでは避けるとされる。持続点滴の用量は添文にない）</span></td><td>2〜10 µg/分、または 0.1〜0.5 µg/kg/分</td></tr>
+            <tr><td>ドパミン</td><td>2〜10 µg/kg/分（GL）<span class="sub">徐脈の効能はない（急性循環不全）。添文の上限は 20 µg/kg/分</span></td><td>5〜20 µg/kg/分。5 から始め、2分ごとに 5 ずつ</td></tr>
+            <tr><td>アミノフィリン</td><td>150〜300 mg を15分以上（GL、下壁梗塞のアトロピン抵抗性の完全房室ブロック）<span class="sub">徐脈の効能は確かめられていない</span></td><td>下壁梗塞：250 mg 静注。心移植後：6 mg/kg を20〜30分</td></tr>
+            <tr><td>経口（植込めないとき）</td><td>テオフィリン・シロスタゾールの経口 IIa/C（植込めない症状のある洞不全症候群・房室ブロック。どちらも徐脈には保険適用外）<span class="sub">徐脈の効能がある経口薬はプロタノール S 錠（1回 15 mg を1日3〜4回）</span></td><td>洞不全で症状との関連がはっきりしないとき、経口テオフィリンで試すことを考えてもよい（2b/C-LD）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の GL の量は、添付文書の効能・用量と一致しないものがある（アドレナリン・ドパミンは徐脈の効能がない。アトロピンの添文は 0.5 mg・適宜増減で、静注の総量・間隔は書かれていない）。米国の量は日本の添付文書の量とは別物として読む。経静脈ペーシングを長く使うなら、米国は能動固定の恒久用リードを体外につなぐ方法を勧める（2a/B-NR）。米国は、重篤でなく、恒久ペースメーカの適応があり、すぐ植込めるなら、一時ペーシングを経ずに植込む流れを示す（Figure 5）。</p>
+      </div></details>
+    </section>
+
+    <section class="sec" id="snd">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Sinus node dysfunction</span><span class="lg-secttl__jp">適応：洞不全症候群・徐脈性心房細動</span></div>
+      <p class="why"><b>なぜ</b>洞結節の病気は、急に命に関わることが少なく、ペースメーカで良くなるのは<b>主に症状</b>です。だから日米とも、<b>症状が徐脈のときに起きていると確かめる</b>ことがいちばん大事です。</p>
+      <div class="box">
+        <h3>JP · US<span class="en">洞不全症候群</span></h3>
+        <ul class="kp">
+          <li><b>症状と徐脈がつながる</b>：日本 I/C（必要不可欠な薬の長期投与によるものを含む。2018 非薬物GL 表9）。米国 1/C-LD。欠かせない薬による症状のある洞徐脈は、米国 1/C-EO。</li>
+          <li><b>つながりがはっきりしない</b>：日本 IIa/C。米国は、経口テオフィリンで試すことを考えてもよい（2b/C-LD）。症状が徐脈のないときに起きると分かれば植込まない（3: Harm）。</li>
+          <li><b>徐脈頻脈症候群</b>：頻脈の薬で徐脈になる場合、日本 IIa/C。米国は、徐脈による症状があれば 2a/C-EO。</li>
+          <li><b>症状のない洞房ブロック・洞停止</b>：日本 IIb/C。米国は、症状のない洞不全症候群・睡眠中の洞停止には植込まない（3: Harm）。</li>
+          <li><b>運動で上がらない（変時性不全）</b>：日本は表9 の症状の原因に含める。米国は心拍応答機能つきで 2a/C-EO。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>JP · US<span class="en">徐脈性心房細動</span></h3>
+        <ul class="kp">
+          <li><b>症状と徐脈・心室停止がつながる</b>：日本 I/C（表10）。米国は、永続性心房細動で症状のある徐脈に 1/C-LD。</li>
+          <li><b>つながりがはっきりしない</b>：日本 IIa/C。日本は参考値として、覚醒時 40/分未満か 3秒を超える心室停止を挙げ、5秒以上を適応とする専門家の意見があると書く（p.21）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：ペースメーカの種類の選び方（洞不全症候群）と、反射性失神</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本</th><th>米国（2018）</th></tr></thead>
+          <tbody>
+            <tr><td>症状のある洞不全症候群の機種</td><td>独立した推奨表はない。2021 FU の本文で DDD</td><td>心室だけより心房を使う方法（1/B-R）。房室伝導が保たれていれば、二腔か心房だけ（1/B-R）</td></tr>
+            <tr><td>過敏性頸動脈洞症候群（心抑制型・混合型）</td><td>二腔型 IIa/B（2018 非薬物GL 表11）</td><td>このページでは扱わない</td></tr>
+            <tr><td>40歳以上の再発する心抑制型の反射性失神</td><td>チルトでも心抑制型なら DDD-CLS IIa/C。心停止を記録し他の治療が無効なら DDD IIb/C。40歳未満は III（2024 FU 表6）</td><td>このページでは扱わない</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の 2018 非薬物GL 表11 の「血管抑制型の過敏性頸動脈洞症候群」は、原典の表では IIb/B と読める（セルの結合）。反射性失神の行は 2024 FU 表6 で更新された。米国の失神は 2017 ACC/AHA/HRS 失神GL の扱いで、このページでは照合していない。</p>
+      </div></details>
+    </section>
+
+    <section class="sec" id="avb">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">AV block &amp; conduction disease</span><span class="lg-secttl__jp">適応：房室ブロック・脚ブロック</span></div>
+      <p class="why"><b>なぜ</b>ヒス束より下のブロックは、<b>症状が出る前に完全房室ブロックへ進み</b>、補充調律も遅く不安定です。だから、症状がなくても植込みを考えます。日本は症状とのつながりを最も重く見て、症状がなければ<b>場所と経過の条件</b>をつけます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>場面</th><th>日本（2018 非薬物GL 表7・8）</th><th>米国（2018 §6.4・§7.5）</th></tr></thead>
+        <tbody>
+          <tr><td>症状のある2度・高度・3度</td><td>I/C</td><td>1/B-NR（後天性のモビッツ II・高度・3度は症状を問わない。ウェンケバッハ型は 2a/C-LD）</td></tr>
+          <tr><td>症状のない3度</td><td>持続性なら IIa/C</td><td>後天性で、治せる原因・生理的な原因がなければ 1/B-NR</td></tr>
+          <tr><td>症状のない2度・高度</td><td>IIa/C：ヒス束内・下、進む心拡大、運動・アトロピンで不変か悪化、のどれか</td><td>モビッツ II・高度は 1/B-NR。ウェンケバッハ・2:1 で房室結節と考えられれば植込まない（3: Harm）</td></tr>
+          <tr><td>高度・3度で、欠かせない薬・回復しない術後・房室接合部アブレーション後・進行性の神経筋疾患・覚醒時の著明な徐脈や長い停止</td><td>I/C（参考値：心室拍数 40/分未満、心室停止 3秒超）</td><td>欠かせない薬による症状のある房室ブロック 1/C-LD。神経筋疾患は 2度・3度・HV 70 ms 以上で症状を問わず 1/B-NR</td></tr>
+          <tr><td>1度・ウェンケバッハ型で症状がはっきりつながる</td><td>1度でヒス束内・下なら IIa/C</td><td>著明な1度・ウェンケバッハ型で 2a/C-LD</td></tr>
+          <tr><td>交代性脚ブロック</td><td>I/B</td><td>1/C-LD</td></tr>
+          <tr><td>2枝・3枝ブロック＋モビッツ II・高度・3度の既往</td><td>I/B</td><td>上の房室ブロックの行に従う</td></tr>
+          <tr><td>2枝・3枝ブロック＋欠かせない薬で房室ブロックが起きやすい</td><td>I/C</td><td>この形の推奨は照合していない</td></tr>
+          <tr><td>2枝・3枝ブロック＋ウェンケバッハ型で、失神の原因に高度房室ブロックが疑われる</td><td>I/C</td><td>この形の推奨は照合していない</td></tr>
+          <tr><td>2枝・3枝ブロック＋原因不明の失神</td><td>IIa/C</td><td>電気生理検査は 2a/B-NR。HV 70 ms 以上か結節下のブロックなら 1/C-LD</td></tr>
+          <tr><td>2枝・3枝ブロックで、電気生理検査でヒス束以下の伝導遅延・途絶</td><td>器質的心疾患あり IIa/C、なし IIb/C（失神の有無を問わない）</td><td>失神があれば上の行（1/C-LD）</td></tr>
+          <tr><td>治せる原因で起きた房室ブロック</td><td>まず可逆的な原因を手当てする（薬物GL 2020 p.24、診断GL 2022 p.37）</td><td>原因が可逆的で再発せず、完全に治れば植込まない（3: Harm）。治療しても残れば 1/C-LD。長く同じ量で飲んでいた薬で出たブロックは、残るか再発しやすい。欠かせない薬を飲む症状のある2度・3度は、薬が抜けるのを待たずに植込んでよい（2a/B-NR）</td></tr>
+        </tbody></table></div>
+      <p class="derived">米国は浸潤性心筋症（心サルコイドーシス・アミロイドーシス）のモビッツ II 以上に 2a/B-NR、ラミン A/C 変異（PR 240 ms 超かつ左脚ブロック）に 2a/B-NR。日本は 2026 遺伝性不整脈GL で、進行性心臓伝導障害の高度・3度に I/C、2枝ブロックに IIa/C。</p>
+      <details class="more"><summary>くわしく：急性心筋梗塞の房室ブロック</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：一時的ペーシングは、完全房室ブロック、薬が効かない症状のある徐脈、モビッツ II と2枝ブロックか新しい脚ブロックで I/C（JCS 急性冠症候群GL 2018 表58）。恒久ペースメーカは、急性冠症候群GL が非薬物GL に、非薬物GL が急性冠症候群GL に、互いに参照を送っている。</li>
+          <li><b>米国</b>：このページでは扱わない（2018 徐脈GL §8 にある）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <section class="sec" id="pace">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Where to pace</span><span class="lg-secttl__jp">どこを刺激するか</span></div>
+      <p class="why"><b>なぜ</b>右室の先から刺激すると、興奮は本来の通り道を使わずに心筋をゆっくり伝わり、<b>左右の心室がずれて動きます</b>。これが長く多く続くと、心機能が落ちることがあります。だから、刺激が多くなりそうな人ほど、刺激の場所を考えます。</p>
+      <figure class="dgm" id="dgmPace"><figcaption><b>どこを刺激するかで、心室の動き方が変わる</b><span>模式図。右室ペーシングが多いと、心室がずれて動き、心機能が落ちることがある（ペーシング誘発性心筋症。JCS 2024 FU p.18、HRS 2023 §3.1）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="右室ペーシングの模式図。右室の先から刺激し、興奮は心筋をゆっくり伝わる"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><text x="20" y="104">心室</text><path class="thin" d="M80 92V112" marker-end="url(#dgmAs)"/><circle class="fo" cx="70" cy="138" r="5"/><circle class="ri" cx="70" cy="138" r="10"/><path class="go" d="M78 132C94 124 108 116 118 106" marker-end="url(#dgmA)"/></svg><b>右室ペーシング</b><span>右室の先から</span><em class="dgm__chip" data-pre="QRS：">広くなる</em><small>いちばん長く使われてきた方法</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="刺激伝導系ペーシングの模式図。ヒス束や左脚の近くを刺激し、本来の通り道で心室に伝わる"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><text x="20" y="104">心室</text><circle class="fo" cx="80" cy="98" r="5"/><circle class="ri" cx="80" cy="98" r="10"/><path class="go" d="M80 104V124" marker-end="url(#dgmA)"/><path class="go" d="M86 108C100 116 110 120 118 122" marker-end="url(#dgmA)"/><text x="46" y="142">刺激伝導系</text></svg><b>刺激伝導系ペーシング</b><span>ヒス束・左脚領域から</span><em class="dgm__chip" data-pre="QRS：">狭く近づく</em><small>本来の通り道を使う</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="両室ペーシングの模式図。右室と左室の外側の2か所から刺激して、ずれを減らす"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><text x="20" y="104">心室</text><circle class="fo" cx="64" cy="136" r="5"/><circle class="ri" cx="64" cy="136" r="10"/><circle class="fo" cx="128" cy="120" r="5"/><circle class="ri" cx="128" cy="120" r="10"/><path class="go" d="M72 132C84 128 94 124 100 120" marker-end="url(#dgmA)"/><path class="thin" d="M120 118C112 118 106 118 102 119" marker-end="url(#dgmAs)"/></svg><b>両室ペーシング（CRT）</b><span>右室と左室の2か所から</span><em class="dgm__chip" data-pre="QRS：">ずれが減る</em><small>心機能が低い人の選択肢</small></li></ol></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>機種の基本</b>：洞不全と房室ブロックで植込むなら、心室だけより二腔（米国 1/A）。心室ペーシングが多くならない人・併存症の重い人は心室だけでよい（米国 1/A）。日本は独立した推奨表がなく、2021 FU の本文で DDD。</li>
+          <li><b>刺激伝導系ペーシング</b>：ペースメーカ適応の房室伝導障害で、心室ペーシングが 20% を超えると予測され、LVEF 36〜50% なら、日本 IIa/C（2024 FU 表7。左脚領域ペーシング用のリードは保険適用外）。米国は同じ LVEF で、多いと見込めば生理的ペーシング 2a（HRS 2023 §3.1.1）。</li>
+          <li><b>LVEF が正常なら</b>：心室ペーシングが多いと見込めば、日本 IIb/C、米国も 2b/B-NR。LVEF が正常でペーシングが多くない人に、両室ペーシングは勧めない（米国 3: No Benefit）。</li>
+          <li><b>リードレスペースメーカ</b>：静脈の問題がある症状のある徐脈性心房細動に日本 I/B（2021 FU 表5）。感染リスクが高い・末期腎不全・デバイス感染の既往などに日本 I/B（2024 FU 表5）。房室同期が欠かせない人は経静脈を勧める（2024 FU p.16）。</li>
+          <li><b>右室ペーシングが多い人は見張る</b>：減らせないなら定期的に心機能を測る（米国 1/B-NR、HRS 2023 §2.2）。ペーシング誘発性心筋症なら両室ペーシングへ（1/B-NR）か刺激伝導系へ（2a/B-NR）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：「多い」の境目（日本｜米国）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2024 FU p.18・表7）</th><th>米国（HRS 2023 Table 4・§3.1）</th></tr></thead>
+          <tbody>
+            <tr><td>心室ペーシングが多い</td><td>20% を超えると予測される（本文は 20〜40% を超える）</td><td>20〜40% 以上（見込みか実測）。PR がとても長い1度房室ブロックも含みうる</td></tr>
+            <tr><td>LVEF の区分</td><td>36〜50%（表7）</td><td>正常／36〜50%／35% 以下</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の 2025 心不全GL は、房室ブロックで LVEF 36〜50% の生理的ペーシングに、推奨表30 で IIa/C-LD、推奨表66 で IIb/C-LD と、同じ GL の中で違うクラスを付けている（このページでは 2024 FU 表7 に沿った）。ICD・CRT の適応は「突然死の予防と植込みデバイス」で扱う予定。</p>
+      </div></details>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>健診の心電図でモビッツ II 型の2度房室ブロックが見つかった70歳。症状はなく、薬も飲んでいない。日本と米国で、ペースメーカの考え方はどう違うか</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：症状がなければ、ヒス束内・下のブロック、進む心拡大、運動・アトロピンで伝導が不変か悪化、のどれかがあれば IIa/C（2018 非薬物GL 表7）。ホルターや運動負荷で、症状・場所・経過を確かめる。</li>
+          <li><b>米国</b>：後天性のモビッツ II 型で、治せる原因・生理的な原因がなければ、症状を問わずペースメーカ（1/B-NR）。</li>
+          <li><b>教えるポイント</b>：モビッツ II 型はヒス束より下のことが多く、症状なしに完全房室ブロックへ進みうる、という同じしくみから、米国は「場所」を、日本は「症状と確かめた場所」を重く見ている（1章・6章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>高血圧でβ遮断薬を飲んでいる80歳が、ふらつきで来院し、完全房室ブロックで QRS が広い。「薬のせい」なので、やめれば終わりにしてよいか</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：まず可逆的な原因を探して手当てする（薬物GL 2020 p.24、診断GL 2022 p.37）。薬をやめても残るなら、症状のある3度房室ブロックで I/C（表7）。高血圧のβ遮断薬は、ほかの薬に替えられることが多い。</li>
+          <li><b>米国</b>：原因を治しても房室ブロックが残れば植込む（1/C-LD）。原因が可逆的で再発せず、完全に治ったときだけ植込まない（3: Harm）。長く同じ量で飲んでいた房室結節を抑える薬で新しく出たブロックは、薬をやめても残るか再発することが多く、見張り続けるか植込みを考える（2018 徐脈GL §6.4.2）。</li>
+          <li><b>教えるポイント</b>：QRS の広い完全房室ブロックは、ヒス束より下の伝導系の病気がもとからあり、薬はそれを表に出しただけのことがある。だから「薬をやめたら終わり」にせず、残るか・再発するかを見る（2章・3章・6章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>2:1 房室ブロックの人にアトロピンを打ったら、心房は速くなったのに、QRS は 3:1 に減った。何が起きたか</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：ヒス束内・下（HV ブロック）では、心房レートが上がると房室伝導の比が下がり、心拍数がかえって落ちうる（2020 薬物GL p.24）。運動・アトロピンで悪化するのは、表7 の植込みの条件の1つ。</li>
+          <li><b>米国</b>：アトロピンは房室結節の不応期を短くするが、結節下にはほとんど効かず、ヒス束内・遠位の病気では伝導を悪くする（2018 徐脈GL §6.4.3）。</li>
+          <li><b>教えるポイント</b>：止まっていたのはヒス束より下と考えられる。アトロピンが効かないときは、量を増やすより、ペーシングに進む（3章・4章）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本循環器学会／日本不整脈心電学会. 不整脈非薬物治療ガイドライン 2018年改訂版（2021年9月更新。表7〜11・p.18〜22）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2021年 JCS/JHRS ガイドライン フォーカスアップデート版 不整脈非薬物治療（表5）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2024年 JCS/JHRS ガイドライン フォーカスアップデート版 不整脈治療（2025年5月更新。表5〜7・p.14〜18）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2020年改訂版 不整脈薬物治療ガイドライン（2023年10月更新。第2章 p.24〜25・表11）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2022年改訂版 不整脈の診断とリスク評価に関するガイドライン（2025年11月更新。表3・5・13・14、p.33〜37）</li>
+        <li>日本循環器学会. 急性冠症候群ガイドライン 2018年改訂版（表58・p.63）</li>
+        <li>日本蘇生協議会. JRC 蘇生ガイドライン 2015（第2章 成人の二次救命処置、徐脈）。JRC 蘇生ガイドライン 2020 では徐脈治療薬は未評価のトピック（第2章 ALS）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2026年改訂版 遺伝性不整脈の診療に関するガイドライン（推奨表19）</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（推奨表30・66）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：アトロピン硫酸塩注 0.5 mg「フソー」（2026年10月）、プロタノール L 注（2026年5月）、プロタノール S 錠（2024年4月）、ボスミン注（2026年3月）、イノバン注（2026年3月）、メインテート錠（2026年9月）、ヘルベッサー錠・注射用（2026年9月）、ワソラン錠・静注（2025年2月）、ジゴシン錠・注（2026年3月）、アンカロン錠・注（2024年7月）、コララン錠（2026年3月）、オノアクト（2026年8月）、アリセプト（2026年5月）、プレセデックス（2026年8月）、イムセラ（2025年12月）、テオドール錠（2026年6月）、プレタール OD 錠（2023年2月）</li>
+        <li>Kusumoto FM, et al. 2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay. Circulation. 2019;140:e382–e482. doi:10.1161/CIR.0000000000000628</li>
+        <li>Chung MK, et al. 2023 HRS/APHRS/LAHRS guideline on cardiac physiologic pacing for the avoidance and mitigation of heart failure. Heart Rhythm. 2023;20:e17–e91. doi:10.1016/j.hrthm.2023.03.1538</li>
+        <li>Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T. PTB-XL, a large publicly available electrocardiography dataset (version 1.0.3). PhysioNet 2022. <a href="https://doi.org/10.13026/kfzx-aw45">doi:10.13026/kfzx-aw45</a>。心電図の波形（記録番号 568・4780・1222・8048・8911）。ライセンス：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（https://creativecommons.org/licenses/by/4.0/）。改変：6秒を切り出し、基線をそろえ、点を間引き、RR 間隔と P の印を書き足した。</li>
+        <li>Wagner P, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data 2020;7:154. doi:10.1038/s41597-020-0495-6</li>
+        <li>Pollard T, et al. PhysioNet as a global platform for biomedical research. Nature Health 2026. doi:10.1038/s44360-026-00096-z</li>
+      </ol>
+      <p>内容は 2026年11月に、上の版で確認しました。小児・先天性の徐脈、心臓手術後・TAVI 後のブロック、ICD・CRT の適応は、このページでは扱いません。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
