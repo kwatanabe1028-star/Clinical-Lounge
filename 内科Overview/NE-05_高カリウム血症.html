@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高カリウム血症 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="高カリウム血症 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Hyperkalemia</span>
+      <h1 class="lg-pagehead__ttl">高カリウム血症 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-05 ・ 優先度 A ・ MKSAP：Electrolyte Disorders ・ 疾患群：腎臓6・救急3</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">本物かを確かめ、心電図で急ぐかを決める。心臓を守り、K を細胞へ移し、体の外へ出す。</h2>
+        <p class="kp1__lede">高カリウム血症の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>本物か、急ぐかを決める</b><span>溶血、血小板や白血球の増加、きつい駆血帯、採血中にこぶしを握ることで、K は見かけ上高く出る。日本の CKD診療ガイド2024 は K 5.5 mEq/L 以上を高 K 血症、7 以上を緊急治療の適応とし、心電図異常・徐脈・低血圧があれば「高カリウム緊急症」として処置する。英国の GL（UKKA 2026）は 6.0 以上で至急12誘導心電図（1B）。</span></li>
+        <li><span class="kp1__no">2</span><b>心臓を守り、K を細胞へ移す</b><span>心電図が変わっていればカルシウムを静注する。K は下がらず効果も30〜60分なので、すぐにインスリンとブドウ糖で K を細胞の中へ移す。日本の処方例はグルコン酸 Ca 10 mL を5分（日本のカルチコールは 8.5%）、10% ブドウ糖 500 mL＋インスリン 10単位を60分以上（CKD診療ガイド2024、推奨の強さなし）。英国は 10% グルコン酸 Ca 30 mL（Ca 6.8 mmol）を10分（2C）、インスリン 10単位＋ブドウ糖 25 g（重度で 1B）。</span></li>
+        <li><span class="kp1__no">3</span><b>体の外へ出し、続けたい薬を守る</b><span>K 吸着薬・ループ利尿薬・透析で K を出す。RAS 阻害薬（ACE 阻害薬・ARB）・MRA は、急性期にはいったん休薬や減量を考える。心不全 GL 2025 は K 6.5 超で減量または中止、CKD診療ガイド2024 は GFR 60 未満で重い病気を合併したときに一時的な中止を考慮、英国の GL は急性の病気のあいだは休薬（1D）。落ち着いたら臓器を守るために再開や継続の道を探す。CKD診療ガイド2024 は K 4.0〜5.5 を目標に用量を調整し、中止せずに対応できることも多いとする。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>インスリンのあとの低血糖</b>：英国の GL では、インスリン 10単位＋ブドウ糖 25 g で低血糖が 8〜28%。起きるのは中央値で約2時間後だが、最初の1時間に最も多かったという報告もある。治療前の血糖が 7.0 mmol/L（約 126 mg/dL）未満なら 10% ブドウ糖を 50 mL/時で5時間足し（2B）、血糖は 0・30・60分から6時間まで測る（1C）。血糖の測り方は日本の GL なし。</li>
+          <li><b>ロケルマ・ビルタサは緊急の薬ではない</b>：日本の添付文書は、どちらも効果が出るのが遅いので、緊急の治療が要る高 K 血症には使わないとしている。ロケルマは1時間後から下がり始め、正常になるまで24〜48時間。英国の GL は重度でインスリンなどと一緒に SZC を使う（1B）。</li>
+          <li><b>ジギタリスを飲んでいる人のカルシウム</b>：CKD診療ガイド2024 の表は「ジギタリス服用患者では禁忌」と書き、カルチコールの添付文書は併用注意とする。やむを得ない場合を除き併用を避け、併用するときは心電図を見ながら Ca を急に上げない。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>高カリウム血症は、腎臓の悪い方、心不全の薬を飲んでいる方、透析の方で、救急外来でも病棟でもよく出会います。今日は3つのステップで整理します。
+
+一つ目は、本物か、急ぐかを決めることです。採血で溶血したり、駆血帯をきつく長く巻いたり、こぶしを握ってもらったりすると、カリウムは見かけ上高く出ます。血小板や白血球がとても多い人も同じです。本物らしければ、すぐに心電図をとってモニターをつけます。ただし、重い高カリウム血症でも、心電図が変わるのは三分の二ほどです。心電図が正常でも安心はできません。日本の腎臓学会のガイドは、5.5以上を高カリウム血症、7以上を緊急治療の適応とし、心電図の異常や徐脈、低血圧があれば緊急症として処置するとしています。
+
+二つ目は、心臓を守り、カリウムを細胞へ移すことです。心電図が変わっていれば、まずカルシウムを静注します。カルシウムは心臓の膜を落ち着かせますが、カリウムそのものは下げず、効き目は三十分から一時間ほどです。そこで続けて、インスリンとブドウ糖でカリウムを細胞の中へ移します。十五分ほどで下がり始め、三十分から一時間で一番下がります。気をつけたいのは低血糖です。英国のガイドラインでは、中央値は二時間ほどですが最初の一時間にも起こるので、三十分ごとに測りはじめて六時間まで続け、もとの血糖が低めの人にはブドウ糖を足します。
+
+三つ目は、体の外へ出し、続けたい薬を守ることです。カリウム吸着薬、尿が出ていればループ利尿薬、薬で下がらなければ透析です。ロケルマのような新しい吸着薬は効き始めが遅く、日本の添付文書は緊急の治療には使わないとしています。原因も探します。腎機能、脱水、ACE阻害薬やARB、スピロノラクトン、NSAIDs、ST合剤などです。カリウムが危ないほど高い時期や、脱水、急性腎障害があるときは、これらの薬をいったん休みます。ただ腎臓や心臓を守る薬なので、落ち着いたら、食事や吸着薬で再開や継続ができないかを考えます。
+
+日本と海外の違いとしては、日本には高カリウム血症そのもののガイドラインがありません。腎臓学会のガイドの処方例では、カルシウムは8.5%の製剤を10mL、ブドウ糖とインスリンは一時間以上かけて入れます。英国のガイドラインは、10%の製剤を30mL、ブドウ糖25gとインスリン10単位を使います。また日本では、カルシウム、インスリン、重炭酸の添付文書の効能に、高カリウム血症は入っていません。
+
+まとめると、本物かを確かめ、心電図で急ぐかを決める。心臓を守り、カリウムを細胞へ移し、体の外へ出す。これが高カリウム血症の基本です。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>高 K 血症は心筋の電気の働きを乱し、命に関わる不整脈につながる。治療は「心臓を守る」「K を細胞へ移す」「体の外へ出す」の3つで、それぞれ効く速さと続く長さが違うので、3つを順に重ねていく。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>心臓を守り、細胞へ移し、体の外へ出す</b><span>共通の入口のあと、左は日本の CKD診療ガイド2024 の処方例と RAS 阻害薬の扱い、右は英国の GL と ERC 2025 を流れにしたもの。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">血清 K が高い</span><span class="fc__sub">溶血・血小板や白血球の増加・きつい駆血帯・こぶしを握る採血で見かけ上高く出る</span></div><div class="fc__arrow"><span>本物らしい</span></div><div class="fc__box"><span class="fc__t">心電図をとり、モニターをつける</span><span class="fc__sub">重度でも心電図が変わるのは約3分の2（英国の GL）。正常でも安心しない</span></div><div class="fc__fork"><span>どこから急ぐか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（CKD診療ガイド2024）</p><div class="fc__qrow"><div class="fc__q"><span>心電図異常・徐脈・低血圧、または K 7 以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">緊急治療（表11-1）</span><span class="fc__sub">グルコン酸 Ca 10 mL を5分、10% ブドウ糖 500 mL＋インスリン 10単位を60分以上など。緊急処置に続けてロケルマも考慮</span></div></div></div><div class="fc__arrow"><span>いいえ、または処置のあと</span></div><div class="fc__box fc__box--x"><span class="fc__t">原因と薬を見直す</span><span class="fc__sub">脱水と K を上げる薬を見直し、緊急でなければ吸着薬も検討。GFR 60 未満で重い病気の合併時は RAS 阻害薬の一時的な中止を考慮。K 4.0〜5.5 を目標に調整し、5.5 以上で休薬や紹介を検討</span></div><p class="fc__foot">推奨の強さの記載はない。Ca・速効型インスリン・炭酸水素 Na の添付文書の効能に高 K 血症はない（ブドウ糖注射液にはある）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">英国・欧州（UKKA 2026・ERC 2025）</p><div class="fc__qrow"><div class="fc__q"><span>心電図変化がある？</span><small>尖った T 波だけでも</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">まずカルシウム静注</span> <span class="fc__cls">2C</span><span class="fc__sub">10% グルコン酸 Ca 30 mL を10分。K は下がらない。効果は30〜60分</span></div></div></div><div class="fc__arrow"><span>いいえ、または Ca のあと</span></div><div class="fc__q"><span>K 6.5 以上（重度）？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">インスリン＋ブドウ糖、SZC</span> <span class="fc__cls">1B</span><span class="fc__sub">インスリン 10単位＋ブドウ糖 25 g、サルブタモールは補助。下がらなければ透析</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">6.0〜6.4 は同じ治療を考える</span><span class="fc__sub">インスリン＋ブドウ糖・サルブタモールは提案（2C）、SZC も考慮（1B）。心電図変化があれば重度として扱う（ERC）。5.5〜5.9 は原因と薬を見直す</span></div></div></div></div></div><p class="fc__foot">血糖は6時間まで測る。治療前血糖 7.0 mmol/L 未満なら 10% ブドウ糖を足す。炭酸水素 Na はルーチンで使わない。どの重さでも、急性の病気のあいだは RAS 阻害薬を休薬（1D）。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>見かけの高 K を確かめる</b>：日本の CKD診療ガイド2024 は、腎機能が正常で原因がなく心電図と合わなければ偽性も考えるとする。英国の GL は、偽性を疑えば太い静脈から血清と血漿を対で測るとし（1A）、血清が血漿より 0.4 mmol/L を超えて高ければ偽性とする。</li>
+          <li><b>心電図だけで安心しない</b>：救急で透析を受ける末期腎不全の患者の心電図528枚では、救急医が高 K 血症を見つける感度は 0.19、特異度は 0.97 だった。K 6.5 以上の188例では、尖った T 波ではなく、徐脈・接合部調律・QRS の延長が6時間以内の有害事象と関連した。どちらも観察研究。</li>
+          <li><b>カルシウム</b>：3分以内に効き、30〜60分続く（英国の GL）。根拠はとても弱く、ILCOR の系統的レビュー（2025）は賛否を決める根拠がないとし、英国の GL は2026年に 1C から 2C に下げた。それでも ERC は、心電図変化を伴う重度には投与を続ける。</li>
+          <li><b>インスリンとブドウ糖</b>：15分以内に下がり始め、30〜60分で最大 0.65〜1.0 mmol/L 下がり、約2時間続く（英国の GL）。英国の GL は5単位への減量をまだ勧めず、KDIGO 2020 は5単位でも同じくらい効くようだが根拠は限られるとした。日本では速効型インスリンの効能は糖尿病だけで、ブドウ糖注射液の効能には高 K 血症が入っている。</li>
+          <li><b>サルブタモールと炭酸水素 Na</b>：サルブタモールは 20〜40% で 0.5 mmol/L 未満しか下がらず、英国の GL は重度で単独に使わない（1A）。日本の処方例にはなく、ベネトリン吸入液の承認用量は1回 1.5〜2.5 mg で、英国の 10〜20 mg とは大きく違う。炭酸水素 Na は日本の処方例にあるが、ILCOR の解析では60分で 0.1 mmol/L しか下がらず（ERC 2025 の引用）、ERC 2025 は心停止でない人へのルーチンの使用に反対している。</li>
+          <li><b>体の外へ出す</b>：ロケルマ（SZC）・ビルタサ（パチロマー）の効能は「高カリウム血症」で限定がないが、カリメート・ケイキサレートの効能は腎不全に伴う高 K 血症に限られる。樹脂は腸管穿孔などに注意し、注腸にソルビトールを使わない。英国の GL は Ca 型の樹脂を急性期にルーチンでは使わない（2B）。薬で下がらなければ透析を考える。</li>
+          <li><b>続けたい薬を守る</b>：日本の CKD診療ガイドライン2023 は K を 4.0 以上 5.5 未満に管理することを推奨し（1C）、CKD G4・G5 でも RA 系阻害薬を一律には中止しないことを提案している（2C）。日本の心不全診療ガイドライン2025 は、MRA などを続けるための吸着薬の使用を考慮するとしている（IIa・B-R）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>高 K 血症そのものの GL なし。日本腎臓学会「CKD診療ガイド2024」（推奨の強さなし）・「CKD診療ガイドライン2023」、「心不全診療ガイドライン2025」の1節。JRC 2020 では未評価</td><td>英国腎臓学会（UKKA）の GL（2026年7月改訂）、ERC 2025、KDIGO 2020・2024。AHA 2025 は原本未確認</td></tr>
+            <tr><td>定義と重さ</td><td>CKD診療ガイド：5.5 以上、7 以上で緊急治療の適応。心不全 GL：軽度 &gt;5.0〜&lt;5.5・中等度 5.5〜6.0・重度 &gt;6.0</td><td>UKKA・ERC：5.5 以上、中等度 6.0〜6.4、重度 6.5 以上。12誘導は UKKA が 6.0 以上（1B）、ERC が 6.5 以上</td></tr>
+            <tr><td>カルシウム</td><td>処方例：グルコン酸 Ca 10 mL を5分（カルチコールは 8.5%、10 mL で Ca 約 3.9 mEq）。カルチコールの効能に高 K 血症なし、重篤な腎不全は禁忌</td><td>UKKA：心電図変化で 10% グルコン酸 Ca 30 mL（Ca 6.8 mmol）を10分、蘇生では 10% 塩化 Ca 10 mL を5分（2C）</td></tr>
+            <tr><td>インスリン＋ブドウ糖</td><td>処方例：10% ブドウ糖 500 mL＋インスリン 10単位を60分以上（高血糖ならブドウ糖は不要）</td><td>UKKA：10単位＋ブドウ糖 25 g（重度 1B・中等度 2C）、治療前血糖 7.0 mmol/L 未満で 10% ブドウ糖 50 mL/時を5時間（2B）</td></tr>
+            <tr><td>サルブタモール・炭酸水素 Na</td><td>サルブタモールは処方例になし。炭酸水素 Na は処方例に 7% 20 mL を5分（AG 正常のアシデミアで有効）。どちらも効能に高 K 血症なし</td><td>UKKA：サルブタモール 10〜20 mg 吸入を補助に（重度 1B）。炭酸水素 Na はルーチンで使わない（2C）</td></tr>
+            <tr><td>K 吸着薬</td><td>ロケルマ：10 g×3回を2日（最長3日）→ 5 g/日（最高 15 g）、透析中は非透析日に 5 g。ビルタサ：8.4 g/日から（最高 25.2 g）。どちらも緊急治療には使わない</td><td>UKKA：SZC を重度の緊急治療に（1B）。米国の添付文書：SZC の開始量は最大48時間、SZC・パチロマー・SPS とも緊急治療に使わない</td></tr>
+            <tr><td>RAS 阻害薬・MRA</td><td>CKD診療ガイド：GFR 60 未満で重い病気の合併時は一時的な中止を考慮、K 5.5 以上で休薬や紹介を検討。心不全 GL：5.0〜5.4 で吸着薬を考慮、5.5〜6.5 で吸着薬と減量・中止を考慮、6.5 超で減量・中止</td><td>UKKA：急性の病気のあいだはどの重さでも休薬（1D）。KDIGO 2024（慢性期）：K &gt;5.5 では他の薬と食事の見直し → 利尿薬・重炭酸・吸着薬 → 最後に減量・中止</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>74歳の女性。糖尿病性腎臓病で eGFR 22、ACE 阻害薬とスピロノラクトンを飲んでいる。2日前から食事がとれず、脱力で受診した。K 7.2 mEq/L、心電図は徐脈と QRS の延長、血糖 98 mg/dL。最初の1時間と、落ち着いたあとの薬をどう組み立てるか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：心電図異常と徐脈があり K 7 以上なので、CKD診療ガイド2024 の高カリウム緊急症に当たる。処方例（推奨の強さなし）で Ca とブドウ糖＋インスリンを入れ、緊急処置に続けてロケルマも考慮する。Ca とインスリンは添付文書の効能外で、カルチコールは重篤な腎不全が禁忌に書かれていることも知っておく。GFR 60 未満で食事がとれない重い状態なので、RA 系阻害薬は一時的な中止を考える（CKD診療ガイド2024 p.78）。スピロノラクトンも K を上げる薬として減量・中止を検討する（CKD GL2023 CQ8-3 の解説）。落ち着いたら、G4 でも RA 系阻害薬を一律には中止しないことが提案されている（CKD GL2023、2C）ので、再開を考える。</li>
+          <li><b>米国</b>：英国の GL に沿えば、Ca（2C）とインスリン 10単位＋ブドウ糖 25 g（1B）、サルブタモールを補助に。血糖が 7.0 mmol/L（約 126 mg/dL）未満なので 10% ブドウ糖を 50 mL/時で5時間足す（2B）。SZC も使い、下がらなければ透析を相談する。急性の病気のあいだは RAS 阻害薬を休薬し（1D）、落ち着いたら KDIGO 2024 に沿って、減量・中止より先に食事・利尿薬・吸着薬で再開・継続を考える。</li>
+          <li><b>教えるポイント</b>：心電図が変わっていれば Ca が先、すぐにインスリンとブドウ糖を重ね、低血糖に備える。急性期は休薬し、落ち着いたら守りたい薬を続ける道を探す（3ステップの2と3）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本腎臓学会 編. CKD診療ガイド2024. 東京医学社 2024（11 薬物療法 2. 代謝性アシドーシス，高カリウム血症 p.72-74、表11-1・11-2、4. RA系阻害薬 p.78-79）.</li>
+        <li>日本腎臓学会 編. エビデンスに基づくCKD診療ガイドライン2023. 東京医学社 2023（CQ8-3 p.90、CQ11-4 p.127）.</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（p.70、p.159-160、図47、推奨表71）. 2025.</li>
+        <li>日本蘇生協議会. JRC蘇生ガイドライン2020 第2章 成人の二次救命処置（p.135）. 医学書院 2021.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ロケルマ懸濁用散分包5g・10g 2025年10月改訂（第3版）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ビルタサ懸濁用散分包8.4g 2025年12月改訂（第4版）、同 インタビューフォーム 2025年12月作成（第5版）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：カリメート散 2025年6月改訂（第3版）、ケイキサレート散 2023年12月改訂（第2版）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：カルチコール注射液8.5% 2026年4月改訂（第2版）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ヒューマリンR注100単位/mL 2025年3月改訂（第2版）、大塚糖液5%ほか 2025年1月改訂（第2版）、メイロン静注7% 2023年8月改訂（第1版）、ベネトリン吸入液0.5% 2025年8月改訂（第2版）</li>
+        <li>Alfonzo A, Harrison A, Baines R, et al. UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults. Updated July 2026.</li>
+        <li>Lott C, Karageorgos V, et al. European Resuscitation Council Guidelines 2025 Special Circumstances in Resuscitation. Resuscitation 2025;215 Suppl 1:110753.</li>
+        <li>Clase CM, Carrero JJ, Ellison DH, et al. Potassium homeostasis and management of dyskalemia in kidney diseases: conclusions from a KDIGO Controversies Conference. Kidney Int 2020;97(1):42-61.</li>
+        <li>KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314.</li>
+        <li>Jessen MK, et al. Pharmacological interventions for the acute treatment of hyperkalaemia: a systematic review and meta-analysis. Resuscitation 2025;208:110489.</li>
+        <li>米国 LOKELMA（sodium zirconium cyclosilicate）添付文書（AstraZeneca, Revised 11/2026）、VELTASSA（patiromer）添付文書（Vifor, Revised 1/2025）、sodium polystyrene sulfonate 添付文書（Marlex, Revised 1/2026）. DailyMed.</li>
+        <li>Rafique Z, et al. Can physicians detect hyperkalemia based on the electrocardiogram? Am J Emerg Med 2020;38(1):105-108.</li>
+        <li>Durfey N, et al. Severe hyperkalemia: can the electrocardiogram risk stratify for short-term adverse events? West J Emerg Med 2017;18(5):963-971.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
