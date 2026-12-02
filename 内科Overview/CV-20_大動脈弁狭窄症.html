@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大動脈弁狭窄症 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="大動脈弁狭窄症 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Aortic Stenosis</span>
+      <h1 class="lg-pagehead__ttl">大動脈弁狭窄症 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム CV-20 ・ 優先度 A ・ MKSAP：Valvular Heart Disease ・ 疾患群：循環器6</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">症状のある重症 AS は、弁を置き換えて治す。それまでは血圧と脈を保ち、利尿薬や血管拡張薬で血圧を落とさない。</h2>
+        <p class="kp1__lede">大動脈弁狭窄症の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>疑って、心エコーで重さを決める</b><span>失神・労作時の胸痛・息切れや心不全で来た高齢者では、AS を疑って心エコーで重さを決める。頸部に放散する収縮期駆出性雑音が手がかりだが、雑音の強さで重さを決めてはいけない。拍出が落ちると雑音は小さくなるからだ（日本の弁膜症 GL 2020）。日本は弁口面積 1.0 cm² 未満を重症とし、Vmax 4.0 m/秒以上か平均圧較差 40 mmHg 以上なら高圧較差の重症とする。米国は Vmax か平均圧較差で決め、弁口面積を必須にしない。重症 AS の人の失神は、構造的心肺疾患による失神を疑う（日本 I/C、欧州 I/C）。</span></li>
+        <li><span class="kp1__no">2</span><b>血圧と脈を保ち、前負荷を落としすぎない</b><span>血圧が下がりかけた AS では、前負荷と洞調律を守ることを優先する。狭い弁で拍出を増やせないので、血管拡張・脱水・頻脈のどれでも血圧と冠動脈の血流が落ちやすい。日本の心不全 GL 2025 は、AS では利尿薬や血管拡張薬のあとに急速にショックになることがあるとして、慎重な観察を求める。救急外来での薬の使い方を決めた推奨は、日米欧とも GL にない。症状のある重症 AS に運動負荷をしてはいけない（日本 禁忌、米国 3: Harm）。</span></li>
+        <li><span class="kp1__no">3</span><b>症状が出たら弁置換、方法は弁膜症チームで</b><span>症状のある重症 AS には、弁置換を勧める（日本 I/B、米国 1/A）。日本は、80歳以上は TAVI、75歳未満は SAVR を「おおまかな目安」とし、推奨クラスは付けていない。米国は 65歳未満は SAVR、65〜80歳は共同の意思決定、80歳超は経大腿 TAVI とする（どれも 1/A）。欧州 ESC 2025 は、70歳以上で三尖弁の AS なら、解剖が合えば TAVI を勧める（I/A）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>圧較差が低くても軽いと決めない</b>：弁口面積が 1.0 cm² 未満なのに Vmax も圧較差も低ければ、低流量低圧較差 AS を考える。LVEF 50% 未満なら低用量のドブタミン負荷心エコーで見分ける（日本 IIa/B、米国 2a/B-NR）。負荷で弁口面積が 1.0 を超えず、Vmax 4.0 以上か平均圧較差 30〜40 mmHg 以上になれば真の重症と分かる（日本）。LVEF が保たれていれば CT の石灰化スコアを使う。</li>
+          <li><b>硝酸薬と利尿薬で血圧を落とさない</b>：肺水腫でも、硝酸薬や利尿薬は少量から入れ、血圧が下がればすぐ止める。日本の硝酸薬の電子添文には AS の記載がなく、禁忌でもない。一方、ペルジピン注（ニカルジピン）は急性心不全の効能で高度な大動脈弁狭窄を禁忌とし、ほかの効能でも AS の患者に注意を求めている。後ろ向きの観察研究（Claveau 2015、195件）では、処置が必要になった低血圧は AS があってもなくても変わらなかった（26.2% 対 23.1%）。ただ、収縮期 90 mmHg 未満が30分以上続いた割合は重症 AS で 29.2%、AS なしで 13.8% と多めだった（有意差なし）。</li>
+          <li><b>薬で落ち着いても弁の治療を遅らせない</b>：心不全の薬で一時よくなっても、弁の治療は遅らせない（ESC 2025）。経皮的大動脈弁バルーン形成術（BAV）は、全身状態や血行動態が悪く TAVI や SAVR の危険が高いときの橋渡しにとどめる（日本の心不全 GL IIb/C-EO、米国は重篤な状態の人で 2b/C-EO）。日本の構造的心疾患カテーテル治療 GL 2021 は、弁置換ができるのに代わりに BAV を行うことを III（Harm）としている。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>症状のある重症の大動脈弁狭窄症は、弁を置き換えて治します。救急外来では、そこにつなぐまで血圧と脈を保つことが仕事になります。
+
+一つ目に、疑って、心エコーで重さを決めます。失神、労作時の胸痛、息切れや心不全で来た高齢の方では、首に響く収縮期の雑音を探します。ただ、雑音の大きさで重さを決めてはいけません。拍出が落ちると、雑音はかえって小さくなるからです。日本の弁膜症ガイドラインは、弁口面積が1平方センチ未満を重症とし、最大血流速度が毎秒4メートル以上か平均圧較差が40ミリ以上なら高圧較差の重症とします。弁口面積が小さいのに速度も圧較差も低ければ、低流量低圧較差を考えます。左室の動きが悪ければドブタミン負荷で、保たれていればCTの石灰化で見分けます。重症の方が失神したら、まず心臓の病気による失神を疑います。反射性の失神と決めて帰さないことが大切です。
+
+二つ目に、血圧と脈を保ち、前負荷を落としすぎないようにします。狭い弁では拍出を増やせません。血管が開いても、脱水でも、頻脈でも血圧が下がり、冠動脈の血流が減ります。日本の心不全ガイドラインは、利尿薬や血管拡張薬のあとに急速にショックになることがあると注意しています。硝酸薬の添付文書には大動脈弁狭窄症の記載がないので、禁忌ではありません。使うなら少量からで、血圧が下がればすぐ止めます。周術期の記載ですが、日本のガイドラインは、心房細動で血圧が下がればすぐ電気的除細動を行うとしています。
+
+三つ目に、症状が出たら弁置換で、方法は弁膜症チームで決めます。日本は、80歳以上はTAVI、75歳未満は外科の弁置換を、おおまかな目安にしています。推奨クラスは付いていません。米国は、65歳未満は外科、80歳を超えればカテーテルで、その間は話し合って決めます。欧州は2025年に、三尖弁の方でTAVIを勧める年齢を70歳以上に下げました。心不全の薬で一時よくなっても、弁の治療は遅らせません。バルーンで弁を広げる治療は、橋渡しにとどめます。
+
+日米で大きく違うのは、症状のない重症の扱いです。日本は、左室の動きが落ちたときと、運動負荷で症状が出たときには、症状がなくても手術を勧めます。超重症で手術のリスクが低ければ、手術が妥当としています。米国も、超重症や BNP の高い方で弁置換を妥当とし、その場合は外科を勧めます。欧州は2025年に、リスクが低ければ早めの治療を考慮すべきとしました。
+
+まとめると、大動脈弁狭窄症では、救急で血圧と脈を保ちながら、早く弁膜症チームにつなぎます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>AS では、狭い弁のせいで1回拍出量を増やせず、左室は厚く硬くなって前負荷と心房の収縮に頼るようになる。そのため症状が出ると予後が悪く、血管拡張・脱水・頻脈のどれでも血圧が落ちる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>症状のある重症 AS は弁置換へ。救急では血圧と脈を保ってつなぐ</b><span>共通の入口で不安定な人と低流量低圧較差を分けたあと、左は日本の弁膜症 GL 2020 と心不全 GL 2025、右は ACC/AHA 2020 と ESC 2025 を流れにしたもの。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">失神・労作時の胸痛・息切れや心不全で来た</span><span class="fc__sub">収縮期駆出性雑音を探す。雑音の強さで重さを決めない。重症 AS の失神は構造的心肺疾患による失神を疑う（日本 I/C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>血行動態が不安定？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">血圧と脈を保ち、弁膜症チームへ</span><span class="fc__sub">利尿薬・血管拡張薬のあと急速にショックになりうる（心不全 GL 2025）。BAV が橋渡し（日本：TAVI・SAVR の危険が高いとき IIb/C-EO、米国：重篤な状態の人で 2b/C-EO）</span></div></div></div><div class="fc__arrow"><span>いいえ、または落ち着いたら</span></div><div class="fc__box"><span class="fc__t">心エコーで重さを決める</span><span class="fc__sub">日本は弁口面積 1.0 cm² 未満で重症、Vmax 4.0 m/秒以上か平均圧較差 40 mmHg 以上なら高圧較差の重症</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>弁口面積は小さいのに、Vmax も圧較差も低い？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">低流量低圧較差を見分ける</span><span class="fc__sub">LVEF 50% 未満はドブタミン負荷心エコー、保たれていれば CT 石灰化スコア</span></div></div></div><div class="fc__arrow"><span>いいえ、または真の重症</span></div><div class="fc__box"><span class="fc__t">重症 AS</span><span class="fc__sub">症状と LVEF で、弁置換の時期と方法を決める</span></div><div class="fc__fork"><span>弁置換の決め方<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（弁膜症 GL 2020・心不全 GL 2025）</p><div class="fc__qrow"><div class="fc__q"><span>症状がなく、LVEF も 50% 以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">条件により手術</span><span class="fc__sub">運動負荷で症状が出れば勧める（I/C）。血圧低下 IIa/C、超重症で低リスク IIa/B、肺高血圧で低リスク IIa/C は妥当。急速進行は考慮してもよい（IIb/C）。BNP はクラス・境目なし</span></div></div></div><div class="fc__arrow"><span>いいえ（症状か LVEF 低下がある）</span></div><div class="fc__box"><span class="fc__t">手術介入を行う</span><span class="fc__sub">症状あり I/B、LVEF 50% 未満 I/C。予測予後 1年未満や手術禁忌は除く</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>年齢の目安は？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>80歳以上</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">TAVI を優先して考える</span><span class="fc__sub">添付文書の条件は製品で違う（Navitor は手術できない人に限る）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>75歳未満</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">SAVR を優先して考える</span><span class="fc__sub">75〜79歳の決まりは日本の GL なし。弁膜症チームで決める</span></div></div></div></div></div><p class="fc__foot">年齢の目安は「おおまかな目安」で、推奨クラスは付いていない。症状のない人の手術を決めるときも、TAVI を含めて弁膜症チームで術式を決める。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（ACC/AHA 2020）・欧州（ESC 2025）</p><div class="fc__qrow"><div class="fc__q"><span>症状がなく、LVEF も 50% 以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">条件があれば弁置換</span><span class="fc__sub">超重症で低リスク 2a/B-R、BNP 正常の3倍超 2a/B-NR、運動で血圧 10 mmHg 以上低下 2a/B-NR。この場合は TAVI より SAVR（1/B-NR）。ESC 2025 は低リスクなら早期介入を考慮すべき（IIa/A）</span></div></div></div><div class="fc__arrow"><span>いいえ（症状か LVEF 低下がある）</span></div><div class="fc__box"><span class="fc__t">弁置換を勧める</span><span class="fc__sub">D1 1/A、D2・D3・C2 1/B-NR。予測生存 12か月未満なら緩和ケア（1/C-EO）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>年齢は？（米国）</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>80歳超・余命10年未満</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">経大腿 TAVI（1/A）</span><span class="fc__sub">65〜80歳は共同の意思決定で SAVR か経大腿 TAVI（1/A）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>65歳未満・余命20年超</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">SAVR（1/A）</span><span class="fc__sub">ESC 2025 は 70歳以上・三尖弁で解剖が合えば TAVI（I/A）、70歳未満で低リスクなら SAVR（I/B）</span></div></div></div></div></div><p class="fc__foot">ACC/AHA の弁膜症 GL は 2020 年版がいまも最新。ESC 2021 は TAVI の年齢を 75歳としていた。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>重さの数字</b>：重さは心エコーの Vmax・平均圧較差・弁口面積で決め、最も頼れるのは平均圧較差とされる（ESC 2025）。日本の弁膜症 GL 2020 は、Vmax 2.5 m/秒以下を大動脈弁硬化とし、軽症 2.6〜2.9、中等症 3.0〜3.9、重症 4.0 以上、超重症 5.0 以上とする。平均圧較差は重症 40 以上・超重症 60 以上、弁口面積は重症 1.0 未満・超重症 0.6 未満で、弁口面積係数 0.6 cm²/m² 未満も重症に入る。米国の軽度は Vmax 2.0 から始まる。</li>
+          <li><b>低流量低圧較差 AS</b>：弁口面積と圧較差が食い違うときは、LVEF と1回拍出量係数（SVi）で型を分ける。LVEF 50% 未満の型はドブタミン負荷で見分け、弁口面積が 1.0 を超えれば偽性重症になる（日本）。LVEF 50% 以上で SVi 35 mL/m² 未満の型は、日本では「奇異性低流量重症 AS」と呼び、CT の石灰化・左室肥大・平均圧較差 30〜40・弁口面積 0.8 未満などから総合して決める。米国はこの型で、血圧を整えてから測り直すことを勧める（1/B-NR）。流量が正常で圧較差だけ低い型に、日本の GL は名前を付けず、重症でない可能性が高いとしている。</li>
+          <li><b>症状と予後</b>：症状が出たら、症状が軽くても弁置換の相談に進む。日本の GL は、症状が出てからの平均余命を2〜3年とし、狭心痛のあと 45か月、失神のあと 27か月、心不全のあと 11か月という報告を挙げる。症状のない重症 AS の突然死は年 1% 程度とされる。患者は無意識に動くのを控えて「症状なし」と答えることがあるので、階段を2階まで上ったときに息が切れるかのように具体的に聞く（日本）。</li>
+          <li><b>救急での薬</b>：血圧を保つ薬を選び、血圧を下げる薬は少量から使う。周術期の記載だが、日本の弁膜症 GL 2020 は、昇圧にフェニレフリンかノルアドレナリンを使えるとし、高血圧にはニトログリセリンのような前負荷を下げる薬より動脈拡張薬を優先する。心房細動や上室頻拍で血圧が下がれば、すぐ電気的除細動を行う。重症 AS・LVEF 低下の心不全にニトロプルシドを使った研究（Khot 2003、25例）は、ICU で侵襲的な血行動態モニターのもとで、低血圧の人を除いて行われた。</li>
+          <li><b>症状のない重症 AS</b>：症状がなくても、LVEF 50% 未満なら弁置換を勧める（日本 I/C、米国 1/B-NR）。そのほかの条件は日米で強さが違う（日米の表）。日本は BNP 上昇を「考慮してもよい」とするだけで、推奨クラスも境目の値もない。ESC 2025 は、手術リスクが低ければ経過観察の代わりに早期の介入を考慮すべきとした（IIa/A、新しい推奨）。</li>
+          <li><b>TAVI と SAVR の選び方</b>：年齢だけで決めず、弁の耐久性・手術リスク・解剖・フレイルをふまえて弁膜症チームで決める（弁膜症 GL 2020）。心不全 GL 2025 も、患者背景・解剖・希望を加えてハートチームで決めるとする（I/C-EO）。日本の添付文書は、SAPIEN 3 と Evolut では手術リスクの条件を置かず、慢性透析の人は外科手術ができない場合に限る。Navitor は外科手術ができない人に限り、透析の人には使えない。SAPIEN 3 Ultra RESILIA には「症候性」の条件がなく、症状のない重症 AS にも使える。ただ THT 協議会は、心機能の落ちていない症状のない人の治療は超重症などを除いて日本の GL にないとし、より慎重に判断するよう求めている。米国は、症状がなく運動負荷の異常・超重症・BNP 高値で弁置換をするなら、TAVI より SAVR を勧める（1/B-NR）。自己拡張型の TAVI はペースメーカが必要になる伝導障害が多く、低リスクの試験では 30日で 17.4%（SAVR 6.1%）だった（Evolut Low Risk）。</li>
+          <li><b>非心臓手術の前</b>：症状のある重症 AS では、待てる手術なら先に弁の治療を考える。日本の弁膜症 GL 2020 は SAVR か TAVI を先に行うべきとする（推奨クラスなし）が、非心臓手術 GL 2022 は周術期の推奨を画一的に決めるのは難しいとし、多職種で個別に決める。症状のない重症 AS は、血行動態のモニターのもとで手術することを考慮する（日本 IIa/B）。米国 2024 周術期 GL は、待機手術の前に弁の治療が必要かを評価するとした（1/C-LD）。日本の非心臓手術 GL は、脊髄くも膜下麻酔で重い低血圧が起きた例を挙げて注意を促している。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>弁膜症 GL 2020（いまも最新）、心不全 GL 2025、非心臓手術 GL 2022、不整脈の診断とリスク評価 GL 2022、構造的心疾患カテーテル治療 GL 2021</td><td>ACC/AHA 2020（いまも最新）、ESC/EACTS 2025、AHA/ACC 周術期 GL 2024（2026 年に再承認、中身は同じ）</td></tr>
+            <tr><td>重症の定義</td><td>弁口面積 1.0 未満（係数 0.6 未満）で重症、Vmax 4.0 以上か平均圧較差 40 以上なら高圧較差。超重症は 5.0 以上・60 以上・0.6 未満のどれか。軽症は Vmax 2.6 から</td><td>ACC/AHA：Vmax 4 以上か平均圧較差 40 以上。弁口面積は必須でない。超重症は 5 以上か 60 以上。ESC：超重症は Vmax 5.0 超か 60 以上</td></tr>
+            <tr><td>低流量低圧較差</td><td>ドブタミン負荷 IIa/B。弁口面積 1.0 を超えず Vmax 4.0 以上か平均圧較差 30〜40 以上で真の重症。CT 石灰化は男性 2,000・女性 1,200 AU 以上</td><td>ACC/AHA：ドブタミン負荷 2a/B-NR、弁口面積 1.0 未満のまま Vmax 4 以上で真の重症。CT 石灰化 2a/B-NR、男性 2,000・女性 1,300 AU。ESC：女性 1,200 超</td></tr>
+            <tr><td>症状のない重症 AS</td><td>LVEF 50% 未満 I/C、運動で症状 I/C、運動で血圧低下 IIa/C、超重症で低リスク IIa/B、肺高血圧（収縮期肺動脈圧 60 以上）で低リスク IIa/C、急速進行 IIb/C。BNP はクラス・境目なし</td><td>ACC/AHA：LVEF 50% 未満 1/B-NR、超重症で低リスク 2a/B-R、BNP 正常の3倍超 2a/B-NR、運動で血圧 10 以上低下 2a/B-NR。ESC 2025：低リスクなら早期介入 IIa/A</td></tr>
+            <tr><td>TAVI と SAVR</td><td>80歳以上 TAVI・75歳未満 SAVR は推奨クラスのない目安。75〜79歳の決まりは日本の GL なし。添付文書：SAPIEN 3・Evolut は手術リスクの条件なし（透析は手術できない場合に限る）、Navitor は手術できない人に限り透析を除く</td><td>ACC/AHA：65歳未満 SAVR、65〜80歳 共同の意思決定、80歳超 経大腿 TAVI（1/A）。ESC 2025：70歳以上・三尖弁で解剖が合えば TAVI（I/A）、70歳未満で低リスクなら SAVR（I/B）</td></tr>
+            <tr><td>救急での薬</td><td>弁膜症 GL の AS 章には記載なし。心不全 GL：利尿薬・血管拡張薬のあと急速にショックになりうる。周術期は動脈拡張薬を優先し、心房細動で血圧が下がれば電気的除細動。硝酸薬の電子添文に AS の記載なし、ニカルジピン注は急性心不全で高度 AS が禁忌、ほかの効能でも注意</td><td>ACC/AHA・ESC とも、AS の急性期の血管拡張薬に推奨も禁忌もない。周術期は低血圧と頻脈を避け洞調律を保つ（ACC/AHA の解説）。BAV は橋渡し（米国 2b/C-EO、欧州 IIb/C）</td></tr>
+            <tr><td>非心臓手術の前</td><td>症状なし：モニターのもとで手術 IIa/B、予防的な弁置換をしない提案（GRADE 2D）。症状あり：弁膜症 GL は先に弁置換、非心臓手術 GL は個別に</td><td>米国 2024：待機手術の前に弁の治療が必要かを評価（1/C-LD）。症状がなく1年以内の心エコーで左室収縮能が正常なら、低リスク手術はそのまま（2a/C-LD）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>81歳の男性。数日前から階段で息が切れ、今朝トイレで失神して救急搬送された。血圧 96/58 mmHg、心房細動で心拍 118/分、胸部X線で肺うっ血がある。胸骨右縁に収縮期駆出性雑音を聴く。心エコーは LVEF 30%、弁口面積 0.8 cm²、Vmax 3.3 m/秒、平均圧較差 26 mmHg だった。救急外来で何に気をつけ、重さと治療をどう決めるか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：まず血圧を落とさないことを優先する。心不全 GL 2025 は、AS では利尿薬や血管拡張薬のあとに急速にショックになることがあるとするので、少量から入れて血圧を見ながら進める。心房細動で血圧が下がっていれば電気的除細動を考える（弁膜症 GL 2020 の周術期の記載）。重さは、LVEF 50% 未満の低流量低圧較差 AS なので、ドブタミン負荷心エコーで見分ける（IIa/B）。弁口面積が 1.0 を超えず、Vmax 4.0 以上か平均圧較差 30〜40 mmHg 以上になれば真の重症と分かる。真の重症で症状があれば手術介入を行う（I/B）。81歳なので目安では TAVI だが、推奨クラスのない目安なので、最後は弁膜症チームで決める。全身状態や血行動態が悪く TAVI の危険が高ければ、BAV を橋渡しとして考慮してもよい（心不全 GL IIb/C-EO）。</li>
+          <li><b>米国</b>：Stage D2 にあたるので、低用量のドブタミン負荷で重さを決める（2a/B-NR）。弁口面積 1.0 未満のまま Vmax 4 m/秒以上なら真の重症で、弁置換を勧める（1/B-NR）。80歳超なので、解剖が合えば経大腿 TAVI を勧める（1/A）。急性期の血管拡張薬に推奨はなく、ニトロプルシドの研究は低血圧の人を除いていたので当てはめにくい。BAV は橋渡しとして考慮してよい（2b/C-EO）。</li>
+          <li><b>教えるポイント</b>：圧較差が低くても、LVEF が低ければ重症かもしれない。救急では血圧と脈を保ち、そのあいだに弁膜症チームへつなぐ（3ステップの1〜3）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本循環器学会／日本胸部外科学会／日本血管外科学会／日本心臓血管外科学会. 2020年改訂版 弁膜症治療のガイドライン（2020年10月更新。p.61-72、p.107-108、表30〜33）. 2020.</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（p.39、p.86-87、p.99）. 2025.</li>
+        <li>日本循環器学会ほか. 2022年改訂版 非心臓手術における合併心疾患の評価と管理に関するガイドライン（p.22、p.61-63、p.85）. 2022.</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2022年改訂版 不整脈の診断とリスク評価に関するガイドライン（表36、p.70）. 2022.</li>
+        <li>日本循環器学会ほか. 2021年改訂版 先天性心疾患，心臓大血管の構造的疾患（structural heart disease）に対するカテーテル治療のガイドライン（表70、p.82）. 2021.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ペルジピン注射液 2026年10月改訂（第3版）、ニトロペン舌下錠 2023年8月改訂（第1版）、ミオコールスプレー 2025年10月改訂（第3版）、ミリスロール注 2023年11月改訂（第2版）、ニトロール注 2023年3月改訂（第1版）</li>
+        <li>PMDA 医療機器 添付文書：エドワーズ サピエン3 Ultra RESILIA 2026年7月改訂（第4版）、Evolut FX+ システム 2026年6月改訂（第3版）、Navitor 2026年6月改訂（第5版）、エドワーズ サピエン3（経大腿／経鎖骨下・腋窩）2024年2月改訂（第9版）、Evolut PRO+ システム 2025年10月改訂（第9版）</li>
+        <li>経カテーテル的心臓弁治療関連学会協議会（THT 協議会）. 無症候性の重症AS患者に対するエドワーズSAPIEN 3 弁におけるTAVR 適応追加に関するステートメント. 2025年12月23日（2026年6月17日改訂）.</li>
+        <li>Otto CM, Nishimura RA, Bonow RO, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation 2021;143(5):e72-e227.</li>
+        <li>Praz F, Borger MA, Lanz J, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J 2025;46(44):4635-4736.</li>
+        <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. Circulation 2024;150:e351-e442（2026年に再承認）.</li>
+        <li>Brignole M, Moya A, de Lange FJ, et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J 2018;39(21):1883-1948.</li>
+        <li>Claveau D, Piha-Gossack A, Friedland SN, et al. Complications associated with nitrate use in patients presenting with acute pulmonary edema and concomitant moderate or severe aortic stenosis. Ann Emerg Med 2015;66(4):355-362.</li>
+        <li>Khot UN, Novaro GM, Popović ZB, et al. Nitroprusside in critically ill patients with left ventricular dysfunction and aortic stenosis. N Engl J Med 2003;348(18):1756-63.</li>
+        <li>Popma JJ, Deeb GM, Yakubov SJ, et al. Transcatheter aortic-valve replacement with a self-expanding valve in low-risk patients. N Engl J Med 2019;380(18):1706-15.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

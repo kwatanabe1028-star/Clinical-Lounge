@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.18.0",
-  "updated": "2026-12-01",
-  "changelogNote": "2026-12-01 腎・電解質デスクに低カリウム血症 Overview を追加",
+  "version": "1.19.0",
+  "updated": "2026-12-02",
+  "changelogNote": "2026-12-02 循環器デスクに大動脈弁狭窄症 Overview を追加",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -24,7 +24,10 @@ window.PORTAL_MANIFEST = {
         "WPW",
         "徐脈",
         "房室ブロック",
-        "ペースメーカ"
+        "ペースメーカ",
+        "弁膜症",
+        "大動脈弁狭窄症",
+        "TAVI"
       ],
       "tools": [
         {
@@ -217,6 +220,47 @@ window.PORTAL_MANIFEST = {
             "プロタノール",
             "HV間隔",
             "失神"
+          ]
+        },
+        {
+          "href": "../内科Overview/CV-20_大動脈弁狭窄症.html",
+          "title": "大動脈弁狭窄症 Overview（TAVI を含む。日本 弁膜症GL 2020・米国 ACC/AHA 2020・欧州 ESC 2025 併記）",
+          "desc": "失神・胸痛・心不全で来た人で AS を疑う場面から、重症度の数字、低流量低圧較差 AS の見分け方、救急で血圧と脈を保つ理由、TAVI か SAVR かの分かれ目までを、日米欧を並べた図と表にまとめた。3分で話す原稿と考えてみる問い1つ",
+          "keywords": [
+            "大動脈弁狭窄症",
+            "大動脈弁狭窄",
+            "AS",
+            "aortic stenosis",
+            "弁膜症",
+            "TAVI",
+            "TAVR",
+            "経カテーテル大動脈弁置換術",
+            "SAVR",
+            "大動脈弁置換術",
+            "AVR",
+            "BAV",
+            "バルーン大動脈弁形成術",
+            "PTAV",
+            "低流量低圧較差",
+            "LFLG",
+            "奇異性低流量",
+            "ドブタミン負荷心エコー",
+            "石灰化スコア",
+            "弁口面積",
+            "平均圧較差",
+            "最大血流速度",
+            "駆出性雑音",
+            "失神",
+            "ハートチーム",
+            "弁膜症チーム",
+            "サピエン",
+            "SAPIEN",
+            "Evolut",
+            "Navitor",
+            "硝酸薬",
+            "ニトログリセリン",
+            "ニカルジピン",
+            "非心臓手術"
           ]
         }
       ]
@@ -729,9 +773,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.14.0",
-  "updated": "2026-12-01",
+  "version": "1.15.0",
+  "updated": "2026-12-02",
   "news": [
+    {
+      "date": "2026-12-02",
+      "category": "新ツール",
+      "title": "大動脈弁狭窄症 Overview を公開しました",
+      "body": "循環器デスクに、内科の学習項目の短い形（Overview）を初めて入れました。救急の目線で、失神・胸痛・心不全で来た人で AS を疑う場面、重症度の数字、低流量低圧較差 AS、血管拡張薬や脱水・頻脈で血圧が落ちる理由、TAVI か SAVR かの分かれ目をまとめています。日本の弁膜症治療のガイドライン2020（いまも最新）を骨格にし、米国 ACC/AHA 2020 と欧州 ESC 2025 を並べました。日本の TAVI と SAVR の年齢（80歳以上・75歳未満）は推奨クラスのない目安であること、硝酸薬の電子添文に AS の記載はないことも書いています。",
+      "href": "../内科Overview/CV-20_大動脈弁狭窄症.html"
+    },
     {
       "date": "2026-12-01",
       "category": "新ツール",
