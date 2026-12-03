@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.19.0",
-  "updated": "2026-12-02",
-  "changelogNote": "2026-12-02 循環器デスクに大動脈弁狭窄症 Overview を追加",
+  "version": "1.20.0",
+  "updated": "2026-12-03",
+  "changelogNote": "2026-12-03 感染症デスクを追加し、蜂窩織炎・丹毒 Overview を公開",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -409,6 +409,57 @@ window.PORTAL_MANIFEST = {
       ]
     },
     {
+      "id": "desk-infectious",
+      "roleLabel": "Clinical desk",
+      "nameEn": "Infectious Disease",
+      "name": "感染症",
+      "lede": "感染症の要点を、図と日米のガイドラインの並びで学ぶ。",
+      "keywords": [
+        "感染症",
+        "抗菌薬",
+        "抗生物質",
+        "細菌感染症"
+      ],
+      "tools": [
+        {
+          "href": "../内科Overview/ID-04_蜂窩織炎・丹毒.html",
+          "title": "蜂窩織炎・丹毒 Overview（日本 手引き 第四版・MRSA 診療GL 2024・敗血症GL 2024・電子添文／米国 IDSA 2014 併記）",
+          "desc": "偽性蜂窩織炎と壊死性軟部組織感染症を先に分ける図、内服・点滴の日本の承認用量と効能（皮膚の効能がない注射薬）、MRSA を狙う場面、外来か入院か、期間と赤みの印を日本と米国で並べた表、3分で話す原稿と考えてみる問い1つ",
+          "keywords": [
+            "蜂窩織炎",
+            "蜂巣炎",
+            "丹毒",
+            "cellulitis",
+            "erysipelas",
+            "皮膚軟部組織感染症",
+            "SSTI",
+            "偽性蜂窩織炎",
+            "pseudocellulitis",
+            "うっ滞性皮膚炎",
+            "壊死性筋膜炎",
+            "壊死性軟部組織感染症",
+            "NSTI",
+            "LRINEC",
+            "劇症型溶血性レンサ球菌感染症",
+            "STSS",
+            "溶連菌",
+            "MRSA",
+            "セファレキシン",
+            "ケフレックス",
+            "セファゾリン",
+            "セファメジン",
+            "クリンダマイシン",
+            "ダラシン",
+            "ST合剤",
+            "バクタ",
+            "マーキング",
+            "IDSA",
+            "ALT-70"
+          ]
+        }
+      ]
+    },
+    {
       "id": "desk-prevention",
       "roleLabel": "Clinical desk",
       "nameEn": "Preventive Care",
@@ -773,9 +824,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.15.0",
-  "updated": "2026-12-02",
+  "version": "1.16.0",
+  "updated": "2026-12-03",
   "news": [
+    {
+      "date": "2026-12-03",
+      "category": "新ツール",
+      "title": "感染症デスクを開き、蜂窩織炎・丹毒 Overview を公開しました",
+      "body": "感染症デスクの1本目です。救急の目線で、赤い脚を診たら偽性蜂窩織炎（うっ滞性皮膚炎・痛風・深部静脈血栓症など）と壊死性軟部組織感染症を先に分け、膿のない蜂窩織炎はレンサ球菌を狙って短く治す流れをまとめました。痛みが見た目に合わないときや LRINEC が低いときの考え方、MRSA を狙う場面、外来か入院か、期間と赤みの範囲に印をつけること（英国 NICE）を載せています。蜂窩織炎そのものの日本の GL はないので、日本の欄は抗微生物薬適正使用の手引き 第四版・MRSA 感染症の診療ガイドライン2024・日本版敗血症診療ガイドライン2024・電子添文で書き、米国 IDSA 2014 と並べました。セフトリアキソンとクリンダマイシン注は日本では皮膚感染症の効能がない（敗血症の効能はある）ことも明記しています。",
+      "href": "../内科Overview/ID-04_蜂窩織炎・丹毒.html"
+    },
     {
       "date": "2026-12-02",
       "category": "新ツール",
