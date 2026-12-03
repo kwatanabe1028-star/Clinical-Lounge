@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高齢者の「なんとなく元気がない」・ADL 低下 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="精神・老年医療（評価）" data-lg-page="高齢者の「なんとなく元気がない」・ADL 低下 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Nonspecific Decline in Older Adults</span>
+      <h1 class="lg-pagehead__ttl">高齢者の「なんとなく元気がない」・ADL 低下 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム SX-03 ・ 優先度 A ・ MKSAP：日本追加（骨組みに Geriatric Medicine を使用） ・ 疾患群：—</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">「なんとなく元気がない」高齢者では、急性の病気と薬の害を先に探し、せん妄を 4AT で確かめる。</h2>
+        <p class="kp1__lede">高齢者の「なんとなく元気がない」・ADL 低下の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>裏の急性疾患と薬の害を先に探す</b><span>年のせいと決める前に、感染症・急性冠症候群・電解質異常・薬の害を探す。スイス・バーゼルの研究（Karakoumis 2015）では、非特異的な訴えで救急に来た 1,210人の 58.7% に急性の病気があり、30日死亡は 6.4% だった。日本の ACS GL 2018 年改訂版は、症状の性状だけで ACS を除外しないとし、高齢者では全身倦怠感・食欲不振・失神・意識レベルの低下が唯一の症状のこともあるとする。日本の敗血症 GL 2024 は、意識障害（特に高齢者）や原因のわからない低体温を、敗血症を疑うきっかけに挙げる。厚労省の高齢者の医薬品適正使用の指針 総論編は、新しい症状が出たらまず薬剤が原因ではないかと疑うとする。Na・Ca・血糖も測る（低 Na は NE-03 で扱う）。</span></li>
+        <li><span class="kp1__no">2</span><b>せん妄は 4AT で探し、静かな低活動型を見落とさない</b><span>4AT が 4点以上ならせん妄を疑い、原因を探す。4AT の項目は覚醒度、AMT4（年齢・生年月日・場所・今年）、注意（12月から月を逆に言う）、急な変化と変動の4つだ。約2分で終わり、特別な訓練は要らない。4点以上はせん妄の可能性を示すが、診断ではない。メタ解析（Tieges 2021）の感度と特異度はどちらも 0.88 だった。英国 SIGN 157 は救急と急性期病院で 4AT を使うよう勧める（strong）。GED 2.0 の表（救急・病棟）では感度 89.7%・特異度 64.9% で、メタ解析より特異度が低い。米国の救急の研究（Han 2009、せん妄 25人）では、救急医がせん妄の 76.0%（19人）を見逃し、せん妄の 92.0% は低活動型だった。救急外来でのせん妄の見つけ方を書いた日本の GL は、確かめた日本の資料にない（せん妄の臨床指針は書籍だけで本文を確かめていない）。日本では ICU 向けの J-PAD 2014 が CAM-ICU と ICDSC を挙げ、4AT の日本語版は入院患者で検証されている（Hasegawa 2022）。</span></li>
+        <li><span class="kp1__no">3</span><b>転倒は、転んだ理由とけがを両方診る</b><span>転んだ理由を失神・起立性低血圧・薬から探し、抗凝固薬を飲んでいれば頭部 CT を判定ルールで省かない。World Falls GL 2022 は、転倒で受診した人に状況、過去の転倒、一過性の意識消失やめまいを聞くとし（E）、原因のわからない転倒は失神と同じように調べる（1A）。高リスクの人の多因子評価では、臥位と立位の血圧と 12誘導心電図をとる（1B）。米国 ACEP 2023 は、抗凝固薬かアスピリン以外の抗血小板薬を飲む人では、判定ルールで CT を省かないとする（Level C）。英国 NICE NG232 は、抗凝固薬かアスピリン単剤以外の抗血小板薬を飲む人には、他に CT の適応がなくても受傷 8時間以内の CT を考慮し、8時間を過ぎて来た人には1時間以内の CT を考慮するとする。65歳以上で受傷後に意識消失か健忘があれば、抗凝固薬に関係なく 8時間以内（8時間を過ぎて来たら1時間以内）に CT を撮るとする。日本の頭部外傷治療・管理のガイドライン 第4版は書籍だけで本文を確かめられず、この点は確かめた日本の資料にない。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>低活動型せん妄を、うつや認知症、「疲れているだけ」と取り違えない</b>：ぼんやりして静かな人ほど、せん妄を道具で確かめる。Han 2009 では低活動型の 78.3% が救急で見逃された。NICE CG103 は低活動型に注意するよう求め、せん妄か認知症か迷えばせん妄から扱うとする。日本の J-PAD 2014 も、ツールを使わなければ ICU でせん妄の期間の約 75% が見逃され、特に低活動型に多いとする。</li>
+          <li><b>眠れない・落ち着かない高齢者に、ベンゾジアゼピンや抗ヒスタミン薬を始めない</b>：眠れない・落ち着かないという理由では、救急で新しく出さない。どちらもせん妄と転倒を増やすからだ。けいれん発作、アルコール離脱、処置の前後の麻酔は別で、Beers 2023 もこれらではベンゾジアゼピンを使ってよい場合があるとする（重いアレルギー反応へのジフェンヒドラミンも同じ）。STOPP-J 2015 はベンゾジアゼピンを可能な限り控え、長時間作用型とトリアゾラムは使用するべきでないとし、使うなら最低必要量をできるだけ短期間とする（質 高・推奨度 強）。第一世代 H1 受容体拮抗薬も可能な限り控える（中・強）。STOPP-J の対象は 75歳以上と、75歳未満でもフレイル〜要介護の人で、慢性期、特に1か月以上の長期投与を基本とするが、短期の投与でも有害事象の危険は高まるので十分に注意するとしている。米国 Beers 2023 もベンゾジアゼピン・Z-drug・第一世代抗ヒスタミン薬を避けるとする（Moderate/Strong）。日本の電子添文は、ヒドロキシジン注（アタラックス-P）を高齢者で減量するなど注意し、ジアゼパム注（ホリゾン）を少量から始めるとする。ブチルスコポラミン注（ブスコパン）は、前立腺肥大による排尿障害や閉塞隅角緑内障などで禁忌だ。慢性不眠の第一選択は認知行動療法だ。薬が要るときの代わりとして、Beers の代わりの薬の論文（AGS 2025）はラメルテオンとオレキシン受容体拮抗薬を挙げる。ただし完全に安全な薬ではなく、短期に使うものとしている。日本の電子添文では、スボレキサントは高齢者に 1日1回 15 mg、レンボレキサントは 1日1回 5 mg（10 mg まで）、ラメルテオンは 1回 8 mg（効能は不眠症における入眠困難の改善）とする。</li>
+          <li><b>せん妄に抗精神病薬を「いつもの対応」として使わない</b>：まず原因を治し、非薬物の対応で落ち着かせる。STOPP-J 2015 は、認知症の人では定型抗精神病薬をできるだけ控え、非定型抗精神病薬は必要最小限にとどめるとする（質 中・推奨度 強）。日本の電子添文の効能に、ハロペリドール・クエチアピン・リスペリドンのどれもせん妄は入っていない。2011年の厚労省の通知（保医発0928第1号）は、器質的疾患に伴うせん妄・精神運動興奮状態・易怒性にクエチアピン・ハロペリドール（内服と注射）・ペロスピロン・リスペリドンを使った場合を原則として審査上認めるとし、用量は書いていない。クエチアピンは糖尿病とその既往などで禁忌、ハロペリドールは昏睡やパーキンソン病、レビー小体型認知症などで禁忌だ。Beers 2023 は、非薬物の対応が効かないかできず、しかも本人や他人に重い害を及ぼしそうなときを除き、せん妄に抗精神病薬を使わないとする（Moderate/Strong）。NICE CG103 は、苦痛や危険があって非薬物の対応が効かないとき、ハロペリドールを短期（ふつう1週以内）・最小量で使うことを考慮するとする。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>救急で「なんとなく元気がない」高齢者を診たら、まず急性の病気と薬の害を探し、せん妄を4ATで確かめます。
+
+一つ目に、年のせいと決める前に、裏の病気を探します。スイスの研究では、はっきりしない訴えで救急に来た人の6割近くに急性の病気があり、30日以内に6パーセントが亡くなりました。日本の急性冠症候群のガイドラインは、高齢者ではだるさや食欲不振、失神だけが症状のこともあるとしています。心電図とトロポニン、ナトリウムやカルシウム、血糖を確かめ、熱がなくても感染症を探します。新しく始めた薬や増やした薬も、原因の候補に入れます。厚生労働省の指針は、薬の害が疑われれば、できるだけ中止して様子をみるとしています。
+
+二つ目に、せん妄を4ATで探します。4ATは覚醒度、簡単な見当識の質問、月を逆に言う課題、急な変化の4つで、2分ほどで終わります。4点以上ならせん妄を疑います。アメリカの救急の研究では、救急医がせん妄の4分の3を見逃し、せん妄の9割は静かでぼんやりした低活動型でした。救急外来のせん妄の見つけ方は、確かめた日本のガイドラインには書かれていないので、イギリスのSIGNが勧める4ATを使います。ぼんやりして静かな人ほど、疲れているだけと決めずに確かめます。
+
+三つ目に、転んだ人では、転んだ理由とけがを両方診ます。世界転倒ガイドラインは、原因の分からない転倒を失神と同じように調べるよう強く勧めています。転倒の危険が高い人では、寝た姿勢と立った姿勢で血圧を測り、心電図をとります。抗凝固薬を飲んでいれば、アメリカの救急医学会は判定ルールでCTを省かないとしています。出血があれば中和を考えます。日本の脳卒中ガイドラインは、外傷でない脳出血について、ワルファリンにはプロトロンビン複合体、ダビガトランにはイダルシズマブ、Xa阻害薬にはアンデキサネットを妥当としています。
+
+眠れない人や落ち着かない人に、ベンゾジアゼピンや抗ヒスタミン薬を新しく始めません。どちらもせん妄と転倒を増やすので、日本のSTOPP-Jもアメリカのビアーズ基準も避ける薬に挙げています。けいれんやアルコール離脱の治療は別です。せん妄に抗精神病薬を使うのは、原因を治し、声かけなどの対応をしても、本人や周りに危険が続くときに限ります。
+
+フレイルは、2週間前の暮らしぶりでクリニカル・フレイル・スケールを付けます。5なら、お金の管理や交通機関の利用に助けが要る段階です。点数は治療を控える理由にせず、本人が何を大事にしているかを家族と話すきっかけに使います。
+
+まとめると、元気がない高齢者では、隠れた急性の病気とせん妄を見つけることが一番の仕事です。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>ふだんの状態からどれだけ落ちたかで重さを測る。高齢者は体の予備力が小さいので、肺炎や心筋梗塞も「元気がない」「食べない」「動けない」という形で出やすい。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>裏の病気とせん妄を先に確かめ、抗凝固中の頭部外傷は CT を省かない</b><span>共通の入口で急性疾患とせん妄を確かめたあと、左は日本の脳卒中治療 GL 2021〔改訂2025〕・厚労省の高齢者の医薬品適正使用の指針・安全な薬物療法 GL 2015・電子添文、右は米国 ACEP 2023・英国 NICE NG232・World Falls GL 2022・Beers 2023 を流れにしたもの。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">「なんとなく元気がない」「動けない」「転んだ」高齢者</span><span class="fc__sub">2週間前のふだんの状態と、いつから変わったかを家族や施設に聞く。CFS はこのふだんの状態で付ける</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">年のせいと決める前に、裏の急性疾患を探す</span><span class="fc__sub">感染症は熱が出ないことがある。日本の ACS GL 2018 は、高齢者では全身倦怠感・食欲不振・失神・意識レベルの低下が唯一の症状のこともあるとする。Na・Ca・血糖を測り、新しく始めた薬や増やした薬を確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>4AT が 4点以上？</span><small>覚醒度・AMT4・月の逆唱・急な変化と変動。静かでぼんやりした低活動型を見落とさない</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">せん妄として原因を探す</span><span class="fc__sub">4点以上はせん妄の可能性で、診断ではない。原因の病気と薬を探し、入院を考える。救急外来のせん妄の見つけ方は、確かめた日本の資料にない。下の転倒と薬の評価も同じように行う</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">転倒と薬を評価する</span><span class="fc__sub">転んだ理由（失神・起立性低血圧・薬）とけがを両方診る</span></div><div class="fc__fork"><span>どう扱うか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（脳卒中治療 GL〔改訂2025〕・厚労省の指針・安全な薬物療法 GL 2015・電子添文）</p><div class="fc__qrow"><div class="fc__q"><span>抗凝固薬を飲んでいて頭を打った？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">頭部 CT を撮る。出血があれば中和を考える</span><span class="fc__sub">CT の適応と外傷の出血の中和を書いた頭部外傷治療・管理のガイドライン 第4版は、本文を確かめられなかった。外傷でない脳出血には、脳卒中治療 GL〔改訂2025〕が、ワルファリンで PT-INR 2.0 以上なら PCC（推奨度B・エビデンスレベル高）とビタミン K の併用（B・低）、ダビガトランにイダルシズマブ（B・低）、Xa 阻害薬にアンデキサネット（B・低）を妥当とする。イダルシズマブとアンデキサネットの効能は、生命を脅かす出血か止血困難な出血の中和</span></div></div></div><div class="fc__arrow"><span>いいえ、または CT のあと</span></div><div class="fc__box"><span class="fc__t">症状の原因になりうる薬を見直す</span><span class="fc__sub">厚労省の指針 総論編は、急性期の病状の原因として薬物有害事象が疑われれば、可能な限り中止して経過をみるとする</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">眠れない・落ち着かないという理由で、ベンゾジアゼピンや抗ヒスタミン薬を新しく始めない</span><span class="fc__sub">STOPP-J 2015 はベンゾジアゼピンを可能な限り控える（質 高・推奨度 強）、第一世代 H1 受容体拮抗薬も可能な限り控える（中・強）。けいれん発作やアルコール離脱の治療は別（この例外は Beers 2023 の記載）。救急で転倒した人の評価と帰宅の基準は、確かめた日本の資料にない</span></div><p class="fc__foot">救急外来のせん妄・転倒・CFS の使い方は、確かめた日本の資料にない。STOPP-J は 75歳以上と、75歳未満でもフレイル〜要介護の人を対象に、慢性期、特に1か月以上の長期投与を基本とし、短期でも十分に注意するとする。2025 年版（本文未確認）で H2 受容体拮抗薬と抗血小板薬はリストから削除された。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・英国（ACEP 2023・NICE NG232・World Falls GL 2022・Beers 2023）</p><div class="fc__qrow"><div class="fc__q"><span>抗凝固薬か、アスピリン以外の抗血小板薬を飲んでいて頭を打った？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">判定ルールで CT を省かない</span> <span class="fc__cls">Level C</span><span class="fc__sub">NICE NG232 は、65歳以上で意識消失か健忘があれば CT を撮り、他に CT の適応がなくても受傷 8時間以内（8時間を過ぎて来たら1時間以内）の CT を考慮するとする。最初の CT に出血がなく神経所見がふだんどおりならルーチンの再 CT はせず、ほかに経過観察の理由がなければルーチンの入院もしない（ACEP Level B）</span></div></div></div><div class="fc__arrow"><span>いいえ、または CT のあと</span></div><div class="fc__qrow"><div class="fc__q"><span>医療を要するけが・12か月に2回以上・1時間以上起き上がれない・フレイル・意識消失の疑いのどれか？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">高リスクとして多因子評価をする</span> <span class="fc__cls">1B</span><span class="fc__sub">高リスクの判定は専門家の合意（E）。多因子評価で臥位と立位の血圧と心電図をとる（1B）。原因のわからない転倒は失神と同じように調べる（1A）</span></div></div></div><div class="fc__arrow"><span>いいえ、または評価と並行して</span></div><div class="fc__box fc__box--x"><span class="fc__t">転倒とせん妄を増やす薬を避ける</span> <span class="fc__cls">Moderate / Strong</span><span class="fc__sub">Beers 2023 はベンゾジアゼピン・Z-drug・第一世代抗ヒスタミン薬を避ける。けいれん発作・アルコール離脱・処置の前後の麻酔では、ベンゾジアゼピンを使ってよい場合がある。中枢に作用する薬を3剤以上使うのも避ける（High / Strong）</span></div><p class="fc__foot">World Falls GL 2022 は転倒によるけがの管理を対象外とする。ACEP の対象は GCS 14〜15（14 なら受傷2時間で 15 に戻る）の軽症頭部外傷で、帰宅時に遅れて出る出血の症状を伝えるとする（Level C、合意）。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>フレイルは CFS で、2週間前の状態を付ける</b>：CFS は 1（非常に健常）から 9（人生の最終段階）までの 9段階で、日本老年医学会の日本語版（臨床虚弱尺度 Version 2.0 JA、2021）がある。急な病気の前のふだんの状態（2週間前）で付け、2つの段階に当てはまれば重い方にする。5「軽度の虚弱」は金銭管理・交通機関の利用・重い家事に介助が要る段階で、7「重度の虚弱」は身の回りのことに完全に依存する段階だ。救急のメタ解析（Ku 2025、抄録）では、CFS 5 以上で 30日死亡の AUC が 0.82 だった。ただし点数だけで治療を控えてはいけない。日本老年医学会の COVID-19 の提言（2020）は CFS 単独に依存するトリアージには限界があるとし、Ku 2025 も単独の予後の道具として頼ることを見直すよう述べる。作者らは 65歳以上だけに使い（Dalhousie 大学の使い方の資料）、若い人や安定した単一の障害の人には使わないとする（Rockwood &amp; Theou 2020）。救急外来で CFS を使って入院・帰宅・治療の強さを決めることを書いた日本の GL は、確かめた日本の資料にない。</li>
+          <li><b>治療の強さは、本人の意向と ACP を確かめて決める</b>：日本の高齢者救急の提言 2024（日本救急医学会など14団体）は、救急外来でも ACP の話し合いがあるかを確かめ、治療とケアのゴールを確認するよう求める。話し合いがなければ、本人の意思表示、意思を推定して代弁できる人、本人にとって許容できない状況、受けないと決めている処置などを確かめる。</li>
+          <li><b>転倒やせん妄の原因になる薬を見直す</b>：薬の害を疑えば、可能な限り中止して経過をみる（厚労省の指針 総論編）。総論編の表は、ふらつき・転倒の原因に降圧薬（特に中枢性降圧薬・α遮断薬・β遮断薬）、睡眠薬、抗不安薬、抗うつ薬、抗精神病薬（フェノチアジン系）、抗ヒスタミン薬（H2 受容体拮抗薬を含む）などを挙げる。STOPP-J 2015 はループ利尿薬を必要最小限とし、循環血漿量の減少が疑われれば中止か減量を考慮するとする（中・強）。Beers 2023 は、転倒・骨折の既往がある人で抗コリン薬・抗うつ薬・抗てんかん薬・抗精神病薬・ベンゾジアゼピン・Z-drug・オピオイドを、より安全な代わりがなければ避けるとする（抗うつ薬・オピオイドは Moderate、ほかは High／Strong）。ただし抗てんかん薬はけいれんと気分障害、オピオイドは強い急性の痛みでは例外とする。中枢に作用する薬を 3剤以上使うことも避ける（High/Strong）。総論編は、何剤からポリファーマシーとするかに厳密な定義はなく、薬が多いことに関連して害につながる状態だとする。STOPP-J の 2025 年版（本文未確認）では、H2 受容体拮抗薬と抗血小板薬がリストから削除された。</li>
+          <li><b>抗凝固薬内服中の頭蓋内出血は、薬に合わせて中和を考える</b>：外傷による頭蓋内出血の中和を書いた日本の頭部外傷治療・管理のガイドライン 第4版は、本文を確かめられなかった。外傷でない脳出血について、日本の脳卒中治療 GL 2021〔改訂2025〕は、ワルファリンで PT-INR 2.0 以上なら PCC（推奨度B・エビデンスレベル高）とビタミン K の併用（B・低）、ダビガトランはイダルシズマブ（B・低）、Xa 阻害薬はアンデキサネット アルファ（B・低）を妥当とし、抗血小板薬への血小板輸血は勧められない（D・高）とする。外傷の出血にこれを当てはめるのは推論になる。同じ GL は、PT-INR の再上昇を抑えるためにビタミン K 10 mg を静注する（単回か、再上昇時に追加）ことを妥当とする。抗血栓薬は原則として中止し、イダルシズマブは最終内服から24時間以内（腎機能障害や P 糖蛋白阻害薬の併用では48時間以内）で、血腫拡大で重くなるおそれが高いときに妥当とする。電子添文では、ケイセントラは PT-INR 2〜4未満で 25 IU/kg、4〜6 で 35 IU/kg、6超で 50 IU/kg（体重 100 kg を超えれば 100 kg の量）を1回静注し、ビタミン K の併用を考慮する。ケイツーN（メナテトレノン）はクマリン系抗凝血薬投与中の低プロトロンビン血症に 1日1回 10〜20 mg を静注し、効果が出るまで約3時間かかる。プリズバインドは 1回 5 g だ。オンデキサは最終投与からの時間と量で、A法（400 mg を 30 mg/分のあと 480 mg を2時間）か B法（800 mg を 30 mg/分のあと 960 mg を2時間）を選ぶ。イダルシズマブとアンデキサネットは、どちらも効能が生命を脅かす出血か止血困難な出血での中和で、オンデキサは抗凝固作用が残っていると推定される人にだけ使い、血栓塞栓症に注意する。</li>
+          <li><b>帰すかどうかは、転倒の高リスクと家で暮らせるかで決める</b>：救急で転倒した人の帰宅の基準は、確かめた日本の資料にない。抗凝固薬か抗血小板薬を飲む人の軽症の頭部外傷（GCS 14〜15、14 なら受傷2時間で 15 に戻る）で、最初の CT に出血がなく神経所見がふだんどおりなら、米国 ACEP はルーチンで CT を撮り直さないとし、ほかに経過観察が要る理由がなければルーチンで入院・経過観察もしない（どちらも Level B）。最初の CT が陰性だったあとに遅れて出る出血は、メタ解析（Puzio 2021、抄録）で DOAC 2.43%、ワルファリン 2.31% とほぼ同じで、その 86% は臨床的な影響がなかった。ワルファリンだけのメタ解析（Chauny 2016、抄録）では、24時間後の再 CT で 0.60%、手術か死亡は 0.13% だった。World Falls GL 2022 は高リスクの人に多職種の多因子評価を勧め（1B）、最初のリスク分けで歩行とバランスを客観的に評価する（1A、検査は歩行速度）。TUG は代わりに考えてよいとする（1B、目安は 15秒超）。ACEP 2023 は帰宅時に遅れて出る出血の症状を伝え、転倒リスクと抗凝固薬の利益・害の評価への紹介を考えるとする（Level C、合意）。日本の CGA GL 2024 の解説は、救急外来から帰宅した 75歳以上で CGA と継続ケアを行うと、30日間の入院が 16.5% 対 22.2% に減ったオーストラリアの研究を挙げる。</li>
+          <li><b>入院したら、日本の制度に沿ってせん妄を防ぐ</b>：せん妄ハイリスク患者ケア加算（令和8年度 100点、入院中1回）は、対象病棟の全入院患者に、入院前か入院後3日以内にリスク因子を確かめる。因子は 70歳以上、脳器質的障害、認知症、アルコール多飲、せん妄の既往、リスクとなる薬剤（特にベンゾジアゼピン系）の使用、全身麻酔を要する手術で、1つでもあれば見当識の維持、脱水の治療、リスクとなる薬剤の漸減・中止、早期離床、疼痛管理、睡眠管理、本人と家族への情報提供を行う。総合機能評価加算（50点）は、65歳以上などで ADL・認知機能・意欲を総合的に評価して入退院支援を行った場合に算定する。</li>
+          <li><b>全体を見る枠組みを使い分ける</b>：救急では 4Ms で抜けを探す。抜けが見つかった人は、入院後に CGA で深く評価する。4Ms は米国 IHI の Age-Friendly Health Systems の枠組みで、What Matters（本人の目標）、Medication、Mentation（認知症・うつ・せん妄）、Mobility を見る。老年医学の 5Ms は、Mentation を Mind と呼び、Multicomplexity（多疾患と複雑な事情）を足したものだ。DEEP-IN は米国の外来の機能評価の覚え方（Sherman 2001）で、D（Delirium・dementia・depression・drugs）、E（Eyes）、E（Ears）、P（Physical performance と falls）、I（Incontinence）、N（Nutrition）を拾う。日本の CGA GL 2024 は CGA によるスクリーニングを推奨し（エビデンスの強さ B・推奨度 1）、CGA7 は 5分以内でできる。ICF（WHO 2001、厚労省の日本語版 2002）は、心身機能・身体構造、活動、参加を、環境因子と個人因子と合わせて見る。生物心理社会モデル（Engel 1977）は、病気を体だけでなく心理と社会の面からも見る考え方だ。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>高齢者の安全な薬物療法 GL 2015（2025 年版は書籍のみで本文未確認）、厚労省 高齢者の医薬品適正使用の指針 総論編（2018）、CGA に基づく診療・ケア GL 2024、CFS 日本語版（2021）、脳卒中治療 GL 2021〔改訂2025〕、高齢者救急の提言 2024、令和8年度診療報酬、電子添文。救急外来のせん妄・転倒・CFS を扱う日本の GL は、確かめた日本の資料にない</td><td>AGS Beers 2023、英国 SIGN 157（2019）・NICE CG103（2023 更新）・NG232（2023）、GED Guidelines 2.0 のせん妄の CPG（2026）、World Falls GL 2022、ACEP 成人の軽症頭部外傷（2023）</td></tr>
+            <tr><td>せん妄の見つけ方</td><td>救急外来の日本の GL は、確かめた日本の資料にない（せん妄の臨床指針は本文未確認）。ICU は J-PAD 2014 が CAM-ICU と ICDSC を挙げる（A）。4AT の日本語版は入院患者で検証</td><td>SIGN：救急と急性期病院で 4AT を使う（strong）。NICE：4AT。GED 2.0：4AT・bCAM などを使ってよい（Conditional・Very low）</td></tr>
+            <tr><td>始めない薬</td><td>STOPP-J 2015：ベンゾジアゼピンは可能な限り控える（高・強）、Z-drug は漫然と長期投与せず減量・中止を検討（中・強）、第一世代 H1 は可能な限り控える（中・強）。対象は 75歳以上と、75歳未満でもフレイル〜要介護の人で、1か月以上の長期投与が基本（短期でも十分に注意）</td><td>Beers：ベンゾジアゼピン・Z-drug・第一世代抗ヒスタミン薬を避ける（Moderate/Strong）。ベンゾジアゼピンはけいれん・アルコール離脱・処置の前後の麻酔などでは使ってよい場合がある。中枢に作用する薬を3剤以上は避ける（High/Strong）</td></tr>
+            <tr><td>せん妄の薬</td><td>STOPP-J 2015：認知症の人で定型はできるだけ控え、非定型は必要最小限（中・強）。電子添文の効能にせん妄はない。保医発0928第1号（2011）は4剤の使用を原則として審査上認める（用量の記載なし）。セレネース注の用量は統合失調症・そう病の急激な精神運動興奮などで緊急を要するとき、1回 5 mg を1日1〜2回筋注か静注、高齢者は少量から。昏睡・パーキンソン病・レビー小体型認知症などで禁忌</td><td>Beers：非薬物の対応が効かないかできず、しかも重い害を及ぼしそうなとき以外は避ける（Moderate/Strong）。NICE：ハロペリドールを短期・最小量で考慮</td></tr>
+            <tr><td>転倒の評価</td><td>救急で転倒した人の評価を書いた日本の GL は、確かめた日本の資料にない（読めたのは介護施設内の転倒のステートメント 2021 だけ）</td><td>World Falls：受診時の問診と高リスクの判定（E）、高リスクの人に多因子評価（1B）、原因不明の転倒は失神と同じように調べる（1A）</td></tr>
+            <tr><td>抗凝固中の頭部外傷</td><td>CT の適応と外傷の出血の扱いは、頭部外傷治療・管理のガイドライン 第4版の本文を確かめられず未確認。外傷でない脳出血には脳卒中治療 GL が PCC（B・高）、ビタミン K（B・低）、イダルシズマブ・アンデキサネット（B・低）を妥当とする</td><td>ACEP：判定ルールで CT を省かない（Level C）。最初の CT が陰性で神経所見がふだんどおりならルーチンの再 CT をせず、ほかに経過観察の理由がなければルーチンの入院もしない（Level B）。NICE：65歳以上で意識消失か健忘があれば 8時間以内（8時間を過ぎて来たら1時間以内）に CT を撮る。ほかに適応がなくても抗凝固中は CT を考慮（8時間以内、8時間を過ぎて来たら1時間以内）</td></tr>
+            <tr><td>フレイル</td><td>CFS 日本語版 v2.0（JA）。CGA GL 2024 はフレイル評価を提案（C・2）。J-CHS 2020 は5項目のうち3項目以上でフレイル。CFS で救急の方針を決める日本の GL は確かめた日本の資料にない</td><td>CFS v2.0（65歳以上、2週間前の状態）。World Falls は CFS 4 以上をフレイルとする。救急では CFS 5 以上で 30日死亡の AUC 0.82</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>86歳の女性。娘と2人で暮らしている。2日前から食べる量が減って元気がなく、今朝トイレの前で倒れているのを娘が見つけた。額に皮下血腫がある。心房細動でアピキサバン 5 mg を1日2回（最後は昨夜 21時、来院は朝 8時）、不眠でゾルピデム 5 mg を飲んでいる。体重は 62 kg で、血清クレアチニンは 0.8 mg/dL だ。体温 37.3℃、心拍 98/分、血圧 104/60 mmHg、SpO2 95%。呼びかけで目を開けるがすぐ眠り、12月から月を逆に言う課題は途中でやめる。2週間前は身の回りのことは自分ででき、買い物と金銭管理は娘がしていた。何を考え、何をするか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：4AT は覚醒度だけで 4点になり、低活動型のせん妄が疑わしい。原因として感染症（尿・肺）、心電図とトロポニンで ACS、Na・Ca・血糖、ゾルピデムを探す。抗凝固薬を飲んで頭を打っているので頭部 CT を撮る（日本の頭部外傷 GL の記載は確かめられなかった）。頭蓋内出血があれば、外傷でない脳出血について脳卒中治療 GL 2021〔改訂2025〕がアンデキサネット アルファを妥当としている（推奨度B・エビデンスレベル低）ことを参考に、中和を考える。電子添文では生命を脅かす出血か止血困難な出血が対象で、電子添文は、薬の種類・最終の1回量・最終投与からの時間・腎機能などから抗凝固作用が残っていると推定される人にだけ使うとする。1日2回内服の11時間後で腎機能も保たれているので、残っていると推定できる。アピキサバン 5 mg なので、最終投与からの時間にかかわらず A法になる。ゾルピデムは STOPP-J 2015 が漫然と長期投与せず減量・中止を検討するとしている（中・強）。CFS は 5（軽度の虚弱）で、治療の強さは本人と娘に ACP の話し合いがあるかを確かめて決める（高齢者救急の提言 2024）。</li>
+          <li><b>米国</b>：4AT でせん妄を拾い（SIGN は救急で strong）、原因を探す。抗凝固薬を飲んでいるので判定ルールで CT を省かない（ACEP Level C）。最初の CT に出血がなくても、神経所見がふだんどおりではなく、せん妄という経過観察の理由もあるので、ACEP の Level B の2つ（ルーチンの再 CT をしない・ルーチンで入院させない）のどちらの条件にも当たらない。GCS が 13 以下か、14 が受傷2時間で 15 に戻らなければ、ACEP の軽症頭部外傷の対象に入らない。フレイル（CFS 4 以上）があり意識消失も否定できないので、転倒の高リスクとし（E）、多因子評価をする（1B）。ゾルピデムは Beers 2023 が避ける薬に挙げる（Moderate/Strong）。</li>
+          <li><b>教えるポイント</b>：静かで眠そうなのは「疲れ」ではなく、低活動型せん妄の形のことがある。転んだ理由（せん妄の原因の病気と薬）とけが（頭部 CT）を両方診る（3ステップの2と3）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本老年医学会・日本医療研究開発機構研究費「高齢者の薬物治療の安全性に関する研究」研究班 編. 高齢者の安全な薬物療法ガイドライン2015. メジカルビュー社, 2015（p.22、p.26-31「特に慎重な投与を要する薬物のリスト」）.</li>
+        <li>厚生労働省 第21回高齢者医薬品適正使用検討会 資料3「新しい高齢者の安全な薬物療法ガイドライン（高齢者の安全な薬物療法ガイドライン2025）」（2025年12月25日）.</li>
+        <li>厚生労働省. 高齢者の医薬品適正使用の指針（総論編）（2018年5月）.</li>
+        <li>長寿医療研究開発費研究班・日本老年医学会・国立長寿医療研究センター. 高齢者総合機能評価（CGA）に基づく診療・ケアガイドライン2024. 南山堂, 2024.</li>
+        <li>日本老年医学会. 臨床虚弱尺度（Clinical Frailty Scale）日本語版 Version 2.0（JA）（2021）. Satake S, Arai H. The revised Japanese version of the Cardiovascular Health Study criteria (revised J-CHS criteria). Geriatr Gerontol Int 2020;20(10):992-993. 日本老年医学会. COVID-19 流行期において高齢者が最善の医療およびケアを受けるための日本老年医学会からの提言（2020年8月4日）.</li>
+        <li>日本脳卒中学会 脳卒中ガイドライン委員会. 脳卒中治療ガイドライン2021〔改訂2025〕改訂項目（2025年6月30日。CQⅢ-b、5-6）. ※対象は脳出血（外傷でない）.</li>
+        <li>日本循環器学会ほか. 急性冠症候群ガイドライン（2018年改訂版、2022年12月9日更新）.</li>
+        <li>日本集中治療医学会・日本救急医学会. 日本版敗血症診療ガイドライン2024. 日本集中治療医学会雑誌 2024;31(Suppl 2).</li>
+        <li>日本集中治療医学会 J-PAD ガイドライン作成委員会. 日本版・集中治療室における成人重症患者に対する痛み・不穏・せん妄管理のための臨床ガイドライン. 日本集中治療医学会雑誌 2014;21:539-579.</li>
+        <li>日本救急医学会など14団体. 高齢者救急問題の現状とその対応策についての提言2024. 日本救急医学会雑誌 2025;36:63-81.</li>
+        <li>厚生労働省. 令和8年度診療報酬改定：診療報酬の算定方法（告示第69号）、実施上の留意事項について（保医発0305第6号）、別紙様式7の3. 厚生労働省保険局医療課長. 医薬品の適応外使用に係る保険診療上の取扱いについて（保医発0928第1号、2011年9月28日）.</li>
+        <li>厚生労働省. 「国際生活機能分類―国際障害分類改訂版―」（日本語版）の厚生労働省ホームページ掲載について（2002年8月5日）. World Health Organization. International Classification of Functioning, Disability and Health（2001）.</li>
+        <li>Hasegawa T, et al. Reliability and validity of the Japanese version of the 4A's Test for delirium screening in the elderly patient. Asian J Psychiatr 2022;67:102918.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ケイセントラ静注用 2025年5月改訂（第3版）、プリズバインド静注液 2025年12月改訂（第6版）、オンデキサ静注用 2025年11月改訂（第6版）、ケイツーN静注 2023年5月改訂（第1版）、セレネース注 2025年5月改訂（第4版）、セロクエル錠 2026年9月改訂（第6版）、リスパダール錠 2025年1月改訂（第5版）、ベルソムラ錠 2026年8月改訂（第6版）、デエビゴ錠 2025年12月改訂（第4版）、ロゼレム錠 2026年9月改訂（第4版）、アタラックス-P注射液 2026年6月改訂（第2版）、ホリゾン注射液 2023年8月改訂（第1版）、マイスリー錠 2023年6月改訂（第2版）、ブスコパン注 2023年6月改訂（第1版）</li>
+        <li>2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc 2023;71(7):2052-2081.</li>
+        <li>American Geriatrics Society Beers Criteria Alternatives Panel; Steinman MA, et al. Alternative treatments to selected medications in the 2023 American Geriatrics Society Beers Criteria. J Am Geriatr Soc 2025;73(9):2657-2677.</li>
+        <li>Scottish Intercollegiate Guidelines Network. SIGN 157: Risk reduction and management of delirium（2019）.</li>
+        <li>National Institute for Health and Care Excellence. Delirium: prevention, diagnosis and management in hospital and long-term care（CG103, 2010, 2023年1月更新）.</li>
+        <li>Lee S, Khoujah D, et al; Geriatric Emergency Department Delirium Guidelines 2.0 Writing Team. GRADE-based clinical practice guidelines for emergency department delirium risk stratification, screening, and brain imaging in older patients with suspected delirium. Acad Emerg Med 2026;33(2):e70167.</li>
+        <li>Montero-Odasso M, et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing 2022;51(9):afac205.</li>
+        <li>American College of Emergency Physicians Clinical Policies Subcommittee (Writing Committee) on Mild Traumatic Brain Injury. Clinical policy: critical issues in the management of adult patients presenting to the emergency department with mild traumatic brain injury. Ann Emerg Med 2023;81(5):e63-e105.</li>
+        <li>National Institute for Health and Care Excellence. Head injury: assessment and early management（NG232, 2023）.</li>
+        <li>MacLullich A, et al. 4AT（用紙 version 1.2, the4AT.com）. Tieges Z, et al. Diagnostic accuracy of the 4AT for delirium detection in older adults: systematic review and meta-analysis. Age Ageing 2021;50(3):733-743.</li>
+        <li>Inouye SK, et al. Clarifying confusion: the confusion assessment method. Ann Intern Med 1990;113(12):941-948.</li>
+        <li>Han JH, et al. Delirium in older emergency department patients: recognition, risk factors, and psychomotor subtypes. Acad Emerg Med 2009;16(3):193-200.</li>
+        <li>Rockwood K, et al. A global clinical measure of fitness and frailty in elderly people. CMAJ 2005;173(5):489-495. Rockwood K, Theou O. Using the Clinical Frailty Scale in allocating scarce health care resources. Can Geriatr J 2020;23(3):210-215. Dalhousie University. Clinical Frailty Scale: top tips（2020年6月5日）.</li>
+        <li>Ku NW, et al. The prognostic accuracy of frailty and vulnerability screening for older adults in the emergency department: a systematic review and meta-analysis. Ann Emerg Med 2025;86(5):496-510.</li>
+        <li>Karakoumis J, et al. Emergency presentations with nonspecific complaints: the burden of morbidity and the spectrum of underlying disease. Medicine (Baltimore) 2015;94(26):e840.</li>
+        <li>Chauny JM, et al. Risk of delayed intracranial hemorrhage in anticoagulated patients with mild traumatic brain injury: systematic review and meta-analysis. J Emerg Med 2016;51(5):519-528. Puzio TJ, et al. Delayed intracranial hemorrhage after blunt head trauma while on direct oral anticoagulant: systematic review and meta-analysis. J Am Coll Surg 2021;232(6):1007-1016.e5.</li>
+        <li>Institute for Healthcare Improvement. Age-Friendly Health Systems（4Ms）. Tinetti M, Huang A, Molnar F. The Geriatrics 5M's: a new way of communicating what we do. J Am Geriatr Soc 2017;65(9):2115.</li>
+        <li>Sherman FT. Functional assessment: easy-to-use screening tools speed initial office work-up. Geriatrics 2001;56(8):36-40.</li>
+        <li>Engel GL. The need for a new medical model: a challenge for biomedicine. Science 1977;196(4286):129-136.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
