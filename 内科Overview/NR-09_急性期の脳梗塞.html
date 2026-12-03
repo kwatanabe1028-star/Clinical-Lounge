@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>急性期の脳梗塞 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="神経" data-lg-page="急性期の脳梗塞 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Acute Ischemic Stroke</span>
+      <h1 class="lg-pagehead__ttl">急性期の脳梗塞 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NR-09 ・ 優先度 A ・ MKSAP：Stroke ・ 疾患群：神経1</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">脳梗塞を疑ったら最終健常時刻と血糖を押さえ、CT のあと静注と血栓回収を同時に決める。</h2>
+        <p class="kp1__lede">急性期の脳梗塞の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>時刻と血糖を押さえる</b><span>治療の時間は、最後に普段どおりだった時刻（最終健常確認時刻）から数える。発見した時刻から数えると治療できる時間を長く見積もってしまうので、日本の rt-PA 指針は、発症時刻が分からなければ最終健常確認時刻を発症時刻とする【A，低】。TIA が先にあって症状がいったん完全に消えたなら、二度目の発現時刻を使う（rt-PA 指針 PDF p.11-12、指針 p.8-9）。低血糖は脳卒中にそっくりの症状を出すので、60 mg/dL 以下なら直ちに補正する（推奨度A・エビデンスレベル低）。米国も 60 mg/dL 未満を補正し、補正しても生活に支障のある症状が残れば静注血栓溶解を勧める（2026 AHA 4.5・4.6.1 の補足文）。</span></li>
+        <li><span class="kp1__no">2</span><b>CT で出血を除き、静注と回収を同時に決める</b><span>日本はアルテプラーゼ 0.6 mg/kg を発症4.5時間以内に（A・高）、来院から遅くとも1時間以内に始める（A・高）。主幹動脈閉塞（LVO）を疑う人では、静注を始めた直後までに CTA か MRA で閉塞を確かめる（rt-PA 指針【A，高】）。内頸動脈か中大脳動脈 M1 の閉塞で NIHSS 6以上・ASPECTS 6以上なら、6時間以内の血栓回収を勧める（A・高）。回収できる人にも、静注の適応があれば静注を行う（血栓回収の適正使用指針 A・高）が、静注の効果を見るために回収を遅らせない（rt-PA 指針【D，高】、適正使用指針 A・高）。回収を迅速に行える施設では、ICA・M1 閉塞で静注を省き、回収から始めることを考慮してもよい（GL：発症から2時間20分以降 C・高、適正使用指針：4.5時間以内 C・中）。ただし非劣性は示されていないので、説明と同意のうえで行う。</span></li>
+        <li><span class="kp1__no">3</span><b>入院後は全身を管理しながら病型を決める</b><span>血圧・血糖・嚥下・深部静脈血栓を管理し、退院までに病型（血栓がどこでどうできたか）を決める。日本は脳梗塞急性期の高血圧をふつう下げない（D・高）が、静注する人は 185/110 未満にしてから始め、静注後24時間は 180/105 以下に保つ（A・低）。血糖は 180 mg/dL 未満を考慮してもよく（C・低）、飲食や内服の前に嚥下を評価する（A・中）。病型で再発予防の薬が変わるので、心電図モニター・頸部と頭蓋内の血管画像・心エコーをそろえる。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>めまいだけの脳梗塞を CT で否定しない</b>：後方循環の脳梗塞は、片麻痺がなく NIHSS が低く出る。米国の研究で初回 NIHSS の中央値は前方循環 7、後方循環 2 だった。日本めまい平衡医学会の急性期めまいの診療フローチャートは、中枢の所見も眼振もないときに起立と歩行を確かめ、異常があれば脳卒中によるめまいをもう一度考えるとする。GRACE-3 は、急性めまいの脳卒中に対する CT の感度が 28.5% しかないとして、急性前庭症候群（AVS：急に始まり24時間を超えて続くめまい）で脳卒中か内耳かを分けるために CT をルーチンに使わないよう強く勧める（strong against）。発症48時間以内の MRI 拡散強調画像（DWI）も 12% で偽陰性だった（Kattah 2009）。AVS で眼振があれば、訓練を受けた人が HINTS（頭部インパルス試験・眼振の向き・斜偏位を見る診察）を行う（strong）。眼振がなければ、歩くときのふらつきの強さで見分ける（conditional）。確かめた日本の資料（脳卒中治療 GL の改訂2023・2025、このフローチャート、前庭神経炎 GL 2021 の抜粋）には HINTS の記載がない。</li>
+          <li><b>アルテプラーゼを米国の量で計算しない</b>：日本の承認量は 0.6 mg/kg（最大 60 mg）で、米国の 0.9 mg/kg（最大 90 mg）とは違う。テネクテプラーゼは本邦未承認で、日本の GL はアルテプラーゼ以外の t-PA 製剤を勧めない（D・中）。先進医療B の臨床試験は完了して取り下げられ（2026年6月23日受付）、日本脳卒中学会は 0.25 mg/kg を発症4.5時間以内に使う承認を要望している。米国 2026 AHA はテネクテプラーゼ 0.25 mg/kg（最大 25 mg）とアルテプラーゼ 0.9 mg/kg のどちらでもよいとする（COR 1）。</li>
+          <li><b>血栓回収のあとに血圧を下げすぎない</b>：日本は血栓回収のあと収縮期 180 mmHg 以下へ速やかに下げるのを妥当とし（B・中）、回収中も回収後も 140 mmHg 以下への過度な低下は避けるよう勧める（E・中）。日本の GL は回収の前の降圧を必ずしも必要としないとするが（静注する人は静注の前に 185/110 未満へ下げる。A・低）、米国は回収の前も 185/110 未満を目安にするのが妥当とする（補足文）。米国は、前方循環の LVO が回収で再開通した人に、最初の72時間で収縮期 140 未満を目標にすることを有害とし（COR 3: Harm）、欧州も回収が成功したあと24時間は 140 未満に積極的に下げないよう強く勧める（Strong against/High）。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>脳梗塞を疑ったら、最終健常時刻と血糖を押さえます。そして CT のあと、静注と血栓回収を同時に決めます。
+
+治療の時間は、最後に普段どおりだった時刻から数えます。朝起きて気づいた方なら、前の晩に元気だった時刻です。家族や救急隊には、何時まで普段どおりだったかを具体的に聞きます。もう一つ大事なのが血糖です。低血糖は片麻痺や失語をそっくりまねるので、60以下なら直ちに補正します。
+
+CT で出血がなく、最終健常から4.5時間以内で適応外の項目がなければ、アルテプラーゼを静注します。日本の量は体重1キロあたり0.6ミリグラムで、最大60ミリグラムです。米国は0.9で計算するので、米国の文献の量をそのまま当てはめないでください。米国で使われ始めたテネクテプラーゼも、日本では承認されていません。来院から1時間以内の開始を目指します。共同偏視や失語、重い片麻痺がそろうときは、太い血管が詰まっている可能性があります。静注を始めたら、その直後までに CTA か MRA で閉塞を確かめます。内頸動脈や中大脳動脈の根元の閉塞なら、6時間以内に血栓回収をします。静注を始めても、効果を待たずに回収へ進みます。回収をすぐにできる施設では、静注をせずに回収から始めることも考慮できます。救える脳が画像で十分に残っていれば、最終健常から24時間以内まで回収の対象です。
+
+入院後は、静注や回収をした人を除き、血圧をふつう下げません。静注するなら185の110未満にしてから始め、静注のあとは180の105以下に保ちます。血栓回収のあとは180以下に下げますが、140以下まで下げすぎないようにします。飲食や内服の前には嚥下を評価し、足には間欠的空気圧迫を使います。血糖は180未満を目安にし、低血糖にも気をつけます。中大脳動脈の広い梗塞では脳がむくむので、48時間以内の外減圧術を脳外科と相談します。60歳を超えても考慮はできます。
+
+めまいだけの脳梗塞は、CT が正常でも見逃さないようにします。小脳や脳幹の梗塞は片麻痺が出にくく、NIHSS も低く出ます。CT では7割ほどが写らず、発症直後の MRI でも1割ほどは写りません。立って歩けないほどのふらつきがある方は、帰さずに診察を重ねます。
+
+病型で再発予防の薬が変わるので、退院までに病型を決めます。心原性か、太い血管の動脈硬化か、細い血管のラクナかを見分けます。原因が分からないときは心房細動を長く探します。入院中のモニターでは見つからなくても、植込み型の心電図で1年記録すると1割あまりで見つかります。若い方では、解離や卵円孔開存も調べます。
+
+まとめると、脳梗塞の急性期は、最初の数十分で時刻と血糖と CT をそろえ、開けられる血管を見逃さないことで決まります。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>急性期の脳梗塞は、閉塞した血管を早く開けるほど脳が残る。だから救急では時刻・血糖・CT を短い時間でそろえ、静注血栓溶解と血栓回収の両方を同時に判断する。入院後は合併症を防ぎながら原因を調べ、病型に合った再発予防の薬を決める。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>時刻と血糖を押さえ、CT のあと静注と血栓回収を同時に決める</b><span>共通の入口で時刻・血糖・CT をそろえたあと、左は日本の脳卒中治療 GL 2021〔改訂2025〕・rt-PA 適正治療指針・血栓回収の適正使用指針、右は米国 2026 AHA/ASA 急性期 GL と欧州 ESO の GL を流れにしたもの。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">最終健常確認時刻と血糖を確かめる</span><span class="fc__sub">時刻は発見した時刻ではなく、最後に普段どおりだった時刻。低血糖はすぐに補正し、補正しても症状が残るかを見る</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">非造影 CT（日本は CT か MRI）で出血を除く</span><span class="fc__sub">静注の判断には CT で足りる。主幹動脈閉塞（LVO）を疑えば、静注を遅らせずに CTA か MRA を足す</span></div><div class="fc__fork"><span>治療を決める<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（脳卒中治療 GL 2021〔改訂2025〕・rt-PA 適正治療指針 第三版と追補・血栓回収の適正使用指針 第5版）</p><div class="fc__qrow"><div class="fc__q"><span>最終健常確認から 4.5時間以内？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">適応外の項目がなければアルテプラーゼ 0.6 mg/kg（最大 60 mg）</span> <span class="fc__cls">A・高</span><span class="fc__sub">10% を1〜2分で、残りを1時間で。来院から遅くとも1時間以内（A・高）。185/110 以上なら先に下げ、静注後24時間は 180/105 以下に保つ（A・低）</span></div></div></div><div class="fc__arrow"><span>いいえ（起床時など）</span></div><div class="fc__qrow"><div class="fc__q"><span>発見から 4.5時間以内で、DWI の病変が FLAIR で目立たない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アルテプラーゼを考慮してもよい</span> <span class="fc__cls">C・中</span><span class="fc__sub">rt-PA 指針では慎重投与。ミスマッチがない、または MRI で評価していなければ適応外</span></div></div></div><div class="fc__arrow"><span>並行して</span></div><div class="fc__qrow"><div class="fc__q"><span>ICA・M1 の閉塞で、NIHSS 6以上・ASPECTS 6以上・発症前 mRS 0〜1・18歳以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">6時間以内に血栓回収</span> <span class="fc__cls">A・高</span><span class="fc__sub">静注をしても効果を待たずに回収へ（rt-PA 指針 D・高、適正使用指針 A・高）。迅速に回収できる施設では静注を省いて回収から始めることも考慮してよい（発症2時間20分以降 C・高）。6〜24時間も救える領域が十分なら A・高。ASPECTS 3〜5 は B・高、脳底動脈は B・中</span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">回収後は収縮期 180 以下、140 以下には下げすぎない</span> <span class="fc__cls">B・中／E・中</span><span class="fc__sub">回収の前の降圧は必ずしも要らない。血糖は 180 未満を考慮（C・低）、飲食の前に嚥下評価（A・中）、体動が難しければ間欠的空気圧迫（A・中）</span></div><p class="fc__foot">テネクテプラーゼは本邦未承認（アルテプラーゼ以外の t-PA は D・中）。電子添文は脳梗塞の既往3か月以内、発症時の痙攣、頭蓋内の腫瘍・動静脈奇形・動脈瘤も禁忌とし、rt-PA 指針（脳梗塞は1か月以内、痙攣と動脈瘤などは慎重投与）より広い。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（2026 AHA/ASA 急性期 GL・ESO の各 GL）</p><div class="fc__qrow"><div class="fc__q"><span>発症か最終健常から 4.5時間以内で、生活に支障のある症状？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">テネクテプラーゼ 0.25 mg/kg（最大 25 mg）かアルテプラーゼ 0.9 mg/kg</span> <span class="fc__cls">COR 1</span><span class="fc__sub">CTA などのために遅らせない（COR 1）。生活に支障のない軽症は静注せず、抗血小板薬2剤</span></div></div></div><div class="fc__arrow"><span>いいえ（4.5〜9時間・起床時）</span></div><div class="fc__qrow"><div class="fc__q"><span>自動解析の灌流画像で救える領域がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">静注血栓溶解を考慮してもよい</span> <span class="fc__cls">COR 2a</span><span class="fc__sub">睡眠の中間点から9時間まで。すぐに回収できる LVO では上乗せの益がなく（TIMELESS）、回収できないか遅れる人なら正当化されうる。ESO は回収をしない人に限り DWI-FLAIR ミスマッチで Strong / High、起床から4.5時間以内の LVO は静注＋回収を合意で提案</span></div></div></div><div class="fc__arrow"><span>並行して</span></div><div class="fc__qrow"><div class="fc__q"><span>ICA・M1 の閉塞で NIHSS 6以上・発症前 mRS 0〜1？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">0〜6時間は ASPECTS 3〜10 で血栓回収</span> <span class="fc__cls">COR 1</span><span class="fc__sub">6〜24時間は ASPECTS 6以上で COR 1・LOE A。脳底動脈は NIHSS 10以上・PC-ASPECTS 6以上で24時間以内なら COR 1。回収の前も 185/110 未満が妥当</span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">前方循環 LVO の再開通後72時間、収縮期 140 未満を目標にしない</span> <span class="fc__cls">COR 3: Harm</span><span class="fc__sub">静注前は 185/110 未満、静注後24時間は 180/105 以下。静注インスリンで 80〜130 を目指さない（COR 3: No Benefit）</span></div><p class="fc__foot">2026 AHA の推奨表は画像で、LOE の多くと禁忌の表（Table 8）は確かめていない。FDA の TNKase は発症3時間以内で承認（2025-02-28）。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>最終健常確認時刻と脳卒中もどき</b>：時刻が分からなければ、症状がないと最後に確かめられた時刻を使う。起床時に気づいた人は、前の晩に普段どおりだった時刻になる。脳卒中を疑った人のうち、脳卒中もどき（stroke mimic）は研究の中央値で 19% いる（McClelland 2019、抄録）。原因はけいれん・片頭痛・低血糖・末梢性めまい・転換性障害などだ。日本の rt-PA 指針は、投与のあとでもどきと分かった割合を 1.4〜10.4% と載せる。もどきに静注しても症候性頭蓋内出血は 0.5% と少なく（Tsivgoulis 2015、抄録）、米国は、もどきかを確かめる追加の検査のために静注を遅らせない。ただし、疑うもどきの原因や状況から出血の危険が高そうなときは別とする。</li>
+          <li><b>NIHSS と LVO を疑う所見</b>：NIHSS が低くても、後方循環の脳梗塞は否定できない。NIHSS は 0〜42点で重症度を測るが、歩行・体幹失調・眼振の項目がない。そのため後方循環では点が低く出て、NIHSS 0 でも DWI で脳梗塞が見つかる。LVO を疑う所見は、共同偏視・失語・半側空間無視・重い片麻痺のように皮質の症状がそろうことだ。救急隊の観察6項目（脈不整・共同偏視・半側空間無視・失語・顔面麻痺・上肢麻痺）は、日本脳卒中学会が令和4年3月に提言して消防庁の検討会で示されたものだ。2項目以上なら感度を、3項目以上なら陽性的中率を重視した線になる。米国の系統的レビューでは、LVO を予測する道具の感度は最大 87%、特異度は最大 90% で、陰性でも LVO は否定できない。</li>
+          <li><b>画像</b>：日本の rt-PA 指針が静注の前に必須とする検査は、CT か MRI・血糖・血小板・大動脈解離の評価で、血管画像は必須としない。肝硬変や血液疾患の病歴がなければ血小板の結果を待たずに始めてよく、10万以下と分かったらすぐに止める。米国も多くの人で非造影 CT で足りるとし、腎機能の結果を待って血管画像を遅らせない。日本は回収を考える人には静注開始直後までに CTA か MRA を撮る【A，高】。発症時刻が分からない人で、DWI の病変が FLAIR で目立たなければ（DWI-FLAIR ミスマッチ）静注を考慮してもよい（C・中）。米国は、4.5〜9時間や睡眠の中間点から9時間の人で、自動解析の灌流画像に救える領域があれば静注を考慮してもよいとする（COR 2a、may be reasonable）。ただし、すぐに血栓回収を受ける LVO の人では静注を足しても益がなかった（TIMELESS）。欧州は、血栓回収をしない人に限って、DWI-FLAIR ミスマッチでの静注を強く勧める（Strong/High）。</li>
+          <li><b>静注血栓溶解の適応外</b>：日本は rt-PA 指針のチェックリストで適応外の項目を確かめ、1つでも当てはまれば静注しない。適応外には、降圧しても 185/110 mmHg 以上、血糖が補正しても 50 未満か 400 超、血小板 10万以下（肝硬変・血液疾患の病歴がある人）、PT-INR 1.7 超、aPTT が前値の1.5倍超、DOAC の最終服用から4時間以内、1か月以内の脳梗塞（症状が短時間で消えたものは含まない）が入る。DOAC は4時間を過ぎても半日ほどはとくに慎重に判断する。ワルファリンをプロトロンビン複合体製剤で是正してから再開通治療をすることや、抗 Xa 薬を他の薬の中和薬で是正してから静注することは勧めない。ダビガトランはイダルシズマブで中和してからの投与を考慮してもよい【C1，低】が、回収できる施設では回収を優先することも考慮してよい。抗アミロイド抗体（レカネマブなど）を使っている人では、静注の前に MRI で ARIA（浮腫や微小出血）がないことを確かめ、通常より慎重に判断する（GL B・低）。ARIA があれば適応外になる（rt-PA 指針 2023年9月追補）。電子添文は指針より広く禁忌にしている。脳梗塞の既往3か月以内のほか、発症時の痙攣、頭蓋内腫瘍・動静脈奇形・動脈瘤、投与前の血糖 50 未満か 400 超、血小板 10万以下が添文では禁忌になる。添文は、症状が急速に良くなっている人や、ごく軽い症状（失調・感覚障害・構音障害・軽い運動障害）だけの人には投与しないことが望ましいとする（5.2）。指針では痙攣（てんかんの可能性が高ければ適応外）と動脈瘤などは慎重投与にとどまり、血糖と血小板には補正と結果待ちの但し書きがある。添文は 75歳以上と NIHSS 23以上を慎重に検討する患者とし（9.1.3・9.8）、指針の慎重投与は 81歳以上・NIHSS 26以上なので、どちらの文書かを分けて読む。抗血栓薬を飲んでいる人は日本では慎重投与で、米国は抗血小板薬1剤・2剤の服用者にも静注してよいとする（補足文）。</li>
+          <li><b>血栓回収と搬送</b>：日本は 6〜24時間でも、救える領域が画像で十分なら回収を勧める（A・高）。ASPECTS 3〜5 の広い梗塞は B・高、脳底動脈閉塞は NIHSS 10以上・PC-ASPECTS 6以上で B・中、M2 閉塞や軽症は C・低とする。血栓回収の適正使用指針は、NIHSS 10以上で虚血コア 25 mL 以下なら 16時間以内を A・中、16〜24時間を B・中とし、GL より書き方が細かい。回収の機器は、原則として静注が適応外か、静注で血流が戻らなかった人を対象に承認されている（適正使用指針 1.2）。LVO を疑う人は、回収できる施設へ直接運ぶこと（Mothership）を考慮してもよい（C・中）。学会の提言は、発症3.5時間以内で静注の適応が見込まれ、搬送が15〜30分以上延びるなら近くの施設への搬送を考えるとする。米国は 6〜24時間・ASPECTS 6以上を COR 1、ASPECTS 3〜5 で 80歳未満も COR 1 とし、中・遠位の血管閉塞には益を示せなかった。</li>
+          <li><b>入院後の管理</b>：日本は急性期の高血圧をふつう下げない（D・高）。血栓溶解をしない人では、220/120 を超えて続くときや、大動脈解離・急性心筋梗塞・心不全・腎不全を合併するときに限り、慎重に下げることを考慮してもよい（C・低）。静注の前は 185/110 以上、静注後24時間は 180/105 を超えたら下げる（A・低）。意識障害や嚥下障害がある人、状態が不安定な人は禁食にして補液し（A・中）、尿道カテーテルは一律には入れない（E・低）。深部静脈血栓の予防には、体動が難しい人に間欠的空気圧迫法を使い（A・中）、弾性ストッキングは勧めない（E・中）。予防的な抗菌薬（D・高）や抗てんかん薬（D・低）、低体温療法（D・低）は勧めない。中大脳動脈の広い梗塞（悪性脳浮腫）は、18〜60歳で NIHSS 15超などの条件を満たせば 48時間以内の外減圧術を勧め（A・高）、60歳以上でも機能予後が悪いことを踏まえて考慮してよい（C・中）。日本の急性期リハ指針は、離床を 24〜48時間から始めるのが妥当かもしれないとし、軽症や高齢でない人などを選び、離床を短く回数を多くするなどの配慮をすれば、24時間以内の開始も考慮してよいとする（推奨度なし）。米国は高体温を治療して正常体温を保つことを勧め（COR 1、二次資料の転記）、看護師主導で 37.5℃を超える体温を監視・治療するプロトコルが転帰を改善したとする。24時間以内の高用量の超早期離床は、米国の GL が引く試験で転帰を悪くした（AVERT）。発熱の管理を書いた日本の推奨（2021 本体）は本文を確かめていない。</li>
+          <li><b>急性期の抗血栓薬</b>：アスピリン 160〜300 mg は発症48時間以内に始める（A・高）が、静注した人は24時間たつまで抗血栓薬を使わない。軽症の非心原性脳梗塞では、アスピリンとクロピドグレルの併用を1か月以内を目安に続ける（A・高）。軽症では、適応を慎重に検討した上でアルテプラーゼの代わりに抗血小板薬（単剤か2剤）を使うことを考慮してもよい（C・中）が、根拠の試験のアルテプラーゼは 0.9 mg/kg だった。発症48時間以内の非心原性・非ラクナ梗塞には、アルガトロバンの静注が妥当（B・中）で、非弁膜症性心房細動では DOAC を発症早期（例えば4日以内）から始めるのが妥当（B・中）。非心原性では、発症48時間以内のシロスタゾール 200 mg/日（単独か低用量アスピリンと併用）やオザグレル 160 mg/日の点滴も考慮してよい（C・中）。米国は生活に支障のない軽症に静注をせず、2剤併用を勧める。</li>
+          <li><b>病型と原因検索</b>：TOAST 分類は、大血管のアテローム硬化・心原性塞栓・小血管閉塞（ラクナ）・その他の原因・原因不明の5つに分ける。若い人や危険因子の少ない人では、頸部動脈解離・奇異性塞栓・抗リン脂質抗体などの凝固異常を探す。原因不明の塞栓性脳梗塞（ESUS）や、心房心筋症のある原因不明の脳梗塞に抗凝固薬を使っても、3つの試験で再発は減らなかった。隠れた心房細動は長く記録するほど見つかり、植込み型心電図記録計（ICM）で 12か月 12.4% 対 2.0%（CRYSTAL AF）だった。日本の ICM は、施設基準を満たす医療機関で、学会の基準で潜因性脳梗塞と判断された人に原因を調べる目的で使うときに保険の対象になる。卵円孔開存（PFO）が関わる脳梗塞は、60歳未満で閉鎖術を妥当とし（B・高）、シャントが多いなど高リスクの PFO では勧める（A・高）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>脳卒中治療 GL 2021〔改訂2025〕〔改訂2023〕（2021 本体は書籍で未確認）、rt-PA 適正治療指針 第三版と 2023年9月追補、血栓回収の適正使用指針 第5版、電子添文</td><td>2026 AHA/ASA 急性期 GL（推奨表は画像で、LOE の多くは未確認）、ESO の静注・テネクテプラーゼ・血栓回収・脳底動脈・血圧の GL、FDA の TNKase 添付文書、SAEM GRACE-3</td></tr>
+            <tr><td>静注血栓溶解</td><td>アルテプラーゼ 0.6 mg/kg（最大 60 mg）を4.5時間以内 A・高、来院1時間以内 A・高。DWI-FLAIR ミスマッチ C・中。軽症はアルテプラーゼを慎重に検討 C・中（添文はごく軽い症状だけなら投与しないことが望ましい）、代わりに抗血小板薬（単剤か2剤）を考慮 C・中（根拠の試験は 0.9 mg/kg）。テネクテプラーゼは本邦未承認（アルテプラーゼ以外の t-PA は D・中）</td><td>4.5時間以内はテネクテプラーゼ 0.25 mg/kg（最大 25 mg）かアルテプラーゼ 0.9 mg/kg（最大 90 mg）COR 1。4.5〜9時間・睡眠の中間点から9時間で、自動解析の灌流画像に救える領域があれば COR 2a（すぐに回収を受ける LVO では 4.5〜24時間の上乗せに益なし、TIMELESS）。生活に支障のない軽症は静注せず DAPT。FDA の TNKase は発症3時間以内で承認（2025-02-28）。ESO はテネクテプラーゼを優先する合意、0.4 mg/kg は使わない（Strong against/Low）</td></tr>
+            <tr><td>適応外の主な線</td><td>降圧後も 185/110 以上、血糖が補正後も &lt;50・&gt;400、血小板 ≤10万（肝硬変・血液疾患の病歴がある人。ほかは結果を待たずに始める）、PT-INR &gt;1.7、aPTT 1.5倍超、DOAC 4時間以内（半日は慎重）、1か月以内の脳梗塞、ARIA あり。81歳以上・NIHSS 26以上・痙攣・脳動脈瘤など・抗血栓薬投与中は慎重投与。添文は痙攣・動脈瘤など・3か月以内の脳梗塞を禁忌とし、75歳以上・NIHSS 23以上を慎重に検討</td><td>2026 AHA の禁忌の表（Table 8）は画像で値を確かめていない。ESO：ビタミン K 拮抗薬で INR &gt;1.7 なら静注しない（Strong/Very low）、DOAC を48時間以内に飲み特異的な凝固検査ができなければ静注しない（Strong/Very low）、血小板 &lt;10万なら静注しない（Weak/Very low）、80歳超にも静注を勧める（Strong/High）</td></tr>
+            <tr><td>血栓回収</td><td>6時間以内の ICA・M1、NIHSS ≥6、ASPECTS ≥6、mRS 0〜1 A・高。6〜24時間 A・高（適正使用指針は 16時間以内 A・中、16〜24時間 B・中）。ASPECTS 3〜5 B・高。脳底動脈 B・中。M2・軽症 C・低。静注の効果を見るために遅らせない D・高（rt-PA 指針）／A・高（適正使用指針）。静注を省いて回収 C・高（GL）／C・中（適正使用指針）。Mothership を考慮 C・中</td><td>0〜6時間 ASPECTS 3〜10（NIHSS ≥6、mRS 0〜1）COR 1、6〜24時間 ASPECTS ≥6 COR 1・LOE A、ASPECTS 3〜5 で 80歳未満 COR 1、脳底動脈（発症前 mRS 0〜1、NIHSS ≥10、PC-ASPECTS ≥6、24時間以内）COR 1。中・遠位の閉塞は益なし。ESO：0〜6時間の前方循環 LVO は Strong/High、6〜24時間は DAWN か DEFUSE-3 の選択基準を満たす人に Strong/Moderate、脳底動脈（NIHSS ≥10）は Weak/Very low</td></tr>
+            <tr><td>血圧</td><td>降圧しない D・高、220/120 超が続くか、解離・心筋梗塞・心不全・腎不全の合併で慎重な降圧を考慮 C・低。静注前 ≥185/110・静注後 &gt;180/105 で降圧 A・低。回収前の降圧は必ずしも要らない。回収後は収縮期 ≤180 B・中、回収中・回収後の ≤140 の過度な低下は避ける E・中</td><td>静注前・回収前 &lt;185/110、静注後 ≤180/105。静注後に &lt;140 を目標にしない（COR 3: No Benefit）、前方循環 LVO の再開通後72時間の &lt;140 は有害（COR 3: Harm）。ESO：回収成功後24時間 &lt;140 にしない（Strong against/High）</td></tr>
+            <tr><td>入院後の管理</td><td>呼吸と SpO2 のモニター A・高、低酸素がなければルーチンの酸素 D・中。血糖 ≤60 は直ちに補正 A・低、&lt;180 C・低。嚥下評価 A・中、口腔ケア A・中、禁食と補液（意識障害・嚥下障害など）A・中。間欠的空気圧迫（体動困難な人）A・中、弾性ストッキング E・中。予防的抗菌薬 D・高、低体温療法 D・低。外減圧（18〜60歳・48時間以内など）A・高、60歳以上 C・中。発熱の管理は 2021 本体で未確認</td><td>&gt;180 mg/dL を治療、静注インスリンで 80〜130 を目指さない（COR 3: No Benefit）。経口摂取の前に嚥下スクリーニング、動けない人に間欠的空気圧迫、高体温を治療して正常体温を保つ（いずれも二次資料の転記で COR 1）。24時間以内の高用量の離床は転帰が悪い</td></tr>
+            <tr><td>原因検索</td><td>ICM は施設基準を満たす医療機関で、潜因性脳梗塞の手引きの基準に合う人が保険の対象（D210-3、留意事項通知）。PFO 閉鎖：60歳未満 B・高、高リスク PFO A・高、60歳以上 C・低。手引きは原則60歳未満</td><td>ESUS と心房心筋症の抗凝固3試験は差なし。AAN：PFO 閉鎖を検討する人で AF のリスクがあれば 28日以上の心電図（Level B）、60歳未満で塞栓らしい梗塞と PFO があり他の原因がなければ閉鎖を勧めてよい（Level C）。SCAI：18〜60歳の PFO 関連脳梗塞に閉鎖（strong）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>72歳の男性（症例は架空）。朝6時に起きてきたとき右手が動かず、言葉が出なかった。家族によると、前夜23時に寝るまでは普段どおりだった。7時に来院し、血圧 192/100 mmHg、血糖 110 mg/dL、体重 70 kg で、NIHSS は14点だった。CT で出血はなく、ASPECTS は9だった。左中大脳動脈 M1 の閉塞を疑う。静注血栓溶解と血栓回収をどう考えるか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：M1 閉塞で NIHSS 14・ASPECTS 9 なので、血栓回収を急ぐ。最終健常確認時刻は前夜23時で8時間たっているが、救える領域が十分なら最終健常から24時間以内の回収を勧め（GL A・高）、適正使用指針では NIHSS 10以上で虚血コア 25 mL 以下なら16時間以内が A・中になる。時刻だけでは静注できない。発見の6時から4.5時間以内に MRI で DWI の病変が FLAIR で目立たなければ静注を考慮してもよい（C・中、rt-PA 指針では慎重投与）が、その場合も静注の効果を見るために回収を遅らせない（rt-PA 指針【D，高】、適正使用指針 A・高）。回収を迅速に行える施設では、静注をせずに回収から始めることも考慮してよい（GL C・高）。日本の GL は回収の前の降圧を必ずしも必要としないが、静注するなら先に 185/110 未満へ下げ（A・低）、アルテプラーゼ 0.6 mg/kg×70 kg＝42 mg のうち 4.2 mg を1〜2分で、残りを1時間で入れる。</li>
+          <li><b>米国</b>：最終健常から 6〜24時間で ASPECTS 6以上の M1 閉塞なので、NIHSS 14 は 6以上にあたり、発症前の mRS が 0〜1 なら血栓回収を勧める（COR 1・LOE A）。回収の前も血圧を 185/110 未満に下げるのが妥当とされる（補足文）。起床時の発症で睡眠の中間点（2時30分）から9時間以内なので、自動解析の灌流画像に救える領域があれば静注を考慮してもよいとされる（COR 2a）。ただし AHA の補足文は、すぐに回収を受けた LVO の人ではテネクテプラーゼを足しても転帰が良くならなかった（TIMELESS）として、回収ができないか遅れる LVO の人なら静注が正当化されうるとする。欧州は、起床から4.5時間以内に回収のできる施設へ直接来た前方循環 LVO なら、DWI-FLAIR か灌流画像のミスマッチがある人を選んで、静注と回収を併用するよう専門家合意で提案する（ESO-ESMINT 2022）。テネクテプラーゼを使う場合は 70 kg 以上 80 kg 未満の帯で 20 mg になるが、FDA の承認は発症3時間以内だけだ。</li>
+          <li><b>教えるポイント</b>：起床時の発症は「寝る前に普段どおりだった時刻」から数え、目が覚めた時刻から数えない。回収できる LVO では回収を急ぎ、静注をしても効果を待たない。起床時に静注を足すかは、国で扱いが違う。日本は発見から4.5時間以内の DWI-FLAIR ミスマッチで静注を考慮してよく、静注の適応があれば回収の人にも回収の前に始め、迅速に回収できる施設なら静注を省く選択肢もある。米国は、根拠の WAKE-UP が回収を予定する人を除いていたことと、すぐに回収を受けた人で益がなかった TIMELESS から、延長時間帯の静注を回収できないか遅れる人で考える。欧州は、起床から4.5時間以内に来た前方循環の LVO なら、選んだ人に静注と回収の併用を合意で提案する（3ステップの1・2）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本脳卒中学会 脳卒中ガイドライン委員会. 脳卒中治療ガイドライン2021〔改訂2025〕改訂項目. 2025年6月30日（PDF p.29、p.31、p.35、p.39、p.41-42、p.45-48、p.50、p.55、p.58、p.62）.</li>
+        <li>日本脳卒中学会 脳卒中ガイドライン委員会. 脳卒中治療ガイドライン2021〔改訂2023〕改訂項目. 2023年6月30日（PDF p.33、p.52、p.76）.</li>
+        <li>日本脳卒中学会. 静注血栓溶解（rt-PA）療法 適正治療指針 第三版. 2019年3月（PDF p.7-8、p.11-14、p.16、p.19-23、p.30-33。指針の頁は PDF の頁より3小さい）.</li>
+        <li>日本脳卒中学会. 静注血栓溶解（rt-PA）療法 適正治療指針 第三版 2023年9月追補（PDF p.7-8、p.10-13、p.11 表4改訂）.</li>
+        <li>日本脳卒中学会・日本脳神経外科学会・日本脳神経血管内治療学会. 経皮経管的脳血栓回収用機器 適正使用指針 第5版. 2023年8月（1.2、推奨2.2〜2.4、3.1・3.2。PDF p.7-8）.</li>
+        <li>日本脳卒中学会. 植込み型心電図記録計の適応となり得る潜因性脳梗塞患者の診断の手引き. 2016年5月（表1、PDF p.7）.</li>
+        <li>日本脳卒中学会・日本循環器学会・日本心血管インターベンション治療学会. 潜因性脳梗塞に対する経皮的卵円孔開存閉鎖術の手引き 第2版. 2023年6月（表6、p.9）.</li>
+        <li>日本脳卒中学会. 脳卒中急性期リハビリテーションの指針. 2023年5月1日（CQ1-3、p.11-13）.</li>
+        <li>総務省消防庁. 令和4年度 救急業務のあり方に関する検討会 第3回 資料2（p.4-5）.</li>
+        <li>厚生労働省 先進医療会議. 先進医療Bの試験終了に伴う取下げについて（先-3）. 2026年8月6日.</li>
+        <li>厚生労働省 医療上の必要性の高い未承認薬・適応外薬検討会議. 日本脳卒中学会の要望書 Tenecteplase（IV-198）. 2025年11月4日、2026年4月18日追記.</li>
+        <li>厚生労働省. 令和8年度 診療報酬点数表（医科）D210-3（p.196）、診療報酬の算定方法の一部改正に伴う実施上の留意事項について（医科）D210-3（p.407）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：グルトパ注 2026年11月改訂（第4版）、アクチバシン注 2026年11月改訂（第3版）、プリズバインド静注液2.5g 2025年12月改訂（第6版）、バイアスピリン錠100mg 2026年10月改訂（第5版）、プラビックス錠25mg/75mg 2023年1月改訂（第5版）.</li>
+        <li>日本めまい平衡医学会 学会のあり方委員会. 急性期めまいの診療フローチャート. Equilibrium Res 2019;78(6):607-610（表1）.</li>
+        <li>日本めまい平衡医学会 編. 前庭神経炎診療ガイドライン 2021年版. 金原出版（手元にあるのは p.1・p.30-34 の抜粋）.</li>
+        <li>Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association. Stroke 2026;57(8):e316-e436（訂正記事 Stroke 2026;57(8):e461-e467 があり、中身は確かめていない）.</li>
+        <li>Gonzalez NR, Prabhakaran S, et al. Response to Request for Modification of the 2026 AHA/ASA Acute Ischemic Stroke Guidelines: Endovascular Thrombectomy Imaging Selection in the 6- to 24-Hour Window. Stroke 2026;57(9):2939-2948.</li>
+        <li>Berge E, et al. European Stroke Organisation (ESO) guidelines on intravenous thrombolysis for acute ischaemic stroke. Eur Stroke J 2021;6(1):I-LXII.</li>
+        <li>Alamowitch S, et al. European Stroke Organisation (ESO) expedited recommendation on tenecteplase for acute ischaemic stroke. Eur Stroke J 2023;8(1):8-54.</li>
+        <li>Turc G, et al. European Stroke Organisation (ESO) - European Society for Minimally Invasive Neurological Therapy (ESMINT) Guidelines on Mechanical Thrombectomy in Acute Ischaemic Stroke. Eur Stroke J 2019;4(1):6-12.</li>
+        <li>Strbian D, et al. European Stroke Organisation (ESO) and European Society for Minimally Invasive Neurological Therapy (ESMINT) guideline on acute management of basilar artery occlusion. Eur Stroke J 2024;9(4):835-884.</li>
+        <li>Sandset EC, et al. 2025 update to the European Stroke Organisation (ESO) guideline on blood pressure management in acute ischaemic stroke and intracerebral haemorrhage. Eur Stroke J 2026;11(5):aakag004.</li>
+        <li>Genentech. TNKase (tenecteplase) Prescribing Information. Revised 2/2025（FDA BLA 103909/S-5197、2025年2月28日承認）.</li>
+        <li>Edlow JA, et al. Guidelines for reasonable and appropriate care in the emergency department 3 (GRACE-3): Acute dizziness and vertigo in the emergency department. Acad Emerg Med 2023;30:442-486.</li>
+        <li>Kattah JC, Talkad AV, Wang DZ, et al. HINTS to diagnose stroke in the acute vestibular syndrome. Stroke 2009;40:3504-3510.</li>
+        <li>Martin-Schild S, et al. Zero on the NIHSS does NOT equal the absence of stroke. Ann Emerg Med 2011;57:42-45.</li>
+        <li>Inoa V, et al. Lower NIH stroke scale scores are required to accurately predict a good prognosis in posterior circulation stroke. Cerebrovasc Dis 2014;37:251-255.</li>
+        <li>Smith EE, et al. Accuracy of prediction instruments for diagnosing large vessel occlusion in individuals with suspected stroke: a systematic review for the 2018 Guidelines for the Early Management of Patients With Acute Ischemic Stroke. Stroke 2018;49:e111-e122.</li>
+        <li>Tsivgoulis G, et al. Safety of intravenous thrombolysis in stroke mimics: prospective 5-year study and comprehensive meta-analysis. Stroke 2015;46:1281-1287.</li>
+        <li>Adams HP Jr, Bendixen BH, Kappelle LJ, et al. Classification of subtype of acute ischemic stroke. Definitions for use in a multicenter clinical trial. TOAST. Stroke 1993;24:35-41.</li>
+        <li>Sanna T, Diener HC, Passman RS, et al. Cryptogenic stroke and underlying atrial fibrillation. N Engl J Med 2014;370:2478-2486（CRYSTAL AF）.</li>
+        <li>Gladstone DJ, Spring M, Dorian P, et al. Atrial fibrillation in patients with cryptogenic stroke. N Engl J Med 2014;370:2467-2477（EMBRACE）.</li>
+        <li>Hart RG, Sharma M, Mundl H, et al. Rivaroxaban for stroke prevention after embolic stroke of undetermined source. N Engl J Med 2018;378:2191-2201（NAVIGATE ESUS）.</li>
+        <li>Diener HC, Sacco RL, Easton JD, et al. Dabigatran for prevention of stroke after embolic stroke of undetermined source. N Engl J Med 2019;380:1906-1917（RE-SPECT ESUS）.</li>
+        <li>Kamel H, et al. Apixaban to prevent recurrence after cryptogenic stroke in patients with atrial cardiopathy: the ARCADIA randomized clinical trial. JAMA 2024;331:573-581.</li>
+        <li>Messé SR, et al. Practice advisory update summary: patent foramen ovale and secondary stroke prevention. Neurology 2020;94:876-885.</li>
+        <li>Kavinsky CJ, et al. SCAI Guidelines for the Management of Patent Foramen Ovale. J Soc Cardiovasc Angiogr Interv 2022;1(4):100039.</li>
+        <li>McClelland G, et al. The frequency, characteristics and aetiology of stroke mimic presentations: a narrative review. Eur J Emerg Med 2019;26:2-8.</li>
+        <li>Turc G, Tsivgoulis G, Audebert HJ, et al. European Stroke Organisation - European Society for Minimally Invasive Neurological Therapy expedited recommendation on indication for intravenous thrombolysis before mechanical thrombectomy in patients with acute ischaemic stroke and anterior circulation large vessel occlusion. Eur Stroke J 2022;7(1):I-XXVI（PMID 35300256）.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

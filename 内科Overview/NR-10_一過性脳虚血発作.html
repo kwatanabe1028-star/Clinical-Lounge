@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一過性脳虚血発作 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="神経" data-lg-page="一過性脳虚血発作 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Transient Ischemic Attack</span>
+      <h1 class="lg-pagehead__ttl">一過性脳虚血発作 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NR-10 ・ 優先度 A ・ MKSAP：Stroke ・ 疾患群：神経1</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">TIA は症状が消えても脳梗塞の前触れなので、その日のうちに原因を調べながら抗血小板薬を始める。</h2>
+        <p class="kp1__lede">一過性脳虚血発作の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>症状が消えても脳梗塞の前触れとして扱う</b><span>TIA は、脳か網膜の虚血で起きた神経症状が24時間以内に消え、画像に急性梗塞がないものをいう（日本脳卒中学会 2019年10月）。日本の GL は、TIA を疑えば可及的速やかに発症機序を評価し、治療を直ちに始めるよう勧める（推奨度A・エビデンスレベル高）。TIA か軽い脳梗塞の人を、迅速に評価できる21か国61施設で追った登録（TIAregistry）でも、脳卒中は 2日 1.5%、7日 2.1%、90日 3.7% に起きた。</span></li>
+        <li><span class="kp1__no">2</span><b>ABCD2 だけで帰すかを決めない</b><span>ABCD2（年齢・血圧・症状・持続時間・糖尿病で 0〜7点）は再発の危険の目安になり、日本は予測スコアの使用を妥当とする（B・中）。ただしメタ解析では、4点以上で区切っても感度 86.7%・特異度 35.4% にとどまり、3点以下の人の 20% に 50% を超える頸動脈狭窄か心房細動があった。英国 NICE はスコアで再発の危険や紹介の急ぎ具合を決めないよう勧め（do not）、欧州 ESO もスコア単独で決めないよう勧める（抄録）。</span></li>
+        <li><span class="kp1__no">3</span><b>アスピリンをすぐ始め、高リスクは2剤を短く併用する</b><span>日本は発症48時間以内にアスピリン 160〜300 mg を勧める（A・高）。ABCD2 4点以上の高リスク TIA では、急性期に限ってアスピリンとクロピドグレルを併用するのが妥当とされ（B・高）、解説は併用を21日以内とする。日本の GL が引く CHANCE では、初日にクロピドグレル 300 mg とアスピリン 75〜300 mg を飲み、2日目からクロピドグレル 75 mg とアスピリン 75 mg を21日まで続け、22日目からクロピドグレルだけにした（電子添文の維持量はアスピリン 100 mg、クロピドグレル 75 mg）。クロピドグレルの初回 300 mg は電子添文では PCI の効能にしかないが、GL の解説は TIA の再発抑制でも診療報酬の審査上認められるとする。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>MRI に梗塞が写ったら TIA と呼ばない</b>：今の日本の定義では、症状が消えても拡散強調画像（DWI）に急性梗塞があれば脳梗塞になる。「画像上で梗塞巣のある TIA」という言い方はもう使わない。ABCD3-I の「DWI の急性期病変 2点」は定義が変わる前に作られた項目で、卵円孔開存（PFO）閉鎖術の手引きも今の定義の TIA を対象外とし、画像に病巣があれば脳梗塞として扱う。欧州 ESO は「24時間未満」という時間の定義を実用的としてとるので、論文を読むときはどちらの定義かを確かめる。</li>
+          <li><b>TIA に似た別の病気を見分ける</b>：NICE の委員会は、TIA 疑いの 30〜50% が別の診断になると説明している。多いのは片頭痛の前兆・てんかん発作・失神・機能性の症状で、NICE は低血糖でないことを確かめるよう求める。ちかちかする光やしびれが広がる症状（陽性症状）や意識の障害があるとミミックと診断されやすく、急に力が抜ける・言葉が出ない症状（陰性症状）や言語の障害があると TIA と診断されやすい（系統的レビュー、抄録）。日本では、rt-PA 適正治療指針が脳卒中と間違えやすい病気（stroke mimic）として、てんかん発作・片頭痛・転換性障害・低血糖・末梢性めまいなどを挙げている（第三版 PDF p.19-20）。TIA に似た病気だけを扱った記載は、今回調べた日本の GL・指針にはない。</li>
+          <li><b>頭部 CT が正常でも安心しない</b>：CT は出血や腫瘍を見つけるための検査で、TIA の原因は写らない。NICE は、頭痛・抗凝固薬・頭部外傷のように CT で分かる別の病気を疑うとき以外は、TIA で頭部 CT を撮らないよう勧める（do not）。AHA/ASA 2009 は発症24時間以内の頭部の画像検査を求め、拡散強調像を含む MRI が望ましいとする。頸部血管の画像とできるだけ早い心電図も挙げる（抄録）。改訂2023 の TIA の項目には、何時間以内にどの検査をするかを決めた推奨文がない。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>TIA は、症状が消えても脳梗塞の前触れとして扱います。その日のうちに原因を調べながら、抗血小板薬を始めます。
+
+MRI に新しい梗塞が写れば、症状が消えていても TIA ではなく脳梗塞と呼びます。TIA は、脳か網膜の血流が一時的に足りなくなり、症状が24時間以内に消えたものです。片目に急にカーテンが下りたように見えなくなる一過性黒内障も、網膜の TIA に入ります。
+
+TIA のあとの脳梗塞は最初の数日に集中するので、来たその日に動きます。すぐに評価できる施設で TIA か軽い脳梗塞の方を追った国際的な登録でも、2日で1.5%、90日で3.7%が脳卒中を起こしました。英国では、専門外来ですぐ治療する体制にしたところ、90日の脳卒中が10%から2%に減りました。日本のガイドラインも、TIA を疑ったらすぐ原因を調べ、治療を始めるよう勧めています。
+
+ABCD2 の点数が低くても、それだけで帰してはいけません。ABCD2 は年齢、血圧、症状、持続時間、糖尿病で0から7点をつけ、4点以上が高リスクの目安です。ただ、点数が低い人の5人に1人に、50%を超える頸動脈の狭窄か心房細動が隠れていました。英国のガイドラインは、点数で急ぎ具合を決めないよう求めています。外来ですぐに頸動脈の画像と心電図を調べられないなら、入院で調べるのが妥当だと米国の声明は述べています。
+
+日本では、発症48時間以内にアスピリンを160から300ミリグラム始めます。ABCD2 が4点以上なら、クロピドグレルを足して2剤にするのが妥当とされています。2剤にするときは、2日目からアスピリンを100ミリグラムに減らし、クロピドグレル75ミリグラムと合わせて飲みます。併用の期間は21日以内を目安にし、そのあとは1剤に戻します。21日を超えて続けても再発が減るという結果がなく、出血が増えるおそれがあるからです。クロピドグレルを最初に300ミリグラム飲む方法は、電子添文では心臓のカテーテル治療にしか書かれていません。ただ日本のガイドラインは、TIA でも診療報酬の審査上認められると解説しています。
+
+TIA に似た病気と迷ったら、TIA として調べるほうが安全です。紛れ込みやすいのは片頭痛の前兆、てんかん、失神、低血糖です。光がちかちかする、しびれが広がっていくといった症状が足されていく形は、TIA 以外の病気と診断されやすいと分かっています。それに比べて、急に力が抜ける、言葉が出ないといった症状が欠ける形では、TIA と診断されることが多くなります。
+
+まとめると、TIA は症状が消えた今こそ、脳梗塞を防げる時間です。点数だけで帰さず、英国と欧州の基準どおり、発症から24時間以内に専門医が原因を調べます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>TIA は症状が消えているので軽く見られやすいが、その数日のうちに脳梗塞が起きやすい。だから来院した日のうちに抗血小板薬を始め、頸動脈狭窄や心房細動といった原因を探す。ミミックを見分けることがその前提になる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>症状が消えても前触れとして扱い、点数だけで帰さない</b><span>共通の入口でミミックを除き検査をそろえたあと、左は日本の脳卒中治療 GL 2021〔改訂2023〕〔改訂2025〕、右は英国 NICE NG128・欧州 ESO の TIA GL・米国 2026 AHA/ASA 急性期 GL を流れにしたもの。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">一過性の神経症状が消えて来院する</span><span class="fc__sub">片頭痛の前兆・てんかん発作・失神・末梢性めまいなどのミミックを考え、低血糖でないことを確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">血管画像と心電図で原因を探す</span><span class="fc__sub">AHA/ASA 2009 の抄録は24時間以内の画像（拡散強調像を含む MRI が望ましい）・頸部血管の画像・心電図を挙げる。日本の TIA の項目に検査の推奨文はない。DWI に急性梗塞があれば脳梗塞（NR-09）</span></div><div class="fc__fork"><span>治療する<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（脳卒中治療 GL 2021〔改訂2023〕〔改訂2025〕）</p><div class="fc__box"><span class="fc__t">可及的速やかに機序を評価し、治療を直ちに始める</span> <span class="fc__cls">A・高</span><span class="fc__sub">何時間以内にどの検査をするか、入院の基準は推奨文にない。予測スコアの使用は妥当（B・中）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">アスピリン 160〜300 mg を発症48時間以内に</span> <span class="fc__cls">A・高</span><span class="fc__sub">急性期以後は脳梗塞の再発予防に準じる（A・中）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>ABCD2 が4点以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アスピリン＋クロピドグレルを急性期に限って併用するのが妥当</span> <span class="fc__cls">B・高</span><span class="fc__sub">解説は21日以内。CHANCE は2日目からクロピドグレル 75 mg＋アスピリン 75 mg（電子添文の維持量はアスピリン 100 mg）。初回 300 mg は電子添文では PCI だけだが、審査上認められる</span></div></div></div><div class="fc__arrow"><span>どちらでも、並行して</span></div><div class="fc__box"><span class="fc__t">症候性の頸動脈狭窄には CEA</span> <span class="fc__cls">70〜99% A・高／中等度 B・高</span><span class="fc__sub">最良の内科治療に加え、熟達した術者と施設で。発症後早期が妥当（B・中）で、併用の期間を待たない。心房細動が見つかれば抗凝固薬へ（NR-15）</span></div><p class="fc__foot">PFO 閉鎖術の手引きは、今の定義の TIA を対象外とする。TIA に似た病気は、日本では rt-PA 適正治療指針が脳卒中のミミックとして挙げる（TIA だけを扱った記載はない）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（NICE NG128・ESO 2021・2026 AHA/ASA）</p><div class="fc__box"><span class="fc__t">すぐ紹介し、発症24時間以内に専門医が診る</span> <span class="fc__cls">NICE</span><span class="fc__sub">禁忌がなければアスピリン 300 mg をすぐ始める（offer）。頭痛・抗凝固薬・頭部外傷などで別の病気を疑うとき以外は頭部 CT を撮らない（do not）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">ABCD2 などのスコアで急ぎ具合を決めない</span> <span class="fc__cls">NICE do not</span><span class="fc__sub">NICE はスコアを使わない。ESO はスコア単独で決めない（抄録）。メタ解析では4点以上で区切っても感度 86.7%・特異度 35.4%</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>心原性でなく、ABCD2 4点以上の高リスク TIA？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アスピリン＋クロピドグレルを短期間</span> <span class="fc__cls">ESO strong</span><span class="fc__sub">ESO（抄録）。2026 AHA は Synopsis で24時間以内に初回量つきで始め21〜90日で1剤へ（COR 未確認）。動脈硬化性なら24〜72時間の開始も COR 2a</span></div></div></div><div class="fc__arrow"><span>どちらでも、並行して</span></div><div class="fc__box"><span class="fc__t">症候性の頸動脈狭窄 70〜99% は CEA、できれば2週間以内</span> <span class="fc__cls">Strong</span><span class="fc__sub">70〜99% の CEA は Moderate、手術が適する 50〜99% で2週間以内は High（ESO 2021）。PFO 関連脳梗塞の既往がない TIA に PFO 閉鎖術はしない（SCAI conditional）</span></div><p class="fc__foot">AHA/ASA 2009 の定義の声明と ESO 2021 は抄録だけ読んだ。ESO は24時間未満という時間の定義をとる。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>定義</b>：日本脳卒中学会は 2019年10月、ICD-11 に合わせて組織で決める定義（tissue-based definition）に統一した。症状の長さではなく、脳に梗塞が残ったかで TIA と脳梗塞を分ける。AHA/ASA 2009 も急性梗塞がないことで定義する（抄録）。2016年の植込み型心電図記録計（ICM）の手引きは定義が変わる前の文書で、MRI で病巣が見つかった一過性脳虚血の患者にも、塞栓源は不明でも塞栓性の機序が強く疑われれば ICM の検査を許容すると書く。今の定義ではこれは脳梗塞にあたる。TIA のあとに症状が再び出たら、rt-PA 適正治療指針は二度目に症状が出た時刻を発症時刻とし、適応外の「1か月以内の脳梗塞」に症状が短時間で消えたものを含めない（NR-09）。</li>
+          <li><b>早い時期の再発</b>：日本の GL は、TIA のあとの脳梗塞は90日以内、24〜48時間の早い時期に多いとし（原文は途中の語が欠けている）、早期に治療すると90日の大きな脳卒中が 80% 減ったこと、日本の多施設研究で1年以内の脳卒中再発が 8% だったことを載せる。古いメタ解析では7日の脳卒中は 5.2% で、専門施設で緊急に治療した研究では 0.9%、緊急治療のない地域の研究では 11.0% と大きく違った。英国の EXPRESS では、専門外来ですぐ治療する体制にしたあと、90日の脳卒中が 10.3% から 2.1% に減った（前後比較）。</li>
+          <li><b>ミミック</b>：TIA を疑った人の少なくとも2割はミミックで、ABCD2 の点数では見分けられない。英国の TIA クリニックの 1532 例では 22% が別の病気と診断され、紹介例では最大 60% が最終的に TIA ではなかった（Nadarajan 2014）。最も多いのは片頭痛の前兆で、TIA 疑いの最大約2割を占める。短く言葉が止まる発作を同じ形で繰り返すなら、TIA よりおそらくてんかんである。ミミックの 35〜41% は ABCD2 が4点以上になる。</li>
+          <li><b>ABCD2 とその限界</b>：ABCD2 は再発の目安にはなるが、低い点でも帰す根拠にはならない。60歳以上 1点、収縮期 140 mmHg 以上か拡張期 90 mmHg 以上 1点、片側の運動麻痺 2点（麻痺を伴わない言語障害 1点）、持続 60分以上 2点（10〜59分 1点）、糖尿病 1点で数える。作成した研究では2日の脳卒中は 6〜7点 8.1%、4〜5点 4.1%、0〜3点 1.0% だった。カナダの Canadian TIA Score（13項目）は、救急外来の TIA か軽い脳卒中 7607 例で、7日以内の脳卒中か頸動脈の血行再建を予測する AUC が 0.70 で、ABCD2 の 0.60 より高かった。どのスコアも、頸動脈狭窄と心房細動は検査しないと見つからない。</li>
+          <li><b>救急での検査と帰宅の判断</b>：点数が低くても、発症24時間以内に専門医が診て血管と心電図を調べられないなら帰さない（NICE・ESO）。NICE はすぐに紹介して、発症から24時間以内に専門医が診るよう求める。ESO も24時間以内の専門医の評価を勧める（抄録）。AHA/ASA 2009 は、発症24時間以内の頭部の画像（拡散強調像を含む MRI が望ましい）、頸部血管の画像、できるだけ早い心電図を挙げ、原因が分からない人には長時間の心電図モニターと心エコーを妥当とする（抄録）。72時間以内の受診で ABCD2 3点以上か、外来で評価を早く終えられないときは入院を妥当とした（抄録）。NICE は MRI を専門医の評価のあとに考慮するとし、改訂2023 の TIA の項目には入院の基準と検査の時間を決めた推奨文がない。</li>
+          <li><b>抗血小板薬</b>：抗血小板薬はすぐに始め、2剤の併用は高リスクの人に短く使う。日本は発症48時間以内にアスピリン 160〜300 mg を始め（A・高）、ABCD2 4点以上では急性期に限った併用が妥当とされる（B・高）。NICE は TIA を疑った時点で、禁忌がなければアスピリン 300 mg をすぐ始める（offer）。ESO は心原性でない高リスク TIA（ABCD2 4点以上）に、クロピドグレルとアスピリンの短期併用を強く勧める（抄録）。2026 AHA は Synopsis で、ABCD2 4点以上の高リスク TIA には24時間以内にクロピドグレル初回 300 か 600 mg で併用を始め、21〜90日で1剤に戻すと益があり、90日を超えると出血が増えるとまとめる（この推奨の COR は未確認）。ABCD2 4点以上で動脈硬化が原因と考えられる人（50% 以上の狭窄など）では、24〜72時間に始める21日の併用も妥当とする（COR 2a）。</li>
+          <li><b>急性期のあと</b>：急性期以後の TIA は、脳梗塞の再発予防に準じて治療する（A・中）。症候性の頸動脈狭窄が中等度以上なら（NASCET 法）、最良の内科治療に加えて熟達した術者と施設で CEA を行う。70〜99% では勧められ（A・高）、中等度狭窄でも妥当とされる（B・高）。発症後早期に行うのが妥当とされる（B・中）ので、2剤併用と並行して血管の結果を見る。欧州は症候性 70〜99% に CEA を強く勧め（Strong/Moderate）、手術が適する 50〜99% では、できれば最後の発作から2週間以内に行うよう強く勧める（Strong/High）。心房細動が見つかれば抗凝固薬に切り替える（NR-15）。米国 SCAI は、PFO が関わる脳梗塞の既往がない TIA には PFO 閉鎖術をしないよう提案する（conditional）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>定義</td><td>脳か網膜の虚血による一過性の神経症状で、24時間以内に消え、急性梗塞の所見がないもの（日本脳卒中学会 2019年10月、ICD-11 に合わせた）</td><td>AHA/ASA 2009：脳・脊髄・網膜の局所の虚血による一過性の神経機能障害で、急性梗塞がないもの（組織の定義、抄録）。ESO 2021：24時間未満の一過性症状（時間の定義、抄録）</td></tr>
+            <tr><td>評価の速さ</td><td>可及的速やかに発症機序を評価し、治療を直ちに開始 A・高（改訂2023 の TIA の項目に、何時間以内・どの検査かの推奨文はない）</td><td>NICE：すぐ紹介し発症24時間以内に専門医が診る。ESO：24時間以内の専門医の評価（recommend）、TIA クリニック（suggest）（抄録）</td></tr>
+            <tr><td>リスクスコア</td><td>ABCD2 をはじめとする予測スコアの使用 B・中</td><td>NICE：スコアで再発の危険や紹介の急ぎ具合を決めない（do not）。ESO：スコア単独で決めない（抄録）。AHA/ASA 2009：72時間以内の受診で ABCD2 3点以上か、外来で評価を早く終えられないなら入院は妥当（抄録）</td></tr>
+            <tr><td>画像</td><td>改訂2023 の TIA の項目に推奨文なし</td><td>NICE：頭痛・抗凝固薬・頭部外傷などで別の病気を疑うとき以外は頭部 CT をしない（do not）、専門医が診た同じ日の MRI を考慮。AHA/ASA 2009：24時間以内の画像検査、拡散強調像を含む MRI が望ましい（抄録）。ESO：50% 以上の狭窄の確認に MRA か CTA（抄録）</td></tr>
+            <tr><td>抗血小板薬</td><td>アスピリン 160〜300 mg を48時間以内 A・高。ABCD2 4点以上は急性期に限った併用が妥当 B・高（解説は21日以内）。電子添文の維持量はアスピリン 100 mg・クロピドグレル 75 mg（出血しやすい人は 50 mg から）。クロピドグレル初回 300 mg は電子添文では PCI だけで、TIA でも審査上認められる（改訂2025 解説）</td><td>NICE：禁忌がなければアスピリン 300 mg をすぐ（offer）。ESO：ABCD2 4点以上の非心原性に短期の併用（strong、抄録）。2026 AHA：ABCD2 4点以上なら24時間以内に始め 21〜90日（Synopsis、COR 未確認）、ABCD2 4点以上で動脈硬化性なら24〜72時間の開始も COR 2a</td></tr>
+            <tr><td>PFO と ICM</td><td>PFO 閉鎖術の手引きは今の定義の TIA を対象外とする。ICM の手引き（2016）は定義が変わる前の文書</td><td>SCAI：PFO が関わる脳梗塞の既往がない TIA に PFO 閉鎖術をしない（conditional/very low）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>58歳の男性（症例は架空）。高血圧の治療を受けている。今朝、右目の前にカーテンが下りるように見えなくなり、5分ほどで元に戻った。来院時は神経所見に異常がなく、血圧 146/88 mmHg、血糖 102 mg/dL、心電図は洞調律だった。ABCD2 は1点。帰してよいか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：ABCD2 が1点でも帰さず、すぐに頸動脈を調べる。片目の一過性の視力低下（一過性黒内障）は網膜の虚血で、TIA の定義に入る。可及的速やかに発症機序を評価し、治療を直ちに始める（A・高）。アスピリン 160〜300 mg を始め（A・高）、頸動脈エコーか MRA・CTA で右の内頸動脈を調べる。症候性の狭窄（NASCET 法）なら、最良の内科治療に加えて熟達した術者と施設での CEA を勧め（70〜99% は A・高）、中等度狭窄でも妥当とされる（B・高）。どちらも発症後早期に行うのが妥当とされる（B・中）。ABCD2 4点以上という併用の条件には当たらない。</li>
+          <li><b>米国</b>：英国・欧州・米国のどれも、1点だからといって帰す根拠にはしない。NICE は禁忌がなければアスピリン 300 mg をすぐ始め、24時間以内に専門医が診るよう求め、点数は使わない。ESO も点数単独で決めず、同じ側の大血管の病変を高リスクの特徴に入れる（抄録）。症候性 70〜99% の狭窄なら CEA を強く勧め（Strong/Moderate）、手術をするなら最後の発作からできれば2週間以内に行う（Strong/High）。米国 AHA/ASA 2009 は、外来で評価を早く終えられないなら入院を妥当とする（抄録）。</li>
+          <li><b>教えるポイント</b>：ABCD2 が低くても、頸動脈狭窄と心房細動は検査しないと見つからない。点数が低くても、発症24時間以内（NICE・ESO）に血管と心電図を調べられないなら帰さない（3ステップの2）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本脳卒中学会 脳卒中ガイドライン委員会. 脳卒中治療ガイドライン2021〔改訂2023〕改訂項目. 2023年6月30日（PDF p.53-54、p.62-63）.</li>
+        <li>日本脳卒中学会 脳卒中ガイドライン委員会. 脳卒中治療ガイドライン2021〔改訂2025〕改訂項目. 2025年6月30日（PDF p.55-56）.</li>
+        <li>日本脳卒中学会. 静注血栓溶解（rt-PA）療法 適正治療指針 第三版. 2019年3月（PDF p.12-13、p.19-20）.</li>
+        <li>日本脳卒中学会・日本循環器学会・日本心血管インターベンション治療学会. 潜因性脳梗塞に対する経皮的卵円孔開存閉鎖術の手引き 第2版. 2023年6月（CQ1、p.7）.</li>
+        <li>日本脳卒中学会. 植込み型心電図記録計の適応となり得る潜因性脳梗塞患者の診断の手引き. 2016年5月（PDF p.7）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：バイアスピリン錠100mg 2026年10月改訂（第5版）、プラビックス錠25mg/75mg 2023年1月改訂（第5版）.</li>
+        <li>Easton JD, et al. Definition and evaluation of transient ischemic attack: a scientific statement for healthcare professionals from the American Heart Association/American Stroke Association. Stroke 2009;40:2276-2293.</li>
+        <li>Amin HP, et al. Diagnosis, workup, risk reduction of transient ischemic attack in the emergency department setting: a scientific statement from the American Heart Association. Stroke 2023;54:e109-e121.</li>
+        <li>Johnston SC, et al. Validation and refinement of scores to predict very early stroke risk after transient ischaemic attack. Lancet 2007;369:283-292.</li>
+        <li>Wardlaw JM, et al. ABCD2 score and secondary stroke prevention: meta-analysis and effect per 1,000 patients triaged. Neurology 2015;85:373-380.</li>
+        <li>National Institute for Health and Care Excellence. Stroke and transient ischaemic attack in over 16s: diagnosis and initial management (NG128). 2019年5月1日公表、2022年4月13日更新（2026年3月27日に見直し、TIA の推奨は変更なし）.</li>
+        <li>Perry JJ, et al. Prospective validation of Canadian TIA Score and comparison with ABCD2 and ABCD2i for subsequent stroke risk after transient ischaemic attack: multicentre prospective cohort study. BMJ 2021;372:n49.</li>
+        <li>Fonseca AC, Merwick Á, et al. European Stroke Organisation (ESO) guidelines on management of transient ischaemic attack. Eur Stroke J 2021;6(2):CLXIII-CLXXXVI（PMID 34414299）.</li>
+        <li>Amarenco P, et al. One-year risk of stroke after transient ischemic attack or minor stroke. N Engl J Med 2016;374:1533-1542.</li>
+        <li>Rothwell PM, et al. Effect of urgent treatment of transient ischaemic attack and minor stroke on early recurrent stroke (EXPRESS study): a prospective population-based sequential comparison. Lancet 2007;370:1432-1442.</li>
+        <li>Lavallée PC, et al. A transient ischaemic attack clinic with round-the-clock access (SOS-TIA): feasibility and effects. Lancet Neurol 2007;6:953-960.</li>
+        <li>Giles MF, Rothwell PM. Risk of stroke early after transient ischaemic attack: a systematic review and meta-analysis. Lancet Neurol 2007;6:1063-1072.</li>
+        <li>Nadarajan V, Perry RJ, Johnson J, Werring DJ. Transient ischaemic attacks: mimics and chameleons. Pract Neurol 2014;14:23-31.</li>
+        <li>Fitzpatrick T, et al. How do neurologists diagnose transient ischemic attack: a systematic review. Int J Stroke 2019;14:115-124.</li>
+        <li>Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association. Stroke 2026;57(8):e316-e436.</li>
+        <li>Bonati LH, Kakkos S, Berkefeld J, et al. European Stroke Organisation guideline on endarterectomy and stenting for carotid artery stenosis. Eur Stroke J 2021;6(2):I-XLVII（PMID 34414302）.</li>
+        <li>Kavinsky CJ, et al. SCAI Guidelines for the Management of Patent Foramen Ovale. J Soc Cardiovasc Angiogr Interv 2022;1(4):100039.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
