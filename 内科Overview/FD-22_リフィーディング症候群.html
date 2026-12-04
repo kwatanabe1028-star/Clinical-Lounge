@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リフィーディング症候群 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="リフィーディング症候群 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Refeeding Syndrome</span>
+      <h1 class="lg-pagehead__ttl">リフィーディング症候群 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム FD-22 ・ 優先度 A ・ MKSAP：Comprehensive Support of Hospitalized and Critically Ill Patients ・ 疾患群：—</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">長く食べていない人の栄養は少ないカロリーから始め、最初の数日は P・K・Mg を測り続ける。</h2>
+        <p class="kp1__lede">リフィーディング症候群の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>始める前に高リスクを見つける</b><span>栄養やブドウ糖の点滴を始める前に、NICE の基準でリスクを決める。日本の静脈経腸栄養ガイドライン 第3版は、神経性食思不振症の章に NICE の表をそのまま載せていて、日本独自の基準はない。BMI 16未満・3〜6か月で意図せず15%を超えて減った・10日を超えてほとんど食べていない・開始前の K・P・Mg の低値は、どれか1つで高リスクになる。BMI 18.5未満、3〜6か月で意図せず10%を超えて減った、5日を超える絶食、アルコール乱用歴かインスリン・化学療法・制酸薬・利尿薬の使用は、2つそろえば高リスクになる。救急で出会うのは、低栄養の高齢者、アルコール使用障害、摂食障害、長く食べられなかった人、がんの人が多い。</span></li>
+        <li><span class="kp1__no">2</span><b>チアミンを先に入れ、少なく始める</b><span>高リスクなら、栄養やブドウ糖を含む点滴の前にチアミンを入れ、10 kcal/kg/日ほどから始める。日本の GL は静脈栄養の項で、高度の栄養障害なら 10 kcal/kg から始めて5〜7日かけて増やす（AⅡ、日数は本文）。経腸・経口も含む項は、少量から始めて慎重に増やすとしている（AⅢ）。重症病態の章の本文は、BMI 14未満なら 5 kcal/kg/日からとする。英国の NICE は最大 10 kcal/kg/日、極端な例は 5 kcal/kg/日で始め、4〜7日で全量にすることを考えるよう勧める（should consider）。日本の GL でリフィーディングの予防として開始前のチアミンの量を書いたのは神経性食思不振症の章だけで、NICE を引いて 200〜300 mg/日としている。</span></li>
+        <li><span class="kp1__no">3</span><b>最初の数日は P・K・Mg を追い、下がれば補う</b><span>栄養を始めてから1週間ほどが崩れやすいので、そのあいだは P・K・Mg を測り続ける。系統的レビューでは多くが開始から72時間以内で、日本の AN 初期診療の手引きは P の最低を3〜7日後としている。日本の GL は開始時に P・K・Mg・血糖を厳重に測るとし（AⅢ）、神経性食思不振症の章は開始時は毎日とする。静脈経腸栄養 GL と重症患者の栄養療法 GL には、崩れたときの手順がない。AN 初期診療の手引きは、低リン血症では摂取エネルギーの減量を検討し、P が急に下がれば1日1〜2回測るとしている。欧州 ESPEN の ICU の GL は、ICU の患者の低リン血症（0.65 mmol/L＝約 2.0 mg/dL 未満か、0.16 mmol/L を超える低下）でエネルギーを48時間制限し、その後ゆっくり増やす（Grade B）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>低血糖の人にブドウ糖を待たせない</b>：低血糖ならブドウ糖をすぐ入れ、チアミンは同時かすぐ後に入れる。日本の AN 初期診療の手引きは、ウェルニッケ脳症の予防のため、ブドウ糖を入れるときは B1 も同時に入れるとしている。「ブドウ糖の前にチアミン」と書いた日本の GL・電子添文はない。EFNS の GL（2010）はウェルニッケ脳症に炭水化物の前のチアミンを勧めるが、強さは Level C（抄録）だ。救急の文献レビュー（2012）は、症例報告を超える根拠はなく、低血糖の人にブドウ糖を遅らせることは勧められないとした。先に入れたいのは、これから始める栄養やブドウ糖の維持輸液のほうだ。</li>
+          <li><b>ビーフリードの B1 で足りると思わない</b>：高リスクの人には、輸液に入った B1 とは別にチアミンを入れる。ビーフリード 500 mL の B1 はチアミン塩化物塩酸塩 0.96 mg で、電子添文は状態に応じて B1 の追加を含めてほかのビタミンを入れるよう求めている。AN 初期診療の手引きも B1 を補う例にビーフリード 500 mL を挙げるが、NICE の 200〜300 mg/日とは2桁違う。高カロリー輸液のハイカリックの電子添文は、B1 なしで重いアシドーシスが起こるとして警告で B1 の併用を求め、量は1日 3 mg 以上を目安としている。</li>
+          <li><b>リン酸2カリウムの K を数え忘れない</b>：リン酸2カリウム注キットを使うときは、K も入ることを数に入れる。1本 20 mL に K 20 mEq と Phosphate²⁻ 20 mEq（P として 10 mmol）が入り、電子添文は 20 mEq/時を超えないとしている。KCl と重ねるときは、K の上限（40 mEq/L 以下・20 mEq/時以下・1日 100 mEq 以下、KCl 注の電子添文）に合わせて数える。リンの注射は2つとも必ず希釈し、Ca や Mg を含む製剤と混ぜると沈殿することがある。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>長く食べていない人に栄養を始めるときは、少ないカロリーから始め、最初の数日はリン、カリウム、マグネシウムを測り続けます。救急外来で入院を決めた低栄養の高齢者、お酒を飲み続けて食べていなかった方、摂食障害の方、がんで食べられなかった方が、病棟で数日たってから崩れます。
+
+一つ目に、栄養を始める前にリスクを決めます。日本の静脈経腸栄養ガイドラインも、英国NICEの基準をそのまま載せています。BMIが16未満の人や、10日を超えてほとんど食べていない人は、それだけで高リスクです。3から6か月で意図せず15%を超えてやせた人と、開始前の電解質が低い人も同じ扱いです。BMI18.5未満や5日を超える絶食、アルコールなどは、二つそろうと高リスクになります。
+
+二つ目に、高リスクなら、栄養やブドウ糖の点滴を始める前にチアミンを入れ、少なく始めます。日本のガイドラインは静脈栄養の項で、高度の栄養障害なら体重1キロあたり10キロカロリーから始め、5から7日かけて増やすとしています。経腸栄養を含む項でも、少量から慎重に増やすとしています。予防のためのチアミンの量は、日本のガイドラインでは神経性食思不振症の章にだけあり、NICEを引いて開始前に1日200から300ミリグラムです。ビーフリードにもビタミンB1は入っていますが、500ミリリットルで1ミリグラムに足りません。ただし、低血糖の人にはブドウ糖を待たせません。チアミンは同時か、すぐあとに入れます。
+
+三つ目に、最初の数日はリン、カリウム、マグネシウムを追い、下がれば補います。多くは開始から72時間以内に崩れますが、日本の摂食障害の手引きはリンの最低を3から7日後としています。リンが1ミリグラム未満になると、意識障害や心不全、けいれんが起こり、死因にもなりえます。呼吸筋が弱って呼吸不全になることも、水とナトリウムがたまって心不全になることもあります。日本のリンの注射は二つで、カルシウムを含む製剤と混ぜると沈殿することがあります。リン酸二カリウムは1本にカリウムが20ミリ当量入るので、カリウムの上限に数えます。
+
+開始量は、英国のNICEも1日1キロあたり10キロカロリーまでで始め、4から7日で必要量に届かせることを考えるよう勧めていて、日本とほぼ同じです。違うのは崩れたあとです。欧州ESPENの集中治療のガイドラインは、低リン血症が出たらカロリーを48時間制限し、それから徐々に増やすとしています。日本のガイドラインには崩れたときの手順がなく、摂食障害の手引きがカロリーを減らすことの検討を挙げています。
+
+まとめると、リフィーディング症候群は栄養を始めたあとに来るので、始める前から数日先の崩れに備えておきます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>リフィーディング症候群は、栄養を始めたあとに起こる。飢餓のあとに糖が入ると、インスリンが出る。すると P・K・Mg が細胞の中へ移り、Na と水が体にたまる。体の蓄えが減っているので血清の値が急に下がり、チアミンも糖の代謝で使われて足りなくなる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>チアミンを先に入れて少なく始め、最初の数日は P を追う</b><span>共通の入口でリスクを決めたあと、左は日本の静脈経腸栄養ガイドライン 第3版・電子添文・AN 初期診療の手引き、右は米国 ASPEN 2020・英国 NICE CG32・欧州 ESPEN の ICU と微量栄養素の GL を流れにしたもの。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">長く食べていない人に、栄養やブドウ糖の点滴を始める</span><span class="fc__sub">救急外来でも病棟でも起こる。低栄養の高齢者、アルコール使用障害、摂食障害、長い絶食、がんの人で多い</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">NICE の基準で高リスクかを決める</span><span class="fc__sub">1つで高リスク：BMI 16未満、3〜6か月で意図しない15%超の体重減少、10日超ほとんど食べていない、開始前の K・P・Mg 低値。2つで高リスク：BMI 18.5未満、3〜6か月で意図しない10%超の体重減少、5日超、アルコール乱用歴かインスリン・化学療法・制酸薬・利尿薬。日本の静脈経腸栄養 GL も神経性食思不振症の章に同じ表を載せる。高リスクでなくても、5日超ほとんど食べていなければ最初の2日は必要量の 50% 以下に（NICE 1.4.5）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">低血糖ならブドウ糖を待たせず、チアミンは同時かすぐ後に</span><span class="fc__sub">日本の AN 初期診療の手引きは、ブドウ糖を入れるときは B1 も同時に入れるとする。「ブドウ糖の前にチアミン」と書いた日本の GL はない。EFNS はウェルニッケ脳症で炭水化物の前に投与（Level C、抄録）。低血糖の人にブドウ糖を遅らせることは勧められない（文献レビュー）</span></div><div class="fc__fork"><span>高リスクなら<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（静脈経腸栄養 GL 第3版・電子添文・摂食障害の手引き）</p><div class="fc__box"><span class="fc__t">TPN なら B1 を1日 3 mg 以上、必ず入れる</span> <span class="fc__cls">AⅢ</span><span class="fc__sub">GL でリフィーディング予防の量として開始前の 200〜300 mg/日を書くのは、神経性食思不振症の章の本文だけ（NICE を引用）。アリナミンF注はフルスルチアミンとして1日 25〜100 mg（適宜増減）。ビーフリード 500 mL の B1 は 0.96 mg</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">10 kcal/kg から始め、5〜7日かけて増やす</span> <span class="fc__cls">AⅡ</span><span class="fc__sub">静脈栄養の項で、高度の栄養障害が対象（日数は本文）。経腸・経口を含む項は「少量から慎重に増量」（AⅢ）。BMI 16未満は 10、14未満は 5 kcal/kg/日から（重症病態の章の本文）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">開始時に P・K・Mg・血糖を厳重に測る</span> <span class="fc__cls">AⅢ</span><span class="fc__sub">神経性食思不振症の章は、開始時から P・K・Mg・B1 を補って正常範囲に保つ（AⅢ）。測るのは開始時は毎日、安定後は週1〜2回</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow fc__qrow--end"><div class="fc__q"><span>P・K・Mg が下がった？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">補い、エネルギーの減量を検討する</span> <span class="fc__cls">手引き</span><span class="fc__sub">GL に崩れたときの手順はなく、AN 初期診療の手引きが減量の検討と、P が急に下がれば1日1〜2回の測定を挙げる。リン酸Na補正液（1 mL に P 0.5 mmol）かリン酸2カリウム（1本に Phosphate²⁻ 20 mEq（P として 10 mmol）と K 20 mEq、20 mEq/時まで）を必ず希釈して入れる。Ca・Mg を含む製剤と混ぜると沈殿することがある</span></div></div></div><p class="fc__foot">下がらなければ、安定するまで測り続ける（神経性食思不振症の章は、投与量が安定したら週1〜2回）。重症患者の栄養療法 GL（2016）は P・Mg・K を測る（1C）までを書く。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（ASPEN 2020・NICE CG32・ESPEN）</p><div class="fc__box"><span class="fc__t">開始直前からチアミン 200〜300 mg/日を10日</span> <span class="fc__cls">NICE consider</span><span class="fc__sub">経口で、ビタミンB群とマルチビタミンも。ESPEN 微量栄養素の表はリフィーディング症候群で開始前に 300 mg 静注、その後 200〜300 mg/日 静注を3日以上（表で Grade なし）。ASPEN は開始前に 100 mg（改変された表）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">最大 10 kcal/kg/日で始め、4〜7日で全量に</span> <span class="fc__cls">NICE consider</span><span class="fc__sub">BMI 14未満や15日超ほとんど食べていない人は 5 kcal/kg/日で、心電図を持続監視。開始前に電解質を直す必要はない。ASPEN はブドウ糖 100〜150 g か 10〜20 kcal/kg を最初の24時間</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">リスクがあれば Mg・P を毎日測る</span> <span class="fc__cls">NICE</span><span class="fc__sub">ASPEN は高リスクで最初の3日、12時間ごと。ESPEN の ICU GL は最初の1週、K・Mg・P を1日1回以上（GPP）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow fc__qrow--end"><div class="fc__q"><span>P 0.65 mmol/L 未満か、0.16 mmol/L を超えて低下？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">ICU ならエネルギーを48時間制限し、徐々に戻す</span> <span class="fc__cls">ESPEN B</span><span class="fc__sub">ICU の患者が対象。電解質を1日2〜3回測って補う（GPP）。根拠の Doig 2015 は主要評価項目で差がなく、60日生存（副次）が制限群で多かった。ASPEN は、重いか補正しにくければブドウ糖・カロリーを 50% に減らし、1〜2日ごとに目標の 1/3 ずつ戻す</span></div></div></div><p class="fc__foot">下がらなければ、安定するまで測り続ける（NICE は毎日のあと、安定まで週3回、その後は週1回）。ASPEN 2020 は本文を読めず、定義は抄録、リスク表と予防・治療の表は Doley 2022 の転載・改変で確かめた。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>定義</b>：数値の定義は資料で違い、日本の GL は言葉で定義していても、何%下がればという数値の基準はない。ASPEN 2020 は、カロリー再開から5日以内に P・K・Mg のどれかが 10〜20%（軽症）、20〜30%（中等症）下がるものとする。30% を超えて下がるか、その低下やチアミン欠乏で臓器障害が起これば重症になる（抄録）。この 10% の基準を経腸栄養の成人 3,854人に当てると 90% が軽症に入り、30日死亡とは関連しなかった（単施設の後ろ向き研究）。</li>
+          <li><b>いつ崩れるか</b>：崩れる時期は多くが開始から72時間以内で、45研究の系統的レビューでもそうだった（抄録）。英国の摂食障害の指針 MEED（2022）は、幅は1〜5日で、重い低栄養では18日目の例もあるとする。日本の AN 初期診療の手引き（2019）は、3〜7日後に P が最低になるとしている。低栄養で栄養療法を受けた内科入院患者 967人（EFFORT 試験の二次解析）では、リフィーディング症候群が 14.6% に起こり、180日死亡が多かった（調整 OR 1.53、観察）。</li>
+          <li><b>低 P で何が起こるか</b>：P 1.0 mg/dL 未満は命に関わる。AN 初期診療の手引きは、意識障害、心不全、けいれんが起こり、死因となりうるとする。急性呼吸不全で人工呼吸中の8人では、P を補うと横隔膜の収縮力が上がった（抄録）。重い低 P の7人では、補正で左室の仕事量が増えた（抄録）。総説は溶血や横紋筋融解も挙げ、日本の GL は、Na と水がたまって心臓が代償できなくなることを書いている。</li>
+          <li><b>チアミンとウェルニッケ脳症</b>：糖を入れるときは B1 を一緒に入れる。日本の GL は高齢者の章で、糖質の投与に伴うウェルニッケ脳症の予防に B1 が必要とする。静脈栄養の項では、TPN で B1 を1日 3 mg 以上必ず入れる（AⅢ）。高度の栄養障害では B1 の増量を考慮し、糖質の投与量にも留意するとしているが、量は書いていない（AⅢ）。1997年の厚生省の安全性情報は、TPN 中の重いアシドーシスが15例（死亡7例、因果関係の不明な例を含む）報告され、そのうち9例は B1 を入れていなかったとした。B1 欠乏のアシドーシスはアルカリ化剤では戻らず、100〜400 mg を急速静注するとしている。ウェルニッケ脳症の診断と治療量は NR-27 で扱う。</li>
+          <li><b>日本の B1 注射</b>：チアミンの注射は、効能にウェルニッケ脳症をもつ製剤を選ぶ。アリナミンF注（フルスルチアミン、B1 の誘導体）は B1 欠乏症とウェルニッケ脳症が効能で、通常量はフルスルチアミンとして1日 25〜100 mg（適宜増減）とされる。チアミン塩化物塩酸塩のメタボリン注（原文は「ウェルニッケ脳炎」）は1日 1〜50 mg（適宜増減）で、どちらも上限の数字は書いていない。ビタメジン静注用とネオラミン・スリービーは、B1 欠乏症とウェルニッケ脳症が効能にない。</li>
+          <li><b>日本の P・Mg の製剤</b>：日本でリンの注射は2つしかなく、どちらも効能は「電解質補液の電解質補正」で、低リン血症という効能はない。リン酸Na補正液は 1 mL に P 0.5 mmol と Na 0.75 mEq を含み、速さと濃度の数字はなく、緩徐に入れるとしている。飲み薬のホスリボン（1包に P 100 mg、P として 20〜40 mg/kg/日、上限 3,000 mg/日）は効能が低リン血症でも、くる病・骨軟化症をきたす人に投与するとされ、急性腎障害・急性リン酸腎症の警告がある。Mg の注射で低 Mg 血症を効能にもつのは硫酸マグネシウム「東海」（原末）だけで、1日 2〜4 g を数回に分けて筋注か、ごくゆっくり静注する。硫酸Mg補正液の効能は電解質補正になる。静脈経腸栄養 GL の神経性食思不振症の章は、開始時から P・K・Mg・B1 を補って正常範囲に保つとし（AⅢ）、量は NICE を引いている（下の表）。</li>
+          <li><b>摂食障害は開始量の考え方が違う</b>：摂食障害の開始量は、日本の GL と英国の指針で考え方が違う。日本の静脈経腸栄養 GL の AN の章は、推定必要量の半量以下から始める（AⅡ）。本文では、中等度は 10 kcal/kg/日から4〜7日、重度（BMI 14以下か半飢餓が2週間以上）は 5 kcal/kg/日から1〜2週で目標量にする。同じ日本でも AMED 研究班の連携指針は、中等度までの AN では電解質を注意深く見れば 1,400 kcal/日以上から始めても安全とされると紹介している。英国の MEED は入院前より少ないカロリーで始めないよう求め、BMI 13未満で炎症反応・低アルブミン・電解質異常などがあれば約 10 kcal/kg/日から毎日増やすとしている。AN 初期診療の手引きは、K 2.5 mEq/L 未満、P 2 mg/dL 未満、BMI 12未満などで緊急入院を検討するとしている。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>リフィーディング症候群そのものの日本の GL なし。JSPEN（現 日本栄養治療学会）の静脈経腸栄養 GL 第3版（2013）の節、重症患者の栄養療法 GL（2016）の CQ5、AMED 研究班の AN 初期診療の手引き（2019）、電子添文</td><td>米国 ASPEN コンセンサス（2020。本文は未確認で、定義は抄録、表は転載と改変で確認）、英国 NICE CG32（2006、2017 更新）、欧州 ESPEN の ICU（2019・2023）・微量栄養素（2022）・老年（2022）の GL、英国 MEED（摂食障害、2022）</td></tr>
+            <tr><td>高リスクの基準</td><td>静脈経腸栄養 GL の神経性食思不振症の章が NICE の表を載せる（日本独自の基準はない。日本語の表は「10日以上」「15％以上」と訳している）。AN 初期診療の手引き：成人は BMI 15未満が最もリスクが高い</td><td>NICE：1つで高リスク（BMI 16未満、3〜6か月で意図しない15%超の減少、10日超ほぼ食べない、開始前の K・P・Mg 低値）、2つで高リスク（BMI 18.5未満、3〜6か月で意図しない10%超の減少、5日超、アルコール乱用歴か薬）。ASPEN：中等度は基準2つ、重度は1つ（重度は BMI 16未満、7日超ほぼ食べない など）</td></tr>
+            <tr><td>開始量と増やし方</td><td>静脈栄養の項：高度の栄養障害で 10 kcal/kg から5〜7日で漸増（AⅡ、日数は本文）。経腸・経口を含む項：少量から慎重に増量（AⅢ）。重症病態の章の本文：BMI 16未満は 10、14未満は 5 kcal/kg/日。AN の章：半量以下から（AⅡ）</td><td>ASPEN：ブドウ糖 100〜150 g（点滴などほかのブドウ糖も含める）か 10〜20 kcal/kg を最初の24時間、1〜2日ごとに目標の 1/3。NICE：最大 10 kcal/kg/日、極端なら 5、4〜7日で全量（should consider）。高リスクでなくても5日超ほとんど食べていなければ、最初の2日は必要量の 50% 以下（should）。ESPEN 老年：最初の3日で徐々に（GPP）</td></tr>
+            <tr><td>チアミン</td><td>静脈栄養の項：TPN で B1 を必ず1日 3 mg 以上（AⅢ。電子添文は警告で併用を求め、3 mg は目安）。AN の章：開始前に 200〜300 mg/日、その後10日以上ビタミンB製剤（本文、NICE を引用）。AN 初期診療の手引き：ブドウ糖を入れるときは B1 も同時に。「ブドウ糖の前に」は日本の GL なし</td><td>ASPEN：開始前に 100 mg、重い飢餓や慢性のアルコール乱用では 100 mg/日を5〜7日。NICE：経口 200〜300 mg/日を開始直前から10日、ビタミンB群とマルチビタミンも（should consider）。ESPEN 微量栄養素：表でリフィーディング症候群に開始前 300 mg 静注、その後 200〜300 mg/日 静注を3日以上（表で Grade なし）。救急・ICU に入院した患者に 100〜300 mg/日 静注を3〜4日（B）、病棟で摂取が減った人や多量飲酒の人に 100〜300 mg/日を経口か静注（B）</td></tr>
+            <tr><td>予防の補充</td><td>静脈経腸栄養 GL：開始時に P・K・Mg・血糖を厳重に測る（AⅢ）。AN の章：開始時から P・K・Mg・B1 を補って正常範囲に保つ（AⅢ）。量は開始と同時に K 2〜4 mEq/kg/日、P 9〜18 mg/kg/日、Mg 0.4 mEq/kg/日（静注）か 9.2 mg/kg/日（経口）（本文、NICE を引用。NICE の経口 0.4 mmol/kg/日は約 9.7 mg/kg/日）。AN 初期診療の手引き：細心の注意のもとで、補正と栄養補給は同時並行で安全に行える</td><td>ASPEN：低い電解質を補正するまで開始を遅らせる。NICE：高リスクの人に開始時から K 2〜4、P 0.3〜0.6、Mg 0.2（静注）か 0.4（経口）mmol/kg/日を、開始前の値が高くなければ補う。開始前に直す必要はない（どちらも should consider）。MEED：補正のために開始を遅らせる必要はなく、特に高リスクの成人では P 500 mg（16.1 mmol）1日2回を予防に使ってよい（may）</td></tr>
+            <tr><td>測る頻度</td><td>AN の章：開始時は毎日、安定後は週1〜2回。AN 初期診療の手引き：少なくとも72時間は頻回、著しい異常なら1日1回以上、P が急に下がれば1日1〜2回。重症患者の GL：P・Mg・K を測る（1C、頻度は書いていない）</td><td>ASPEN：高リスクは最初の3日、12時間ごと。NICE：リスクがあれば Mg・P を毎日。ESPEN ICU：最初の1週は1日1回以上（GPP）、低リン血症なら1日2〜3回（GPP）</td></tr>
+            <tr><td>崩れたとき</td><td>静脈経腸栄養 GL・重症患者の GL に手順はない。AN 初期診療の手引き：低リン血症では摂取エネルギーの減量を検討し、P は経口で 20〜40 mg/kg/日（最大 3,000 mg/日。例はホスリボンで、効能はくる病・骨軟化症をきたす低 P 血症）、Mg は緊急時に硫酸Mg補正液 50 mL を生食 250 mL に混ぜて3時間</td><td>ASPEN：重いか補正しにくければブドウ糖・カロリーを 50% に減らし、1〜2日ごとに目標の 1/3 ずつ戻す。ESPEN ICU（ICU の患者）：低リン血症（0.65 mmol/L 未満か 0.16 mmol/L 超の低下）でエネルギーを48時間制限し、徐々に増やす（B。根拠の Doig 2015 は主要評価項目で差がなく、60日生存（副次）が制限群で多かった）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>68歳の男性。毎日焼酎を飲み、この2週間ほとんど食べていない。自宅で倒れているところを救急搬送された。BMI は 17.2 で、血糖 58 mg/dL、K 3.3 mEq/L、P 2.6 mg/dL、Mg 1.7 mg/dL だった。一般病棟に入院して経腸栄養を始める予定である。最初の1時間と、入院3日目に P 1.1 mg/dL・呼吸数 28回/分・せん妄が出たときを、どう組み立てるか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：まずブドウ糖を待たずに入れて、低血糖を治す。チアミンの注射は、AN 初期診療の手引きにならって同時に入れる（「ブドウ糖の前に」は日本の GL なし）。注射はウェルニッケ脳症が効能のアリナミンF注（フルスルチアミンとして通常1日 25〜100 mg、適宜増減）やメタボリン注を選ぶ。2週間ほとんど食べていないことと K 3.3 は、それぞれ1つで高リスクの基準に当たる（NICE の表、静脈経腸栄養 GL が掲載）。BMI 18.5未満と、毎日の飲酒をアルコール乱用とみれば、2つで高リスクの側も満たす。経腸栄養なので、静脈経腸栄養 GL では経腸を含む項の「少量から慎重に増やす」（AⅢ）に当たり、静脈栄養の項の 10 kcal/kg から5〜7日（AⅡ）が数字の目安になる。開始時は P・K・Mg・血糖を厳重に測る（AⅢ）。3日目の P 1.1 mg/dL は、AN 初期診療の手引きが危険とする 1.0 mg/dL 未満に近い。リン酸Na補正液かリン酸2カリウムを希釈して補い、Ca を含む製剤と混ぜると沈殿することに気をつける。リン酸2カリウムなら K を上限に数える。補正の量と、カロリーを減らすかは静脈経腸栄養 GL に記載がなく、摂食障害の手引きはエネルギーの減量の検討を挙げている。</li>
+          <li><b>米国</b>：米国の ASPEN（転載・改変された表）なら、ブドウ糖 100〜150 g（点滴のブドウ糖も含める）か 10〜20 kcal/kg で始める。チアミン 100 mg は開始前に入れ、最初の3日は12時間ごとに電解質を測る。英国の NICE なら最大 10 kcal/kg/日で始めて4〜7日で全量にし、チアミン 200〜300 mg/日とビタミンB群を開始直前から10日入れることを考える（should consider）。英国の CG100 は、有害な飲酒か依存があり低栄養の人が救急外来に来たら、注射のチアミンのあと経口にする（offer）。3日目の P 1.1 mg/dL を重い低値とみれば、ASPEN の「重いか補正しにくければ」に当たり、ブドウ糖・カロリーを 50% に減らして1〜2日ごとに目標の 1/3 ずつ戻す。ICU に移すなら、ESPEN の ICU の GL の低リン血症（0.65 mmol/L＝約 2.0 mg/dL 未満）に当たり、エネルギーを48時間制限してから徐々に戻す（Grade B）。</li>
+          <li><b>教えるポイント</b>：入院を決めた時点でリスクを決め、高リスクならチアミンを入れてから少なく始める。崩れは栄養を始めたあとに来るので、病棟では最初の1週ほど、呼吸・せん妄・心不全を P の低下として疑う（3ステップの1〜3）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本静脈経腸栄養学会（現 日本栄養治療学会）編. 静脈経腸栄養ガイドライン 第3版. 照林社; 2013（Minds 掲載 c00230）.</li>
+        <li>日本集中治療医学会. 日本版重症患者の栄養療法ガイドライン. 日集中医誌 2016;23:185-281.</li>
+        <li>日本集中治療医学会・日本救急医学会. 日本版敗血症診療ガイドライン2020（J-SSCG 2020）. 日集中医誌 2021;28(Suppl):S1-S411／日本版敗血症診療ガイドライン2024（J-SSCG 2024）. 日集中医誌 2024;31(Suppl 2):S1165-S1313.</li>
+        <li>神経性やせ症の簡易治療プログラム作成ワーキンググループ（AMED 障害者対策総合研究事業「摂食障害の治療支援ネットワークの指針と簡易治療プログラムの開発」〔研究開発代表者 安藤哲也〕、分担研究：須藤信行）. 神経性やせ症（AN）初期診療の手引き 第1版. 2019年6月.</li>
+        <li>国立精神・神経医療研究センター 精神保健研究所 行動医学研究部 編. 身体科領域の摂食障害の連携指針（AMED 研究班〔安藤哲也班〕、分担研究：吉内一浩）. 2020年3月.</li>
+        <li>厚生省医薬安全局. 医薬品等安全性情報 No.144：高カロリー輸液療法施行時の重篤なアシドーシス. 1997年9月.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：リン酸Na補正液0.5mmol/mL 2023年10月改訂（第1版）、リン酸2カリウム注20mEqキット「テルモ」2023年4月改訂（第1版）、ホスリボン配合顆粒 2023年7月改訂（第1版）、硫酸Mg補正液1mEq/mL 2023年10月改訂（第1版）、硫酸マグネシウム「東海」2024年5月改訂（第2版）、マグミット錠 2026年9月改訂（第4版）、KCL注10mEqキット/20mEqキット「テルモ」2023年4月改訂（第1版）.</li>
+        <li>PMDA 電子添文：アリナミンF25注/F50注/F100注 2025年9月改訂（第2版）、メタボリン注射液50mg 2025年9月改訂（第2版）、ビタメジン静注用 2023年5月改訂（第1版）、ネオラミン・スリービー液（静注用）2023年7月改訂（第1版）.</li>
+        <li>PMDA 電子添文：ハイカリック液-1号/2号/3号 2023年4月改訂（第1版）、ビーフリード輸液 2026年5月改訂（第3版）.</li>
+        <li>National Institute for Health and Care Excellence. Nutrition support for adults: oral nutrition support, enteral tube feeding and parenteral nutrition (CG32). 2006年2月22日公表、2017年8月4日更新.</li>
+        <li>da Silva JSV, Seres DS, Sabino K, et al. ASPEN consensus recommendations for refeeding syndrome. Nutr Clin Pract 2020;35(2):178-195. doi:10.1002/ncp.10474（抄録）.</li>
+        <li>Doley J. Enteral nutrition overview. Nutrients 2022;14(11):2180. doi:10.3390/nu14112180（ASPEN 2020 のリスク表を転載、予防と治療の表を改変して掲載。いずれも ASPEN の許可つき）.</li>
+        <li>Singer P, Blaser AR, Berger MM, et al. ESPEN guideline on clinical nutrition in the intensive care unit. Clin Nutr 2019;38(1):48-79. doi:10.1016/j.clnu.2018.08.037／ESPEN practical and partially revised guideline: clinical nutrition in the intensive care unit. Clin Nutr 2023;42(9):1671-1689. doi:10.1016/j.clnu.2023.07.011.</li>
+        <li>Berger MM, Shenkin A, Schweinlin A, et al. ESPEN micronutrient guideline. Clin Nutr 2022;41(6):1357-1424. doi:10.1016/j.clnu.2022.02.015.</li>
+        <li>Volkert D, Beck AM, Cederholm T, et al. ESPEN practical guideline: clinical nutrition and hydration in geriatrics. Clin Nutr 2022;41(4):958-989. doi:10.1016/j.clnu.2022.01.024.</li>
+        <li>Royal College of Psychiatrists. Medical emergencies in eating disorders (MEED): guidance on recognition and management (CR233). 2022年5月、2025年12月更新.</li>
+        <li>National Institute for Health and Care Excellence. Alcohol-use disorders: diagnosis and management of physical complications (CG100). 2010年6月2日公表、2017年4月12日更新.</li>
+        <li>Galvin R, Bråthen G, Ivashynka A, et al. EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy. Eur J Neurol 2010;17(12):1408-1418. doi:10.1111/j.1468-1331.2010.03153.x（抄録）.</li>
+        <li>Schabelman E, Kuo D. Glucose before thiamine for Wernicke encephalopathy: a literature review. J Emerg Med 2012;42(4):488-494. doi:10.1016/j.jemermed.2011.05.076（抄録）.</li>
+        <li>Friedli N, Stanga Z, Sobotka L, et al. Revisiting the refeeding syndrome: results of a systematic review. Nutrition 2017;35:151-160. doi:10.1016/j.nut.2016.05.016（抄録）.</li>
+        <li>Friedli N, Baumann J, Hummel R, et al. Refeeding syndrome is associated with increased mortality in malnourished medical inpatients: secondary analysis of a randomized trial. Medicine (Baltimore) 2020;99(1):e18506. doi:10.1097/MD.0000000000018506.</li>
+        <li>Adika E, Jia R, Li J, et al. Evaluation of the ASPEN guidelines for refeeding syndrome among hospitalized patients receiving enteral nutrition: a retrospective cohort study. JPEN J Parenter Enteral Nutr 2022;46(8):1859-1866. doi:10.1002/jpen.2368.</li>
+        <li>Doig GS, Simpson F, Heighes PT, et al. Restricted versus continued standard caloric intake during the management of refeeding syndrome in critically ill adults: a randomised, parallel-group, multicentre, single-blind controlled trial. Lancet Respir Med 2015;3(12):943-952. doi:10.1016/S2213-2600(15)00418-X（抄録）.</li>
+        <li>Aubier M, Murciano D, Lecocguic Y, et al. Effect of hypophosphatemia on diaphragmatic contractility in patients with acute respiratory failure. N Engl J Med 1985;313(7):420-424. doi:10.1056/NEJM198508153130705（抄録）.</li>
+        <li>O'Connor LR, Wheeler WS, Bethune JE. Effect of hypophosphatemia on myocardial performance in man. N Engl J Med 1977;297(17):901-903. doi:10.1056/NEJM197710272971702（抄録）.</li>
+        <li>Ponzo V, Pellegrini M, Cioffi I, et al. The refeeding syndrome: a neglected but potentially serious condition for inpatients. A narrative review. Intern Emerg Med 2021;16(1):49-60. doi:10.1007/s11739-020-02525-7.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.22.0",
-  "updated": "2026-12-03",
-  "changelogNote": "2026-12-03 神経デスクを追加し、急性期の脳梗塞・TIA・脳卒中の二次予防の Overview を公開",
+  "version": "1.23.0",
+  "updated": "2026-12-04",
+  "changelogNote": "2026-12-04 腎・電解質デスクにリフィーディング症候群の Overview を公開",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -404,6 +404,44 @@ window.PORTAL_MANIFEST = {
             "Gitelman",
             "Bartter",
             "TIGHT K"
+          ]
+        },
+        {
+          "href": "../内科Overview/FD-22_リフィーディング症候群.html",
+          "title": "リフィーディング症候群 Overview（日本 静脈経腸栄養GL 第3版・AN 初期診療の手引き・電子添文、米国 ASPEN・英国 NICE・欧州 ESPEN 併記）",
+          "desc": "高リスクの見つけ方からチアミン・開始量・P・K・Mg の追い方までの図、開始量とチアミンと補う量を日本と米国・欧州で並べた表、日本で使えるリン・Mg・B1 の製剤、3分で話す原稿と考えてみる問い1つ",
+          "keywords": [
+            "リフィーディング症候群",
+            "refeeding syndrome",
+            "再栄養症候群",
+            "RFS",
+            "低リン血症",
+            "低P",
+            "低P血症",
+            "hypophosphatemia",
+            "低マグネシウム血症",
+            "チアミン",
+            "ビタミンB1",
+            "ウェルニッケ脳症",
+            "アリナミンF",
+            "メタボリン",
+            "ビーフリード",
+            "リン酸Na補正液",
+            "リン酸2カリウム",
+            "ホスリボン",
+            "硫酸Mg補正液",
+            "低栄養",
+            "飢餓",
+            "絶食",
+            "アルコール使用障害",
+            "神経性やせ症",
+            "摂食障害",
+            "経腸栄養",
+            "TPN",
+            "NICE CG32",
+            "ASPEN",
+            "ESPEN",
+            "MEED"
           ]
         }
       ]
@@ -1002,9 +1040,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.18.0",
-  "updated": "2026-12-03",
+  "version": "1.19.0",
+  "updated": "2026-12-04",
   "news": [
+    {
+      "date": "2026-12-04",
+      "category": "新ツール",
+      "title": "リフィーディング症候群 Overview を公開しました",
+      "body": "腎・電解質デスクの5本目です。長く食べていない人に栄養やブドウ糖の点滴を始める前に、NICE の基準で高リスクを見つけ、チアミンを先に入れて少ないカロリーから始め、最初の数日は P・K・Mg を追う流れを、日本の静脈経腸栄養ガイドライン 第3版・AN 初期診療の手引き・電子添文、米国 ASPEN・英国 NICE・欧州 ESPEN で並べました。低血糖の人にはブドウ糖を待たせないこと、ビーフリードの B1 だけでは足りないこと、リン酸2カリウムには K も入ること、日本のリンの注射には低リン血症という効能がないことも載せています。",
+      "href": "../内科Overview/FD-22_リフィーディング症候群.html"
+    },
     {
       "date": "2026-12-03",
       "category": "新ツール",
