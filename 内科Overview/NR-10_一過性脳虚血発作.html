@@ -480,6 +480,44 @@
     .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 2剤併用の期間の帯の図（NR-10 で追加） */
+    .dp { margin: 14px 0 6px; }
+    .dp figcaption b { display: block; font-size: .9375rem; color: var(--lg-ink); margin-bottom: 2px; }
+    .dp figcaption span { display: block; font-size: .75rem; color: var(--lg-text-sub); line-height: 1.7; margin-bottom: 10px; }
+    .dp__grp { margin: 12px 0 4px; font-size: .75rem; font-weight: 700; color: var(--lg-text-sub); border-bottom: 1px solid var(--lg-line-soft); padding-bottom: 2px; }
+    .dp__lane { display: grid; grid-template-columns: minmax(12em, 34%) 1fr; gap: 4px 14px; align-items: center; padding: 6px 0; }
+    .dp__lbl { margin: 0; font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .dp__lbl b { color: var(--lg-ink); font-size: .8125rem; }
+    .dp__lbl em { font-style: normal; font-size: .6875rem; color: var(--lg-green); margin-left: .3em; white-space: nowrap; }
+    .dp__lbl span { display: block; }
+    .dp__trk { position: relative; height: 40px; border-left: 1px solid var(--lg-line); border-bottom: 1px solid var(--lg-line); }
+    .dp__seg { position: absolute; top: 14px; height: 18px; display: block; }
+    .dp__seg--dual { background: var(--lg-green); opacity: .85; }
+    .dp__seg--range { background: color-mix(in srgb, var(--lg-green) 28%, var(--lg-white)); }
+    .dp__seg--fade { background: linear-gradient(to right, transparent, var(--lg-green)); opacity: .85; }
+    .dp__seg--mono { background: linear-gradient(to right, var(--lg-line) 55%, transparent); }
+    .dp__warn { position: absolute; top: 4px; bottom: 0; width: 0; border-left: 2px dashed var(--lg-danger); display: block; }
+    .dp__tag { position: absolute; top: 0; font-size: .625rem; line-height: 1.3; color: var(--lg-ink); white-space: nowrap; }
+    .dp__none { margin: 0; font-size: .75rem; color: var(--lg-text-faint); }
+    .dp__leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .dp__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .dp__sw { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+    .dp__sw--dual { background: var(--lg-green); opacity: .85; }
+    .dp__sw--range { background: color-mix(in srgb, var(--lg-green) 28%, var(--lg-white)); }
+    .dp__sw--fade { background: linear-gradient(to right, transparent, var(--lg-green)); opacity: .85; }
+    .dp__sw--mono { background: var(--lg-line); }
+    .dp__sw--warn { width: 0; height: 12px; border-left: 2px dashed var(--lg-danger); border-radius: 0; }
+    .dp__axis { position: relative; height: 14px; font-size: .625rem; color: var(--lg-text-sub); }
+    .dp__axis span { position: absolute; transform: translateX(-50%); }
+    .dp__axis span:first-child { transform: none; }
+    .dp__brk { position: absolute; top: -3px; height: 8px; width: 6px; margin-left: -3px; border-left: 1px solid var(--lg-text-faint); border-right: 1px solid var(--lg-text-faint); transform: skewX(-20deg); display: block; }
+    .dp__lane--axis { padding-top: 0; }
+    .dp__unit { margin: 0; text-align: right; font-size: .625rem; color: var(--lg-text-faint); }
+    @media (max-width: 640px) {
+      .dp__lane { grid-template-columns: 1fr; }
+      .dp__lane--axis .dp__lbl { display: none; }
+    }
   </style>
 </head>
 <body data-lg-root=".." data-lg-desk="神経" data-lg-page="一過性脳虚血発作 Overview">
@@ -507,16 +545,16 @@
       </div>
 
       <ol class="kp1__flow">
-        <li><span class="kp1__no">1</span><b>症状が消えても脳梗塞の前触れとして扱う</b><span>TIA は、脳か網膜の虚血で起きた神経症状が24時間以内に消え、画像に急性梗塞がないものをいう（日本脳卒中学会 2019年10月）。日本の GL は、TIA を疑えば可及的速やかに発症機序を評価し、治療を直ちに始めるよう勧める（推奨度A・エビデンスレベル高）。TIA か軽い脳梗塞の人を、迅速に評価できる21か国61施設で追った登録（TIAregistry）でも、脳卒中は 2日 1.5%、7日 2.1%、90日 3.7% に起きた。</span></li>
-        <li><span class="kp1__no">2</span><b>ABCD2 だけで帰すかを決めない</b><span>ABCD2（年齢・血圧・症状・持続時間・糖尿病で 0〜7点）は再発の危険の目安になり、日本は予測スコアの使用を妥当とする（B・中）。ただしメタ解析では、4点以上で区切っても感度 86.7%・特異度 35.4% にとどまり、3点以下の人の 20% に 50% を超える頸動脈狭窄か心房細動があった。英国 NICE はスコアで再発の危険や紹介の急ぎ具合を決めないよう勧め（do not）、欧州 ESO もスコア単独で決めないよう勧める（抄録）。</span></li>
-        <li><span class="kp1__no">3</span><b>アスピリンをすぐ始め、高リスクは2剤を短く併用する</b><span>日本は発症48時間以内にアスピリン 160〜300 mg を勧める（A・高）。ABCD2 4点以上の高リスク TIA では、急性期に限ってアスピリンとクロピドグレルを併用するのが妥当とされ（B・高）、解説は併用を21日以内とする。日本の GL が引く CHANCE では、初日にクロピドグレル 300 mg とアスピリン 75〜300 mg を飲み、2日目からクロピドグレル 75 mg とアスピリン 75 mg を21日まで続け、22日目からクロピドグレルだけにした（電子添文の維持量はアスピリン 100 mg、クロピドグレル 75 mg）。クロピドグレルの初回 300 mg は電子添文では PCI の効能にしかないが、GL の解説は TIA の再発抑制でも診療報酬の審査上認められるとする。</span></li>
+        <li><span class="kp1__no">1</span><b>症状が消えても脳梗塞の前触れとして扱う</b><span>日本の GL は、TIA を疑えば可及的速やかに発症機序を評価し、治療を直ちに始めるよう勧める（推奨度A・エビデンスレベル高）。TIA は、脳か網膜の虚血で起きた神経症状が24時間以内に消え、画像に急性梗塞がないものをいう（日本脳卒中学会 2019年10月）。TIA か軽い脳梗塞の人を迅速に評価できる施設で追った登録（TIAregistry）でも脳卒中は起きていて、その割合は早見表の「早い時期の脳卒中」に並べた。</span></li>
+        <li><span class="kp1__no">2</span><b>ABCD2 だけで帰すかを決めない</b><span>ABCD2 は再発の危険の目安になり、日本は予測スコアの使用を妥当とする（B・中）。ただしメタ解析では、4点以上で区切っても見落とし（感度）と空振り（特異度）が残り、3点以下の人にも 50% を超える頸動脈狭窄か心房細動があった（数え方と値は早見表の「ABCD2」）。英国 NICE はスコアで再発の危険や紹介の急ぎ具合を決めないよう勧め（do not）、欧州 ESO もスコア単独で決めないよう勧める（抄録）。</span></li>
+        <li><span class="kp1__no">3</span><b>アスピリンをすぐ始め、高リスクは2剤を短く併用する</b><span>日本は発症48時間以内にアスピリン 160〜300 mg を勧める（A・高）。ABCD2 4点以上の高リスク TIA では、急性期に限ってアスピリンとクロピドグレルを併用するのが妥当とされ（B・高）、解説は併用を21日以内とする。飲み方の例・電子添文の量・初回量の保険での扱いは、早見表の「抗血小板薬」にある。</span></li>
       </ol>
 
       <div class="kp1__traps">
         <p class="kp1__traps-ttl">落とし穴 3つ</p>
         <ul>
           <li><b>MRI に梗塞が写ったら TIA と呼ばない</b>：今の日本の定義では、症状が消えても拡散強調画像（DWI）に急性梗塞があれば脳梗塞になる。「画像上で梗塞巣のある TIA」という言い方はもう使わない。ABCD3-I の「DWI の急性期病変 2点」は定義が変わる前に作られた項目で、卵円孔開存（PFO）閉鎖術の手引きも今の定義の TIA を対象外とし、画像に病巣があれば脳梗塞として扱う。欧州 ESO は「24時間未満」という時間の定義を実用的としてとるので、論文を読むときはどちらの定義かを確かめる。</li>
-          <li><b>TIA に似た別の病気を見分ける</b>：NICE の委員会は、TIA 疑いの 30〜50% が別の診断になると説明している。多いのは片頭痛の前兆・てんかん発作・失神・機能性の症状で、NICE は低血糖でないことを確かめるよう求める。ちかちかする光やしびれが広がる症状（陽性症状）や意識の障害があるとミミックと診断されやすく、急に力が抜ける・言葉が出ない症状（陰性症状）や言語の障害があると TIA と診断されやすい（系統的レビュー、抄録）。日本では、rt-PA 適正治療指針が脳卒中と間違えやすい病気（stroke mimic）として、てんかん発作・片頭痛・転換性障害・低血糖・末梢性めまいなどを挙げている（第三版 PDF p.19-20）。TIA に似た病気だけを扱った記載は、今回調べた日本の GL・指針にはない。</li>
+          <li><b>TIA に似た別の病気を見分ける</b>：TIA を疑った人には別の診断になる人が多く混じり、NICE は低血糖でないことを確かめるよう求める。多いのは片頭痛の前兆・てんかん発作・失神・機能性の症状だ。症状が足されていく形か欠ける形かで、診断の傾きが違う（早見表の「ミミック」）。日本では rt-PA 適正治療指針が脳卒中と間違えやすい病気（stroke mimic）を挙げているが、TIA に似た病気だけを扱った記載は、今回調べた日本の GL・指針にはない。</li>
           <li><b>頭部 CT が正常でも安心しない</b>：CT は出血や腫瘍を見つけるための検査で、TIA の原因は写らない。NICE は、頭痛・抗凝固薬・頭部外傷のように CT で分かる別の病気を疑うとき以外は、TIA で頭部 CT を撮らないよう勧める（do not）。AHA/ASA 2009 は発症24時間以内の頭部の画像検査を求め、拡散強調像を含む MRI が望ましいとする。頸部血管の画像とできるだけ早い心電図も挙げる（抄録）。改訂2023 の TIA の項目には、何時間以内にどの検査をするかを決めた推奨文がない。</li>
         </ul>
       </div>
@@ -547,25 +585,124 @@ TIA に似た病気と迷ったら、TIA として調べるほうが安全です
     </div>
 
     <ul class="toc" aria-label="目次">
-      <li><a href="#overview" data-short="要点"><span class="n">1</span>Overview</a></li>
-      <li><a href="#jpus" data-short="日米"><span class="n">2</span>日本と米国</a></li>
-      <li><a href="#quiz" data-short="問い"><span class="n">3</span>考えてみる</a></li>
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
       <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
     </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表と図を集めた。</p>
+      <div class="box">
+        <h3>ABCD2 の数え方と成績</h3>
+        <p class="lede">項目と点数は日本の GL（改訂2023）の表による。合計は 0〜7点で、日本の GL は4点以上を高リスク TIA とし、2剤併用の条件にしている（B・高）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>点数</th></tr></thead>
+          <tbody>
+            <tr><td>年齢</td><td>60歳以上で 1点</td></tr>
+            <tr><td>血圧</td><td>収縮期 140 mmHg 以上か拡張期 90 mmHg 以上で 1点</td></tr>
+            <tr><td>症状</td><td>片側の運動麻痺で 2点、麻痺を伴わない言語障害で 1点</td></tr>
+            <tr><td>持続時間</td><td>60分以上で 2点、10〜59分で 1点</td></tr>
+            <tr><td>糖尿病</td><td>あれば 1点</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>調べたこと</th><th>結果</th><th>資料</th></tr></thead>
+          <tbody>
+            <tr><td>ABCD2 の点数ごとの2日の脳卒中</td><td>6〜7点 8.1%、4〜5点 4.1%、0〜3点 1.0%</td><td>ABCD2 を作成した研究（Johnston 2007、抄録）</td></tr>
+            <tr><td>ABCD2 4点以上で区切ったときの見分け</td><td>感度 86.7%・特異度 35.4%</td><td>メタ解析（Wardlaw 2015）</td></tr>
+            <tr><td>ABCD2 が3点以下の人に見つかったもの</td><td>20% に 50% を超える頸動脈狭窄か心房細動</td><td>メタ解析（Wardlaw 2015）</td></tr>
+            <tr><td>ミミックの人で ABCD2 が4点以上になる割合</td><td>35〜41%</td><td>メタ解析（Wardlaw 2015）</td></tr>
+            <tr><td>救急外来の TIA か軽い脳卒中 7607 例で、7日以内の脳卒中か頸動脈の血行再建を予測する AUC</td><td>Canadian TIA Score（13項目）0.70、ABCD2 0.60</td><td>カナダの多施設前向き研究（Perry 2021）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>早い時期の脳卒中</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>対象</th><th>時期と割合</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本の GL</b>（改訂2023 の解説）</td><td>TIA のあとの脳梗塞</td><td>90日以内、24〜48時間の早い時期に多い（原文は途中の語が欠けている）</td></tr>
+            <tr><td><b>日本の GL</b>（改訂2023 の解説）</td><td>TIA の発症後早期に治療を受けた人</td><td>90日の大きな脳卒中が 80% 減った</td></tr>
+            <tr><td><b>日本の GL</b>（改訂2023 の解説）が載せる日本の多施設研究</td><td>TIA の人</td><td>1年以内の脳卒中再発 8%</td></tr>
+            <tr><td>国際登録 <b>TIAregistry</b>（21か国61施設）</td><td>迅速に評価できる施設で追った、TIA か軽い脳梗塞の人</td><td>2日 1.5%、7日 2.1%、90日 3.7%</td></tr>
+            <tr><td>古いメタ解析（Giles 2007）</td><td>TIA のあとの人（研究全体）</td><td>7日 5.2%</td></tr>
+            <tr><td>古いメタ解析（Giles 2007）</td><td>専門施設で緊急に治療した研究の TIA の人</td><td>7日 0.9%</td></tr>
+            <tr><td>古いメタ解析（Giles 2007）</td><td>緊急治療のない地域の研究の TIA の人</td><td>7日 11.0%</td></tr>
+            <tr><td>英国 <b>EXPRESS</b>（前後比較）</td><td>専門外来ですぐ治療する体制にする前と後の、TIA か軽い脳卒中の人</td><td>90日 10.3% → 2.1%</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>ミミック（TIA に似た別の病気）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>記載</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本 rt-PA 適正治療指針</b>（第三版 PDF p.19-20）</td><td>脳卒中と間違えやすい病気（stroke mimic）として、てんかん発作・片頭痛・転換性障害・低血糖・末梢性めまいなどを挙げる。TIA に似た病気だけを扱った記載は、今回調べた日本の GL・指針にはない</td></tr>
+            <tr><td><b>英国 NICE</b>（委員会の説明）</td><td>TIA 疑いの 30〜50% が別の診断になる</td></tr>
+            <tr><td>英国の TIA クリニック（Nadarajan 2014）</td><td>1532 例のうち 22% が別の病気と診断された</td></tr>
+            <tr><td>TIA 疑いで紹介された人（Nadarajan 2014）</td><td>最大 60% が最終的に TIA ではなかった</td></tr>
+            <tr><td>片頭痛の前兆（Nadarajan 2014）</td><td>ミミックで最も多く、TIA 疑いの最大約2割を占める</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>症状の形（系統的レビュー、抄録）</th><th>診断されやすいもの</th></tr></thead>
+          <tbody>
+            <tr><td>ちかちかする光やしびれが広がる症状（陽性症状）や、意識の障害がある</td><td>ミミック</td></tr>
+            <tr><td>急に力が抜ける・言葉が出ない症状（陰性症状）や、言語の障害がある</td><td>TIA</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>その日の評価と検査</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本（改訂2023 の TIA の項目）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>評価を始める速さ</td><td>可及的速やかに発症機序を評価し、治療を直ちに開始（A・高）。何時間以内かの推奨文はない</td><td><b>NICE</b>：すぐ紹介し、発症24時間以内に専門医が診る<br><b>ESO</b>：24時間以内の専門医の評価（recommend）、外来なら TIA クリニック（suggest）（抄録）</td></tr>
+            <tr><td>入院か外来か</td><td>入院の基準の推奨文はない</td><td><b>AHA/ASA 2009</b>：72時間以内の受診で ABCD2 3点以上か、外来で評価を早く終えられないなら入院は妥当（抄録）</td></tr>
+            <tr><td>頭部 CT</td><td>推奨文はない</td><td><b>NICE</b>：頭痛・抗凝固薬・頭部外傷などで別の病気を疑うとき以外は撮らない（do not）</td></tr>
+            <tr><td>頭部 MRI</td><td>推奨文はない</td><td><b>AHA/ASA 2009</b>：発症24時間以内の頭部の画像検査で、拡散強調像を含む MRI が望ましい（抄録）<br><b>NICE</b>：専門医が診た同じ日の MRI を考慮</td></tr>
+            <tr><td>頸部の血管</td><td>推奨文はない</td><td><b>AHA/ASA 2009</b>：頸部血管の画像（抄録）<br><b>ESO</b>：50% 以上の狭窄の確認に MRA か CTA（抄録）</td></tr>
+            <tr><td>心電図・心エコー</td><td>推奨文はない</td><td><b>AHA/ASA 2009</b>：できるだけ早い心電図。原因が分からない人には長時間の心電図モニターと心エコーが妥当（抄録）</td></tr>
+            <tr><td>低血糖</td><td>推奨文はない（rt-PA 適正治療指針は低血糖を脳卒中のミミックに挙げる）</td><td><b>NICE</b>：低血糖でないことを確かめる</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>抗血小板薬</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>アスピリンを始める時期と量（TIA の人）</td><td><b>改訂2023 の推奨</b>：発症48時間以内に 160〜300 mg（A・高）</td><td><b>NICE</b>：TIA を疑った時点で、禁忌がなければ 300 mg をすぐ（offer）</td></tr>
+            <tr><td>2剤（アスピリン＋クロピドグレル）の対象</td><td><b>改訂2023 の推奨</b>：ABCD2 4点以上の高リスク TIA で、急性期に限って併用が妥当（B・高）</td><td><b>ESO</b>：心原性でない高リスク TIA（ABCD2 4点以上）に短期の併用（strong、抄録）<br><b>2026 AHA の Synopsis</b>：ABCD2 4点以上の高リスク TIA（COR 未確認）<br><b>2026 AHA の What Is New 表</b>：ABCD2 4点以上で動脈硬化が原因と考えられる人（50% 以上の狭窄など）（COR 2a）</td></tr>
+            <tr><td>高リスク TIA で2剤を始める時期</td><td><b>改訂2023 の推奨</b>：急性期に限る（時間の数字はない）</td><td><b>2026 AHA の Synopsis</b>：24時間以内（COR 未確認）<br><b>2026 AHA の What Is New 表</b>：動脈硬化性なら24〜72時間の開始も妥当（COR 2a）</td></tr>
+            <tr><td>高リスク TIA の2剤の初日の量</td><td><b>CHANCE</b>（改訂2025 の解説が引く試験）：クロピドグレル 300 mg＋アスピリン 75〜300 mg<br><b>電子添文</b>：クロピドグレル初回 300 mg は PCI の効能だけ<br><b>改訂2025 の解説</b>：TIA の再発抑制でも、初回 300 mg は診療報酬の審査上認められる</td><td><b>2026 AHA の Synopsis</b>：クロピドグレル初回 300 か 600 mg（COR 未確認）</td></tr>
+            <tr><td>高リスク TIA の2剤の2日目からの量</td><td><b>CHANCE</b>：クロピドグレル 75 mg＋アスピリン 75 mg<br><b>電子添文</b>の維持量：アスピリン 100 mg、クロピドグレル 75 mg（出血しやすい人は 50 mg から）</td><td>このページでは扱わない</td></tr>
+            <tr><td>高リスク TIA の2剤の期間</td><td><b>改訂2023 の解説</b>：21日以内（21〜90日では有効性が示されず、出血が増える懸念）<br><b>CHANCE</b>：21日まで、22日目からクロピドグレルだけ</td><td><b>2026 AHA の Synopsis</b>：24時間以内に初回量つきで始めた短期（21〜90日）の2剤のあと1剤にするやり方に、早い再発を減らす益がある。90日を超えて2剤を続けても再発は減らず、出血が増える（COR 未確認）<br><b>2026 AHA の What Is New 表</b>：動脈硬化性で24〜72時間に始めるなら21日（COR 2a）<br><b>ESO</b>：短期（期間は抄録になく、本文は読めていない）</td></tr>
+          </tbody></table></div>
+        <figure class="dp" id="dpDapt"><figcaption><b>高リスク TIA の2剤併用は短く、日本の解説は21日以内とする</b><span>横軸は発症からの日数で、30日より右は縮めて描いた模式図。日本の推奨文は「急性期に限定」で始める時期の数字がない。改訂2023 の解説の帯は、原本にある長さ（投与は21日以内）だけを描き、始まりは消えていく形で仮に置いた。アスピリンだけの始め方と、2剤の量は上の表にある。</span></figcaption><p class="dp__leg"><span><i class="dp__sw dp__sw--dual"></i>2剤（アスピリン＋クロピドグレル）</span><span><i class="dp__sw dp__sw--range"></i>資料が幅で書いた所</span><span><i class="dp__sw dp__sw--fade"></i>始まりの位置が原本にない所</span><span><i class="dp__sw dp__sw--mono"></i>1剤（クロピドグレル）</span><span><i class="dp__sw dp__sw--warn"></i>これを超えて2剤を続けると出血が増える</span></p><p class="dp__grp">日本（脳卒中治療ガイドライン2021）</p><div class="dp__lane"><p class="dp__lbl"><b>改訂2023 の解説</b> <em>推奨は B・高</em><span>ABCD2 4点以上の高リスク TIA：急性期に限った併用が妥当（B・高）。解説は21日以内とする（21〜90日では有効性が示されず、出血が増える懸念）</span></p><div class="dp__trk" role="img" aria-label="2剤の投与は21日以内。始まりの位置は原本に数字がなく、仮に置いた"><i class="dp__seg dp__seg--fade" style="left:0.00%;width:11.67%"></i><i class="dp__seg dp__seg--dual" style="left:11.67%;width:37.33%"></i><span class="dp__tag" style="left:calc(0.00% + 3px)">始める時期の数字なし</span><span class="dp__tag" style="left:calc(49.00% + 3px)">投与は21日以内</span></div></div><div class="dp__lane"><p class="dp__lbl"><b>CHANCE（改訂2025 の解説が引く試験）</b><span>発症24時間以内の人に、初日にクロピドグレル 300 mg＋アスピリン 75〜300 mg、2日目からクロピドグレル 75 mg＋アスピリン 75 mg を21日まで、22日目からクロピドグレルだけ</span></p><div class="dp__trk" role="img" aria-label="発症から24時間以内に2剤を始め、21日目まで2剤、22日目からクロピドグレルだけ（1剤の終わりの日はこのページで扱わない）"><i class="dp__seg dp__seg--range" style="left:0.00%;width:2.33%"></i><i class="dp__seg dp__seg--dual" style="left:2.33%;width:46.67%"></i><i class="dp__seg dp__seg--mono" style="left:49.00%;width:14.00%"></i><span class="dp__tag" style="left:calc(0.00% + 3px)">初回 300 mg</span><span class="dp__tag" style="left:calc(49.00% + 3px)">1剤へ</span></div></div><p class="dp__grp">米国・欧州</p><div class="dp__lane"><p class="dp__lbl"><b>2026 AHA/ASA（Synopsis）</b> <em>COR 未確認</em><span>ABCD2 4点以上の高リスク TIA：24時間以内にクロピドグレル初回 300 か 600 mg で始める短期（21〜90日）の2剤のあと1剤にするやり方に、早い再発を減らす益がある。90日を超えて2剤を続けても再発は減らず、出血が増える</span></p><div class="dp__trk" role="img" aria-label="発症から24時間以内に2剤を始め、21日目から90日目のあいだに1剤へ。90日を超えて2剤を続けると出血が増える"><i class="dp__seg dp__seg--range" style="left:0.00%;width:2.33%"></i><i class="dp__seg dp__seg--dual" style="left:2.33%;width:46.67%"></i><i class="dp__seg dp__seg--range" style="left:49.00%;width:46.71%"></i><i class="dp__warn" style="left:95.71%"></i><span class="dp__tag" style="left:calc(49.00% + 3px)">21〜90日で1剤へ</span></div></div><div class="dp__lane"><p class="dp__lbl"><b>2026 AHA/ASA（What Is New 表）</b> <em>COR 2a</em><span>ABCD2 4点以上で動脈硬化が原因と考えられる人（50% 以上の狭窄など）：24〜72時間に始める21日の併用も妥当</span></p><div class="dp__trk" role="img" aria-label="発症から24時間から72時間のあいだに始め、21日間2剤"><i class="dp__seg dp__seg--range" style="left:2.33%;width:4.67%"></i><i class="dp__seg dp__seg--dual" style="left:7.00%;width:44.33%"></i><i class="dp__seg dp__seg--range" style="left:51.33%;width:4.67%"></i><span class="dp__tag" style="left:calc(2.33% + 3px)">24〜72時間に開始</span></div></div><div class="dp__lane"><p class="dp__lbl"><b>欧州 ESO 2021</b> <em>strong（抄録）</em><span>心原性でない高リスク TIA（ABCD2 4点以上）に短期の併用。期間・始める時期・初回量は抄録になく、本文は読めていない</span></p><p class="dp__none">日数の記載なし（線は描かない）</p></div><div class="dp__lane dp__lane--axis"><p class="dp__lbl"></p><div class="dp__axis"><span style="left:0.00%">0</span><span style="left:16.33%">7</span><span style="left:32.67%">14</span><span style="left:49.00%">21</span><span style="left:70.00%">30</span><span style="left:82.86%">60</span><span style="left:95.71%">90</span><i class="dp__brk" style="left:70.00%"></i></div></div><p class="dp__unit">発症からの日数（横軸。30日より右は縮めた）</p></figure>
+      </div>
+      <div class="box">
+        <h3>症候性の頸動脈狭窄と CEA</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>狭窄</th><th>日本（改訂2023、PDF p.62-63）</th><th>欧州（ESO の頸動脈 GL 2021）</th></tr></thead>
+          <tbody>
+            <tr><td>症候性 70〜99%</td><td>最良の内科治療に加え、熟達した術者と施設で CEA を勧める（A・高）。NASCET 法で測る</td><td>CEA を強く勧める（Strong/Moderate）</td></tr>
+            <tr><td>症候性の中等度狭窄</td><td>最良の内科治療に加え、熟達した術者と施設で CEA が妥当（B・高）。NASCET 法で測る</td><td>50〜69% で CEA を提案（Weak/Low）</td></tr>
+            <tr><td>症候性の狭窄で CEA を行う時期</td><td>発症後早期が妥当（B・中）</td><td>手術が適する症候性 50〜99% では、できれば最後の発作から2週間以内（Strong/High）</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
 
     <section class="sec" id="overview">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
       <p class="why"><b>なぜ</b>TIA は症状が消えているので軽く見られやすいが、その数日のうちに脳梗塞が起きやすい。だから来院した日のうちに抗血小板薬を始め、頸動脈狭窄や心房細動といった原因を探す。ミミックを見分けることがその前提になる。</p>
-      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>症状が消えても前触れとして扱い、点数だけで帰さない</b><span>共通の入口でミミックを除き検査をそろえたあと、左は日本の脳卒中治療 GL 2021〔改訂2023〕〔改訂2025〕、右は英国 NICE NG128・欧州 ESO の TIA GL・米国 2026 AHA/ASA 急性期 GL を流れにしたもの。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">一過性の神経症状が消えて来院する</span><span class="fc__sub">片頭痛の前兆・てんかん発作・失神・末梢性めまいなどのミミックを考え、低血糖でないことを確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">血管画像と心電図で原因を探す</span><span class="fc__sub">AHA/ASA 2009 の抄録は24時間以内の画像（拡散強調像を含む MRI が望ましい）・頸部血管の画像・心電図を挙げる。日本の TIA の項目に検査の推奨文はない。DWI に急性梗塞があれば脳梗塞（NR-09）</span></div><div class="fc__fork"><span>治療する<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（脳卒中治療 GL 2021〔改訂2023〕〔改訂2025〕）</p><div class="fc__box"><span class="fc__t">可及的速やかに機序を評価し、治療を直ちに始める</span> <span class="fc__cls">A・高</span><span class="fc__sub">何時間以内にどの検査をするか、入院の基準は推奨文にない。予測スコアの使用は妥当（B・中）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">アスピリン 160〜300 mg を発症48時間以内に</span> <span class="fc__cls">A・高</span><span class="fc__sub">急性期以後は脳梗塞の再発予防に準じる（A・中）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>ABCD2 が4点以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アスピリン＋クロピドグレルを急性期に限って併用するのが妥当</span> <span class="fc__cls">B・高</span><span class="fc__sub">解説は21日以内。CHANCE は2日目からクロピドグレル 75 mg＋アスピリン 75 mg（電子添文の維持量はアスピリン 100 mg）。初回 300 mg は電子添文では PCI だけだが、審査上認められる</span></div></div></div><div class="fc__arrow"><span>どちらでも、並行して</span></div><div class="fc__box"><span class="fc__t">症候性の頸動脈狭窄には CEA</span> <span class="fc__cls">70〜99% A・高／中等度 B・高</span><span class="fc__sub">最良の内科治療に加え、熟達した術者と施設で。発症後早期が妥当（B・中）で、併用の期間を待たない。心房細動が見つかれば抗凝固薬へ（NR-15）</span></div><p class="fc__foot">PFO 閉鎖術の手引きは、今の定義の TIA を対象外とする。TIA に似た病気は、日本では rt-PA 適正治療指針が脳卒中のミミックとして挙げる（TIA だけを扱った記載はない）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（NICE NG128・ESO 2021・2026 AHA/ASA）</p><div class="fc__box"><span class="fc__t">すぐ紹介し、発症24時間以内に専門医が診る</span> <span class="fc__cls">NICE</span><span class="fc__sub">禁忌がなければアスピリン 300 mg をすぐ始める（offer）。頭痛・抗凝固薬・頭部外傷などで別の病気を疑うとき以外は頭部 CT を撮らない（do not）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">ABCD2 などのスコアで急ぎ具合を決めない</span> <span class="fc__cls">NICE do not</span><span class="fc__sub">NICE はスコアを使わない。ESO はスコア単独で決めない（抄録）。メタ解析では4点以上で区切っても感度 86.7%・特異度 35.4%</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>心原性でなく、ABCD2 4点以上の高リスク TIA？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アスピリン＋クロピドグレルを短期間</span> <span class="fc__cls">ESO strong</span><span class="fc__sub">ESO（抄録）。2026 AHA は Synopsis で24時間以内に初回量つきで始め21〜90日で1剤へ（COR 未確認）。動脈硬化性なら24〜72時間の開始も COR 2a</span></div></div></div><div class="fc__arrow"><span>どちらでも、並行して</span></div><div class="fc__box"><span class="fc__t">症候性の頸動脈狭窄 70〜99% は CEA、できれば2週間以内</span> <span class="fc__cls">Strong</span><span class="fc__sub">70〜99% の CEA は Moderate、手術が適する 50〜99% で2週間以内は High（ESO 2021）。PFO 関連脳梗塞の既往がない TIA に PFO 閉鎖術はしない（SCAI conditional）</span></div><p class="fc__foot">AHA/ASA 2009 の定義の声明と ESO 2021 は抄録だけ読んだ。ESO は24時間未満という時間の定義をとる。</p></div></div></figure><!--/FLOW:map-->
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>症状が消えても前触れとして扱い、点数だけで帰さない</b><span>共通の入口でミミックを除き検査をそろえたあと、左は日本の脳卒中治療 GL 2021〔改訂2023〕〔改訂2025〕、右は英国 NICE NG128・欧州 ESO の TIA GL・米国 2026 AHA/ASA 急性期 GL を流れにしたもの。箱には要点だけを書いた。くわしい条件・量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">一過性の神経症状が消えて来院する</span><span class="fc__sub">ミミックを考え、低血糖でないことを確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">血管画像と心電図で原因を探す</span><span class="fc__sub">DWI に急性梗塞があれば脳梗塞（NR-09）</span></div><div class="fc__fork"><span>治療する<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（脳卒中治療 GL 2021〔改訂2023〕〔改訂2025〕）</p><div class="fc__box"><span class="fc__t">可及的速やかに機序を評価し、治療を直ちに始める</span> <span class="fc__cls">A・高</span><span class="fc__sub">時間・検査・入院の基準は推奨文にない</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">アスピリン 160〜300 mg を発症48時間以内に</span> <span class="fc__cls">A・高</span><span class="fc__sub">急性期以後は脳梗塞の再発予防に準じる（A・中）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>ABCD2 が4点以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アスピリン＋クロピドグレルを急性期に限って併用するのが妥当</span> <span class="fc__cls">B・高</span><span class="fc__sub">解説は21日以内（量と飲み方は早見表）</span></div></div></div><div class="fc__arrow"><span>どちらでも、並行して</span></div><div class="fc__box"><span class="fc__t">症候性の頸動脈狭窄には CEA</span> <span class="fc__cls">70〜99% A・高／中等度 B・高</span><span class="fc__sub">熟達した術者と施設で。発症後早期が妥当（B・中）</span></div><p class="fc__foot">PFO 閉鎖術の手引きは、今の定義の TIA を対象外とする。TIA に似た病気は、日本では rt-PA 適正治療指針が脳卒中のミミックとして挙げる（TIA だけを扱った記載はない）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（NICE NG128・ESO 2021・2026 AHA/ASA）</p><div class="fc__box"><span class="fc__t">すぐ紹介し、発症24時間以内に専門医が診る</span> <span class="fc__cls">NICE</span><span class="fc__sub">禁忌がなければアスピリン 300 mg をすぐ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">ABCD2 などのスコアで急ぎ具合を決めない</span> <span class="fc__cls">NICE do not</span><span class="fc__sub">ESO もスコア単独で決めない（抄録）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>心原性でなく、ABCD2 4点以上の高リスク TIA？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アスピリン＋クロピドグレルを短期間</span> <span class="fc__cls">ESO strong</span><span class="fc__sub">AHA：21〜90日で1剤へ（COR 未確認）</span></div></div></div><div class="fc__arrow"><span>どちらでも、並行して</span></div><div class="fc__box"><span class="fc__t">症候性の頸動脈狭窄 70〜99% は CEA、できれば2週間以内</span> <span class="fc__cls">Strong</span><span class="fc__sub">ESO 2021。強さと時期の条件は早見表</span></div><p class="fc__foot">AHA/ASA 2009 の定義の声明と ESO 2021 は抄録だけ読んだ。ESO は24時間未満という時間の定義をとる。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
         <ul class="kp">
           <li><b>定義</b>：日本脳卒中学会は 2019年10月、ICD-11 に合わせて組織で決める定義（tissue-based definition）に統一した。症状の長さではなく、脳に梗塞が残ったかで TIA と脳梗塞を分ける。AHA/ASA 2009 も急性梗塞がないことで定義する（抄録）。2016年の植込み型心電図記録計（ICM）の手引きは定義が変わる前の文書で、MRI で病巣が見つかった一過性脳虚血の患者にも、塞栓源は不明でも塞栓性の機序が強く疑われれば ICM の検査を許容すると書く。今の定義ではこれは脳梗塞にあたる。TIA のあとに症状が再び出たら、rt-PA 適正治療指針は二度目に症状が出た時刻を発症時刻とし、適応外の「1か月以内の脳梗塞」に症状が短時間で消えたものを含めない（NR-09）。</li>
-          <li><b>早い時期の再発</b>：日本の GL は、TIA のあとの脳梗塞は90日以内、24〜48時間の早い時期に多いとし（原文は途中の語が欠けている）、早期に治療すると90日の大きな脳卒中が 80% 減ったこと、日本の多施設研究で1年以内の脳卒中再発が 8% だったことを載せる。古いメタ解析では7日の脳卒中は 5.2% で、専門施設で緊急に治療した研究では 0.9%、緊急治療のない地域の研究では 11.0% と大きく違った。英国の EXPRESS では、専門外来ですぐ治療する体制にしたあと、90日の脳卒中が 10.3% から 2.1% に減った（前後比較）。</li>
-          <li><b>ミミック</b>：TIA を疑った人の少なくとも2割はミミックで、ABCD2 の点数では見分けられない。英国の TIA クリニックの 1532 例では 22% が別の病気と診断され、紹介例では最大 60% が最終的に TIA ではなかった（Nadarajan 2014）。最も多いのは片頭痛の前兆で、TIA 疑いの最大約2割を占める。短く言葉が止まる発作を同じ形で繰り返すなら、TIA よりおそらくてんかんである。ミミックの 35〜41% は ABCD2 が4点以上になる。</li>
-          <li><b>ABCD2 とその限界</b>：ABCD2 は再発の目安にはなるが、低い点でも帰す根拠にはならない。60歳以上 1点、収縮期 140 mmHg 以上か拡張期 90 mmHg 以上 1点、片側の運動麻痺 2点（麻痺を伴わない言語障害 1点）、持続 60分以上 2点（10〜59分 1点）、糖尿病 1点で数える。作成した研究では2日の脳卒中は 6〜7点 8.1%、4〜5点 4.1%、0〜3点 1.0% だった。カナダの Canadian TIA Score（13項目）は、救急外来の TIA か軽い脳卒中 7607 例で、7日以内の脳卒中か頸動脈の血行再建を予測する AUC が 0.70 で、ABCD2 の 0.60 より高かった。どのスコアも、頸動脈狭窄と心房細動は検査しないと見つからない。</li>
-          <li><b>救急での検査と帰宅の判断</b>：点数が低くても、発症24時間以内に専門医が診て血管と心電図を調べられないなら帰さない（NICE・ESO）。NICE はすぐに紹介して、発症から24時間以内に専門医が診るよう求める。ESO も24時間以内の専門医の評価を勧める（抄録）。AHA/ASA 2009 は、発症24時間以内の頭部の画像（拡散強調像を含む MRI が望ましい）、頸部血管の画像、できるだけ早い心電図を挙げ、原因が分からない人には長時間の心電図モニターと心エコーを妥当とする（抄録）。72時間以内の受診で ABCD2 3点以上か、外来で評価を早く終えられないときは入院を妥当とした（抄録）。NICE は MRI を専門医の評価のあとに考慮するとし、改訂2023 の TIA の項目には入院の基準と検査の時間を決めた推奨文がない。</li>
-          <li><b>抗血小板薬</b>：抗血小板薬はすぐに始め、2剤の併用は高リスクの人に短く使う。日本は発症48時間以内にアスピリン 160〜300 mg を始め（A・高）、ABCD2 4点以上では急性期に限った併用が妥当とされる（B・高）。NICE は TIA を疑った時点で、禁忌がなければアスピリン 300 mg をすぐ始める（offer）。ESO は心原性でない高リスク TIA（ABCD2 4点以上）に、クロピドグレルとアスピリンの短期併用を強く勧める（抄録）。2026 AHA は Synopsis で、ABCD2 4点以上の高リスク TIA には24時間以内にクロピドグレル初回 300 か 600 mg で併用を始め、21〜90日で1剤に戻すと益があり、90日を超えると出血が増えるとまとめる（この推奨の COR は未確認）。ABCD2 4点以上で動脈硬化が原因と考えられる人（50% 以上の狭窄など）では、24〜72時間に始める21日の併用も妥当とする（COR 2a）。</li>
-          <li><b>急性期のあと</b>：急性期以後の TIA は、脳梗塞の再発予防に準じて治療する（A・中）。症候性の頸動脈狭窄が中等度以上なら（NASCET 法）、最良の内科治療に加えて熟達した術者と施設で CEA を行う。70〜99% では勧められ（A・高）、中等度狭窄でも妥当とされる（B・高）。発症後早期に行うのが妥当とされる（B・中）ので、2剤併用と並行して血管の結果を見る。欧州は症候性 70〜99% に CEA を強く勧め（Strong/Moderate）、手術が適する 50〜99% では、できれば最後の発作から2週間以内に行うよう強く勧める（Strong/High）。心房細動が見つかれば抗凝固薬に切り替える（NR-15）。米国 SCAI は、PFO が関わる脳梗塞の既往がない TIA には PFO 閉鎖術をしないよう提案する（conditional）。</li>
+          <li><b>早い時期の再発</b>：TIA のあとの脳梗塞は早い時期に多く、すぐ治療する体制にすると減ったと報告されている。日本の GL も早い時期に多いとし、早期に治療すると大きな脳卒中が減ったことと、日本の多施設研究の再発率を載せる。古いメタ解析では、専門施設で緊急に治療した研究と緊急治療のない地域の研究とで脳卒中の割合が大きく違い、英国の EXPRESS では専門外来ですぐ治療する体制にしたあと脳卒中が減った（前後比較）。資料ごとの時期と割合は早見表の「早い時期の脳卒中」にある。</li>
+          <li><b>ミミック</b>：TIA を疑った人の少なくとも2割はミミックで、ABCD2 の点数では見分けられない。最も多いのは片頭痛の前兆だ。短く言葉が止まる発作を同じ形で繰り返すなら、TIA よりおそらくてんかんである。報告ごとの割合は早見表の「ミミック」に、ミミックでも ABCD2 が高くなる割合は「ABCD2」にある。</li>
+          <li><b>ABCD2 とその限界</b>：ABCD2 は再発の目安にはなるが、低い点でも帰す根拠にはならない。数え方と、点数ごとの2日の脳卒中は早見表の「ABCD2」にある。カナダの Canadian TIA Score は、救急外来の TIA か軽い脳卒中で、7日以内の脳卒中か頸動脈の血行再建を予測する AUC が ABCD2 より高かった（早見表）。どのスコアも、頸動脈狭窄と心房細動は検査しないと見つからない。</li>
+          <li><b>救急での検査と帰宅の判断</b>：点数が低くても、発症24時間以内に専門医が診て血管と心電図を調べられないなら帰さない（NICE・ESO）。NICE はすぐに紹介して専門医が診るよう求め、ESO も専門医の評価を勧める（抄録）。AHA/ASA 2009 は急いで行う検査と、入院が妥当な場合を挙げている（抄録）。改訂2023 の TIA の項目には、入院の基準と検査の時間を決めた推奨文がない。資料ごとの検査と入院の目安は、早見表の「その日の評価と検査」に並べた。</li>
+          <li><b>抗血小板薬</b>：抗血小板薬はすぐに始め、2剤の併用は高リスクの人に短く使う。日本の GL・ESO・2026 AHA は、2剤の対象を ABCD2 4点以上の高リスク TIA としている（ESO は心原性でないものを対象とし、推奨の強さは早見表にある）。NICE は TIA を疑った時点で、禁忌がなければアスピリンをすぐ始める（offer）。始める時期・量・期間は、早見表の「抗血小板薬」の表と帯の図にある。</li>
+          <li><b>急性期のあと</b>：急性期以後の TIA は、脳梗塞の再発予防に準じて治療する（A・中）。症候性の頸動脈狭窄が中等度以上（NASCET 法）なら、日本の GL は CEA を発症後早期に行うのが妥当とする（B・中）ので、2剤併用と並行して血管の結果を見る。狭窄の程度ごとの推奨の強さと欧州の時期は、早見表の「症候性の頸動脈狭窄」にある。心房細動が見つかれば抗凝固薬に切り替える（NR-15）。米国 SCAI は、PFO が関わる脳梗塞の既往がない TIA には PFO 閉鎖術をしないよう提案する（conditional）。</li>
         </ul>
       </div>
     </section>
@@ -589,8 +726,8 @@ TIA に似た病気と迷ったら、TIA として調べるほうが安全です
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>58歳の男性（症例は架空）。高血圧の治療を受けている。今朝、右目の前にカーテンが下りるように見えなくなり、5分ほどで元に戻った。来院時は神経所見に異常がなく、血圧 146/88 mmHg、血糖 102 mg/dL、心電図は洞調律だった。ABCD2 は1点。帰してよいか。</summary><div>
         <ul class="kp">
-          <li><b>日本</b>：ABCD2 が1点でも帰さず、すぐに頸動脈を調べる。片目の一過性の視力低下（一過性黒内障）は網膜の虚血で、TIA の定義に入る。可及的速やかに発症機序を評価し、治療を直ちに始める（A・高）。アスピリン 160〜300 mg を始め（A・高）、頸動脈エコーか MRA・CTA で右の内頸動脈を調べる。症候性の狭窄（NASCET 法）なら、最良の内科治療に加えて熟達した術者と施設での CEA を勧め（70〜99% は A・高）、中等度狭窄でも妥当とされる（B・高）。どちらも発症後早期に行うのが妥当とされる（B・中）。ABCD2 4点以上という併用の条件には当たらない。</li>
-          <li><b>米国</b>：英国・欧州・米国のどれも、1点だからといって帰す根拠にはしない。NICE は禁忌がなければアスピリン 300 mg をすぐ始め、24時間以内に専門医が診るよう求め、点数は使わない。ESO も点数単独で決めず、同じ側の大血管の病変を高リスクの特徴に入れる（抄録）。症候性 70〜99% の狭窄なら CEA を強く勧め（Strong/Moderate）、手術をするなら最後の発作からできれば2週間以内に行う（Strong/High）。米国 AHA/ASA 2009 は、外来で評価を早く終えられないなら入院を妥当とする（抄録）。</li>
+          <li><b>日本</b>：ABCD2 が1点でも帰さず、すぐに頸動脈を調べる。片目の一過性の視力低下（一過性黒内障）は網膜の虚血で、TIA の定義に入る。可及的速やかに発症機序を評価し、治療を直ちに始める（A・高）。アスピリン 160〜300 mg を始め（A・高）、頸動脈エコーか MRA・CTA で右の内頸動脈を調べる。症候性の狭窄が見つかったときの CEA の推奨（狭窄の程度ごとの強さと時期）は、早見表の「症候性の頸動脈狭窄」にある。ABCD2 4点以上という併用の条件には当たらない。</li>
+          <li><b>米国</b>：英国・欧州・米国のどれも、1点だからといって帰す根拠にはしない。NICE は禁忌がなければアスピリン 300 mg をすぐ始め、24時間以内に専門医が診るよう求め、点数は使わない。ESO も点数単独で決めず、同じ側の大血管の病変を高リスクの特徴に入れる（抄録）。症候性 70〜99% の狭窄なら、欧州の頸動脈の GL（ESO 2021）は CEA を強く勧め、行う時期の目安も示す（推奨の強さと時期は早見表の「症候性の頸動脈狭窄」）。米国 AHA/ASA 2009 は、外来で評価を早く終えられないなら入院を妥当とする（抄録）。</li>
           <li><b>教えるポイント</b>：ABCD2 が低くても、頸動脈狭窄と心房細動は検査しないと見つからない。点数が低くても、発症24時間以内（NICE・ESO）に血管と心電図を調べられないなら帰さない（3ステップの2）。</li>
         </ul>
       </div></details>
