@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高血圧の診断と治療 Overview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="高血圧の診断と治療 Overview">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Hypertension Diagnosis and Treatment</span>
+      <h1 class="lg-pagehead__ttl">高血圧の診断と治療 <span style="font-size:.6em">Overview</span></h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-11 ・ 優先度 A ・ MKSAP：Hypertension ・ 疾患群：循環器3</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">血圧の数字より先に、急な臓器障害があるかを見る。なければ急いで下げず、家庭血圧で確かめてから治療を組む。</h2>
+        <p class="kp1__lede">高血圧の診断と治療の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>急な臓器障害の有無で、急ぐかを決める</b><span>180/120 を超えていても、急な臓器障害がなければ緊急症ではないので、点滴で急いで下げない。障害があれば緊急症として入院させ、調節しやすい静注薬で下げる。最初の1時間は 25% 以内にとどめる点は日本と米国で同じだが、病態で例外がある。大動脈解離はもっと速く下げ、脳出血もできるだけ早く収縮期 140 未満にする。急性脳梗塞は、血栓溶解や血栓回収をする場合を除いて原則として下げない（早見表の「緊急症の下げ方」）。</span></li>
+        <li><span class="kp1__no">2</span><b>診察室の外の血圧で診断を確かめる</b><span>日本は、診察室と家庭で判定が違えば家庭血圧を優先する。高血圧の基準は日本と欧州が診察室 140/90・家庭 135/85 で、米国はどちらも 130/80 と低い（早見表の「高血圧の基準」）。初診では二次性の手がかりを拾い、低 K・治療抵抗性・若い発症などがあれば、原発性アルドステロン症をレニンとアルドステロンで調べる。</span></li>
+        <li><span class="kp1__no">3</span><b>目標を決め、違う系統の併用へ早めに進む</b><span>JSH2025 は年齢と病態によらず、診察室 130/80 未満・家庭 125/75 未満を目標にした。同じ薬を倍にするより、違う系統を足すほうがよく下がる。3剤で届かなければ、測り方と飲み方と二次性を確かめてから MR 拮抗薬を足す。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>ニフェジピンカプセルを舌下に使わない</b>：日本の電子添文は、かみ砕いて口に含ませる使い方を、過度の降圧や反射性頻脈のおそれがあるため「用いないこと」としている。JSH2025 も、切迫症でカプセルの中身とニカルジピンの単回静注を避けるよう書いている。</li>
+          <li><b>一時的に上がった血圧を、すぐ薬で下げない</b>：JSH2025 は、臓器障害の進行がない一時的な重症の血圧上昇には、褐色細胞腫を除いて緊急の降圧薬を使わないとする。痛みや尿閉があればそれに対処し、30分休んでも収縮期 180 を超えるときに降圧薬を考慮して、160/100 ほどを目安にする。AHA 2025 も、心臓以外の病気で入院し急な臓器障害のない 180/120 超の人に、静注や経口の降圧薬を間欠的に足すことを有害とした（3: Harm・B-NR）。</li>
+          <li><b>治療抵抗性と決める前に、見かけの抵抗性を除く</b>：小さすぎるカフ、白衣現象、飲み忘れ、NSAIDs や甘草、食塩のとりすぎで、下がらないように見えることが多い。JSH2025 は、診察室外の血圧と服薬を確かめ、二次性を除いたうえで真の抵抗性と診断するとしている。睡眠時無呼吸は抵抗性の 80% 超に合併する。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>高血圧は、外来でも救急外来でも毎日出会う病気です。今日は救急総合診療の目で、3つのステップに分けて話します。
+
+一つ目は、急ぐかどうかを、血圧の数字ではなく臓器で決めることです。救急外来で血圧が200を超えていると、すぐ下げたくなります。でも頭痛が軽いだけで、意識も胸も腎臓も変わりがなければ、それは緊急症ではありません。臓器障害は、見え方の変化や手足の動き、胸や背中の痛みから探します。緊急症を疑えば眼底も見ます。日本のガイドラインは、こういう人を切迫症と呼びます。数時間以内に飲み薬を始めて、一日から二日かけて160/100くらいまで下げます。アメリカのガイドラインは、救急で点滴などで急いで下げることを有害とし、外来につなぎます。ニフェジピンのカプセルをかみ砕いて舌の下に入れる使い方は、添付文書で使わないよう書かれています。逆に、脳症や大動脈解離、心不全のように臓器が傷んでいれば緊急症です。入院して、調節しやすい点滴の薬で下げます。最初の一時間は25%までにとどめるのが基本で、大動脈解離では収縮期120未満まで急いで下げます。脳出血でも、できるだけ早く140未満にします。脳梗塞は、血栓を溶かす治療や血栓回収をしないなら、原則として下げません。
+
+二つ目は、診断を診察室の外の血圧で確かめることです。日本では、家で測った血圧と診察室の血圧で判定が違えば、家の値を優先します。家庭血圧は、手首ではなく上腕で測る血圧計を使います。朝起きて1時間以内と寝る前に2回ずつ測り、1週間の平均で見ます。基準は家庭で135/85です。アメリカは診察室も家庭も130/80を高血圧とするので、ここが日米で一番違うところです。初めて診るときは、低いカリウム、若い発症、急な悪化がないかを見て、二次性を探します。とくに原発性アルドステロン症はまれではないので、当てはまる人にはレニンとアルドステロンを測ります。
+
+三つ目は、目標を決めて、違う種類の薬を早めに組み合わせることです。日本の新しいガイドラインは、年齢や病気によらず、診察室で130/80未満を目標にしました。家庭血圧なら125/75未満です。75歳以上でも忍容性があれば同じで、身の回りのことが難しくなった人だけ目標を緩めます。アメリカは130未満のうえで120未満を勧め、ヨーロッパは収縮期120から129を狙います。同じ薬を倍にするより、違う種類を足すほうがよく下がります。3種類でも届かないときは、測り方、飲み忘れ、痛み止めや甘草、睡眠時無呼吸を確かめてから、MR拮抗薬を足します。
+
+まとめると、急な臓器障害がなければ急いで下げず、家庭血圧で確かめてから、目標まで薬を組み合わせて下げていきます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表を集めた。米国は AHA 2025、欧州は ESC 2024 の値で、推奨の強さと細かい条件は下の「日本と米国」の表にもある。</p>
+      <div class="box">
+        <h3>高血圧の基準（mmHg）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>測り方</th><th>日本（JSH2025）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>診察室</td><td>140/90 以上</td><td><b>米国</b>：130/80 以上<br><b>欧州</b>：140/90 以上（120/70〜139/89 は elevated BP）</td></tr>
+            <tr><td>家庭</td><td>135/85 以上</td><td><b>米国</b>：130/80 以上<br><b>欧州</b>：135/85 以上</td></tr>
+            <tr><td>ABPM 24時間</td><td>130/80 以上</td><td><b>米国</b>：125/75 以上<br><b>欧州</b>：130/80 以上</td></tr>
+            <tr><td>ABPM 昼間</td><td>135/85 以上</td><td><b>米国</b>：130/80 以上<br><b>欧州</b>：135/85 以上</td></tr>
+            <tr><td>ABPM 夜間</td><td>120/70 以上</td><td><b>米国</b>：診断に使うかは「はっきりしない」とする（診察室 130/80 に当たる値は 110/65）<br><b>欧州</b>：120/70 以上</td></tr>
+            <tr><td>家庭血圧の測り方</td><td>朝（起床後1時間以内・排尿後・服薬前・朝食前）と就床前に、2回ずつ測って平均。朝・晩それぞれ7日（最低5日）の平均のどちらかが基準以上なら高血圧</td><td><b>米国</b>：朝と寝る前に、1分おきに2回ずつ。最低3日、できれば7日<br><b>欧州</b>：朝と夕に、1〜2分おきに2回ずつ。少なくとも3日、できれば7日</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>日本の分類（診察室血圧、JSH2025）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>分類</th><th>収縮期／拡張期（mmHg）</th></tr></thead>
+          <tbody>
+            <tr><td>正常血圧</td><td>120未満 かつ 80未満</td></tr>
+            <tr><td>正常高値血圧</td><td>120〜129 かつ 80未満</td></tr>
+            <tr><td>高値血圧</td><td>130〜139 かつ／または 80〜89</td></tr>
+            <tr><td>Ⅰ度高血圧</td><td>140〜159 かつ／または 90〜99</td></tr>
+            <tr><td>Ⅱ度高血圧</td><td>160〜179 かつ／または 100〜109</td></tr>
+            <tr><td>Ⅲ度高血圧</td><td>180以上 かつ／または 110以上</td></tr>
+          </tbody></table></div>
+        <p class="lede">リスクは予後因子で3つの層に分ける。第一層は血圧のほかに予後因子がない人、第二層は 65歳以上・男性・脂質異常症・喫煙のどれかがある人、第三層は脳心血管病の既往・心房細動・糖尿病・蛋白尿のある CKD のどれかがあるか、第二層の因子が3つ以上ある人だ。高血圧で高リスクになるのは、第三層のすべて、第二層のⅡ度以上、第一層のⅢ度になる。</p>
+      </div>
+      <div class="box">
+        <h3>薬を始める境目</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（JSH2025）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>すぐ薬を始める</td><td>高血圧（140/90 以上）で高リスク。脳心血管病の既往があれば、130/80 を目安にできるだけ早く</td><td><b>米国</b>：140/90 以上は全員（1・A）。130/80 以上で心血管病・糖尿病・CKD・PREVENT 7.5% 以上（収縮期 1・A、拡張期 1・C-LD）<br><b>欧州</b>：140/90 以上はリスクによらず（I・A）</td></tr>
+            <tr><td>生活習慣の修正から</td><td>高血圧の低・中等リスク：1か月以内に再評価し、原則 130/80 未満に届かなければ薬<br>高値血圧の高リスク：1か月以内に再評価し、不十分なら薬<br>高値血圧の低・中等リスク：3か月以内に再評価し、不十分なら修正を強める</td><td><b>米国</b>：130〜139/80〜89 で低リスク：3〜6か月の修正のあともなお 130/80 以上なら薬（1・B-R）<br><b>欧州</b>：120/70〜139/89 でリスクが十分高い人：3か月の修正のあと、確かめた 130/80 以上なら薬（I・A）<br>85歳以上・中等度以上のフレイルなどは 140/90 以上からだけ（IIa・B）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>降圧目標</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>対象</th><th>日本（JSH2025）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>成人の多く</td><td>診察室 130/80 未満、家庭 125/75 未満（収縮期 130 未満は 1・A）。120 未満になったら下げすぎの害に注意</td><td><b>米国</b>：収縮期 130 未満、さらに 120 未満を目指す（高リスク 1・A、低リスク 2b・B-NR）。拡張期 80 未満<br><b>欧州</b>：収縮期 120〜129（耐えられれば、I・A）。届かなければ無理のない範囲でできるだけ低く（ALARA、I・A）</td></tr>
+            <tr><td>高齢者</td><td>75歳以上は、忍容性があれば収縮期 130 未満（1・A）<br>機能が落ちた人は区分で決める：手段的 ADL が落ちた人 140 未満、基本的 ADL が落ちた人 150 未満（120 未満は避ける）、人生の最終段階は個別（目安 140〜160）。65〜74歳で機能が落ちた人にも同じ区分を使う</td><td><b>米国</b>：高齢者だけの推奨はない。余命が限られる人や強いフレイルでは、目標を共同意思決定で決める<br><b>欧州</b>：85歳以上・起立性低血圧は緩い目標（例 140 未満、IIa・C）<br>中等度以上のフレイル・余命3年未満は例 140/90 未満（IIb・C）</td></tr>
+            <tr><td>CKD</td><td>蛋白尿の有無によらず 130/80 未満（1・A）</td><td><b>米国</b>：収縮期 130 未満（1・A）<br><b>欧州</b>：eGFR 30 超で収縮期 120〜129（I・A）<br><b>KDIGO 2021</b>：耐えられれば、標準化した診察室血圧で収縮期 120 未満（2B）</td></tr>
+            <tr><td>糖尿病</td><td>130/80 未満（1・B）</td><td><b>米国</b>：収縮期 130 未満、120 未満を目指す（1・A）<br><b>欧州</b>：収縮期 120〜129（I・A）</td></tr>
+          </tbody></table></div>
+        <p class="lede">JSH2025 の推奨は「推奨の強さ（1 強い・2 弱い）・エビデンスの強さ」、AHA は「COR・LOE」、ESC は「Class・Level」で書いた。</p>
+      </div>
+      <div class="box">
+        <h3>内服薬（日本の電子添文と JSH2025）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>製剤</th><th>高血圧の量（電子添文）</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>アムロジピン（ノルバスク）</td><td>2.5〜5 mg を1日1回、10 mg まで</td><td>妊婦は禁忌ではない（有益性投与）</td></tr>
+            <tr><td>カンデサルタン（ブロプレス）</td><td>4〜8 mg を1日1回、12 mg まで。腎障害は 2 mg から 8 mg まで</td><td>妊婦は禁忌</td></tr>
+            <tr><td>エナラプリル（レニベース）</td><td>5〜10 mg を1日1回。腎性・腎血管性・悪性高血圧は 2.5 mg から</td><td>妊婦、血管性浮腫の既往、サクビトリルバルサルタンの中止から36時間以内は禁忌</td></tr>
+            <tr><td>トリクロルメチアジド（フルイトラン）</td><td>1日 2〜8 mg、少量から</td><td>JSH2025 の「少量」は 0.5〜1 mg</td></tr>
+            <tr><td>インダパミド（ナトリックス）</td><td>2 mg を1日1回、少量から</td><td>JSH2025 の「少量」は 0.5〜1 mg</td></tr>
+            <tr><td>スピロノラクトン（アルダクトンA）</td><td>1日 50〜100 mg</td><td>高 K 血症は禁忌。JSH2025 は抵抗性に 25〜50 mg/日を例示</td></tr>
+            <tr><td>エプレレノン（セララ）</td><td>50 mg を1日1回から、100 mg まで</td><td>K 5.0 超で開始は禁忌。高血圧では、微量アルブミン尿か蛋白尿のある糖尿病と CCr 50 未満も禁忌</td></tr>
+            <tr><td>エサキセレノン（ミネブロ）</td><td>2.5 mg を1日1回、5 mg まで</td><td>K 5.0 超で開始は禁忌。中等度腎障害と、アルブミン尿か蛋白尿のある糖尿病は 1.25 mg から</td></tr>
+            <tr><td>サクビトリルバルサルタン（エンレスト）</td><td>200 mg を1日1回、400 mg まで（100 mg から始めることも考慮）</td><td>電子添文は原則として第一選択にしないとする。ACE 阻害薬から替えるときは36時間あける</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>緊急症の下げ方</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>時点・病態</th><th>日本（JSH2025）</th><th>米国（AHA 2025）</th></tr></thead>
+          <tbody>
+            <tr><td>定義</td><td>通常 180/120 以上で、脳・心・腎・大血管に急な障害が起きて進む状態。脳症・子癇・大動脈解離は、それほど高くなくても緊急症</td><td>180/120 超で急な臓器障害がある（ESC 2024 は 180/110 以上）</td></tr>
+            <tr><td>最初の1時間</td><td>25% 以内</td><td>25% 以内（1・C-LD）</td></tr>
+            <tr><td>次の2〜6時間</td><td>約 160/100 へ</td><td>安定していれば 160/100 未満へ</td></tr>
+            <tr><td>その後の24〜48時間</td><td>140/90 未満へ</td><td>慎重に収縮期 130〜140 へ</td></tr>
+            <tr><td>大動脈解離</td><td>直ちに収縮期 100〜120、心拍数 60 未満。まず β遮断薬の静注で脈を落とし（禁忌なら非ジヒドロピリジン系 Ca 拮抗薬）、届かなければニカルジピンなどを足す</td><td>最初の1時間で収縮期 120 未満（1・C-LD）。Table 27 は 20分以内に 120 以下とし、β遮断薬を血管拡張薬より先に使う</td></tr>
+            <tr><td>脳出血</td><td>できるだけ早く収縮期 140 未満にし、110 超を保つ。90 を超えて下げない</td><td>収縮期 150〜220 なら、すぐに 130〜140 未満へ下げて7日以上保つのが有益とされる（2a・A）。130 未満になれば降圧薬を止める。220 超で来た人は 130 未満にしない（3: Harm・B-NR）</td></tr>
+            <tr><td>脳梗塞</td><td>血栓溶解の前は 185/110 以上、後の24時間は 180/105 超で下げる。血栓回収のあとは収縮期 180 以上のときだけ急いで下げる。どちらの対象でもなければ、発症2週以内は原則として下げない</td><td>血栓溶解の前は 185/110 未満、開始後24時間は 180/105 未満（1・B-NR）。血管内治療の間と後24時間は 180/105 以下が妥当（2a・B-NR）。血栓溶解も血管内治療もせず、急いで下げる併存症もない人で 220/120 以上なら、24時間で 15% 下げてもよい（2b・C-LD）。血栓回収で再灌流した人を24〜72時間以内に 140 未満へ下げると転帰が悪くなる（3: Harm・A）</td></tr>
+            <tr><td>くも膜下出血</td><td>軽症〜中等症なら、動脈瘤の治療までは収縮期 160 未満</td><td>高血圧 GL の記載は確かめていない</td></tr>
+            <tr><td>ほかの強い適応</td><td>急性冠症候群は 140 未満、褐色細胞腫クリーゼは1時間以内に 140 未満、子癇・重症の妊娠高血圧腎症・HELLP 症候群は直ちに 160/105 未満</td><td>強い適応（例は急性大動脈症候群）の多くは、最初の1時間で収縮期 140 未満（1・C-LD）。褐色細胞腫は、解説文が速やかに下げる緊急症としつつ、1時間で 120 や 140 未満に下げる強い適応とはみなさない。一方、Figure 9 は1時間で 140 未満（COR 1）とし、版の中で食い違う。妊娠は 30〜60分で 160/110 未満（1・B-R）</td></tr>
+          </tbody></table></div>
+        <p class="lede">AHA の Figure 9 は、1時間で 25%、6時間で 160/100〜110 未満、24〜48時間で正常へ、と推奨文と違う書き方をしている。表は推奨文に従った（このページで読んだ初回オンライン版の中の食い違いで、訂正で直ったかは未確認）。ESC 2024 は本文に下げる速さの数字を書いていない。検査は補足表 S12、病態ごとの薬は S13 にあり、どちらも未確認。脳出血では、収縮期 220 以上なら1時間で 70 を超えて下げないこと（III・B）を挙げ、発症6時間以内に 140〜160 を目標に下げることを考慮する（IIa・A）として、米国と目標が違う。</p>
+      </div>
+      <div class="box">
+        <h3>静注薬の量</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本の電子添文</th><th>AHA 2025（Table 26）</th></tr></thead>
+          <tbody>
+            <tr><td>ニカルジピン</td><td>高血圧性緊急症の効能あり。0.5 µg/kg/分から、0.5〜6 µg/kg/分。脳出血急性期と、頭蓋内圧が上がった脳卒中急性期は、緊急対応できる施設で使う（警告）</td><td>5 mg/時から、5分ごとに 2.5 mg/時ずつ、最大 15 mg/時</td></tr>
+            <tr><td>ジルチアゼム</td><td>高血圧性緊急症の効能あり。5〜15 µg/kg/分。妊婦、重篤なうっ血性心不全、2度以上の房室ブロック・洞不全症候群などは禁忌（JSH2025 も HFrEF を除く）</td><td>表に載っていない</td></tr>
+            <tr><td>ヒドララジン</td><td>高血圧性緊急症（子癇・高血圧性脳症など）の効能あり。1回 20 mg を筋注か徐々に静注。大動脈解離・頭蓋内出血急性期・虚血性心疾患などは禁忌。JSH2025 は高血圧性脳症では避け、子癇でも第一選択にしないとする</td><td>10 mg をゆっくり静注（最初は最大 20 mg）、4〜6時間ごと。反応が読めず第一選択に向かない</td></tr>
+            <tr><td>ニトログリセリン</td><td>高血圧性緊急症の効能はない（急性心不全・不安定狭心症・手術時）。急性心不全は 0.05〜0.1 µg/kg/分から</td><td>5 µg/分から、3〜5分ごとに 5 ずつ、最大 200 µg/分。急性冠症候群か肺水腫だけに使う</td></tr>
+            <tr><td>ニトロプルシド</td><td>高血圧性緊急症の用法は小児だけ。成人の用法は手術時だけ</td><td>0.3〜0.5 µg/kg/分から、最大 10 µg/kg/分。できるだけ短く使う</td></tr>
+            <tr><td>フェントラミン</td><td>効能は褐色細胞腫の手術前・手術中の血圧調整と診断だけ</td><td>5 mg を静注、10分ごとに追加できる</td></tr>
+          </tbody></table></div>
+        <p class="lede">JSH2025 は、ほかに積極的に選ぶ薬がなければ、日本ではニカルジピンをよく使うと書いている。大動脈解離では、先に β遮断薬で脈を落とす。JSH2025 の日本で使える静注薬の表に、ラベタロール・エスモロール・クレビジピンは載っていない。</p>
+      </div>
+      <div class="box">
+        <h3>原発性アルドステロン症のスクリーニング</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>調べる人</td><td><b>JSH2025</b>：低 K（利尿薬によるものを含む）、40歳未満、治療抵抗性、150/100 以上が続く、副腎偶発腫、若い人の脳血管障害、睡眠時無呼吸<br><b>内分泌学会 GL2021</b>：高血圧全般が望ましく、とくに頻度の高い群で推奨（1B）</td><td><b>AHA 2025</b>：抵抗性（K によらない）、自然か利尿薬による低 K、睡眠時無呼吸、副腎偶発腫、若年発症の高血圧か40歳未満の脳卒中の家族歴（1・C-EO）。Stage 2 全員は 2b・C-EO<br><b>ESC 2024</b>：確かめた高血圧（140/90 以上）の成人すべて（IIa・B）</td></tr>
+            <tr><td>陽性の目安</td><td>ARR（PAC pg/mL ÷ PRA ng/mL/時）200 以上 かつ PAC 60 pg/mL 以上（2C）。ARR 100〜200 は境界域で、PAC 60 以上なら暫定的に陽性とし、確認検査をするかは個別に決める（2C）。PAC は 2021年4月からの CLEIA 法の値</td><td><b>AHA 2025</b>（解説文）：ARR（PAC ng/dL ÷ PRA ng/mL/時）30 がよく使われる境目（20 や 40 とする資料もある）。PAC 10 ng/dL 以上、PRA 1 ng/mL/時未満の抑制が目安。pg/mL に直すと ARR 300・PAC 100</td></tr>
+            <tr><td>採血のしかた</td><td>随時座位でよい（2C）。できれば Ca 拮抗薬か α遮断薬に替えて測る（2C）が、血圧と低 K の管理を優先し、適切な薬のもとで測る（1B）。JSH2025 は、休薬するなら MR 拮抗薬 4週、β遮断薬・利尿薬・ARB・ACE 阻害薬 2週とし、実際には替えずに測れることが多いとする</td><td><b>AHA 2025</b>：MR 拮抗薬のほかは、降圧薬を続けたまま初回のスクリーニングをする（1・C-EO）。解説文は、塩分を制限せず、K を正常にし、MR 拮抗薬はできれば4週以上休薬するとする</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>血圧の害は、何年もかけて脳・心臓・腎臓に積み重なる。急に上がった血圧で臓器がその場で傷むのは一部の人だけだ。だから外来では正確に測って長く下げ続け、救急では急な臓器障害がある人だけを急いで下げる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>臓器障害で急ぐかを決め、診察室の外の血圧で確かめる</b><span>共通の入口のあと、左は JSH2025、右は AHA 2025 の診断の流れを図にしたもの。箱には要点だけを書いた。基準・目標・下げ方の数字は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血圧が高い</span><span class="fc__sub">数字より先に、急な臓器障害を探す</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急な臓器障害がある？</span><small>脳症・大動脈解離・急性心不全・急な腎障害など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">緊急症：入院して静注で下げる</span><span class="fc__sub">1時間は 25% 以内（解離・脳卒中などは別）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">急いで下げない</span><span class="fc__sub">180/120 以上なら日本は切迫症として内服</span></div><div class="fc__fork"><span>家庭血圧で確かめる<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JSH2025）</p><div class="fc__q"><span>家庭血圧が 135/85 以上？</span><small>朝・晩それぞれ7日の平均</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">白衣高血圧を考える</span><span class="fc__sub">生活習慣を整え、家庭血圧で経過を見る</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">リスクの層で始め方を決める</span><span class="fc__sub">目標は診察室 130/80 未満</span></div></div></div></div></div><p class="fc__foot">高リスク（第三層のすべて、第二層のⅡ度以上、第一層のⅢ度）はすぐ薬を始める。層の分け方は早見表。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（AHA 2025）</p><div class="fc__q"><span>診察室の外で 130/80 以上？</span><small>家庭血圧か昼間の ABPM</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">白衣高血圧を考える</span><span class="fc__sub">診察室の外で測り直して経過を見る</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">ステージとリスクで始め方を決める</span><span class="fc__sub">Stage 2 は2剤から（できれば配合剤）</span></div></div></div></div></div><p class="fc__foot">欧州（ESC 2024）は 140/90 以上を高血圧とし、多くを2剤の配合剤から始める。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>測り方で診断が変わる</b>：日本の診察室血圧は、背もたれのある椅子に座って数分休んでから、1〜2分あけて2回測った平均を使う。診断は別の機会に2回以上測って行う。家庭血圧に基づく治療は強く推奨されていて（1・B）、診察室だけ高い白衣高血圧と、診察室では高くない仮面高血圧はどちらも家庭血圧で見つかる。米国と欧州も、診察室外の測定で診断を確かめるよう勧める（AHA 1・A、ESC I・B）。</li>
+          <li><b>初診で行うこと</b>：JSH2025 は、血圧が続けて高いことの確認、二次性の除外、危険因子と臓器障害の評価、生活習慣の指導、薬の要否の判断を、順に、または並べて進めるとする。検査は血液・尿の一般検査（Cr・電解質・尿酸・脂質・糖代謝、尿蛋白・尿沈渣）と心電図で、緊急症を疑えば眼底を強く勧める。米国は尿アルブミン/クレアチニン比と TSH も一式に入れた（1・C-EO）。</li>
+          <li><b>二次性は少なくとも1割</b>：JSH2025 は高血圧の少なくとも 10% を二次性とし、原発性アルドステロン症は 5〜10% とする。低 K と夜間多尿は特徴的だが、そろうのは半数に満たない。急な発症、よかった管理の悪化、血圧に比べて重い臓器障害、発作性の高血圧と動悸・頭痛・発汗は、二次性を疑う手がかりになる。</li>
+          <li><b>目標は一本になった</b>：JSH2025 は、JSH2019 で 140/90 未満だった 75歳以上と蛋白尿のない CKD も含めて、診察室 130/80 未満にそろえた。高齢者は年齢でなく、身の回りのことができるかで目標を緩める。米国は 130 未満にしたうえで 120 未満を勧め、欧州は 120〜129 を狙う。</li>
+          <li><b>生活習慣の修正</b>：日本は食塩 6 g/日未満、BMI 25 未満、毎日30分以上の有酸素運動、節酒（エタノールで男性 20〜30 mL/日以下、女性 10〜20 mL/日以下）を挙げ、レジスタンス運動を強く推奨する（1・A）。米国は Na 2,300 mg/日未満（理想は 1,500 mg/日未満）、欧州は Na 約 2 g/日とする。</li>
+          <li><b>薬の組み方</b>：JSH2025 は β遮断薬も主要降圧薬（G1）に入れ、ARNI と MR 拮抗薬は2剤目・3剤目の候補（G2）に置いた。採血の結果がすぐ分からないときは Ca 拮抗薬から始めやすい。Ⅱ度以上か高リスクのⅠ度は2剤から始めることを考慮するが、保険では初回からの配合剤は認められていないと GL は書く。米国と欧州が2剤の配合剤から始める対象は「日本と米国」の表にある。</li>
+          <li><b>治療抵抗性</b>：日本は、利尿薬を含む3系統を使っても目標に届かないものを治療抵抗性とし、4剤目に MR 拮抗薬を足すことを推奨する。腎デナベーションは日本で 2025年に機器が承認され、2026年1月の中医協の資料で、2026年3月1日に保険収載する予定とされた。JSH2025 はこれを将来の補助的な選択肢としている（2・B）。米国と欧州の推奨の強さは「日本と米国」の表にある。</li>
+          <li><b>緊急症と切迫症の分け方</b>：急な臓器障害の有無で分ける。日本は臓器障害の急な進行がない重症高血圧を切迫症とし、数時間以内に内服を始めて 24〜48時間で 160/100 ほどへ下げ、投与後 5〜6時間は施設で様子を見る。前の内服を再開か増量してよく、脳心血管病の既往など強い危険因子があれば入院を勧める。米国は「切迫症」の名前をやめて重症高血圧と呼び、救急で急いで下げることを有害とした（Figure 9）。欧州は経口薬で下げ、ふつう入院はいらないとする。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>日本高血圧学会「高血圧管理・治療ガイドライン2025（JSH2025）」2025年8月（値は公式英語版 2026年）。日本内分泌学会「原発性アルドステロン症診療ガイドライン2021」</td><td>2025 AHA/ACC など13学会の高血圧 GL。2024 ESC 高血圧 GL</td></tr>
+            <tr><td>高血圧の基準</td><td>診察室 140/90、家庭 135/85。判定が違えば家庭血圧を優先</td><td>米国：診察室も家庭も 130/80。欧州：診察室 140/90・家庭 135/85、120/70〜139/89 を elevated BP とする</td></tr>
+            <tr><td>降圧目標</td><td>年齢・病態によらず診察室 130/80 未満・家庭 125/75 未満（75歳以上は忍容性があれば、機能が落ちた人は区分で）</td><td>米国：収縮期 130 未満、120 未満を勧める（高リスクは 1・A、それ以外は 2b・B-NR）。欧州：収縮期 120〜129（I・A）、85歳以上・フレイルは緩める</td></tr>
+            <tr><td>第一選択と始め方</td><td>Ca 拮抗薬・ARB・ACE 阻害薬・少量サイアザイド系・β遮断薬の5系統。高リスクのⅠ度とⅡ度以上は2剤からを考慮</td><td>米国：サイアザイド系・長時間作用型ジヒドロピリジン系 Ca 拮抗薬・ACE 阻害薬か ARB（1・A）、β遮断薬は冠動脈疾患か心不全のときだけ。Stage 2 は違う2系統から、できれば配合剤で（1・B-R）。欧州：多くを2剤の配合剤から（I・B）</td></tr>
+            <tr><td>臓器障害のない重症高血圧</td><td>切迫症：数時間以内に内服を始め、24〜48時間で約 160/100。カプセルの中身とニカルジピンの単回静注は避ける</td><td>米国：重症高血圧と呼び、救急で静注や内服の強化で急いで下げない（Figure 9、3: Harm）。4週で外来で経過を見る。欧州：経口薬で、ふつう入院しない</td></tr>
+            <tr><td>治療抵抗性</td><td>利尿薬を含む3系統で届かない。4剤目は MR 拮抗薬。腎デナベーションは、2026年1月の中医協の資料で 2026年3月1日に保険収載する予定とされた</td><td>米国：MR 拮抗薬（eGFR 45 以上、1・B-R）、腎デナベーション 2b・B-R。欧州：スピロノラクトン（IIa・B）、腎デナベーション IIb・B</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>62歳の男性。アムロジピンを2週間飲み忘れていて、軽い頭痛で救急外来に来た。血圧は 15分あけて2回とも 198/114 mmHg。意識は清明で神経所見はなく、胸痛も息苦しさもない。尿蛋白はなく、Cr は前回と同じで、心電図も以前と変わらない。救急外来でどうするか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：急な臓器障害の進行がないので切迫症として扱う。数時間以内に内服を始め（飲み忘れたアムロジピンの再開でよい）、24〜48時間かけて 160/100 ほどへ下げる。ニフェジピンカプセルの舌下とニカルジピンの単回静注は使わない。投与後 5〜6時間は施設で様子を見る。2〜3日のうちに外来で薬を調整し、家庭血圧も測ってもらう。</li>
+          <li><b>米国</b>：急な臓器障害がないので重症高血圧（severe hypertension）で、救急で静注や内服の強化によって急いで下げるのは有害とされる（AHA 2025 の Figure 9、3: Harm）。入院か帰宅かは血圧以外の理由で決める。飲み忘れた薬は外来で再開・調整し、4週で外来で経過を見る。ESC 2024 も経口薬で下げ、ふつう入院はいらないとする。</li>
+          <li><b>教えるポイント</b>：数字ではなく急な臓器障害の有無で、急ぐかを決める（3ステップの1）。日本は数時間以内に内服を始めて施設で見守り、米国は救急では下げずに外来へつなぐ、という時間の感覚の違いも押さえる。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本高血圧学会 高血圧管理・治療ガイドライン委員会. 高血圧管理・治療ガイドライン2025（JSH2025）. 日本高血圧学会, 2025年8月. 値は公式英語版で確認：Ohya Y, et al. The Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025 (JSH2025). Hypertens Res 2026;49:9–235.</li>
+        <li>Ohya Y, et al. Key highlights of the Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025 (JSH2025). Hypertens Res 2025;48:2500–2511.</li>
+        <li>『高血圧管理・治療ガイドライン2025』更新情報と正誤表（ライフサイエンス出版, 2025年9月・2026年10月）、『JSH2025 ダイジェスト版』正誤表（2026年2月）.</li>
+        <li>日本内分泌学会. 原発性アルドステロン症診療ガイドライン2021. 診断と治療社, 2021年10月.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ノルバスク錠（2026年5月 第8版）、ブロプレス錠（2025年9月 第5版）、レニベース錠（2025年9月 第5版）、フルイトラン錠（2025年5月 第3版）、ナトリックス錠（2026年4月 第3版）、アルダクトンA（2025年3月 第4版）、セララ錠（2026年10月 第11版）、ミネブロ錠（2024年12月 第7版）、エンレスト錠（2026年10月 第10版）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ペルジピン注射液（2026年10月 第3版）、ヘルベッサー注射用10・50（2026年9月 第3版）、ミリスロール注（2023年11月 第2版）、ニトプロ持続静注液（2021年8月 第1版）、レギチーン注射液5mg（2026年4月 第2版）、アプレゾリン注射用20mg（2024年7月 第2版）、ニフェジピンカプセル5mg・10mg「サワイ」（2023年12月 第1版）</li>
+        <li>厚生労働省 中央社会保険医療協議会 総会資料（総－1）「医療機器の保険適用について（令和8年3月1日収載予定）」2026年1月23日.</li>
+        <li>Jones DW, Ferdinand KC, Taler SJ, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Circulation 2025;152:e114–e218（初回オンライン版で確認、頁はその版のもの）.</li>
+        <li>McEvoy JW, McCarthy CP, Bruno RM, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024;45:3912–4018.</li>
+        <li>Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int 2021;99(3S):S1–S87.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
