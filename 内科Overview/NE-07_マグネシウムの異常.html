@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マグネシウムの異常</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 血清 Mg のはしご（NE-07 で追加） */
+    .mgl { margin: 14px 0 6px; }
+    .mgl figcaption b { display: block; font-size: .9375rem; color: var(--lg-ink); margin-bottom: 2px; }
+    .mgl figcaption span { display: block; font-size: .75rem; color: var(--lg-text-sub); line-height: 1.7; margin-bottom: 10px; }
+    .mgl__leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .mgl__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .mgl__sw { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+    .mgl__list { list-style: none; margin: 0; padding: 0; }
+    .mgl__g { margin: 10px 0 4px; font-size: .75rem; font-weight: 700; color: var(--lg-text-sub); border-bottom: 1px solid var(--lg-line-soft); padding-bottom: 2px; }
+    .mgl__r { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; align-items: start; padding: 5px 0; border-bottom: 1px dashed var(--lg-line-soft); }
+    .mgl__v { display: inline-block; text-align: center; font-size: .8125rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+    .mgl__t { margin: 0; font-size: .8125rem; line-height: 1.6; color: var(--lg-ink); }
+    .mgl__t small { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+    .mgl__r--danger .mgl__v, .mgl__sw--danger { background: color-mix(in srgb, var(--lg-danger) 16%, var(--lg-white)); color: var(--lg-danger); }
+    .mgl__r--warn .mgl__v, .mgl__sw--warn { background: color-mix(in srgb, var(--lg-amber) 22%, var(--lg-white)); color: var(--lg-ink); }
+    .mgl__r--line .mgl__v, .mgl__sw--line { background: var(--lg-line-soft); color: var(--lg-ink); }
+    .mgl__r--ok .mgl__v, .mgl__sw--ok { background: color-mix(in srgb, var(--lg-green) 18%, var(--lg-white)); color: var(--lg-green); }
+    @media (max-width: 640px) {
+      .mgl__r { grid-template-columns: 6em 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="マグネシウムの異常">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Magnesium Disorders</span>
+      <h1 class="lg-pagehead__ttl">マグネシウムの異常</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-07 ・ 優先度 A ・ MKSAP：Electrolyte Disorders ・ 疾患群：腎臓6</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">余った Mg を体の外へ出すのは腎臓だけなので、補う量も、高 Mg を防ぐ薬の選び方も、腎機能を見て決める。</h2>
+        <p class="kp1__lede">マグネシウムの異常の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>測る場面を決め、原因を分ける</b><span>低 K・低 Ca が治らないとき、QT 延長や不整脈、けいれん・テタニーがあるとき、原因薬を長く使っているときに Mg を測る。日本に共用の基準範囲はなく、施設の基準の下限は 1.8 mg/dL 前後だ。英国 SPS は 0.5 mmol/L（約 1.2 mg/dL）未満を重度とし、テタニー・けいれん・不整脈を挙げる。腸から失うのか腎臓から失うのかは、腎機能が保たれていれば、尿へ出た Mg の割合（FEMg）で見分ける。原因と境目は早見表にある。</span></li>
+        <li><span class="kp1__no">2</span><b>TdP は静注し、急がなければ経口で補う</b><span>TdP には Mg の値を待たずに硫酸 Mg を静注する（日本の不整脈 GL 2020、ERC 2025）。ほかの低 Mg は、不整脈・テタニー・意識障害で急ぐときだけ静注にし、急がなければ経口にする。日本でこの分け方を書いたのは、日本透析医学会 CKD-MBD GL 2025 の保存期 CKD（G3b 以上）の低 Ca 血症の章の解説（Practice Point 2.2.3）だけだ。腎機能が落ちていれば減らして測り直す。場面ごとの量と速さ、製剤は早見表にある。</span></li>
+        <li><span class="kp1__no">3</span><b>高 Mg は Mg の薬をやめ、重ければ Ca を静注する</b><span>高 Mg のほとんどは、腎機能の落ちた人に Mg を含む下剤・制酸薬や子癇の硫酸 Mg が入って起こる。腱反射が消えたら呼吸が止まる手前と考えて、Mg を止めて Ca を静注する。日本の Ca 注は重い腎障害が禁忌なので、腎不全ではこの禁忌にぶつかる（落とし穴）。腎機能が悪ければ透析も考える。濃度ごとの症状ははしごの図、Ca の量は早見表にある。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>硫酸Mg補正液の1管を「2 g」と思わない</b>：不整脈 GL の「硫酸マグネシウム 2 g（1A）」はマグネゾール1管（20 mL・2 g）に一致する。硫酸Mg補正液は同じ 20 mL でも硫酸 Mg 水和物 2.46 g（Mg 20 mEq）で、製品ごとに1管の量が違う。補正液には速さと1日量の記載がなく、必ず薄めて使う。</li>
+          <li><b>酸化 Mg は腎機能が正常でも高 Mg を起こす</b>：日本の電子添文は、便秘症では腎機能が正常でも、通常量以下でも重篤な例があるとし、高齢者と長期投与では定期的に血清 Mg を測るよう求めている。2012〜2015年の報告29例（死亡4）のうち、1日 2 g 以下の例が15あった。日本の便秘の GL（便通異常症 GL 2023）も、浸透圧性下剤を勧める推奨（強、A）の但し書きで、Mg を含む下剤では定期的に血清 Mg を測るよう求めている。吐き気・徐脈・脱力・傾眠が出たら中止して測る。</li>
+          <li><b>高 Mg の解毒の Ca は、腎不全で添文の禁忌にぶつかる</b>：硫酸マグネシウム「東海」の電子添文は解毒に Ca 剤を静注すると書き、マグネゾール・マグセント・酸化 Mg はグルコン酸 Ca が有効との報告を挙げる（どれも量はない）。Mg 中毒症の効能をもつのは塩化 Ca 注 2% で、カルチコールにはない。どちらも重い腎障害は禁忌で、高 Mg は腎不全で起きやすい。この扱いを書いた日本の資料はなく、ERC 2025 は重い高 Mg に Ca の静注を挙げている。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>マグネシウムは、補うときも、上がりすぎを防ぐときも、まず腎機能を見て量を決めます。救急外来では、低カリウムや低カルシウムがなかなか治らない人と、腎機能の落ちた高齢者の便秘薬で出会います。
+
+一つ目は、測る場面を決めて、原因を分けることです。カリウムやカルシウムを補っても上がらないときと、QTが延びているときには、まず測ってください。胃薬や利尿薬を長く飲んでいる人も対象です。日本の心不全ガイドラインは、低カリウムの4割から6割に低マグネシウムがあり、補わないとカリウムが上がりにくいと書いています。原因は、腸から失うか、腎臓から失うかに分けます。PPIは腸からの吸収を落とすと考えられています。2026年7月には、PPIとボノプラザンの添付文書の重大な副作用に入りました。利尿薬、シスプラチン、タクロリムスなどは腎臓から失わせます。腎機能が保たれていれば、尿へ出た割合を計算して、4パーセントを超えるとき腎臓から失っていると考えます。
+
+二つ目は、TdPなら静注、急がなければ経口で補うことです。TdPには、マグネシウムの値を待たずに硫酸マグネシウム2グラムを静注します。それ以外は、不整脈やテタニーで急ぐときだけ静注にして、急がなければ飲み薬で補います。静注したマグネシウムは、多くが一日のうちに尿へ出てしまうので、急がない補充はゆっくり続けます。注意したいのは日本の製剤です。病棟の硫酸マグネシウム補正液は輸液に混ぜる製剤で、1管は2グラムではなく2.46グラムです。低マグネシウム血症の効能をもつ注射は原末の一つだけです。腎機能が落ちていれば量を減らし、測り直します。
+
+三つ目は、高マグネシウムなら、マグネシウムの薬をやめることです。腎機能の落ちた人に酸化マグネシウムや子癇の硫酸マグネシウムが入ると起こります。日本の添付文書は、便秘の人では腎機能が正常でも重い例があるとして、高齢者には定期的に測るよう求めています。腱反射が消えたら、呼吸が止まる手前だと考えてください。マグネシウムを止めてカルシウムを静注し、腎機能が悪ければ透析も考えます。
+
+日米の違いとしては、マグネシウム異常そのもののガイドラインは日本にも欧米にもありません。日本で静注と飲み薬の分け方を書いているのは、透析医学会の、腎臓病の患者さん向けのガイドラインだけで、量は書いていません。欧州の蘇生ガイドラインは、重い低マグネシウムに2グラムを15分で入れ、高マグネシウムは1.75ミリモルを超えたら治療を考えるとしています。
+
+まとめると、余ったマグネシウムを体の外へ出すのは腎臓だけです。補うときも高マグネシウムを防ぐときも、まず腎機能を見て量を決めてください。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための図と表を集めた。推奨の強さと細かい条件は、下の「日本と米国」の表にもまとめた。</p>
+      <div class="box">
+        <h3>血清 Mg のはしご</h3>
+        <figure class="mgl" id="mgLadder"><figcaption><b>血清 Mg の濃度と起きること（模式図）</b><span>左の札の単位は mg/dL。上ほど濃度が高く、濃度の目盛りは等間隔ではない。中毒の濃度は資料ごとに違い、腱反射が消える濃度は 8.4〜12.2 mg/dL に分かれる。日本の検査は mg/dL なので先に書き、mmol/L・mEq/L の資料は換算を（ ）に入れた。</span></figcaption><p class="mgl__leg"><span><i class="mgl__sw mgl__sw--danger"></i>命に関わる</span><span><i class="mgl__sw mgl__sw--warn"></i>注意する</span><span><i class="mgl__sw mgl__sw--line"></i>資料の境目</span><span><i class="mgl__sw mgl__sw--ok"></i>基準の例</span></p><ol class="mgl__list"><li class="mgl__g">高い</li><li class="mgl__r mgl__r--danger"><span class="mgl__v">約 30</span><p class="mgl__t">心停止<small>硫酸マグネシウム「東海」の電子添文（25 mEq/L 以上）・産科編2023</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">約 18 以上</span><p class="mgl__t">昏睡、呼吸筋麻痺、血圧低下、心停止<small>酸化 Mg の適正使用のお願い（18.2〜）・東海の電子添文（15 mEq/L 以上で昏睡・呼吸麻痺）</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">14.4 以上</span><p class="mgl__t">呼吸麻痺・呼吸停止、房室ブロックなどの不整脈<small>マグネゾールの電子添文</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">12〜14.4</span><p class="mgl__t">呼吸が抑えられる<small>マグネゾールの電子添文（産科編2023 は 12 で呼吸抑制）</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">8.4〜12</span><p class="mgl__t">膝蓋腱反射が消える<small>マグネゾールの電子添文。酸化 Mg の適正使用のお願いは 9.7〜、東海と米国の添付文書は 12.2 前後（10 mEq/L）</small></p></li><li class="mgl__r mgl__r--warn"><span class="mgl__v">4.9〜</span><p class="mgl__t">悪心・嘔吐、起立性低血圧、徐脈、筋力低下、傾眠、腱反射の減弱<small>酸化 Mg の適正使用のお願い（4 mEq/L）</small></p></li><li class="mgl__r mgl__r--warn"><span class="mgl__v">4.8〜8.4</span><p class="mgl__t">子癇の予防で治療域と報告されてきた範囲。至適濃度は分かっておらず、目標を 4〜6 や 4〜5.5 に下げる案もある<small>産科編2023（旧版）・妊娠高血圧症候群の診療指針2021</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 4.3</span><p class="mgl__t">ERC が治療を考える値（1.75 mmol/L 超）<small>ERC 2025</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 2.7</span><p class="mgl__t">ERC の高 Mg の境目（1.1 mmol/L 超）<small>ERC 2025</small></p></li><li class="mgl__g">基準</li><li class="mgl__r mgl__r--ok"><span class="mgl__v">1.8〜2.3</span><p class="mgl__t">基準範囲の例。日本に共用の基準範囲はなく、施設と試薬で違う<small>大学病院の基準値一覧・JCCLS 共用基準範囲（Mg は入っていない）</small></p></li><li class="mgl__g">低い</li><li class="mgl__r mgl__r--line"><span class="mgl__v">1.8 未満</span><p class="mgl__t">低 Mg（基準値未満、通常 1.8 未満）<small>日本透析医学会 CKD-MBD GL 2025</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 1.7 未満</span><p class="mgl__t">英国 SPS の低 Mg（0.7 mmol/L 未満）<small>NHS SPS 2024</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 1.5 未満</span><p class="mgl__t">ERC の低 Mg（0.6 mmol/L 未満）<small>ERC 2025</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">約 1.2 未満</span><p class="mgl__t">英国 SPS の重度（0.5 mmol/L 未満）。眼振・テタニー・けいれん・不整脈<small>NHS SPS 2024</small></p></li></ol></figure>
+      </div>
+      <div class="box">
+        <h3>低 Mg の原因と見分け方</h3>
+        <p class="lede">原因と見分け方を書いた日本の GL・手引きはない。FEMg（尿へ出た Mg の割合）は、尿と血清の Mg・クレアチニンから計算し、腎機能が正常なときに使う。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>見るもの</th><th>腸から失う・足りない</th><th>腎臓から失う</th></tr></thead>
+          <tbody>
+            <tr><td>主な原因</td><td>食べられない・アルコール、下痢・吸収不良、PPI（大腸での吸収が落ちると考えられている）・P-CAB</td><td>ループ・サイアザイド利尿薬、シスプラチン、カルシニューリン阻害薬、抗 EGFR 抗体、アミノグリコシド、Gitelman 症候群</td></tr>
+            <tr><td>FEMg</td><td><b>Elisaf 1997</b>：腸からの喪失では平均 1.4%（0.5〜2.7%）</td><td><b>Elisaf 1997・KDIGO 2017</b>：4% を超えれば腎からの不適切な喪失</td></tr>
+            <tr><td>24時間尿の Mg</td><td>10 mg/日未満（<b>Papagiannidou 2026</b>、総説）</td><td>10〜30 mg/日を超える（同）</td></tr>
+            <tr><td>日本の分け方</td><td><b>CKD-MBD GL 2025</b>：経口摂取不足（神経性やせ症、refeeding）・腸管吸収障害（PPI、慢性膵炎、慢性下痢）・尿中排泄亢進（ループ利尿薬、抗 EGFR 抗体）に分け、薬剤性ならまず中止・変更を検討する。見分ける検査は書いていない</td><td>（左と同じ）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>原因薬と監視</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本の電子添文</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>PPI・P-CAB（ボノプラザン）</td><td>2026年7月の改訂で、低 Mg 血症を重大な副作用に加え、長期投与では定期的に血中 Mg を測るよう求めた。QT 延長・けいれんや、低 Ca・低 K を伴うことがある</td><td><b>FDA 2011</b>：多くは1年を超える使用で起こり、約4分の1は Mg を補うだけでは治らず PPI の中止が要った。長期の予定なら、始める前と定期的に測ることを考える<br><b>MHRA 2012</b>：3か月後の例もあるが、多くは1年後</td></tr>
+            <tr><td>抗 EGFR 抗体</td><td><b>パニツムマブ</b>：重大な副作用で 22%<br><b>セツキシマブ</b>：重大な副作用で 8.2%<br>どちらも開始前・投与中・終了後に Mg・K・Ca を測る</td><td><b>セツキシマブ</b>：投与中は毎週、終了後も少なくとも8週<br><b>パニツムマブ</b>：開始前・投与中に定期的に、終了後8週まで</td></tr>
+            <tr><td>シスプラチン</td><td>その他の副作用（電解質の異常、1〜10% 未満）。Mg を名指しした監視の指示はない</td><td>予防しなければ最大 90%（Liamis 2021、総説）</td></tr>
+            <tr><td>カルシニューリン阻害薬</td><td><b>タクロリムス</b>：低 Mg 血症 5% 以上（その他の副作用）<br><b>シクロスポリン</b>：移植直後は血清 Mg に注意し、下がれば補う（重要な基本的注意）</td><td>腎からの喪失（Liamis 2021、総説）</td></tr>
+            <tr><td>ループ・サイアザイド利尿薬</td><td>Mg の記載はない（電解質を定期的に検査、だけ）</td><td>一般の人ではサイアザイドで低 Mg が2〜3倍、ループ利尿薬では増えなかった（総説の Liamis 2021 が引く観察研究）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>低 Mg の補い方（場面ごと）</h3>
+        <p class="lede">日本の数字は GL と電子添文から、米国・欧州は ERC・英国 SPS・FDA と英国の添付文書から取った。ERC と SPS に推奨の強さの記号はない。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>TdP</td><td><b>不整脈 GL 2020</b>：硫酸 Mg 30〜40 mg/kg（60 kg で 2 g）を5〜10分で静注し、効けば成人 3〜20 mg/分で続ける（推奨クラスなし）<br><b>厚労省 心室頻拍マニュアル 2021</b>：2 g を2〜5分、足りなければ 2 g を追加、続けるなら 2〜20 mg/分<br><b>審査情報提供事例 No.125・267</b>：硫酸 Mg 注（事例の製品名はコンクライトMg液）とマグネゾールを心室頻拍に使うことは、効能外だが審査上認められている。低 Mg 血症そのものの事例はない</td><td><b>ERC 2025</b>：2 g（8 mmol）を1〜2分<br><b>ESC 2022</b>：Mg 静注と K の補充を勧める（I, C）<br><b>AHA 2025</b>：再発に Mg を考慮してよい（2b, C-LD）。持続する多形性 VT は直ちに電気ショック（1, B-NR）</td></tr>
+            <tr><td>急ぐ症状（けいれん・テタニー・不整脈など）</td><td><b>CKD-MBD GL 2025</b>（保存期 CKD の低 Ca 血症の章）：不整脈・テタニー・意識障害で緊急性があれば静注（量なし）<br><b>硫酸マグネシウム「東海」</b>：1日 2〜4 g を数回に分けて筋注か極めて徐々に静注し、正常になるまで続ける。静注は 10% 以下が望ましい</td><td><b>ERC 2025</b>：2 g を15分（けいれんは10分）<br><b>SPS 2024</b>：重度（0.5 mmol/L 未満）は 5 g（20 mmol）から。5日で 40 g 要ることもある<br><b>FDA</b>：5 g を 1 L に入れて3時間</td></tr>
+            <tr><td>低 K を補うとき</td><td><b>心不全 GL 2025</b>：Mg も一緒に測る。補う量は書いていない</td><td><b>ERC 2025</b>：K を静注する場面（中等度で症状がある・飲めない、または重度）で Mg も要れば 2 g を4時間。緊急なら 10〜15分（1回まで繰り返してよい）。低 K は Mg 0.6 mmol/L 未満で悪くなる</td></tr>
+            <tr><td>症状がない・軽い</td><td><b>CKD-MBD GL 2025</b>（同じ章）：緊急性がなければ経口。下痢と入れすぎに注意<br>低 Mg 血症を効能にもつ経口薬はない（アスパラ配合錠は K を補う薬で、Mg は少ない）</td><td><b>SPS 2024</b>：経口で1日 10〜24 mmol を分けて。下痢が出れば減らすか休む。飲めなければ 1〜5 g を静注</td></tr>
+            <tr><td>腎機能が落ちている</td><td><b>不整脈 GL 2020</b>（TdP の項）：腎機能障害・高齢者では血清 Mg を測って量を調整する<br><b>電子添文（補正液・東海）</b>：高齢者は速さを緩めて減らす（数字なし）。東海は腎障害で中枢神経の抑制・呼吸麻痺のおそれがあるとする</td><td><b>SPS 2024</b>：CKD 1〜3 は静注を慎重に使い、初回量を 25〜50% 減らすことを考える。CKD 4・5、AKI、透析、腎移植は専門家に相談。経口は調整不要<br><b>英国の添付文書</b>：腎機能が落ちていれば初回量の 25〜50% を入れる。重い腎障害・腎不全・無尿は禁忌<br><b>FDA</b>（子癇の量の項）：重い腎障害は48時間で 20 g まで</td></tr>
+            <tr><td>最大の速さ</td><td>電子添文に数字はない（東海は「極めて徐々に」）</td><td><b>FDA</b>：ふつうは 150 mg/分（9 g/時）まで。けいれんのある重い子癇は除く<br><b>SPS 2024</b>：9 g/時（ふだんは 1〜2 g/時）<br><b>英国の添付文書 2025</b>：低 Mg の点滴で 2 g/時まで</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>日本の Mg 製剤</h3>
+        <p class="lede">1管の Mg の量は製品ごとに違う。換算は硫酸 Mg 水和物 1 g＝Mg 8.11 mEq（4.06 mmol）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>製剤</th><th>1管・1錠の量</th><th>効能</th><th>用量・速さ・注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>硫酸Mg補正液 1 mEq/mL</b> 20 mL</td><td>硫酸 Mg 水和物 2.46 g（Mg 20 mEq）</td><td>電解質補液の電解質補正（低 Mg 血症の名前はないが、輸液に加えて不足を補うのは用法どおり）</td><td>電解質補液に加えて使い、必ず薄める。単独で静注する用法はない。速さ・1日量・警告・禁忌の記載はない</td></tr>
+            <tr><td><b>静注用マグネゾール</b> 20 mL</td><td>硫酸 Mg 水和物 2 g（Mg 16.2 mEq）＋ブドウ糖 2 g</td><td>重症妊娠高血圧症候群の子癇の発症抑制と治療</td><td>初回 4 g を20分以上、毎時 1 g から、最大毎時 2 g。48時間が原則。警告は、腱反射・呼吸数・血中 Mg を見ることと、新生児の蘇生ができる体制。禁忌は重症筋無力症・心ブロックの既往・低張性脱水症。心室頻拍への使用は審査上認められている（No.267）</td></tr>
+            <tr><td><b>マグセント注</b> 100 mL・シリンジ 40 mL</td><td>10 g・4 g（Mg 81・32.4 mEq）</td><td>切迫早産の子宮収縮の抑制、子癇の発症抑制と治療</td><td>子癇はマグネゾールと同じ。100 mL の瓶のまま初回量に使わない</td></tr>
+            <tr><td><b>硫酸マグネシウム「東海」</b>（原末）</td><td>注射に使うには溶液の調製が要る</td><td>注射の効能に低 Mg 血症・子癇・頻脈性不整脈</td><td>低 Mg 血症は1日 2〜4 g（上の表）。頻脈性不整脈は 2.5 g を超えない</td></tr>
+            <tr><td><b>アスパラ注射液</b> 10 mL</td><td>Mg 3.47 mEq＋K 2.92 mEq</td><td>Mg 欠乏を合併している疑いがあるときの K の補給</td><td>K 40 mEq/L 以下、毎分 8 mL 以下で点滴。高 Mg 血症・重い腎機能障害は禁忌</td></tr>
+            <tr><td><b>アスパラ配合錠</b></td><td>Mg 0.52 mEq＋K 0.44 mEq</td><td>Mg 欠乏を合併している疑いがあるときの K の補給</td><td>1日 3〜10錠で Mg は 1.6〜5.2 mEq。低 Mg を補うには少ない。高 Mg 血症・重い腎機能障害は禁忌</td></tr>
+            <tr><td><b>酸化マグネシウム</b>（マグミット錠 330 mg など）</td><td>330 mg 錠で Mg 約 16 mEq</td><td>制酸、便秘症、シュウ酸 Ca 結石の予防（低 Mg 血症の効能はない）</td><td>便秘症は1日 2 g。高齢者・長期投与では定期的に血清 Mg を測る</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>高 Mg の治療</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>治療</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>治療を考える値</td><td>日本の GL なし。電子添文は症状と腱反射で見る</td><td><b>ERC 2025</b>：1.75 mmol/L（約 4.3 mg/dL）を超えたら治療を考える</td></tr>
+            <tr><td>Ca の静注</td><td><b>塩化 Ca 注 2%</b>：Mg 中毒症の効能がある。20 mL を5〜10分で<br><b>硫酸マグネシウム「東海」</b>：解毒には Ca 剤を静注する（量なし）<br><b>マグネゾール・マグセント・酸化 Mg</b>：グルコン酸 Ca が有効との報告（量なし）<br>塩化 Ca 注もカルチコールも重い腎障害（腎不全）は禁忌</td><td><b>ERC 2025</b>：10% グルコン酸 Ca 10〜30 mL か 10% 塩化 Ca 5〜10 mL、必要なら繰り返す<br><b>FDA</b>：5% の Ca 液 10〜20 mL（塩の種類は書いていない）</td></tr>
+            <tr><td>尿から出す</td><td>日本の GL なし</td><td><b>ERC 2025</b>：生理食塩水 150 mL/時とフロセミド 1 mg/kg</td></tr>
+            <tr><td>透析</td><td><b>酸化 Mg の電子添文</b>：Mg の除去に血液透析が有効。始める基準を書いた日本の資料はない</td><td><b>ERC 2025</b>：腎機能が悪いか症状が重いとき。低 Ca を起こしうる</td></tr>
+            <tr><td>子癇の Mg 中毒</td><td><b>産科編2023</b>（旧版。産科編2026 の本文は未確認）：減量・一時中断と、グルコン酸 Ca 1 g を考慮<br><b>妊娠高血圧症候群の診療指針2021</b>：例えばカルチコール 10 mL を生理食塩水 100 mL に混ぜて30分で</td><td><b>AHA 2025</b>：硫酸 Mg を静注中の妊婦が心停止したら Ca を入れるのは妥当（2a, C-EO）<br><b>ERC 2025</b>：10% 塩化 Ca 10 mL</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>子癇の硫酸 Mg</h3>
+        <p class="lede">日本の産科の記載は産科編2023 による。2026年4月に産科編2026 が出たが、本文は確かめていない。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>量</td><td><b>電子添文（マグネゾール・マグセント）</b>：初回 4 g を20分以上、毎時 1 g から、最大毎時 2 g</td><td><b>NICE NG133</b>：4 g を5〜15分、そのあと毎時 1 g を24時間<br><b>FDA</b>：4〜6 g を15分、毎時 1〜2 g、24時間で 30〜40 g まで</td></tr>
+            <tr><td>続ける期間</td><td><b>電子添文</b>：48時間が原則<br><b>産科編2023</b>：分娩後24時間は続ける<br><b>電子添文（2021年7月の改訂）</b>：妊娠中の長期投与で児にくる病様の骨病変。国内で確認できた最短の投与期間は18日</td><td><b>NICE</b>：24時間（発作があれば最後の発作から24時間）<br><b>FDA 2013・MHRA 2019</b>：妊娠中に5〜7日を超えて使うと胎児の低 Ca と骨の異常（FDA は切迫早産での長期使用に警告）</td></tr>
+            <tr><td>目標の濃度</td><td><b>産科編2023・診療指針2021</b>：治療域 4.8〜8.4 mg/dL と報告されてきたが、至適濃度は分かっていない。4〜6 や 4〜5.5 mg/dL を目標にしてもよいかもしれない</td><td><b>FDA</b>：けいれんを抑えるのに 3〜6 mg/dL（2.5〜5 mEq/L）</td></tr>
+            <tr><td>発作への対応</td><td><b>産科編2023</b>：Mg はけいれんを止めるためでなく、再発を防ぐために入れる。ボーラスのあと持続で続け（B）、再発したら Mg のボーラスかベンゾジアゼピンを静注する（B）<br><b>診療指針2021</b>：続くけいれんはジアゼパムで止め、Mg は再発予防に持続で入れる（ワンショットでの高 Mg を懸念）</td><td><b>NICE</b>：硫酸 Mg を使い、ジアゼパムやフェニトインで代えない</td></tr>
+            <tr><td>腎機能と監視</td><td>膝蓋腱反射・呼吸数・尿量・血中 Mg を見る（電子添文）。尿が減ると Mg が上がりやすい（診療指針2021）</td><td><b>FDA</b>：重い腎障害か尿 0.5 mL/kg/時未満なら 4 g のあと毎時 1 g、48時間で 20 g まで。尿が4時間で 100 mL 未満なら中止を勧める</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>血清の Mg は体の Mg のごく一部なので、血清の値が正常でも足りないことがある。余った Mg を体の外へ出すのは腎臓だけで、腎機能が保たれていればすぐ尿へ出る。そのため低 Mg は「失う理由」を探し、高 Mg は「腎機能と Mg の入り口」を探す。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>TdP はすぐ静注し、急がない低 Mg は経口で補って原因を止める</b><span>入口で TdP を先に分け（Mg の値を待たない）、そのあと Mg を測って補い方を分ける。左は日本の不整脈 GL・CKD-MBD GL・電子添文、右は ERC 2025 と英国の NHS SPS を流れにしたもの。箱には要点だけを書いた。量・速さ・腎機能での調整は早見表、高 Mg ははしごの図と「高 Mg の治療」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__qrow"><div class="fc__q"><span>TdP（QT 延長に伴う多形性 VT）？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">Mg の値を待たずに硫酸 Mg 2 g を静注</span><span class="fc__sub">続く・脈がなければ電気ショックが先</span></div></div></div><div class="fc__arrow"><span>落ち着いたら、または TdP でなければ</span></div><div class="fc__box"><span class="fc__t">Mg を測る</span><span class="fc__sub">低 K・低 Ca が治らない、QT 延長、原因薬がある</span></div><div class="fc__arrow"><span>低い</span></div><div class="fc__box"><span class="fc__t">心電図をとり、K・Ca・腎機能も見る</span><span class="fc__sub">原因薬（PPI・P-CAB・利尿薬など）を確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">失った Mg を補い、原因を止める</span><span class="fc__sub">腎機能が保たれていれば FEMg で腸か腎臓かを見分ける</span></div><div class="fc__fork"><span>どう補うか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（不整脈 GL・CKD-MBD GL・電子添文）</p><div class="fc__qrow"><div class="fc__q"><span>不整脈・テタニー・意識障害で急ぐ？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">静注で補う</span><span class="fc__sub">東海の電子添文は 1日 2〜4 g を極めて徐々に</span></div></div></div><div class="fc__arrow"><span>いいえ、または静注のあと</span></div><div class="fc__box fc__box--x"><span class="fc__t">経口で補い、原因薬を見直す</span><span class="fc__sub">腎機能が落ちていれば Mg を測って量を決める</span></div><p class="fc__foot">低 Mg 血症そのものの日本の GL はない。急ぐかどうかで静注と経口を分ける日本の記載は、日本透析医学会 CKD-MBD GL 2025 の保存期 CKD（G3b 以上）の低 Ca 血症の章（Practice Point 2.2.3 の解説、推奨の強さなし）だけで、量は書いていない。低 Mg 血症を効能にもつ注射は硫酸マグネシウム「東海」だけで、経口薬にはない。TdP の量と速さは不整脈 GL 2020 と厚労省のマニュアルで違う（早見表）。TdP にマグネゾールや硫酸 Mg 注を使うのは効能外で、審査上認められている。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ERC 2025）・英国（NHS SPS 2024）</p><div class="fc__qrow"><div class="fc__q"><span>けいれん・重い症状、または 0.5 mmol/L 未満？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">静注で補う</span><span class="fc__sub">ERC は 2 g を15分、SPS は 5 g から</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>K を静注で補っている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">Mg も要れば 2 g を4時間で</span><span class="fc__sub">ERC。Mg を補うと K も早く戻る</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">経口で補う</span><span class="fc__sub">SPS は 1日 10〜24 mmol を分けて</span></div></div></div></div></div><p class="fc__foot">ERC が K の静注の場面で Mg を入れるのは「要れば」で、急がない低 Mg 全体の話ではない。ERC に推奨の強さの記号はなく、SPS は学会の GL でない実務の指針。腎機能が落ちているときの減らし方と最大の速さは早見表にある。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>定義は資料ごとに違う</b>：日本には共用の基準範囲がなく、施設と試薬で基準が違う。日本透析医学会 CKD-MBD GL 2025 は低 Mg を「通常 1.8 mg/dL 未満」と書き、欧州と英国はそれより低い値を境目にする。資料ごとの境目ははしごの図に並べた。</li>
+          <li><b>低 K・低 Ca が治らない理由</b>：日本の心不全 GL 2025 は、低 K の 40〜60% に低 Mg があり、補正しないと低 K が治療に抵抗することがあるので Mg も測るとしている。Mg が足りないと腎臓で K を尿へ出す通り道が開き、副甲状腺ホルモン（PTH）も出にくく効きにくくなるので、低 Ca も続く。</li>
+          <li><b>PPI・P-CAB は日本で2026年に重大な副作用になった</b>：2026年7月の改訂で、PPI とボノプラザンの電子添文の重大な副作用に低 Mg 血症が入り、長期投与では定期的に測ることになった。国内でまとめられた症例はボノプラザン17例が最も多い。米国 FDA は2011年に、約4分の1は PPI をやめないと治らなかったと伝えている。</li>
+          <li><b>静注した Mg の多くは尿へ出る</b>：英国の添付文書（Martindale）では、点滴を終えて24時間で 90% 超が尿に出る。対象の集団は書かれておらず、腎機能が正常なときの値として読む。尿へ出る分を見込んで、英国の資料は最大 40 g を5日かけて補うことがあるとする。急がない補充は、経口かゆっくりの点滴で数日続ける。</li>
+          <li><b>TdP の Mg は推奨の強さが資料で違う</b>：日本の不整脈 GL 2020 は量と速さを書くが、推奨クラスは付けていない。JRC 2020 はショック抵抗性の VF/無脈性 VT へのルーチン投与をしないことを提案し（2D）、低 Mg や TdP は Mg が効く状況として分ける。ESC 2022 は低 Mg がなくても勧め（I, C）、AHA 2025 は再発に考慮してよい（2b, C-LD）にとどめる。</li>
+          <li><b>日本では酸化 Mg による高 Mg に繰り返し注意が出ている</b>：酸化 Mg は日本で便秘に広く使われ、2013年の推定使用患者数は約1,000万人だった。2015年の厚労省の安全性情報では、因果関係を否定できない19例（死亡1）があった。電子添文は2008年と2015年に改訂され、2020年にも製造販売会社が適正使用をお願いしている。米国の酸化 Mg 錠は医薬品でなく栄養補助食品の扱いで、規制当局の警告は調べた範囲で見つからなかった。</li>
+          <li><b>子癇の硫酸 Mg は治療域と中毒域が近い</b>：日本の指針は 4.8〜8.4 mg/dL が治療域と報告されてきたとしつつ、至適濃度は分からないとする。マグネゾールの電子添文では 8.4 mg/dL から腱反射が消える。妊娠高血圧腎症では尿が減ると同じ量でも Mg が急に上がるので、腱反射と尿量を見ながら続ける。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>低 Mg・高 Mg そのものの GL なし。不整脈 GL 2020（TdP）、JRC 2020（心停止）、日本透析医学会 CKD-MBD GL 2025（保存期 CKD の低 Ca 血症の章で静注と経口の分け方）、心不全 GL 2025、産科編2023（旧版）・妊娠高血圧症候群の診療指針2021（子癇）、PMDA の電子添文</td><td>低 Mg・高 Mg そのものの GL なし。ERC 2025 の電解質の表、英国 NHS SPS 2024（実務の指針）、FDA と英国の添付文書、ESC 2022・AHA 2025（TdP）、NICE NG133（子癇）</td></tr>
+            <tr><td>低 Mg の定義と重さ</td><td>共用の基準範囲なし。施設の例 1.8〜2.3 mg/dL、CKD-MBD GL は通常 1.8 未満</td><td>ERC：0.6 mmol/L 未満（約 1.5 mg/dL）。SPS：0.7 未満（約 1.7）、0.5 未満（約 1.2）は重度</td></tr>
+            <tr><td>補う量と製剤</td><td>低 Mg 血症を効能にもつ注射は硫酸マグネシウム「東海」だけ（1日 2〜4 g を極めて徐々に）。低 Mg 血症を効能にもつ経口薬はない。補正液は輸液に混ぜて不足を補う</td><td>ERC：重い・症状ありは 2 g を15分。SPS：重度は 5 g から、経口は1日 10〜24 mmol。米国は 50% 製剤だけが低 Mg の効能をもち、経口の承認薬はない</td></tr>
+            <tr><td>TdP</td><td>不整脈 GL：2 g を5〜10分、続けて 3〜20 mg/分（推奨クラスなし）。マグネゾールと硫酸 Mg 注の心室頻拍への使用は審査上認められている</td><td>ERC：2 g を1〜2分。ESC：I, C。AHA：再発に 2b</td></tr>
+            <tr><td>腎機能が落ちているとき</td><td>血清 Mg を測って調整（不整脈 GL の TdP の項）。電子添文は高齢者で速さを緩めて減らすとし、減らす量の記載はない</td><td>SPS：CKD 1〜3 は静注を慎重に使い、初回量を 25〜50% 減らすことを考える。英国の添付文書：腎機能が落ちていれば初回量の 25〜50%、重い腎障害・腎不全・無尿は禁忌。FDA（子癇の量の項）：重い腎障害は48時間で 20 g まで</td></tr>
+            <tr><td>高 Mg の治療</td><td>塩化 Ca 注 2% に Mg 中毒症の効能（腎不全は禁忌）。東海は解毒に Ca を静注すると書く。透析は酸化 Mg の電子添文に「有効」</td><td>ERC：1.75 mmol/L 超で治療を考え、Ca 静注、生理食塩水とフロセミド、透析</td></tr>
+            <tr><td>子癇の硫酸 Mg</td><td>4 g を20分以上、毎時 1〜2 g、48時間が原則。Mg を再発予防に使う点は同じで、ボーラスと再発時の扱いが産科編と診療指針で違う</td><td>NICE：4 g を5〜15分、毎時 1 g を24時間。FDA：妊娠中は5〜7日を超えない</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>79歳の女性。逆流性食道炎でボノプラザンを3年、高血圧にサイアザイドを飲んでいる。自宅で意識を失い、救急外来へ運ばれた。心電図は QTc 590 ms で、モニターで短い多形性の心室頻拍が繰り返し出ている。K 2.9 mEq/L、Ca 7.4 mg/dL、Mg 0.8 mg/dL、eGFR 52。最初の1時間と、落ち着いたあとをどう組み立てるか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：繰り返す TdP なので、まず硫酸 Mg 2 g を静注する。効けば持続で続ける。腎機能が少し落ちているので、血清 Mg を測りながら量を決める（不整脈 GL 2020）。K は 4.5〜5.0 mEq/L を目標に補う（不整脈 GL 2020、二次性 QT 延長の TdP）。落ち着いたらボノプラザンとサイアザイドを見直す。ボノプラザンは2026年7月から、長期投与で定期的に Mg を測る薬になった。K と Ca は、Mg を補わないと上がりにくい。</li>
+          <li><b>米国</b>：持続する多形性 VT になれば、直ちに電気ショックをかける（AHA 2025）。欧州の ERC 2025 は TdP に 2 g を1〜2分で入れ、ESC 2022 は Mg 静注と K の補充を勧める（I, C）。腎機能は CKD 3 に当たるので、続けて静注するなら、英国 SPS は静注を慎重に使い、初回量を 25〜50% 減らすことを考えるとしている。</li>
+          <li><b>教えるポイント</b>：TdP には迷わず Mg を入れる。K と Ca が治らない理由は Mg で、原因薬を見直さないと戻ることがある（3ステップの1と2）。</li>
+        </ul>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>時点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>最初の数分</td><td><b>不整脈 GL 2020</b>：2 g を5〜10分<br><b>厚労省マニュアル</b>：2 g を2〜5分、足りなければ 2 g を追加</td><td><b>ERC 2025</b>：2 g を1〜2分<br><b>AHA 2025</b>：持続する多形性 VT は直ちに電気ショック</td></tr>
+            <tr><td>そのあと</td><td><b>不整脈 GL 2020</b>：効けば 3〜20 mg/分で続け、腎機能障害・高齢者では血清 Mg を測って調整。K は 4.5〜5.0 mEq/L を目標に補う（二次性 QT 延長の TdP）</td><td><b>SPS 2024</b>：CKD 1〜3 は静注を慎重に使い、初回量を 25〜50% 減らすことを考える。静注のたびに Mg を測る</td></tr>
+            <tr><td>落ち着いたあと</td><td><b>電子添文</b>：ボノプラザンは長期投与で定期的に血中 Mg を測る。サイアザイドは電解質を定期的に検査</td><td><b>FDA 2011</b>：PPI による低 Mg の約4分の1は、Mg を補うだけでは治らず PPI の中止が要った</td></tr>
+          </tbody></table></div>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本循環器学会／日本不整脈心電学会. 2020年改訂版 不整脈薬物治療ガイドライン（JCS/JHRS 2020）. p.94、p.96（表61）、p.97（図29）.</li>
+        <li>厚生労働省. 重篤副作用疾患別対応マニュアル 心室頻拍（日本循環器学会作成、令和3年4月改定）.</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（JCS/JHFS 2025）. p.160.</li>
+        <li>日本蘇生協議会. JRC蘇生ガイドライン2020 第2章 成人の二次救命処置（p.87、p.90）. 医学書院 2021.</li>
+        <li>日本透析医学会. 慢性腎臓病に伴う骨・ミネラル代謝異常の診療ガイドライン（2025年改訂版）. 透析会誌 2026;59(4):127-224（2.2「CKD ステージ G3b 以上を有する患者の低 Ca 血症に対するアプローチ」、Practice Point 2.2.3 p.140・p.147、図2.3 p.146、p.148）.</li>
+        <li>日本産科婦人科学会・日本産婦人科医会. 産婦人科診療ガイドライン 産科編2023（CQ309-3 p.185-186）. 旧版。産科編2026 は2026年4月に発行されたが、本文は確かめていない.</li>
+        <li>日本妊娠高血圧学会. 妊娠高血圧症候群の診療指針2021 Best Practice Guide. メジカルビュー社, 2021（Ⅱ章 CQ4 p.70-72、Ⅴ章 CQ1 p.88-89、Ⅵ章 CQ1 p.97）.</li>
+        <li>日本消化管学会. Evidence-Based Clinical Guidelines for Chronic Constipation 2023（便通異常症診療ガイドライン2023―慢性便秘症の英語版）. Digestion 2025;106:62-89（CQ5-1）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：硫酸Mg補正液1mEq/mL 2023年10月改訂（第1版）、静注用マグネゾール20mL 2023年5月改訂（第1版）、マグセント注100mL 2022年2月改訂（第4版）、マグセント注シリンジ40mL 2024年6月改訂（第4版）、硫酸マグネシウム「東海」2024年5月改訂（第2版）、アスパラ注射液 2025年4月作成（第1版）、アスパラ配合錠 2025年12月改訂（第3版）。厚生労働省 使用上の注意の改訂指示 2021年7月20日（子癇の効能をもつ硫酸 Mg 製剤、児のくる病様骨病変）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：マグミット錠 2026年9月改訂（第4版）、大塚塩カル注2% 2026年4月改訂（第2版）、塩化カルシウム注2%「NP」2026年4月改訂（第2版）、カルチコール注射液8.5% 2026年4月改訂（第2版）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ネキシウムカプセル 2026年7月改訂（第6版）、タケキャブ錠 2026年7月改訂（第7版）、タケプロンカプセル 2026年7月改訂（第9版）、ランダ注 2026年4月改訂（第4版）、プログラフカプセル 2026年6月改訂（第6版）、ネオーラル 2026年5月改訂（第4版）、ベクティビックス点滴静注 2026年3月改訂（第3版）、アービタックス注射液 2025年12月改訂（第6版）、ラシックス錠 2026年4月改訂（第3版）、フルイトラン錠 2025年5月改訂（第3版）</li>
+        <li>厚生労働省 医薬安全対策課長通知（医薬安発0714第1号）PPI 含有製剤の使用上の注意の改訂、2026年7月14日。PMDA 調査結果報告書（同日）.</li>
+        <li>厚生労働省. 医薬品・医療機器等安全性情報 No.328「酸化マグネシウムによる高マグネシウム血症について」2015年12月。酸化マグネシウム製剤 適正使用に関するお願い（製造販売会社）2015年10月・2020年8月。使用上の注意の改訂指示 2008年9月19日・2015年10月20日.</li>
+        <li>日本臨床検査標準協議会. 日本における主要な臨床検査項目の共用基準範囲―解説と利用の手引き― 2022年10月1日版。浜松医科大学医学部附属病院 検査項目・基準値一覧（2026年6月15日）.</li>
+        <li>医療情報基盤・診療報酬審査支払機構. 審査情報提供事例（薬剤）No.125・No.267（全事例 PDF、2026年12月6日に取得）.</li>
+        <li>Lott C, et al. European Resuscitation Council Guidelines 2025 Special Circumstances in Resuscitation. Resuscitation 2025;215 Suppl 1:110753（p.7 図3、p.18-19 表2、p.47-48）.</li>
+        <li>NHS Specialist Pharmacy Service. Treating acute hypomagnesaemia in adults. 2024年12月19日.</li>
+        <li>米国 Magnesium Sulfate Injection 50% 添付文書（Fresenius Kabi, Revised 1/2021）、Magnesium Sulfate in 5% Dextrose Injection 添付文書（Hospira, Revised 6/2026）。DailyMed.</li>
+        <li>英国 Magnesium Sulfate 50% w/v 添付文書（SmPC）：Torbay（2025年3月更新）、Martindale（2019年10月更新）。emc.</li>
+        <li>Zeppenfeld K, et al. 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. Eur Heart J 2022;43(40):3997-4126.</li>
+        <li>Panchal AR, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for CPR and ECC. Circulation 2025;152(suppl 2):S538-S577. Cao D, et al. Part 10: Special Circumstances of Resuscitation. Circulation 2025;152(suppl 2):S578-S672.</li>
+        <li>NICE. Hypertension in pregnancy: diagnosis and management（NG133）. 2019年6月公表、2023年4月更新.</li>
+        <li>FDA Drug Safety Communication: Low magnesium levels can be associated with long-term use of proton pump inhibitor drugs（2011年3月2日）。FDA Drug Safety Communication: magnesium sulfate to stop pre-term labor（2013年5月30日）。MHRA Drug Safety Update 2012年4月（PPI）・2019年5月（硫酸 Mg と新生児の骨）.</li>
+        <li>米国 VECTIBIX（panitumumab）添付文書（Revised 6/2025）、ERBITUX（cetuximab）添付文書（Revised 9/2021）。DailyMed.</li>
+        <li>Liamis G, Hoorn EJ, Florentin M, Milionis H. An overview of diagnosis and management of drug-induced hypomagnesemia. Pharmacol Res Perspect 2021;9(4):e00829.</li>
+        <li>Elisaf M, Panteli K, Theodorou J, Siamopoulos KC. Fractional excretion of magnesium in normal subjects and in patients with hypomagnesemia. Magnes Res 1997;10(4):315-320.</li>
+        <li>Blanchard A, et al. Gitelman syndrome: consensus and guidance from a KDIGO Controversies Conference. Kidney Int 2017;91(1):24-33.</li>
+        <li>Papagiannidou A, et al. Hypomagnesemia: a clinical and nutritional update. Curr Nutr Rep 2026. doi:10.1007/s13668-026-00745-5（PMC13009017）.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

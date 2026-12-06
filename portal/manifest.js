@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.27.0",
+  "version": "1.28.0",
   "updated": "2026-12-06",
-  "changelogNote": "2026-12-06 腎・電解質デスクに降圧薬の使い分けを追加",
+  "changelogNote": "2026-12-06 腎・電解質デスクにマグネシウムの異常を追加",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -404,6 +404,42 @@ window.PORTAL_MANIFEST = {
             "Gitelman",
             "Bartter",
             "TIGHT K"
+          ]
+        },
+        {
+          "href": "../内科Overview/NE-07_マグネシウムの異常.html",
+          "title": "マグネシウムの異常",
+          "desc": "低 Mg と高 Mg を、TdP は Mg の値を待たずに静注する流れ図、血清 Mg の濃度と症状のはしご、場面ごとの補い方、日本の Mg 製剤（補正液・マグネゾール・東海・酸化 Mg）、高 Mg の治療、子癇の硫酸 Mg を日本と米国・欧州で並べた表、3分で話す原稿と考えてみる問い1つ",
+          "keywords": [
+            "マグネシウムの異常",
+            "低マグネシウム血症",
+            "高マグネシウム血症",
+            "低Mg",
+            "高Mg",
+            "hypomagnesemia",
+            "hypermagnesemia",
+            "Mg",
+            "硫酸マグネシウム",
+            "硫酸Mg補正液",
+            "マグネゾール",
+            "マグセント",
+            "酸化マグネシウム",
+            "マグミット",
+            "アスパラ配合錠",
+            "TdP",
+            "トルサード",
+            "Torsades de pointes",
+            "QT延長",
+            "PPI",
+            "ボノプラザン",
+            "タケキャブ",
+            "FEMg",
+            "子癇",
+            "Mg中毒",
+            "グルコン酸カルシウム",
+            "カルチコール",
+            "塩化カルシウム",
+            "Gitelman"
           ]
         },
         {
@@ -1214,9 +1250,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.22.0",
+  "version": "1.23.0",
   "updated": "2026-12-06",
   "news": [
+    {
+      "date": "2026-12-06",
+      "category": "新ツール",
+      "title": "マグネシウムの異常を公開しました",
+      "body": "腎・電解質デスクの9本目です。余った Mg を体の外へ出すのは腎臓だけなので、補う量も高 Mg を防ぐ薬の選び方も腎機能を見て決めます。TdP には Mg の値を待たずに硫酸 Mg を静注し、急がない低 Mg は経口で補って原因薬を見直す流れを、日本の不整脈 GL 2020・CKD-MBD GL 2025・電子添文と、欧州 ERC 2025・英国 NHS SPS で並べました。硫酸Mg補正液とマグネゾールの1管の量の違い、2026年7月に PPI とボノプラザンの重大な副作用になった低 Mg、酸化 Mg による高 Mg、子癇の硫酸 Mg の量と中毒の目安を表とはしごの図にしています。リンの異常は別のページにします。",
+      "href": "../内科Overview/NE-07_マグネシウムの異常.html"
+    },
     {
       "date": "2026-12-06",
       "category": "新ツール",
