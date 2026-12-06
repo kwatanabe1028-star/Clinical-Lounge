@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>降圧薬の使い分け</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 1. マトリックス */
+    .mx { margin: 4px 0 0; }
+    .mx__leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: .75rem; color: var(--lg-text-sub); }
+    .mx__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .mx__sw { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: .8125rem; }
+    .mx__wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: var(--lg-white); }
+    .mx__t { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; font-size: .75rem; }
+    .mx__t th, .mx__t td { border-bottom: 1px solid var(--lg-line-soft); border-right: 1px solid var(--lg-line-soft); padding: 6px 4px; text-align: center; vertical-align: middle; }
+    .mx__t thead th { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; line-height: 1.35; position: sticky; top: 0; }
+    .mx__t thead th small { display: block; font-weight: 400; opacity: .8; font-size: .625rem; }
+    .mx__t tbody th { text-align: left; background: var(--lg-paper); color: var(--lg-ink); font-weight: 700; position: sticky; left: 0; z-index: 1; min-width: 9.5em; max-width: 11em; padding: 6px 8px; }
+    .mx__t tbody th small { display: block; font-weight: 400; color: var(--lg-text-sub); font-size: .625rem; line-height: 1.4; }
+    .mx__corner { position: sticky; left: 0; z-index: 2; text-align: left !important; padding-left: 8px !important; font-size: .6875rem; }
+    .mx__c b { display: block; font-size: 1rem; line-height: 1.1; }
+    .mx__c small { display: block; font-size: .5625rem; line-height: 1.3; margin-top: 2px; }
+    .mx__c--best { background: var(--lg-green); color: var(--lg-white); }
+    .mx__c--ok { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .mx__c--care { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .mx__c--no { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .mx__blank { color: var(--lg-text-faint); }
+    .mx__swipe { display: none; margin: 0 0 4px; text-align: center; font-size: .625rem; color: var(--lg-text-faint); }
+    .mx figcaption { margin: 8px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    @media (max-width: 760px) { .mx__swipe { display: block; } }
+
+    /* 2. 併用の組み方 */
+    .cb { margin: 0; }
+    .cb figcaption b { display: block; color: var(--lg-ink); font-size: .875rem; }
+    .cb figcaption span { display: block; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); margin-top: 2px; }
+    .cb__leg { display: flex; gap: 16px; margin: 8px 0 0; font-size: .6875rem; color: var(--lg-text-sub); }
+    .cb__leg span { display: inline-flex; align-items: center; gap: 6px; }
+    .cb__sw { display: inline-block; width: 26px; height: 4px; border-radius: 2px; }
+    .cb__sw--good { background: var(--lg-green); }
+    .cb__sw--bad { background: repeating-linear-gradient(to right, var(--lg-danger) 0 6px, transparent 6px 10px); }
+    .cb svg { display: block; width: 100%; max-width: 560px; margin: 6px auto 0; }
+    .cb__ln--good { stroke: var(--lg-green); stroke-width: 5; stroke-linecap: round; }
+    .cb__ln--bad { stroke: var(--lg-danger); stroke-width: 3; stroke-dasharray: 8 6; }
+    .cb__lab { font-size: 12px; text-anchor: middle; paint-order: stroke; stroke: var(--lg-white); stroke-width: 5px; font-weight: 700; }
+    .cb__lab--good { fill: var(--lg-green); }
+    .cb__lab--bad { fill: var(--lg-danger); }
+    .cb__n rect { fill: color-mix(in srgb, var(--lg-green) 12%, var(--lg-white)); stroke: var(--lg-green); stroke-width: 1.5; }
+    .cb__n--hot rect { fill: var(--lg-ink); stroke: var(--lg-ink); }
+    .cb__nm { font-size: 14px; font-weight: 700; text-anchor: middle; fill: var(--lg-ink); }
+    .cb__sub { font-size: 11px; text-anchor: middle; fill: var(--lg-text-sub); }
+    .cb__n--hot .cb__nm, .cb__n--hot .cb__sub { fill: var(--lg-white); }
+
+    /* 3. 系統カード */
+    .cd__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .cd { background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); overflow: hidden; display: flex; flex-direction: column; }
+    .cd header { background: var(--lg-ink); color: var(--lg-white); padding: 8px 12px; position: relative; }
+    .cd__nm { margin: 0; font-weight: 700; font-size: .9375rem; line-height: 1.4; padding-right: 5.5em; }
+    .cd__en { margin: 0; font-family: var(--lg-en); font-size: .75rem; opacity: .8; }
+    .cd__tag { position: absolute; top: 8px; right: 8px; font-size: .625rem; padding: 1px 7px; border-radius: 999px; background: var(--lg-white); color: var(--lg-ink); font-weight: 700; }
+    .cd__row { padding: 7px 12px; border-top: 1px solid var(--lg-line-soft); }
+    .cd__row--good { background: color-mix(in srgb, var(--lg-green) 9%, var(--lg-white)); }
+    .cd__row--avoid { background: color-mix(in srgb, var(--lg-danger) 7%, var(--lg-white)); }
+    .cd__lab { margin: 0 0 2px; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); }
+    .cd__row--good .cd__lab { color: var(--lg-green); }
+    .cd__row--avoid .cd__lab { color: var(--lg-danger); }
+    .cd ul { margin: 0; padding-left: 1.1em; font-size: .75rem; line-height: 1.65; color: var(--lg-text); }
+
+    /* 4. 根拠のはしご */
+    .ld { margin: 0; }
+    .ld__leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .ld__leg b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--lg-ink); color: var(--lg-white); margin-right: 4px; font-size: .625rem; }
+    .ld__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lg-line); }
+    .ld__row { display: grid; grid-template-columns: minmax(12em, 30%) 11.5em 1fr; gap: 4px 14px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--lg-line-soft); }
+    .ld__cl { margin: 0; font-size: .75rem; line-height: 1.5; }
+    .ld__cl b { display: block; color: var(--lg-ink); font-size: .8125rem; }
+    .ld__cl span { color: var(--lg-text-sub); }
+    .ld__m { margin: 0; display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .ld__m i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; background: var(--lg-line-soft); }
+    .ld__m i.on { background: var(--lg-green); }
+    .ld__row--c .ld__m i.on, .ld__row--d .ld__m i.on { background: var(--lg-amber); }
+    .ld__row--n .ld__m i.on { background: transparent; border: 2px solid var(--lg-text-faint); }
+    .ld__row--x .ld__m i { background: transparent; border: 2px dashed var(--lg-danger); }
+    .ld__row--x .ld__m em { color: var(--lg-danger); font-weight: 700; }
+    .ld__k--c, .ld__k--d { background: var(--lg-amber) !important; }
+    .ld__k--n { background: var(--lg-text-faint) !important; }
+    .ld__k--x { background: var(--lg-danger) !important; }
+    .ld__m em { font-style: normal; font-size: .625rem; color: var(--lg-text-sub); width: 100%; }
+    .ld__nt { margin: 0; font-size: .75rem; line-height: 1.65; color: var(--lg-text); }
+    .ld figcaption { margin: 8px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    @media (max-width: 640px) { .ld__row { grid-template-columns: 1fr; } }
+
+    /* 5. 時間の帯 */
+    .iv figcaption b { display: block; color: var(--lg-ink); font-size: .875rem; }
+    .iv figcaption span { display: block; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); margin: 2px 0 8px; }
+    .iv__lane { display: grid; grid-template-columns: minmax(10em, 30%) 1fr; gap: 4px 14px; align-items: center; padding: 5px 0; }
+    .iv__lbl { margin: 0; font-size: .75rem; line-height: 1.5; color: var(--lg-text-sub); }
+    .iv__lbl b { display: block; color: var(--lg-ink); font-size: .8125rem; }
+    .iv__trk { position: relative; height: 30px; border-left: 1px solid var(--lg-line); background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 7 - 1px), var(--lg-line-soft) calc(100% / 7 - 1px), var(--lg-line-soft) calc(100% / 7)); }
+    .iv__bar { position: absolute; top: 7px; height: 16px; border-radius: 8px; background: var(--lg-green); opacity: .85; }
+    .iv__bar--bad { background: var(--lg-danger); }
+    .iv__tag { position: absolute; top: 50%; transform: translateY(-50%); font-size: .6875rem; font-weight: 700; color: var(--lg-white); white-space: nowrap; }
+    .iv__axis { position: relative; height: 16px; font-size: .625rem; color: var(--lg-text-sub); }
+    .iv__axis span { position: absolute; transform: translateX(-50%); }
+    @media (max-width: 640px) { .iv__lane { grid-template-columns: 1fr; } .iv__lane--axis .iv__lbl { display: none; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="降圧薬の使い分け">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Choosing Antihypertensive Drugs</span>
+      <h1 class="lg-pagehead__ttl">降圧薬の使い分け</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-30 ・ 優先度 A ・ MKSAP：Hypertension ・ 疾患群：循環器3</small>
+      </p>
+      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-11_高血圧の診断と治療.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高血圧 →</a><a class="lg-rel__a" href="NE-12_二次性高血圧.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">二次性高血圧 →</a></p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">薬の種類より下げた幅が効く。合併症がなければ Ca 拮抗薬か RAS 阻害薬を軸に始め、違う系統を足していく。</h2>
+        <p class="kp1__lede">降圧薬の使い分けの考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>合併症で1剤目を決める</b><span>心不全・蛋白尿のある CKD・狭心症のような合併症があれば、早見表で ◎ の系統から選ぶ。合併症がなければ、JSH2025 は長時間作用型の Ca 拮抗薬・ARB・ACE 阻害薬・少量のサイアザイド系・β遮断薬の5系統（主要降圧薬）から選び、よく使われて副作用の少ない Ca 拮抗薬と RAS 阻害薬を G1a としている。高齢者や妊娠の可能性がある人、検査の結果がまだ出ていない人は Ca 拮抗薬から、若年・中年（妊娠する可能性のある女性を除く）は RAS 阻害薬から始める考え方が示されている。75歳以上と eGFR 30 未満では、常用量の半量から始める。</span></li>
+        <li><span class="kp1__no">2</span><b>増量より違う系統を足す</b><span>違う系統を併用すると、1剤を倍量にするより下がる（JSH2025）。基本は RAS 阻害薬と Ca 拮抗薬の組み合わせで、3剤目は原則サイアザイド系にする（eGFR 30 未満はループ利尿薬）。160/100 以上か、高リスクで 140/90 以上なら、最初から2剤で始めることも考慮してよい。日本の保険では配合剤を最初の薬にできないので、2剤目からまとめて錠数を増やさない。米国・欧州は 140/90 以上なら2剤から始めるのを基本にしている（「日本と米国」の表）。</span></li>
+        <li><span class="kp1__no">3</span><b>開始後2〜4週で K と eGFR を測る</b><span>RAS 阻害薬は開始後2〜4週以内に eGFR と K を測り、eGFR が前の値から 30% 以上下がるか、K が 5.5 mEq/L 以上になれば中止して専門医に相談する（JSH2025）。MR 拮抗薬は薬ごとに測る時期が違う（早見表）。利尿薬に決まった時期はないが、測らないと低 Na や低 K を見逃す。目標には数か月以内に届くように調整し、心血管のリスクが高い人は数週以内を目指すことを考慮する。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>短時間作用型ニフェジピンのカプセルをかみ砕いて飲ませない</b>：急に下がりすぎて、反射性頻脈や脳・心臓の虚血を起こしうる。JSH2025 は救急・脳卒中・妊娠など5つの章で使わないとし、電子添文も「用いないこと」とする。救急外来で急いで下げるなら静注薬を使う（早見表）。急な臓器障害がなければ、内服を見直して外来につなぐ（NE-11）。</li>
+          <li><b>降圧以外の効果を理由に薬を選ばない</b>：テルミサルタンの糖代謝、シルニジピンの蛋白尿、ロサルタンの尿酸は、代替指標か観察研究の根拠にとどまり、イベントを減らした RCT はない。日本ではバルサルタンの5つの試験の論文が撤回され、日本高血圧学会は 2013年に、JSH2009 から「ARB は臓器障害を直接抑える」とする一文を削除した。選ぶ根拠は合併症と下げた幅にする。</li>
+          <li><b>妊娠の可能性がある女性に、RAS 阻害薬を説明なしで続けない</b>：ACE 阻害薬・ARB・ARNI は妊娠中は禁忌で、妊娠中期以降に胎児の腎障害や羊水過少を起こす。JSH2025 は、禁忌であることを本人に伝え、妊娠がわかればすぐ中止して替えるとする。妊娠中は、ニフェジピン徐放・アムロジピン・ラベタロール・メチルドパを使う。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>今日は降圧薬の使い分けです。一番大事なのは、薬の種類よりも、どれだけ血圧を下げたかで効果が決まるということです。
+
+一つ目は、1剤目を合併症で決めることです。心不全、蛋白尿のある腎臓病、狭心症があれば、その病気に効く薬から選びます。合併症がなければ、日本では長時間作用型のカルシウム拮抗薬か、ARBやACE阻害薬で始めることが多いです。高齢の人や、検査の結果がまだ出ていない人は、カルシウム拮抗薬から始めることが多いです。75歳以上と、eGFRが30未満の人は、常用量の半分から始めます。妊娠の可能性がある女性にARBやACE阻害薬を出すときは、妊娠中は使えないことを必ず伝えます。妊娠がわかったら、徐放型のニフェジピンやラベタロールに替えます。
+
+二つ目は、増やすより足すことです。違う系統を組み合わせると、1剤を倍にするより下がります。基本はRAS阻害薬とカルシウム拮抗薬の組み合わせで、3剤目は少量のサイアザイド系利尿薬です。避けたい組み合わせもあります。ACE阻害薬とARBを一緒に使うと、腎機能障害が増えます。ARNIは、ACE阻害薬をやめてから36時間あけて始めます。β遮断薬とジルチアゼムを組むと、心臓の働きを抑えてしまいます。
+
+三つ目は、始めたあとに測ることです。ARBやACE阻害薬を始めたら、2週から4週のうちにカリウムとeGFRを測ります。eGFRが3割以上下がるか、カリウムが5.5以上になったら中止して相談します。利尿薬は、ナトリウムとカリウムを測らないと低ナトリウムを見逃します。MR拮抗薬は、薬ごとにカリウムを測る時期が違うので、添付文書で確かめます。
+
+降圧以外の効果をうたう薬もありますが、イベントを減らしたRCTはありません。テルミサルタンの糖代謝や、ロサルタンの尿酸を下げる作用は、代替指標か観察研究の根拠にとどまります。日本ではバルサルタンの臨床試験の論文が5本撤回されています。もう一つ、救急外来でニフェジピンのカプセルをかみ砕いて飲ませてはいけません。下がりすぎて、脳や心臓の虚血を起こすことがあります。
+
+日米欧の違いで大きいのは始め方です。アメリカとヨーロッパは、140/90以上なら最初から2剤、できれば配合剤で始めます。日本は160/100以上などで2剤を考慮しますが、配合剤を最初の薬にはできません。アメリカはβ遮断薬を第一選択に入れず、心臓の病気がある人の薬としています。
+
+合併症で1剤目を選び、違う系統を足しながら、カリウムと腎機能を見ていってください。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表と図を集めた。推奨の強さと資料ごとの違いは、下の「日本と米国」の表にある。</p>
+      <div class="box">
+        <h3>合併症ごとの選び方（日本）</h3>
+        <figure class="mx" id="mxPick"><p class="mx__leg"><span><b class="mx__sw mx__c--best">◎</b>積極的に選ぶ</span><span><b class="mx__sw mx__c--ok">○</b>使える</span><span><b class="mx__sw mx__c--care">△</b>注意して使う</span><span><b class="mx__sw mx__c--no">×</b>使わない・禁忌</span><span class="mx__blank">空欄＝特記なし</span></p><p class="mx__swipe">← 横にスクロールできます →</p><div class="mx__wrap" tabindex="0" role="region" aria-label="合併症と系統の早見表（横にスクロールできます）"><table class="mx__t"><thead><tr><th class="mx__corner" scope="col">合併症＼系統</th><th scope="col"><span>Ca拮抗薬</span><small>DHP系</small></th><th scope="col"><span>Ca拮抗薬</span><small>非DHP系</small></th><th scope="col"><span>ACE阻害薬</span></th><th scope="col"><span>ARB</span></th><th scope="col"><span>ARNI</span></th><th scope="col"><span>サイアザイド系</span><small>類似薬を含む</small></th><th scope="col"><span>ループ利尿薬</span></th><th scope="col"><span>MR拮抗薬</span></th><th scope="col"><span>β遮断薬</span><small>αβを含む</small></th><th scope="col"><span>α遮断薬</span></th><th scope="col"><span>中枢性・血管拡張薬</span></th></tr></thead><tbody><tr><th scope="row"><span>脳卒中の後</span><small>慢性期・病型によらず</small></th><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>左室肥大</span></th><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>狭心症</span><small>器質的な狭窄</small></th><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--ok" aria-label="使える・ジルチアゼム"><b>○</b><small>ジルチアゼム</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・冠攣縮に注意"><b>◎</b><small>冠攣縮に注意</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・ヒドララジン"><b>×</b><small>ヒドララジン</small></td></tr><tr><th scope="row"><span>冠攣縮性狭心症</span></th><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・悪化しうる"><b>△</b><small>悪化しうる</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・ヒドララジン"><b>×</b><small>ヒドララジン</small></td></tr><tr><th scope="row"><span>心筋梗塞の後</span></th><td class="mx__c mx__c--ok" aria-label="使える・降圧が足りなければ"><b>○</b><small>降圧が足りなければ</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・ACEが合わなければ"><b>◎</b><small>ACEが合わなければ</small></td><td class="mx__c mx__c--ok" aria-label="使える・収縮が強く低下"><b>○</b><small>収縮が強く低下</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・うっ血"><b>○</b><small>うっ血</small></td><td class="mx__c mx__c--ok" aria-label="使える・収縮が強く低下"><b>○</b><small>収縮が強く低下</small></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・EF 50%以上は益が不確か"><b>◎</b><small>EF 50%以上は益が不確か</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・ヒドララジン"><b>×</b><small>ヒドララジン</small></td></tr><tr><th scope="row"><span>HFrEF</span><small>収縮が落ちた心不全</small></th><td class="mx__c mx__c--ok" aria-label="使える・降圧が足りなければ"><b>○</b><small>降圧が足りなければ</small></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・少量から"><b>◎</b><small>少量から</small></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・ACEが合わなければ"><b>◎</b><small>ACEが合わなければ</small></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・ACE・ARBから切替"><b>◎</b><small>ACE・ARBから切替</small></td><td class="mx__c mx__c--ok" aria-label="使える・ループで足りないうっ血"><b>○</b><small>ループで足りないうっ血</small></td><td class="mx__c mx__c--ok" aria-label="使える・うっ血"><b>○</b><small>うっ血</small></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・ビソプロロール・カルベジロール"><b>◎</b><small>ビソプロロール・カルベジロール</small></td><td class="mx__c mx__c--care" aria-label="注意して使う・心不全を防がない"><b>△</b><small>心不全を防がない</small></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>HFpEF</span><small>収縮が保たれた心不全</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える・IIb"><b>○</b><small>IIb</small></td><td class="mx__c mx__c--ok" aria-label="使える・IIb"><b>○</b><small>IIb</small></td><td class="mx__c mx__c--ok" aria-label="使える・うっ血"><b>○</b><small>うっ血</small></td><td class="mx__c mx__c--ok" aria-label="使える・うっ血"><b>○</b><small>うっ血</small></td><td class="mx__c mx__c--ok" aria-label="使える・フィネレノン IIa"><b>○</b><small>フィネレノン IIa</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・ヒドララジン（拡張不全）"><b>×</b><small>ヒドララジン（拡張不全）</small></td></tr><tr><th scope="row"><span>心房細動</span><small>脈を抑える</small></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・心機能が保たれていれば"><b>○</b><small>心機能が保たれていれば</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・ビソプロロール・カルベジロール"><b>◎</b><small>ビソプロロール・カルベジロール</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>CKD・蛋白尿あり</span><small>糖尿病はアルブミン尿 30 mg/gCr 以上</small></th><td class="mx__c mx__c--ok" aria-label="使える・併用。75歳以上・eGFR 30未満はこれで始める"><b>○</b><small>併用。75歳以上・eGFR 30未満はこれで始める</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--ok" aria-label="使える・切替"><b>○</b><small>切替</small></td><td class="mx__c mx__c--ok" aria-label="使える・eGFR 30以上"><b>○</b><small>eGFR 30以上</small></td><td class="mx__c mx__c--ok" aria-label="使える・eGFR 30未満"><b>○</b><small>eGFR 30未満</small></td><td class="mx__c mx__c--ok" aria-label="使える・3剤で届かなければ"><b>○</b><small>3剤で届かなければ</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>CKD・蛋白尿なし</span></th><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・75歳以上（腎硬化症の疑い）"><b>◎</b><small>75歳以上（腎硬化症の疑い）</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・eGFR 30以上"><b>○</b><small>eGFR 30以上</small></td><td class="mx__c mx__c--ok" aria-label="使える・eGFR 30未満"><b>○</b><small>eGFR 30未満</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>糖尿病</span></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・アルブミン尿あり"><b>◎</b><small>アルブミン尿あり</small></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・アルブミン尿あり"><b>◎</b><small>アルブミン尿あり</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・少量（耐糖能に注意）"><b>○</b><small>少量（耐糖能に注意）</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・低血糖に気づきにくい"><b>△</b><small>低血糖に気づきにくい</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>75歳以上</span><small>フレイルを含む</small></th><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・半量から"><b>◎</b><small>半量から</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・半量から"><b>○</b><small>半量から</small></td><td class="mx__c mx__c--ok" aria-label="使える・半量から"><b>○</b><small>半量から</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・低Naに注意"><b>○</b><small>低Naに注意</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・高K・低Na"><b>△</b><small>高K・低Na</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・起立性低血圧"><b>△</b><small>起立性低血圧</small></td><td class="mx__c mx__c--care" aria-label="注意して使う・起立性低血圧"><b>△</b><small>起立性低血圧</small></td></tr><tr><th scope="row"><span>妊娠</span><small>妊娠している可能性を含む</small></th><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・ニフェジピン徐放・アムロジピン"><b>◎</b><small>ニフェジピン徐放・アムロジピン</small></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・添文で禁忌"><b>×</b><small>添文で禁忌</small></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--care" aria-label="注意して使う・必要なときだけ"><b>△</b><small>必要なときだけ</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・データ不足"><b>△</b><small>データ不足</small></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・ラベタロール"><b>◎</b><small>ラベタロール</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ・メチルドパ"><b>◎</b><small>メチルドパ</small></td></tr><tr><th scope="row"><span>授乳中</span></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える・ジルチアゼム"><b>○</b><small>ジルチアゼム</small></td><td class="mx__c mx__c--ok" aria-label="使える・エナラプリル・カプトプリル（出産直後は避ける）"><b>○</b><small>エナラプリル・カプトプリル（出産直後は避ける）</small></td><td class="mx__c mx__c--care" aria-label="注意して使う・資料で分かれる"><b>△</b><small>資料で分かれる</small></td><td class="mx__c mx__c--care" aria-label="注意して使う・資料で分かれる"><b>△</b><small>資料で分かれる</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・ラベタロール・プロプラノロール"><b>○</b><small>ラベタロール・プロプラノロール</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・メチルドパ（産後うつに注意）・ヒドララジン"><b>○</b><small>メチルドパ（産後うつに注意）・ヒドララジン</small></td></tr><tr><th scope="row"><span>痛風・高尿酸血症</span></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・ロサルタン・イルベサルタン"><b>○</b><small>ロサルタン・イルベサルタン</small></td><td class="mx__c mx__c--ok" aria-label="使える・尿酸を下げうる"><b>○</b><small>尿酸を下げうる</small></td><td class="mx__c mx__c--care" aria-label="注意して使う・尿酸を上げる"><b>△</b><small>尿酸を上げる</small></td><td class="mx__c mx__c--care" aria-label="注意して使う・尿酸を上げる"><b>△</b><small>尿酸を上げる</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・尿酸を上げる"><b>△</b><small>尿酸を上げる</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>喘息</span></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・推奨しない（禁忌ではない）"><b>△</b><small>推奨しない（禁忌ではない）</small></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・少量"><b>○</b><small>少量</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・非選択性・αβ"><b>×</b><small>非選択性・αβ</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>COPD</span></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--ok" aria-label="使える・少量"><b>○</b><small>少量</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う・β1選択性を少量から"><b>△</b><small>β1選択性を少量から</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>体液貯留</span></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--ok" aria-label="使える・eGFR 30未満"><b>○</b><small>eGFR 30未満</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>大動脈解離・胸部大動脈瘤</span></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--best" aria-label="積極的に選ぶ"><b>◎</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・ヒドララジン"><b>×</b><small>ヒドララジン</small></td></tr><tr><th scope="row"><span>両側の腎動脈狭窄</span></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>高K血症</span></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--care" aria-label="注意して使う"><b>△</b></td><td class="mx__c mx__c--care" aria-label="注意して使う"><b>△</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌・K 5.0超は禁忌（JSH2025 表9-4）"><b>×</b><small>K 5.0超は禁忌（JSH2025 表9-4）</small></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>高度の徐脈・房室ブロック</span><small>Ⅱ度以上</small></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr><tr><th scope="row"><span>血管浮腫の既往</span></th><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--no" aria-label="使わない・禁忌"><b>×</b></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td><td class="mx__c mx__c--none"></td></tr></tbody></table></div><figcaption>日本の資料で作った。土台は JSH2025 の表8-1（積極的適応・禁忌・慎重投与）と第9〜13章で、心不全は JCS/JHFS 2025、心房細動は JCS/JHRS 2020、CKD は日本腎臓学会の 2026年のステートメント、授乳は JCS/JSOG 2026 と JSH2025 の表13-2、禁忌は電子添文。◎ は「積極的適応・第一選択」、○ は「使える・併用の候補」（第一選択の候補がいくつも並ぶときも ○）、△ は「慎重投与・注意」、× は「禁忌・使わない」。小さい字が付いたセルは、その条件のときだけの印。米国・欧州との違いは「日本と米国」の表にある。</figcaption></figure>
+      </div>
+      <div class="box">
+        <h3>併用の組み方</h3>
+        <figure class="cb" id="cbCombo"><figcaption><b>基本の3つを組み合わせ、届かなければ MR 拮抗薬を足す</b><span>JSH2025 は RAS 阻害薬と Ca 拮抗薬の組み合わせを最も勧め、3剤ならこの3つにする。3剤目は原則サイアザイド系で、eGFR 30 未満ならループ利尿薬に替える。Ca拮抗薬とサイアザイド系は、体液がたまりやすい高齢者でもっと使われてよいとされる。3剤でも届かなければ、まず服薬を確かめ、専門医への紹介を考える（図8-1）。治療抵抗性なら MR 拮抗薬を足す（Q10）。避ける組み合わせは下の表にある。</span></figcaption><p class="cb__leg"><span><i class="cb__sw cb__sw--good"></i>勧める組み合わせ</span></p><svg viewBox="0 0 520 300" role="img" aria-label="基本の3つを組み合わせ、届かなければ MR 拮抗薬を足す"><line class="cb__ln cb__ln--good" x1="130" y1="58" x2="390" y2="58"/><text class="cb__lab cb__lab--good" x="260" y="52">最も勧める</text><line class="cb__ln cb__ln--good" x1="390" y1="58" x2="260" y2="236"/><line class="cb__ln cb__ln--good" x1="130" y1="58" x2="260" y2="236"/><g class="cb__n cb__n--hot"><rect x="66" y="35" width="128" height="46" rx="10"/><text x="130" y="55" class="cb__nm">RAS阻害薬</text><text x="130" y="72" class="cb__sub">ARB・ACE阻害薬</text></g><g class="cb__n cb__n--hot"><rect x="326" y="35" width="128" height="46" rx="10"/><text x="390" y="55" class="cb__nm">Ca拮抗薬</text><text x="390" y="72" class="cb__sub">長時間作用型DHP</text></g><g class="cb__n cb__n--hot"><rect x="196" y="213" width="128" height="46" rx="10"/><text x="260" y="233" class="cb__nm">サイアザイド系</text><text x="260" y="250" class="cb__sub">少量</text></g><g class="cb__n"><rect x="384" y="213" width="128" height="46" rx="10"/><text x="448" y="233" class="cb__nm">MR拮抗薬</text><text x="448" y="250" class="cb__sub">3剤で届かなければ</text></g></svg></figure>
+      </div>
+      <div class="box">
+        <h3>避ける組み合わせ</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>組み合わせ</th><th>なぜ避けるか</th><th>日本の資料</th></tr></thead>
+          <tbody>
+            <tr><td>ACE 阻害薬＋ARB</td><td>害が益を上回る。ONTARGET で腎機能障害が増えた</td><td>JSH2025 は推奨しない</td></tr>
+            <tr><td>ARNI＋ACE 阻害薬</td><td>血管浮腫。切り替えは 36時間以上あける</td><td>電子添文で禁忌</td></tr>
+            <tr><td>ARNI＋ARB</td><td>ARNI にバルサルタンが入っている</td><td>電子添文は併用すべきでないとする</td></tr>
+            <tr><td>RAS 阻害薬＋アリスキレン（糖尿病）</td><td>ALTITUDE で益がなく、高 K が増えた</td><td>電子添文で禁忌（ほかの治療でも血圧が著しく不良なら例外。エンレストとの併用は例外なし）</td></tr>
+            <tr><td>β遮断薬＋非ジヒドロピリジン系 Ca 拮抗薬</td><td>心機能の抑制と徐脈</td><td>JSH2025（電子添文は併用注意）</td></tr>
+            <tr><td>β遮断薬＋利尿薬（降圧が目的のとき）</td><td>糖・脂質の代謝が悪くなる</td><td>JSH2025 は推奨しない</td></tr>
+            <tr><td>RAS 阻害薬＋利尿薬＋NSAIDs</td><td>急性腎障害（トリプルワーミー）。痛み止めはアセトアミノフェンに</td><td>JSH2025 は避けるとする</td></tr>
+            <tr><td>RAS 阻害薬＋MR 拮抗薬</td><td>高 K。使うときは K を測る</td><td>JSH2025</td></tr>
+            <tr><td>MR 拮抗薬＋K 製剤、MR 拮抗薬どうし</td><td>高 K</td><td>JSH2025 表9-4 は K 製剤・K 保持性利尿薬との併用を禁忌とする。電子添文（K 製剤はセララの高血圧とミネブロで禁忌。MR 拮抗薬どうしはセララ・ミネブロ・アルダクトンA で禁忌）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>系統ごとのカード</h3>
+        <div class="cd__grid" id="cdCls"><article class="cd"><header><p class="cd__nm">Ca拮抗薬（ジヒドロピリジン系）</p><p class="cd__en">Dihydropyridine CCB</p><span class="cd__tag">G1a</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>脳卒中の後・左室肥大・狭心症</li><li>検査の結果がまだ出ていないときの1剤目</li><li>高齢者</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>短時間作用型ニフェジピンのカプセル</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>下腿浮腫・動悸・頭痛・ほてり</li><li>歯肉肥厚・便秘</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>浮腫・歯肉肥厚</li></ul></div></article><article class="cd"><header><p class="cd__nm">Ca拮抗薬（非ジヒドロピリジン系）</p><p class="cd__en">Diltiazem</p></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>冠攣縮性狭心症</li><li>心房細動の脈を抑える（心機能が保たれていれば）</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>HFrEF・うっ血性心不全</li><li>Ⅱ度以上の房室ブロック・洞不全症候群</li><li>妊娠（電子添文で禁忌）</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>徐脈・房室ブロック</li><li>β遮断薬・ジギタリスとの併用で徐脈（注意）</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>脈拍・心電図</li></ul></div></article><article class="cd"><header><p class="cd__nm">ACE阻害薬</p><p class="cd__en">ACE inhibitor</p><span class="cd__tag">G1a</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>HFrEF・心筋梗塞の後</li><li>蛋白尿のある CKD</li><li>脳卒中の後・左室肥大</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>妊娠</li><li>血管浮腫の既往</li><li>ARB・ARNI との併用（ARNI は36時間あける）</li><li>両側の腎動脈狭窄</li><li>特定の吸着器を使うアフェレーシス・AN69 膜の透析</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>空咳（東アジア人に多い）</li><li>高K・血管浮腫</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>2〜4週以内に eGFR と K</li></ul></div></article><article class="cd"><header><p class="cd__nm">ARB</p><p class="cd__en">Angiotensin receptor blocker</p><span class="cd__tag">G1a</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>蛋白尿のある CKD</li><li>HFrEF（ACE阻害薬が合わないとき）</li><li>脳卒中の後・左室肥大</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>妊娠</li><li>ACE阻害薬との併用</li><li>両側の腎動脈狭窄</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>高K・腎機能の低下</li><li>空咳は少ない</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>2〜4週以内に eGFR と K</li></ul></div></article><article class="cd"><header><p class="cd__nm">ARNI（サクビトリルバルサルタン）</p><p class="cd__en">ARNI</p><span class="cd__tag">G2</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>HFrEF（ACE阻害薬・ARB から切り替える）</li><li>2剤目・3剤目</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>1剤目（原則として）</li><li>妊娠・血管浮腫の既往</li><li>ACE阻害薬の中止から36時間以内</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>症候性低血圧・高K</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>K と腎機能</li></ul></div></article><article class="cd"><header><p class="cd__nm">サイアザイド系（少量）</p><p class="cd__en">Thiazide / thiazide-like</p><span class="cd__tag">G1b</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>体液貯留・食塩の摂りすぎ</li><li>脳卒中の後</li><li>3剤目の基本（STEP 3）</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>Na・K が明らかに低い</li><li>無尿</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>低Na・低K・低Mg</li><li>尿酸と血糖の上昇・光線過敏</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>Na・K（測らないと見逃す）</li><li>尿酸・血糖</li></ul></div></article><article class="cd"><header><p class="cd__nm">ループ利尿薬</p><p class="cd__en">Loop diuretic</p></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>eGFR 30 未満の降圧（サイアザイドの代わり）</li><li>うっ血</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>1剤目（CKD でも）</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>低K・低Na・脱水</li><li>難聴（フロセミド）</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>電解質・腎機能</li></ul></div></article><article class="cd"><header><p class="cd__nm">MR拮抗薬</p><p class="cd__en">Mineralocorticoid receptor antagonist</p><span class="cd__tag">G2</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>治療抵抗性の4剤目</li><li>HFrEF</li><li>原発性アルドステロン症</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>開始時 K 5.0 超（セララ・ミネブロ）</li><li>eGFR 30 未満で降圧のために足す</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>高K</li><li>女性化乳房（スピロノラクトン）</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>K：薬ごとに時期が違う（早見表）</li></ul></div></article><article class="cd"><header><p class="cd__nm">β遮断薬</p><p class="cd__en">Beta-blocker</p><span class="cd__tag">G1b</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>HFrEF・心筋梗塞の後</li><li>狭心症・頻脈性心房細動</li><li>大動脈解離・胸部大動脈瘤</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>喘息（非選択性・αβ）</li><li>高度の徐脈・Ⅱ度以上の房室ブロック</li><li>α遮断なしの褐色細胞腫</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>徐脈・倦怠感</li><li>糖・脂質代謝の悪化（従来型）</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>脈拍・心不全の徴候</li></ul></div></article><article class="cd"><header><p class="cd__nm">α遮断薬</p><p class="cd__en">Alpha-1 blocker</p><span class="cd__tag">G3</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>治療抵抗性の追加</li><li>褐色細胞腫による高血圧（効能）</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>1剤目</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>初回投与の起立性低血圧・失神</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>立位か坐位の血圧</li></ul></div></article><article class="cd"><header><p class="cd__nm">中枢性・血管拡張薬</p><p class="cd__en">Central / vasodilator</p><span class="cd__tag">G3</span></header><div class="cd__row cd__row--good"><p class="cd__lab">◎ 選ぶ場面</p><ul><li>妊娠（メチルドパ・ヒドララジン）</li><li>治療抵抗性の追加</li></ul></div><div class="cd__row cd__row--avoid"><p class="cd__lab">× 避ける</p><ul><li>虚血性心疾患・大動脈解離（ヒドララジン）</li><li>メチルドパ・クロニジンの急な中止</li></ul></div><div class="cd__row cd__row--ae"><p class="cd__lab">主な副作用</p><ul><li>眠気・口渇・起立性低血圧</li><li>頻脈・SLE 様症状（ヒドララジン）</li></ul></div><div class="cd__row cd__row--check"><p class="cd__lab">開始後に測る</p><ul><li>起立時の血圧</li></ul></div></article></div>
+      </div>
+      <div class="box">
+        <h3>系統の中の薬：Ca 拮抗薬</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（先発品）</th><th>高血圧の量（1日）</th><th>半減期</th><th>日本の効能・特徴</th></tr></thead>
+          <tbody>
+            <tr><td>アムロジピン（ノルバスク・アムロジン）</td><td>2.5〜5 mg 1回、10 mg まで</td><td>約 35〜38時間</td><td>最も使われる。効き始めがゆるやか。狭心症の効能。妊婦の禁忌がない</td></tr>
+            <tr><td>ニフェジピン徐放（アダラートCR）</td><td>20〜40 mg 1回、40 mg 1日2回まで</td><td>電子添文に数値なし</td><td>狭心症・異型狭心症、腎実質性・腎血管性高血圧の効能。妊婦の禁忌がない。カプセル（短時間作用型）とは別の薬として扱う</td></tr>
+            <tr><td>アゼルニジピン（カルブロック）</td><td>8〜16 mg 1回 朝食後</td><td>19〜23時間（健康成人の反復投与。患者では 6〜9時間）</td><td>アゾール系などの強い CYP3A4 阻害薬とは併用禁忌（イトラコナゾールで AUC 2.8倍）。脈を増やしにくい。妊婦は禁忌</td></tr>
+            <tr><td>シルニジピン（アテレック）</td><td>5〜10 mg 1回 朝食後、20 mg まで</td><td>5〜8時間</td><td>N 型 Ca チャネルへの作用はラットの実験。蛋白尿の減少は代替指標だけ。妊婦は禁忌</td></tr>
+            <tr><td>ベニジピン（コニール）</td><td>2〜4 mg 1回 朝食後、8 mg まで</td><td>1.0〜1.7時間</td><td>作用は血中濃度とほとんど関係なく続く（電子添文。根拠は摘出血管の実験）。狭心症の効能。妊婦は禁忌</td></tr>
+            <tr><td>ジルチアゼム徐放（ヘルベッサーR）</td><td>100〜200 mg 1回</td><td>約7時間</td><td>非ジヒドロピリジン系。主要降圧薬に入れない。重篤なうっ血性心不全・Ⅱ度以上の房室ブロック・洞不全症候群・妊婦で禁忌</td></tr>
+            <tr><td>ベラパミル（ワソラン）</td><td>高血圧の効能なし</td><td>—</td><td>頻脈性不整脈と狭心症の薬</td></tr>
+          </tbody></table></div>
+        <p class="lede">ジヒドロピリジン系の電子添文に、腎機能で量を変える記載はない。</p>
+      </div>
+      <div class="box">
+        <h3>系統の中の薬：ARB・ACE 阻害薬・ARNI・レニン阻害薬</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（先発品）</th><th>高血圧の量（1日1回）</th><th>半減期</th><th>日本の効能・特徴</th></tr></thead>
+          <tbody>
+            <tr><td>オルメサルタン（オルメテック）</td><td>10〜20 mg、40 mg まで</td><td>6〜11時間</td><td>降圧が強い部類</td></tr>
+            <tr><td>テルミサルタン（ミカルディス）</td><td>40 mg、80 mg まで（20 mg から始めて増やす。肝障害は 40 mg まで）</td><td>20〜24時間</td><td>胆汁に排泄。重い肝障害で禁忌（JSH2025）</td></tr>
+            <tr><td>アジルサルタン（アジルバ）</td><td>20 mg、40 mg まで（20 mg より低い量からも考慮）</td><td>約 13時間</td><td>降圧が強い部類</td></tr>
+            <tr><td>カンデサルタン（ブロプレス）</td><td>4〜8 mg、12 mg まで（腎障害は 2 mg から 8 mg まで）</td><td>9.5〜11時間</td><td>慢性心不全の効能（ACE 阻害薬が適さないとき）</td></tr>
+            <tr><td>ロサルタン（ニューロタン）</td><td>25〜50 mg、100 mg まで</td><td>約2時間（活性体 約4時間）</td><td>蛋白尿のある2型糖尿病の腎症の効能。尿酸を下げる（JSH2025）</td></tr>
+            <tr><td>イルベサルタン（イルベタン・アバプロ）</td><td>50〜100 mg、200 mg まで</td><td>10〜15時間</td><td>尿酸を下げる（JSH2025）</td></tr>
+            <tr><td>バルサルタン（ディオバン）</td><td>40〜80 mg、160 mg まで</td><td>4〜6時間</td><td>日本では心不全の効能がない</td></tr>
+            <tr><td>エナラプリル（レニベース）</td><td>5〜10 mg</td><td>約 14時間（活性体）</td><td>慢性心不全の効能。CCr 30 以下で減らす</td></tr>
+            <tr><td>イミダプリル（タナトリル）</td><td>5〜10 mg</td><td>約8時間（活性体）</td><td>1型糖尿病の腎症の効能（2.5・5 mg 錠）。CCr 30 以下は半量</td></tr>
+            <tr><td>ペリンドプリル（コバシル）</td><td>2〜4 mg、8 mg まで</td><td>57時間（活性体、4 mg）</td><td>トラフ/ピーク比 約 100%（外国人。電子添文が引く比較試験1本）</td></tr>
+            <tr><td>リシノプリル（ロンゲス）</td><td>10〜20 mg</td><td>34〜39時間</td><td>そのまま活性体。慢性心不全の効能。CCr 30 以下は半量</td></tr>
+            <tr><td>サクビトリルバルサルタン（エンレスト）</td><td>200 mg、400 mg まで（100 mg からも）</td><td>sacubitrilat 12〜13時間、バルサルタン 13〜19時間</td><td>原則として1剤目にしない。ACE 阻害薬から 36時間あける。慢性心不全の効能</td></tr>
+            <tr><td>アリスキレン（ラジレス）</td><td>150 mg、300 mg まで</td><td>33〜37時間</td><td>JSH2025 に記載がない</td></tr>
+          </tbody></table></div>
+        <p class="lede">ACE 阻害薬の日本の最大量は欧米より低い（JSH2025）。空咳は東アジア人に多い。ARB は咳が少なく、続けやすい。</p>
+      </div>
+      <div class="box">
+        <h3>系統の中の薬：利尿薬・MR 拮抗薬</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（先発品）</th><th>高血圧の量（1日）</th><th>半減期・持続</th><th>日本の効能・特徴</th></tr></thead>
+          <tbody>
+            <tr><td>トリクロルメチアジド（フルイトラン）</td><td>少量は 0.5〜1 mg（JSH2025）。電子添文は 2〜8 mg</td><td>利尿は 6〜7時間続く</td><td>日本で最も身近なサイアザイド系</td></tr>
+            <tr><td>ヒドロクロロチアジド（単剤の先発品なし）</td><td>少量は 6.25〜12.5 mg（JSH2025）</td><td>約 13時間（外国人）</td><td>単剤は後発品だけで、配合剤に多い。基底細胞癌・有棘細胞癌が増えたという海外の疫学研究（電子添文）</td></tr>
+            <tr><td>インダパミド（ナトリックス）</td><td>少量は 0.5〜1 mg（JSH2025）。電子添文は 2 mg 朝</td><td>19.8時間</td><td>サイアザイド類似薬。効能は本態性高血圧だけ</td></tr>
+            <tr><td>フロセミド（ラシックス）</td><td>40〜80 mg 1回</td><td>利尿は約6時間続く</td><td>高血圧の効能があるループ利尿薬はこれだけ</td></tr>
+            <tr><td>スピロノラクトン（アルダクトンA）</td><td>50〜100 mg を分けて（治療抵抗性には 25〜50 mg、JSH2025）</td><td>11.6時間</td><td>女性化乳房。K を測る時期の指定はない</td></tr>
+            <tr><td>エプレレノン（セララ）</td><td>50 mg 1回、100 mg まで</td><td>5.0時間</td><td>高血圧では、アルブミン尿のある糖尿病・CCr 50 未満・K 製剤の併用で禁忌</td></tr>
+            <tr><td>エサキセレノン（ミネブロ）</td><td>2.5 mg 1回、5 mg まで</td><td>18.6時間</td><td>eGFR 30 未満で禁忌。アルブミン尿のある糖尿病と中等度の腎障害は 1.25 mg から</td></tr>
+            <tr><td>フィネレノン（ケレンディア）</td><td>降圧薬の効能なし</td><td>2〜3時間</td><td>効能は2型糖尿病の CKD と、HFmrEF・HFpEF の慢性心不全</td></tr>
+          </tbody></table></div>
+        <p class="lede">クロルタリドンは日本で販売されていない。</p>
+      </div>
+      <div class="box">
+        <h3>系統の中の薬：β遮断薬・α遮断薬・中枢性・血管拡張薬</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（先発品）</th><th>高血圧の量（1日）</th><th>半減期</th><th>日本の効能・特徴</th></tr></thead>
+          <tbody>
+            <tr><td>ビソプロロール（メインテート）</td><td>5 mg 1回</td><td>8.6時間</td><td>β1 選択性。喘息は禁忌でなく慎重投与。心不全は 0.625 mg から。妊婦は有益性投与</td></tr>
+            <tr><td>ビソプロロール貼付（ビソノテープ）</td><td>8 mg 1日1回貼る（4 mg から）</td><td>15.8時間</td><td>頻脈性心房細動の効能</td></tr>
+            <tr><td>カルベジロール（アーチスト）</td><td>10〜20 mg 1回</td><td>4〜8時間</td><td>αβ遮断。喘息で禁忌。心不全は 1.25 mg 1日2回から</td></tr>
+            <tr><td>アテノロール（テノーミン）</td><td>50 mg 1回、100 mg まで</td><td>10.8時間</td><td>腎から排泄（CCr 35 以下で間隔をのばす）。JSH2025 は従来型として臓器保護で劣るとする</td></tr>
+            <tr><td>ラベタロール（トランデート）</td><td>150 mg を3回に分けて、450 mg まで</td><td>17時間</td><td>αβ遮断。妊娠中に使える。喘息で禁忌</td></tr>
+            <tr><td>ドキサゾシン（カルデナリン）</td><td>0.5 mg から始め 1〜4 mg、8 mg まで</td><td>10〜16時間</td><td>飲み始めの起立性低血圧と失神。立位か座位で血圧を測る</td></tr>
+            <tr><td>メチルドパ（アルドメット）</td><td>250〜750 mg から、維持 250〜2,000 mg</td><td>約2時間</td><td>妊娠中に使える。活動性の肝疾患で禁忌。急にやめない（JSH2025）</td></tr>
+            <tr><td>クロニジン（カタプレス）</td><td>0.075〜0.15 mg 1日3回</td><td>約 10時間</td><td>急にやめると血圧が跳ね上がる</td></tr>
+            <tr><td>ヒドララジン（アプレゾリン）</td><td>30〜40 mg を3〜4回に分けて始め、30〜200 mg</td><td>2〜4時間と6〜8時間</td><td>妊娠高血圧症候群の効能。頻脈・SLE 様症状。虚血性心疾患・解離性大動脈瘤・頭蓋内出血の急性期などで禁忌</td></tr>
+          </tbody></table></div>
+        <p class="lede">JSH2025 は、β遮断薬ではβ1 選択性のビソプロロールとαβ遮断薬のカルベジロールを名指ししている。妊婦への書き方は製品ごとに違い、メトプロロールやセリプロロールは今も禁忌になっている。</p>
+      </div>
+      <div class="box">
+        <h3>降圧以外をうたう効果の根拠</h3>
+        <figure class="ld" id="ldBeyond"><p class="ld__leg"><span><b class="ld__k ld__k--a">A</b>ハードアウトカムの RCT</span><span><b class="ld__k ld__k--b">B</b>RCT だが代替指標だけ</span><span><b class="ld__k ld__k--c">C</b>観察研究・事後解析</span><span><b class="ld__k ld__k--d">D</b>基礎研究・添文の記載</span><span><b class="ld__k ld__k--n">N</b>ハードアウトカムの RCT で差なし</span><span><b class="ld__k ld__k--x">X</b>根拠の論文が撤回</span></p><ul class="ld__list"><li class="ld__row ld__row--a"><p class="ld__cl"><b>腎不全への進行を遅らせる（蛋白尿のある腎症）</b><span>ロサルタン・イルベサルタン</span></p><p class="ld__m" aria-label="段階 A：ハードアウトカムの RCT"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>A　ハードアウトカムの RCT</em></p><p class="ld__nt">RENAAL・IDNT などで末期腎不全や Cr の倍化が減った。降圧とは別の効果かどうかは、メタ解析で意見が分かれる</p></li><li class="ld__row ld__row--a"><p class="ld__cl"><b>2型糖尿病の CKD で腎と心臓を守る</b><span>フィネレノン（ケレンディア）</span></p><p class="ld__m" aria-label="段階 A：ハードアウトカムの RCT"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>A　ハードアウトカムの RCT</em></p><p class="ld__nt">FIDELIO-DKD・FIGARO-DKD で複合イベントが減った。日本では降圧薬の効能がない</p></li><li class="ld__row ld__row--a"><p class="ld__cl"><b>HFrEF の死亡を減らす</b><span>β遮断薬・MR拮抗薬・ARNI</span></p><p class="ld__m" aria-label="段階 A：ハードアウトカムの RCT"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>A　ハードアウトカムの RCT</em></p><p class="ld__nt">心不全の薬としての効果で、降圧の効果とは別に考える（β遮断薬は JCS/JHFS 2025、ARNI は PARADIGM-HF、MR 拮抗薬は RALES・EMPHASIS-HF）</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>心筋梗塞のあと、収縮が保たれた人の予後</b><span>β遮断薬</span></p><p class="ld__m" aria-label="段階 N：ハードアウトカムの RCT で差なし"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　ハードアウトカムの RCT で差なし</em></p><p class="ld__nt">LVEF 50% 以上では個別データのメタ解析で差がなかった（HR 0.97）</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>心房細動を予防する</b><span>ARB</span></p><p class="ld__m" aria-label="段階 N：ハードアウトカムの RCT で差なし"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　ハードアウトカムの RCT で差なし</em></p><p class="ld__nt">GISSI-AF・ACTIVE I で予防できず、J-RHYTHM II でもアムロジピンより減らさなかった</p></li><li class="ld__row ld__row--b"><p class="ld__cl"><b>糖の代謝を良くする（PPARγ）</b><span>テルミサルタン</span></p><p class="ld__m" aria-label="段階 B：RCT だが代替指標だけ"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><em>B　RCT だが代替指標だけ</em></p><p class="ld__nt">PPARγ はラットと細胞の実験、インスリン抵抗性の改善は代替指標（33 RCT のメタ解析）。ONTARGET・TRANSCEND で心血管イベントを減らす優越は示されなかった</p></li><li class="ld__row ld__row--b"><p class="ld__cl"><b>蛋白尿を減らす（N型 Ca チャネル）</b><span>シルニジピン</span></p><p class="ld__m" aria-label="段階 B：RCT だが代替指標だけ"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><em>B　RCT だが代替指標だけ</em></p><p class="ld__nt">CARTER で蛋白尿が減った。腎不全や心血管イベントの RCT はない</p></li><li class="ld__row ld__row--b"><p class="ld__cl"><b>脈を増やさない</b><span>アゼルニジピン</span></p><p class="ld__m" aria-label="段階 B：RCT だが代替指標だけ"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><em>B　RCT だが代替指標だけ</em></p><p class="ld__nt">アムロジピンより心拍数が約 3.6 拍/分低かった（メタ解析）。イベントの RCT はない</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>尿酸を下げ、痛風を減らす</b><span>ロサルタン</span></p><p class="ld__m" aria-label="段階 C：観察研究・事後解析"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　観察研究・事後解析</em></p><p class="ld__nt">尿酸を下げる仕組み（URAT1）は基礎研究。痛風が減ったのは観察研究だけ</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>肺炎を防ぐ</b><span>ACE阻害薬</span></p><p class="ld__m" aria-label="段階 C：観察研究・事後解析"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　観察研究・事後解析</em></p><p class="ld__nt">対照と比べた19研究の統合で OR 0.66。RCT の部分も、肺炎を主要評価項目にした試験ではない</p></li><li class="ld__row ld__row--x"><p class="ld__cl"><b>降圧と別に臓器を守る</b><span>バルサルタン（JIKEI・KYOTO HEART など）</span></p><p class="ld__m" aria-label="段階 X：根拠の論文が撤回"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><em>X　根拠の論文が撤回</em></p><p class="ld__nt">日本の5つの試験の論文が撤回された。日本高血圧学会は 2013年に、JSH2009 の該当する一文を削除した</p></li></ul><figcaption>段階は、その効果を示した一番強い根拠で決めた。A でも、降圧の差で説明できる部分がある。製薬会社の資料だけにある効果は載せていない。試験の数字と出典は根拠台帳にある。</figcaption></figure>
+      </div>
+      <div class="box">
+        <h3>開始後に測るもの</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>測るもの</th><th>いつ</th><th>どうする</th></tr></thead>
+          <tbody>
+            <tr><td>ARB・ACE 阻害薬</td><td>eGFR・K</td><td>開始後2〜4週以内、その後も続ける</td><td>eGFR が 30% 以上下がるか K 5.5 以上で中止し、専門医に相談（JSH2025）。腎障害がある人は、Cr の上昇が 30%（または 1.0 mg/dL）以内で K 5.5 未満なら続ける（表9-4）</td></tr>
+            <tr><td>MR 拮抗薬</td><td>K・腎機能</td><td>開始前、2週以内、できれば4週後（JSH2025 表9-4）。薬ごとの時期は下の表</td><td>K 5.0〜5.5 未満で減らす、5.5〜6.0 未満で減らすか中止を考える、6.0 以上ですぐ中止（JSH2025 表9-4）</td></tr>
+            <tr><td>サイアザイド系・ループ利尿薬</td><td>Na・K・Mg・尿酸・血糖</td><td>決まった時期はない（電子添文は「定期的に」）</td><td>低 K には RAS 阻害薬・MR 拮抗薬の併用や K 製剤（JSH2025）</td></tr>
+            <tr><td>α遮断薬</td><td>立位か座位の血圧</td><td>飲み始めと増やしたとき</td><td>0.5 mg から始める（カルデナリン）</td></tr>
+            <tr><td>75歳以上（どの薬も）</td><td>立ったときの血圧</td><td>—</td><td>寝た姿勢から立って1分後に、収縮期 20 以上と拡張期 10 以上の低下があれば起立性低血圧を疑う（JSH2025 英語版の簡便な目安。診断には起立試験）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>MR 拮抗薬の K の測り方（電子添文）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>アルダクトンA</th><th>セララ</th><th>ミネブロ</th><th>ケレンディア</th></tr></thead>
+          <tbody>
+            <tr><td>高血圧の効能</td><td>あり</td><td>あり</td><td>あり</td><td>なし</td></tr>
+            <tr><td>始めない K</td><td>高 K 血症</td><td>5.0 超</td><td>5.0 超</td><td>5.5 超（CKD は原則 4.8 以下、心不全は原則 5.0 以下で始める）</td></tr>
+            <tr><td>腎機能で禁忌</td><td>無尿・急性腎不全</td><td>CCr 30 未満（高血圧は 50 未満も）</td><td>eGFR 30 未満</td><td>心不全で開始時 eGFR 25 未満</td></tr>
+            <tr><td>K を測る時期</td><td>定期的に（時期の指定なし）</td><td>開始前・1週以内・1か月後</td><td>開始前・2週以内・約1か月後</td><td>開始・増量から4週後</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>救急外来の薬（JSH2025 表16-3）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>量</th><th>効き始め・続く時間</th><th>向く病態・注意（JSH2025）</th><th>日本の電子添文の注意</th></tr></thead>
+          <tbody>
+            <tr><td>ニカルジピン（ペルジピン注）</td><td>0.5〜6 μg/kg/分</td><td>5〜10分・60分</td><td>多くの緊急症。頭蓋内圧亢進・急性冠症候群では注意</td><td>脳出血の急性期は禁忌でなく警告</td></tr>
+            <tr><td>ジルチアゼム（ヘルベッサー注）</td><td>5〜15 μg/kg/分</td><td>5分以内・30分</td><td>HFrEF を除く多くの緊急症</td><td>重篤なうっ血性心不全・Ⅱ度以上の房室ブロック・重篤な低血圧・妊婦で禁忌</td></tr>
+            <tr><td>ニトログリセリン（ミリスロール）</td><td>5〜100 μg/分</td><td>2〜5分・5〜10分</td><td>急性冠症候群</td><td>高血圧性緊急症の効能はない（手術時の異常高血圧の効能はある）。PDE5 阻害薬・リオシグアトを飲んでいる人で禁忌</td></tr>
+            <tr><td>ニトロプルシド</td><td>0.25〜2 μg/kg/分</td><td>すぐ・1〜2分</td><td>多くの緊急症。頭蓋内圧亢進・腎機能障害では注意</td><td>—</td></tr>
+            <tr><td>ヒドララジン（アプレゾリン注）</td><td>10〜20 mg 静注</td><td>10〜20分・3〜6時間</td><td>子癇（第一選択ではない）</td><td>虚血性心疾患・解離性大動脈瘤・頭蓋内出血の急性期で禁忌。添文の量は1回 20 mg</td></tr>
+            <tr><td>フェントラミン</td><td>1〜10 mg 静注</td><td>1〜2分・3〜10分</td><td>褐色細胞腫・カテコラミンの過剰</td><td>—</td></tr>
+            <tr><td>ニフェジピンのカプセル</td><td>使わない</td><td>—</td><td>内容物を使うと下がりすぎる</td><td>かみ砕いて口に含むか飲み込ませる使い方は「用いないこと」</td></tr>
+          </tbody></table></div>
+        <p class="lede">効き始めと続く時間、向く病態は JSH2025 の表の値で、電子添文にはヒトの効き始めの数字がない。肺水腫・心不全・体液貯留があれば、フロセミドかカルペリチドを併用する（同じ表の注）。下げ方と目標は NE-11 にある。</p>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>降圧薬の効果は、薬の種類より、どれだけ血圧を下げたかでほぼ決まる（JSH2025）。収縮期を 5 mmHg 下げるごとに主要心血管イベントは約1割減り（BPLTTC 2021）、系統どうしを比べたメタ解析では総イベントに差がなかった（BPLTTC 2003）。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>合併症で1剤目を決め、届かなければ違う系統を足す</b><span>共通の入口のあと、左は日本（JSH2025 図8-1、MR 拮抗薬は Q10）、右は米国（AHA 2025）の、薬を足していく順番を図にしたもの。箱には要点だけを書いた。合併症ごとの薬は早見表、推奨の強さと欧州は「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">降圧薬を始める・見直す</span><span class="fc__sub">診断と降圧目標は NE-11</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>強い適応の合併症がある？</span><small>心不全・蛋白尿のある CKD・狭心症など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">その病気の薬から選ぶ</span><span class="fc__sub">早見表の ◎ を見る</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">第一選択の系統から選ぶ</span><span class="fc__sub">日本は主要降圧薬の5系統。高齢者は Ca 拮抗薬から</span></div><div class="fc__fork"><span>足していく順番<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JSH2025）</p><div class="fc__box"><span class="fc__t">STEP 1：1剤で始める</span><span class="fc__sub">75歳以上・eGFR 30 未満は半量から</span></div><div class="fc__arrow"><span>届かなければ</span></div><div class="fc__box"><span class="fc__t">STEP 2：違う系統を足す</span><span class="fc__sub">RAS 阻害薬＋Ca 拮抗薬を最も勧める</span></div><div class="fc__arrow"><span>届かなければ</span></div><div class="fc__box"><span class="fc__t">STEP 3：3剤</span><span class="fc__sub">原則サイアザイド系を含める</span></div><div class="fc__arrow"><span>届かなければ</span></div><div class="fc__box"><span class="fc__t">服薬を確かめる</span><span class="fc__sub">サイアザイドの追加・専門医への紹介を考える</span></div><div class="fc__arrow"><span>治療抵抗性なら</span></div><div class="fc__box fc__box--x"><span class="fc__t">MR 拮抗薬を足す（Q10）</span><span class="fc__sub">eGFR 30 未満では足さない</span></div><p class="fc__foot">160/100 以上か、高リスクで 140/90 以上なら、STEP 2 の2剤から始めることを考慮してよい。STEP 2 から 3 では、サイアザイド系のほかは各薬を常用量まで増やす。3剤目は eGFR 30 未満ならループ利尿薬にする。配合剤は保険で最初の薬にできない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（AHA 2025）</p><div class="fc__box"><span class="fc__t">140/90 以上は2剤で始める</span><span class="fc__sub">違う系統を、できれば配合剤で</span></div><div class="fc__arrow"><span>届かなければ</span></div><div class="fc__box"><span class="fc__t">3剤</span><span class="fc__sub">ACEi か ARB＋CCB＋サイアザイド類似</span></div><div class="fc__arrow"><span>届かなければ</span></div><div class="fc__box fc__box--x"><span class="fc__t">MR 拮抗薬を足す</span><span class="fc__sub">eGFR 45 以上なら（1・B-R）</span></div><p class="fc__foot">第一選択はサイアザイド系・長時間作用型のジヒドロピリジン系 Ca 拮抗薬・ACE 阻害薬か ARB（1・A）。2剤で始めるのは 1・B-R、130〜139/80〜89 は1剤から始めてよい（2a・C-EO）。薬を始めるか強めたら、目標まで月1回みる（1・B-R）。ESC 2024 は確定した高血圧の大半で低用量の2剤配合剤から始め（I・B）、4剤目のスピロノラクトンは IIa・B。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>主要降圧薬は、単剤でイベントを減らした系統</b>：JSH2025 の主要降圧薬（G1）は、長時間作用型の Ca 拮抗薬・ARB・ACE 阻害薬・少量のサイアザイド系・β遮断薬。ARNI と MR 拮抗薬（G2）は、高血圧で脳心血管イベントを減らした根拠がなく、2剤目・3剤目に使う。α遮断薬・中枢性・ヒドララジン（G3）は治療抵抗性と特別な状態に使う。</li>
+          <li><b>1剤目の系統で、主なイベントは変わらなかった</b>：ALLHAT では、クロルタリドンと比べてアムロジピンもリシノプリルも主要評価項目に差がなかった。ただし心不全はアムロジピン（RR 1.38）とリシノプリル（RR 1.19）で多く、ドキサゾシンの群は心不全が倍に増えて早く中止された。</li>
+          <li><b>2剤目の組み方で差が出た試験がある</b>：ACCOMPLISH では、ACE 阻害薬に Ca 拮抗薬を組んだ群が、ヒドロクロロチアジドを組んだ群より心血管イベントが少なかった（HR 0.80、血圧の差は 1 mmHg ほど）。比べたのは作用の短いヒドロクロロチアジドで、クロルタリドンやインダパミドではない。JSH2025 は、60試験のメタ解析で腎保護と心血管死の減少に優れたことを理由に、RAS 阻害薬と Ca 拮抗薬を最も勧める。</li>
+          <li><b>RAS 阻害薬は2剤を重ねない</b>：ONTARGET では ACE 阻害薬と ARB の併用でイベントは減らず、腎機能障害が増えた。アリスキレンを足した ALTITUDE も益がなく、高 K が増えた。</li>
+          <li><b>合併症では、心臓や腎臓の薬として選ぶ</b>：HFrEF の4本柱（RAS 阻害薬から ARNI、β遮断薬、MR 拮抗薬、SGLT2 阻害薬）、蛋白尿のある CKD の RAS 阻害薬（糖尿病のない CKD で【1, A】）、冠攣縮性狭心症の Ca 拮抗薬、頻脈性心房細動のβ遮断薬は、降圧とは別の理由で選ぶ。</li>
+          <li><b>β遮断薬は、合併症があるときの薬として使う</b>：降圧の1剤目として比べると、Ca 拮抗薬より脳卒中が多かった（Cochrane、RR 1.24）。比べた試験の多くはアテノロールだった。AHA は第一選択に入れず、強い適応のある人の薬とする。ESC は、狭心症・心筋梗塞後・HFrEF・脈を抑える必要があれば、ほかの系統に組み合わせることを勧める（I・A）。ただし、収縮が保たれた心筋梗塞後では、2026年の個別データのメタ解析で差がなかった（根拠のはしご）。</li>
+          <li><b>日本では、用量と保険の条件が海外と違う</b>：ACE 阻害薬の最大量は欧米より低く、配合剤は最初の薬にできない。クロルタリドンは販売されておらず、ベラパミルに高血圧の効能はない。フィネレノンも降圧薬としての効能はない。</li>
+          <li><b>飲む時刻は一律に決めない</b>：朝と夜で心血管イベントに差がなかった RCT が2つある（TIME、BedMed）。JSH2025 は就寝前を一律には勧めず、朝や夜間の高血圧に合わせた調整は本人と相談して決めてよいとする。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>日本高血圧学会 JSH2025（2025年8月。値は公式英語版 2026年）。合併症は日本腎臓学会のステートメント 2026、JCS/JHFS 心不全 GL2025、日本糖尿病学会 GL2024。用量と効能は電子添文</td><td>2025 AHA/ACC など13学会の高血圧 GL（初回オンライン版）。2024 ESC 高血圧 GL。KDIGO 2021（CKD の血圧）・2022（糖尿病と CKD）</td></tr>
+            <tr><td>1剤目</td><td>主要降圧薬の5系統（Ca 拮抗薬・ARB・ACE 阻害薬・少量のサイアザイド系・β遮断薬）。よく使う Ca 拮抗薬と RAS 阻害薬を G1a とする</td><td><b>AHA</b>：サイアザイド系・長時間作用型のジヒドロピリジン系 Ca 拮抗薬・ACE 阻害薬か ARB（1・A）。β遮断薬は強い適応のある人に<br><b>ESC</b>：ACE 阻害薬・ARB・ジヒドロピリジン系 Ca 拮抗薬・利尿薬（I・A）。β遮断薬は強い適応があれば組み合わせる（I・A）</td></tr>
+            <tr><td>2剤から始める人</td><td>160/100 以上か、高リスクで 140/90 以上なら考慮してよい。配合剤は保険で最初の薬にできない</td><td><b>AHA</b>：140/90 以上は2剤、できれば配合剤で（1・B-R）。130〜139/80〜89 は1剤から始めてよい（2a・C-EO）<br><b>ESC</b>：確定した高血圧の大半で低用量の2剤配合剤（I・B）。85歳以上・中等度以上のフレイル・症状のある起立性低血圧は1剤から</td></tr>
+            <tr><td>4剤目</td><td>3剤で届かなければ、まず服薬を確かめ、専門医への紹介を考える（図8-1）。治療抵抗性なら MR 拮抗薬（Q10）。eGFR 30 未満では足さない</td><td><b>AHA</b>：ACE 阻害薬か ARB・Ca 拮抗薬・サイアザイド類似薬で届かず、eGFR 45 以上なら MR 拮抗薬（1・B-R）<br><b>ESC</b>：スピロノラクトンを考慮（IIa・B）。eGFR 30 以上かつ K 4.5 以下の人に限る</td></tr>
+            <tr><td>アルブミン尿のある CKD</td><td>糖尿病のない CKD で蛋白尿があれば RAS 阻害薬【1, A】、なければ RAS 阻害薬・Ca 拮抗薬・サイアザイド系のどれか【2, C】（JSH2025）。糖尿病でアルブミン尿があれば、JSH2025 は RAS 阻害薬を考慮とし、日本糖尿病学会 GL2024 は推奨する（グレード A）。フィネレノンは降圧薬の効能がない</td><td><b>AHA</b>：eGFR 60 未満かつアルブミン尿 30 mg/g 以上で ACE 阻害薬か ARB（1・B-R）。糖尿病では「または」で（1・A）<br><b>ESC</b>：ACE 阻害薬か ARB を考慮（IIa・B）<br><b>KDIGO 2022</b>：糖尿病は耐えられる最大量まで（1B）、残ればフィネレノンを提案（2A）</td></tr>
+            <tr><td>開始後の検査</td><td>RAS 阻害薬は2〜4週以内に eGFR と K。eGFR が 30% 以上下がるか K 5.5 以上で中止して相談</td><td><b>AHA</b>：利尿薬・ACE 阻害薬・ARB・MR 拮抗薬を始めるか増やしたら2〜4週で電解質と Cr。eGFR の低下が続けて 30% を超えなければ中止しない（解説文）。目標までは月1回みる（1・B-R）<br><b>ESC</b>：一般の採血の時期は書いていない。受診は1〜3か月ごと（できれば1か月）</td></tr>
+            <tr><td>妊娠</td><td>メチルドパ・ニフェジピン徐放・ラベタロール。アムロジピンとヒドララジンも使える。RAS 阻害薬・ARNI は禁忌</td><td><b>AHA</b>：ラベタロールと徐放性ニフェジピン（1・A）。ACE 阻害薬・ARB・アテノロール・MR 拮抗薬は使わない（3: Harm・C-LD）<br><b>ESC</b>：徐放性ニフェジピンなどの Ca 拮抗薬・ラベタロール・メチルドパ（I・C）。RAS 阻害薬は推奨しない（III・B）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>68歳の女性で、2型糖尿病がある。尿アルブミンは 150 mg/gCr、eGFR は 52、K は 4.8 mEq/L だった。アムロジピン 5 mg を飲んでいて、家庭血圧は 148/88 mmHg 前後で推移している。次にどの薬をどう足し、何を測るか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：アルブミン尿があるので ARB か ACE 阻害薬を足すことを考え（JSH2025）、2〜4週以内に eGFR と K を測る。K が 4.8 と高めなので、少量から始める。フィネレノンは日本で降圧薬の効能がなく、2型糖尿病の CKD の薬として考える。</li>
+          <li><b>米国</b>：AHA 2025 は、糖尿病と高血圧で eGFR 60 未満かアルブミン尿 30 mg/g 以上なら、ACE 阻害薬か ARB を勧める（1・A）。国際的な KDIGO 2022 は、耐えられる最大量まで増やすことを勧め（1B）、それでもアルブミン尿が残り K が正常なら、フィネレノンを提案する（2A）。</li>
+          <li><b>教えるポイント</b>：1剤目の Ca 拮抗薬に、合併症で選ぶ RAS 阻害薬を足す（3ステップの1と2）。足したあとは K と eGFR を測る（3ステップの3）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本高血圧学会 高血圧管理・治療ガイドライン委員会. 高血圧管理・治療ガイドライン2025（JSH2025）. 日本高血圧学会, 2025年8月. 値は公式英語版で確認：Ohya Y, et al. The Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025 (JSH2025). Hypertens Res 2026;49:9–235（正誤表 2026年10月11日を確認、第8章の訂正なし）.</li>
+        <li>日本腎臓学会. CKD 患者の血圧管理に関するステートメント（2026年6月25日）. 日腎会誌 2026;68:253–258.</li>
+        <li>日本糖尿病学会. 糖尿病診療ガイドライン2024. 南江堂, 2024（9章・14章）.</li>
+        <li>日本循環器学会・日本心不全学会. 2025年改訂版 心不全診療ガイドライン（正誤表 2026年11月16日）.</li>
+        <li>日本循環器学会・日本不整脈心電学会. 2020年改訂版 不整脈薬物治療ガイドライン.</li>
+        <li>日本循環器学会・日本産科婦人科学会. 2026年 JCS/JSOG フォーカスアップデート版 心血管疾患患者の妊娠・出産の適応、管理.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文、2026年12月6日取得）：ノルバスク（2026年5月 第8版）、アムロジン（2026年4月 第5版）、アダラートCR（2023年2月 第1版）、カルブロック（2026年8月 第6版）、アテレック（2020年10月 第1版）、コニール（2021年4月 第1版）、ヘルベッサーR（2026年9月 第3版）、ワソラン（2025年2月、エーザイ版 第2版・ヴィアトリス版 第4版）、オルメテックOD（2025年9月 第5版）、ミカルディス（2025年9月 第3版）、アジルバ（2025年9月 第6版）、ブロプレス（2025年9月 第5版）、ニューロタン（2025年9月 第5版）、イルベタン（2025年9月 第4版）、アバプロ（2026年4月 第7版）、ディオバン（2025年9月 第3版）、レニベース（2025年9月 第5版）、タナトリル（2025年12月、錠2.5・5 は第4版、錠10 は第3版）、コバシル（2025年9月 第3版）、ロンゲス（2025年9月 第4版）、エンレスト（2026年10月 第10版）、ラジレス（2025年9月 第4版）、フルイトラン（2025年5月 第3版）、ヒドロクロロチアジド錠「トーワ」（2026年5月 第4版）、ナトリックス（2026年4月 第3版）、ラシックス（2026年4月 第3版）、アルダクトンA（2025年3月 第4版）、セララ（2026年10月 第11版）、ミネブロ（2024年12月 第7版）、ケレンディア（2026年3月 第8版）、メインテート（2026年9月 第4版）、ビソノテープ（2025年8月 第3版）、アーチスト（2024年4月 第2版）、テノーミン（2025年11月 第3版）、トランデート（2024年9月 第2版）、カルデナリン（2026年2月 第4版）、アルドメット（2022年9月 第1版）、カタプレス（2024年2月 第1版）、アプレゾリン錠（2025年8月 第4版）、ペルジピン注射液（2026年10月 第3版）、ヘルベッサー注射用（2026年9月 第3版）、ミリスロール注（2023年11月 第2版）、ニフェジピンカプセル「サワイ」（2023年12月 第1版）、アプレゾリン注射用（2024年7月 第2版）。</li>
+        <li>Japanese Society of Hypertension. Japanese Society of Hypertension official comment on valsartan papers. Hypertens Res 2013;36:923. PMID 24048487（JSH2009 の一文の削除）</li>
+        <li>JIKEI HEART の撤回通知. Lancet 2013;382:843. PMID 24012258（原論文 Mochizuki S, et al. Lancet 2007;369:1431–1439）</li>
+        <li>KYOTO HEART の撤回通知. Eur Heart J 2013;34:1023. PMID 23376450（原論文 Sawada T, et al. Eur Heart J 2009;30:2461–2469）</li>
+        <li>Sawano T, et al. JAMA Netw Open 2019;2:e193817. PMID 31099864（バルサルタンの5つの試験がすべて撤回されたことの確認）</li>
+        <li>Fujita T, et al.（CARTER）. Kidney Int 2007;72:1543–1549. PMID 17943080</li>
+        <li>Yamashita T, et al.（J-RHYTHM II）. Europace 2011;13:473–479. PMID 21148662</li>
+        <li>Jones DW, Ferdinand KC, Taler SJ, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Circulation 2025;152:e114–e218. doi:10.1161/CIR.0000000000001356. PMID 40811497（初回オンライン版で確認、頁はその版のもの。2025年11月〜2026年6月の訂正8件は中身を確認できていない）.</li>
+        <li>McEvoy JW, McCarthy CP, Bruno RM, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024;45:3912–4018. doi:10.1093/eurheartj/ehae178. PMID 39210715（補足資料は訂正2件を反映した版）.</li>
+        <li>KDIGO Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int 2021;99(3S):S1–S87. doi:10.1016/j.kint.2020.11.003. PMID 33637192</li>
+        <li>KDIGO Diabetes Work Group. KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease. Kidney Int 2022;102(5S):S1–S127. doi:10.1016/j.kint.2022.06.008. PMID 36272764</li>
+        <li>Blood Pressure Lowering Treatment Trialists' Collaboration. Pharmacological blood pressure lowering for primary and secondary prevention of cardiovascular disease across different levels of blood pressure. Lancet 2021;397:1625–1636. PMID 33933205</li>
+        <li>Turnbull F; Blood Pressure Lowering Treatment Trialists' Collaboration. Effects of different blood-pressure-lowering regimens on major cardiovascular events. Lancet 2003;362:1527–1535. PMID 14615107</li>
+        <li>ALLHAT Officers and Coordinators. Major outcomes in high-risk hypertensive patients randomized to angiotensin-converting enzyme inhibitor or calcium channel blocker vs diuretic. JAMA 2002;288:2981–2997. PMID 12479763</li>
+        <li>ALLHAT Collaborative Research Group. Major cardiovascular events in hypertensive patients randomized to doxazosin vs chlorthalidone. JAMA 2000;283:1967–1975. PMID 10789664</li>
+        <li>Jamerson K, et al. Benazepril plus amlodipine or hydrochlorothiazide for hypertension in high-risk patients (ACCOMPLISH). N Engl J Med 2008;359:2417–2428. PMID 19052124</li>
+        <li>ONTARGET Investigators. Telmisartan, ramipril, or both in patients at high risk for vascular events. N Engl J Med 2008;358:1547–1559. PMID 18378520</li>
+        <li>TRANSCEND Investigators. Effects of the angiotensin-receptor blocker telmisartan on cardiovascular events in high-risk patients intolerant to angiotensin-converting enzyme inhibitors. Lancet 2008;372:1174–1183. PMID 18757085</li>
+        <li>Parving HH, et al. Cardiorenal end points in a trial of aliskiren for type 2 diabetes (ALTITUDE). N Engl J Med 2012;367:2204–2213. PMID 23121378</li>
+        <li>Wiysonge CS, et al. Beta-blockers for hypertension. Cochrane Database Syst Rev 2017;1:CD002003. PMID 28107561</li>
+        <li>Mackenzie IS, et al. Cardiovascular outcomes in adults with hypertension with evening versus morning dosing of usual antihypertensives in the UK (TIME). Lancet 2022;400:1417–1425. PMID 36240838</li>
+        <li>Garrison SR, et al.（BedMed）. JAMA 2025;333:2061–2072. PMID 40354045</li>
+        <li>Brenner BM, et al. Effects of losartan on renal and cardiovascular outcomes in patients with type 2 diabetes and nephropathy (RENAAL). N Engl J Med 2001;345:861–869. PMID 11565518</li>
+        <li>Lewis EJ, et al. Renoprotective effect of the angiotensin-receptor antagonist irbesartan in patients with nephropathy due to type 2 diabetes (IDNT). N Engl J Med 2001;345:851–860. PMID 11565517</li>
+        <li>Casas JP, et al. Effect of inhibitors of the renin-angiotensin system and other antihypertensive drugs on renal outcomes. Lancet 2005;366:2026–2033. PMID 16338452</li>
+        <li>Bakris GL, et al. Effect of finerenone on chronic kidney disease outcomes in type 2 diabetes (FIDELIO-DKD). N Engl J Med 2020;383:2219–2229. PMID 33264825</li>
+        <li>Pitt B, et al. Cardiovascular events with finerenone in kidney disease and type 2 diabetes (FIGARO-DKD). N Engl J Med 2021;385:2252–2263. PMID 34449181</li>
+        <li>McMurray JJ, et al. Angiotensin–neprilysin inhibition versus enalapril in heart failure (PARADIGM-HF). N Engl J Med 2014;371:993–1004. PMID 25176015</li>
+        <li>Pitt B, et al. The effect of spironolactone on morbidity and mortality in patients with severe heart failure (RALES). N Engl J Med 1999;341:709–717. PMID 10471456</li>
+        <li>Zannad F, et al. Eplerenone in patients with systolic heart failure and mild symptoms (EMPHASIS-HF). N Engl J Med 2011;364:11–21. PMID 21073363</li>
+        <li>Kristensen AMD, Rossello X, et al. Beta-blockers after myocardial infarction with normal ejection fraction. N Engl J Med 2026;394:540–550. PMID 41211954</li>
+        <li>GISSI-AF Investigators. Valsartan for prevention of recurrent atrial fibrillation. N Engl J Med 2009;360:1606–1617. PMID 19369667</li>
+        <li>ACTIVE I Investigators. Irbesartan in patients with atrial fibrillation. N Engl J Med 2011;364:928–938. PMID 21388310</li>
+        <li>Pal D, Maji S, et al. Efficacy and safety of azelnidipine as an antihypertensive compared to amlodipine: a systematic review and meta-analysis. High Blood Press Cardiovasc Prev 2023;30:401–410. PMID 37768510</li>
+        <li>Choi HK, et al. Antihypertensive drugs and risk of incident gout among patients with hypertension: population based case-control study. BMJ 2012;344:d8190. PMID 22240117</li>
+        <li>Caldeira D, et al. Risk of pneumonia associated with use of angiotensin converting enzyme inhibitors and angiotensin receptor blockers: systematic review and meta-analysis. BMJ 2012;345:e4260. PMID 22786934</li>
+        <li>Benson SC, Pershadsingh HA, Ho CI, et al. Identification of telmisartan as a unique angiotensin II receptor antagonist with selective PPARgamma-modulating activity. Hypertension 2004;43:993–1002. PMID 15007034</li>
+        <li>Takagi H, Umemoto T. A meta-analysis of randomized trials of telmisartan versus active controls for insulin resistance in hypertensive patients. J Am Soc Hypertens 2014;8:578–592. PMID 25151319</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
