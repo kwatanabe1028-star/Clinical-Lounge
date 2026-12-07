@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腎性貧血</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 目標 Hb の帯の図（NE-27 で追加） */
+    .hbx { margin: 6px 0 4px; }
+    .hbx figcaption b { display: block; font-size: .9375rem; color: var(--lg-ink); margin-bottom: 2px; }
+    .hbx figcaption span { display: block; font-size: .75rem; color: var(--lg-text-sub); line-height: 1.7; margin-bottom: 8px; }
+    .hbx__leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .hbx__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .hbx__sw { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+    .hbx__sw--mk { width: 0; height: 12px; border-left: 2px solid var(--lg-ink); border-radius: 0; }
+    .hbx__grp { margin: 12px 0 2px; font-size: .75rem; font-weight: 700; color: var(--lg-text-sub); border-bottom: 1px solid var(--lg-line-soft); padding-bottom: 2px; }
+    .hbx__lane { display: grid; grid-template-columns: minmax(10em, 28%) 1fr; grid-template-areas: "lbl trk" ". nt"; gap: 2px 12px; align-items: center; padding: 6px 0; }
+    .hbx__lbl { grid-area: lbl; margin: 0; font-size: .75rem; line-height: 1.5; color: var(--lg-text-sub); }
+    .hbx__lbl b { display: block; color: var(--lg-ink); font-size: .8125rem; }
+    .hbx__lbl small { display: block; font-size: .6875rem; }
+    .hbx__trk { grid-area: trk; position: relative; height: 26px; border-radius: 4px; background: var(--lg-paper); }
+    .hbx__nt { grid-area: nt; margin: 0; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .hbx__s { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hbx__s span { font-size: .6875rem; font-weight: 700; white-space: nowrap; padding: 0 3px; }
+    .hbx__s--start { background: #F6E7A6; color: #5a4300; }
+    .hbx__s--keep { background: var(--lg-green); color: var(--lg-white); }
+    .hbx__s--avoid { background: repeating-linear-gradient(135deg, #F3C1B4 0, #F3C1B4 6px, #FBE3DC 6px, #FBE3DC 12px); color: #6b1f0e; }
+    .hbx__tk { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dotted var(--lg-line); }
+    .hbx__mk { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px solid var(--lg-ink); }
+    .hbx__mk span { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: .625rem; font-weight: 700; color: var(--lg-ink); white-space: nowrap; background: var(--lg-white); padding: 0 2px; border-radius: 2px; }
+    .hbx__mk--l span { left: auto; right: 4px; }
+    .hbx__lane--axis { padding-top: 0; }
+    .hbx__axis { grid-area: trk; position: relative; height: 16px; font-size: .625rem; color: var(--lg-text-sub); }
+    .hbx__axis span { position: absolute; transform: translateX(-50%); }
+    .hbx__axis span:first-child { transform: none; }
+    .hbx__axis span:last-child { transform: translateX(-100%); }
+    @media (max-width: 640px) {
+      .hbx__lane { grid-template-columns: 1fr; grid-template-areas: "lbl" "trk" "nt"; }
+      .hbx__lane--axis { grid-template-areas: "trk" "nt"; }
+      .hbx__lane--axis .hbx__lbl { display: none; }
+    }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="腎性貧血">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Anemia in CKD</span>
+      <h1 class="lg-pagehead__ttl">腎性貧血</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-27 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease; Erythrocyte Disorders ・ 疾患群：腎臓1</small>
+      </p>
+      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-31_リンの異常.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">リンの異常 →</a></p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">CKD の貧血は、まず出血と鉄欠乏を探して直す。そのうえで Hb を上げすぎない範囲で ESA などを使う。</h2>
+        <p class="kp1__lede">腎性貧血の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>腎性貧血と決める前に、出血と鉄欠乏を探す</b><span>G3a 以降で貧血があれば、血算・網赤血球・フェリチン・TSAT を測る。腎性貧血は一般に正球性なので、白血球や血小板の異常、小球性か大球性、網赤血球の増加があればほかの原因を先に疑う（ガイド2024）。G3b まで（eGFR 30 以上）の貧血では、まず消化管出血などを探す。除く病気と検査は早見表にある。</span></li>
+        <li><span class="kp1__no">2</span><b>鉄が足りなければ、ESA より先に補う</b><span>日本は TSAT 20% 未満かフェリチン 100 ng/mL 未満を補う目安にし、フェリチン 300 以上を上限の目安にする（ガイド2024）。保存期はまず飲み薬で補い、飲めないか効かないときに静注に替える。KDIGO 2026 は保存期の基準を広げ、TSAT が 40% 未満でもフェリチンが 100 未満なら補う（2D）。</span></li>
+        <li><span class="kp1__no">3</span><b>ESA か HIF-PH 阻害薬は腎臓内科と決め、Hb を上げすぎない</b><span>日本では Hb 10 を下回らないように治療の開始を考え（ガイド2024）、保存期の ESA で 13 以上を目指さない（GL2023、2B）。開始時期と量は腎臓専門医に相談して決めるのが望ましい（ガイド2024）。KDIGO 2026 は ESA を第一選択とし（2D）、11.5 未満を目標にする（1D）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>小球性や網赤血球の増加を、腎性貧血で片づけない</b>：腎性貧血は一般に正球性で、小球性なら鉄欠乏、網赤血球が増えていれば出血や溶血を考える（ガイド2024 図9-1）。フェリチンが低ければ出血を探す。KDIGO 2026 はフェリチン 45 未満（測っていなければ MCV 80 未満）で原因がはっきりしなければ、出血の評価を考えるとし（PP）、米国の KDOQI は TSAT 20% 未満でも探すよう勧める。</li>
+          <li><b>HIF-PH 阻害薬を「飲み薬で手軽」という理由だけで選ばない</b>：5剤とも電子添文の警告は重篤な血栓塞栓症で、始める前に血栓のリスクを評価する。日本腎臓学会は、始める前に悪性腫瘍と網膜の病変を調べ、ESA と併用しないとする。ロキサデュスタット（エベレンゾ）には中枢性甲状腺機能低下症、ダプロデュスタット（ダーブロック）には心不全の注意が、recommendation（2020）のあとで電子添文に加わった。</li>
+          <li><b>腎移植の候補者に、安易に輸血しない</b>：輸血で HLA 抗体ができると、移植が遠のく。日本の赤血球製剤の使用 GL と JSDT 2015 は、移植の候補者では輸血をできるだけ避けることを推奨する（どちらも 1C）。白血球除去製剤でも感作は防げない（KDIGO 2026）。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>今日は腎性貧血です。一番大事なのは、腎臓のせいと決める前に、出血と鉄欠乏を探すことです。
+
+一つ目は、ほかの原因を除くことです。腎性貧血では、赤血球の大きさはふつう正常です。小球性なら鉄欠乏を考えて、出血を探します。網赤血球が増えていれば、出血や溶血を疑います。白血球や血小板にも異常があれば、血液の病気を考えます。日本のガイドでは、eGFRが30以上で貧血があれば、腎性貧血以外を探します。検査は血算と網赤血球、フェリチンとトランスフェリン飽和度から始めます。エリスロポエチンの濃度は、診断に必須ではありません。
+
+二つ目は、鉄を先に整えることです。鉄が足りないと、ESAは効きにくくなります。日本では、TSATが20パーセント未満か、フェリチンが100未満なら鉄を補います。炎症があるとフェリチンは高めに出るので、TSATと合わせて読みます。フェリチンが300を超えるほどは補いません。保存期は飲み薬から始めます。静注鉄のうち、フェインジェクトとフェジンは低リン血症を起こすので、やむを得ない場合を除いて、投与の前と途中でリンを測ります。
+
+三つ目は、ESAとHIF-PH阻害薬です。始める時期と量は、腎臓内科と相談して決めます。大事なのは、Hbを上げすぎないことです。海外の試験では、正常に近いHbを目指すと、脳卒中や心血管の病気が増えました。日本では保存期のESAで13以上を目指さず、下限は10を目安にします。日本の試験で、11から13を目指しても腎臓の予後が良くならなかったからです。HIF-PH阻害薬は飲み薬ですが、警告は血栓塞栓症です。始める前に、がんと網膜の病気を調べます。ESAとは併用しません。
+
+ESAを増やしてもHbが上がらないときは、量を増やす前に原因を探します。多いのは鉄欠乏と炎症で、出血や副甲状腺機能亢進症、透析不足も確かめます。
+
+日本と欧米の違いで一番大きいのは、HIF-PH阻害薬の扱いです。日本では五つの薬が保存期にも使え、ESAとどちらにするかは医師が決めます。国際的なKDIGOのガイドラインは、まずESAを勧めています。アメリカで使えるのは、透析を3か月以上している人のバダデュスタットだけです。目標のHbも、KDIGOは11.5未満、アメリカの添付文書は保存期で10を超えたら減らすと、日本より低めです。
+
+将来、腎移植を受けるかもしれない人には、できるだけ輸血をしないでください。輸血でできた抗体のために、移植が遠のきます。
+
+出血と鉄欠乏を先に探してください。そのうえで腎臓内科と相談し、Hbを上げすぎない範囲で治療します。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表と図を集めた。推奨の強さと資料ごとの考え方の違いは、下の「日本と米国」の表にある。</p>
+      <div class="box">
+        <h3>救急外来と一般内科外来での動き方</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>何を測るか</th><th>何から始めるか</th><th>腎臓内科・透析施設へ</th></tr></thead>
+          <tbody>
+            <tr><td>救急外来：CKD の人の急な Hb 低下、症状の強い貧血</td><td>血算・網赤血球、フェリチン・TSAT、黒色便・血便の問診、BUN・Cr</td><td>出血を探して治す。輸血は症状と徴候で決める。慢性の腎性貧血なら、Hb 7 以上では特殊な場合を除いて輸血せず、輸血は必要最小限にする（日本、弱い推奨 2C）。急な消化管出血では Hb 7〜8 を目安に制限輸血を行う（輸血療法実践ガイド、1A）</td><td>移植の候補者は輸血の前に主治医と相談する。透析患者は透析施設に連絡する</td></tr>
+            <tr><td>外来：G3a 以降の CKD</td><td>Hb を確かめる。貧血があれば血算・網赤血球・フェリチン・TSAT。必要に応じて B12・葉酸・TSH・便潜血</td><td>ほかの原因を除き、鉄が足りなければ飲み薬で補う。G3b までの貧血は、まず腎性貧血以外を探す</td><td>鉄を整えても Hb が 10〜11 を下回るなら、ESA か HIF-PH 阻害薬の相談をする</td></tr>
+            <tr><td>外来：ESA か HIF-PH 阻害薬を使っている人</td><td>Hb を安定するまで1〜2週ごと、安定したら4週ごと（電子添文）、鉄は1〜3か月ごと（資料で違う）</td><td>4週以内に Hb が 2.0 g/dL を超えて上がれば減量か休薬（HIF-PH 阻害薬の電子添文）</td><td>目標に届かない（ESA 低反応性）、血栓や脳卒中が起きた、がんが見つかったときは主治医に戻す</td></tr>
+            <tr><td>透析患者</td><td>透析施設の記録を確かめる</td><td>血液透析では、ESA と HIF-PH 阻害薬は人工腎臓の点数に含まれ、透析施設が管理している（令和8年度の留意事項）</td><td>新しく薬を出す前に透析施設と相談する</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>腎性貧血と決める前に除くもの</h3>
+        <p class="lede">検査は JSDT 2015・CKD 診療ガイド2024・KDIGO 2026 による。手がかりの欄は MKSAP の記載と一般的な所見である。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>原因</th><th>手がかり</th><th>確かめる検査</th></tr></thead>
+          <tbody>
+            <tr><td>鉄欠乏・出血</td><td>小球性、フェリチン低値、黒色便、血小板増加</td><td>フェリチン・TSAT、便潜血、内視鏡（消化器・婦人科・泌尿器へ）</td></tr>
+            <tr><td>B12・葉酸の欠乏</td><td>大球性、胃切除後、偏食、アルコール、認知機能の低下</td><td>B12・葉酸</td></tr>
+            <tr><td>溶血</td><td>網赤血球の増加、LDH と間接ビリルビンの上昇</td><td>末梢血塗抹、ハプトグロビン、直接クームス試験</td></tr>
+            <tr><td>骨髄の病気（骨髄異形成症候群・骨髄腫・赤芽球癆）</td><td>白血球や血小板の異常、高齢、蛋白の異常</td><td>末梢血塗抹（目視）、血清蛋白電気泳動・免疫固定・遊離軽鎖・尿ベンス ジョーンズ蛋白、骨髄検査</td></tr>
+            <tr><td>甲状腺機能低下症</td><td>倦怠感、むくみ、徐脈、寒がり</td><td>TSH</td></tr>
+            <tr><td>炎症・感染・がん</td><td>CRP 高値、フェリチンが高く TSAT が低い</td><td>CRP、原因の検索</td></tr>
+          </tbody></table></div>
+        <p class="lede">KDIGO 2026 は、最初の検査を血算・網赤血球・フェリチン・TSAT とし、B12・葉酸・TSH・便潜血などは原因が分からないときの拡大検査に移した（PP）。欧州の ERBP は、大球性・認知機能の低下・低栄養・糖尿病・高齢・フレイルでは B12 と葉酸を測るよう求めている。</p>
+      </div>
+      <div class="box">
+        <h3>Hb を測る頻度と EPO 濃度</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>Hb を測る頻度</td><td><b>CKD 診療ガイド2024</b>：G3a〜G5 で貧血の有無を確かめる（頻度の数字はない）</td><td><b>KDIGO 2026</b>：少なくとも G3 は年1回、G4 は年2回、G5 と透析は3か月ごと（PP）<br><b>UKKA 2025</b>：G3 は年1回以上、G4〜5 は年2回（2B）</td></tr>
+            <tr><td>貧血の基準</td><td><b>JSDT 2015</b>：男性は 60歳未満 13.5、60〜69歳 12.0、70歳以上 11.0。女性は 60歳未満 11.5、60歳以上 10.5 g/dL 未満</td><td><b>KDIGO 2026</b>：男性 13 未満、女性 12 未満（WHO）<br><b>NICE</b>：Hb 11 以下か症状があれば調べる<br><b>UKKA 2025</b>：Hb 11 未満か症状があれば調べる（1A）</td></tr>
+            <tr><td>EPO 濃度</td><td><b>JSDT 2015</b>：保存期では診断に役立つことがある。Hb 10 未満で EPO 50 mIU/mL 未満なら腎性貧血として矛盾しない。50 を超えればほかの病気も考え、100 を超えれば特に注意する<br><b>ガイド2024</b>：診断に必須ではない<br><b>保険（令和8年度）</b>：重度の慢性腎不全、または ESA・HIF-PH 阻害薬を使う前の透析患者の腎性貧血の診断に算定できる（ほかに赤血球増加症と骨髄異形成症候群）</td><td><b>KDIGO 2026</b>：記載がない<br><b>NICE</b>：定期的には測らない<br><b>UKKA 2025</b>：定期的には測らない（1A）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>鉄の基準と上限</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>ESA などを始める前（鉄剤も使っていない）</td><td><b>CKD 診療ガイド2024</b>：フェリチン 100 未満なら、ESA か HIF-PH 阻害薬より先に鉄を補うことを考慮する<br><b>JSDT 2015</b>：フェリチン 50 未満なら ESA より先に鉄を補うことを提案（2D）</td><td><b>KDIGO 2026</b>：保存期と腹膜透析は、フェリチン 100 未満かつ TSAT 40% 未満、またはフェリチン 100 以上 300 未満かつ TSAT 25% 未満で鉄を補う（2D）。血液透析はフェリチン 500 以下かつ TSAT 30% 以下（2D）<br><b>NICE</b>：低色素性赤血球の割合などが測れないときは、TSAT 20% 未満とフェリチン 100 未満を組み合わせて鉄欠乏とみる</td></tr>
+            <tr><td>鉄を補う一般の目安・治療中</td><td><b>ガイド2024・GL2023 の解説・JSN の recommendation</b>：TSAT 20% 未満かフェリチン 100 未満<br><b>JSDT 2015</b>（ESA 中）：フェリチン 100 未満かつ TSAT 20% 未満で推奨（1B）。どちらか一方なら、鉄の利用を下げる病態がないときに提案（2C）</td><td><b>NICE</b>：ESA 中は TSAT 20% 超かつフェリチン 100 超を保つ<br><b>UKKA 2025</b>：保存期と腹膜透析はフェリチン 100 超かつ TSAT 20% 超、血液透析はフェリチン 200 超（2B）</td></tr>
+            <tr><td>上限</td><td><b>JSDT 2015</b>：フェリチン 300 以上になる補充は推奨しない（2D）<br><b>ガイド2024</b>：300 以上は上限の目安<br><b>GL2023 の解説</b>：300〜500 ほどで減量か中止</td><td><b>KDIGO 2026</b>：フェリチン 700 超か TSAT 40% 以上なら定期の鉄を控える（PP）。米国の KDOQI は血液透析だけに当てはめるべきとし（腹膜透析も除く）、欧州の ERBP も保存期への一般化を疑問視する<br><b>NICE</b>：800 を超えない。500 で量を見直す<br><b>UKKA 2025</b>：血液透析以外は 600 を超えない（1B）</td></tr>
+            <tr><td>測る頻度</td><td><b>JSDT 2015</b>：鉄を使っている間は月1回、使っていないときは3か月に1回ほど（not graded）。静注のあとは1週あけてフェリチンを測る</td><td><b>KDIGO 2026</b>：保存期と腹膜透析は3か月ごと、血液透析は1〜3か月ごと（PP）。静注鉄の2〜4週あとまで TSAT を測らない</td></tr>
+            <tr><td>炎症があるとき</td><td><b>JSDT 2015</b>：フェリチンは炎症で上がるので、正常〜高値でも鉄を使えないことがある。ESA で目標を保てない人でフェリチン 100 以上・TSAT 20% 未満なら、炎症やがんを確かめてから補う。CRP で読み替える数字はない</td><td><b>KDIGO 2026</b>：TSAT を重く見る。TSAT 20% 未満でフェリチンが 100〜200 を超える状態を「鉄を使えない造血（iron-restricted erythropoiesis）」と呼ぶ</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>日本の鉄剤（電子添文）</h3>
+        <p class="lede">経口も静注も、効能は鉄欠乏性貧血である。禁忌は鉄欠乏状態にない患者で（リオナの高リン血症の効能を除く）、フェジンは重篤な肝障害も禁忌とする。静注の3剤は、経口が困難か不適当なときに限って使い、CKD・透析患者の用量の記載はない。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>量</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>クエン酸第一鉄ナトリウム（フェロミア）経口</td><td>鉄として1日 100〜200 mg を1〜2回、食後</td><td>消化器症状。キノロン・テトラサイクリン・甲状腺ホルモンなどと併用注意</td></tr>
+            <tr><td>乾燥硫酸鉄（フェロ・グラデュメット）経口・徐放</td><td>鉄として1日 105〜210 mg を1〜2回、空腹時（副作用が強ければ食直後）</td><td>噛まない・砕かない</td></tr>
+            <tr><td>クエン酸第二鉄水和物（リオナ）経口</td><td>鉄欠乏性貧血は1回 500 mg を1日1回食直後、最高1回 500 mg を1日2回。高リン血症は1回 500 mg を1日3回から、最高1日 6,000 mg</td><td>1錠は鉄として約 62 mg。高リン血症の量では最大で鉄 1,488 mg/日が入り、鉄欠乏性貧血の量（248 mg/日）の6倍になる（インタビューフォーム）。フェリチンを定期的に測る</td></tr>
+            <tr><td>含糖酸化鉄（フェジン）静注</td><td>鉄として1日 40〜120 mg を2分以上かけて。総量は中尾式で計算する。JSDT 2015 は、保存期と腹膜透析は通院時に 40〜80 mg、血液透析は 40 mg を週1回とし、13回を区切りにする（2D）</td><td>2026年6月の改訂で、投与前はやむを得ない場合を除き血清リンを測り、投与中も定期的に測る。重大な副作用はショックと低リン血症・骨軟化症。腎機能障害では腎障害が悪化するおそれがある（9.2）</td></tr>
+            <tr><td>カルボキシマルトース第二鉄（フェインジェクト）静注</td><td>1回 500 mg を週1回。総量の上限は 1,500 mg（体重と Hb で決める）</td><td>フェジンと同じ 2026年6月の改訂。含糖酸化鉄と比べた国内第Ⅲ相の副作用で、血中リン減少は 18.5%（含糖酸化鉄 20.2%）。国内の承認試験は腎性貧血を除外していた</td></tr>
+            <tr><td>デルイソマルトース第二鉄（モノヴァー）静注</td><td>50 kg 以上は1回 1,000 mg までを週1回点滴、または 500 mg までを週2回まで静注。総量の上限は 2,000 mg（50 kg 未満は 1,000 mg）</td><td>2026年6月の改訂は「現時点で不要」とされた。別の国内第Ⅲ相の有害事象で、低リン関連は 7.2%（含糖酸化鉄 80.7%、RMP）。検証試験は中等度以上の腎機能障害を除外していた</td></tr>
+          </tbody></table></div>
+        <p class="lede">低リンの割合は試験ごとに集計の仕方が違うので、行をまたいで比べない。ショック・アナフィラキシーは3剤とも重大な副作用で（フェジンの見出しはショック）、投与後に何分観察するかは日本の電子添文に書かれていない。KDIGO 2026 は、急な過敏反応に対応できる場所で投与し、ステロイドや抗ヒスタミン薬の前投与とテスト投与はふつう要らないとする（PP）。</p>
+      </div>
+      <div class="box">
+        <h3>治療を始める Hb と目標</h3>
+        <figure class="hbx" id="hbBand"><figcaption><b>治療を始める Hb と目標は、資料で 1〜2 g/dL ずれる</b><span>模式図。資料の数字を Hb の軸に並べたもので、推奨の強さは表さない。日本の血液透析では約9割が仰臥位で、約8割が週初めの透析で採血するので、他国より Hb が低く出る（DOPPS、1999〜2006年）。KDIGO の開始の帯は、閾値がこの幅のどこかにあり、それ以下で始めるという意味。</span></figcaption><p class="hbx__leg"><span><i class="hbx__sw hbx__s--start"></i>治療を始める目安</span><span><i class="hbx__sw hbx__s--keep"></i>保つ範囲</span><span><i class="hbx__sw hbx__s--avoid"></i>目指さない・減量や休薬を考える</span><span><i class="hbx__sw hbx__sw--mk"></i>電子添文の開始の目安</span></p><p class="hbx__grp">日本</p><div class="hbx__lane"><p class="hbx__lbl"><b>JSN の GL2023・CKD 診療ガイド2024</b><small>保存期・ESA</small></p><div class="hbx__trk" role="img" aria-label="JSN の GL2023・CKD 診療ガイド2024：Hb それ未満〜10：治療を始める目安、Hb 10〜13：保つ範囲、Hb 13〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--keep" style="left:42.86%;width:42.86%" title="保つ範囲"><span>10〜13 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:85.71%;width:14.29%" title="目指さない・減量や休薬を考える"><span>13 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">ガイド2024：10 未満にならないように治療の開始を考慮する。GL2023：下限は 10 を目安（なし D）、13 以上を目指さない（2B）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>JSDT 2015</b><small>保存期・腹膜透析</small></p><div class="hbx__trk" role="img" aria-label="JSDT 2015：Hb それ未満〜11：治療を始める目安、Hb 11〜13：保つ範囲、Hb 13〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:57.14%" title="治療を始める目安"><span>11 未満</span></i><i class="hbx__s hbx__s--keep" style="left:57.14%;width:28.57%" title="保つ範囲"><span>11〜13 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:85.71%;width:14.29%" title="目指さない・減量や休薬を考える"></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">複数回 11 未満で始めることを提案（保存期 2C、腹膜透析 2D）。重い心血管病などでは 12 を超えたら減量・休薬を考慮（not graded）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>JSDT 2015</b><small>血液透析・週初めの採血</small></p><div class="hbx__trk" role="img" aria-label="JSDT 2015：Hb それ未満〜10：治療を始める目安、Hb 10〜12：保つ範囲、Hb 12〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--keep" style="left:42.86%;width:28.57%" title="保つ範囲"><span>10〜12 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:71.43%;width:28.57%" title="目指さない・減量や休薬を考える"><span>12 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">複数回 10 未満で始めることを推奨（1C）。12 を超えたら減量・休薬を考慮</p></div><div class="hbx__lane hbx__lane--mk"><p class="hbx__lbl"><b>電子添文</b><small>ネスプ・ミルセラ・HIF-PH 阻害薬5剤</small></p><div class="hbx__trk" role="img" aria-label="電子添文：Hb 10：血液透析、Hb 11：保存期"><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i><i class="hbx__mk hbx__mk--l" style="left:42.86%"><span>血液透析</span></i><i class="hbx__mk" style="left:57.14%"><span>保存期</span></i></div><p class="hbx__nt">開始の目安は、保存期・腹膜透析が 11 未満、血液透析が 10 未満（HIF-PH 阻害薬は ESA を使っていない人の目安）。ESA は日常生活に支障がある人に限り、活動性の高い若い血液透析も 11 未満とする。目標は学会の GL を参照とし、必要以上の造血の目安はネスプが血液透析で 12 超、エポエチンが 12 以上（エポエチンは開始の目安が保存期も 10 未満）</p></div><p class="hbx__grp">米国・欧州</p><div class="hbx__lane"><p class="hbx__lbl"><b>KDIGO 2026</b><small>保存期</small></p><div class="hbx__trk" role="img" aria-label="KDIGO 2026：Hb 8.5〜10：治療を始める目安、Hb 11.5〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:21.43%;width:21.43%" title="治療を始める目安"><span>8.5〜10</span></i><i class="hbx__s hbx__s--avoid" style="left:64.29%;width:35.71%" title="目指さない・減量や休薬を考える"><span>11.5 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">推奨の文に開始の数値はなく（2D）、本文が多くの人で 8.5〜10.0 とする。目標は 11.5 未満（1D）。保つ範囲の下限は決めていない</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>KDIGO 2026</b><small>透析</small></p><div class="hbx__trk" role="img" aria-label="KDIGO 2026：Hb 9〜10：治療を始める目安、Hb 11.5〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:28.57%;width:14.29%" title="治療を始める目安"><span>9〜10</span></i><i class="hbx__s hbx__s--avoid" style="left:64.29%;width:35.71%" title="目指さない・減量や休薬を考える"><span>11.5 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">9.0〜10.0 以下で始める（2D）。目標は 11.5 未満（1D）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>米国 FDA の添付文書</b><small>ESA・保存期</small></p><div class="hbx__trk" role="img" aria-label="米国 FDA の添付文書：Hb それ未満〜10：治療を始める目安、Hb 10〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:42.86%;width:57.14%" title="目指さない・減量や休薬を考える"><span>10 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">10 未満で、輸血が要りそうで輸血の危険を減らしたいときだけ開始を考慮。10 を超えたら減量か休薬</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>米国 FDA の添付文書</b><small>ESA・透析</small></p><div class="hbx__trk" role="img" aria-label="米国 FDA の添付文書：Hb それ未満〜10：治療を始める目安、Hb 11〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:57.14%;width:42.86%" title="目指さない・減量や休薬を考える"><span>11 前後から</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">10 未満で開始。11 に近づくか超えたら減量か休薬</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>ERBP 2026・NICE・UKKA 2025</b><small>欧州・英国</small></p><div class="hbx__trk" role="img" aria-label="ERBP 2026・NICE・UKKA 2025：Hb 10〜12：保つ範囲、Hb 12〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--keep" style="left:42.86%;width:28.57%" title="保つ範囲"><span>10〜12</span></i><i class="hbx__s hbx__s--avoid" style="left:71.43%;width:28.57%" title="目指さない・減量や休薬を考える"><span>12 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">ERBP は 10 を下回らせず 10〜12 に保つ。NICE は 10〜12 を保ち、12 を超えない。UKKA は 10〜12（1B）</p></div><div class="hbx__lane hbx__lane--axis"><p class="hbx__lbl"></p><div class="hbx__axis"><span style="left:0.00%">7</span><span style="left:14.29%">8</span><span style="left:28.57%">9</span><span style="left:42.86%">10</span><span style="left:57.14%">11</span><span style="left:71.43%">12</span><span style="left:85.71%">13</span><span style="left:100.00%">14</span></div><p class="hbx__nt">Hb（g/dL）。左ほど低く、右へ行くほど高い</p></div></figure>
+      </div>
+      <div class="box">
+        <h3>日本の ESA（電子添文）</h3>
+        <p class="lede">腎性貧血に ESA を使うのは貧血で日常生活に支障がある人に限られ、腎性貧血であることを確かめてから使う（失血性貧血などには使わない。電子添文）。警告欄はなく、重大な副作用には脳梗塞・脳出血・高血圧性脳症・心筋梗塞・肺梗塞・赤芽球癆などがある。JSDT 2015 は、将来のシャントのために腕の静脈を残すよう、保存期と腹膜透析では皮下注を勧めている。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>保存期・腹膜透析</th><th>血液透析</th><th>特徴</th></tr></thead>
+          <tbody>
+            <tr><td>ダルベポエチン アルファ（ネスプ。バイオ後続品あり）</td><td>2週に1回 30 μg から、維持は2週に1回 30〜120 μg。安定すれば4週に1回 60〜180 μg。最高1回 180 μg</td><td>週1回 20 μg 静注から、維持は週1回 15〜60 μg</td><td>半減期はエポエチンの約3倍。開始の目安は保存期・腹膜透析と活動性の高い若い血液透析が Hb 11 未満、ほかの血液透析が 10 未満。血液透析で 12 超を必要以上の造血の目安とする</td></tr>
+            <tr><td>エポエチン ベータ ペゴル（ミルセラ）</td><td>2週に1回 25 μg から、維持は4週に1回 25〜250 μg。最高 250 μg</td><td>2週に1回 50 μg 静注から、維持は4週に1回 25〜250 μg</td><td>半減期が最も長い（エポエチンの約7倍）。開始の目安はネスプと同じ。持続型なので、目標を外れる前に増減を考え、超えたら減量か休薬する</td></tr>
+            <tr><td>エポエチン アルファ（エスポー）、エポエチン ベータ（エポジン）</td><td>透析導入前（Cr 2 mg/dL 以上か CCr 30 mL/分以下）は週1回 6,000 IU 皮下から、維持は2週に1回 6,000〜12,000 IU（エスポー皮下用24000・エポジン）</td><td>週3回 3,000 IU 静注から</td><td>開始の目安は保存期も透析も Hb 10 未満。2020年の版のまま、目標を Hb 10 前後と書いている。保険で使える上限は2週に 12,000 IU（ガイド2024）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>日本の HIF-PH 阻害薬5剤（電子添文）</h3>
+        <p class="lede">5剤とも保存期・血液透析・腹膜透析に使える。共通の警告は重篤な血栓塞栓症で、ESA を使っていない人で始める目安は、保存期と腹膜透析が Hb 11 未満、血液透析が 10 未満。4週以内に Hb が 2.0 g/dL を超えて上がれば減量か休薬する。ESA から替えたあとに Hb が下がる傾向が、エナロイ（保存期・腹膜透析）、ダーブロック（ESA の量が多い透析）、バフセオ（血液透析）、マスーレッドにある。悪性腫瘍と網膜の病変は、禁忌でなく「合併症・既往歴等のある患者」の欄にある。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>飲み方と始めの量（ESA 未治療）</th><th>禁忌（過敏症のほか）</th><th>薬ごとの注意</th><th>鉄・カルシウムなどを含む薬との間隔</th></tr></thead>
+          <tbody>
+            <tr><td>ロキサデュスタット（エベレンゾ）</td><td>週3回、50 mg</td><td>妊婦</td><td>中枢性甲状腺機能低下症（定期的に TSH・FT3・FT4）、痙攣発作。スタチンの濃度が上がる</td><td>前後1時間以上</td></tr>
+            <tr><td>ダプロデュスタット（ダーブロック）</td><td>1日1回。保存期は Hb 9.0 未満で 4 mg、9.0 以上で 2 mg。透析は 4 mg</td><td>なし</td><td>心不全かその既往で悪化のおそれ（2024年の改訂）。CYP2C8 阻害薬（クロピドグレルなど）で減量を考える</td><td>記載なし</td></tr>
+            <tr><td>バダデュスタット（バフセオ）</td><td>1日1回、300 mg</td><td>なし</td><td>肝機能障害（定期的に肝機能を測る）</td><td>前後2時間以上</td></tr>
+            <tr><td>エナロデュスタット（エナロイ）</td><td>1日1回、食前か就寝前。保存期と腹膜透析は 2 mg、血液透析は 4 mg</td><td>妊婦</td><td>保存期と腹膜透析で、ESA から替えたあとに Hb が下がる傾向</td><td>吸着薬の3時間後か1時間前</td></tr>
+            <tr><td>モリデュスタット（マスーレッド）</td><td>1日1回、食後。保存期は 25 mg、透析は 75 mg</td><td>妊婦</td><td>間質性肺疾患</td><td>前後1時間以上</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>HIF-PH 阻害薬を使う前と使っている間に確かめること（JSN の recommendation・電子添文・KDIGO 2026）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>時期</th><th>確かめること</th></tr></thead>
+          <tbody>
+            <tr><td>始める前</td><td>悪性腫瘍（腎の画像を含む）と網膜の病変を調べ、合併があれば治療されているかを確かめる。血栓塞栓症のリスク、肝機能、K、鉄（足りなければ先に補う）。ESA とは併用しない</td></tr>
+            <tr><td>使っている間</td><td>1か月後に鉄を見直す。K と肝機能を定期的に測る。網膜は定期的に眼科で診てもらう。腎は少なくとも年1回、MRI・造影 CT・超音波で画像を確かめる。Hb の上昇は週 0.5 g/dL を超えないようにする。定期的に心電図・心エコー・胸部 X 線で右室の負荷を見て、三尖弁逆流の流速が 3.4 m/秒以上なら循環器内科への紹介を考える（JSN）</td></tr>
+            <tr><td>薬ごと</td><td>ロキサデュスタット（エベレンゾ）は甲状腺機能を定期的に測る（KDIGO 2026 は最初の3か月）。ダプロデュスタット（ダーブロック）は心不全、バダデュスタット（バフセオ）は肝機能に注意する（電子添文）</td></tr>
+            <tr><td>血栓を疑うとき</td><td>片側の足のむくみ、シャントの脱血不良、TIA、急な視力低下が出たら、血栓を疑って急いで検査する。JSN は、血栓塞栓症を思わせる症状が出たら HIF-PH 阻害薬を中止することを推奨する。KDIGO 2026 は、心血管イベント・シャントを含む血栓・新しいがんで休薬し、再開は個別に判断するとする（PP）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>ESA 低反応性の原因（JSDT 2015 表6・KDIGO 2026 表9）</h3>
+        <p class="lede">JSDT 2015 は数字で定義せず、保険で認められた用法・用量で Hb が上がらないか目標を保てなければ低反応性の可能性があるとする。英国の UKKA 2025 は、皮下のエポエチン 300 IU/kg/週超、ダルベポエチン 1.5 μg/kg/週超でも目標に届かない状態とする（1A）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>群</th><th>原因</th><th>確かめること</th></tr></thead>
+          <tbody>
+            <tr><td>失血</td><td>消化管出血、月経、透析回路の残血</td><td>便潜血、内視鏡</td></tr>
+            <tr><td>不足</td><td>鉄・葉酸・B12・銅・亜鉛・カルニチン</td><td>フェリチン・TSAT、各濃度</td></tr>
+            <tr><td>造血の抑制</td><td>感染・炎症、自己免疫疾患、悪性腫瘍、高度の副甲状腺機能亢進症、透析不足、RAS 阻害薬</td><td>CRP、PTH、透析量、内服</td></tr>
+            <tr><td>血液の病気</td><td>骨髄腫、溶血、異常ヘモグロビン症、骨髄異形成症候群、抗 EPO 抗体による赤芽球癆</td><td>塗抹、蛋白電気泳動、網赤血球、骨髄検査</td></tr>
+          </tbody></table></div>
+        <p class="lede">KDIGO 2026 によれば、約30% は原因が分からない。</p>
+      </div>
+      <div class="box">
+        <h3>主な試験</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象</th><th>比べたもの</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>Normal Hematocrit Trial（1998）</td><td>心臓病のある血液透析 1,233 人</td><td>エポエチンで Ht 42% と 30%</td><td>死亡か心筋梗塞のリスク比 1.3（0.9〜1.9）で、途中で中止</td></tr>
+            <tr><td>CHOIR（2006）</td><td>保存期 1,432 人</td><td>エポエチン アルファで目標 Hb 13.5 と 11.3（高い群の到達は平均 12.6）</td><td>死亡・心筋梗塞・心不全入院・脳卒中の複合 HR 1.34（1.03〜1.74）。QOL は同じ</td></tr>
+            <tr><td>CREATE（2006）</td><td>保存期 603 人</td><td>エポエチン ベータで目標 13.0〜15.0 と 10.5〜11.5</td><td>心血管の複合 HR 0.78（0.53〜1.14）で差なし。透析導入は高い群で多かった</td></tr>
+            <tr><td>TREAT（2009）</td><td>2型糖尿病の保存期 4,038 人</td><td>ダルベポエチンで目標 13 とプラセボ（Hb 9 未満で救済投与）</td><td>死亡か心血管 HR 1.05（0.94〜1.17）。脳卒中 HR 1.92（1.38〜2.68）。がんの既往がある人のがん死 14/188 と 1/160（事後解析）</td></tr>
+            <tr><td>A21 研究（日本、2012）</td><td>保存期</td><td>目標 Hb 11〜13（ダルベポエチン）と 9〜11（エポエチン アルファ）</td><td>調整した解析で腎の複合 HR 0.71（0.52〜0.98）。調整しない比較では差なし（P=0.111）。両群で薬も違う</td></tr>
+            <tr><td>PREDICT（日本、2020）</td><td>糖尿病のない保存期、eGFR 8〜20 の 479 人</td><td>ダルベポエチンで目標 11〜13 と 9〜11（到達 11.2 と 10.0）</td><td>腎の複合 HR 0.78（0.60〜1.03）で差なし。心血管 8% と 7%</td></tr>
+            <tr><td>ASCEND-ND・ASCEND-D（2021）</td><td>保存期 3,872 人・透析 2,964 人</td><td>ダプロデュスタットと ESA</td><td>MACE は保存期 HR 1.03（0.89〜1.19）、透析 HR 0.93（0.81〜1.07）で、どちらも非劣性</td></tr>
+            <tr><td>PRO2TECT・INNO2VATE（2021）</td><td>保存期 3,476 人・透析 3,923 人</td><td>バダデュスタットとダルベポエチン</td><td>MACE は保存期 HR 1.17（1.01〜1.36）で非劣性を示せなかった。透析は HR 0.96（0.83〜1.11）で非劣性</td></tr>
+            <tr><td>ロキサデュスタット（2021）</td><td>保存期の3試験 4,277 人、ほか</td><td>保存期はプラセボ、透析と DOLOMITES は ESA</td><td>保存期は Hb が 1.7 上がり、輸血 HR 0.26。MACE はプラセボと比べて HR 1.10（0.96〜1.27）。DOLOMITES で深部静脈血栓・肺塞栓 2.5% と 0.7%（有意差なし）</td></tr>
+            <tr><td>日本の第3相（5剤）</td><td>保存期・透析、1試験 150〜330 人、24〜52週</td><td>各薬と ESA</td><td>どれも Hb の非劣性を示した。小さく短いので、心血管・血栓・がんは判断できない</td></tr>
+            <tr><td>PIVOTAL（2019）</td><td>英国の血液透析 2,141 人</td><td>静注鉄（iron sucrose）月 400 mg の先回り投与と、少ない量の反応的投与</td><td>心血管の複合と死亡 HR 0.85（0.73〜1.00）で優越。ESA の量が少なくて済んだ</td></tr>
+            <tr><td>FIND-CKD（2014）・REVOKE（2015）</td><td>保存期の鉄欠乏性貧血 626 人・136 人</td><td>カルボキシマルトース第二鉄と経口鉄、iron sucrose と経口鉄</td><td>FIND-CKD は高いフェリチンを目指す静注で ESA などが要る人が減った。REVOKE は静注群で重い心血管イベント（率比 2.51）と入院を要する感染が多く、早期に中止</td></tr>
+            <tr><td>PHOSPHARE-IDA（2020）</td><td>腎機能が保たれた鉄欠乏性貧血 245 人</td><td>デルイソマルトース第二鉄とカルボキシマルトース第二鉄</td><td>P 2.0 mg/dL 未満は 7.9〜8.1% と 73.7〜75.0%。CKD の試験ではない</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>腎性貧血は、エリスロポエチンが足りないことに、炎症で増えるヘプシジンのために鉄を使えないことと、赤血球の寿命が短いことが重なって起きる。そのため、治療は EPO を補うことと鉄を整えることの2本立てになる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>出血とほかの原因を先に分け、鉄を整えてから ESA などを考える</b><span>共通の入口のあと、左は日本（CKD 診療ガイド2024・GL2023）、右は KDIGO 2026 の流れを図にしたもの。箱には要点だけを書いた。鉄の基準の細部、推奨の強さ、薬の量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">CKD の人に貧血がある</span><span class="fc__sub">血算・網赤血球・フェリチン・TSAT を測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>出血が続く・症状が強い？</span><small>黒色便・急な Hb 低下・胸痛や息切れ</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">出血を探して治す</span><span class="fc__sub">輸血は症状で決め、移植候補では避ける</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>腎性貧血だけで説明できない？</span><small>小球性・網赤血球が多い・白血球や血小板の異常</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">ほかの原因を探す</span><span class="fc__sub">鉄欠乏と出血、B12・葉酸、溶血、骨髄、甲状腺</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">腎性貧血として進める</span><span class="fc__sub">ESA などの前に鉄を確かめる</span></div><div class="fc__fork"><span>鉄を先に整える<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（CKD 診療ガイド2024・GL2023）</p><div class="fc__q"><span>TSAT 20% 未満かフェリチン 100 未満？</span><small>フェリチン 300 以上は上限の目安</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">鉄を補ってから測り直す</span><span class="fc__sub">保存期はまず経口。効かなければ静注</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">Hb 10 を下回らないよう治療を考える</span><span class="fc__sub">JSDT 2015 は保存期 11 未満（2C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">腎臓内科と ESA か HIF-PH 阻害薬</span><span class="fc__sub">医師が選ぶ。保存期は 13 以上を目指さない</span></div></div></div></div></div><p class="fc__foot">CKD 診療ガイド2024 は、G3b まで（eGFR 30 以上）の貧血では、消化管出血などのほかの原因を探すとする。ESA と HIF-PH 阻害薬の開始時期と量は腎臓専門医に相談して決めるのが望ましい（ガイド2024）。HIF-PH 阻害薬は ESA と併用せず、始める前に悪性腫瘍と網膜の病変を調べる（JSN の recommendation）。JSDT 2015 の目標は、保存期 11 以上 13 未満（2C）、血液透析 10 以上 12 未満（1C）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（KDIGO 2026）</p><div class="fc__q"><span>鉄が足りない？</span><small>保存期はフェリチン 100 未満なども補う</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">鉄を補ってから測り直す</span><span class="fc__sub">保存期は希望と程度で経口か静注（2D）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ESA を第一選択にする（2D）</span><span class="fc__sub">保存期は多くの人で Hb 8.5〜10 で始める</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">Hb 11.5 未満を目標にする（1D）</span><span class="fc__sub">HIF-PH 阻害薬は経口を望む人などの代わり</span></div></div></div></div></div><p class="fc__foot">KDIGO 2026 の保存期の鉄の基準は、フェリチン 100 未満かつ TSAT 40% 未満、またはフェリチン 100 以上 300 未満かつ TSAT 25% 未満（2D）。血液透析はフェリチン 500 以下かつ TSAT 30% 以下で静注鉄（2D）。保存期で始める Hb は推奨の文に数値がなく、本文が多くの人で 8.5〜10.0 とする。米国の FDA の添付文書は、保存期は Hb 10 を超えたら減量か休薬とする。欧州の ERBP 2026 と英国の NICE は 10〜12 に保つ。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>鉄は ESA の前提になる</b>：鉄が足りないまま ESA や HIF-PH 阻害薬を使うと効きが悪く、HIF-PH 阻害薬では血栓塞栓症も心配される（GL2023）。フェリチンは炎症でも上がるので、TSAT と組み合わせて読む。基準の数字は場面ごとに違う（早見表）。</li>
+          <li><b>鉄は保存期は飲み薬から、血液透析は静注で補う</b>：日本は保存期にまず経口を考え（JSDT 2015、ガイド2024）、KDIGO は経口か静注かを本人の希望と貧血・鉄欠乏の程度などで選ぶ（2D）。血液透析では、静注鉄を先回りして入れると心血管イベントが減り、ESA の量も少なくて済んだ（PIVOTAL）。クエン酸第二鉄（リオナ）はリンを下げながら鉄も補うが、高リン血症の量ではフェリチンが上がりやすい。</li>
+          <li><b>静注鉄の一部は低リン血症を起こす</b>：カルボキシマルトース第二鉄（フェインジェクト）と含糖酸化鉄（フェジン）は、2026年6月の改訂で、投与前（やむを得ない場合を除く）と投与中に血清リンを測ることになった。デルイソマルトース第二鉄（モノヴァー）は低リン血症が少ない。リンの補い方は「リンの異常」のページにある。</li>
+          <li><b>Hb を高くすると脳卒中と心血管イベントが増える</b>：CHOIR と TREAT で、正常に近い Hb を目指した群は心血管イベントや脳卒中が多く、QOL もあまり良くならなかった。日本は保存期の ESA で 13 以上を目指さないことを推奨し（GL2023、2B）、KDIGO は 11.5 未満を目標にする（1D）。</li>
+          <li><b>日本の下限 10 は、日本の試験から決まった</b>：日本の PREDICT 試験で、保存期に 11〜13 を目指しても 9〜11 より腎の予後は良くならなかった。GL2023 はこれを受けて、下限を 10 を目安とした（なし D）。JSDT 2015 の保存期 11〜13 未満（2C）より低い。</li>
+          <li><b>HIF-PH 阻害薬の扱いは日米欧で大きく違う</b>：日本では5剤が保存期にも使え、ESA と HIF-PH 阻害薬のどちらにするかは医師が決める（JSN）。KDIGO 2026 は ESA を第一選択とする（2D）。米国で使えるのはバダデュスタット（バフセオ）だけで、透析を3か月以上受けている成人に限られる。欧州では保存期に使えるのはロキサデュスタット（エベレンゾ）だけである。</li>
+          <li><b>HIF-PH 阻害薬の心血管の安全性は、薬と対象で結果が違う</b>：ダプロデュスタット（ダーブロック）は保存期でも透析でも MACE の非劣性を示したが、バダデュスタットは保存期で示せなかった。日本の第3相は小さく短く、長期の安全性はまだ分からない。</li>
+          <li><b>ESA が効かないときは、量を増やす前に原因を探す</b>：高用量の ESA は予後の悪さと関連するので、むやみに増量しない（JSDT 2015）。鉄欠乏と炎症が最も多く、出血、副甲状腺機能亢進症、透析不足も探す（早見表）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>日本透析医学会 腎性貧血 GL2015（最新）。日本腎臓学会 エビデンスに基づく CKD 診療 GL2023・CKD 診療ガイド2024・HIF-PH 阻害薬適正使用に関する recommendation（2020）。日本輸血・細胞治療学会 赤血球製剤の使用 GL 改訂第3版（2024）。薬は電子添文</td><td>KDIGO 2026 貧血 GL（2012年版を置き換え）。米国 KDOQI のコメンタリー（2026）。欧州 ERBP の意見書（2026）と HIF-PH 阻害薬の文書（2024）。英国 NICE NG203・UKKA 2025。米国 FDA・欧州 EMA の添付文書</td></tr>
+            <tr><td>ESA を始める Hb</td><td><b>ガイド2024</b>：保存期は 10 未満にならないように治療の開始を考慮<br><b>JSDT 2015</b>：保存期と腹膜透析は複数回 11 未満で（2C・2D）、血液透析は 10 未満で（1C）<br><b>電子添文</b>：ESA（ネスプ・ミルセラ）は日常生活に支障がある人に限り、保存期・腹膜透析と活動性の高い若い血液透析で 11 未満、ほかの血液透析で 10 未満。エポエチンは 10 未満。HIF-PH 阻害薬は ESA を使っていない人で、保存期・腹膜透析 11 未満、血液透析 10 未満</td><td><b>KDIGO 2026</b>：透析は 9.0〜10.0 以下（2D）。保存期は推奨の文に数値がなく（2D）、本文が多くの人で 8.5〜10.0 とする<br><b>FDA</b>：10 未満。保存期は輸血の危険を減らしたいときだけ考慮</td></tr>
+            <tr><td>目標 Hb</td><td><b>GL2023</b>：保存期で 13 以上を目指さない（2B）、下限は 10 を目安（なし D）<br><b>JSDT 2015</b>：保存期と腹膜透析は 11 以上 13 未満（2C・2D）、血液透析は週初めの採血で 10 以上 12 未満（1C）</td><td><b>KDIGO 2026</b>：11.5 未満を目標にする（1D）<br><b>FDA</b>：保存期は 10 を超えたら、透析は 11 に近づいたら減量か休薬<br><b>ERBP 2026・NICE・UKKA 2025</b>：10〜12</td></tr>
+            <tr><td>鉄の基準と上限</td><td>補う目安は TSAT 20% 未満かフェリチン 100 未満（ガイド2024）。上限はフェリチン 300（JSDT 2015 2D、ガイド2024）</td><td><b>KDIGO 2026</b>：保存期はフェリチン 100 未満かつ TSAT 40% 未満なども補う（2D）。血液透析はフェリチン 500 以下かつ TSAT 30% 以下（2D）。上限はフェリチン 700 超か TSAT 40% 以上（PP）。米国の血液透析のフェリチンは中央値 718 で、日本は 83（DOPPS）</td></tr>
+            <tr><td>ESA か HIF-PH 阻害薬か</td><td>患者の状態・好み・通院の回数などで医師が選び、併用しない（JSN の recommendation）。ガイド2024 は HIF-PH 阻害薬をリスクとベネフィットを考えて使うことを推奨。順番は決めていない</td><td><b>KDIGO 2026</b>：ESA を第一選択にする（2D）。経口を望む人は危険を知ったうえで HIF-PH 阻害薬を選んでよい。がん・多発性嚢胞腎・増殖網膜症などでは避ける（PP）<br><b>ERBP 2026</b>：欧州では ESA と承認された HIF-PH 阻害薬のどちらも選択肢<br><b>UKKA 2025</b>：保存期で Hb 10.5 未満の症候性貧血に、鉄を補ったあと提供する（1B）</td></tr>
+            <tr><td>HIF-PH 阻害薬の承認</td><td>5剤（ロキサデュスタット〔エベレンゾ〕・ダプロデュスタット〔ダーブロック〕・バダデュスタット〔バフセオ〕・エナロデュスタット〔エナロイ〕・モリデュスタット〔マスーレッド〕）が保存期・透析とも使える</td><td><b>米国</b>：バダデュスタットだけ、透析を3か月以上受けている成人。ダプロデュスタットは販売中止、ロキサデュスタットは未承認<br><b>EU</b>：ロキサデュスタットは保存期も含む。バダデュスタットは透析だけ</td></tr>
+            <tr><td>輸血</td><td>慢性の腎性貧血では、Hb 7 以上なら特殊な場合を除いて輸血せず、必要最小限にする（赤血球 GL、弱い推奨 2C）。移植の候補者ではできるだけ避ける（赤血球 GL・JSDT 2015 とも 1C）</td><td><b>KDIGO 2026</b>：Hb の数字でなく症状と徴候で決める。移植の候補者ではできるだけ避ける（どちらも PP）。急な出血などで急いで補正が要るときは輸血を考える（PP）。血行動態の安定した入院中の成人では、Hb 7 未満（心臓手術は 7.5、整形外科手術や心血管病のある人は 8 未満）での制限的な輸血を使える（KDIGO が引用する AABB 2023）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>72歳の男性で、糖尿病関連腎臓病の G4（eGFR 22）と言われている。息切れが少し増えた。Hb 9.4 g/dL、MCV 84 fL、網赤血球は正常、フェリチン 60 ng/mL、TSAT 15%、CRP 0.1 mg/dL だった。黒色便はない。3年前に大腸がんの手術を受け、再発はない。次に何をするか、ESA と HIF-PH 阻害薬のどちらを考えるかを話し合う（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：TSAT 20% 未満でフェリチン 100 未満なので、ガイド2024 に従ってまず鉄を補う。JSDT 2015 が ESA の前の鉄を提案するのは、フェリチン 50 未満のときである。保存期なので飲み薬から始め、便潜血など出血も確かめる。Hb が 10 を下回ったままなら腎臓内科に相談する。がんの手術後なので、ESA は得失を検討して決める（ガイド2024）。HIF-PH 阻害薬を考えるなら、始める前に悪性腫瘍を調べて慎重に判断する（JSN の recommendation）。</li>
+          <li><b>米国</b>：フェリチン 100 未満かつ TSAT 40% 未満なので、鉄を補う（KDIGO 2026、2D）。経口か静注かは、本人の希望と貧血・鉄欠乏の程度などで選ぶ。KDOQI は TSAT 20% 未満でも出血を探すよう勧める。ESA は Hb が 8.5〜10 ほどで始め、11.5 未満を目標にする。がんの既往では、ESA の得失を本人と話し合う（KDIGO 2026）。活動性のがんや、完全寛解から 2〜5 年たっていないがんでは HIF-PH 阻害薬を避ける（PP、試験の除外基準による）。この人は術後3年で、この幅に入る。そもそも米国では保存期に使える HIF-PH 阻害薬がない。TREAT では、糖尿病で Hb 13 を目指すと脳卒中が増え、がんの既往がある人でがん死が多かった。</li>
+          <li><b>教えるポイント</b>：鉄を先に整える（3ステップの2）と、腎臓内科と決めて Hb を上げすぎない（3ステップの3）。がんの既往は、ESA と HIF-PH 阻害薬のどちらを選ぶかにも響く。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本透析医学会. 2015年版 慢性腎臓病患者における腎性貧血治療のガイドライン. 透析会誌 2016;49(2):89–158.</li>
+        <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン 2023. 東京医学社, 2023（第9章 腎性貧血）.</li>
+        <li>日本腎臓学会. CKD 診療ガイド 2024. 東京医学社, 2024（学会公開 PDF v3、第9章 誌 p.59–63。正誤表は第4刷まで）.</li>
+        <li>日本腎臓学会. HIF-PH 阻害薬適正使用に関する recommendation（2020年9月29日）. 日腎会誌 2020;62(7):711–716.</li>
+        <li>日本輸血・細胞治療学会. 科学的根拠に基づいた赤血球製剤の使用ガイドライン（改訂第3版）. 日本輸血細胞治療学会誌 2024;70(6):579–596. あわせて同学会. 輸血療法実践ガイド（令和8年2月）.</li>
+        <li>厚生労働省. 使用上の注意の改訂指示：ロキサデュスタット（2022年11月16日）、ダプロデュスタット（2024年7月17日）、カルボキシマルトース第二鉄・含糖酸化鉄（2026年6月16日、医薬安発0616第1号）. あわせて PMDA 調査結果報告書（デルイソマルトース第二鉄は改訂不要）.</li>
+        <li>厚生労働省. 令和8年度 診療報酬の算定方法の一部改正に伴う実施上の留意事項について 別添1 医科診療報酬点数表（2026年12月2日訂正後）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ネスプ注射液（2026年10月 第3版）、ミルセラ注シリンジ（2023年4月 第2版）、エスポー注射液750・皮下用24000シリンジ（2020年12月 第1版）、エポジン注シリンジ（2020年1月 第1版）、エベレンゾ錠（2025年5月 第9版）、ダーブロック錠（2026年2月 第5版）、バフセオ錠（2025年12月 第5版）、エナロイ錠（2026年12月 第7版）、マスーレッド錠（2022年8月 第4版）、フェロミア錠・顆粒（2023年7月 第1版）、フェロ・グラデュメット錠（2024年7月 第2版）、リオナ錠（2026年7月 第5版）、フェジン静注（2026年6月 第2版）、フェインジェクト静注（2026年6月 第6版）、モノヴァー静注（2022年3月 第1版）. あわせてインタビューフォーム（リオナ 2026年7月 第18版、フェインジェクト 2026年10月 第6版、モノヴァー 2024年2月 第3版）、モノヴァーの RMP.</li>
+        <li>KDIGO Anemia Work Group. KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in Chronic Kidney Disease. Kidney Int 2026;109(1S):S1–S99. doi:10.1016/j.kint.2025.06.006. PMID 41485812</li>
+        <li>Jalal DI, et al. KDOQI US Commentary on the KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in CKD. Am J Kidney Dis 2026;88(1):1–17. PMID 42095795</li>
+        <li>Del Vecchio L, et al. KDIGO 2026 Clinical Practice Guideline for Anemia in Chronic Kidney Disease (CKD): a commentary from the European Renal Best Practice (ERBP). Nephrol Dial Transplant 2026;41(8):1554–1572. PMID 41604211（訂正 2026年10月30日、PMID 42765289）</li>
+        <li>Stoumpos S, et al. Hypoxia-inducible factor prolyl hydroxylase inhibitors for anaemia in chronic kidney disease: a clinical practice document by the European Renal Best Practice board of the European Renal Association. Nephrol Dial Transplant 2024;39:1710–1730. doi:10.1093/ndt/gfae075</li>
+        <li>NICE. Chronic kidney disease: assessment and management (NG203). 2021年8月公開、2021年11月更新、2026年10月に小さな修正.</li>
+        <li>Bhandari S, et al. UK kidney association clinical practice guideline: update of anaemia of chronic kidney disease. BMC Nephrol 2025;26:193. PMID 40240983</li>
+        <li>FDA 添付文書（DailyMed）：Epogen（2024年12月改訂）、Aranesp（2024年12月改訂）、Mircera（2024年6月改訂）、Vafseo（2026年3月改訂）、Jesduvroq（2023年8月改訂、販売中止）、Auryxia（2026年10月改訂）、Injectafer（2026年8月改訂）、Monoferric（2026年10月改訂）.</li>
+        <li>EMA 製品概要（SmPC）：Evrenzo（2026年5月更新）、Vafseo（2026年8月更新）.</li>
+        <li>Besarab A, et al. The effects of normal as compared with low hematocrit values in patients with cardiac disease who are receiving hemodialysis and epoetin. N Engl J Med 1998;339:584–590. PMID 9718377</li>
+        <li>Singh AK, et al. Correction of anemia with epoetin alfa in chronic kidney disease (CHOIR). N Engl J Med 2006;355:2085–2098. PMID 17108343</li>
+        <li>Drüeke TB, et al. Normalization of hemoglobin level in patients with chronic kidney disease and anemia (CREATE). N Engl J Med 2006;355:2071–2084. PMID 17108342</li>
+        <li>Pfeffer MA, et al. A trial of darbepoetin alfa in type 2 diabetes and chronic kidney disease (TREAT). N Engl J Med 2009;361:2019–2032. PMID 19880844</li>
+        <li>Tsubakihara Y, et al. High target hemoglobin with erythropoiesis-stimulating agents has advantages in the renal function of non-dialysis chronic kidney disease patients. Ther Apher Dial 2012;16:529–540. PMID 23190512</li>
+        <li>Hayashi T, et al. Darbepoetin alfa in patients with advanced CKD without diabetes: randomized, controlled trial (PREDICT). Clin J Am Soc Nephrol 2020;15:608–615. PMID 32245781</li>
+        <li>Singh AK, et al. Daprodustat for the treatment of anemia in patients not undergoing dialysis (ASCEND-ND). N Engl J Med 2021;385:2313–2324. PMID 34739196</li>
+        <li>Singh AK, et al. Daprodustat for the treatment of anemia in patients undergoing dialysis (ASCEND-D). N Engl J Med 2021;385:2325–2335. PMID 34739194</li>
+        <li>Chertow GM, et al. Vadadustat in patients with anemia and non-dialysis-dependent CKD (PRO2TECT). N Engl J Med 2021;384:1589–1600. PMID 33913637</li>
+        <li>Eckardt KU, et al. Safety and efficacy of vadadustat for anemia in patients undergoing dialysis (INNO2VATE). N Engl J Med 2021;384:1601–1612. PMID 33913638</li>
+        <li>Provenzano R, et al. Efficacy and cardiovascular safety of roxadustat for treatment of anemia in patients with non-dialysis-dependent CKD: pooled results of three randomized clinical trials. Clin J Am Soc Nephrol 2021;16:1190–1200. PMID 34362786</li>
+        <li>Barratt J, et al. Roxadustat for the treatment of anaemia in chronic kidney disease patients not on dialysis: a phase 3, randomized, open-label, active-controlled study (DOLOMITES). Nephrol Dial Transplant 2021;36:1616–1628. PMID 34077510</li>
+        <li>日本の第3相：Akizawa T, et al. J Am Soc Nephrol 2020;31:1628–1639（ロキサデュスタット、血液透析）. Nangaku M, et al. Am J Nephrol 2021;52:26–35（ダプロデュスタット、保存期）. Nangaku M, et al. J Am Soc Nephrol 2021;32:1779–1790（バダデュスタット、保存期）. Akizawa T, et al. Kidney Int Rep 2021;6:1840–1849（エナロデュスタット、保存期）. Yamamoto H, et al. Am J Nephrol 2021;52:871–883（モリデュスタット、保存期）.</li>
+        <li>Macdougall IC, et al. Intravenous iron in patients undergoing maintenance hemodialysis (PIVOTAL). N Engl J Med 2019;380:447–458. PMID 30365356</li>
+        <li>Macdougall IC, et al. FIND-CKD: a randomized trial of intravenous ferric carboxymaltose versus oral iron in patients with chronic kidney disease and iron deficiency anaemia. Nephrol Dial Transplant 2014;29:2075–2084. PMID 24891437</li>
+        <li>Agarwal R, et al. A randomized trial of intravenous and oral iron in chronic kidney disease (REVOKE). Kidney Int 2015;88:905–914. PMID 26083656</li>
+        <li>Wolf M, et al. Effects of iron isomaltoside vs ferric carboxymaltose on hypophosphatemia in iron-deficiency anemia (PHOSPHARE-IDA). JAMA 2020;323:432–443. PMID 32016310</li>
+        <li>Leffell MS, et al. Red blood cell transfusions and the risk of allosensitization in patients awaiting primary kidney transplantation. Transplantation 2014;97:525–533. PMID 24300013</li>
+        <li>Akizawa T, et al. Japanese haemodialysis anaemia management practices and outcomes (1999–2006): results from the DOPPS. Nephrol Dial Transplant 2008;23:3643–3653. PMID 18577535</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
