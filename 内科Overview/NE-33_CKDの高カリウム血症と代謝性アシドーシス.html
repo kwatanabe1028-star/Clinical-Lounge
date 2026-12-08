@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CKD の高カリウム血症と代謝性アシドーシス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 1. マトリックス */
+    .mx { margin: 4px 0 0; }
+    .mx__leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: .75rem; color: var(--lg-text-sub); }
+    .mx__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .mx__sw { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: .8125rem; }
+    .mx__wrap { overflow: auto; max-height: min(calc(100vh - 140px), 760px); max-height: min(calc(100svh - 140px), 760px); scroll-margin-top: 126px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: var(--lg-white); }
+    .mx__t { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; font-size: .75rem; }
+    .mx__t th, .mx__t td { border-bottom: 1px solid var(--lg-line-soft); border-right: 1px solid var(--lg-line-soft); padding: 6px 4px; text-align: center; vertical-align: middle; }
+    .mx__t thead th { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; line-height: 1.35; position: sticky; top: 0; z-index: 2; }
+    .mx__t thead th small { display: block; font-weight: 400; opacity: .8; font-size: .625rem; }
+    .mx__t tbody th { text-align: left; background: var(--lg-paper); color: var(--lg-ink); font-weight: 700; position: sticky; left: 0; z-index: 1; min-width: 9.5em; max-width: 11em; padding: 6px 8px; }
+    .mx__t tbody th small { display: block; font-weight: 400; color: var(--lg-text-sub); font-size: .625rem; line-height: 1.4; }
+    .mx__t thead th.mx__corner { position: sticky; left: 0; top: 0; z-index: 3; text-align: left !important; padding-left: 8px !important; font-size: .6875rem; }
+    .mx__c b { display: block; font-size: 1rem; line-height: 1.1; }
+    .mx__c small { display: block; font-size: .5625rem; line-height: 1.3; margin-top: 2px; }
+    .mx__c--best { background: var(--lg-green); color: var(--lg-white); }
+    .mx__c--ok { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .mx__c--care { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .mx__c--no { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .mx__blank { color: var(--lg-text-faint); }
+    .mx__swipe { display: none; margin: 0 0 4px; text-align: center; font-size: .625rem; color: var(--lg-text-faint); }
+    /* 1b. 基礎疾患・検査所見から選ぶ */
+    .fd { margin: 4px 0 0; }
+    .fd__grp + .fd__grp { margin-top: 14px; }
+    .fd__gh { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-text-sub); letter-spacing: .04em; }
+    .fd__row { border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: var(--lg-white); }
+    .fd__row + .fd__row { margin-top: 6px; }
+    .fd__row summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px 8px 34px; position: relative; }
+    .fd__row summary::-webkit-details-marker { display: none; }
+    .fd__row summary::before { content: ""; position: absolute; left: 13px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--lg-ink); border-bottom: 2px solid var(--lg-ink); transform: translateY(-70%) rotate(-45deg); transition: transform .15s; }
+    .fd__row[open] summary::before { transform: translateY(-50%) rotate(45deg); }
+    .fd__row[open] summary { background: var(--lg-paper); border-bottom: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm) var(--lg-r-sm) 0 0; }
+    .fd__nm { flex: 1; min-width: 0; }
+    .fd__nm b { display: block; font-size: .875rem; color: var(--lg-ink); }
+    .fd__nm small { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fd__cnt { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 46%; }
+    .fd__n { display: inline-block; min-width: 2.2em; padding: 1px 6px; border-radius: 999px; font-size: .6875rem; font-weight: 700; text-align: center; }
+    .fd__list { list-style: none; margin: 0; padding: 4px 10px 0; }
+    .fd__it { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--lg-line-soft); }
+    .fd__mk { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-size: .875rem; }
+    .fd__cl { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); line-height: 1.5; }
+    .fd__cl small { margin-left: .5em; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fd__why { margin: 2px 0 0; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .fd__src { color: var(--lg-text-sub); font-size: .6875rem; }
+    .fd__rest { margin: 0; padding: 6px 10px 10px; font-size: .6875rem; color: var(--lg-text-faint); }
+    .fd figcaption { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    .mx figcaption { margin: 8px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    .mx__swipe { display: block; }
+
+
+    /* K が上がるしくみの模式図（NE-33） */
+    .mk { margin: 6px 0 4px; }
+    .mk figcaption b { display: block; font-size: .9375rem; color: var(--lg-ink); margin-bottom: 2px; }
+    .mk figcaption span { display: block; font-size: .75rem; color: var(--lg-text-sub); line-height: 1.7; margin-bottom: 8px; }
+    .mk svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+    .mk__b { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1; }
+    .mk__b--root { fill: var(--lg-white); }
+    .mk__b--key { fill: #F6E7A6; stroke: #C9B25A; }
+    .mk__b--in { fill: #FBE3DC; stroke: #E3A999; }
+    .mk__t { font-size: 14px; fill: var(--lg-ink); font-weight: 700; }
+    .mk__ar { fill: none; stroke: var(--lg-text-sub); stroke-width: 1.6; }
+    .mk__hd { fill: var(--lg-text-sub); }
+    .mk__tg { fill: var(--lg-ink); }
+    .mk__tgt { font-size: 13px; fill: var(--lg-white); font-weight: 700; }
+    .mk__leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .mk__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .mk__sw { display: inline-block; width: 18px; height: 10px; border-radius: 5px; }
+    .mk__sw--tg { background: var(--lg-ink); }
+    .mk__sw--in { background: #FBE3DC; border: 1px solid #E3A999; }
+    /* 重曹を始める値の帯の図（NE-33） */
+    .bc { margin: 6px 0 4px; }
+    .bc figcaption b { display: block; font-size: .9375rem; color: var(--lg-ink); margin-bottom: 2px; }
+    .bc figcaption span { display: block; font-size: .75rem; color: var(--lg-text-sub); line-height: 1.7; margin-bottom: 8px; }
+    .bc svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+    .bc__src { font-size: 13px; fill: var(--lg-ink); font-weight: 700; }
+    .bc__gr { font-weight: 400; fill: var(--lg-text-sub); }
+    .bc__track { fill: #F2F2F2; }
+    .bc__lo { fill: #F4C7BA; }
+    .bc__band { fill: #9FCBB4; }
+    .bc__cut { stroke: var(--lg-ink); stroke-width: 2; }
+    .bc__lab { font-size: 13px; fill: var(--lg-text); }
+    .bc__ax { stroke: var(--lg-text-sub); stroke-width: 1; }
+    .bc__tk { stroke: var(--lg-text-sub); stroke-width: 1; }
+    .bc__tkt { font-size: 13px; fill: var(--lg-text-sub); }
+    .bc__unit { font-size: 13px; fill: var(--lg-text-sub); }
+    .bc__leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .bc__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .bc__sw { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+    .bc__sw--lo { background: #F4C7BA; }
+    .bc__sw--band { background: #9FCBB4; }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="CKD の高カリウム血症と代謝性アシドーシス">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Hyperkalemia and Metabolic Acidosis in CKD</span>
+      <h1 class="lg-pagehead__ttl">CKD の高カリウム血症と代謝性アシドーシス</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-33 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1・腎臓6</small>
+      </p>
+      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-05_高カリウム血症.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高カリウム血症 →</a><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-30_降圧薬の使い分け.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">降圧薬の使い分け →</a></p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">CKD の高 K は守る薬を止める前に下げる手を重ね、重曹は日本は HCO3⁻ 22 未満、KDIGO は 18 未満を防ぐ目安で使う。</h2>
+        <p class="kp1__lede">CKD の高カリウム血症と代謝性アシドーシスの考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>まず K を上げている原因を正す</b><span>心電図の変化や症状がある高 K は、「高カリウム血症」のページの急性期の治療を先にする。急がなければ、溶血などで見かけ上高く出ていないかを確かめ、NSAIDs・ST 合剤・K の多い加工食品・便秘・脱水を見直す。日本の CKD 診療 GL2023 は K を 4.0 以上 5.5 未満に保つことを推奨する（1C）。KDIGO 2024 も、K が 5.5 を超えたら最初に併用薬と食事を見直す（図32）。</span></li>
+        <li><span class="kp1__no">2</span><b>RAS 阻害薬・MRA は減らす前に、利尿薬・重曹・吸着薬を足せないか考える</b><span>日本の資料はここで分かれる。CKD 診療ガイド2024 は、K 5.5 以上で休薬や専門医への紹介を検討するとしながら、中止せずに対応できる場合も多いとする。高血圧の JSH2025 は、ARB を K 5.5 以上で中止して専門医に相談するとし、吸着薬は費用対効果を重んじて高価なものは緊急用にとっておくとする（原文の言い方で、電子添文はロケルマ・ビルタサを緊急の治療に使わないとする）。KDIGO は、高 K の多くは減量や中止より K を下げる手立てで対処できるとし（PP 3.6.3）、減量・中止を最後の手段に置く。SGLT2 阻害薬は、2型糖尿病の試験では重い高 K を減らしたので続ける。K の値ごとの扱いは資料で違い、早見表の「K の値と RAS 阻害薬・MRA」にまとめた。</span></li>
+        <li><span class="kp1__no">3</span><b>アシドーシスは G3b から静脈血ガスで測り、重曹は日本は HCO3⁻ 22 未満、KDIGO は 18 未満を防ぐ目安で考える</b><span>日本の CKD 診療 GL2023 は、保存期 G3〜G5 のアシドーシスに重曹などを浮腫悪化に注意しながら使うことを提案する（2B）。KDIGO 2024 は、重炭酸 18 未満のような問題になるアシドーシスを防ぐために薬を考え、正常上限を超えないようにする（どちらも PP）。日本の GL は、重炭酸が低くても呼吸性アルカローシスのことがあるので pH も見るとする。英国の値と目標の幅は、早見表の「重曹を始める値」の図にある。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>吸着薬で腎臓や命が守れるとは、まだ示されていない</b>：パチロマー・SZC の試験の主要評価項目は、K の値や RAS 阻害薬・MRA を続けられた割合だった。腎の経過を見た STABILIZE-CKD（SZC）は登録不足で中止され、差は出なかったが、人数と期間が足りず結論は出せない。SZC は Na を含み、浮腫と心不全の悪化が多い傾向も複数の試験に出ている（どれも主要評価項目ではない）。</li>
+          <li><b>重曹の電子添文は、浮腫のある人を禁忌にしている</b>：GL2023 は浮腫悪化に注意して使うことを提案するが（2B）、炭酸水素 Na の電子添文は、浮腫などナトリウム摂取制限を必要とする患者を禁忌とする。重曹 1 g には Na が約 12 mEq 入る（計算値）。盲検でプラセボと比べた BiCARB では、身体機能も腎機能も良くならなかった。</li>
+          <li><b>食事の K を、予防のために一律に制限しない</b>：日本の食事療法基準2026 は、高 K のない CKD に K の制限は要らず、不必要な制限を指導するべきではないとする。日本のコホートでは、摂取が 2,000 mg/日を下回ると CKD の進行のリスクが上がった（観察研究）。高 K が続くときに制限する量は、「日本と米国」の表にある。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>CKDの高カリウムでは、腎臓や心臓を守る薬を止める前に、カリウムを下げる手を重ねてください。アシドーシスは、日本では重炭酸22、KDIGOでは18を目安に重曹を考えます。
+
+腎臓の働きが落ちると、尿へカリウムを出す力も、酸を出す力も落ちます。糖尿病のある人では、早い時期から上がります。アシドーシスや便秘も、カリウムを上げる方向に働きます。そこへACE阻害薬やARB、MRAが加わります。
+
+一つ目は、原因を正すことです。心電図が変わっていたり、症状があったりすれば、急性期の治療を先にします。急がなければ、溶血などの見かけの高値を除いてから、NSAIDsやST合剤、カリウムの多い加工食品、便秘を見直します。日本のガイドラインは、カリウムを4.0以上5.5未満に保つことを推奨しています。
+
+二つ目は、薬を減らす前に、ほかの手を足すことです。体液が多ければループ利尿薬を、アシドーシスがあれば重曹を使います。それでも高ければ、吸着薬を足します。SGLT2阻害薬は、2型糖尿病の試験で重い高カリウムを減らしたので、そのまま続けます。日本の手引きは、5.5以上で休薬や紹介を考えるとしながら、中止せずに対応できる場合も多いとしています。一方、高血圧のガイドラインは、ARBを5.5以上で中止して専門医に相談するとしています。KDIGOは、減量や中止を最後の手段に置いています。吸着薬のうち、ロケルマは早く効きますが、ナトリウムを含み、むくみが増えることがあります。ビルタサはナトリウムと交換しませんが、便秘とマグネシウムの低下に気をつけます。ただ、吸着薬で腎臓や命が守れると示した試験は、まだありません。
+
+三つ目は、アシドーシスです。重炭酸は、eGFRが60を下回るころから下がり始めます。日本では、G3bから静脈血ガスで重炭酸を測ります。日本は22未満で、重曹を1日1から1.5グラムで始めることを提案しています。目標は22以上で、上限は24前後です。KDIGOは、18未満のようなアシドーシスを防ぎ、正常上限を超えないようにします。根拠は割れていて、盲検でない試験では腎臓の経過が良く、盲検の試験では差がありませんでした。重曹にはナトリウムが入り、添付文書はむくみのある人を禁忌にしています。
+
+食事のカリウムは、高カリウムがなければ制限しません。減らすときも、野菜や果物を一律に削るのではなく、加工食品から考えます。肉や加工食品の添加物のカリウムは、野菜や果物より吸収されやすいからです。
+
+カリウムが上がったら、まず原因を探してください。守りたい薬は、最後まで残すつもりで組み立てます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表と図を集めた。推奨の強さと日米の違いは、下の「日本と米国」の表にもある。</p>
+      <div class="box">
+        <h3>K が上がるしくみと治療が効く場所</h3>
+        <figure class="mk" id="mkFlow"><figcaption><b>K は、尿・酸・腸の3つの出口が細り、薬と食事が入り口になって上がる</b><span>模式図。数字は入れていない。RAS 阻害薬と MRA は、アルドステロンの働きを抑えて尿へ K を出す力を弱める。糖尿病のある人では、早い病期から K が上がる（KDIGO 2024）。SGLT2 阻害薬は、2型糖尿病の試験で重い高 K を減らしたが、しくみがはっきりしないので図には入れていない。</span></figcaption><p class="mk__leg"><span><i class="mk__sw mk__sw--tg"></i>治療・対策が効く場所</span><span><i class="mk__sw mk__sw--in"></i>K を上げる入り口（薬・食事）</span></p><svg viewBox="0 0 360 352" role="img" aria-label="K は、尿・酸・腸の3つの出口が細り、薬と食事が入り口になって上がる。腎臓の働きが落ちると、尿へ K を出せなくなり、酸がたまって K が細胞の外へ出る。便秘では腸から K を出せない。RAS 阻害薬・MRA などの薬と、加工食品や代替塩の K も入り口になって、血清 K が上がる。利尿薬は尿へ出す所に、重曹は酸に、吸着薬と便通を整えることは腸に、併用薬と食事の見直しは入り口に効く"><defs><marker id="mkHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk__hd"/></marker></defs><rect class="mk__b mk__b--root" x="95" y="6" width="170" height="34" rx="8"/><text class="mk__t" x="180" y="28" text-anchor="middle">腎臓の働きが落ちる</text><rect class="mk__b" x="6" y="76" width="112" height="52" rx="8"/><text class="mk__t" x="62" y="98" text-anchor="middle">尿へ K を</text><text class="mk__t" x="62" y="116" text-anchor="middle">出せない</text><rect class="mk__b" x="124" y="76" width="112" height="52" rx="8"/><text class="mk__t" x="180" y="98" text-anchor="middle">酸がたまり</text><text class="mk__t" x="180" y="116" text-anchor="middle">K が細胞外へ</text><rect class="mk__b" x="242" y="76" width="112" height="52" rx="8"/><text class="mk__t" x="298" y="98" text-anchor="middle">便秘で腸から</text><text class="mk__t" x="298" y="116" text-anchor="middle">出せない</text><rect class="mk__b mk__b--key" x="100" y="196" width="160" height="44" rx="8"/><text class="mk__t" x="180" y="214" text-anchor="middle">血清 K が</text><text class="mk__t" x="180" y="232" text-anchor="middle">上がる</text><rect class="mk__b mk__b--in" x="14" y="270" width="160" height="44" rx="8"/><text class="mk__t" x="94" y="288" text-anchor="middle">K を上げる薬</text><text class="mk__t" x="94" y="306" text-anchor="middle">RAS 阻害薬・MRA</text><rect class="mk__b mk__b--in" x="186" y="270" width="160" height="44" rx="8"/><text class="mk__t" x="266" y="288" text-anchor="middle">食事の K</text><text class="mk__t" x="266" y="306" text-anchor="middle">加工食品・代替塩</text><path class="mk__ar" d="M140,40 L80,74" marker-end="url(#mkHead)"/><path class="mk__ar" d="M220,40 L190,74" marker-end="url(#mkHead)"/><path class="mk__ar" d="M100,128 L150,194" marker-end="url(#mkHead)"/><path class="mk__ar" d="M180,128 L180,194" marker-end="url(#mkHead)"/><path class="mk__ar" d="M260,128 L230,194" marker-end="url(#mkHead)"/><path class="mk__ar" d="M120,270 L150,242" marker-end="url(#mkHead)"/><path class="mk__ar" d="M240,270 L210,242" marker-end="url(#mkHead)"/><rect class="mk__tg" x="14" y="138" width="72" height="22" rx="11"/><text class="mk__tgt" x="50" y="154" text-anchor="middle">利尿薬</text><rect class="mk__tg" x="186" y="138" width="56" height="22" rx="11"/><text class="mk__tgt" x="214" y="154" text-anchor="middle">重曹</text><rect class="mk__tg" x="276" y="138" width="72" height="22" rx="11"/><text class="mk__tgt" x="312" y="154" text-anchor="middle">吸着薬</text><rect class="mk__tg" x="262" y="163" width="92" height="22" rx="11"/><text class="mk__tgt" x="308" y="179" text-anchor="middle">便通を整える</text><rect class="mk__tg" x="38" y="322" width="112" height="22" rx="11"/><text class="mk__tgt" x="94" y="338" text-anchor="middle">併用薬を見直す</text><rect class="mk__tg" x="216" y="322" width="100" height="22" rx="11"/><text class="mk__tgt" x="266" y="338" text-anchor="middle">食事を見直す</text></svg></figure>
+      </div>
+      <div class="box">
+        <h3>K の値と RAS 阻害薬・MRA</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>K（mEq/L）</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>6.0 以上</td><td><b>CKD 診療ガイド2024</b>：DKD では RA 系阻害薬の中止を考慮（p.39）<br><b>JSH2025</b>：ARB は 5.5 以上で中止し専門医に相談。MRA は直ちに中止<br><b>心不全 GL2025</b>：6.5 超は緊急治療と RAAS 阻害薬の減量・中止</td><td><b>NICE</b>：K を上げるほかの薬を止めても 6.0 以上なら、RAS 阻害薬を中止<br><b>UKKA 2026</b>：吸着薬の対象に当てはまらなければ RAS 阻害薬・MRA を中止（1B）。パチロマーは、高 K のために RAS 阻害薬を十分に使えていない人で 6.0 以上が続くときの選択肢（1A）</td></tr>
+            <tr><td>5.5〜5.9</td><td><b>CKD 診療ガイド2024</b>：休薬や専門医への紹介を検討。中止せずに対応できる場合も多く、臓器保護を期待して続けることも考慮する（p.78）。DKD では減量を考慮（p.39）<br><b>ケレンディア電子添文</b>：5.5 超で中止し、5.0 以下に下がれば 10 mg で再開できる<br><b>JSH2025</b>：ARB は中止し専門医に相談。MRA は減量か中止を考慮<br><b>心不全 GL2025</b>：6.5 までは吸着薬と減量・中止を考慮</td><td><b>KDIGO 2024</b>：5.5 超は図32 の順（併用薬と食事 → 利尿薬・重炭酸・吸着薬 → 最後に減量・中止）。フィネレノンは休薬（図26）。作業部会はこの値を控えめとし、5.5〜6.0 で MRA を続けることも妥当としうる（図26 の注）<br><b>UKKA 2026</b>：監視を増やし、減量を考慮（1B）。SZC は、高 K のために RAS 阻害薬を十分に使えていない人で 5.5 以上が続くときの選択肢（1A）</td></tr>
+            <tr><td>5.0〜5.4</td><td><b>CKD 診療 GL2023</b>：5.5 未満に保つ（1C）。5.1〜5.4 は個別に対応する<br><b>ケレンディア電子添文</b>：4.8 超 5.5 以下は量を維持<br><b>JSH2025</b>：MRA は減量<br><b>心不全 GL2025</b>：吸着薬を考慮</td><td><b>KDIGO 2024</b>：フィネレノンは 4.9〜5.5 なら続ける（図26）<br><b>UKKA 2026</b>：5.0 超では ACE 阻害薬・ARB を始めるときに慎重になり（1A）、MRA は始めない（1B）</td></tr>
+          </tbody></table></div>
+        <p class="lede">日本の CKD 診療 GL2023 は、G4・G5 でも RA 系阻害薬を一律には中止しないことを提案する（2C）。JSH2025 は、K が上がったら原因の薬を減らすか止め、できれば腎臓専門医に早く紹介するとし、K を下げる助けになりうる手として利尿薬・食事・便秘・吸着薬・アシドーシスの補正を挙げる（表9-4）。進んだ CKD で RAS 阻害薬をやめた STOP-ACEi では、3年後の eGFR に差がなかった。日本の循環器と腎臓の医師の合意（Circ J 2025、ロケルマの会社の資金による）は、心不全と CKD のある人で K が 5.0 を超え 5.5 以下なら、吸着薬で K を管理し、RAS 阻害薬などを減らさずに続けるとした。</p>
+      </div>
+      <div class="box">
+        <h3>日本の K 吸着薬</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>一般名（商品名）</th><th>しくみと効き始め</th><th>量（電子添文）</th><th>主な注意（電子添文）</th><th>試験</th></tr></thead>
+          <tbody>
+            <tr><td>ポリスチレンスルホン酸 Na（ケイキサレート）</td><td>腸で Na と K を交換する樹脂。1 g に Na 約 100 mg（4.4 mEq）</td><td>1日 30 g を2〜3回に分ける。注腸は1回 30 g</td><td>効能は腎不全による高 K に限る。心不全の誘発・浮腫、腸穿孔・腸壊死</td><td>海外の小さな RCT で7日の K が下がった（代理指標）。海外の観察研究で重い消化管のイベントが多かった（HR 1.94）</td></tr>
+            <tr><td>ポリスチレンスルホン酸 Ca（カリメート、ポリスチレンスルホン酸 Ca 経口ゼリー）</td><td>腸で Ca と K を交換する樹脂</td><td>樹脂として1日 15〜30 g（経口液・ゼリーでは 75〜150 g）を2〜3回に分ける</td><td>効能は腎不全に伴う高 K に限る。腸閉塞は禁忌。腸管穿孔・大腸潰瘍。副甲状腺機能亢進症・多発性骨髄腫で Ca が上がることがある</td><td>日本の CKD 診療ガイド2024 は、慢性の高 K に樹脂も検討するとする。英国の UKKA 2026 は、慢性の高 K にもう使わないことを提案（2C）</td></tr>
+            <tr><td>パチロマー（ビルタサ）</td><td>主に大腸で Ca と K を交換する。7時間後から下がる（外国人のデータ）</td><td>8.4 g を1日1回から。1週以上あけて 8.4 g ずつ増やし、最高 25.2 g</td><td>腸閉塞は禁忌。便秘 14.5%。Mg が下がる。ニューキノロン・甲状腺ホルモン・メトホルミンと3時間以上あける</td><td>AMBER・OPAL-HK など。K と薬を続けられた割合（代理指標）</td></tr>
+            <tr><td>ジルコニウムシクロケイ酸 Na（ロケルマ）</td><td>腸の全体で H・Na と K を交換する。1時間後から下がり、24〜48時間で正常に</td><td>10 g を1日3回で2日（最長3日）。続けるときは 5 g を1日1回（最高 15 g）。血液透析中は非透析日に 5 g</td><td>5 g に Na 約 0.4 g。心不全の悪化、低 K 11.5%。アゾール系抗真菌薬・抗 HIV 薬・チロシンキナーゼ阻害薬・タクロリムスと2時間あける</td><td>HARMONIZE など。K の値（代理指標）。腎の経過を見た STABILIZE-CKD は中止</td></tr>
+          </tbody></table></div>
+        <p class="lede">ロケルマとビルタサは、効き始めが遅いので緊急の治療には使わない（電子添文）。日本の CKD 診療ガイド2024 は、緊急処置のあとや管理が難しい慢性の高 K にロケルマも検討するとし、吸着薬の表にビルタサ（2024年9月承認）は載っていない。米国と欧州では、SZC の維持量の上限（米国 15 g、欧州 10 g）とほかの飲み薬との間隔が日本と違う（「日本と米国」の表）。</p>
+      </div>
+      <div class="box">
+        <h3>患者の状態から見る吸着薬・利尿薬・重曹</h3>
+        <p class="lede">行を押すと、各薬の扱いと理由が開く。</p>
+        <figure class="fd" id="fdBinder"><p class="mx__leg"><span><b class="mx__sw mx__c--best">◎</b>好ましい</span><span><b class="mx__sw mx__c--ok">○</b>使える</span><span><b class="mx__sw mx__c--care">△</b>注意して使う</span><span><b class="mx__sw mx__c--no">×</b>使えない・避ける</span></p><div class="fd__grp"><p class="fd__gh">体液と腎機能</p><details class="fd__row"><summary><span class="fd__nm"><b>浮腫・心不全がある</b></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="好ましい 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 2">○2</span><span class="fd__n mx__c--care" aria-label="注意して使う 2">△2</span><span class="fd__n mx__c--no" aria-label="使えない・避ける 1">×1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="好ましい">◎</b><div><p class="fd__cl">ループ利尿薬（ラシックスほか）</p><p class="fd__why">体液が多ければ、利尿薬で K も出す。心不全 GL2025 はうっ血があれば利尿薬を使う流れにし、UKKA は尿が出て体液が足りている人で慢性高 K の補助になるとする（2C）。<span class="fd__src">（心不全 GL2025 図47、UKKA 2026 7.1）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ポリスチレンスルホン酸 Ca（カリメートほか）</p><p class="fd__why">腸で Ca と K を交換する樹脂で、Na と交換しない。<span class="fd__src">（カリメート添文・IF）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">パチロマー（ビルタサ）</p><p class="fd__why">Ca と K を交換し、Na と交換しないので、浮腫は理論上想定されないとされる。<span class="fd__src">（ビルタサ IF）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ポリスチレンスルホン酸 Na（ケイキサレート）</p><p class="fd__why">Na を含み（1 g に約 100 mg）、電子添文は心不全の誘発・浮腫・血圧上昇を副作用に挙げる。<span class="fd__src">（ケイキサレート添文・IF）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ジルコニウムシクロケイ酸 Na（ロケルマ）</p><p class="fd__why">5 g に Na 約 0.4 g を含み、電子添文は心不全の悪化に注意を促す（うっ血性心不全 0.5%）。HARMONIZE-Global の 10 g で浮腫 15.2%、心不全の REALIZE-K で心血管死か心不全の悪化 11% と 3%（どれも主要評価項目ではない）。<span class="fd__src">（ロケルマ添文・IF、HARMONIZE-Global、REALIZE-K）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使えない・避ける">×</b><div><p class="fd__cl">炭酸水素 Na（重曹）<small>添文で禁忌</small></p><p class="fd__why">電子添文は、浮腫などナトリウム摂取制限を必要とする患者を禁忌とする。CKD 診療 GL2023 は浮腫悪化に注意しながら使うことを提案する（2B）。<span class="fd__src">（炭酸水素ナトリウム添文 2.1、GL2023 CQ11-2）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details><details class="fd__row"><summary><span class="fd__nm"><b>脱水・尿が少ない</b></span><span class="fd__cnt"><span class="fd__n mx__c--no" aria-label="使えない・避ける 2">×2</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使えない・避ける">×</b><div><p class="fd__cl">ループ利尿薬（ラシックスほか）</p><p class="fd__why">無尿は禁忌。UKKA は、脱水や尿が少ないときは利尿薬を避けるとする。<span class="fd__src">（ラシックス添文 2、UKKA 2026 p.43）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使えない・避ける">×</b><div><p class="fd__cl">サイアザイド系利尿薬</p><p class="fd__why">無尿は禁忌。UKKA は、脱水や尿が少ないときは利尿薬を避けるとする。<span class="fd__src">（フルイトラン添文 2、UKKA 2026 p.43）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details><details class="fd__row"><summary><span class="fd__nm"><b>eGFR 30 未満</b></span><span class="fd__cnt"><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--care" aria-label="注意して使う 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ループ利尿薬（ラシックスほか）</p><p class="fd__why">ラシックスは GFR 20 以下でも利尿効果が期待できる（電子添文）。UKKA も、ループ利尿薬は中等度の腎障害でも効くとする。<span class="fd__src">（ラシックス添文 18.2.2、UKKA 2026 p.43）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">サイアザイド系利尿薬</p><p class="fd__why">UKKA は eGFR 30 を超える人で効くとし、KDIGO の会議報告は GFR 20 未満ではサイアザイドで K の排泄が増えないとする小さな研究を挙げる。日本の電子添文は重篤な腎障害で悪化のおそれとする。<span class="fd__src">（UKKA 2026 p.43、KDIGO 2020 表6、フルイトラン・ナトリックス添文 9.2.2）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details></div><div class="fd__grp"><p class="fd__gh">検査値</p><details class="fd__row"><summary><span class="fd__nm"><b>低 Mg がある</b></span><span class="fd__cnt"><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--care" aria-label="注意して使う 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ジルコニウムシクロケイ酸 Na（ロケルマ）</p><p class="fd__why">1価の陽イオンを選んで結合するので、Mg に影響しない。<span class="fd__src">（UKKA 2026 p.51）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">パチロマー（ビルタサ）</p><p class="fd__why">大腸で Mg も結合する。日本の電子添文の低 Mg 血症は 1% 未満だが、米国の添付文書では 5.3%。欧州の添文は、開始後少なくとも1か月 Mg を測るよう求める。<span class="fd__src">（ビルタサ添文、FDA Veltassa、EMA SmPC）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details><details class="fd__row"><summary><span class="fd__nm"><b>Ca が上がりやすい</b><small>副甲状腺機能亢進症・多発性骨髄腫</small></span><span class="fd__cnt"><span class="fd__n mx__c--care" aria-label="注意して使う 2">△2</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ポリスチレンスルホン酸 Ca（カリメートほか）</p><p class="fd__why">副甲状腺機能亢進症や多発性骨髄腫では、Ca が上がることがある。<span class="fd__src">（カリメート添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">パチロマー（ビルタサ）</p><p class="fd__why">Ca と K を交換する。欧州の添文は、高 Ca のリスクがある人に慎重に使い、開始後少なくとも1か月 Ca を測るとする。<span class="fd__src">（ビルタサ添文、EMA SmPC 4.4）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details><details class="fd__row"><summary><span class="fd__nm"><b>代謝性アシドーシスもある</b></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="好ましい 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="好ましい">◎</b><div><p class="fd__cl">炭酸水素 Na（重曹）</p><p class="fd__why">効能に「アシドーシスの改善」がある。CKD 診療ガイド2024 は、アシドーシスの管理が高 K の改善にもつながる可能性があるとする。英国の UKKA は、重炭酸 22 未満なら高 K の有無によらず使う（1B）。<span class="fd__src">（炭酸水素ナトリウム添文、ガイド2024 p.73、UKKA 2026 6.1）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ジルコニウムシクロケイ酸 Na（ロケルマ）<small>重炭酸が少し上がる</small></p><p class="fd__why">米国の添付文書では、重炭酸が用量に応じて少し上がる（10 g で 2.3 mmol/L）。腸でアンモニウムを結合するためと考えられている。<span class="fd__src">（FDA Lokelma 12.2、Roger 2021）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details></div><div class="fd__grp"><p class="fd__gh">腸と飲み薬</p><details class="fd__row"><summary><span class="fd__nm"><b>便秘がある</b></span><span class="fd__cnt"><span class="fd__n mx__c--care" aria-label="注意して使う 4">△4</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ポリスチレンスルホン酸 Na（ケイキサレート）</p><p class="fd__why">腸穿孔・腸潰瘍・腸壊死が重大な副作用にある。米国の添付文書は、腸の動きが正常な人だけに使い、便秘になったら中止するとする。<span class="fd__src">（ケイキサレート添文 11、FDA SPS 5.1）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ポリスチレンスルホン酸 Ca（カリメートほか）</p><p class="fd__why">腸閉塞は禁忌で、腸管穿孔・腸閉塞・大腸潰瘍が重大な副作用にある。<span class="fd__src">（カリメート添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">パチロマー（ビルタサ）</p><p class="fd__why">腸閉塞は禁忌。便秘は 14.5%。<span class="fd__src">（ビルタサ添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ジルコニウムシクロケイ酸 Na（ロケルマ）</p><p class="fd__why">便秘は 10% 未満。米国の添付文書は、重い便秘や腸閉塞のある人では避けるとする。<span class="fd__src">（ロケルマ添文、FDA Lokelma 5.1）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details><details class="fd__row"><summary><span class="fd__nm"><b>ほかの飲み薬が多い</b></span><span class="fd__cnt"><span class="fd__n mx__c--care" aria-label="注意して使う 2">△2</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">パチロマー（ビルタサ）</p><p class="fd__why">日本の電子添文は、ニューキノロン系抗菌薬・甲状腺ホルモン・メトホルミンと3時間以上あけるとする。米国は表に挙げた薬を除くほかの経口薬と、欧州はすべての経口薬と3時間あける。<span class="fd__src">（ビルタサ添文 10.2、FDA Veltassa、EMA SmPC）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ジルコニウムシクロケイ酸 Na（ロケルマ）</p><p class="fd__why">胃の pH を上げるので、アゾール系抗真菌薬・抗 HIV 薬・チロシンキナーゼ阻害薬・タクロリムスとは2時間あける（日本の電子添文）。米国の添付文書は、原則としてほかの経口薬と2時間あける。<span class="fd__src">（ロケルマ添文 10、FDA Lokelma 2.3）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details></div><div class="fd__grp"><p class="fd__gh">使う目的</p><details class="fd__row"><summary><span class="fd__nm"><b>心不全で MRA を使う</b><small>腎不全とは言えない人</small></span><span class="fd__cnt"><span class="fd__n mx__c--ok" aria-label="使える 2">○2</span><span class="fd__n mx__c--no" aria-label="使えない・避ける 2">×2</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">パチロマー（ビルタサ）</p><p class="fd__why">効能は「高カリウム血症」で、腎不全に限らない。心不全 GL2025 は、RAAS 阻害薬（特に MRA）を最適化するための吸着薬を IIa・B-R とする。<span class="fd__src">（ビルタサ添文 4、心不全 GL2025 推奨表71）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ジルコニウムシクロケイ酸 Na（ロケルマ）</p><p class="fd__why">効能は「高カリウム血症」で、腎不全に限らない。心不全 GL2025 は、RAAS 阻害薬（特に MRA）を最適化するための吸着薬を IIa・B-R とする。<span class="fd__src">（ロケルマ添文 4、心不全 GL2025 推奨表71）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使えない・避ける">×</b><div><p class="fd__cl">ポリスチレンスルホン酸 Na（ケイキサレート）</p><p class="fd__why">効能は腎不全に伴う（による）高カリウム血症に限られる。<span class="fd__src">（ケイキサレート添文 4）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使えない・避ける">×</b><div><p class="fd__cl">ポリスチレンスルホン酸 Ca（カリメートほか）</p><p class="fd__why">効能は腎不全に伴う（による）高カリウム血症に限られる。<span class="fd__src">（カリメート添文 4）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details><details class="fd__row"><summary><span class="fd__nm"><b>RAS 阻害薬・MRA を長く続けたい</b></span><span class="fd__cnt"><span class="fd__n mx__c--ok" aria-label="使える 2">○2</span><span class="fd__n mx__c--care" aria-label="注意して使う 2">△2</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">パチロマー（ビルタサ）</p><p class="fd__why">AMBER（eGFR 25〜45）で、12週でスピロノラクトンを続けていた割合が 86% と 66%。根拠は代理指標で、腎・生命予後を見た試験はない。英国は、高 K のために RAS 阻害薬を十分に使えていない CKD 3b〜5 か心不全の人で、K 6.0 以上が続くときに使う（1A）。<span class="fd__src">（AMBER（抄録）、UKKA 2026 9.1）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ジルコニウムシクロケイ酸 Na（ロケルマ）</p><p class="fd__why">単群の12か月の試験で、RAS 阻害薬などを続けたか増やせた人が 87%。腎の経過を見た STABILIZE-CKD は登録不足で中止され、結論は出せない。英国は、高 K のために RAS 阻害薬を十分に使えていない CKD 3b〜5 か心不全の人で、K 5.5 以上が続くときに使う（1A）。<span class="fd__src">（Spinowitz 2019（抄録）、STABILIZE-CKD（登録結果）、UKKA 2026 10.1）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ポリスチレンスルホン酸 Na（ケイキサレート）</p><p class="fd__why">日本の CKD 診療ガイド2024 は、一般診療の慢性高 K に樹脂も検討するとする。海外の観察研究で、使い始めて30日以内の重い消化管のイベントが多かった（HR 1.94）。米国 KDOQI の論評は、資源の乏しい場での短期だけの代わりとする。<span class="fd__src">（ガイド2024 p.74、Noel 2019（観察研究・抄録）、KDOQI 論評 2025）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="注意して使う">△</b><div><p class="fd__cl">ポリスチレンスルホン酸 Ca（カリメートほか）</p><p class="fd__why">日本の CKD 診療ガイド2024 は、一般診療の慢性高 K に樹脂も非ポリマー系も検討するとする。日本の合意（Kitai）でも、中長期に使わないという文は合意に届かなかった（66%）。英国の UKKA 2026 は、慢性の高 K に Ca 型の樹脂をもう使わないことを提案する（2C）。<span class="fd__src">（ガイド2024 p.74、Kitai 2025 p.474・p.476、UKKA 2026 8.1）</span></p></div></li></ul><p class="fd__rest">ほかの薬は特記なし。</p></details></div><figcaption>記号は電子添文・GL・試験から作った目安で、組み合わせの判定はしない。吸着薬の記号は日本の電子添文の効能・禁忌・副作用、CKD 診療ガイド2024、英国 UKKA 2026、海外の試験と添付文書による。利尿薬と重曹の記号は、心不全 GL2025・CKD 診療 GL2023・UKKA 2026・電子添文による。ロケルマとビルタサは、効き始めが遅いので緊急の治療には使わない（電子添文）。急ぐ高 K は「高カリウム血症」のページにある。</figcaption></figure>
+      </div>
+      <div class="box">
+        <h3>重曹を始める値</h3>
+        <figure class="bc" id="bcStart"><figcaption><b>重曹を始める値は、日本と英国 UKKA が 22、NICE が 20、KDIGO が 18</b><span>帯の図。淡い赤はこの値より下で薬を考える範囲（KDIGO では、そこまで下がらないよう防ぎたい範囲）、緑は目指す範囲。KDIGO の 18 は避けたい値の例で、本文は正常域への補正で腎不全が減るとは示されていないので、18 より低い値で始めることも考えうるとする。日本の札の 2B は GL2023 の重曹の推奨の強さで、22 の値は解説による。KDIGO の目標の右端は施設の正常上限で、数値は決めていない。NICE と UKKA は目標値を書いていない。日本の GL2023 は、食事（アルカリ性食品）なら 21 未満を目安にする（2C）。</span></figcaption><p class="bc__leg"><span><i class="bc__sw bc__sw--lo"></i>この値より下で薬を考える（KDIGO は防ぎたい範囲）</span><span><i class="bc__sw bc__sw--band"></i>目指す範囲</span></p><svg viewBox="0 0 360 316" role="img" aria-label="重曹を始める値は、日本と英国 UKKA が 22、NICE が 20、KDIGO が 18。日本は静脈血の HCO3⁻ 22 未満で重曹を始めることを提案し（2B）、目標は 22 以上、上限は 24 前後。KDIGO は 18 未満のようなアシドーシスを防ぐために薬を考え、正常上限を超えない（PP）。英国の NICE は eGFR 30 未満かつ 20 未満で考慮し、UKKA は 22 未満で使う（1B）"><text class="bc__src" x="24" y="20">日本：CKD 診療 GL2023・ガイド2024<tspan class="bc__gr"> 2B</tspan></text><rect class="bc__track" x="24" y="28" width="320" height="14" rx="7"/><rect class="bc__band" x="184" y="28" width="53" height="14"/><rect class="bc__lo" x="24" y="28" width="160" height="14"/><line class="bc__cut" x1="184" y1="23" x2="184" y2="47"/><text class="bc__lab" x="24" y="62">22 未満で始め、22〜24 を目指す</text><text class="bc__src" x="24" y="84">KDIGO 2024<tspan class="bc__gr"> PP</tspan></text><rect class="bc__track" x="24" y="92" width="320" height="14" rx="7"/><rect class="bc__band" x="77" y="92" width="267" height="14"/><rect class="bc__lo" x="24" y="92" width="53" height="14"/><line class="bc__cut" x1="77" y1="87" x2="77" y2="111"/><text class="bc__lab" x="24" y="126">18 未満を防ぎ、正常上限を超えない</text><text class="bc__src" x="24" y="148">英国 NICE NG203<tspan class="bc__gr"> 考慮</tspan></text><rect class="bc__track" x="24" y="156" width="320" height="14" rx="7"/><rect class="bc__lo" x="24" y="156" width="107" height="14"/><line class="bc__cut" x1="131" y1="151" x2="131" y2="175"/><text class="bc__lab" x="24" y="190">20 未満かつ eGFR 30 未満で考える</text><text class="bc__src" x="24" y="212">英国 UKKA 2026<tspan class="bc__gr"> 1B</tspan></text><rect class="bc__track" x="24" y="220" width="320" height="14" rx="7"/><rect class="bc__lo" x="24" y="220" width="160" height="14"/><line class="bc__cut" x1="184" y1="215" x2="184" y2="239"/><text class="bc__lab" x="24" y="254">22 未満で使う</text><line class="bc__ax" x1="24" y1="270" x2="344" y2="270"/><line class="bc__tk" x1="24" y1="270" x2="24" y2="276"/><text class="bc__tkt" x="24" y="290" text-anchor="middle">16</text><line class="bc__tk" x1="77" y1="270" x2="77" y2="276"/><text class="bc__tkt" x="77" y="290" text-anchor="middle">18</text><line class="bc__tk" x1="131" y1="270" x2="131" y2="276"/><text class="bc__tkt" x="131" y="290" text-anchor="middle">20</text><line class="bc__tk" x1="184" y1="270" x2="184" y2="276"/><text class="bc__tkt" x="184" y="290" text-anchor="middle">22</text><line class="bc__tk" x1="237" y1="270" x2="237" y2="276"/><text class="bc__tkt" x="237" y="290" text-anchor="middle">24</text><line class="bc__tk" x1="291" y1="270" x2="291" y2="276"/><text class="bc__tkt" x="291" y="290" text-anchor="middle">26</text><line class="bc__tk" x1="344" y1="270" x2="344" y2="276"/><text class="bc__tkt" x="344" y="290" text-anchor="middle">28</text><text class="bc__unit" x="344" y="308" text-anchor="end">HCO3⁻（mmol/L）</text></svg></figure>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>製剤</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>炭酸水素 Na（重曹）</td><td><b>電子添文</b>：効能はアシドーシスの改善。1日 3〜5 g を数回に分ける。浮腫などナトリウム摂取制限を必要とする患者は禁忌<br><b>GL2023・ガイド2024</b>：1日 1.0〜1.5 g から始める。1 g に Na 約 12 mEq（計算値）</td><td><b>米国</b>：CKD の代謝性アシドーシスに承認された経口アルカリはない（重曹錠は胸やけ用の市販の制酸薬）<br><b>UKKA 2026</b>：Na の負荷で高血圧と浮腫が悪くなりうる</td></tr>
+            <tr><td>クエン酸 K・クエン酸 Na（ウラリット）</td><td><b>電子添文</b>：効能にアシドーシスの改善があり、原則1日 6 g を3〜4回に分ける。腎機能障害では高 K になりやすく、K を定期的に測る。6 g で K 約 27 mEq（計算値）</td><td><b>米国</b>：クエン酸 Na の液は、承認を受けないまま流通する処方薬</td></tr>
+            <tr><td>野菜と果物</td><td><b>GL2023</b>：HCO3⁻ 21 未満でアルカリ性食品を提案（2C）</td><td><b>KDIGO 2024</b>：植物性中心の食事で体内の酸の産生が減り、小さな RCT 4本で重曹と同じくらいの効果だった（本文）</td></tr>
+          </tbody></table></div>
+        <p class="lede">veverimer（Na を含まない酸の結合薬）は、米国の FDA が2020年に承認せず、腎の経過を見た VALOR-CKD でも差がなかった。</p>
+      </div>
+      <div class="box">
+        <h3>主な試験</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象</th><th>比べたもの</th><th>主要評価項目の結果</th><th>種類</th></tr></thead>
+          <tbody>
+            <tr><td>OPAL-HK（2015）</td><td>RAS 阻害薬を飲む CKD、K 5.1〜6.5 未満。中止期 107人</td><td>パチロマーを続けるかやめるか</td><td>中止期の K の上がり方はパチロマーで小さく、高 K（5.5 以上）の再発は 15% と 60%</td><td>代理指標</td></tr>
+            <tr><td>AMBER（2019）</td><td>eGFR 25〜45 と治療抵抗性高血圧、295人</td><td>スピロノラクトンにパチロマーかプラセボを足す</td><td>12週でスピロノラクトンを続けていた割合が 86% と 66%</td><td>代理指標</td></tr>
+            <tr><td>DIAMOND（2022）</td><td>HFrEF 878人（eGFR 30 未満は除く）</td><td>パチロマーとプラセボ</td><td>K の変化の差 −0.10 mmol/L。高 K（5.5 超）HR 0.63</td><td>代理指標</td></tr>
+            <tr><td>HARMONIZE-Global（2020）</td><td>日本を含むアジアとロシアの 267人（CKD 78.3%）</td><td>SZC 5 g・10 g とプラセボ</td><td>8〜29日目の平均 K がプラセボより 5 g で 9.6%、10 g で 17.7% 低い。29日目に K が正常だった割合は 58.6%・77.3% と 24.0%（副次）。10 g で浮腫 15.2%</td><td>代理指標</td></tr>
+            <tr><td>STABILIZE-CKD（2024 中止）</td><td>eGFR 25〜59 でアルブミン尿のある 716人</td><td>SZC とプラセボ（RAS 阻害薬を続ける）</td><td>eGFR の低下の速さに差は出なかった。登録不足で中止、論文なし</td><td>腎の代理指標 eGFR の傾き（結論なし）</td></tr>
+            <tr><td>Neuen 2022</td><td>2型糖尿病の6試験、49,875人</td><td>SGLT2 阻害薬とプラセボ</td><td>重い高 K（6.0 以上）HR 0.84</td><td>代理指標（K の値、個人データの統合解析）</td></tr>
+            <tr><td>STOP-ACEi（2022）</td><td>eGFR 30 未満で進む CKD、411人</td><td>RAS 阻害薬をやめるか続けるか（非盲検）</td><td>3年後の eGFR に差なし</td><td>腎の代理指標 eGFR（非盲検）</td></tr>
+            <tr><td>de Brito-Ashurst（2009）</td><td>CrCl 15〜30、重炭酸 16〜20 の 134人</td><td>重曹と標準治療（非盲検）</td><td>末期腎不全（CrCl 10 未満）が 6.5% と 33%</td><td>腎（非盲検）</td></tr>
+            <tr><td>UBI（2019）</td><td>G3〜G5、重炭酸 18 超 24 未満の 740人</td><td>重曹と標準治療（非盲検）</td><td>Cr の倍化 HR 0.36</td><td>腎（非盲検）</td></tr>
+            <tr><td>BiCARB（2020）</td><td>60歳以上、eGFR 30 未満、重炭酸 22 未満の 300人</td><td>重曹とプラセボ（盲検）</td><td>身体機能に差なし。腎代替療法は 33人と 33人。6分間歩行は重曹で 33 m 短い</td><td>身体機能（盲検で益なし）</td></tr>
+            <tr><td>VALOR-CKD（2024）</td><td>eGFR 20〜40、重炭酸 12〜20 の 1,480人</td><td>veverimer とプラセボ</td><td>腎の複合 HR 0.99。重炭酸の差は約 1 mEq/L</td><td>腎（差なし）</td></tr>
+            <tr><td>Goraya 2013</td><td>G4、総 CO2 22 未満の 71人</td><td>野菜と果物と重曹</td><td>1年の eGFR に差なし。K はどちらの群も上がらず</td><td>腎の代理指標 eGFR</td></tr>
+            <tr><td>Yang 2024</td><td>RCT 14本、2,037人</td><td>重曹と対照</td><td>eGFR の低下が少し小さい。死亡は差なし（OR 0.72、0.40〜1.31）。収縮期血圧は高め</td><td>腎の代理指標 eGFR（メタ解析）</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>腎臓の働きが落ちると、K と酸を尿へ出す力がどちらも落ちる。そこへ、腎臓や心臓を守るための RAS 阻害薬と MRA が、アルドステロンの働きを抑えて K をさらに上げる。高 K とアシドーシスは同じ腎臓の弱りから生まれ、アシドーシスは K を細胞の外へ出して高 K を強める。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>K が上がっても、守りたい薬を減らす前に下げる手を足す</b><span>共通の入口（急ぐ高 K を先に分け、見かけの高値と原因を確かめる）のあと、左は日本（CKD 診療 GL2023・ガイド2024・心不全 GL2025）、右は KDIGO 2024 の図32 と UKKA 2026 の流れを図にしたもの。日本の流れ図は原図がなく、推奨の文から作った。K の値ごとの扱い、吸着薬の違い、重曹を始める値は早見表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">CKD で K が上がった</span><span class="fc__sub">RAS 阻害薬・MRA を飲んでいることが多い</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急ぐ高 K？</span><small>心電図の変化・症状・とても高い K</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--info"><span class="fc__t">急性期の治療を先に</span><span class="fc__sub">「高カリウム血症」のページ</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">見かけの高値と原因を確かめる</span><span class="fc__sub">溶血・NSAIDs・便秘・脱水・加工食品</span></div><div class="fc__fork"><span>減らす前に足す<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（CKD 診療 GL2023・ガイド2024・心不全 GL2025）</p><div class="fc__box"><span class="fc__t">K は 4.0 以上 5.5 未満に保つ</span> <span class="fc__cls">1C</span><span class="fc__sub">5.1〜5.4 は個別に対応</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">体液が多ければ利尿薬</span><span class="fc__sub">ラシックスは GFR 20 以下でも利尿効果</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">HCO3⁻ 22 未満なら重曹</span> <span class="fc__cls">2B</span><span class="fc__sub">浮腫の悪化に注意。添文は浮腫を禁忌</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">吸着薬で RAAS 阻害薬を続ける</span> <span class="fc__cls">IIa</span><span class="fc__sub">心不全なら IIa（心不全 GL2025）。腎の GL に強さなし</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>K 5.5 以上が続く？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">薬を続け、K を測る</span><span class="fc__sub">G4・G5 でも一律に中止しない（2C）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">休薬や紹介を検討</span><span class="fc__sub">中止せず対応できる場合も多い</span></div></div></div></div></div><p class="fc__foot">CKD 診療ガイド2024 は K 5.5 以上で休薬や専門医への紹介を検討するとし、DKD では 5.5 以上で減量・6.0 以上で中止を考慮する。心不全 GL2025 は 5.0〜5.4 で吸着薬を考慮し、5.5〜6.5 で吸着薬と減量・中止を考慮する。ケレンディアは電子添文で 5.5 超で中止し、5.0 以下で 10 mg から再開できる。高血圧の JSH2025 は、ARB を K 5.5 以上で中止して専門医に相談し、K が上がれば原因の薬を減らすか止め、できれば腎臓専門医に紹介するとする。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（KDIGO 2024・UKKA 2026）</p><div class="fc__box"><span class="fc__t">併用薬と食事の K を見直す</span> <span class="fc__cls">1st</span><span class="fc__sub">NSAIDs・トリメトプリム・加工食品</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">利尿薬・重炭酸・吸着薬を足す</span> <span class="fc__cls">2nd</span><span class="fc__sub">多くは減量せず対処できる（PP）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>それでも K 5.5 超？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">薬を続け、K を測る</span><span class="fc__sub">eGFR 30 未満でも RAS 阻害薬を続ける</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">最後に減量・中止</span> <span class="fc__cls">3rd</span><span class="fc__sub">落ち着けば再開を検討</span></div></div></div></div></div><p class="fc__foot">KDIGO 2024 の図32 は K 5.5 超の慢性高 K の段階で、推奨の強さはない。減量・中止の前に K を下げる手立てを使う（PP 3.6.3）。英国の UKKA 2026 は、CKD 3b〜5 か心不全で高 K のために RAS 阻害薬を十分に使えていない人に、SZC は K 5.5 以上、パチロマーは 6.0 以上が続くときに使い（1A）、吸着薬の対象に当てはまらず K 6.0 以上なら RAS 阻害薬を中止する（1B）。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>糖尿病のある人は、早い病期から K が上がる</b>：KDIGO 2024 の集計では、G5・A3 の糖尿病のある人の約3人に1人で K が 5.0 を超えた。危険因子は eGFR の低下のほか、糖尿病・高血糖・便秘・RAS 阻害薬・MRA である。日本の CKD 診療ガイド2024 は、β遮断薬・ジギタリス・NSAIDs・ナファモスタット・ST 合剤・ペンタミジンも K を上げる薬に挙げる。</li>
+          <li><b>K は測り方でも変わる</b>：KDIGO は、日内と季節の変動、血漿と血清の違い、薬の作用を知って K を読むとする（PP 3.11.1.1）。K は1日のうちに 0.24〜0.73 mmol/L 動く。きつい駆血帯、採血中の手の運動、溶血、血小板や白血球の増加では、見かけ上高く出る。</li>
+          <li><b>SGLT2 阻害薬は高 K を減らす側にある</b>：2型糖尿病の6試験をまとめた解析で、重い高 K（6.0 以上）が減った（HR 0.84）。日本の CKD 診療ガイド2024 も、DKD で高 K の改善が期待できるとする。フィネレノンの試験では SGLT2 阻害薬を併用した人で高 K が少なかったが、無作為化した比較ではない。</li>
+          <li><b>利尿薬は腎機能で選ぶ</b>：ラシックスの電子添文は、GFR 20 以下でも利尿効果が期待できるとする。サイアザイド系は、日本の電子添文が重篤な腎障害で腎機能を悪化させるおそれがあるとし、英国の GL は eGFR 30 を超える人で効くとする。脱水や尿が少ないときは使わない。クロルタリドンは日本では販売が中止されている。</li>
+          <li><b>食事の K は加工食品から減らす</b>：K の吸収は、野菜や果物で 50〜60%、肉など動物性の食品で 70〜90%、加工食品の添加物で約 90% とされる（食事療法基準2026・KDIGO 2024）。GL2023 も KDIGO も、野菜と果物を画一的に減らすことは勧めない。食事療法基準2026 は、茹でこぼしを一律に指導する必要はないとする。</li>
+          <li><b>アシドーシスは G3b から静脈血ガスで測る</b>：GL2023 は G3b から静脈血ガスを加え、HCO3⁻ 22 mmol/L 未満を治療開始の基準とする。CKD 診療ガイド2024 は、血清 Na−Cl が 36 未満ならアシドーシスを疑い、HCO3⁻ 22 は Na−Cl でおよそ 34 にあたるとする。重炭酸が低くても呼吸性アルカローシスのことがあるので、GL2023 は pH も考慮するとし、ガイド2024 は pH を過補正しないよう求める。KDIGO には測る時期の推奨がなく、重炭酸は eGFR が 60 を下回ると下がり始めると書く。</li>
+          <li><b>重曹の根拠は、盲検かどうかで分かれる</b>：非盲検の de Brito-Ashurst と UBI では腎の経過が良かったが、盲検の BiCARB と veverimer の VALOR-CKD では差がなかった。骨と筋では、重炭酸がほぼ正常の人を対象にした BicarbCKD で、筋の機能と骨密度に差がなかった。大規模な RCT がないので、KDIGO は推奨に等級を付けていない（2012年は 2B）。</li>
+          <li><b>野菜と果物でもアシドーシスは抑えられるが、K に気をつける</b>：GL2023 は HCO3⁻ 21 未満でアルカリ性食品を提案する（2C）。Goraya の試験では野菜と果物でも K は上がらなかったが、単施設の小さな研究だった。食事療法基準2026 は、一律に制限せず、高 K のリスクを踏まえて K を測りながら段階的に増やすとする。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>日本腎臓学会 CKD 診療 GL2023・CKD 診療ガイド2024・食事療法基準2026、心不全 GL2025、JSH2025。日本の合意（Circ J 2025、企業の資金）</td><td>KDIGO 2024（2026年の確認でも最新）、英国腎臓学会 UKKA 2026、NICE NG203 と吸着薬の技術評価（TA1148・TA623）。米国 KDOQI は 2025年の論評</td></tr>
+            <tr><td>K の目標と RAS 阻害薬を止める線</td><td>K 4.0 以上 5.5 未満（1C）。5.5 以上で休薬や紹介を検討し、DKD では 5.5 以上で減量・6.0 以上で中止を考慮（ガイド2024）。G4・G5 でも一律には中止しない（2C）。JSH2025 は ARB を 5.5 以上で中止し専門医に相談</td><td>KDIGO は止める K の値を置かず、減量・中止を最後の手段にする（図32）。NICE は、K を上げるほかの薬を止めても 6.0 以上なら中止。UKKA は吸着薬の対象でなければ 6.0 以上で中止（1B）</td></tr>
+            <tr><td>吸着薬の位置づけ</td><td>心不全 GL2025 は、RAAS 阻害薬を最適化するための吸着薬を IIa・B-R とする。ガイド2024 は管理が難しい慢性の高 K にロケルマも検討。JSH2025 は原因の薬を減らすか止め、できれば紹介するとし、高価な吸着薬は緊急用とする（表9-4。電子添文はロケルマ・ビルタサを緊急には使わないとする）</td><td>KDIGO は本文で、新しい吸着薬が RAS 阻害薬・MRA を使い続ける助けになりうるとし、使えるかは地域の採用状況を確かめる（PP 3.11.2.1）。英国は CKD 3b〜5 か心不全で高 K のために RAS 阻害薬を十分に使えていない人に、SZC は K 5.5 以上、パチロマーは 6.0 以上が続くときに使う（NICE、UKKA 1A）。Ca 型の樹脂は慢性に使わない（UKKA 2C）</td></tr>
+            <tr><td>食事の K</td><td>高 K がなければ制限しない。制限するときは G3b で 2,000 mg/日以下、G4・G5 で 1,500 mg/日以下を目安にする（食事療法基準2026）</td><td>KDIGO は早期の CKD で制限を勧めず、高 K の既往がある G3〜G5 では加工食品のような吸収されやすい K を控える（PP 3.11.5.2）。UKKA は、K 5.5 を超えて続き、便秘・アシドーシス・高血糖を正したあとに 3 g/日未満（1B）</td></tr>
+            <tr><td>重曹を始める値と目標</td><td>静脈血の HCO3⁻ 22 未満で、1日 1.0〜1.5 g から（GL2023、2B）。目標は 22 以上（ガイド2024）、上限は 24 前後（GL2023）</td><td>KDIGO は 18 未満のようなアシドーシスを防ぎ、正常上限を超えない（PP）。正常域への補正で腎不全が減るとは示されていないので、18 より低い値で始めることも考えうるとする。米国 KDOQI の論評は、18 未満か、はっきりした適応があるときだけ薬で治療するとする。NICE は eGFR 30 未満かつ 20 未満で考慮、UKKA は 22 未満で使う（1B）</td></tr>
+            <tr><td>使える薬の違い</td><td>重曹とウラリットにアシドーシスの効能がある。ロケルマの維持量は最高 15 g。ビルタサと3時間あけるのはニューキノロン・甲状腺ホルモン・メトホルミンだけ</td><td>米国は CKD の代謝性アシドーシスに承認された経口アルカリがなく、veverimer は承認されなかった。SZC の維持量は米国 15 g・欧州 10 g まで。パチロマーは、欧州ではほかのすべての飲み薬と3時間あける</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>66歳の男性で、2型糖尿病による CKD がある。eGFR は 36、尿アルブミンは 600 mg/gCr。ARB の最大量とダパグリフロジン 10 mg に、フィネレノン 10 mg を足して4週後、K 5.7 mEq/L、静脈血の HCO3⁻ 20 mmol/L、心電図は正常だった。腰痛でロキソプロフェンを飲み、便秘がちで、下腿に軽い浮腫がある。次の一手をどう組み立てるか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：まずロキソプロフェンをやめ、便秘を治す（GL2023 CQ8-3 の解説は、排便管理と食事指導を手段に挙げる）。フィネレノンは K 5.5 超なので中止し、5.0 以下に下がれば 10 mg で再開できる（電子添文）。ARB は、DKD の記載では K 5.5 以上で減量を考慮するが、中止せずに対応できる場合も多い（CKD 診療ガイド2024）。高血圧の JSH2025 に従えば、ARB は中止して専門医に相談する。HCO3⁻ 20 は重曹を始める基準の 22 未満に当たる（2B）。ただ浮腫があり、電子添文は禁忌にしているので、ループ利尿薬で体液と K を先に減らす。吸着薬を足すなら、Na を含むかどうかと便秘の具合を早見表の一覧で比べる。</li>
+          <li><b>米国</b>：KDIGO の図32 に沿って NSAIDs と食事を見直し、利尿薬・重炭酸・吸着薬を足して、ARB の減量は最後にする。フィネレノンは図26 では K 5.5 超で休薬だが、作業部会は 5.5〜6.0 で続けることも妥当としうるとする。HCO3⁻ 20 は KDIGO が例に挙げる 18 を上回り、KDIGO と米国 KDOQI の論評では薬を急がない値である。重曹を使うなら、血圧・K・体液を悪くしないかを見る（PP 3.10.2）。英国の UKKA なら 22 未満なので重曹を使い（1B）、Na の負荷による浮腫に注意する。</li>
+          <li><b>教えるポイント</b>：原因を正してから足す（3ステップの1と2）。重曹と SZC はどちらも Na を入れるので、浮腫のある人では利尿薬と組み合わせ、体重とむくみを見る（落とし穴の1と2）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン2023. 東京医学社, 2023（CQ8-3・CQ8-5・CQ11-2・CQ11-4）.</li>
+        <li>日本腎臓学会. CKD 診療ガイド2024（v3、2026年4月）と正誤表（第1〜4刷）.</li>
+        <li>日本腎臓学会. 慢性腎臓病に対する食事療法基準2026年版. 日腎会誌 2026;68(7):717–745（v3）と正誤表.</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（p.70、p.159–160、図47、推奨表71。正誤表 2026年11月16日更新）.</li>
+        <li>日本高血圧学会 高血圧管理・治療ガイドライン委員会. 高血圧管理・治療ガイドライン2025（JSH2025）. 値は公式英語版で確認（ARB の項 p.72、表9-4）：Ohya Y, et al. Hypertens Res 2026;49:9–235.</li>
+        <li>Kitai T, et al. Consensus on Hyperkalemia Management in Japan. Circ J 2025;89:470–478（訂正 Circ J 2025;89:1838）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ロケルマ懸濁用散分包（2025年10月 第3版、インタビューフォーム 第6版）、ビルタサ懸濁用散分包（2025年12月 第4版、インタビューフォーム 第5版）、カリメート散・経口液・ドライシロップ（2025年6月）、ケイキサレート散（2023年12月 第2版、インタビューフォーム 第8版）、ポリスチレンスルホン酸 Ca 経口ゼリー20%「三和」（2025年6月 第3版）、炭酸水素ナトリウム「VTRS」（2024年7月 第2版）・「フソー」（2026年10月 第2版）、ウラリット-U（2024年12月 第2版）、ケレンディア錠（2026年3月 第8版）、セララ錠（2026年10月 第11版）、アルダクトンA（2025年3月 第4版）、ラシックス錠（2026年4月 第3版）、フルイトラン錠（2025年5月 第3版）、ナトリックス錠（2026年4月 第3版）.</li>
+        <li>KDIGO CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117–S314.</li>
+        <li>Clase CM, Carrero JJ, Ellison DH, et al. Potassium homeostasis and management of dyskalemia in kidney diseases: conclusions from a KDIGO Controversies Conference. Kidney Int 2020;97(1):42–61.</li>
+        <li>Alfonzo A, Harrison A, Baines R, et al. UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults. Updated July 2026（地域の慢性高 K の章を含む）.</li>
+        <li>NICE. Chronic kidney disease: assessment and management (NG203). 2021年8月公開、2021年11月更新、2026年10月に小さな変更. NICE TA1148（SZC、2026年4月）・TA623（パチロマー、2020年2月）.</li>
+        <li>Navaneethan SD, et al. KDOQI US Commentary on the KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Am J Kidney Dis 2025;85(2):135–176.</li>
+        <li>FDA 添付文書（DailyMed）：Lokelma（2026年11月改訂）、Veltassa（2025年1月改訂）、Sodium polystyrene sulfonate（2026年1月改訂）. EMA 製品概要（SmPC）：Lokelma・Veltassa（2026年12月取得）. Tricida 社の SEC 提出書類（2020年8月24日・2022年10月24日）.</li>
+        <li>吸着薬の試験：Weir MR, et al. N Engl J Med 2015;372:211–221（OPAL-HK）. Agarwal R, et al. Lancet 2019;394:1540–1550（AMBER）. Butler J, et al. Eur Heart J 2022;43:4362–4373（DIAMOND）. Zannad F, et al. ESC Heart Fail 2020;7:54–64（HARMONIZE-Global）. Kosiborod M, et al. JAMA 2014;312:2223–2233（HARMONIZE）. Kosiborod MN, et al. J Am Coll Cardiol 2025;85:971–984（REALIZE-K）. ClinicalTrials.gov NCT05056727（STABILIZE-CKD、2026年12月取得）. Lepage L, et al. Clin J Am Soc Nephrol 2015;10:2136–2142. Noel JA, et al. JAMA Intern Med 2019;179:1025–1033. Spinowitz BS, et al. Clin J Am Soc Nephrol 2019;14:798–809. Roger SD, et al. Nephrol Dial Transplant 2021;36:871–883.</li>
+        <li>Neuen BL, et al. Circulation 2022;145:1460–1470. Rossing P, et al. Diabetes Care 2022;45:2991–2998. Bhandari S, et al. N Engl J Med 2022;387:2021–2032（STOP-ACEi）.</li>
+        <li>アシドーシスの試験：de Brito-Ashurst I, et al. J Am Soc Nephrol 2009;20:2075–2084. Di Iorio BR, et al. J Nephrol 2019;32:989–1001（訂正 J Nephrol 2020;33:619–620、UBI）. BiCARB study group. BMC Med 2020;18:91. Tangri N, et al. J Am Soc Nephrol 2024;35:311–320（VALOR-CKD）. Melamed ML, et al. Am J Kidney Dis 2020;75:225–234（BicarbCKD）. Goraya N, et al. Clin J Am Soc Nephrol 2013;8:371–381. Yang TY, et al. Clin J Am Soc Nephrol 2024;19:959–969.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
