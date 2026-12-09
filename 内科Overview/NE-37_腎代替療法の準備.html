@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腎代替療法の準備</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    .tl { margin: 4px 0 0; }
+    .tl figcaption b { display: block; color: var(--lg-ink); font-size: .875rem; }
+    .tl figcaption span { display: block; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); margin-top: 2px; }
+    .tl__leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .tl__leg span { display: inline-flex; align-items: center; gap: 6px; }
+    .tl__sw { display: inline-block; width: 22px; height: 12px; border-radius: 3px; position: static !important; }
+    .tl__grp { margin: 14px 0 4px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); border-bottom: 1px solid var(--lg-line); padding-bottom: 2px; }
+    .tl__lane { display: grid; grid-template-columns: 9.5em 1fr; column-gap: 10px; align-items: center; margin: 0 0 2px; }
+    .tl__lbl { margin: 0; font-size: .75rem; line-height: 1.35; color: var(--lg-ink); }
+    .tl__lbl b { display: block; }
+    .tl__lbl small { display: block; font-size: .625rem; color: var(--lg-text-sub); font-weight: 400; }
+    .tl__trk { position: relative; height: 20px; border-radius: 4px; background: var(--lg-line-soft); }
+    .tl__trk .tl__s { position: absolute; top: 0; bottom: 0; border-radius: 3px; overflow: hidden; }
+    .tl__s span { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .625rem; font-weight: 700; font-style: normal; }
+    .tl__s--jp { background: color-mix(in srgb, var(--lg-green) 55%, var(--lg-white)); }
+    .tl__s--us { background: #A9BFE0; }
+    .tl__tk { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1px dashed rgb(28 53 48 / 30%); }
+    .tl__mk { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px solid var(--lg-green); }
+    .tl__mk--us { border-left-color: #2F5A9A; }
+    .tl__s--trial { background: #D3D3CF; }
+    .tl__mk--trial { border-left-color: #6E6E68; }
+    .tl__mk span { position: absolute; top: -15px; left: -3.5em; width: 7em; text-align: center; font-size: .5625rem; color: var(--lg-ink); font-style: normal; white-space: nowrap; }
+    .tl__nt { grid-column: 2; margin: 3px 0 8px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .tl__lane--mk { margin-top: 14px; }
+    .tl__axis { position: relative; height: 14px; }
+    .tl__axis span { position: absolute; top: 0; transform: translateX(-50%); font-size: .625rem; color: var(--lg-text-sub); }
+    @media (max-width: 560px) {
+      .tl__lane { grid-template-columns: 1fr; }
+      .tl__nt { grid-column: 1; }
+      .tl__lbl { margin-bottom: 4px; }
+      .tl__lane--mk .tl__lbl { margin-bottom: 16px; }
+      .tl__lane--axis .tl__lbl { display: none; }
+    }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="腎代替療法の準備">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Preparing for Kidney Replacement Therapy</span>
+      <h1 class="lg-pagehead__ttl">腎代替療法の準備</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-37 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1</small>
+      </p>
+      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の高 K とアシドーシス →</a><a class="lg-rel__a" href="NE-36_CKDの食事.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の食事 →</a></p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">eGFR 30 を切ったら血液透析・腹膜透析・腎移植の説明を始め、透析は症状・日常生活・栄養を見て始める。</h2>
+        <p class="kp1__lede">腎代替療法の準備の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>eGFR 30 未満で、血液透析・腹膜透析・腎移植の説明を始める</b><span>選択ガイド2020 は eGFR 30 未満で説明を始めることを推奨する。提言2020 は3つの情報を伝えることを原則とし、PD GL2019 は伝える情報を選別しないとする。腎代替療法を選ばないと申し出た人には、保存的腎臓療法（CKM）の情報を伝える（提言2020）。腎臓内科への紹介はその前の G3b で済ませておく（紹介基準2024、NE-26）。KDIGO 2024 は外部検証された腎不全リスク式を使うことを推奨し（1A）、2年リスクを準備の時期の目安にする。代表は KFRE で、年齢・性別・eGFR・尿アルブミンの4つを<a href="https://kidneyfailurerisk.com/" rel="noopener noreferrer" target="_blank">KFRE の計算サイト（英語）↗</a>に入れると出る。日本の指針にリスク式の記載はない。</span></li>
+        <li><span class="kp1__no">2</span><b>選んだ療法に合わせ、導入の数か月前までに準備を終える</b><span>先行的腎移植を考えるなら、eGFR 30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で紹介は必須とされる（GL2023）。血液透析なら、内シャント（AVF）を導入の少なくとも1か月以上前に作る（HD 導入 GL2013、2C）。欧米はもっと早く作る（日本と米国の表）。前腕の静脈は、採血と点滴に使わず将来のシャントのために守る。B 型肝炎は導入前に抗体を測り、陰性ならワクチンを打つ（感染予防 GL、強さは早見表）。</span></li>
+        <li><span class="kp1__no">3</span><b>透析は eGFR の値だけで決めず、症状・日常生活・栄養を見て始める</b><span>HD 導入 GL2013 は、GFR 15 未満で透析の必要性が生じるとし（1D）、腎不全症候・日常生活の活動性・栄養状態を総合して、透析以外で避けられないときに導入を決める（1D）。症状がなくても GFR 2 までには導入することが望ましい（2C）。IDEAL では、早く始める予定の群と遅く始める予定の群で、死亡は変わらなかった。腹膜透析は GFR 6.0 未満で導入を考慮する（PD GL2019）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>準備が遅れると、カテーテルでの緊急導入になる</b>：日本の統計の解析では、恒久的なバスキュラーアクセスを導入前1か月〜当日に作った人に比べ、3〜6か月前に作った人の導入後1年以内の死亡リスクは 0.365倍だった（HD 導入 GL2013 の解説）。アクセスの種類を比べたメタ解析でも、カテーテルは AVF より死亡が多かった（RR 1.53、観察研究）。導入の時期を遅らせることと、準備を遅らせることは別である。</li>
+          <li><b>将来シャントを作る腕に、点滴・採血・PICC を入れる</b>：VA GL2011 は、前腕の静脈を守る原則を医療者に徹底し、患者にも説明するよう求める。KDOQI 2019 は G3〜G5 で PICC と不要な静脈穿刺を避けるとする（Expert Opinion）。カテーテルで透析を始めた人のうち、導入前に PICC を入れた人は、使える内シャントか人工血管に移れた人が少なかった（HR 0.85、観察研究）。入院のときは、前腕の静脈を採血と点滴に使わないよう指示を出しておく。</li>
+          <li><b>高齢で併存症の多い人に、透析を当然の道として示す</b>：ナーシングホームの入所者では、透析を始めて12か月で 58% が亡くなり、導入前の機能を保てたのは 13% だった（観察研究）。CKM と透析を比べた研究はすべて観察研究である。Voorend 2022 のメタ解析では、80歳以上や併存症の多い人で透析の生存の利点が小さくなるようだった。80歳以上でも透析の死亡が低めの研究は多いが、その多くは有意差がない。CKM は何もしない選択ではなく、症状の治療と合併症の管理を続ける治療である（緩和ケアガイダンス2025）。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>腎代替療法の準備は、eGFRが30を切ったら選択肢の説明を始め、透析そのものは症状が出るまで待つ、と覚えてください。
+
+説明は、eGFRが30を切ったら始めます。日本の腎代替療法選択ガイドは、この時期に血液透析と腹膜透析、腎移植の説明を始めることを推奨しています。腹膜透析のガイドラインは、伝える情報を選別しないとしています。透析も移植も選ばないと申し出た人には、保存的腎臓療法、CKMの情報を伝えます。国際的なKDIGOのガイドラインは、腎不全になるリスクを式で計算し、2年で4割を超えたら準備を考える目安にしています。日本の指針には、まだこの式は入っていません。
+
+準備は、選んだ療法に合わせて導入の数か月前までに進めます。先行的腎移植を考えるなら、eGFR30未満で移植施設への紹介を考え、15を切ったら紹介は必須です。日本の献腎の待機は15年ほどなので、先行的腎移植の多くは生体腎です。血液透析を選ぶなら、内シャントを導入の1か月以上前に作ります。ヨーロッパの血管外科のガイドラインは3から6か月前としています。前腕の静脈は、点滴や採血に使わず、将来のシャントのために守ってください。PICCを入れた人は、使えるシャントに移れる人が少なかったという報告があります。B型肝炎の抗体がなければ、腎機能が残っているうちにワクチンを打ちます。腎機能が落ちるほど、抗体ができにくくなるからです。
+
+透析は、症状と日常生活、栄養を見て始めます。日本の血液透析導入ガイドラインは、GFRが15を切ると透析の必要性が出てくるとし、症状と日常生活、栄養から、透析でしか避けられないときに始めるとしています。IDEAL試験では、早めに始める予定の群と遅く始める予定の群で、死亡は変わりませんでした。遅く始める予定の群の4分の3は、症状のために予定より早く始めています。アメリカの退役軍人の研究でも、65歳以上で、すぐ透析を始めた人と内科的管理を続けた人を比べると、生存はほとんど変わらず、自宅で過ごせる日が減りました。症状が出るまで待てるのは、準備が済んでいるからです。準備が遅れると、カテーテルでの緊急導入になります。
+
+高齢で併存症の多い人では、透析が当然とは限りません。CKMと透析を比べた研究は観察研究だけです。80歳以上や併存症の多い人では、透析を選んだ人の生存の利点が小さくなる結果が多く出ています。CKMは何もしない選択ではなく、症状を和らげ、合併症の治療を続ける治療です。
+
+アメリカは、誰にでも内シャントという考えを改めました。血管アクセスのガイドラインは、その人の一生の治療計画に合わせてアクセスを選ぶとしています。
+
+選ぶのは患者さん本人です。何度も話し合えるよう、緊急導入にならない時期に説明を始めてください。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表と図を集めた。推奨の強さと米国・欧州の値は、下の「日本と米国」の表にもある。</p>
+      <div class="box">
+        <h3>eGFR ごとの準備の目安</h3>
+        <figure class="tl" id="tlStage"><figcaption><b>説明は eGFR 30 で始め、透析の導入は症状を見て決める</b><span>帯と縦の線は、資料ごとの目安の eGFR を並べた模式図。どれも eGFR だけで決めず、進む速さ・症状・本人の希望と合わせて使う。日本の資料に腎不全リスク式（KFRE）の記載はない。</span></figcaption><p class="tl__leg"><span><i class="tl__sw tl__s--jp"></i>日本の目安</span><span><i class="tl__sw tl__s--us"></i>米国・欧州の目安</span><span><i class="tl__sw tl__s--trial"></i>試験の群（指針の目安ではない）</span></p><p class="tl__grp">紹介と説明</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>紹介基準2024・選択ガイド2020</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 45（45 紹介）、eGFR 30（30 説明）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:25.00%"><span>45 紹介</span></i><i class="tl__mk tl__mk--jp" style="left:50.00%"><span>30 説明</span></i></div><p class="tl__nt">G3b（45 未満）で腎臓内科へ紹介し、30 未満で血液透析・腹膜透析・腎移植の説明を始める（推奨）。HD 導入 GL2013 は GFR 15〜30 で説明（1D）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 2024</b></p><div class="tl__trk" role="img" aria-label="KDIGO 2024：eGFR 30（30 多職種）、eGFR 20（20 計画）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:50.00%"><span>30 多職種</span></i><i class="tl__mk tl__mk--us" style="left:66.67%"><span>20 計画</span></i></div><p class="tl__nt">図15 の eGFR の目安。リスク式では5年 3〜5% で紹介、2年 10% 超で多職種の診療、40% 超で療法の教育と準備（PP）</p></div><p class="tl__grp">腎移植</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>GL2023・献腎の登録基準</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 30（30 紹介を考慮）、eGFR 15（15 紹介は必須）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:50.00%"><span>30 紹介を考慮</span></i><i class="tl__mk tl__mk--jp" style="left:75.00%"><span>15 紹介は必須</span></i></div><p class="tl__nt">30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で必須。成人で eGFR 15 未満かつ1年前後で必要と予測される人は献腎の先行登録の目安。移植を希望する人に先行的腎移植を提案（2C）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 2020</b><small>移植候補者</small></p><div class="tl__trk" role="img" aria-label="KDIGO 2020：eGFR 30（30 説明）、eGFR 10（10 移植）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:50.00%"><span>30 説明</span></i><i class="tl__mk tl__mk--us" style="left:83.33%"><span>10 移植</span></i></div><p class="tl__nt">GFR 30 未満で説明し検討（1D）。成人の先行的腎移植は eGFR 10 未満か、症状があればそれより早く（1D）</p></div><p class="tl__grp">血液透析のアクセス</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>VA GL2011・HD 導入 GL2013</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 15（15 以下で判断）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:75.00%"><span>15 以下で判断</span></i></div><p class="tl__nt">eGFR 15 以下と症状から作る時期を判断（O）。糖尿病ではもっと早く（O）。導入の少なくとも1か月以上前に作る（2C）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDOQI 2019</b></p><div class="tl__trk" role="img" aria-label="KDOQI 2019：eGFR 20〜15（米国・欧州の目安）、eGFR 17.5（15〜20 紹介）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--us" style="left:66.67%;width:8.33%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:70.83%"><span>15〜20 紹介</span></i></div><p class="tl__nt">eGFR 15〜20 で紹介して作る。年 10 を超えて下がる人はもっと早く（Expert Opinion）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ESVS 2018</b></p><div class="tl__trk" role="img" aria-label="ESVS 2018：eGFR 30（30 紹介）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:50.00%"><span>30 紹介</span></i></div><p class="tl__nt">G4（GFR 30 未満）で紹介（I・C）し、導入の3〜6か月前に作る（I・B）。NICE は約6か月前</p></div><p class="tl__grp">透析の導入</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>HD 導入 GL2013</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 15〜0（日本の目安）、eGFR 15（15）、eGFR 8（8）、eGFR 2（2）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--jp" style="left:75.00%;width:25.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:75.00%"><span>15</span></i><i class="tl__mk tl__mk--jp" style="left:86.67%"><span>8</span></i><i class="tl__mk tl__mk--jp" style="left:96.67%"><span>2</span></i></div><p class="tl__nt">GFR 15 未満で必要性が生じ（1D）、症状・ADL・栄養から決める（1D）。8 未満まで待てた人は予後が良く、症状がなくても 2 までに導入（2C）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>緩和ケアガイダンス2025</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 10（10 目安）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:83.33%"><span>10 目安</span></i></div><p class="tl__nt">eGFR 10 未満を目安としつつ、数値だけで判断しない</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>PD GL2019</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 6（6.0）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:90.00%"><span>6.0</span></i></div><p class="tl__nt">腹膜透析は GFR 6.0 未満で導入を考慮</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 2024</b></p><div class="tl__trk" role="img" aria-label="KDIGO 2024：eGFR 10〜5（米国・欧州の目安）、eGFR 7.5（5〜10）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--us" style="left:83.33%;width:8.33%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:87.50%"><span>5〜10</span></i></div><p class="tl__nt">症状・QOL・希望・検査で総合判断し、多くは GFR 5〜10 になる（PP）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>NICE NG107</b></p><div class="tl__trk" role="img" aria-label="NICE NG107：eGFR 7〜5（米国・欧州の目安）、eGFR 6（5〜7）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--us" style="left:88.33%;width:3.33%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:90.00%"><span>5〜7</span></i></div><p class="tl__nt">症状がなければ eGFR 5〜7 前後で開始を考慮</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 論争会議</b><small>2019</small></p><div class="tl__trk" role="img" aria-label="KDIGO 論争会議：eGFR 6（6）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:90.00%"><span>6</span></i></div><p class="tl__nt">ほかに導入の適応がなければ、高齢者では eGFR 6 未満まで導入を待つ判断もありうる</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>IDEAL 2010</b><small>RCT</small></p><div class="tl__trk" role="img" aria-label="IDEAL 2010：eGFR 14〜10（試験の群（指針の目安ではない））、eGFR 7〜5（試験の群（指針の目安ではない））、eGFR 12（早く）、eGFR 6（遅く）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--trial" style="left:76.67%;width:6.67%" title="試験の群（指針の目安ではない）"><span></span></i><i class="tl__s tl__s--trial" style="left:88.33%;width:3.33%" title="試験の群（指針の目安ではない）"><span></span></i><i class="tl__mk tl__mk--trial" style="left:80.00%"><span>早く</span></i><i class="tl__mk tl__mk--trial" style="left:90.00%"><span>遅く</span></i></div><p class="tl__nt">推算 GFR（Cockcroft-Gault）10〜14 で始める予定の群と 5〜7 で始める予定の群。死亡は変わらず（HR 1.04）、遅い群の4分の3は症状で早く始めた</p></div><div class="tl__lane tl__lane--axis"><p class="tl__lbl"></p><div class="tl__axis"><span style="left:0.00%">60</span><span style="left:25.00%">45</span><span style="left:50.00%">30</span><span style="left:66.67%">20</span><span style="left:75.00%">15</span><span style="left:83.33%">10</span><span style="left:91.67%">5</span><span style="left:100.00%">0</span></div><p class="tl__nt">eGFR（mL/分/1.73 m²）。右へ行くほど腎機能が低い</p></div></figure>
+      </div>
+      <div class="box">
+        <h3>4つの選択肢を比べる（日本の資料）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>血液透析</th><th>腹膜透析</th><th>腎移植</th><th>保存的腎臓療法（CKM）</th></tr></thead>
+          <tbody>
+            <tr><td>代わりになる腎機能</td><td>10% 程度</td><td>5% 程度</td><td>50% 程度</td><td>なし（残った腎機能を守る）</td></tr>
+            <tr><td>通院</td><td>週3回</td><td>月1〜2回</td><td>早期は月2回、安定後は月1回</td><td>—</td></tr>
+            <tr><td>生命予後</td><td>腹膜透析と変わらない。移植に比べると劣る</td><td>血液透析と変わらない。移植に比べると劣る</td><td>優れている</td><td>透析による延命は期待できない</td></tr>
+            <tr><td>準備</td><td>AVF を導入の1か月以上前に作る</td><td>カテーテルを入れる（eGFR 10 未満が目安）</td><td>生体ドナー、または献腎の登録（先行的な登録は、成人で eGFR 15 未満かつ1年前後で必要と予測される人）</td><td>予後と症状の見通しを話し合い、緩和ケアにつなぐ</td></tr>
+            <tr><td>注意</td><td>前腕の静脈を守る</td><td>腹膜の寿命がある（<b>選択ガイド2020</b>：5〜8年<br><b>CKD 診療ガイド2024</b>：10年くらい）</td><td>免疫抑制薬をのみ続ける。献腎の待機は成人で約15年</td><td>日本の患者向け冊子2025 は呼吸が苦しいときの一時的な透析を含めるが、緩和ケアガイダンス2025 は含めない</td></tr>
+          </tbody></table></div>
+        <p class="lede">出典は選択ガイド2020 の表1-7、CKD 診療ガイド2024 の表14-1、緩和ケアガイダンス2025 の表3 と誌12。日本では腹膜透析の 21.1% が週1回ほどの血液透析を組み合わせている（JSDT 2024年末）。</p>
+      </div>
+      <div class="box">
+        <h3>バスキュラーアクセスの種類</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>種類</th><th>日本（VA GL2011）</th><th>米国・欧州</th><th>穿刺できるまで</th></tr></thead>
+          <tbody>
+            <tr><td>自己血管の内シャント（AVF）</td><td>できる限り第一選択（1-B）。手首かタバチェールで作る（1-B）</td><td><b>ESVS 2018</b>：第一の選択肢（I・A）<br><b>KDOQI 2019</b>：時間と状態が成熟に向けば AVG より AVF（Conditional, Low）</td><td><b>日本</b>：初回穿刺の最低でも2〜4週前に作る（O）<br><b>ESVS</b>：作製の4〜6週後に穿刺を考慮（IIa・B）</td></tr>
+            <tr><td>人工血管（AVG）</td><td>心機能が保たれ、AVF を作れない人に（1-B）</td><td><b>KDOQI 2019</b>：AVF か AVG かは血管・併存症・希望で個別に判断（Expert Opinion）</td><td><b>日本</b>：作製後3〜4週を経て穿刺（O）<br><b>ESVS</b>：標準の AVG は2〜4週後（IIa・B）</td></tr>
+            <tr><td>カフ型カテーテル</td><td>AVF・AVG を作れない、高度の心不全、四肢の拘縮・認知症などに（2-C）。概ね3か月以上使うとき（O）</td><td><b>ESVS 2018</b>：AVF・AVG が作れないか、余命が限られる人で考慮（IIa・B）<br><b>KDOQI 2019</b>：余命が限られる人などで長く使ってよい（Expert Opinion）</td><td>入れてすぐ使える</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>導入を考える症状</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>日本（HD 導入 GL2013 の腎不全症候）</th><th>米国（KDIGO 2024 の表41）</th></tr></thead>
+          <tbody>
+            <tr><td>体液貯留（浮腫・胸水・腹水・心外膜液・肺水腫）<br>体液異常（高度の低 Na・高 K・低 Ca・高 P・代謝性アシドーシス）<br>消化器症状（食欲不振・悪心・嘔吐・下痢）<br>循環器症状（心不全・不整脈）<br>神経症状（意識障害・不随意運動・睡眠障害・かゆみ・しびれ）<br>血液異常（高度の腎性貧血・出血傾向）<br>視力障害（視力低下・網膜出血・網膜剝離）</td><td>尿毒症の神経症状、心膜炎、食思不振、治療で治らない酸塩基・電解質の異常、難治のかゆみ、漿膜炎<br>体液量と血圧を管理できない<br>食事の介入で改善しない栄養状態の悪化<br>認知障害</td></tr>
+            <tr><td>日常生活の活動度の低下（家事・食事・入浴・通院の支障）と栄養状態の低下も合わせて判断する</td><td>症状・QOL・希望・GFR・検査をまとめて判断する（PP 5.4.1）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>生体腎ドナーの条件</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（生体腎移植のドナーガイドライン・倫理指針 2026）</th><th>米国（KDIGO 2017。多くは等級なし）</th></tr></thead>
+          <tbody>
+            <tr><td>続柄</td><td>親族（6親等内の血族、配偶者と3親等内の姻族）。親族でなければ倫理委員会が症例ごとに承認</td><td>推奨文に続柄の決まりはない</td></tr>
+            <tr><td>年齢</td><td>基本 20〜70歳、マージナル 80歳以下。20歳未満はドナーになれず、18〜19歳は条件つきで認められる場合がある</td><td>数値の基準はなく、地域の法に従う</td></tr>
+            <tr><td>腎機能</td><td>基本は GFR 80 以上（実測）、マージナル 70 以上</td><td>GFR 90 以上は許容、60〜89 は個別に判断、60 未満は提供しない</td></tr>
+            <tr><td>尿</td><td>蛋白尿 150 mg/日未満、またはアルブミン尿 30 mg/gCr 未満</td><td>アルブミン 30 mg/日未満は許容、30〜100 は個別に判断、100 超は提供しない</td></tr>
+            <tr><td>血圧</td><td>140/90 未満。降圧薬を使うなら 130/80 以下、アルブミン尿 30 未満、高血圧による臓器障害なし（マージナル）</td><td>降圧薬1〜2剤で 140/90 未満に保て、臓器障害がなければ許容しうる</td></tr>
+            <tr><td>体格・糖尿病</td><td>BMI 30 以下（マージナル 32 以下）。糖尿病なし（経口薬で HbA1c 6.5% 以下ならマージナル）</td><td>BMI 30 超と2型糖尿病は個別に判断。1型糖尿病は提供しない</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>主な試験と統計</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>研究</th><th>何を見たか</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>IDEAL 2010（RCT）</td><td>828人。推算 GFR 10〜14 で始める予定の群と 5〜7 で始める予定の群</td><td>死亡は変わらなかった（HR 1.04、0.83〜1.30）。遅く始める群の 75.9% は、症状のために予定より早く始めた</td></tr>
+            <tr><td>KFRE の多国籍の検証 2016</td><td>31コホート 721,357人</td><td>4変数の式の C 統計量は2年 0.90、5年 0.88。北米以外の一部では高めに出た。基準のリスクを下げる補正（2年 32.9%）で、多くのコホートの当てはまりが良くなった。日本の3つのコホートも入り、コホートごとの C 統計量は2つ（欧州）を除いて 0.80 を超えた</td></tr>
+            <tr><td>Yamanouchi 2018（日本の後ろ向きコホート、抄録）</td><td>日本4施設、生検で確定した2型糖尿病性腎症 296人</td><td>KFRE の C 統計量は 0.78 で、元の報告（0.90）より低かった</td></tr>
+            <tr><td>Wolfe 1999（観察研究）</td><td>献腎移植を受けた人と、待機リスト上で透析を続けた人</td><td>長期の死亡率は移植を受けた人で 48〜82% 低かった</td></tr>
+            <tr><td>先行的腎移植のメタ解析 2023（観察研究）</td><td>76研究</td><td>透析を経た移植に比べ、死亡 HR 0.78（0.66〜0.92）、移植腎の喪失 HR 0.81</td></tr>
+            <tr><td>Kurella Tamura 2009（観察研究）</td><td>米国のナーシングホーム入所者 3,702人の透析導入</td><td>12か月で 58% が亡くなり、機能を保てたのは 13%</td></tr>
+            <tr><td>Montez-Rath 2024（観察研究）</td><td>米国退役軍人 20,440人。65歳以上で eGFR 12 未満、移植の予定なし。すぐ透析を始める群と、内科的管理を続ける群（3年以内に 49% が透析へ移った）を比べた。主な解析は導入の時期の比較で、CKM との比較ではない</td><td>3年の生存の差は 9.3日（−17.4〜30.1）で、自宅で過ごせた日は 13.6日少なかった。別の解析で透析をまったくしない場合と比べると、透析で生存は 77.6日長かった。80歳以上では透析を始める利点が大きかった。女性は 2%</td></tr>
+            <tr><td>Cochrane 2025（非無作為化研究24本）</td><td>65歳以上で CKM と透析</td><td>CKM の死亡は透析の 1.28倍（1.17〜1.41）で、確実性は非常に低い。RCT はなかった</td></tr>
+            <tr><td>Voorend 2022（コホート22本のメタ解析）</td><td>CKM か透析かを選んだ 21,344人</td><td>調整 HR を出した12本の統合で、透析を選んだ人の死亡は HR 0.47（0.39〜0.57）。高齢や併存症の重い人では差が小さくなるようだった。80歳以上でも透析の死亡が低めの研究が多いが、多くは有意差がない</td></tr>
+            <tr><td>Kobayashi 2025（日本の請求データ）</td><td>75歳以上で eGFR 8 未満の 428人。シャント手術などがない人を CKM とした</td><td>入院は CKM で少なく（IRR 0.40）、死亡に差はなかった（HR 0.84、0.45〜1.56）</td></tr>
+            <tr><td>日本の透析導入（JSDT 2024年末）</td><td>2024年の導入 36,404人</td><td>平均 71.69歳。血液透析 93.3%、腹膜透析 6.7%</td></tr>
+            <tr><td>日本の腎移植（2024年）</td><td>1,901例（生体 1,668）</td><td>詳しく登録された生体腎移植 1,417例の 31.0% が、透析を経ない先行的腎移植だった</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>B 型肝炎ワクチン</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国（ACIP）</th></tr></thead>
+          <tbody>
+            <tr><td>推奨</td><td><b>GL2023</b>：CKD に強く推奨（1D）。解説は、高度の腎機能低下では高用量4回以上を推奨するとしつつ、国内の定期接種は3回と規定されていることに留意するとする<br><b>感染予防 GL</b>：導入前に HBs 抗原・抗体を測る（Level 1 A）。透析に移りそうな CKD 患者は前もって打つ（解説）</td><td>透析患者と透析前の人は、接種を勧めるリスク因子に入る（19〜59歳は全員が対象）</td></tr>
+            <tr><td>量と回数</td><td><b>電子添文</b>：0.5 mL を4週間隔で2回、初回の20〜24週後に1回。腎不全・透析患者のための別の量はない<br><b>感染予防 GL</b>：抗体陰性なら3回（Level 1 A）</td><td><b>成人の血液透析患者</b>：Engerix-B 40 µg を 0・1・2・6か月の4回、または Recombivax HB 透析用 40 µg を 0・1・6か月の3回<br><b>透析前の人</b>：別の量の定めはない<br><b>Heplisav-B（2回）</b>：血液透析患者での安全性と有効性が確立していない</td></tr>
+            <tr><td>反応の確かめ方</td><td><b>感染予防 GL</b>：反応が不十分なら3回追加（Level 1 A）。10 mIU/mL 未満に下がったら1回追加を提案（Level 2 C）</td><td>最後の接種の1〜2か月後に抗 HBs 10 mIU/mL 以上を確かめ、なければもう1シリーズ。血液透析患者は毎年抗体を測り、10 未満で1回追加</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>診療報酬（令和8年度）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>名前</th><th>点数</th><th>主な条件</th></tr></thead>
+          <tbody>
+            <tr><td>腎代替療法指導管理料（B001「31」）</td><td>500点（オンライン 435点）</td><td>届け出た施設で、入院していない患者。3か月前までの直近2回の eGFR がどちらも 30 未満（または急速進行性糸球体腎炎などで、不可逆の CKD に至ると判断される人）。血液透析・腹膜透析・腎移植のどれについても情報を伝え、1回 30分以上、患者1人につき2回まで</td></tr>
+            <tr><td>人工腎臓の導入期加算（J038）</td><td>1：200点、2：410点、3：810点</td><td>導入から1か月。2・3 は腹膜透析の指導の回数と、腎移植の手続きをした人の数が施設の要件</td></tr>
+            <tr><td>腎代替療法実績加算（B001「15」）</td><td>100点</td><td>外来の慢性維持透析患者の管理料に加算。施設基準は導入期加算2・3 と同じ</td></tr>
+          </tbody></table></div>
+        <p class="lede">「腎代替療法選択外来」は施設の呼び名で、保険の用語ではない。保険の名前は腎代替療法指導管理料である。</p>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>腎臓の働きが落ちていく速さは人によって違い、透析が要る日を前もって正確に当てることはできない。準備には数か月から1年かかるので、選択肢の話し合いは症状のないうちに始める。準備が済んでいれば、導入そのものは症状が出るまで待てる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>準備は eGFR 30 未満で始め、透析の導入は症状を見て決める</b><span>共通の入口（3つの腎代替療法の説明と、腎代替療法を選ぶかの話し合い）のあと、左は日本の GL2023 と HD 導入 GL2013、右は KDIGO 2024 を中心に KDOQI 2019・ESVS 2018・NICE の考え方を図にしたもの。どちらも原図はなく、推奨の文から作った。eGFR ごとの時期は早見表の帯の図にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">eGFR 30 未満の CKD</span><span class="fc__sub">腎代替療法の3つを選別せずに説明する</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>腎代替療法を選ぶ？</span><small>繰り返し話し合って決める</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--info"><span class="fc__t">保存的腎臓療法（CKM）</span><span class="fc__sub">症状の治療と合併症の管理を続ける</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">選んだ療法の準備を始める</span><span class="fc__sub">移植の紹介・アクセス・ワクチン</span></div><div class="fc__fork"><span>準備と導入<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（GL2023・HD 導入 GL2013）</p><div class="fc__box"><span class="fc__t">移植施設への紹介を考慮</span><span class="fc__sub">遅くとも eGFR 15 未満で紹介は必須</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">AVF は導入の1か月以上前に作る</span> <span class="fc__cls">2C</span><span class="fc__sub">前腕の静脈を採血・点滴に使わない</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>透析以外で避けられない？</span><small>GFR 15 未満で症状・ADL・栄養を見る</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">透析を導入する</span> <span class="fc__cls">1D</span><span class="fc__sub">症状・ADL・栄養から決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">保存的治療で経過を見る</span><span class="fc__sub">遅くとも GFR 2 までに導入（2C）</span></div></div></div></div></div><p class="fc__foot">GL2023 は eGFR 30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で紹介は必須とする。HD 導入 GL2013 は、AVF・AVG を導入の少なくとも1か月以上前に作り（2C）、GFR 15 未満で透析の必要性が生じたら（1D）、腎不全症候・日常生活の活動性・栄養状態を総合して、透析以外で避けられないときに導入を決める（1D）。GFR 8 未満まで保存的に見られた人は導入後の予後が良く、症状がなくても GFR 2 までには導入することが望ましい（2C）。症状が出たら、上の問いに戻って判断し直す。腹膜透析は GFR 6.0 未満で導入を考慮する（PD GL2019）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（KDIGO 2024 ほか）</p><div class="fc__box"><span class="fc__t">先行的移植とアクセスの計画を考慮</span> <span class="fc__cls">PP</span><span class="fc__sub">GFR 15〜20 未満か2年リスク 40% 超</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">KDOQI：アクセスの紹介は eGFR 15〜20</span><span class="fc__sub">ESVS は導入の3〜6か月前に作る</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>症状・QOL・検査から必要？</span><small>総合判断で、多くは GFR 5〜10</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">透析を始める</span> <span class="fc__cls">PP</span><span class="fc__sub">症状・希望と合わせて決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">待って経過を見る</span><span class="fc__sub">症状が出たら上の問いに戻る</span></div></div></div></div></div><p class="fc__foot">KDIGO 2024 は、GFR 15〜20 未満か2年の腎代替療法のリスクが 40% を超えたら、先行的腎移植と透析アクセスの計画を考慮し（PP）、透析は症状・徴候・QOL・希望・GFR・検査をまとめて判断して始める（PP）。多くは GFR 5〜10 の範囲になる（PP）。アクセスは、KDOQI 2019 が eGFR 15〜20 で紹介して作るとし（Expert Opinion）、ESVS 2018 は導入の3〜6か月前に作る（I・B）。NICE は症状がなければ eGFR 5〜7 前後で開始を考慮する。待つあいだに症状が出たら、上の問いに戻る。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>腎不全リスク式は、日本の指針にはまだ入っていない</b>：KDIGO 2024 は G3〜G5 で外部検証された式を使うことを推奨し（1A）、2年リスクを多職種の診療と準備の目安にする（PP、値は日本と米国の表）。KFRE は年齢・性別・eGFR・尿アルブミンの4変数で計算でき、KDIGO 2024 の表19 に載る計算サイト（<a href="https://kidneyfailurerisk.com/" rel="noopener noreferrer" target="_blank">kidneyfailurerisk.com</a>、英語）で2年・5年のリスクが出る。北米以外の一部ではリスクを高めに見積もる。多国籍の検証（2016）には日本の3つのコホートも入り、コホートごとの C 統計量は欧州の2つを除いてすべて 0.80 を超えた。ただし、日本の3つは地域住民と地域の CKD のコホートだけだった（CKD-JAC の論文）。生検で確定した日本の糖尿病性腎症では、C 統計量が元の報告より低かった（Yamanouchi 2018、抄録）。日本の前向きコホート（CKD-JAC）は既存の式を直接は評価できなかったとし、日本では重炭酸を測ることが少ない点を挙げている。</li>
+          <li><b>早く始めても長生きにはつながらない</b>：IDEAL では、早く始める予定の群と遅く始める予定の群で死亡は変わらず、遅い群の4分の3は症状のために予定より早く始めた。米国の退役軍人の研究（65歳以上、eGFR 12 未満、移植の予定なし）でも、すぐ透析を始めた人と内科的管理を続けた人で3年の生存はほとんど変わらず、自宅で過ごせる日が減った。日本の HD 導入 GL2013 も KDIGO 2024 も、症状と生活を合わせて導入を決める（GL2013 は、症状がなくても GFR 2 までには導入するとする）。NICE は、症状がなければ eGFR 5〜7 前後での開始を考慮するとする。資料ごとの目安の値は、早見表の帯の図に並べた。</li>
+          <li><b>腎移植は生命予後がもっとも良く、先行的腎移植が勧められている</b>：GL2023 は、腎移植を希望する人に先行的腎移植を提案する（2C）。観察研究のメタ解析では、透析を経ない移植のほうが死亡が少なかった（HR 0.78）。日本の献腎の待機は成人で約15年（選択ガイド2020。ファクトブック2024 では2022年に移植を受けた16歳以上で16年9か月）なので、先行的腎移植の多くは生体腎である。KDIGO 2020 は先行的な生体腎移植を望ましい治療として推奨し（1A）、成人では eGFR 10 未満か、症状があればそれより早く移植するとする（1D）。年齢だけを理由に移植から除外しない（1A）。</li>
+          <li><b>血液透析と腹膜透析の生命予後に大きな差はなく、腹膜透析は残った腎機能を保ちやすい</b>：選択ガイド2020 は、移植ができなければ両者の QOL と生命予後に大きな違いはないとする。2つを比べた RCT は、組み入れが進まず中止された 38人のものしかない。観察研究では、腹膜透析のほうが残った腎機能（残腎 GFR）が保たれやすかった。PD GL2019 は、尿量のある人で腹膜透析を優先して考える「PD ファースト」を定義している。NICE は成人に腹膜透析を第一に勧める推奨をしておらず、2歳以下の小児だけで考慮するとする。</li>
+          <li><b>保存的腎臓療法と透析の生存の差は、高齢になるほど小さくなる結果が多い</b>：CKM と透析の比較はすべて観察研究で、Cochrane 2025 では CKM の死亡が透析の 1.28倍だったが、確実性は非常に低い。22のコホートのメタ解析（Voorend 2022）では、高齢や併存症の重い人で透析の生存の利点が小さくなるようだった。80歳以上でも透析を選んだ人の死亡が低めの研究が多いが、多くは有意差がない。70歳以上の単施設研究（Verberne 2016）では、80歳以上で差が有意でなくなった。日本の請求データでは、CKM は入院が少なかった。提言2020 は、腎代替療法を選ばないと申し出た人に CKM の情報を伝え、情報を出す時期は慎重に判断するとする。</li>
+          <li><b>アクセスは「誰にでも内シャント」から、その人の一生の計画へ移っている</b>：日本の VA GL2011 と ESVS 2018 は、AVF を第一の選択肢にしている。KDOQI 2019 は Fistula First の考え方を改め、ESKD Life-Plan（その人の一生の腎代替療法の組み合わせ）をもとに、余命や次のアクセスまで考えて選ぶとする。作る時期も資料で違う。日本は導入の1か月以上前とし（2C）、KDOQI は月数でなく eGFR で決める（日本と米国の表）。</li>
+          <li><b>共同意思決定は、何度も話し合うことで成り立つ</b>：提言2020 は SDM を、患者と医療チームが最良の医療とケアを決めるために繰り返し話し合うプロセスと定義する。説明は医師・看護師・管理栄養士などの多職種で行うことが望ましい（CKD 診療ガイド2024）。腎代替療法指導管理料は、腎臓内科の経験のある医師と専任の看護師が、3つの療法のどれについても情報を伝えたときに算定できる。米国の RPA 2010 は、75歳以上・併存症が多い・機能障害が強い・低栄養が重いのうち2つ以上がある人には、透析で生存や機能が内科的管理より良くならないことがあると伝えるとする（推奨2）。</li>
+          <li><b>B 型肝炎ワクチンは、腎機能が残っているうちに打つ</b>：腎機能が落ちるほど抗体はできにくく、腎不全の 68人の研究では、血清 Cr 4 mg/dL 以下の人の 86%、4 を超える人の 37% に防御抗体ができた。感染予防 GL（六訂版）は、導入前に HBs 抗原・抗体を測り、陰性なら3回打つとする（どちらも Level 1 A）。電子添文に腎不全のための別の量はなく、GL2023 の解説は高用量を勧めつつ国内の定期接種が3回であることに留意するとする（早見表）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>日本腎臓学会ほか 腎代替療法選択ガイド2020、CKD 診療 GL2023、CKD 診療ガイド2024。日本透析医学会 血液透析導入 GL2013・腹膜透析 GL2019・VA GL2011・提言2020。緩和ケアガイダンス2025。生体腎移植のドナーガイドライン、日本移植学会倫理指針2026。日本透析医会 感染予防 GL 六訂版。令和8年度診療報酬</td><td>KDIGO 2024 CKD、KDIGO 2020 移植候補者、KDIGO 2017 生体ドナー、KDIGO 論争会議 2019、KDOQI 2019 血管アクセス、ESVS 2018、英国 NICE NG107、RPA 2010、米国 ACIP 2018・2022</td></tr>
+            <tr><td>説明を始める時期とリスク式</td><td><b>選択ガイド2020</b>：eGFR 30 未満で説明を開始することを推奨<br><b>HD 導入 GL2013</b>：GFR 15〜30 で保存的治療を含めて説明（1D）<br><b>PD GL2019</b>：G4 で情報提供。情報を選別しない<br><b>腎不全リスク式</b>：指針に記載なし</td><td><b>KDIGO 2024</b>：G3〜G5 で外部検証されたリスク式（KFRE など。計算は <a href="https://kidneyfailurerisk.com/" rel="noopener noreferrer" target="_blank">kidneyfailurerisk.com</a>）を使う（1A）。5年 3〜5% で紹介、2年 10% 超で多職種、40% 超で療法の教育と準備（PP）。本文は 20% 超で教育を始めてよく、待機の長い施設ではアクセスや移植の準備にも使えるとする<br><b>KDOQI 2019</b>：eGFR 30 以下で進行する人に全療法を教育（Expert Opinion）<br><b>NICE</b>：必要になる少なくとも1年前に評価を始める</td></tr>
+            <tr><td>移植の紹介</td><td><b>GL2023</b>：eGFR 30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で紹介は必須。移植を希望する人に先行的腎移植を提案（2C）<br><b>献腎の先行登録</b>：成人は eGFR 15 未満で、1年前後で腎代替療法が要ると予測される人</td><td><b>KDIGO 2020</b>：GFR 30 未満で移植を説明し検討（1D）。導入の少なくとも6〜12か月前に紹介（Not Graded）。先行的な生体腎移植が望ましい（1A）、成人は eGFR 10 未満か症状があれば移植（1D）<br><b>KDIGO 2024</b>：GFR 15〜20 未満か2年リスク 40% 超で計画（PP）</td></tr>
+            <tr><td>アクセスを作る時期と静脈の温存</td><td><b>HD 導入 GL2013</b>：導入の少なくとも1か月以上前（2C）<br><b>VA GL2011</b>：eGFR 15 以下と症状から判断（O）。糖尿病ではもっと早く（O）。解説で、前腕の静脈を使わない原則を医療者に徹底し、患者にも説明するとする。PICC と利き腕の記載はない</td><td><b>ESVS 2018</b>：G4 で紹介（I・C）、導入の3〜6か月前に作る（I・B）。橈側皮静脈・尺側皮静脈・肘窩の静脈への穿刺は有害で行わない（III・C）。血管が適していれば非利き腕を考慮（IIa・C）<br><b>NICE</b>：約6か月前<br><b>KDOQI 2019</b>：eGFR 15〜20 で紹介し作製。年 10 を超えて下がる人はもっと早く。G3〜G5 で PICC と不要な静脈穿刺を避ける（どちらも Expert Opinion）</td></tr>
+            <tr><td>透析を始める</td><td><b>HD 導入 GL2013</b>：GFR 15 未満で必要性が生じ（1D）、症状・ADL・栄養から透析以外に避けられないときに導入（1D）。症状がなくても GFR 2 までに（2C）<br><b>PD GL2019</b>：GFR 6.0 未満で導入を考慮</td><td><b>KDIGO 2024</b>：症状・徴候・QOL・希望・GFR・検査で総合判断（PP）。多くは GFR 5〜10（PP）<br><b>NICE</b>：症状がなければ eGFR 5〜7 前後で考慮</td></tr>
+            <tr><td>腹膜透析の位置づけ</td><td><b>PD GL2019</b>：PD ファースト（尿量のある人で優先して考える）を定義。週1回ほどの血液透析との併用療法は保険で認められている</td><td><b>NICE</b>：在宅か施設かを含めて選べるように。腹膜透析を第一に考慮するのは2歳以下の小児だけ</td></tr>
+            <tr><td>CKM と SDM</td><td><b>提言2020</b>：腎代替療法を選ばないと申し出たら CKM の情報を伝える。SDM は繰り返し話し合うプロセス<br><b>CKD 診療ガイド2024</b>：無治療も含めた利点とリスクを説明する。CKM は第4の療法</td><td><b>KDIGO 2024</b>：腎代替療法と CKM の両方を伝え、CKM を選ぶ人を支える（PP）<br><b>NICE</b>：腎代替療法か保存的管理かの選択を示す<br><b>RPA 2010</b>：予後が不確かな人や合意できない人では、期間を決めた透析の試行を考慮（推奨7）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>72歳の男性。2型糖尿病による CKD で、eGFR は1年前の 22 から 14 mL/分/1.73 m² に下がった。下腿の浮腫は利尿薬で体重を保てており、食欲は保たれている。K 5.2 mEq/L、HCO₃⁻ 21 mEq/L、HBs 抗原・抗体はどちらも陰性。右利きで、左前腕には入院中の点滴の跡がある。腎代替療法の話はまだ聞いておらず、68歳の妻が腎臓の提供を申し出ている。妻は降圧薬1剤で血圧 136/84 mmHg、アルブミン尿 12 mg/gCr、HbA1c 5.7%。いま何をするか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：透析はまだ始めず、今月から血液透析・腹膜透析・腎移植の説明を始める。GFR 15 未満で導入の必要性は出てきたが、浮腫は利尿薬で管理できている。栄養も保たれており、HD 導入 GL2013 の「透析以外で避けられない」状態ではない。eGFR 15 未満なので、先行的腎移植を考えるなら移植施設への紹介は必須で、1年前後で必要と予測されれば献腎の先行登録の目安にも当たる。妻は年齢では基本の基準（70歳まで）に入るが、降圧薬を使う人のマージナル基準は 130/80 以下なので、血圧をもっと下げてから評価する。血液透析も選びうるなら、両方の前腕の静脈を採血と点滴に使わないよう指示し、すぐにアクセスの外科医に血管を調べてもらう（VA GL2011）。B 型肝炎ワクチンを3回打ち始める。直近2回の eGFR が 30 未満なら、外来での説明は腎代替療法指導管理料の対象になる。</li>
+          <li><b>米国</b>：KDIGO 2024 で先行的腎移植とアクセスの計画を考慮する時期を過ぎており（PP）、KDOQI 2019 の紹介の目安も過ぎている。移植とアクセスの紹介を同時に進めて遅れを取り戻す。KDIGO 2017 では、降圧薬で 140/90 未満に保てて臓器障害がなければ、妻はドナーとして許容しうる。HbA1c 5.7% は米国の一般の基準で前糖尿病の範囲にあたり、KDIGO 2017 は前糖尿病のドナーを個別に判断する（11.9）。血管が適していれば、非利き腕の左腕を考える（ESVS）。B 型肝炎ワクチンの 40 µg は成人の血液透析患者の量なので、透析前のいまは成人の通常の量で打ち始め、最後の接種の1〜2か月後に抗体を確かめる。</li>
+          <li><b>教えるポイント</b>：準備は早く、導入は症状を見て決める（3ステップの2と3）。説明を始めるのが遅れた人ほど、移植とアクセスを同時に急ぐ（落とし穴の1）。ドナーの血圧の基準は日本のほうが厳しい（早見表の生体腎ドナー）。</li>
+        </ul>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>時点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>今日</td><td>3つの腎代替療法を説明し、移植施設とアクセスの外科医へ紹介する。両方の前腕の静脈を守る</td><td>計画を考慮する目安（GFR 15〜20 未満）を過ぎており、移植とアクセスを同時に進める</td></tr>
+            <tr><td>ドナーの評価</td><td>マージナル基準は降圧薬使用で 130/80 以下。血圧を下げてから</td><td>降圧薬1〜2剤で 140/90 未満、臓器障害なしなら許容しうる。HbA1c 5.7% も個別に判断</td></tr>
+            <tr><td>透析の導入</td><td>症状・ADL・栄養から、透析以外で避けられなくなったとき（1D）。症状がなくても GFR 2 までに（2C）</td><td>症状・QOL・検査で総合判断し、多くは GFR 5〜10（PP）</td></tr>
+            <tr><td>ワクチン</td><td>0.5 mL を3回。反応が不十分なら3回追加</td><td>透析前は成人の通常の量。40 µg は血液透析が始まってから。最後の接種の1〜2か月後に抗体を確かめる</td></tr>
+          </tbody></table></div>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本腎臓学会・日本透析医学会・日本腹膜透析医学会・日本臨床腎移植学会・日本小児腎臓病学会. 腎代替療法選択ガイド 2020. ライフサイエンス出版, 2020.</li>
+        <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン2023. 東京医学社, 2023（6-10・14章・15-2〜15-4）.</li>
+        <li>日本腎臓学会. CKD 診療ガイド2024（v3）第1章・第14章・第15章と正誤表（第4刷）.</li>
+        <li>日本腎臓学会（作成）・日本医師会（監修）. かかりつけ医から腎臓専門医・専門医療機関への紹介基準（CKD 診療ガイド2024 版）.</li>
+        <li>日本透析医学会. 維持血液透析ガイドライン：血液透析導入. 透析会誌 2013;46(12):1107–1155.</li>
+        <li>日本透析医学会. 腹膜透析ガイドライン 2019（Part1 第一章・第二章）.</li>
+        <li>日本透析医学会. 2011年版 慢性血液透析用バスキュラーアクセスの作製および修復に関するガイドライン. 透析会誌 2011;44(9):855–937.</li>
+        <li>日本透析医学会. 透析の開始と継続に関する意思決定プロセスについての提言. 透析会誌 2020;53(4):173–217.</li>
+        <li>日本緩和医療学会・日本腎臓学会・日本透析医学会. 腎不全患者のための緩和ケアガイダンス. 2025年9月（第2刷 2026年2月）.</li>
+        <li>日本腎臓学会・日本透析医学会・日本移植学会・日本臨床腎移植学会・日本腹膜透析医学会. 腎不全 治療選択とその実際 2025年版.</li>
+        <li>日本移植学会・日本臨床腎移植学会. 生体腎移植のドナーガイドライン（策定年の記載なし。PDF は2014年作成）.</li>
+        <li>日本移植学会. 日本移植学会倫理指針（2026年9月10日改定）.</li>
+        <li>先行的腎移植を希望して献腎移植登録する症例に関する評価基準と評価法（2013年10月15日変更。作成者の記載なし、日本透析医学会のサイトに掲載）.</li>
+        <li>日本移植学会. 2024 臓器移植ファクトブック.</li>
+        <li>日本臨床腎移植学会・日本移植学会. 腎移植臨床登録集計報告（2025）2024年実施症例の集計報告と追跡調査結果. 移植 2026;61(1):127–.</li>
+        <li>日本透析医学会. わが国の慢性透析療法の現況（2024年12月31日現在）. 透析会誌 2025;58(12):524–590.</li>
+        <li>日本透析医会. 透析施設における標準的な透析操作と感染予防に関するガイドライン（六訂版）. 2023年12月31日（正誤表 2024年5月7日）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ビームゲン注（2022年12月改訂 第4版）、ヘプタバックス-II水性懸濁注シリンジ（2020年10月改訂 第1版）.</li>
+        <li>厚生労働省. 令和8年度 診療報酬の算定方法（医科点数表）、算定方法の一部改正に伴う実施上の留意事項について 別添1 医科（2026年12月2日訂正後）、特掲診療料の施設基準等及びその届出に関する手続きの取扱いについて（保医発0305第8号）.</li>
+        <li>Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117–S314.</li>
+        <li>Navaneethan SD, et al. KDOQI US Commentary on the KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Am J Kidney Dis 2025;85(2):135–176.</li>
+        <li>Lok CE, et al. KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update. Am J Kidney Dis 2020;75(4 Suppl 2):S1–S164.</li>
+        <li>Schmidli J, et al. Vascular Access: 2018 Clinical Practice Guidelines of the European Society for Vascular Surgery. Eur J Vasc Endovasc Surg 2018;55:757–818.</li>
+        <li>National Institute for Health and Care Excellence. Renal replacement therapy and conservative management (NG107). 2018（2021年11月更新）.</li>
+        <li>Chan CT, et al. Dialysis initiation, modality choice, access, and prescription: conclusions from a KDIGO Controversies Conference. Kidney Int 2019;96:37–47.</li>
+        <li>KDIGO. Clinical Practice Guideline on the Evaluation and Management of Candidates for Kidney Transplantation. Transplantation 2020;104(4S1):S1–S103.</li>
+        <li>KDIGO. Clinical Practice Guideline on the Evaluation and Care of Living Kidney Donors. Transplantation 2017;101(8S1):S1–S109.</li>
+        <li>Renal Physicians Association. Shared Decision-Making in the Appropriate Initiation of and Withdrawal from Dialysis. 2nd ed. 2010.</li>
+        <li>Schillie S, et al. Prevention of Hepatitis B Virus Infection in the United States: Recommendations of the ACIP. MMWR Recomm Rep 2018;67(RR-1):1–31.</li>
+        <li>Weng MK, et al. Universal Hepatitis B Vaccination in Adults Aged 19–59 Years: Updated Recommendations of the ACIP — United States, 2022. MMWR 2022;71:477–483.</li>
+        <li>Cooper BA, et al. A randomized, controlled trial of early versus late initiation of dialysis. N Engl J Med 2010;363:609–619.</li>
+        <li>Tangri N, et al. Multinational assessment of accuracy of equations for predicting risk of kidney failure: a meta-analysis. JAMA 2016;315:164–174（訂正 JAMA 2016;315:822）.</li>
+        <li>Hasegawa T, et al. Clinical prediction models for progression of chronic kidney disease to end-stage kidney failure under pre-dialysis nephrology care: results from the Chronic Kidney Disease Japan Cohort Study. Clin Exp Nephrol 2019;23:189–198.</li>
+        <li>Wolfe RA, et al. Comparison of mortality in all patients on dialysis, patients on dialysis awaiting transplantation, and recipients of a first cadaveric transplant. N Engl J Med 1999;341:1725–1730.</li>
+        <li>Azegami T, et al. Efficacy of pre-emptive kidney transplantation for adults with end-stage kidney disease: a systematic review and meta-analysis. Ren Fail 2023;45:2169618.</li>
+        <li>Korevaar JC, et al. Effect of starting with hemodialysis compared with peritoneal dialysis in patients new on dialysis treatment: a randomized controlled trial. Kidney Int 2003;64:2222–2228.</li>
+        <li>Jansen MA, et al. Predictors of the rate of decline of residual renal function in incident dialysis patients. Kidney Int 2002;62:1046–1053.</li>
+        <li>Kurella Tamura M, et al. Functional status of elderly adults before and after initiation of dialysis. N Engl J Med 2009;361:1539–1547.</li>
+        <li>Verberne WR, et al. Comparative survival among older adults with advanced kidney disease managed conservatively versus with dialysis. Clin J Am Soc Nephrol 2016;11:633–640.</li>
+        <li>Montez-Rath ME, et al. Effect of starting dialysis versus continuing medical management on survival and home time in older adults with kidney failure: a target trial emulation study. Ann Intern Med 2024;177:1233–1243.</li>
+        <li>Yang JW, et al. Conservative kidney management versus dialysis for stage 5 chronic kidney disease in older people. Cochrane Database Syst Rev 2025;12:CD015151.</li>
+        <li>Kobayashi A, et al. Comprehensive conservative kidney management among older population: a nationwide administrative claims database analysis. Kidney360 2025;6:1713–1721.</li>
+        <li>McGill RL, et al. Peripherally inserted central catheters and hemodialysis outcomes. Clin J Am Soc Nephrol 2016;11:1434–1440.</li>
+        <li>Ravani P, et al. Associations between hemodialysis access type and clinical outcomes: a systematic review. J Am Soc Nephrol 2013;24:465–473.</li>
+        <li>Fraser GM, et al. Increasing serum creatinine and age reduce the response to hepatitis B vaccine in renal failure patients. J Hepatol 1994;21:450–454.</li>
+        <li>Yamanouchi M, et al. Value of adding the renal pathological score to the kidney failure risk equation in advanced diabetic nephropathy. PLoS One 2018;13:e0190930.</li>
+        <li>Voorend CGN, et al. Survival of patients who opt for dialysis versus conservative care: a systematic review and meta-analysis. Nephrol Dial Transplant 2022;37:1529–1544.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
