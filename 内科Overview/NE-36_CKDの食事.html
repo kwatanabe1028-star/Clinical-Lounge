@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CKD の食事</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    .pr { margin: 4px 0 0; }
+    .pr figcaption b { display: block; color: var(--lg-ink); font-size: .875rem; }
+    .pr figcaption span { display: block; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); margin-top: 2px; }
+    .pr__leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .pr__leg span { display: inline-flex; align-items: center; gap: 6px; }
+    .pr__sw { display: inline-block; width: 22px; height: 12px; border-radius: 3px; position: static !important; }
+    .pr__grp { margin: 14px 0 4px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); border-bottom: 1px solid var(--lg-line); padding-bottom: 2px; }
+    .pr__lane { display: grid; grid-template-columns: 9.5em 1fr; column-gap: 10px; align-items: center; margin: 0 0 2px; }
+    .pr__lbl { margin: 0; font-size: .75rem; line-height: 1.35; color: var(--lg-ink); }
+    .pr__lbl b { display: block; }
+    .pr__lbl small { display: block; font-size: .625rem; color: var(--lg-text-sub); font-weight: 400; }
+    .pr__trk { position: relative; height: 20px; border-radius: 4px; background: var(--lg-line-soft); }
+    .pr__trk .pr__s { position: absolute; top: 0; bottom: 0; border-radius: 3px; overflow: hidden; }
+    .pr__s span { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .625rem; font-weight: 700; font-style: normal; }
+    .pr__s--jp { background: var(--lg-green); }
+    .pr__s--jp span { color: var(--lg-white); }
+    .pr__s--us { background: #6F93C9; }
+    .pr__s--free { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--lg-green) 30%, var(--lg-white)) 0 5px, var(--lg-white) 5px 9px); }
+    .pr__s--free span { color: var(--lg-ink); }
+    .pr__s--sar { background: #E8893A; }
+    .pr__tk { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1px dashed rgb(28 53 48 / 30%); }
+    .pr__mk { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px solid var(--lg-ink); }
+    .pr__mk--us { border-left-color: #2F5A9A; }
+    .pr__mk--sar { border-left: 2px dashed #C2600F; }
+    .pr__mk span { position: absolute; top: -15px; left: -3.5em; width: 7em; text-align: center; font-size: .5625rem; color: var(--lg-ink); font-style: normal; white-space: nowrap; }
+    .pr__nt { grid-column: 2; margin: 3px 0 8px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .pr__lane--mk { margin-top: 14px; }
+    .pr__axis { position: relative; height: 14px; }
+    .pr__axis span { position: absolute; top: 0; transform: translateX(-50%); font-size: .625rem; color: var(--lg-text-sub); }
+    @media (max-width: 560px) {
+      .pr__lane { grid-template-columns: 1fr; }
+      .pr__nt { grid-column: 1; }
+      .pr__lbl { margin-bottom: 4px; }
+      .pr__lane--mk .pr__lbl { margin-bottom: 16px; }
+      .pr__lane--axis .pr__lbl { display: none; }
+    }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="CKD の食事">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Diet in CKD</span>
+      <h1 class="lg-pagehead__ttl">CKD の食事</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-36 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1</small>
+      </p>
+      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の高カリウム血症と代謝性アシドーシス →</a><a class="lg-rel__a" href="NE-32_CKD-MBD.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD-MBD →</a><a class="lg-rel__a" href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の糖尿病・脂質・尿酸の薬 →</a></p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">食塩は全員 6 g 未満を目標にする。たんぱく質と K・P は一律に制限せず、病期と栄養状態を見て決める。</h2>
+        <p class="kp1__lede">CKD の食事の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>食塩は 6 g/日未満を全員の目標にし、尿で摂取量を確かめる</b><span>日本の CKD 診療 GL2023 は 6 g/日未満を推奨する（1C）が、末期腎不全や死亡を減らすかは分かっていない（なし D）。食事療法基準2026 は、15 g から 10 g への段階的な減塩でも意味のある改善が多いとし、無理に一度で下げさせない。摂取量は 24時間蓄尿の Na から推定する（式は早見表）。米国の KDIGO 2024 の目安は、日本より低い。</span></li>
+        <li><span class="kp1__no">2</span><b>たんぱく質は制限するかを先に決め、制限するなら病期の量にする</b><span>食事療法基準2026 は、制限を行う場合の病期ごとの量を標準的治療として推奨し、エネルギーは 30 kcal/kg/日以上を組にする（量は早見表の帯の図）。入院中などで異化が進んでいるときは制限しない。サルコペニアやフレイルがあれば、G3 では緩めるのが妥当な人で、G4〜G5 では重いサルコペニアや死亡のリスクが高い人で、緩めることを検討する（G4〜G5 は原則として制限を優先する）。透析が始まったら、逆に保存期より多くとる。</span></li>
+        <li><span class="kp1__no">3</span><b>K と P の量は血液検査で高いときに制限し、加工食品はふだんから控える</b><span>食事療法基準2026 は、予防のための K の制限を指導するべきではないとし、施設で決めた K の上限を超えたときに病期ごとの目安で制限する。P の量も、明らかな高 P 血症を標的にして制限する。添加物の K と P は野菜や肉に含まれるものより吸収されやすいので、加工食品を控えることは保存期の全員に勧められている。水分は意図して増やさないよう提案されている（GL2023、2B）が、GL2023 は制限することにも注意を求めており、減らすことを考えるのは心不全や低 Na 血症などの事情があるときである（日本と米国の表）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>「制限」の一言で食べる量が落ち、筋肉が減るおそれがある</b>：食事療法基準2026 は、高齢者では医療者の「制限」という言葉がきっかけで食事の量や質が下がり、サルコペニアやフレイルに結びつくおそれがあるとする。低たんぱく食はエネルギーが足りないと筋肉を削る。0.6 g/kg のたんぱく質で 25 kcal/kg 以下だと窒素平衡が負になった（6人の試験）。体重と握力を、指導のたびに確かめる。</li>
+          <li><b>食塩を下げすぎると、低血圧と食欲低下を招く</b>：減塩の試験をまとめた解析では、症候性の低血圧が増えた（GL2023 は 6.3倍、Cochrane の McMahon 2021 は RR 6.70）。食事療法基準2026 は、下限を試した RCT がないので下限の推奨はしないが、過度な厳格化は避けるとし、高齢者・サルコペニアやフレイルのある人・塩類喪失性腎症・大量の発汗では目標を一人ずつ考える。2014年版は 3 g/日未満を推奨せず、利尿薬を使う人などで注意を求めていた。</li>
+          <li><b>K の制限は、表の数値やゆでこぼしから始めない</b>：CKD 診療ガイド2024 の表 8-1 は、K の数値をステージごとに並べたままである。食事療法基準2026 は、2014年版の数値が先に立って本来の考え方が伝わっていなかった可能性があると振り返り、K の上限を超えた人に使う「目安」に変えた。ゆでこぼしも、K の摂取は減らせるが高 K 血症が良くなる根拠はなく、水に溶けるビタミンやミネラルも失うので、一律に指導する必要はない。P については、調理の工夫で含有量を減らせると書かれている。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>CKDの食事は、食塩を全員で減らし、たんぱく質とカリウムは人を見て決める、と覚えてください。
+
+食塩は、全員が1日6グラム未満を目指します。減塩は血圧と蛋白尿を確実に下げますが、腎不全や死亡を減らすかは、まだ分かっていません。ふだん15グラム食べている人には、まず10グラムを目指してもらいます。どれだけ食べているかは、24時間の尿のナトリウムを17で割ると、食塩のグラム数になります。下げすぎにも気をつけます。減塩の試験では、症状の出る低血圧が増えました。高齢の人やサルコペニアのある人、汗を大量にかく人では、目標を一人ずつ決めます。
+
+たんぱく質は、制限するかどうかを先に決めます。日本の食事療法基準は、制限するなら、G3aで体重1キロあたり0.8から1.0グラム、G3b以降で0.6から0.8グラムとしています。感染や手術のあとで体が消耗しているときは制限しません。サルコペニアやフレイルのある高齢の人では、制限を緩めることを考えます。制限という言葉で食べる量が落ち、筋肉が減るおそれがあるからです。制限するときは、エネルギーを1キロあたり30キロカロリー以上とるよう組にします。足りないと、たんぱく質が筋肉から削られるからです。有名なMDRD研究では、中等度のCKDで低たんぱく食にしても、3年の腎機能の低下に差が出ませんでした。透析が始まったら、たんぱく質は逆に増やします。
+
+カリウムは、高くなったときだけ制限します。施設で決めた上限を超えた人に、G3bで1日2000ミリグラム以下、G4以降で1500ミリグラム以下を目安にします。その場合も、野菜や果物を一律に禁止せず、吸収されやすい加工食品の添加物から減らします。ゆでこぼしも、全員に教える必要はありません。リンの量を制限するのは高リン血症になってからですが、加工食品のリン酸塩は、ふだんから控えてもらいます。
+
+アメリカの中では、たんぱく質の量で意見が割れています。KDIGOは保存期のたんぱく質を0.8グラムに保つことを提案していますが、アメリカの栄養のガイドラインは、末期腎不全と死亡を減らすとして、糖尿病がなく代謝が安定した人に、厳重な監督のもとで0.55から0.6グラムを強く推奨しています。食塩の目安は、KDIGOが食塩にして5グラム未満で、日本より低めです。
+
+G3bになったら、腎臓専門医と管理栄養士を含むチームで進めることが望ましいとされています。食事の指導は管理栄養士と一緒に組み立て、体重と握力が落ちていないかを毎回確かめてください。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表と図を集めた。推奨の強さと米国の値は、下の「日本と米国」の表にある。</p>
+      <div class="box">
+        <h3>病期ごとの目安（日本）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>保存期（食事療法基準2026）</th><th>透析（日本透析医学会 2014）</th></tr></thead>
+          <tbody>
+            <tr><td>エネルギー</td><td>25〜35 kcal/kg/日。たんぱく質を制限するなら 30 以上<br><b>CKD 診療ガイド2024</b>：肥満なら 20〜25 も</td><td>血液透析・腹膜透析とも 30〜35 kcal/kg/日（腹膜透析は腹膜から吸収されるブドウ糖の分を引く）</td></tr>
+            <tr><td>たんぱく質</td><td>G1〜G2：制限は推奨しない。1.3 g/kg/日以上は避ける<br>G3a：0.8〜1.0、G3b 以降：0.6〜0.8（制限を行う場合）<br>体重は標準体重（BMI 22）</td><td>0.9〜1.2 g/kg/日</td></tr>
+            <tr><td>食塩</td><td>6 g/日未満。下限の推奨はしない</td><td>血液透析：6 g/日未満<br>腹膜透析：除水量（L）×7.5＋尿量（L）×5 g</td></tr>
+            <tr><td>K</td><td>高 K がなければ制限しない（食事摂取基準2025 の目安量 男性 2,500・女性 2,000 mg/日以上を参考にする）<br>施設の上限を超えたら G3b 2,000、G4〜G5 1,500 mg/日以下を目安</td><td>血液透析：2,000 mg/日以下<br>腹膜透析：制限なし（高 K なら血液透析と同じ）</td></tr>
+            <tr><td>P</td><td>明らかな高 P 血症を標的にする（量の数値は示さない）</td><td>たんぱく質（g）×15 mg/日以下</td></tr>
+            <tr><td>水分</td><td>意図して増やさない（GL2023、2B）。保存期の水分の項はない</td><td>血液透析：できるだけ少なく<br>腹膜透析：除水量＋尿量</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>たんぱく質の目安を病期で並べる</h3>
+        <figure class="pr" id="prStage"><figcaption><b>たんぱく質は病期が進むほど少なめにし、透析が始まったら増やす</b><span>帯は資料ごとの量の幅を並べた模式図。日本は標準体重（BMI 22 の体重）で計算し、日本の G3a・G3b 以降の値は「制限を行う場合」の量である。入院中など異化が進んでいるときは制限しない（食事療法基準2026）。米国の中でも KDIGO（0.8、2C）と KDOQI（0.55〜0.6、1A）で向きが違う。</span></figcaption><p class="pr__leg"><span><i class="pr__sw pr__s--jp"></i>日本の目安（制限するとき）</span><span><i class="pr__sw pr__s--us"></i>米国の目安</span><span><i class="pr__sw pr__s--free"></i>制限しない（上の線を超えない）</span><span><i class="pr__sw pr__s--sar"></i>サルコペニアなどで緩めるときの上限</span></p><p class="pr__grp">G1〜G2</p><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>日本</b><small>食事療法基準2026</small></p><div class="pr__trk" role="img" aria-label="日本：0.0〜1.3 g/kg/日（制限しない（上の線を超えない））、1.3 g/kg/日（日本の目安（制限するとき））"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--free" style="left:0.00%;width:81.25%" title="制限しない（上の線を超えない）"><span>制限しない</span></i><i class="pr__mk pr__mk--jp" style="left:81.25%"><span>1.3</span></i></div><p class="pr__nt">制限は推奨しない。過剰の目安 1.3 以上は避ける（サルコペニアがあれば 1.5 以上を避ける）</p></div><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>KDIGO 2024</b></p><div class="pr__trk" role="img" aria-label="KDIGO 2024：0.0〜1.3 g/kg/日（制限しない（上の線を超えない））、1.3 g/kg/日（米国の目安）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--free" style="left:0.00%;width:81.25%" title="制限しない（上の線を超えない）"><span></span></i><i class="pr__mk pr__mk--us" style="left:81.25%"><span>1.3</span></i></div><p class="pr__nt">進行のリスクがある人は 1.3 を超える高たんぱくを避ける（PP）</p></div><p class="pr__grp">G3a</p><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>日本</b><small>食事療法基準2026</small></p><div class="pr__trk" role="img" aria-label="日本：0.8〜1.0 g/kg/日（日本の目安（制限するとき））、1.3 g/kg/日（サルコペニアなどで緩めるときの上限）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--jp" style="left:50.00%;width:12.50%" title="日本の目安（制限するとき）"><span>0.8〜1.0</span></i><i class="pr__mk pr__mk--sar" style="left:81.25%"><span>緩めるとき 1.3</span></i></div><p class="pr__nt">制限を行う場合の標準的治療。サルコペニアなどで緩めるのが妥当な人では 1.3 を上限の目安に</p></div><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>KDIGO 2024</b><small>G3〜G5</small></p><div class="pr__trk" role="img" aria-label="KDIGO 2024：0.78〜0.82 g/kg/日（米国の目安）、0.8 g/kg/日（米国の目安）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--us" style="left:48.75%;width:2.50%" title="米国の目安"><span></span></i><i class="pr__mk pr__mk--us" style="left:50.00%"><span>0.8</span></i></div><p class="pr__nt">0.8 を保つ（2C）。代謝が不安定な人には低たんぱく食を処方しない（PP）</p></div><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>KDOQI 2020</b><small>G3〜G5</small></p><div class="pr__trk" role="img" aria-label="KDOQI 2020：0.55〜0.6 g/kg/日（米国の目安）、0.6〜0.8 g/kg/日（米国の目安）、0.55 g/kg/日（米国の目安）、0.8 g/kg/日（米国の目安）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--us" style="left:34.38%;width:3.12%" title="米国の目安"><span></span></i><i class="pr__s pr__s--us" style="left:37.50%;width:12.50%" title="米国の目安"><span></span></i><i class="pr__mk pr__mk--us" style="left:34.38%"><span>0.55</span></i><i class="pr__mk pr__mk--us" style="left:50.00%"><span>0.8</span></i></div><p class="pr__nt">糖尿病なしで代謝が安定：0.55〜0.6（1A）。糖尿病あり：0.6〜0.8（OPINION）。どちらも厳重な監督のもとで</p></div><p class="pr__grp">G3b〜G5</p><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>日本</b><small>食事療法基準2026</small></p><div class="pr__trk" role="img" aria-label="日本：0.6〜0.8 g/kg/日（日本の目安（制限するとき））、1.3 g/kg/日（サルコペニアなどで緩めるときの上限）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--jp" style="left:37.50%;width:12.50%" title="日本の目安（制限するとき）"><span>0.6〜0.8</span></i><i class="pr__mk pr__mk--sar" style="left:81.25%"><span>G3b で緩めるとき 1.3</span></i></div><p class="pr__nt">制限を行う場合の標準的治療。G4〜G5 は原則として制限を優先し、重いサルコペニアなどでは 0.8 を目安に緩めることを検討。0.6 以下は専門医と管理栄養士のチームで</p></div><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>KDIGO 2024</b><small>G3〜G5</small></p><div class="pr__trk" role="img" aria-label="KDIGO 2024：0.78〜0.82 g/kg/日（米国の目安）、0.8 g/kg/日（米国の目安）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--us" style="left:48.75%;width:2.50%" title="米国の目安"><span></span></i><i class="pr__mk pr__mk--us" style="left:50.00%"><span>0.8</span></i></div><p class="pr__nt">0.8 を保つ（2C）</p></div><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>KDOQI 2020</b><small>G3〜G5</small></p><div class="pr__trk" role="img" aria-label="KDOQI 2020：0.55〜0.6 g/kg/日（米国の目安）、0.6〜0.8 g/kg/日（米国の目安）、0.55 g/kg/日（米国の目安）、0.8 g/kg/日（米国の目安）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--us" style="left:34.38%;width:3.12%" title="米国の目安"><span></span></i><i class="pr__s pr__s--us" style="left:37.50%;width:12.50%" title="米国の目安"><span></span></i><i class="pr__mk pr__mk--us" style="left:34.38%"><span>0.55</span></i><i class="pr__mk pr__mk--us" style="left:50.00%"><span>0.8</span></i></div><p class="pr__nt">糖尿病なしで代謝が安定：0.55〜0.6（1A）。糖尿病あり：0.6〜0.8（OPINION）。どちらも厳重な監督のもとで</p></div><div class="pr__lane"><p class="pr__lbl"><b>超低たんぱく＋ケト酸</b><small>KDIGO・KDOQI（G3〜G5 に共通）</small></p><div class="pr__trk" role="img" aria-label="超低たんぱく＋ケト酸：0.28〜0.43 g/kg/日（米国の目安）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--us" style="left:17.50%;width:9.38%" title="米国の目安"><span>0.28〜0.43</span></i></div><p class="pr__nt">腎不全のリスクがあり、意欲があって続けられる人に、厳重な監督のもとで考慮（KDIGO の PP は 0.3〜0.4、KDOQI は代謝が安定した人に 0.28〜0.43）。ケト酸は日本では販売されていない</p></div><p class="pr__grp">糖尿病（顕性アルブミン尿期以降）</p><div class="pr__lane pr__lane--mk"><p class="pr__lbl"><b>日本</b><small>JDS GL2024</small></p><div class="pr__trk" role="img" aria-label="日本：0.6〜0.8 g/kg/日（日本の目安（制限するとき））、0.8 g/kg/日（日本の目安（制限するとき））"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--jp" style="left:37.50%;width:12.50%" title="日本の目安（制限するとき）"><span>0.6〜0.8</span></i><i class="pr__mk pr__mk--jp" style="left:50.00%"><span>緩めるとき 0.8</span></i></div><p class="pr__nt">GFR ではなく顕性アルブミン尿期以降の量。行うことも行わないことも推奨しない（U）。体重は目標体重。高齢・サルコペニアでは 0.8 に緩めるなど個別に。食事療法基準2026 は、行うなら上の病期の量に準じるとする</p></div><p class="pr__grp">透析</p><div class="pr__lane"><p class="pr__lbl"><b>日本</b><small>日本透析医学会 2014</small></p><div class="pr__trk" role="img" aria-label="日本：0.9〜1.2 g/kg/日（日本の目安（制限するとき））"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--jp" style="left:56.25%;width:18.75%" title="日本の目安（制限するとき）"><span>0.9〜1.2</span></i></div><p class="pr__nt">血液透析・腹膜透析とも。保存期より多くとる</p></div><div class="pr__lane"><p class="pr__lbl"><b>KDOQI 2020</b></p><div class="pr__trk" role="img" aria-label="KDOQI 2020：1.0〜1.2 g/kg/日（米国の目安）"><i class="pr__tk" style="left:25.00%"></i><i class="pr__tk" style="left:37.50%"></i><i class="pr__tk" style="left:50.00%"></i><i class="pr__tk" style="left:62.50%"></i><i class="pr__tk" style="left:75.00%"></i><i class="pr__tk" style="left:87.50%"></i><i class="pr__s pr__s--us" style="left:62.50%;width:12.50%" title="米国の目安"><span>1.0〜1.2</span></i></div><p class="pr__nt">代謝が安定した血液透析（1C）・腹膜透析（OPINION）</p></div><div class="pr__lane pr__lane--axis"><p class="pr__lbl"></p><div class="pr__axis"><span style="left:0.00%">0</span><span style="left:25.00%">0.4</span><span style="left:37.50%">0.6</span><span style="left:50.00%">0.8</span><span style="left:62.50%">1</span><span style="left:75.00%">1.2</span><span style="left:87.50%">1.4</span><span style="left:100.00%">1.6</span></div><p class="pr__nt">たんぱく質（g/kg 体重/日）。右へ行くほど多い</p></div></figure>
+      </div>
+      <div class="box">
+        <h3>尿から摂取量を推定する</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>推定するもの</th><th>式</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>食塩（24時間蓄尿）</td><td>食塩（g/日）＝ 尿 Na（mEq/日）÷ 17<br>例：尿 Na 170 mEq/日なら食塩 10 g/日</td><td>いちばん正確。食塩 1 g は Na 約 17 mEq（原子量からの計算）</td></tr>
+            <tr><td>食塩（随時尿：田中の式）</td><td>推定 24時間尿 Na（mEq/日）＝ 21.98 ×［随時尿 Na（mEq/L）÷ 随時尿 Cr（mg/dL）÷ 10 × 推定 24時間尿 Cr（mg/日）］^0.392<br>推定 24時間尿 Cr ＝ −2.04 × 年齢 ＋ 14.89 × 体重（kg）＋ 16.14 × 身長（cm）− 2244.45</td><td>摂取が少ない人を多めに、多い人を少なめに見積もる（食事療法基準2026）。原著は、集団の平均を見る式で個人の推定には向かないとする</td></tr>
+            <tr><td>たんぱく質（Maroni の式）</td><td>たんぱく質（g/日）＝［24時間尿の尿素窒素（g）＋ 0.031 × 体重（kg）］× 6.25</td><td>窒素の出入りがつり合っているときだけ使える。異化が進んでいると多めに出る。高度の蛋白尿では尿蛋白を足す考えもある</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>吸収されやすさとリン/たんぱく比</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>栄養素</th><th>植物性の食品</th><th>動物性の食品</th><th>食品添加物</th></tr></thead>
+          <tbody>
+            <tr><td>K</td><td>50〜60%</td><td>70〜90%</td><td>90%</td></tr>
+            <tr><td>P</td><td><b>食事療法基準2026</b>：有機リンは 40〜60%。豆類・穀類などはフィチン酸のため、これより低い（数値なし）<br><b>日本透析医学会 2014</b>：20〜40%</td><td><b>食事療法基準2026</b>：40〜60%<br><b>日本透析医学会 2014</b>：40〜60%</td><td><b>食事療法基準2026</b>：無機リン 90% 以上<br><b>日本透析医学会 2014</b>：約 100%</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>リン/たんぱく比（mg/g）</th><th>食品の例（食事療法基準2026 の表4）</th></tr></thead>
+          <tbody>
+            <tr><td>30 以上</td><td>普通牛乳 31、ヨーグルト 30、プロセスチーズ 34</td></tr>
+            <tr><td>20〜30</td><td>ばらベーコン 21、しらす干し 26、するめ 22</td></tr>
+            <tr><td>10〜20</td><td>牛かたロース 10、鶏もも（皮つき）10、豚かたロース 11、さけ 13、絹ごし豆腐 13、全卵 15</td></tr>
+            <tr><td>10 未満</td><td>ぶり 7</td></tr>
+          </tbody></table></div>
+        <p class="lede">ふつうの食事では、たんぱく質 1 g あたり P は 12〜14 mg ほどになる（食事療法基準2026）。</p>
+      </div>
+      <div class="box">
+        <h3>PEW の見つけ方</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>区分</th><th>ISRNM 2008 の基準（4区分のうち3区分以上で PEW）</th><th>日本と米国の評価・スクリーニング</th></tr></thead>
+          <tbody>
+            <tr><td>血液</td><td>アルブミン 3.8 g/dL 未満（BCG 法）、総コレステロール 100 mg/dL 未満、プレアルブミン 30 mg/dL 未満（維持透析だけ）</td><td><b>提言2019</b>（食事療法中の評価）：血清アルブミン・コレステロール</td></tr>
+            <tr><td>体格</td><td>BMI 23 未満（アジア人ではもっと低い値が望ましいかもしれない）、意図しない体重減少 3か月で 5%・6か月で 10%、体脂肪率 10% 未満</td><td><b>KDIGO 2024</b>：G4〜G5、65歳超、意図しない体重減少・フレイル・食欲低下のある人を年2回スクリーニング（PP）</td></tr>
+            <tr><td>筋肉</td><td>筋肉量の減少 3か月で 5%・6か月で 10%、上腕筋囲の減少</td><td><b>提言2019</b>（食事療法中の評価）：握力・歩行速度・四肢の筋肉量<br><b>KDOQI 2020</b>：以前と比べられるなら握力（2B）</td></tr>
+            <tr><td>食事</td><td>意図しない低たんぱく摂取が2か月以上（保存期 0.6 g/kg/日未満、透析 0.8 未満）、エネルギー 25 kcal/kg/日未満が2か月以上</td><td><b>提言2019</b>（食事療法中の評価）：SGA・MNA・GNRI<br><b>KDOQI 2020</b>：7段階 SGA は透析患者で 1B</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>主な試験</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>何を比べたか</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>MDRD 研究 1994（Study A）</td><td>GFR 25〜55 の 585人で、たんぱく質 1.3 と 0.58 g/kg/日。平均 2.2年</td><td>3年の GFR 低下に差はなかった。低たんぱく群は最初の4か月に速く下がり、その後は緩やかになった</td></tr>
+            <tr><td>MDRD 研究 1994（Study B）</td><td>GFR 13〜24 の 255人で、0.58 と 0.28＋ケト酸</td><td>低下はわずかに遅かったが有意差はなかった（P＝0.07）。長期の追跡では死亡が多かった（HR 1.92、1.15〜3.20。追跡中の食事は測っていない）</td></tr>
+            <tr><td>Cochrane（Hahn 2020）</td><td>糖尿病のない G3〜G5 の 17研究 2,996人</td><td>低 vs 通常で末期腎不全は変わらなかった（RR 1.05、確実性は低い）。超低 vs 低・通常（G4〜G5、10研究）では減った（RR 0.65）。死亡はどちらも差がなかった</td></tr>
+            <tr><td>Koya 2009（日本）</td><td>2型糖尿病の顕性腎症 112人で、0.8 と 1.2 g/kg/日</td><td>腎機能の低下に差はなかった。尿素窒素で見た実際の摂取は、両群とも 1.0 g/kg/日だった</td></tr>
+            <tr><td>Cochrane（McMahon 2021）</td><td>CKD の減塩の 21研究（保存期 12・透析 7・移植後 2）</td><td>食塩 4.2 g の減塩で血圧 −6.91/−3.91 mmHg、アルブミン尿 36% 減。症候性の低血圧が増えた（RR 6.70）。抄録の値で、日本の GL2023・食事療法基準2026 は別の切り口の数字を引いている</td></tr>
+            <tr><td>CRIC（He 2016、観察研究）</td><td>24時間尿 Na の四分位</td><td>最も多い群（194.6 mmol/日以上）は、最も少ない群より CKD の進行が多かった（HR 1.54）</td></tr>
+            <tr><td>CKD WIT 2018</td><td>G3 の 631人に、水を多く飲むよう指導</td><td>尿量は 0.6 L/日増えたが、1年の eGFR の低下に差はなかった</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>腎臓の働きが落ちると、食べた Na・K・P と、たんぱく質から出る窒素の老廃物を外へ出す力が落ちる。入る量を減らせば腎臓の負担は軽くなるが、減らしすぎると筋肉と体重が落ち、低栄養そのものが死亡に結びつく。CKD の食事は、腎臓を守る量と栄養を保つ量のつり合いで決まる。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>たんぱく質の制限は、まず異化とサルコペニアを確かめてから決める</b><span>共通の入口（異化が進んでいるときは制限しない）のあと、左は日本の食事療法基準2026、右は KDIGO 2024 と KDOQI 2020 の考え方を図にしたもの。どちらも原図はなく、推奨の文から作った。病期ごとの量は早見表の帯の図にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">保存期の CKD で食事を見直す</span><span class="fc__sub">食塩 6 g 未満は全員の目標</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>異化が進んでいる？</span><small>入院・感染・手術のあと</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--info"><span class="fc__t">たんぱく質を制限しない</span><span class="fc__sub">エネルギーも減らさない</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">サルコペニア・フレイルを確かめる</span><span class="fc__sub">握力・体重の減り・食べる量</span></div><div class="fc__fork"><span>制限するかを決める<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（食事療法基準2026）</p><div class="fc__q"><span>緩めるのが妥当？</span><small>サルコペニア・フレイル・進行が遅い</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">緩めることを検討</span><span class="fc__sub">G3 上限 1.3、G4〜G5 は重い例で 0.8</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">制限するなら病期の量で</span><span class="fc__sub">G3a 0.8〜1.0、G3b 以降 0.6〜0.8</span></div></div></div></div></div><p class="fc__foot">食事療法基準2026 は、たんぱく質制限を行う場合に G3a で 0.8〜1.0、G3b 以降で 0.6〜0.8 g/kg 標準体重/日を標準的治療として推奨し、そのときのエネルギーは 30 kcal/kg/日以上が望ましいとする。G1〜G2 は制限を推奨せず、1.3 以上の過剰を避ける。G4〜G5 は原則として制限を優先し、重いサルコペニアや死亡のリスクが高い人で 0.8 を目安に緩めることを検討する。緩める参考値は、尿蛋白 0.5 g/日未満と腎機能の低下速度 −3.0（あるいは −5.0）mL/分/1.73 m²/年未満である。単回の測定で制限を始めない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（KDIGO 2024・KDOQI 2020）</p><div class="fc__q"><span>代謝が安定している？</span><small>サルコペニア・炎症・急な体重減少がない</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">低たんぱく食を処方しない</span> <span class="fc__cls">PP</span><span class="fc__sub">高齢でフレイルなら目標を高めに</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">KDIGO は 0.8 を保つ</span> <span class="fc__cls">2C</span><span class="fc__sub">KDOQI は糖尿病なしで 0.55〜0.6</span></div></div></div></div></div><p class="fc__foot">KDIGO 2024 は G3〜G5 で 0.8 g/kg/日を保つことを提案し（2C）、代謝が不安定な人には低たんぱく食・超低たんぱく食を処方しない（PP）。フレイルやサルコペニアのある高齢者では、たんぱく質とエネルギーの目標を高めにすることを考慮する（PP、数値なし）。KDOQI 2020 は、糖尿病がなく代謝が安定した G3〜G5 に、厳重な監督のもと 0.55〜0.6 を勧める（1A）。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>減塩は血圧と蛋白尿を確実に下げるが、腎予後と死亡への効果はまだ示されていない</b>：Cochrane の McMahon 2021 で、減塩は血圧とアルブミン尿を下げた（確実性は高い）。試験の期間は最長 36週で、末期腎不全や死亡は評価できなかった。尿 Na が多い人ほど進行が多いという結果（CRIC、HR 1.54）は観察研究である。GL2023 も、6 g/日未満の効果のうち末期腎不全・死亡・心血管病については不明とする。</li>
+          <li><b>たんぱく質制限の効果は、量と病期で結果が分かれる</b>：中等度の CKD を対象にした MDRD の Study A は、3年の GFR 低下に差が出なかった。Cochrane の Hahn 2020 では、末期腎不全が減ったのは G4〜G5 の超低たんぱく食だけだった。日本の GL2023 は、腎臓専門医と管理栄養士を含むチームのもとでエネルギーを保って制限することを推奨する（1B）が、一律の目標値は決めていない。糖尿病性腎症では日本糖尿病学会が、行うことも行わないことも推奨しない（U）とする。食事療法基準2026 は、糖尿病関連腎臓病でも医療者と患者の総意で制限するなら、標準的治療の量に準じるとする。</li>
+          <li><b>エネルギーが足りないと、たんぱく質を減らしても筋肉が削れる</b>：食事療法基準2026 は 25〜35 kcal/kg/日を妥当とし、計算の体重は標準体重を基本に、糖尿病・肥満・サルコペニアのある高齢者では目標体重も考慮する。SGLT2 阻害薬は尿糖でエネルギーを失うので、十分に食べるよう促す。食事の記録は摂取量を少なめに見積もりがちである。</li>
+          <li><b>PEW は早いうちに探す</b>：PEW（protein-energy wasting）は、炎症・尿毒症・アシドーシスを背景に、たんぱく質とエネルギーの蓄えが減っていく状態をいう。観察研究をまとめた Carrero 2018 では、保存期 G3〜G5 の 11〜54%、透析患者では研究ごとに 28〜54%（四分位範囲）に見られた。診断は ISRNM の4区分を使い、体重の減り方と食事量から当たりをつける（早見表）。</li>
+          <li><b>植物性の食品は一律に減らさず、K を測りながら増やす</b>：KDIGO 2024 は、動物性より植物性の食品を多く、超加工食品を少なくするよう勧める（PP）。代謝性アシドーシスのある G4 の 71人で果物と野菜を増やした Goraya の試験（1年）では K は上がらなかったが、K 4.7 以上の人は入っていなかった。菜食で 1週間過ごすと、肉食より血清 P と FGF23 が下がった（Moe 2011、9人）。食事療法基準2026 も、野菜と果物を一律に制限せず、K を測りながら段階的に増やすとする。</li>
+          <li><b>水を多く飲んで腎臓を守れるという根拠はない</b>：アルブミン尿のある G3 に飲水を増やすよう指導した CKD WIT で、1年の eGFR の低下は変わらなかった（著者は検出力が足りなかった可能性も挙げる）。GL2023 は意図して増やさないよう提案する（2B）一方、1 L/日未満の少ない飲水でも末期腎不全が増えたという観察研究を挙げ、制限にも注意を求める。KDIGO 2024・KDOQI 2020・NICE には保存期の水分の推奨がなく、水を勧めるのは ADPKD の GL（eGFR 30 以上、2D）だけである。</li>
+          <li><b>透析が始まると、たんぱく質の向きが逆になる</b>：日本透析医学会は 0.9〜1.2 g/kg/日とし、下限の 0.9 は 0.8 未満で死亡が増えた観察研究から決めた。ESPEN は、外来で低たんぱく食だった人が急な病気のために入院したら、それを続けないとする（GPP）。集中治療が要る重症の患者では、透析の開始を避けたり遅らせたりする目的でたんぱく質を減らさない（grade A）。</li>
+          <li><b>管理栄養士への紹介は、遅くとも G3b までに考える</b>：GL2023 は管理栄養士の介入を推奨し（1C）、メタ解析では透析導入が減った（OR 0.58）。CKD 診療ガイド2024 は、G3b 以降の食事療法を腎臓専門医と管理栄養士を含むチームで行うことが望ましいとする。食事療法基準2026 は、0.6 g/kg 以下の低たんぱく食を腎臓専門医と管理栄養士を含むチームの管理のもとで行い、K の制限は医師と管理栄養士で協議して決めるとする。糖尿病のない保存期 CKD で透析のリスクが高い人には、慢性腎臓病透析予防指導管理料でチームの指導を算定できる。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>日本腎臓学会 CKD 診療 GL2023・CKD 診療ガイド2024・食事療法基準2026（保存期だけ）・サルコペニア合併の提言2019、日本透析医学会の食事療法基準2014、日本糖尿病学会 GL2024、心不全 GL2025</td><td>KDIGO 2024、KDOQI 栄養 GL 2020、米国 KDOQI の論評 2025、NICE NG203、英国 UKKA 高 K 2026、ESPEN（入院患者）、ACC/AHA 心不全 2022</td></tr>
+            <tr><td>食塩</td><td><b>GL2023</b>：6 g/日未満（1C）<br><b>食事療法基準2026</b>：全ての保存期 CKD に。下限の推奨はしないが、過度な厳格化は避ける<br><b>2014年版</b>：3 g/日未満は推奨しない<br><b>食事摂取基準2025</b>：CKD の重症化予防は 6 g/日未満</td><td><b>KDIGO</b>：Na 2 g/日未満（食塩 5 g 未満、2C）。塩類喪失性腎症には通常は当てはまらない（PP）。低栄養と極端な暑さでも当てはまらないことがある（本文）<br><b>KDOQI</b>：Na 2.3 g/日未満（保存期 1B）</td></tr>
+            <tr><td>たんぱく質（保存期）</td><td><b>食事療法基準2026</b>：制限を行う場合、G3a 0.8〜1.0、G3b 以降 0.6〜0.8 g/kg 標準体重/日を標準的治療として推奨。サルコペニアなどで緩めるのが妥当なら G3 は上限 1.3。G4〜G5 は原則として制限を優先し、重いサルコペニアや死亡のリスクが高い人で 0.8 を目安に緩めることを検討<br><b>GL2023</b>：制限を推奨（1B）、一律の目標値なし<br><b>JDS GL2024</b>（糖尿病性腎症）：行うことも行わないことも推奨しない（U）。行うなら 0.6〜0.8 g/kg 目標体重/日で、高齢・サルコペニアでは 0.8 に緩めるなど個別に<br><b>食事療法基準2026</b>：糖尿病関連腎臓病でも、行うなら標準的治療の量に準じる</td><td><b>KDIGO</b>：G3〜G5 で 0.8 を保つ（2C）。進行リスクがあれば 1.3 超を避ける（PP）。代謝が不安定なら低たんぱく食を処方しない（PP）。高齢でフレイルなら目標を高めに考慮（PP、数値なし）<br><b>KDOQI</b>：糖尿病なし・代謝安定で 0.55〜0.6（1A）、糖尿病ありで 0.6〜0.8（OPINION）<br><b>NICE</b>：0.6〜0.8 未満の低たんぱく食を提供しない</td></tr>
+            <tr><td>透析・エネルギー</td><td><b>日本透析医学会 2014</b>：たんぱく質 0.9〜1.2、エネルギー 30〜35 kcal/kg/日<br><b>食事療法基準2026</b>（保存期）：25〜35 kcal/kg/日、制限中は 30 以上</td><td><b>KDOQI</b>：たんぱく質は血液透析 1.0〜1.2（1C）・腹膜透析（OPINION）。エネルギー 25〜35 kcal/kg/日（代謝が安定した人、1C）<br><b>KDIGO</b>：エネルギーの数値はないが、フレイルの高齢者はたんぱく質とエネルギーの目標を高めに考慮（PP 3.3.1.5）<br><b>ESPEN</b>：急な病気のために入院したら、外来の低たんぱく食を続けない（GPP）</td></tr>
+            <tr><td>K と P</td><td><b>食事療法基準2026</b>：K は予防的に制限せず、施設の上限を超えたら目安の量で、医師と管理栄養士が相談して制限する。P は明らかな高 P 血症を標的にし、加工食品を控える<br><b>GL2023</b>：K は 4.0 以上 5.5 未満に保つ（1C）</td><td><b>KDIGO</b>：早期 CKD で果物・野菜の制限は支持しない（本文）。高 K の既往があれば吸収されやすい K（加工食品）を控える（PP 3.11.5.2）。KDIGO 2024 に P の食事の推奨はなく、KDIGO 2017 は高 P で食事の P を制限（2D）<br><b>KDOQI</b>：K（OPINION）と P（1B）を、血清値が正常に保たれるよう調整<br><b>UKKA</b>：K 5.5 超が続き、便秘・アシドーシス・高血糖を正したあとに食事で調整（1B）</td></tr>
+            <tr><td>水分</td><td><b>GL2023</b>：保存期は意図して増やさないよう提案（2B）<br><b>心不全 GL2025</b>：代償期に 1〜1.5 L/日を目標にした水分制限を弱く推奨（エビデンスレベル A［弱］）</td><td><b>KDIGO・KDOQI・NICE</b>：保存期の推奨なし。ADPKD は eGFR 30 以上で 2〜3 L/日以上（KDIGO 2025、2D）<br><b>ACC/AHA 2022</b>：進行した心不全で低 Na なら、水分制限の利益は不確か（2b）<br><b>FRESH-UP 2025</b>：外来の慢性心不全で、1.5 L/日の制限と自由な飲水の QOL に有意差はなかった（口渇のつらさは制限で多い）<br><b>欧州 2014（低 Na）</b>：中等度・高度の SIAD は水分制限が第一選択（2D）</td></tr>
+            <tr><td>栄養評価・管理栄養士</td><td><b>GL2023</b>：管理栄養士の介入を推奨（1C）<br><b>CKD 診療ガイド2024</b>：G3b 以降はチームで<br><b>提言2019</b>：サルコペニアの指標・栄養の指標・腎の指標と実際の摂取量を合わせて見る<br><b>診療報酬</b>：糖尿病を除く CKD で慢性腎臓病透析予防指導管理料</td><td><b>KDIGO</b>：G4〜G5・65歳超などを年2回スクリーニング（PP）、腎臓病の栄養士が教える（PP 3.3.2）<br><b>KDOQI</b>：年2回以上（OPINION）。管理栄養士の医学的栄養療法（腎の進行に 1C）<br>米国で栄養士に会ったことのある CKD の成人は 10% 未満（KDOQI の論評）</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>82歳の女性。高血圧による CKD で eGFR 22 mL/分/1.73 m²、尿蛋白 0.3 g/gCr、腎機能の低下は年 1.5 mL/分/1.73 m²。身長 148 cm、体重 40 kg（半年前は 44 kg）で、握力が落ちている。血清 K 5.0 mEq/L、P 4.1 mg/dL、アルブミン 3.5 g/dL。前医で「たんぱく質 0.6 g/kg、生野菜と果物は禁止、塩は 3 g」と指導され、食事の量が減った。食事の指導をどう組み直すか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：たんぱく質は 0.8 g/kg 標準体重/日を目安に緩めることを検討し、野菜と果物の禁止と 3 g の減塩をやめる。半年で約 9% の体重減少と握力の低下があり、PEW とサルコペニアを疑う。G4 は原則として制限を優先するが、重いサルコペニアや死亡のリスクが高い人では緩和を検討するとされ（食事療法基準2026）、尿蛋白が少なく進行も遅いことも緩める参考値に合う。エネルギーは 30 kcal/kg/日以上を確保する。K 5.0 は GL2023 の目標の範囲なので、加工食品の K を控える程度にする。食塩は 6 g/日未満を目指すが、過度な厳格化は避ける。管理栄養士と体重と握力を追う。</li>
+          <li><b>米国</b>：KDIGO では、サルコペニアと短期の体重減少は代謝が不安定な例に当たるので、低たんぱく食を処方しない（PP）。フレイルのある高齢者では、たんぱく質とエネルギーの目標を高めに考慮し（PP）、本文は進行の遅い人で老年医学の GL の 1.0〜1.2 g/kg/日もありうるとする。G4 で65歳を超えるので、年2回の低栄養のスクリーニングの対象になる（PP）。</li>
+          <li><b>教えるポイント</b>：たんぱく質は制限するかを先に決め、決めたら量を選ぶ（3ステップの2）。K が正常なら野菜と果物を禁止しない（3ステップの3）。「制限」の重ね合わせが低栄養を作る（落とし穴の1と2）。</li>
+        </ul>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>たんぱく質</td><td>G4 でも重いサルコペニアなら 0.8 を目安に緩めることを検討</td><td>代謝が不安定なら低たんぱく食を処方しない（KDIGO PP）。目標を高めに考慮し（PP）、本文は 1.0〜1.2 もありうるとする</td></tr>
+            <tr><td>エネルギー</td><td>30 kcal/kg/日以上</td><td>KDIGO：エネルギーの目標も高めに考慮（PP 3.3.1.5）。KDOQI の 25〜35（1C）は代謝が安定した人向け</td></tr>
+            <tr><td>K</td><td>4.0 以上 5.5 未満なら一律に制限しない</td><td>高 K を管理するときも、植物性の食品より加工食品の制限を重くみる（KDIGO 本文）</td></tr>
+            <tr><td>食塩</td><td>6 g/日未満。過度な厳格化は避ける</td><td>Na 2 g/日未満（2C）。低栄養では当てはまらないことがある（本文）</td></tr>
+          </tbody></table></div>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン2023. 東京医学社, 2023（CQ6-7・CQ8-1・CQ8-2・CQ8-3・CQ8-4・CQ8-5）.</li>
+        <li>日本腎臓学会. 慢性腎臓病に対する食事療法基準2026年版. 日腎会誌 2026;68(7):717–745（v3）と正誤表（2026年12月1日）.</li>
+        <li>日本腎臓学会. 慢性腎臓病に対する食事療法基準2014年版. 日腎会誌 2014;56(5):553–599.</li>
+        <li>日本腎臓学会. CKD 診療ガイド2024（v3）第8章 成人 CKD 患者への栄養管理と正誤表（第4刷。第8章の訂正なし）.</li>
+        <li>日本腎臓学会. サルコペニア・フレイルを合併した保存期 CKD の食事療法の提言. 日腎会誌 2019;61(5):525–556.</li>
+        <li>日本糖尿病学会. 糖尿病診療ガイドライン2024. 南江堂, 2024（9章 糖尿病性腎症）.</li>
+        <li>日本透析医学会. 慢性透析患者の食事療法基準. 透析会誌 2014;47(5):287–291.</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（2026年11月16日更新版）.</li>
+        <li>厚生労働省. 日本人の食事摂取基準（2025年版）策定検討会報告書（多量ミネラル）.</li>
+        <li>厚生労働省. 令和8年度診療報酬 診療報酬の算定方法の一部改正に伴う実施上の留意事項について 別添1 医科（2026年12月2日訂正後）.</li>
+        <li>Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117–S314.</li>
+        <li>Ikizler TA, et al. KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update. Am J Kidney Dis 2020;76(3 Suppl 1):S1–S107.</li>
+        <li>Navaneethan SD, et al. KDOQI US Commentary on the KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Am J Kidney Dis 2025;85(2):135–176.</li>
+        <li>KDIGO CKD-MBD Update Work Group. KDIGO 2017 Clinical Practice Guideline Update for the Diagnosis, Evaluation, Prevention, and Treatment of CKD-MBD. Kidney Int Suppl 2017;7:1–59.</li>
+        <li>KDIGO ADPKD Work Group. KDIGO 2025 Clinical Practice Guideline for the Evaluation, Management, and Treatment of ADPKD. Kidney Int 2025;107(2S):S1–S239.</li>
+        <li>National Institute for Health and Care Excellence. Chronic kidney disease: assessment and management (NG203). 2021.</li>
+        <li>UK Kidney Association. Clinical Practice Guideline: Management of Hyperkalaemia in Adults. 2026年7月.</li>
+        <li>Sabatino A, et al. ESPEN practical guideline on clinical nutrition in hospitalized patients with acute or chronic kidney disease. Clin Nutr 2024;43:2238–2254.</li>
+        <li>Fouque D, et al. A proposed nomenclature and diagnostic criteria for protein–energy wasting in acute and chronic kidney disease. Kidney Int 2008;73:391–398.</li>
+        <li>Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation 2022;145:e895–e1032.</li>
+        <li>Spasovski G, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014;170:G1–G47.</li>
+        <li>Klahr S, et al. The effects of dietary protein restriction and blood-pressure control on the progression of chronic renal disease. N Engl J Med 1994;330:877–884.</li>
+        <li>Menon V, et al. Effect of a very low-protein diet on outcomes: long-term follow-up of the MDRD Study. Am J Kidney Dis 2009;53:208–217.</li>
+        <li>Hahn D, et al. Low protein diets for non-diabetic adults with chronic kidney disease. Cochrane Database Syst Rev 2020;10:CD001892.</li>
+        <li>Koya D, et al. Long-term effect of modification of dietary protein intake on the progression of diabetic nephropathy: a randomised controlled trial. Diabetologia 2009;52:2037–2045.</li>
+        <li>McMahon EJ, et al. Altered dietary salt intake for people with chronic kidney disease. Cochrane Database Syst Rev 2021;6:CD010070.</li>
+        <li>He J, et al. Urinary sodium and potassium excretion and CKD progression. J Am Soc Nephrol 2016;27:1202–1212.</li>
+        <li>Clark WF, et al. Effect of coaching to increase water intake on kidney function decline in adults with chronic kidney disease: the CKD WIT randomized clinical trial. JAMA 2018;319:1870–1879.</li>
+        <li>Herrmann JJ, et al. Liberal fluid intake versus fluid restriction in chronic heart failure: a randomized clinical trial. Nat Med 2025;31:2062–2068.</li>
+        <li>Carrero JJ, et al. Global prevalence of protein-energy wasting in kidney disease: a meta-analysis of contemporary observational studies from the International Society of Renal Nutrition and Metabolism. J Ren Nutr 2018;28:380–392.</li>
+        <li>Moe SM, et al. Vegetarian compared with meat dietary protein source and phosphorus homeostasis in chronic kidney disease. Clin J Am Soc Nephrol 2011;6:257–264.</li>
+        <li>Goraya N, et al. A comparison of treating metabolic acidosis in CKD stage 4 hypertensive kidney disease with fruits and vegetables or sodium bicarbonate. Clin J Am Soc Nephrol 2013;8:371–381.</li>
+        <li>Tanaka T, et al. A simple method to estimate populational 24-h urinary sodium and potassium excretion using a casual urine specimen. J Hum Hypertens 2002;16:97–103.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
