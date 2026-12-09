@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CKD の糖尿病・脂質・尿酸の薬</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 1. マトリックス（NE-30 から写した） */
+    .mx { margin: 4px 0 0; }
+    .mx__leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: .75rem; color: var(--lg-text-sub); }
+    .mx__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .mx__sw { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: .8125rem; }
+    .mx__wrap { overflow: auto; max-height: min(calc(100vh - 140px), 760px); max-height: min(calc(100svh - 140px), 760px); scroll-margin-top: 126px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: var(--lg-white); }
+    .mx__t { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 680px; font-size: .75rem; }
+    .mx__t th, .mx__t td { border-bottom: 1px solid var(--lg-line-soft); border-right: 1px solid var(--lg-line-soft); padding: 6px 4px; text-align: center; vertical-align: middle; }
+    .mx__t thead th { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; line-height: 1.35; position: sticky; top: 0; z-index: 2; }
+    .mx__t thead th small { display: block; font-weight: 400; opacity: .8; font-size: .625rem; }
+    .mx__t tbody th { text-align: left; background: var(--lg-paper); color: var(--lg-ink); font-weight: 700; position: sticky; left: 0; z-index: 1; min-width: 9.5em; max-width: 12em; padding: 6px 8px; }
+    .mx__t tbody th small { display: block; font-weight: 400; color: var(--lg-text-sub); font-size: .625rem; line-height: 1.4; }
+    .mx__t thead th.mx__corner { position: sticky; left: 0; top: 0; z-index: 3; text-align: left !important; padding-left: 8px !important; font-size: .6875rem; }
+    .mx__c b { display: block; font-size: 1rem; line-height: 1.1; }
+    .mx__c small { display: block; font-size: .5625rem; line-height: 1.3; margin-top: 2px; }
+    .mx__c--ok { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .mx__c--care { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .mx__c--no { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .mx__swipe { display: block; margin: 0 0 4px; text-align: center; font-size: .625rem; color: var(--lg-text-faint); }
+    .mx figcaption { margin: 8px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    /* 2. 根拠の段階（NE-34 から写した） */
+    .ld { margin: 0; }
+    .ld__leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .ld__leg b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--lg-ink); color: var(--lg-white); margin-right: 4px; font-size: .625rem; }
+    .ld__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lg-line); }
+    .ld__row { display: grid; grid-template-columns: minmax(12em, 30%) 11.5em 1fr; gap: 4px 14px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--lg-line-soft); }
+    .ld__cl { margin: 0; font-size: .75rem; line-height: 1.5; }
+    .ld__cl b { display: block; color: var(--lg-ink); font-size: .8125rem; }
+    .ld__cl span { color: var(--lg-text-sub); }
+    .ld__m { margin: 0; display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .ld__m i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; background: var(--lg-line-soft); }
+    .ld__m i.on { background: var(--lg-green); }
+    .ld__row--c .ld__m i.on, .ld__row--d .ld__m i.on, .ld__row--o .ld__m i.on { background: var(--lg-amber); }
+    .ld__row--n .ld__m i.on { background: transparent; border: 2px solid var(--lg-text-faint); }
+    .ld__k--c, .ld__k--d, .ld__k--o { background: var(--lg-amber) !important; }
+    .ld__k--n { background: var(--lg-text-faint) !important; }
+    .ld__m em { font-style: normal; font-size: .625rem; color: var(--lg-text-sub); width: 100%; }
+    .ld__nt { margin: 0; font-size: .75rem; line-height: 1.65; color: var(--lg-text); }
+    .ld figcaption { margin: 8px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    @media (max-width: 640px) { .ld__row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="CKD の糖尿病・脂質・尿酸の薬">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Glucose-, Lipid-, and Urate-Lowering Drugs in CKD</span>
+      <h1 class="lg-pagehead__ttl">CKD の糖尿病・脂質・尿酸の薬</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム NE-35 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1</small>
+      </p>
+      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-34_CKDで腎を守る薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD で腎を守る薬 →</a><a class="lg-rel__a" href="NE-27_腎性貧血.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎性貧血 →</a></p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">腎機能が落ちるほど薬とインスリンが体に残るので、eGFR を見て量と種類を選び直す。</h2>
+        <p class="kp1__lede">CKD の糖尿病・脂質・尿酸の薬の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>血糖は低血糖を避けて目標を決める</b><span>HbA1c は 7.0% 未満を目安にしながら、低血糖を起こしやすい人では個別に目標を決める（ガイド2024）。顕性アルブミン尿の糖尿病関連腎臓病では、GL2023 が 2C で提案している。腎機能が落ちるとインスリンと薬が体から抜けにくくなり、腎で糖を作る力も落ちるので、重い低血糖が増える。G4 以降と透析では HbA1c が実際より低く出やすく、透析ではグリコアルブミン（GA）を主に見る。KDIGO 2022 は &lt;6.5% から &lt;8.0% の間で個別に決め（1C）、透析の人には当てはめない。薬ごとの eGFR の線と透析の GA の目標は早見表にある。</span></li>
+        <li><span class="kp1__no">2</span><b>脂質は透析の前にスタチンを始める</b><span>透析をしていない CKD では、スタチンか、スタチンとエゼチミブを使う（GL2023 は 2B で提案、KDIGO 2013 は 50歳以上で eGFR 60 未満なら 1A）。根拠の SHARP では主要動脈硬化イベントが 17% 減った。透析の人だけでは有意差がなかった（透析と非透析の差も有意でない）うえ、透析で始めた 4D と AURORA でも差がなかった。KDIGO は透析から新しく始めないことを提案し（2A）、飲んでいれば続けるとする（2C）。日本の資料は透析で始めないとは書いておらず、向きが割れている。LDL の目標は日本の動脈硬化 GL が置き、KDIGO は置かない（早見表）。</span></li>
+        <li><span class="kp1__no">3</span><b>尿酸は痛風があれば 6.0 以下へ下げる</b><span>痛風関節炎や痛風結節があれば 6.0 mg/dL 以下を目標にし、腎障害のある人では原則として尿酸生成抑制薬を使う（痛風 GL）。痛風のない高尿酸血症で腎を守る目的に下げるかは、日本の GL2023 が「考慮してもよい」（2C）とし、KDIGO 2024 は使わないことを提案する（2D）。FEATHER と CKD-FIX は eGFR の変化、PERL はイオヘキソールで測った GFR を見て、どれも差がなかった。アロプリノールは腎機能に合わせて少ない量から始める（量は早見表）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>「重篤な腎機能障害で禁忌」を eGFR の数字だと思い込まない</b>：SU 薬・ピオグリタゾン・ナテグリニドの電子添文には eGFR の線がない。ガイド2024 は G4 以降（eGFR 30 未満）でこの3つを禁忌とし、透析学会のガイド2025 は透析で SU 薬・チアゾリジン薬・メトホルミンを禁忌とする。DPP-4 阻害薬の減量の線は多くがクレアチニンクリアランス（CCr）で書かれていて、eGFR ではない。</li>
+          <li><b>HbA1c が目標どおりでも、低血糖を疑う目を残す</b>：腎性貧血・ESA・輸血・透析と、鉄欠乏性貧血の回復期では、HbA1c が実際より低く出る。GA も低アルブミン血症やネフローゼで低く出るので、症状と血糖の実測を併せて見る。患者が自分で使う CGM（持続血糖測定）の加算は、インスリンなどを毎日自己注射していて血糖の変動が大きい人が対象だ。低血糖を繰り返す2型糖尿病では、医療機関で付ける CGM（D231-2）を検査として算定でき、患者の条件にインスリンは入っていない（施設の基準は別にある）。</li>
+          <li><b>アロプリノールを通常量で始めない</b>：腎機能が落ちると活性代謝物のオキシプリノールがたまり、腎不全の人で副作用が出ると重い経過をたどることがある（電子添文）。重い薬疹は HLA-B*58:01 を持つ人に多く、ACR 2020 は東南アジア系（漢民族・韓国人・タイ人など）とアフリカ系の米国人で開始前の検査を条件付きで勧めるが、日本の GL は検査を勧めていない。フェブキソスタットは、心血管病のある痛風の CARES で全死亡と心血管死がアロプリノールより多く、電子添文も注意を促している。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>慢性腎臓病の人の糖尿病や脂質、尿酸の薬は、腎機能が落ちるほど、eGFRを見て量と種類を選び直します。腎臓は薬とインスリンを体の外へ出し、自分でも糖を作る臓器だからです。
+
+血糖は、低血糖を避けることを先に考えます。日本のガイドは、HbA1c 7.0%未満を目安にしながら、人ごとに目標を決めるとしています。腎機能が落ちると、インスリンと薬が体に残りやすくなります。腎で糖を作る力も落ちるので、重い低血糖が起きやすいのです。厳しく下げても、末期腎不全が減ったのは件数の少ない試験だけで、ACCORD試験では死亡が増えました。進んだ慢性腎臓病や透析では、腎性貧血の注射や鉄剤のせいで、HbA1cが実際より低く出ます。透析ではグリコアルブミンを主に見ます。メトホルミンはeGFR 30未満で禁忌です。SU薬も、日本のガイドがeGFR 30未満で禁忌としています。DPP-4阻害薬の多くは、クレアチニンクリアランスに合わせて量を減らします。
+
+脂質は、透析を始める前にスタチンを使います。日本のガイドは提案の強さを2Bとし、KDIGOは50歳以上でeGFR 60未満なら強く勧めています。SHARP試験では、スタチンとエゼチミブで動脈硬化のイベントが17%減りました。ただ透析の人だけでは有意な差が出ず、透析で始めた4D試験とAURORA試験でも差は出ませんでした。KDIGOは、透析から新しく始めないことを提案しています。日本の資料は透析から始めないとは書いておらず、透析学会の2011年のガイドラインは、目標に届かなければスタチンを考えるとしています。
+
+尿酸は、痛風があれば6以下を目標に下げます。腎障害があれば、尿酸を作る酵素を止める薬を原則にします。アロプリノールは腎機能に合わせて少ない量から始めます。多い量で始めると、重い薬疹などの過敏症が起きやすくなるからです。痛風のない高尿酸血症で腎を守るために下げるかは、日本は考慮してもよいとし、KDIGOは使わないことを提案しています。日本のFEATHER試験も含め、腎機能の落ち方を変えた試験はありません。フェブキソスタットで差が出たFREED試験も、差の中身は微量アルブミン尿などの検査の変化でした。
+
+日本と海外のいちばんの違いは、LDLの目標です。日本は慢性腎臓病を高リスクに入れ、LDL 120未満を目標にします。腎症のある糖尿病では100未満を考えます。KDIGOは目標を置かず、スタチンを始めたら、多くの人でLDLを測り直さなくてよいとしています。
+
+腎機能が落ちてきたら、飲んでいる薬を一つずつ、電子添文の腎機能の線と照らし合わせてください。eGFRが30を切ったときと、透析を始めたときが、見直しの時期です。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <p class="lede">すぐ引くための表と図を集めた。推奨の強さと日米の違いは、下の「日本と米国」の表にもまとめた。CKD の重さの区分と合併症の目標の一覧は「慢性腎臓病」のページにある。</p>
+      <div class="box">
+        <h3>eGFR 別の糖尿病薬</h3>
+        <p class="lede">日本の電子添文とガイドから作った目安の図。数字のない「重篤な腎機能障害」は、ガイド2024 の表4-2（G4 以降）と透析学会のガイド2025 で補った。</p>
+        <figure class="mx" id="mxDm"><p class="mx__leg"><span><b class="mx__sw mx__c--ok">○</b>使える</span><span><b class="mx__sw mx__c--care">△</b>減量・慎重に</span><span><b class="mx__sw mx__c--no">×</b>禁忌・使わない</span></p><p class="mx__swipe">表の中で縦にも横にも送れます（見出しは残ります）</p><div class="mx__wrap" tabindex="0" role="region" aria-label="eGFR 別の糖尿病薬の早見表（表の中で縦横にスクロールできます）"><table class="mx__t"><thead><tr><th class="mx__corner" scope="col">薬＼eGFR</th><th scope="col"><span>60 以上</span><small>G1・G2</small></th><th scope="col"><span>45〜59</span><small>G3a</small></th><th scope="col"><span>30〜44</span><small>G3b</small></th><th scope="col"><span>15〜29</span><small>G4</small></th><th scope="col"><span>15 未満</span><small>G5（透析なし）</small></th><th scope="col"><span>透析</span></th></tr></thead><tbody><tr><th scope="row"><span>メトホルミン</span><small>メトグルコ</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・最大 1,500 mg"><b>△</b><small>最大 1,500 mg</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・最大 750 mg"><b>△</b><small>最大 750 mg</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>SU 薬</span><small>アマリール・グリミクロン</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>ナテグリニド</span><small>スターシス・ファスティック</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低用量から"><b>△</b><small>低用量から</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低用量から"><b>△</b><small>低用量から</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>ミチグリニド・レパグリニド</span><small>グルファスト・シュアポスト</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td></tr><tr><th scope="row"><span>DPP-4 阻害薬（多く）</span><small>ジャヌビア・ネシーナ など</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・CCr で判断"><b>△</b><small>CCr で判断</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td></tr><tr><th scope="row"><span>リナグリプチン・テネリグリプチン</span><small>トラゼンタ・テネリア</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td></tr><tr><th scope="row"><span>ピオグリタゾン</span><small>アクトス</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に"><b>△</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に"><b>△</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>α-グルコシダーゼ阻害薬</span><small>ベイスン・セイブル など</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・重い腎障害は添文で注意"><b>△</b><small>重い腎障害は添文で注意</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・重い腎障害は添文で注意"><b>△</b><small>重い腎障害は添文で注意</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・重い腎障害は添文で注意"><b>△</b><small>重い腎障害は添文で注意</small></td></tr><tr><th scope="row"><span>イメグリミン</span><small>ツイミーグ</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・500 mg 1日2回"><b>△</b><small>500 mg 1日2回</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・500 mg 1日2回"><b>△</b><small>500 mg 1日2回</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・10〜14 は1日1回、10 未満は推奨されない"><b>△</b><small>10〜14 は1日1回、10 未満は推奨されない</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>SGLT2 阻害薬（血糖を下げる目的）</span><small>腎を守る目的は別のページ</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・必要性を慎重に"><b>△</b><small>必要性を慎重に</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・必要性を慎重に・45 未満が続けば中止を考える"><b>△</b><small>必要性を慎重に・45 未満が続けば中止を考える</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない・血糖目的では"><b>×</b><small>血糖目的では</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない・血糖目的では"><b>×</b><small>血糖目的では</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>GLP-1 受容体作動薬（注射）</span><small>エキセナチドを除く</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td></tr><tr><th scope="row"><span>インスリン</span></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td></tr></tbody></table></div><figcaption>日本の電子添文と、CKD 診療ガイド2024 の表4-2（G4 以降）、透析学会の透析患者の糖尿病治療ガイド2025 から作った目安。SU 薬・ピオグリタゾン・ナテグリニドの電子添文は「重篤な腎機能障害」で禁忌とし、数字を書いていない。G4 以降の × はガイド2024 の表による（ナテグリニドの電子添文の禁忌は透析を要する人）。DPP-4 阻害薬の減量の線は多くが CCr（シタグリプチンは 30 以上 50 未満で 25 mg、30 未満で 12.5 mg）で、オマリグリプチンだけ eGFR で書かれている。イメグリミンはガイド2024 が eGFR 45 未満で推奨されないとするが、2026年1月の電子添文は 10 以上 45 未満で減量して使えるとする（10 以上 15 未満は 500 mg 1日1回）。SGLT2 阻害薬は eGFR が下がるほど血糖を下げる力が弱まり、血糖を下げる目的では重度の腎機能障害と透析で投与しない。腎を守る目的での使い方は「CKD で腎を守る薬」のページにある。GLP-1 受容体作動薬は、ガイド2024 の表で G4 以降のエキセナチドが禁忌、経口セマグルチドとチルゼパチドは慎重投与。α-グルコシダーゼ阻害薬は、ガイド2024 の表で G4 以降も用量調節が要らない（ミグリトールは慎重投与）が、電子添文は3剤とも重い腎障害で注意を書いている。</figcaption></figure>
+      </div>
+      <div class="box">
+        <h3>HbA1c・GA・CGM の使い分け</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>HbA1c がずれる</td><td><b>JDS 1章</b>：透析、ESA 治療中の腎性貧血、失血後、輸血、溶血、肝硬変、鉄欠乏性貧血の回復期で低く出る。鉄欠乏状態では高く出る<br><b>ガイド2024</b>：赤血球の寿命の短縮や ESA で偽性低値を示すことがある</td><td><b>KDIGO 2022</b>：貧血・輸血・ESA・鉄剤で低く出ることが多く、代謝性アシドーシスで高く出る。G4・G5、特に透析で信頼性が低い（PP 2.1.2）</td></tr>
+            <tr><td>GA</td><td><b>ガイド2024</b>：低アルブミン血症で低く出る<br><b>透析学会 2025</b>：透析では HbA1c を参考程度にし、GA を月1回測る。20% 未満を提案し、心血管疾患の既往や低栄養では 24% 未満に緩める。根拠は観察研究</td><td><b>KDIGO 2022</b>：GA とフルクトサミンに HbA1c より有利な点はなく、低アルブミン血症でずれる<br><b>ADA 2026</b>：進んだ CKD では役立つ。HbA1c の代わりが要るときはフルクトサミンか CGM を使える（B）</td></tr>
+            <tr><td>CGM</td><td><b>ガイド2024</b>：インスリンを使う人では適宜使う<br><b>JDS 2章</b>：TIR（70〜180 mg/dL）70% 以上をひとつの目安とする<br><b>保険</b>：血糖自己測定器加算（C150。間歇スキャン式を含む）は、インスリンの在宅自己注射を毎日行う人のうち血糖値の変動が大きい人などが対象（GLP-1 受容体作動薬の週1回以上の自己注射は準じて算定）。医療機関で付ける皮下連続式グルコース測定（D231-2）は、低血糖発作を繰り返すなど血糖コントロールが不安定な2型糖尿病も対象で、インスリンの条件はない</td><td><b>KDIGO 2022</b>：HbA1c と血糖が合わなければ CGM の GMI を使える（PP 2.1.3）。低血糖を起こしうる薬を使うときは CGM か SMBG を毎日（PP 2.1.4）</td></tr>
+            <tr><td>透析の血糖</td><td><b>透析学会 2025</b>：透析前の随時血糖 180〜200 mg/dL 未満を暫定の目標とし、透析終了時 90 mg/dL 未満を低血糖のハイリスクとする</td><td><b>KDIGO 2022</b>：透析の HbA1c の目標は分からないとして示さない</td></tr>
+            <tr><td>同じ月の検査（保険）</td><td>HbA1c・GA・1,5-AG は、同じ月に2回以上測っても月1回で主なものだけを算定する。例外は妊娠中、1型糖尿病、飲み薬かインスリンを始めて6か月以内など（透析は例外に入っていない）</td><td>日本の保険の決まり</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>LDL の目標</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>区分</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>CKD（一次予防）</td><td><b>動脈硬化 GL2022</b>：CKD は高リスクで、LDL 120 未満・non-HDL 150 未満<br><b>ガイド2024</b>：120 未満（可能なら 100 未満）</td><td><b>KDIGO 2013・2024</b>：目標値を置かず、多くの人で LDL を測り直さなくてよい（Not Graded）<br><b>ESC/EAS 2019</b>：eGFR 30〜59 は 70 未満、30 未満は 55 未満（どちらも 50% 以上下げる）<br><b>ESC 2026</b>：eGFR 60 未満で透析をしていなければ、脂質の値によらず CKD で安全性の示された強いスタチンの組み合わせ（I A）</td></tr>
+            <tr><td>糖尿病で腎症などがある</td><td><b>動脈硬化 GL2022</b>：網膜症・腎症・神経障害・PAD・喫煙のどれかがあれば、100 未満・non-HDL 130 未満を考慮</td><td><b>ADA 2026</b>：CKD などの危険因子がある 40〜75歳の糖尿病は、高強度スタチンで 70 未満（A）</td></tr>
+            <tr><td>二次予防</td><td><b>動脈硬化 GL2022</b>：100 未満。急性冠症候群・家族性高コレステロール血症・糖尿病・冠動脈疾患とアテローム血栓性脳梗塞の合併では 70 未満を考慮</td><td><b>ADA 2026</b>：ASCVD のある糖尿病は 55 未満（B）</td></tr>
+            <tr><td>透析</td><td><b>透析学会 2011</b>：一次予防 120 未満、二次予防 100 未満（2C）<br><b>透析学会 2025</b>：プラクティスポイントとしての数値目標は示さない（本文では 2011 の 120・100 を紹介）</td><td><b>KDIGO 2013</b>：新しく始めない（2A）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>スタチンと脂質の薬の腎機能での量</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（商品名）</th><th>日本の電子添文</th><th>米国（FDA）・KDIGO 2013</th></tr></thead>
+          <tbody>
+            <tr><td>ロスバスタチン（クレストール）</td><td>CCr 30 mL/min/1.73m² 未満は 2.5 mg から始め、最大 5 mg（通常の最大は 20 mg）</td><td><b>FDA</b>：重度の腎障害（CLcr 30 未満、透析なし）は 5 mg から、10 mg まで<br><b>KDIGO</b>：eGFR 60 未満で 10 mg</td></tr>
+            <tr><td>アトルバスタチン（リピトール）</td><td>腎機能での調節の記載なし</td><td><b>FDA</b>：調節なし<br><b>KDIGO</b>：20 mg</td></tr>
+            <tr><td>ピタバスタチン（リバロ）</td><td>腎機能での調節の記載なし</td><td><b>FDA</b>：eGFR 15〜59 と透析は 1 mg から、最大 2 mg<br><b>KDIGO</b>：2 mg</td></tr>
+            <tr><td>プラバスタチン（メバロチン）</td><td>腎機能での調節の記載なし</td><td><b>FDA</b>：重度の腎障害は 10 mg から<br><b>KDIGO</b>：40 mg</td></tr>
+            <tr><td>エゼチミブ（ゼチーア）</td><td>腎機能での調節の記載なし</td><td><b>KDIGO</b>：スタチンと併用する（SHARP はシンバスタチン 20 mg＋エゼチミブ 10 mg）。単独は勧めない</td></tr>
+            <tr><td>エボロクマブ（レパーサ）・インクリシラン（レクビオ）</td><td>腎機能での調節の記載なし</td><td><b>KDIGO 2024</b>：適応のある CKD の人に考える（PP）</td></tr>
+            <tr><td>ペマフィブラート（パルモディア XR）</td><td>eGFR 30 未満は投与の適否を慎重に判断し、使うなら 0.2 mg を1日1回</td><td>腎機能での量は、調べた米国・欧州の資料に記載なし<br><b>ADA 2026</b>：PROMINENT で心血管を減らさなかったと記載</td></tr>
+            <tr><td>フェノフィブラート（リピディル・トライコア）</td><td>Cr 2.5 mg/dL 以上か CCr 40 mL/min 未満は禁忌。Cr 1.5 以上 2.5 未満か CCr 40 以上 60 未満は、減量するか間隔を延ばす（Cr の線では 53.3 mg から始める）</td><td><b>FDA</b>：重度の腎障害（透析を含む）は禁忌<br><b>KDIGO</b>：心血管を減らす目的では勧めない</td></tr>
+            <tr><td>ベザフィブラート（ベザトール SR）</td><td>透析・腎不全などの重い腎疾患・Cr 2.0 mg/dL 以上は禁忌。Cr 1.5 超 2.0 未満は 200 mg/日。高齢者は CCr で調節し、50 超 60 未満は 200 mg/日</td><td>調べた米国の資料に記載なし</td></tr>
+          </tbody></table></div>
+        <p class="lede">KDIGO 2013 の量は eGFR 60 未満で勧める量で、多くは CKD の試験で使われた量だ。これより多い量は CKD での安全性が示されていないとし、アジアではもっと少ない量が適切かもしれない、と注がある。KDIGO 2024 は、LDL をできるだけ大きく下げる組み合わせを選ぶことをプラクティスポイントに加えた。スタチンとフィブラートの併用は、日本の電子添文では腎機能検査値に異常がある人で「治療上やむを得ないと判断される場合にのみ」とされる（2018年に原則禁忌から慎重投与へ変わった）。KDIGO 2013 は CKD で併用しないとする。</p>
+      </div>
+      <div class="box">
+        <h3>尿酸を下げる薬と腎機能</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（商品名）</th><th>日本</th><th>米国</th></tr></thead>
+          <tbody>
+            <tr><td>アロプリノール（ザイロリック）</td><td><b>電子添文</b>：腎機能障害では減量や投与間隔の延長を考慮する（数字はない）<br><b>痛風 GL</b>：腎機能で減量する（下の表）</td><td><b>FDA</b>：腎障害の開始量を eGFR で示し、2〜4週ごとに 50 mg ずつ増やす。腎機能別の最大量は定めない<br><b>ACR 2020</b>：CKD を含めて第一選択。100 mg 以下、CKD ではさらに少なく始める</td></tr>
+            <tr><td>フェブキソスタット（フェブリク）</td><td><b>電子添文</b>：重度の腎機能障害の臨床試験はない。心血管死の注意がある<br><b>ガイド2024</b>：CKD でも比較的安全に使える</td><td><b>FDA</b>：CLcr 15〜29 は 40 mg/日まで。心血管死の枠囲み警告があり、アロプリノールで足りない・使えない人に限る</td></tr>
+            <tr><td>トピロキソスタット（ウリアデック・トピロリック）</td><td><b>電子添文</b>：eGFR 30 未満の臨床試験はない<br><b>ガイド2024</b>：CKD でも比較的安全に使える</td><td>調べた米国の資料に記載なし</td></tr>
+            <tr><td>ドチヌラド（ユリス）</td><td><b>電子添文</b>：eGFR 30 未満は他剤を考える。乏尿・無尿では投与を避け、尿路結石があれば原則として投与しない<br><b>GL</b>：腎機能別の記載なし</td><td>調べた米国の資料に記載なし</td></tr>
+            <tr><td>ベンズブロマロン（ユリノーム）</td><td><b>電子添文</b>：腎結石と高度の腎機能障害は禁忌。劇症肝炎の警告があり、6か月は定期的に肝機能を測る<br><b>痛風 GL 付録③</b>：CCr 30 以下か Cr 2.0 以上では尿酸生成抑制薬を選ぶ</td><td>調べた米国の資料に記載なし</td></tr>
+            <tr><td>プロベネシド（ベネシッド）</td><td><b>電子添文</b>：腎臓結石症と高度の腎障害は禁忌。GFR 30 以下の慢性腎不全には効かない</td><td><b>FDA</b>：GFR 30 以下では効かないことがある<br><b>ACR 2020</b>：CKD 3 以上ではキサンチンオキシダーゼ阻害薬を先に使う（強い推奨）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>アロプリノールの量</h3>
+        <p class="lede">痛風 GL の表1（ガイド2024 の表5-1 と同じ表）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>腎機能</th><th>1日の量</th></tr></thead>
+          <tbody>
+            <tr><td>CCr 50 mL/分超</td><td>100〜300 mg</td></tr>
+            <tr><td>CCr 30 超 50 以下</td><td>100 mg</td></tr>
+            <tr><td>CCr 30 以下</td><td>50 mg</td></tr>
+            <tr><td>血液透析</td><td>透析が終わるたびに 100 mg</td></tr>
+            <tr><td>腹膜透析</td><td>50 mg</td></tr>
+          </tbody></table></div>
+        <p class="lede">同じ痛風 GL の付録③と、ガイド2024 の付表（日本腎臓病薬物療法学会）は 60 で区切る。FDA の添付文書は開始量だけを示す。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>eGFR</th><th>FDA の開始量</th></tr></thead>
+          <tbody>
+            <tr><td>60 超</td><td>調節なし</td></tr>
+            <tr><td>30 超 60 以下</td><td>50 mg/日</td></tr>
+            <tr><td>15 超 30 以下</td><td>50 mg を1日おき</td></tr>
+            <tr><td>5〜15</td><td>50 mg を週2回</td></tr>
+            <tr><td>5 未満</td><td>50 mg を週1回</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>根拠の強さ</h3>
+        <figure class="ld" id="ldEvidence"><p class="ld__leg"><span><b class="ld__k ld__k--a">A</b>真のエンドポイントの RCT で差</span><span><b class="ld__k ld__k--n">N</b>RCT で差なし・害が多い</span><span><b class="ld__k ld__k--c">C</b>代理指標の RCT</span><span><b class="ld__k ld__k--d">D</b>部分集団・少ない件数</span><span><b class="ld__k ld__k--o">O</b>観察研究</span></p><ul class="ld__list"><li class="ld__row ld__row--a"><p class="ld__cl"><b>CKD で動脈硬化のイベントを減らす</b><span>スタチン＋エゼチミブ（SHARP）</span></p><p class="ld__m" aria-label="段階 A：真のエンドポイントの RCT で差"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>A　真のエンドポイントの RCT で差</em></p><p class="ld__nt">主要動脈硬化イベントが RR 0.83 に減った。透析の人だけでは 0.90 で有意でない（透析と非透析の差も有意でない）。全死亡は 1.02。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>透析から始めて心血管を減らす</b><span>アトルバスタチン・ロスバスタチン</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">4D（RR 0.92）と AURORA（HR 0.96）で差がなかった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>スタチンで腎の進行を遅らせる</b><span>スタチン＋エゼチミブ（SHARP）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">末期腎不全は RR 0.97 で減らなかった。</p></li><li class="ld__row ld__row--d"><p class="ld__cl"><b>CKD で心血管を減らす</b><span>エボロクマブ（FOURIER）</span></p><p class="ld__m" aria-label="段階 D：部分集団・少ない件数"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>D　部分集団・少ない件数</em></p><p class="ld__nt">CKD 3 以上の部分集団で主要評価項目は HR 0.89（有意差なし）、重要な副次は 0.79（有意）。効果は CKD の有無で変わらなかった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>中性脂肪を下げて心血管を減らす</b><span>ペマフィブラート（PROMINENT）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">HR 1.03 で減らず、腎の有害事象が多かった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>血糖を厳しく下げて腎を守る</b><span>強化療法（ACCORD）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">強化療法をやめた時点で細小血管の複合は HR 1.00、死亡が増えて中止された。減ったのは顕性アルブミン尿（0.68）。</p></li><li class="ld__row ld__row--d"><p class="ld__cl"><b>血糖を厳しく下げて末期腎不全を減らす</b><span>強化療法（ADVANCE）</span></p><p class="ld__m" aria-label="段階 D：部分集団・少ない件数"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>D　部分集団・少ない件数</em></p><p class="ld__nt">末期腎不全は試験中 7 件と 20 件（HR 0.35）、長期で 29 件と 53 件で、件数が少ない。</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>尿酸を下げて腎を守る</b><span>フェブキソスタット・アロプリノール</span></p><p class="ld__m" aria-label="段階 C：代理指標の RCT"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　代理指標の RCT</em></p><p class="ld__nt">FEATHER と CKD-FIX は eGFR の変化、PERL は測った GFR を見て、どれも差がなかった。</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>尿酸を下げて脳・心・腎の複合を減らす</b><span>フェブキソスタット（FREED）</span></p><p class="ld__m" aria-label="段階 C：代理指標の RCT"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　代理指標の RCT</em></p><p class="ld__nt">複合の HR 0.750 の差は微量アルブミン尿などの腎障害の出現によるもので、死亡などのハードエンドポイントは差がない。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>フェブキソスタットの心血管の安全性</b><span>フェブキソスタット（CARES・FAST）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">CARES で全死亡 HR 1.22・心血管死 1.34 と多かった。FAST では死亡は増えていない。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>eGFR 30〜44 でメトホルミンを使う</b><span>メトホルミン（Lazarus 2018）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">アシドーシスでの入院は 30〜44 で HR 1.09、30 未満で 2.07。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>透析の血糖を GA で見る</b><span>GA 20% 未満（透析学会 2025）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">目標の根拠は日本の統計調査。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>アロプリノールを少ない量から始める</b><span>アロプリノール（Stamp 2012）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">症例対照研究で、重い過敏症の人の 91% が eGFR 1 あたり 1.5 mg 以上で始めていた。</p></li></ul><figcaption>段階は、その効果を示した一番強い根拠で決めた。真のエンドポイントは、死亡・心筋梗塞・脳卒中・末期腎不全などの大きな出来事。代理指標は、eGFR の変化・アルブミン尿などの検査値。C のうち FEATHER・CKD-FIX・PERL は代理指標でも差がなく、FREED の差は代理指標（微量アルブミン尿など）によるもの。多くの試験は抄録と登録サイトの結果で確かめた。</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="overview">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+      <p class="why"><b>なぜ</b>腎臓は多くの薬とインスリンを体の外へ出し、自分でも糖を作る臓器だ。腎機能が落ちると薬が効きすぎ、検査値も実際とずれる。だから同じ薬でも eGFR ごとに量と禁忌が変わり、どの治療も「腎を守るか」と「心臓・血管を守るか」を分けて根拠を見る必要がある。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>透析の前にスタチンを始め、透析からは資料で分かれる</b><span>共通の入口のあと、左は日本（動脈硬化 GL2022・CKD 診療 GL2023・ガイド2024・透析学会）、右は KDIGO 2013・2024 の推奨を図にしたもの。LDL の目標の細部と、スタチンの腎機能での量は早見表にある。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">CKD の人の脂質</span><span class="fc__sub">LDL・non-HDL を測る</span></div><div class="fc__fork"><span>透析の前後で分ける<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（動脈硬化 GL2022・GL2023・ガイド2024）</p><div class="fc__box"><span class="fc__t">CKD を高リスクに入れる</span><span class="fc__sub">動脈硬化 GL2022</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>透析をしている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">スタチンを使う</span> <span class="fc__cls">2B</span><span class="fc__sub">スタチンかスタチン＋エゼチミブ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">LDL 120 未満を目指す</span><span class="fc__sub">腎症のある糖尿病は 100 未満を考慮</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">始めるかは資料で分かれる</span><span class="fc__sub">避ける根拠はない（透析学会 2025）</span></div></div></div></div></div><p class="fc__foot">GL2023 の 2B は、保存期 CKD でスタチンか、スタチンとエゼチミブを使う提案。ガイド2024 は LDL 120 未満（可能なら 100 未満）とする。透析では、透析学会の 2011 年の GL が目標値に届かなければスタチンを考慮するとし（2B）、糖尿病診療 GL2024 は維持透析の2型糖尿病でエビデンスはないとする。透析学会のガイド2025 は数値目標を示さず、海外の「新しく始めない・続ける」を紹介したうえで、使用を避ける根拠はないとする。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（KDIGO 2013・2024）</p><div class="fc__q"><span>透析をしている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">スタチンかスタチン＋エゼチミブ</span> <span class="fc__cls">1A</span><span class="fc__sub">50歳以上で eGFR 60 未満</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">LDL は目標値で追わない</span><span class="fc__sub">多くの人で測り直さなくてよい</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">新しくは始めない</span> <span class="fc__cls">2A</span><span class="fc__sub">飲んでいれば続ける（2C）</span></div></div></div></div></div><p class="fc__foot">KDIGO 2013 の 1A は 50歳以上で eGFR 60 未満の人。60 以上はスタチン（1B）、18〜49歳は冠動脈疾患・糖尿病・脳梗塞の既往・10年リスク 10% 超のどれかで（2A）。KDIGO 2024 はこの推奨を再掲した。欧州の ESC/EAS 2019 は目標値を置き（eGFR 30〜59 は 70 未満、30 未満は 55 未満）、ESC 2026 は ASCVD の既往がある透析の人で始めることを考えてよいとする（IIb C）。</p></div></div></figure><!--/FLOW:map-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>血糖を厳しく下げても、腎の大きな出来事は減りにくい</b>：ACCORD では強化療法をやめた時点で細小血管の複合が減らず（HR 1.00）、強化療法は死亡が増えて中止された。減ったのは顕性アルブミン尿（0.68）という代理指標だ。末期腎不全が減ったのは件数の少ない ADVANCE（試験中 7 件と 20 件、長期で 29 件と 53 件）だけだった。血糖・血圧・脂質をまとめて下げた日本の J-DOIT3 は、主要評価項目（心血管と死亡）に有意差がなく（HR 0.81）、あらかじめ決めた腎の解析ではアルブミン尿の進行を含む腎の複合が 32% 減った。日本の GL2023 は 7.0% 未満を「目安」として提案する（2C）。</li>
+          <li><b>進んだ CKD の HbA1c は、実際より低く出ることが多い</b>：赤血球の寿命が短くなり、ESA や鉄剤で若い赤血球が増えるためだ。KDIGO 2022 は G4・G5、特に透析で HbA1c の信頼性が低いとする（PP）。日本の透析学会のガイド2025 は透析で GA を主に見るが、GA の目標の根拠は日本の統計調査（観察研究）だ。海外でも、KDIGO は GA に有利な点はないとし、ADA は役立つとしている。</li>
+          <li><b>低血糖が増えるのは、腎がインスリンを壊し、糖も作る臓器だからだ</b>：腎機能が落ちるとインスリンと薬の排泄が減り、腎での糖新生も落ちる（ガイド2024）。インスリンを使っていない人で重い低血糖で運ばれた人の約 85% が SU 薬を飲んでいた（JDS 5章）。透析では透析中に血糖が下がり、CGM の研究で 20% 以上に無自覚の低血糖が見つかった（透析学会 2025）。</li>
+          <li><b>メトホルミンは eGFR 30 が境目で、30〜44 の安全性は観察研究で支えられている</b>：地域コホート（Lazarus 2018）では、eGFR 30〜44 でアシドーシスでの入院（乳酸アシドーシスを含む病名コード）は増えず（HR 1.09）、30 未満で増えた（2.07）。日本の電子添文は 30 未満と透析を禁忌とする。ヨード造影剤の検査の前には一時中止し、投与後 48時間は再開しない。</li>
+          <li><b>スタチンが CKD で減らすのは動脈硬化のイベントで、腎の進行は遅らせない</b>：SHARP（非透析 6,247人・透析 3,023人）で主要動脈硬化イベントは RR 0.83 だったが、全死亡（1.02）と末期腎不全（0.97）は減らなかった。KDIGO 2013 は 4D・AURORA と SHARP の透析の部分集団をもとに、透析から新しく始めないことを提案した。のちの CTT のメタ解析も、eGFR が下がるほど効果が小さいこと（透析で 0.94、有意でない）を示した。日本の GL2023 は CVD イベントを抑え、腎機能悪化も抑える可能性があるとして提案する（2B）。</li>
+          <li><b>PCSK9 阻害薬とペマフィブラートは、CKD に絞った根拠がまだ弱い</b>：FOURIER の CKD 3 以上の部分集団では、主要評価項目が HR 0.89 で有意差がなく、重要な副次は 0.79 で有意だった。効果の大きさは CKD の有無で変わらなかった（交互作用 p=0.77）が、CKD だけを対象にした試験はなく、日本の GL2023 は明確な推奨はできないとした。ペマフィブラートは PROMINENT で心血管を減らさず（HR 1.03）、腎の有害事象が多かった。今の電子添文は eGFR 30 未満でも 0.2 mg/日で使えるとし、動脈硬化 GL2022 の「Cr 2.5 以上で禁忌」とは合わない。</li>
+          <li><b>尿酸を下げて腎を守る試験は、どれも代理指標で差がなかった</b>：日本の FEATHER（CKD 3、無作為化 443人）は eGFR の傾きで差がなく（P=0.1）、CKD-FIX と PERL も同じだった。FREED の複合の差（HR 0.750）は、微量アルブミン尿などの腎障害の出現による。日本の GL2023 が痛風 GL（B）より弱い 2C にしたのは、それ以降の根拠を加えて検証したためだ。</li>
+          <li><b>アロプリノールの過敏症には、始める量と遺伝子の両方が関わる</b>：重い過敏症の人の 91% が、eGFR 1 あたり 1.5 mg 以上の量で始めていた（Stamp 2012、症例対照研究）。日本人でも SJS・TEN と HLA-B*58:01 の関連が報告されている。CARES ではフェブキソスタットで全死亡（HR 1.22）と心血管死（1.34）が多かったが、FAST では死亡は増えていない。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="jpus">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>日本腎臓学会 エビデンスに基づく CKD 診療 GL2023・CKD 診療ガイド2024。日本糖尿病学会 糖尿病診療 GL2024・メトホルミンの Recommendation（2020）。日本透析医学会 透析患者の糖尿病治療ガイド2025・心血管合併症 GL（2011）。日本動脈硬化学会 動脈硬化性疾患予防 GL2022。日本痛風・尿酸核酸学会 高尿酸血症・痛風の治療 GL 第3版（2022年追補）。薬は電子添文</td><td>KDIGO 2022 糖尿病と CKD・KDIGO 2013 脂質・KDIGO 2024 CKD。ADA Standards of Care 2026（Section 6・9・10・11）。ESC/EAS 2019 脂質異常症・ESC 2026 心血管病と CKD（スライド）。ACR 2020 痛風・NICE NG219。FDA の添付文書</td></tr>
+            <tr><td>血糖の目標と測り方</td><td><b>GL2023</b>：顕性アルブミン尿の糖尿病関連腎臓病で HbA1c 7.0% 未満を目安に提案（2C）<br><b>ガイド2024</b>：7.0% 未満を目安に個別に設定<br><b>JDS 19章</b>（高齢者）：認知・ADL のカテゴリーと、重い低血糖が心配な薬を使うかで 7.0〜8.5% 未満に決め、その薬を使うときは下限を置く<br><b>透析学会 2025</b>：透析では GA 20% 未満を提案</td><td><b>KDIGO 2022</b>：&lt;6.5%〜&lt;8.0% で個別化（1C）、透析には当てはめない。G4・G5 では HbA1c の信頼性が低い（PP）<br><b>ADA 2026</b>：多くの成人で &lt;7.0%（A）。進んだ CKD では GA・フルクトサミンが役立つ</td></tr>
+            <tr><td>糖尿病薬の腎機能の線</td><td><b>メトグルコ電子添文</b>：eGFR 30 未満と透析は禁忌。30〜45 は有益性が上回るときだけで最高 750 mg、45〜60 は最高 1,500 mg<br><b>ガイド2024</b>（G4 以降）：SU 薬・チアゾリジン薬・ナテグリニドは禁忌。DPP-4 阻害薬は減量（リナグリプチン・テネリグリプチンは不要）<br><b>透析学会 2025</b>：透析では DPP-4 阻害薬から始めることを提案</td><td><b>KDIGO 2022</b>：メトホルミンは eGFR 30 以上で使い（1B）、30〜44 は半量で始めて最大量の半分まで、30 未満で中止<br><b>FDA</b>：メトホルミンは 30 未満が禁忌、30〜45 で新しく始めることは勧めない<br><b>ADA 2026</b>：eGFR 30 未満では低血糖の少ない GLP-1 受容体作動薬を優先（B）</td></tr>
+            <tr><td>スタチンを使う人と透析</td><td><b>GL2023</b>：保存期 CKD でスタチンか、スタチンとエゼチミブを提案（2B）<br><b>JDS 12章</b>：維持透析中の2型糖尿病でのスタチンの有効性にエビデンスはない<br><b>透析学会 2011</b>：目標に届かなければスタチンを考慮（2B）。2025 は海外の「新しく始めない・続ける」を紹介し、使用を避ける根拠はないとする</td><td><b>KDIGO 2013</b>：50歳以上で eGFR 60 未満は 1A、60 以上は 1B。18〜49歳は冠動脈疾患・糖尿病・脳梗塞の既往・10年リスク 10% 超のどれかで 2A。透析で新しく始めない（2A）、続ける（2C）<br><b>ESC 2026</b>：ASCVD の既往がある透析の人には始めることを考えてよい（IIb C）</td></tr>
+            <tr><td>LDL の目標</td><td><b>動脈硬化 GL2022</b>：CKD は高リスクで LDL 120 未満。糖尿病で腎症などがあれば 100 未満を考慮<br><b>ガイド2024</b>：120 未満（可能なら 100 未満）</td><td><b>KDIGO 2013・2024</b>：目標値を置かず、多くの人で LDL を測り直さなくてよい<br><b>ESC/EAS 2019</b>：eGFR 30〜59 は 70 未満、30 未満は 55 未満<br><b>ESC 2026</b>：eGFR 60 未満で透析をしていなければ、脂質の値によらず強いスタチンの組み合わせ（I A）<br><b>ADA 2026</b>：CKD を含む危険因子のある糖尿病で 70 未満（A）</td></tr>
+            <tr><td>痛風のない高尿酸血症</td><td><b>GL2023</b>（対象は高尿酸血症のある CKD 全体）：腎機能悪化を抑える可能性があり、尿酸を下げる治療を考慮してもよい（2C）<br><b>痛風 GL</b>：腎機能低下を抑える目的に条件つきで推奨（B）。腎障害などがあれば 8.0 以上で薬を考慮</td><td><b>KDIGO 2024</b>：CKD の進行を遅らせる目的では使わないことを提案（2D）<br><b>ACR 2020</b>：薬を始めないことを条件付きで推奨<br><b>FDA</b>：アロプリノールとフェブキソスタットは無症候性高尿酸血症に勧めない</td></tr>
+            <tr><td>痛風の目標と薬</td><td><b>痛風 GL</b>：痛風関節炎の再発予防で 6.0 以下を目標にする。痛風結節があれば 6.0 以下にすることを推奨する（CQ4、C）。腎障害では原則として尿酸生成抑制薬<br><b>ガイド2024</b>：フェブキソスタットとトピロキソスタットは CKD でも比較的安全</td><td><b>ACR 2020</b>：&lt;6 mg/dL（強い推奨）。CKD を含めアロプリノールが第一選択で、少量から増やす<br><b>KDIGO 2024</b>：症状のある高尿酸血症には下げる治療を勧める（1C）<br><b>NICE NG219</b>：アロプリノールかフェブキソスタット。大きな心血管病があればアロプリノール</td></tr>
+          </tbody></table></div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>74歳の男性で、2型糖尿病による CKD がある。eGFR は 27、尿アルブミン/Cr 比は 650 mg/gCr、Hb は 10.1 g/dL でダルベポエチンを使っている。HbA1c は 6.3%、GA は 21%、LDL は 128 mg/dL、尿酸は 8.4 mg/dL で、痛風の発作はない。メトホルミン 1,000 mg、グリメピリド 2 mg、シタグリプチン 50 mg を飲んでいる。見直す薬と血糖の見方、脂質と尿酸の扱いを考える（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：メトホルミンとグリメピリドは中止する。eGFR 30 未満ではメトホルミンが禁忌で、ガイド2024 は G4 以降で SU 薬を禁忌とする。シタグリプチンは CCr を計算して量を合わせるか、調節の要らない薬に替える。HbA1c は ESA で低く出るので、GA と血糖の実測を併せて見る。SU 薬を使う 74歳では JDS 19章の目標に下限があり（カテゴリーⅠなら 6.5%）、6.3% はその下限を下回る。ESA で低く出ている分は、GA と血糖の実測で確かめる。脂質はスタチンを始め（GL2023 2B）、尿酸は薬を考慮してもよい（2C）段階だ。</li>
+          <li><b>米国</b>：日本との違いは、LDL を目標値で追わないことと、腎のためには尿酸を下げないことだ。KDIGO 2022 はメトホルミンを中止し、長く効くか腎から排泄される SU 薬を低い eGFR では避ける。ADA 2026 は eGFR 30 未満で GLP-1 受容体作動薬を優先する（B）。スタチンは KDIGO 2013 が 1A で勧め、尿酸は KDIGO 2024 が使わないことを提案する（2D）。</li>
+          <li><b>教えるポイント</b>：eGFR 30 を切ったら、禁忌になる薬と減らす薬を一つずつ確かめる（3ステップの1）。尿酸は痛風の有無で扱いが分かれ、日本と KDIGO で向きが違う（3ステップの3）。</li>
+        </ul>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国</th></tr></thead>
+          <tbody>
+            <tr><td>メトホルミン</td><td>eGFR 30 未満で禁忌（電子添文）。中止する</td><td>30 未満で中止（KDIGO 2022、FDA は禁忌）</td></tr>
+            <tr><td>グリメピリド</td><td>ガイド2024 は G4 以降で禁忌。電子添文は「重篤な腎機能障害」で禁忌</td><td>腎障害では 1 mg から控えめに（FDA）。KDIGO は長く効くか腎から排泄される SU 薬を低い eGFR では避ける</td></tr>
+            <tr><td>シタグリプチン</td><td>CCr 30 未満なら 12.5 mg（最大 25 mg）。リナグリプチンかテネリグリプチンなら調節は要らない</td><td>eGFR 30 未満は 25 mg（FDA）。リナグリプチンは調節なし</td></tr>
+            <tr><td>血糖の見方</td><td>HbA1c は ESA で低く出る（JDS 1章）。GA と血糖の実測を併せて見る。SU 薬を使う 74歳では目標に下限がある（JDS 19章）。患者が使う CGM の加算はインスリンなどの自己注射が前提</td><td>G4 では HbA1c の信頼性が低く、CGM の GMI を使える（KDIGO PP）</td></tr>
+            <tr><td>脂質</td><td>糖尿病で腎症があるので LDL 100 未満を考慮（動脈硬化 GL2022）。ロスバスタチンなら CCr 30 未満で 2.5 mg から最大 5 mg</td><td>スタチンを始める（KDIGO 1A）。LDL は目標値で追わない。ロスバスタチンは CLcr 30 未満で 5 mg から 10 mg まで（FDA）</td></tr>
+            <tr><td>尿酸</td><td>腎障害があり 8.0 以上なので、薬を考慮してもよい（GL2023 2C、痛風 GL）。使うなら尿酸生成抑制薬で、アロプリノールなら CCr 30 以下で 50 mg/日</td><td>痛風がないので使わないことを提案（KDIGO 2024 2D）</td></tr>
+          </tbody></table></div>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本腎臓学会 編. エビデンスに基づく CKD 診療ガイドライン2023. 東京医学社; 2023.</li>
+        <li>日本腎臓学会 編. CKD 診療ガイド2024（v3）. 東京医学社; 2024. 正誤表 第1〜4刷.</li>
+        <li>日本糖尿病学会 編. 糖尿病診療ガイドライン2024. 南江堂; 2024. 第1・2・5・12・15・19章. 正誤表（2025年7月）.</li>
+        <li>日本糖尿病学会. メトホルミンの適正使用に関する Recommendation（2020年3月18日改訂）.</li>
+        <li>日本透析医学会. 透析患者の糖尿病治療ガイド2025（Book シリーズ2）. 2025.</li>
+        <li>日本透析医学会. 血液透析患者における心血管合併症の評価と治療に関するガイドライン. 透析会誌 2011;44(5):337–425.</li>
+        <li>日本動脈硬化学会 編. 動脈硬化性疾患予防ガイドライン2022年版（第3版）. 2023. 正誤表（2024年6月）.</li>
+        <li>日本痛風・尿酸核酸学会 編. 高尿酸血症・痛風の治療ガイドライン 第3版. 診断と治療社; 2018. 同 2022年追補版.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：メトグルコ（2026年12月 第6版）、アマリール（2026年10月 第3版）、グリミクロン（2026年12月 第4版）、スターシス（2022年8月 第2版）、グルファスト（2025年12月 第3版）、レパグリニド錠「サワイ」（2024年3月 第1版）、ジャヌビア（2026年6月 第5版）、グラクティブ（2026年10月 第7版）、エクア（2026年1月 第6版）、ネシーナ（2025年10月 第4版）、トラゼンタ（2025年10月 第3版）、テネリア（2026年10月 第5版）、スイニー（2025年10月 第3版）、オングリザ（2025年10月 第3版）、ザファテック（2025年10月 第4版）、マリゼブ（2025年10月 第5版）、アクトス OD（2026年3月 第4版）、ツイミーグ（2026年1月 第6版）、ランタス、クレストール（2026年3月 第7版）、リピトール（2026年5月 第7版）、リバロ（2023年7月 第3版）、メバロチン（2023年7月 第2版）、ゼチーア（2023年7月 第4版）、レパーサ（2025年6月 第3版）、レクビオ（2026年10月 第3版）、パルモディア XR（2026年2月 第6版）、リピディル（2022年11月 第1版）、トライコア（2024年7月 第4版）、ベザトール SR（2023年3月 第1版）、アロプリノール錠「VTRS」（2024年7月 第2版）、フェブリク（2024年9月 第6版）、ウリアデック（2022年5月 第2版）、トピロリック（2026年10月 第4版）、ユリス（2026年6月 第7版）、ユリノーム（2025年10月 第3版）、ベネシッド（2023年2月 第1版）.</li>
+        <li>厚生労働省. 令和8年度診療報酬 診療報酬の算定方法の一部改正に伴う実施上の留意事項について 別添1 医科（2026年12月2日 訂正後）.</li>
+        <li>KDIGO Diabetes Work Group. KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease. Kidney Int 2022;102(5S):S1–S127.</li>
+        <li>KDIGO Lipid Work Group. KDIGO Clinical Practice Guideline for Lipid Management in Chronic Kidney Disease. Kidney Int Suppl 2013;3:259–305.</li>
+        <li>KDIGO CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117–S314.</li>
+        <li>American Diabetes Association Professional Practice Committee. Standards of Care in Diabetes—2026: Sections 6, 9, 10, 11. Diabetes Care 2026;49(Suppl 1).</li>
+        <li>Mach F, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111–88（公式スライド集を読んだ）. 2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease. Eur Heart J 2026; doi:10.1093/eurheartj/ehag098（公式スライド集を読んだ）.</li>
+        <li>FitzGerald JD, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res 2020;72:744–60.</li>
+        <li>NICE. Gout: diagnosis and management (NG219). 2022.</li>
+        <li>FDA 添付文書：metformin（2026年11月）、glimepiride（2024年11月）、Januvia（2026年11月）、Tradjenta（2026年11月）、Crestor（2026年9月）、Lipitor（2024年4月）、Livalo（2026年3月）、pravastatin（2026年11月）、Zetia（2026年11月）、Tricor（2024年4月）、allopurinol（2026年6月）、Uloric（2025年12月）、probenecid（2026年11月）.</li>
+        <li>Baigent C, et al. The effects of lowering LDL cholesterol with simvastatin plus ezetimibe in patients with chronic kidney disease (Study of Heart and Renal Protection): a randomised placebo-controlled trial. Lancet 2011;377:2181–92.［SHARP］</li>
+        <li>Haynes R, et al. Effects of lowering LDL cholesterol on progression of kidney disease. J Am Soc Nephrol 2014;25:1825–33.</li>
+        <li>Wanner C, et al. Atorvastatin in patients with type 2 diabetes mellitus undergoing hemodialysis. N Engl J Med 2005;353:238–48.［4D］</li>
+        <li>Fellström BC, et al. Rosuvastatin and cardiovascular events in patients undergoing hemodialysis. N Engl J Med 2009;360:1395–407.［AURORA］</li>
+        <li>Cholesterol Treatment Trialists' (CTT) Collaboration. Impact of renal function on the effects of LDL cholesterol lowering with statin-based regimens: a meta-analysis of individual participant data from 28 randomised trials. Lancet Diabetes Endocrinol 2016;4:829–39.</li>
+        <li>Charytan DM, et al. Efficacy and safety of evolocumab in chronic kidney disease in the FOURIER trial. J Am Coll Cardiol 2019;73:2961–70.</li>
+        <li>Das Pradhan A, et al. Triglyceride lowering with pemafibrate to reduce cardiovascular risk. N Engl J Med 2022;387:1923–34.［PROMINENT］</li>
+        <li>ADVANCE Collaborative Group. Intensive blood glucose control and vascular outcomes in patients with type 2 diabetes. N Engl J Med 2008;358:2560–72. Wong MG, et al. Long-term benefits of intensive glucose control for preventing end-stage kidney disease: ADVANCE-ON. Diabetes Care 2016;39:694–700.</li>
+        <li>Ismail-Beigi F, et al. Effect of intensive treatment of hyperglycaemia on microvascular outcomes in type 2 diabetes: an analysis of the ACCORD randomised trial. Lancet 2010;376:419–30.</li>
+        <li>Ueki K, et al. Effect of an intensified multifactorial intervention on cardiovascular outcomes and mortality in type 2 diabetes (J-DOIT3). Lancet Diabetes Endocrinol 2017;5:951–64. Ueki K, et al. Multifactorial intervention has a significant effect on diabetic kidney disease in patients with type 2 diabetes. Kidney Int 2021;99:256–66.</li>
+        <li>Lazarus B, et al. Association of metformin use with risk of lactic acidosis across the range of kidney function: a community-based cohort study. JAMA Intern Med 2018;178:903–10.</li>
+        <li>Kimura K, et al. Febuxostat therapy for patients with stage 3 CKD and asymptomatic hyperuricemia: a randomized trial. Am J Kidney Dis 2018;72:798–810.［FEATHER］</li>
+        <li>Badve SV, et al. Effects of allopurinol on the progression of chronic kidney disease. N Engl J Med 2020;382:2504–13.［CKD-FIX］</li>
+        <li>Doria A, et al. Serum urate lowering with allopurinol and kidney function in type 1 diabetes. N Engl J Med 2020;382:2493–503.［PERL］</li>
+        <li>Kojima S, et al. Febuxostat for Cerebral and CaRdiorenovascular Events PrEvEntion StuDy. Eur Heart J 2019;40:1778–86.［FREED］</li>
+        <li>White WB, et al. Cardiovascular safety of febuxostat or allopurinol in patients with gout. N Engl J Med 2018;378:1200–10.［CARES］</li>
+        <li>Mackenzie IS, et al. Long-term cardiovascular safety of febuxostat compared with allopurinol in patients with gout (FAST). Lancet 2020;396:1745–57.</li>
+        <li>Stamp LK, et al. Starting dose is a risk factor for allopurinol hypersensitivity syndrome: a proposed safe starting dose of allopurinol. Arthritis Rheum 2012;64:2529–36.</li>
+        <li>Kaniwa N, et al. HLA-B locus in Japanese patients with anti-epileptics and allopurinol-related Stevens-Johnson syndrome and toxic epidermal necrolysis. Pharmacogenomics 2008;9:1617–22. Tohkin M, et al. A whole-genome association study of major determinants for allopurinol-related Stevens-Johnson syndrome and toxic epidermal necrolysis in Japanese patients. Pharmacogenomics J 2013;13:60–9.</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
