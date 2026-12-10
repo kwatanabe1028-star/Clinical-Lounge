@@ -412,6 +412,34 @@
       .hero__stat + .hero__stat { padding-left: 1rem; }
       .hero__stat dd { font-size: 1.4rem; }
     }
+    /* チェックリストは学ぶページと分けて、リンク列の上に薄塗りの箱で出す（2026-12-10 ユーザーの指示） */
+    .pt-check {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: auto 0 14px;
+      padding: 14px 16px;
+      border: 1px solid color-mix(in srgb, var(--lg-green) 26%, var(--lg-white));
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white));
+      text-decoration: none;
+      color: inherit;
+      transition: background var(--lg-ease);
+    }
+    .pt-check + .pt-check { margin-top: 0; }
+    .pt-check:hover { background: color-mix(in srgb, var(--lg-green) 14%, var(--lg-white)); }
+    .pt-check__body { flex: 1; min-width: 0; }
+    .pt-check__kind { margin: 0 0 .35em; }
+    .pt-check__ttl {
+      margin: 0;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      line-height: 1.5;
+      color: var(--lg-ink);
+    }
+    .pt-check ~ .lg-links { margin-top: 0; }
   </style>
 </head>
 
@@ -735,11 +763,39 @@
           lede.className = "lg-card__lede";
           lede.textContent = desk.lede || "";
 
+          // チェックリスト（kind: "checklist"）は学ぶページと分け、リンク列の上に箱で出す
+          var checks = (desk.tools || []).filter(function (tool) { return tool.kind === "checklist"; });
+          var pages  = (desk.tools || []).filter(function (tool) { return tool.kind !== "checklist"; });
+          var checkEls = checks.map(function (tool) {
+            var a = document.createElement("a");
+            a.className = "pt-check";
+            a.href = tool.href;
+            var body = document.createElement("div");
+            body.className = "pt-check__body";
+            var kind = document.createElement("p");
+            kind.className = "pt-check__kind";
+            var badge = document.createElement("span");
+            badge.className = "lg-badge lg-badge--solid";
+            badge.textContent = "チェックリスト";
+            kind.appendChild(badge);
+            var pt = document.createElement("p");
+            pt.className = "pt-check__ttl";
+            pt.textContent = tool.title;
+            body.appendChild(kind);
+            body.appendChild(pt);
+            var arrow = document.createElement("span");
+            arrow.className = "lg-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            a.appendChild(body);
+            a.appendChild(arrow);
+            return a;
+          });
+
           // ツール一覧
           var ul = document.createElement("ul");
           ul.className = "lg-links";
 
-          (desk.tools || []).forEach(function (tool) {
+          pages.forEach(function (tool) {
             var li = document.createElement("li");
             var a = document.createElement("a");
             a.className = "lg-link";
@@ -768,7 +824,8 @@
           card.appendChild(head);
           card.appendChild(ttl);
           card.appendChild(lede);
-          card.appendChild(ul);
+          checkEls.forEach(function (el) { card.appendChild(el); });
+          if (pages.length) { card.appendChild(ul); }
           mainEl.appendChild(card);
         });
 
