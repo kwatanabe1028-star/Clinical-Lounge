@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CKD ダブルABCDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lounge.css">
+<style>
+  /* ---------------------------------------------------------------
+     CKD ダブルABCDE：外来・病棟で上から確かめるチェックリスト型の早見表
+     共通部品は ../assets/lounge.css。縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+     --------------------------------------------------------------- */
+  .container { width: min(100% - 1.5rem, 880px); margin: 0 auto; padding-bottom: 32px; }
+  .lg-pagehead { margin-bottom: 8px; }
+
+  /* ---- 固定の帯：タブ・絞り込み ---- */
+  .bar { position: sticky; top: var(--lg-header-h); z-index: 60; background: var(--lg-paper); border-bottom: 1px solid var(--lg-line); padding: 8px 0 6px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 6px; }
+  .tab { border: 1px solid var(--lg-ink); background: var(--lg-white); color: var(--lg-ink); font: 700 .875rem var(--lg-gothic); padding: 8px 4px; border-radius: var(--lg-r-sm); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--lg-ink); color: var(--lg-white); }
+  .flts { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+  .flts::-webkit-scrollbar { display: none; }
+  .flt { flex: none; display: flex; align-items: center; gap: 5px; padding: 2px 0; }
+  .flt__lbl { font-family: var(--lg-en); font-weight: 700; font-size: .9rem; color: var(--lg-ink); }
+  .chip { flex: none; border: 1px solid var(--lg-line); background: var(--lg-white); color: var(--lg-text); font: 500 .78rem var(--lg-gothic); padding: 6px 9px; border-radius: 999px; cursor: pointer; min-width: 40px; }
+  .chip[aria-pressed="true"] { background: var(--lg-ink); border-color: var(--lg-ink); color: var(--lg-white); }
+  .grange { font-size: .68rem; color: var(--lg-text-sub); margin: 3px 0 0; }
+  .bar__tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; color: var(--lg-text-sub); margin-top: 3px; }
+  .bar__tools label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+  .linkbtn { border: 0; background: none; color: var(--lg-blue); font: inherit; text-decoration: underline; cursor: pointer; padding: 4px; }
+  .prog { font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-ink); }
+
+  /* ---- 文字の区切り ---- */
+  .letter { margin: 22px 0 8px; display: flex; align-items: center; gap: 12px; background: var(--lg-ink); color: var(--lg-white); border-radius: var(--lg-r-sm); padding: 8px 14px; scroll-margin-top: 200px; }
+  .letter__k { font-family: var(--lg-en); font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: .04em; white-space: nowrap; }
+  .letter__t { font-size: .82rem; opacity: .92; line-height: 1.45; }
+
+  /* ---- 項目のカード ---- */
+  .item { background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); padding: 12px 14px 10px; margin: 8px 0; }
+  .item__hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .item__no { font-family: var(--lg-en); font-weight: 700; color: var(--lg-ink); font-size: 1.05rem; }
+  .item__name { margin: 0; font-size: 1rem; font-weight: 700; color: var(--lg-ink); font-family: var(--lg-gothic); letter-spacing: 0; }
+  .when { font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: var(--lg-paper2); color: var(--lg-text); }
+  .na-note { display: none; font-size: .7rem; color: var(--lg-text-sub); }
+  .is-na { opacity: .36; }
+  .item.is-na .na-note { display: inline; }
+  body.hide-na .is-na { display: none !important; }
+
+  .chk { list-style: none; margin: 8px 0 4px; padding: 0; }
+  .chk li { margin: 0; }
+  .chk label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 2px; font-size: .9rem; line-height: 1.55; cursor: pointer; }
+  .chk input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--lg-ink); }
+  .chk input:checked + span { color: var(--lg-text-faint); text-decoration: line-through; }
+
+  .sec { margin-top: 10px; }
+  .sec__lbl { font-size: .72rem; font-weight: 700; color: var(--lg-text-sub); letter-spacing: .06em; margin-bottom: 4px; }
+  .num { font-weight: 700; color: var(--lg-ink); white-space: nowrap; }
+  .tblw { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: .8rem; line-height: 1.55; }
+  .tbl th, .tbl td { border-bottom: 1px solid var(--lg-line-soft); padding: 6px 6px; text-align: left; vertical-align: top; }
+  .tbl thead th { font-size: .72rem; color: var(--lg-text-sub); font-weight: 700; background: var(--lg-paper); }
+  .tbl tbody th { font-weight: 700; color: var(--lg-ink); white-space: nowrap; }
+  .tbl td.jp { background: color-mix(in srgb, var(--lg-green-lt) 7%, var(--lg-white)); }
+  .src { display: block; font-size: .68rem; color: var(--lg-text-sub); margin-top: 3px; line-height: 1.5; }
+
+  /* G 区分の帯 */
+  .gstrip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; font-size: .74rem; line-height: 1.45; }
+  .gstrip > div { background: var(--lg-paper); border-radius: var(--lg-r-xs); padding: 5px 5px 6px; }
+  .gstrip b { display: block; font-family: var(--lg-en); font-size: .9rem; color: var(--lg-ink); }
+  .gstrip small { display: block; font-size: .64rem; color: var(--lg-text-sub); line-height: 1.4; margin-top: 2px; }
+  .gstrip .off { color: var(--lg-text-faint); }
+  .gstrip > div.is-sel { background: var(--lg-ink); color: var(--lg-white); }
+  .gstrip > div.is-sel b, .gstrip > div.is-sel small, .gstrip > div.is-sel .off { color: var(--lg-white); }
+  .drug { margin-top: 8px; }
+  .drug__nm { font-size: .82rem; font-weight: 700; color: var(--lg-ink); margin: 0 0 3px; }
+  .drug__cond { font-size: .72rem; color: var(--lg-text-sub); margin: 3px 0 0; line-height: 1.5; }
+
+  /* 紹介のマス */
+  .heat { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: .74rem; text-align: center; }
+  .heat th { font-size: .7rem; color: var(--lg-text-sub); font-weight: 700; }
+  .heat td { border-radius: var(--lg-r-xs); padding: 6px 2px; line-height: 1.35; color: var(--lg-text); }
+  .h-g { background: #DCEBDD; } .h-y { background: #F6EBB8; } .h-o { background: #F3CDA2; } .h-r { background: #EBB1A8; }
+  .heat td.is-sel { outline: 3px solid var(--lg-ink); outline-offset: -1px; font-weight: 700; }
+
+  .next { font-size: .84rem; line-height: 1.6; margin: 0; padding-left: 1.1em; }
+  .next li { margin: 2px 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .links a { font-size: .75rem; color: var(--lg-blue); text-decoration: none; border: 1px solid var(--lg-blue); border-radius: 999px; padding: 4px 10px; background: var(--lg-white); font-weight: 700; }
+  .links a::after { content: " →"; }
+
+  /* 急性期 */
+  .acute { list-style: none; margin: 12px 0 0; padding: 0; }
+  .acute li { background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); padding: 10px 12px; margin: 6px 0; }
+  .acute .ac__row { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .acute input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--lg-ink); }
+  .acute .ac__n { flex: none; font-family: var(--lg-en); font-weight: 700; font-size: 1.15rem; color: var(--lg-ink); width: 1.4em; text-align: right; line-height: 1.3; }
+  .acute .ac__b { flex: 1; min-width: 0; }
+  .acute .ac__t { display: block; font-weight: 700; color: var(--lg-ink); font-size: .95rem; }
+  .acute .ac__d { display: block; font-size: .82rem; line-height: 1.6; margin-top: 2px; }
+  .acute .tag { font-family: var(--lg-en); font-weight: 700; font-size: .72rem; border: 1px solid var(--lg-line); border-radius: var(--lg-r-xs); padding: 0 5px; margin-left: 6px; color: var(--lg-text-sub); }
+  .acute li.is-hot { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+  .acute li.is-hot .ac__t, .acute li.is-hot .ac__n { color: var(--lg-white); }
+  .acute li.is-hot .tag { color: var(--lg-white); border-color: rgb(255 255 255 / 50%); }
+  .acute li.is-hot .links a { background: transparent; color: var(--lg-white); border-color: rgb(255 255 255 / 70%); }
+  .acute input:checked ~ .ac__b { opacity: .45; }
+  .acute .links { margin: 6px 0 0 54px; }
+
+  .lead { font-size: .82rem; color: var(--lg-text-sub); margin: 10px 0 0; line-height: 1.7; }
+  .refs { margin-top: 28px; font-size: .74rem; color: var(--lg-text-sub); line-height: 1.7; }
+  .refs h2 { font-size: .9rem; color: var(--lg-ink); margin: 0 0 6px; font-family: var(--lg-gothic); }
+  .refs dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; }
+  .refs dt { font-weight: 700; color: var(--lg-text); }
+  .refs dd { margin: 0; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 520px) {
+    .flts { flex-direction: column; gap: 2px; overflow: visible; }
+    .flt { flex-wrap: nowrap; }
+    .chip { padding: 6px 7px; min-width: 0; font-size: .76rem; }
+    .grange { display: none; }
+    .bar__tools { font-size: .7rem; white-space: nowrap; }
+    .lead-g { display: block !important; }
+    .gstrip { grid-template-columns: repeat(5, minmax(60px, 1fr)); overflow-x: auto; }
+    .tbl { font-size: .76rem; }
+    .acute .links { margin-left: 0; }
+  }
+
+  /* ---- 印刷（A4）：表示中のタブ・絞り込みの結果だけ。確認欄と数字の表を2段組みで ---- */
+  @page { size: A4; margin: 6mm 7mm; }
+  @media print {
+    body { background: #fff; font-size: 6.2pt; line-height: 1.28; }
+    .container { width: 100%; padding: 0; }
+    #lg-header, #lg-crumb, .lg-crumb, .lg-footer, .bar .tabs, .bar .flts, .bar__tools, .grange,
+    .lg-rel, .lg-pagehead__sub, .lg-pagehead__en, .lead, .refs { display: none !important; }
+    .lg-pagehead { margin: 0 0 1mm !important; padding: 0 !important; } .lg-pagehead__ttl { font-size: 11pt; margin: 0 !important; padding: 0 !important; }
+    main.container { padding-top: 0 !important; margin-top: 0 !important; }
+    .tbl thead th, .heat th { font-size: 5.6pt; padding: .3mm .8mm; }
+    .sec__lbl { font-size: 5.6pt; letter-spacing: 0; }
+    .item__name { font-size: 7.2pt !important; } .item__no { font-size: 7.6pt; }
+    .lg-pagehead__rule { display: none; }
+    .bar { position: static; border: 0; padding: 0; }
+    .print-tag { display: block !important; font-size: 7pt; color: #555; margin-bottom: 2mm; }
+    #chronicBody, .acute { column-count: 2; column-gap: 4mm; }
+    .acute li { break-inside: avoid; }
+    .item { break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .item__hd, .chk li, .tblw, .heat, .gstrip, .drug, .sec__lbl { break-inside: avoid; }
+    .sec__lbl, .item__hd { break-after: avoid; }
+    .item, .acute li { padding: 1.2mm 1.8mm; margin: 0 0 1.2mm; border-radius: 4px; }
+    .letter { margin: 0 0 1.2mm; padding: 1mm 2.5mm; break-after: avoid; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .letter__k { font-size: 10pt; } .letter__t { font-size: 6.5pt; }
+    .item__name { font-size: 8pt; } .item__no { font-size: 8.5pt; } .when { font-size: 6pt; padding: 0 4px; }
+    .chk { margin: 1mm 0 0; } .chk label { padding: 0; font-size: 6.2pt; gap: 4px; line-height: 1.35; }
+    .chk input, .acute input { width: 8px; height: 8px; margin-top: 1px; }
+    .sec { margin-top: 1.2mm; } .sec__lbl { font-size: 6pt; margin-bottom: .5mm; }
+    .tbl, .heat { font-size: 5.9pt; line-height: 1.3; } .tbl th, .tbl td { padding: .35mm .8mm; } .heat td { padding: .5mm 1px; }
+    .gstrip { font-size: 5.8pt; gap: 1px; line-height: 1.3; } .gstrip > div { padding: .4mm .8mm; } .gstrip b { font-size: 6.4pt; display: inline; margin-right: 2px; } .gstrip small { font-size: 5.3pt; margin: 0; }
+    .drug { margin-top: 1mm; } .drug__nm { font-size: 6.6pt; margin: 0; } .drug__cond { font-size: 6pt; }
+    .src, .links, .next, .sec--more, .na-note, .is-na, .drug__cond:not(.keep) { display: none !important; }
+    .item__hd { gap: 4px; }
+    .gstrip > div, .heat td, .tbl td.jp, .tbl thead th, .acute li.is-hot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .acute .ac__t { font-size: 8pt; } .acute .ac__d { font-size: 7pt; } .acute .ac__n { font-size: 9pt; }
+  }
+  .print-tag { display: none; }
+  .print-only { display: none; }
+  @media print { .print-only { display: block !important; } }
+</style>
+</head>
+<body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="CKD ダブルABCDE">
+<div id="lg-header"></div>
+
+<main class="container" id="top">
+  <div id="lg-crumb"></div>
+
+  <div class="lg-pagehead">
+    <span class="lg-pagehead__en" lang="en">CKD Double ABCDE Checklist</span>
+    <h1 class="lg-pagehead__ttl">CKD ダブルABCDE</h1>
+    <p class="lg-pagehead__sub">外来や病棟で患者を前に開き、上から順に確かめる早見表です。<br><small>数字は日本の資料を先に、KDIGO・米国を隣に置いた。条件と出典の詳細は各ページの早見表にある。確認日 2026-12-10</small></p>
+    <p class="lg-rel" style="margin:12px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a></p>
+    <hr class="lg-pagehead__rule" />
+  </div>
+
+  <div class="bar" id="bar">
+    <div class="tabs" role="tablist" aria-label="場面">
+      <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="chronic" data-tab="chronic">外来・慢性期</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="acute" data-tab="acute">急性期</button>
+    </div>
+    <div class="flts">
+      <div class="flt" role="group" aria-label="GFR 区分で絞る">
+        <span class="flt__lbl">G</span>
+        <button class="chip" type="button" data-g="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-g="12" aria-pressed="false">G1-2</button>
+        <button class="chip" type="button" data-g="3a" aria-pressed="false">G3a</button>
+        <button class="chip" type="button" data-g="3b" aria-pressed="false">G3b</button>
+        <button class="chip" type="button" data-g="4" aria-pressed="false">G4</button>
+        <button class="chip" type="button" data-g="5" aria-pressed="false">G5</button>
+      </div>
+      <div class="flt" role="group" aria-label="尿の区分で絞る">
+        <span class="flt__lbl">A</span>
+        <button class="chip" type="button" data-a="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-a="1" aria-pressed="false">A1</button>
+        <button class="chip" type="button" data-a="2" aria-pressed="false">A2</button>
+        <button class="chip" type="button" data-a="3" aria-pressed="false">A3</button>
+      </div>
+    </div>
+    <p class="grange">eGFR（mL/分/1.73 m²）：G1-2 60 以上／G3a 45〜59／G3b 30〜44／G4 15〜29／G5 15 未満</p>
+    <div class="bar__tools">
+      <label><input type="checkbox" id="hideNa"> 当てはまらない項目を隠す</label>
+      <span><span class="prog" id="prog" aria-live="polite">0 / 0</span>　<button class="linkbtn" type="button" id="reset">チェックを外す</button></span>
+    </div>
+    <p class="print-tag" id="printTag"></p>
+  </div>
+
+  <!-- ================================================= 外来・慢性期 ================================================= -->
+  <div id="chronic" role="tabpanel">
+  <p class="lead"><span class="lead-g" style="display:none">eGFR：G1-2 60 以上／G3a 45〜59／G3b 30〜44／G4 15〜29／G5 15 未満。</span>G と A を選ぶと、その患者に当てはまらない項目が薄くなる。チェックは画面の中だけで、保存はしない。</p>
+  <div id="chronicBody">
+
+    <!-- ===== A-A ===== -->
+    <div class="letter" id="AA"><span class="letter__k">A-A</span><span class="letter__t">Albuminuria ＆ Acidosis<br>尿蛋白・アシドーシス</span></div>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">A1</span><h2 class="item__name">尿蛋白を測って区分する</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>糖尿病は<b>尿アルブミン/Cr 比</b>、糖尿病でなければ<b>尿蛋白/Cr 比（g/gCr）</b>で区分した</span></label></li>
+        <li><label><input type="checkbox"><span>1回で決めず、<span class="num">3か月</span>を越えて続くかを見た</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">区分の境目</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th></th><th>A1</th><th>A2</th><th>A3</th></tr></thead>
+          <tbody>
+            <tr><th>アルブミン（mg/gCr）</th><td class="num">30 未満</td><td class="num">30〜299</td><td class="num">300 以上</td></tr>
+            <tr><th>蛋白（g/gCr）</th><td class="num">0.15 未満</td><td class="num">0.15〜0.49</td><td class="num">0.50 以上</td></tr>
+            <tr><th>試験紙で代える</th><td>（−）</td><td>（±）</td><td>（+）以上</td></tr>
+          </tbody></table></div>
+        <span class="src">ガイド2024 表1-4。保険：尿アルブミン定量は糖尿病性腎症の第1・2期で微量アルブミン尿を疑う人だけ（3か月に1回）。KDIGO 2024：随時尿の ACR 30 以上は早朝第1尿で確かめる（PP）</span>
+      </div>
+      <div class="links"><a href="NE-26_慢性腎臓病.html">慢性腎臓病</a></div>
+    </article>
+
+    <article class="item fi" data-g="3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">A2</span><h2 class="item__name">代謝性アシドーシス</h2><span class="when">G3b から測る（重曹は G3 から）</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li class="fi" data-g="3b,4,5"><label><input type="checkbox"><span><b>静脈血ガス</b>で HCO3⁻ と <b>pH</b> を見た（HCO3⁻ が低くても呼吸性アルカローシスのことがある）</span></label></li>
+        <li><label><input type="checkbox"><span>浮腫・心不全がないかを確かめた（重曹は Na を含む）</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">重曹を考える値と目標（HCO3⁻ mEq/L）</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>日本</th><th>KDIGO・英国</th></tr></thead>
+          <tbody><tr>
+            <td class="jp"><span class="num">22 未満</span>で重曹などを考える（GL2023 2B。22 は解説）<br>目標 <span class="num">22 以上</span>、上限 <span class="num">24 前後</span><br>食事なら <span class="num">21 未満</span>で野菜・果物（2C）</td>
+            <td><b>KDIGO</b>：<span class="num">18 未満</span>のようなアシドーシスを防ぐ目安。正常上限を超えない（PP）<br><b>UKKA</b> 22 未満で使う（1B）。<b>NICE</b> は eGFR 30 未満かつ 20 未満で考慮</td>
+          </tr></tbody></table></div>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">次の手</div>
+        <ul class="next">
+          <li>炭酸水素 Na は <span class="num">1.0〜1.5 g/日</span>から始める（1 g に Na 約 12 mEq）。電子添文の用量は 3〜5 g/日</li>
+          <li>浮腫などナトリウム摂取制限が要る人は、電子添文で<b>禁忌</b></li>
+          <li>盲検の BiCARB では身体機能も腎機能も良くならなかった</li>
+        </ul>
+      </div>
+      <div class="links"><a href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html">CKD の高 K とアシドーシス</a></div>
+    </article>
+
+    <!-- ===== B-B ===== -->
+    <div class="letter" id="BB"><span class="letter__k">B-B</span><span class="letter__t">Blood pressure ＆ Bone<br>血圧・CKD-MBD</span></div>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">B1</span><h2 class="item__name">血圧と体液</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>診察室血圧 <span class="num">130/80 未満</span>か</span></label></li>
+        <li class="fi" data-a="2,3"><label><input type="checkbox"><span>蛋白尿（A2・A3）があり、<b>RAS 阻害薬</b>を使っているか</span></label></li>
+        <li><label><input type="checkbox"><span>浮腫・体重の変化を見て、利尿薬が多すぎないか</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">降圧の目標</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>日本</th><th>米国・欧州・KDIGO</th></tr></thead>
+          <tbody><tr>
+            <td class="jp">蛋白尿の有無によらず <span class="num">130/80 未満</span>（1A）<br>糖尿病も蛋白尿もなければ、<span class="num">140/90</span> を中間目標に慎重に下げる</td>
+            <td><b>米国</b>：収縮期 <span class="num">130 未満</span>（1A）<br><b>欧州</b>：eGFR 30 超で収縮期 <span class="num">120〜129</span>（IA）<br><b>KDIGO 2021</b>：耐えられれば標準化した診察室血圧で収縮期 <span class="num">120 未満</span>（2B）</td>
+          </tr></tbody></table></div>
+        <span class="src">JSH2025・JSN ステートメント2026・AHA 2025・ESC 2024・KDIGO 2021</span>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">1剤目の選び方（JSH2025）</div>
+        <div class="gstrip">
+          <div data-g="12"><b>G1-2</b>蛋白尿あり：RAS<small>なし：RAS・CCB・サイアザイド（2C）</small></div>
+          <div data-g="3a"><b>G3a</b>同じ<small>RAS 阻害薬は少量から（ガイド2024）</small></div>
+          <div data-g="3b"><b>G3b</b>同じ<small>RAS 阻害薬は少量から（ガイド2024）</small></div>
+          <div data-g="4"><b>G4</b>常用量の半量から<small>75歳以上は CCB から。利尿薬が要ればループ（1剤目にはしない）</small></div>
+          <div data-g="5"><b>G5</b>常用量の半量から<small>75歳以上は CCB から。利尿薬が要ればループ（1剤目にはしない）</small></div>
+        </div>
+        <p class="drug__cond">糖尿病のない CKD で蛋白尿があれば RAS 阻害薬（1A）。75歳以上は eGFR によらず常用量の半量から。</p>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">次の手</div>
+        <ul class="next">
+          <li>RAS 阻害薬は始めて <span class="num">2〜4週</span>で Cr と K を測る。Cr の上昇 <span class="num">30%</span> 以内（または 1.0 mg/dL 以内）で K <span class="num">5.5 未満</span>なら続け、超えれば腎臓専門医へ（JSH2025 表9-4）</li>
+          <li>eGFR が 30% 以上下がれば、脱水・併用薬に加えて<b>腎動脈狭窄</b>も調べる（KDIGO 図21）</li>
+        </ul>
+      </div>
+      <div class="links"><a href="NE-11_高血圧の診断と治療.html">高血圧</a><a href="NE-30_降圧薬の使い分け.html">降圧薬の使い分け</a><a href="NE-12_二次性高血圧.html">二次性高血圧</a></div>
+    </article>
+
+    <article class="item fi" data-g="3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">B2</span><h2 class="item__name">CKD-MBD（Ca・P・PTH）</h2><span class="when">G3a から</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Ca・P・PTH を測り、<b>1回の値でなく流れ</b>で判断した（1C）</span></label></li>
+        <li><label><input type="checkbox"><span>吸着薬は<b>保存期に使えるもの</b>か（下の表）。炭酸 Ca は <span class="num">3,000 mg/日</span>までを目安</span></label></li>
+        <li><label><input type="checkbox"><span>P と Ca を、PTH より先に整える</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">測る間隔（日本）</div>
+        <div class="gstrip">
+          <div data-g="12"><b>G1-2</b><span class="off">定期には測らない</span></div>
+          <div data-g="3a"><b>G3a</b>Ca・P 6〜12か月<small>PTH 初めに1回</small></div>
+          <div data-g="3b"><b>G3b</b>Ca・P 6〜12か月<small>PTH 初めに1回</small></div>
+          <div data-g="4"><b>G4</b>Ca・P 3〜6か月<small>PTH 6〜12か月</small></div>
+          <div data-g="5"><b>G5</b>Ca・P 1〜3か月<small>PTH 3〜6か月</small></div>
+        </div>
+        <p class="drug__cond">保存期の間隔は KDIGO も同じ（Not Graded）。透析は日本が Ca・P 月2回・PTH 2〜3か月（JSDT 2025 の解説）、KDIGO は Ca・P 1〜3か月・PTH 3〜6か月。25(OH)D は日本では定期に測らず、KDIGO は測ってもよい（2C）</p>
+      </div>
+      <div class="sec"><div class="sec__lbl">目標値</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th></th><th>保存期（日本）</th><th>透析（JSDT 2025）</th><th>KDIGO 2017</th></tr></thead>
+          <tbody>
+            <tr><th>P</th><td class="jp">G3b 以上は上がった P を正常域（<span class="num">2.5〜4.5</span>）へ（PP）</td><td class="jp"><span class="num">3.5〜5.5 未満</span>（2C）</td><td>正常へ向けて下げる（2C）</td></tr>
+            <tr><th>補正 Ca</th><td class="jp"><span class="num">8.4 未満</span>は低 Ca（PP）</td><td class="jp"><span class="num">8.4〜9.5 未満</span>（2C）</td><td>高 Ca を避ける（2C）</td></tr>
+            <tr><th>intact PTH</th><td class="jp">正常範囲を目標にしなくてよい。導入時 <span class="num">450</span> を超えないよう</td><td class="jp"><span class="num">240 未満</span>で人ごとに（2C）</td><td>透析で正常上限の約 <span class="num">2〜9倍</span>（2C）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="sec"><div class="sec__lbl">保存期の薬（日本の効能）</div>
+        <div class="tblw"><table class="tbl"><tbody>
+          <tr><th>使える吸着薬</th><td>炭酸 Ca・ビキサロマー・炭酸ランタン・クエン酸第二鉄（リオナ）</td></tr>
+          <tr><th>使えない</th><td>セベラマー・スクロオキシ水酸化鉄（ピートル）・テナパノル。カルシミメティクス（二次性副甲状腺機能亢進症）</td></tr>
+          <tr><th>活性型ビタミン D</th><td><b>日米で逆</b>。日本 GL2023 は症例ごとに考慮してよい（2C）、KDIGO は日常的に使わない（2C）</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">次の手</div>
+        <ul class="next">
+          <li>eGFR 30 未満・透析では、デノスマブで重い低 Ca が起きる（米国は枠付き警告）。前に活性型ビタミン D と Ca で低 Ca を避ける（JSDT 2025）</li>
+          <li>高 P・低 P の原因は「リンの異常」、低 Mg は「マグネシウムの異常」</li>
+        </ul>
+      </div>
+      <div class="links"><a href="NE-32_CKD-MBD.html">CKD-MBD</a><a href="NE-31_リンの異常.html">リンの異常</a><a href="NE-07_マグネシウムの異常.html">マグネシウムの異常</a></div>
+    </article>
+
+    <!-- ===== C-C ===== -->
+    <div class="letter" id="CC"><span class="letter__k">C-C</span><span class="letter__t">Cardiovascular ＆ Cholesterol<br>心血管・脂質</span></div>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">C1</span><h2 class="item__name">心血管疾患</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>診察のたびに胸痛・息切れ・むくみ・動悸を聞き、<b>脈をとった</b>（不整なら12誘導心電図）</span></label></li>
+        <li><label><input type="checkbox"><span>抗血小板薬は<b>既往がなければルーチンに出さず</b>、冠動脈疾患・PAD で抗凝固薬がなければ低用量アスピリンを使った（脳梗塞は NR-15）</span></label></li>
+        <li><label><input type="checkbox"><span>心房細動があれば抗凝固を決め、<b>DOAC の量は電子添文の基準</b>（多くは CCr。アピキサバンは年齢・体重・Cr）で決めた</span></label></li>
+        <li class="fi" data-g="5"><label><input type="checkbox"><span>透析の心房細動は、日本では DOAC が禁忌で<b>ワルファリンも原則使わない</b>ことを踏まえて決めた（JCS 2024 表20）</span></label></li>
+        <li class="fi" data-g="5"><label><input type="checkbox"><span>遅くとも腎代替療法の前に、<b>胸部 X 線・心電図・心エコー</b>をした（GL2023）</span></label></li>
+      </ul>
+      <p class="drug__cond keep print-only"><b>DOAC（日本）</b>：CCr 30〜49 は DOAC を優先し、15〜29 はダビガトラン以外を考慮する。15 未満は4剤とも禁忌。透析では DOAC は禁忌で、ワルファリンも原則使わない（JCS 2024 表20）。量は電子添文の基準で決める</p>
+      <div class="sec sec--more"><div class="sec__lbl">抗血小板薬</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th></th><th>日本</th><th>KDIGO・ESC</th></tr></thead>
+          <tbody>
+            <tr><th>既往なし</th><td class="jp">ルーチンには使わない（JCS 2023 冠動脈疾患の一次予防、JDS 2024 糖尿病）</td><td><b>KDIGO</b>：推奨を置かない<br><b>ESC</b>：eGFR <span class="num">60 未満</span>でルーチンに使わない（III B1）</td></tr>
+            <tr><th>既往あり</th><td class="jp">安定冠動脈疾患で低用量アスピリン（JCS 2022 I A）</td><td><b>KDIGO</b>：低用量アスピリン（1C）<br><b>ESC</b>：抗凝固の適応がなければ、アスピリンかクロピドグレル（I C）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">心房細動の抗凝固（CCr で見る。G 区分では絞らない）</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>CCr</th><th>日本（JCS 2024 表20〔高齢の心房細動〕・電子添文）</th><th>KDIGO・ESC（ESC は eGFR で区切る）</th></tr></thead>
+          <tbody>
+            <tr><th>30〜49</th><td class="jp">DOAC を優先（I A）。リバーロキサバン 10 mg・エドキサバン 30 mg（CCr 50 以下）に減らす。ダビガトランは 110 mg×2 を考慮</td><td><b>KDIGO</b>（1C）・<b>ESC</b>（I A）：DOAC を VKA より</td></tr>
+            <tr><th>15〜29</th><td class="jp">ダビガトラン以外の DOAC を考慮（IIa B）。透析なしならワルファリンも考慮してよい（IIb C）</td><td><b>KDIGO</b>：G4 も DOAC（1C）<br><b>ESC（eGFR 15〜29）</b>：Xa 阻害薬を考慮（IIa B1）</td></tr>
+            <tr><th>15 未満</th><td class="jp">DOAC は4剤とも禁忌。透析なしならワルファリンを考慮してよい（IIb C）</td><td><b>ESC（eGFR 15 未満）</b>：個別に判断（IIa C）</td></tr>
+            <tr><th>透析</th><td class="jp">DOAC は禁忌。ワルファリンは推奨されない（III B。機械弁・脳梗塞の既往などは可）。透析学会 2011：心房細動では有益なら PT-INR <span class="num">2.0 未満</span>（2C）</td><td><b>ESC</b>：個別に判断（IIa C）。するなら低用量の Xa 阻害薬を考慮してよい（IIb C）</td></tr>
+          </tbody></table></div>
+        <p class="drug__cond">アピキサバンは 80歳以上・体重 60 kg 以下・Cr 1.5 以上のうち2つで 2.5 mg×2。ほかの量と禁忌は電子添文の CCr で決め、標準化 eGFR で決めない（ガイド2024）。ワルファリンも電子添文は重篤な腎障害を禁忌とする</p>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">次の手</div>
+        <ul class="next">
+          <li>トロポニンは CKD で基準値を超えやすいので、くり返し測って変化で判断する（KDIGO 2024）</li>
+          <li>安定した冠動脈疾患は、まず薬物治療で始める（ESC I B1）。KDIGO（2D）と JCS 2022 も、保存的治療を妥当な選択とする</li>
+          <li>心不全では、SGLT2 阻害薬（ダパグリフロジン・エンパグリフロジン）を eGFR 20 以上で使い、HFrEF には MRA・ARNI（eGFR 30 以上）とβ遮断薬を使う（JCS/JHFS 2025 表69 I A）</li>
+        </ul>
+      </div>
+      <div class="links"><a href="../心房細動_ACC-AHA-JCS/心房細動_クイックリファレンス.html">心房細動</a><a href="NR-15_脳卒中の二次予防.html">脳卒中の二次予防</a><a href="CV-20_大動脈弁狭窄症.html">大動脈弁狭窄症</a><a href="NE-30_降圧薬の使い分け.html">降圧薬の使い分け</a></div>
+    </article>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">C2</span><h2 class="item__name">脂質</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>透析の前の CKD で、<b>スタチン</b>（かスタチン＋エゼチミブ）を使っているか</span></label></li>
+        <li><label><input type="checkbox"><span>腎機能で量を減らすスタチン・フィブラートではないか</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">誰に使うかと LDL の目標</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th></th><th>日本</th><th>KDIGO・欧州</th></tr></thead>
+          <tbody>
+            <tr><th>誰に</th><td class="jp">保存期でスタチンかスタチン＋エゼチミブを提案（GL2023 2B）</td><td><b>KDIGO</b>：50歳以上で eGFR <span class="num">60 未満</span>は 1A、<span class="num">60 以上</span>はスタチン 1B。18〜49歳は冠動脈疾患・糖尿病・脳梗塞の既往・10年リスク 10% 超で 2A</td></tr>
+            <tr><th>LDL</th><td class="jp">CKD は高リスクで <span class="num">120 未満</span>（ガイド2024 は可能なら 100 未満）。糖尿病で腎症などがあれば <span class="num">100 未満</span>を考慮</td><td><b>KDIGO</b>：目標値を置かない<br><b>ESC/EAS 2019</b>：eGFR 30〜59 は 70 未満、30 未満は 55 未満</td></tr>
+            <tr><th>透析</th><td class="jp">透析学会 2011：目標に届かなければスタチンを考慮（2B）。2025：使用を避ける根拠はないとする</td><td><b>KDIGO</b>：新しく始めない（2A）、飲んでいれば続ける（2C）</td></tr>
+          </tbody></table></div>
+        <span class="src">動脈硬化 GL2022・ガイド2024・KDIGO 2013/2024</span>
+      </div>
+      <div class="sec"><div class="sec__lbl">腎機能で量が変わる薬（電子添文）</div>
+        <div class="tblw"><table class="tbl"><tbody>
+          <tr><th>ロスバスタチン</th><td>CCr <span class="num">30 未満</span>は 2.5 mg から、最大 5 mg</td></tr>
+          <tr><th>フェノフィブラート</th><td>Cr <span class="num">2.5 以上</span>か CCr <span class="num">40 未満</span>で禁忌</td></tr>
+          <tr><th>ベザフィブラート</th><td>Cr <span class="num">2.0 以上</span>・透析・重い腎疾患で禁忌</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="links"><a href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html">CKD の糖尿病・脂質・尿酸の薬</a><a href="../脂質異常症_ACC-AHA/脂質異常症_クイックリファレンス.html">脂質異常症</a></div>
+    </article>
+
+    <!-- ===== D-D ===== -->
+    <div class="letter" id="DD"><span class="letter__k">D-D</span><span class="letter__t">Diabetes ＆ Diet<br>糖尿病・食事</span></div>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">D1</span><h2 class="item__name">糖尿病（血糖と薬）</h2><span class="when">糖尿病のある人</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>HbA1c <span class="num">7.0% 未満</span>を目安に、低血糖を起こしやすい人は個別に決めた</span></label></li>
+        <li class="fi" data-g="4,5"><label><input type="checkbox"><span>G4 以降・透析では <b>HbA1c が低く出る</b>（腎性貧血・ESA・輸血）ことを考えた</span></label></li>
+        <li><label><input type="checkbox"><span>メトホルミン・SU 薬などの量と禁忌を eGFR で確かめた</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">血糖の目標</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>日本</th><th>KDIGO 2022</th></tr></thead>
+          <tbody><tr>
+            <td class="jp">HbA1c <span class="num">7.0% 未満</span>を目安（ガイド2024。顕性アルブミン尿の DKD は GL2023 2C）<br>透析は GA を月1回、<span class="num">20% 未満</span>（心血管既往・低栄養は 24% 未満。観察研究）</td>
+            <td>HbA1c <span class="num">6.5〜8.0% 未満</span>の間で個別に（1C）。透析には当てはめない</td>
+          </tr></tbody></table></div>
+      </div>
+      <div class="sec"><div class="sec__lbl">メトホルミン（電子添文）</div>
+        <div class="gstrip">
+          <div data-g="12"><b>G1-2</b>通常量</div>
+          <div data-g="3a"><b>G3a</b>1日 1,500 mg まで</div>
+          <div data-g="3b"><b>G3b</b>1日 750 mg まで<small>有益性が上回るときだけ</small></div>
+          <div data-g="4"><b>G4</b><span class="off">禁忌</span></div>
+          <div data-g="5"><b>G5</b><span class="off">禁忌</span><small>透析中も禁忌</small></div>
+        </div>
+        <p class="drug__cond keep">SU 薬・ピオグリタゾン・ナテグリニドは G4 以降で禁忌（ガイド2024）。DPP-4 阻害薬の減量の線は多くが CCr。SGLT2 阻害薬・フィネレノン・GLP-1 は F2</p>
+      </div>
+      <div class="links"><a href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html">CKD の糖尿病・脂質・尿酸の薬</a></div>
+    </article>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">D2</span><h2 class="item__name">食事</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>食塩 <span class="num">6 g/日未満</span>。尿で確かめた（24時間蓄尿：食塩 g ＝ 尿 Na mEq ÷ 17）</span></label></li>
+        <li class="fi" data-g="3a,3b,4,5"><label><input type="checkbox"><span>たんぱく質を<b>制限するかを先に決めた</b>（サルコペニア・フレイルがあれば、G3 は緩める。G4〜G5 は原則として制限し、重い人で緩めることを検討）</span></label></li>
+        <li><label><input type="checkbox"><span>K・P は<b>高いときだけ</b>制限し、加工食品はふだんから控える</span></label></li>
+        <li><label><input type="checkbox"><span>体重と握力を確かめた（「制限」で食べる量が落ちていないか）</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">たんぱく質（g/kg 標準体重/日。制限を行う場合）</div>
+        <div class="gstrip">
+          <div data-g="12"><b>G1-2</b>制限しない<small>1.3 以上は避ける</small></div>
+          <div data-g="3a"><b>G3a</b>0.8〜1.0</div>
+          <div data-g="3b"><b>G3b</b>0.6〜0.8</div>
+          <div data-g="4"><b>G4</b>0.6〜0.8</div>
+          <div data-g="5"><b>G5</b>0.6〜0.8<small>透析になれば 0.9〜1.2</small></div>
+        </div>
+        <p class="drug__cond">エネルギーは 25〜35 kcal/kg/日、たんぱく質を制限するなら 30 以上。KDIGO は G3〜G5 で 0.8（2C）</p>
+      </div>
+      <div class="sec"><div class="sec__lbl">K（施設の上限を超えたとき）</div>
+        <div class="gstrip">
+          <div data-g="12"><b>G1-2</b><span class="off">目安の数値なし</span></div>
+          <div data-g="3a"><b>G3a</b><span class="off">目安の数値なし</span></div>
+          <div data-g="3b"><b>G3b</b>2,000 mg/日以下</div>
+          <div data-g="4"><b>G4</b>1,500 mg/日以下</div>
+          <div data-g="5"><b>G5</b>1,500 mg/日以下</div>
+        </div>
+        <p class="drug__cond">高 K がなければ予防のための制限はしない（食事療法基準2026）。P は明らかな高 P を標的にする</p>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">食塩と水分</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>日本</th><th>KDIGO 2024</th></tr></thead>
+          <tbody><tr><td class="jp">食塩 <span class="num">6 g/日未満</span>（GL2023 1C）。食事療法基準2026 は下限の推奨をしない<br>水分は意図して増やさない（2B）</td><td>Na <span class="num">2 g/日未満</span>（食塩 5 g 未満、2C）</td></tr></tbody></table></div>
+      </div>
+      <div class="links"><a href="NE-36_CKDの食事.html">CKD の食事</a></div>
+    </article>
+
+    <!-- ===== E-E ===== -->
+    <div class="letter" id="EE"><span class="letter__k">E-E</span><span class="letter__t">eGFR ＆ Electrolytes<br>腎機能・電解質</span></div>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">E1</span><h2 class="item__name">腎機能と紹介</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>前回と比べた：<b>3か月以内に <span class="num">30%</span> 以上</b>の悪化なら、区分によらず紹介</span></label></li>
+        <li><label><input type="checkbox"><span>筋肉量が標準と大きく違う人は<b>シスタチン C</b> の eGFR も見た（保険は3か月に1回）</span></label></li>
+        <li><label><input type="checkbox"><span>下のマスで紹介に当たるかを見た</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">腎臓内科へ紹介（日本の紹介基準2024）　色は重さ</div>
+        <table class="heat" id="heat">
+          <thead><tr><th></th><th>A1</th><th>A2</th><th>A3</th></tr></thead>
+          <tbody>
+            <tr><th>G1-2</th><td class="h-g" data-g="12" data-a="1">—</td><td class="h-y" data-g="12" data-a="2">血尿あれば<br>紹介</td><td class="h-o" data-g="12" data-a="3">紹介</td></tr>
+            <tr><th>G3a</th><td class="h-y" data-g="3a" data-a="1">40歳未満<br>は紹介</td><td class="h-o" data-g="3a" data-a="2">紹介</td><td class="h-r" data-g="3a" data-a="3">紹介</td></tr>
+            <tr><th>G3b</th><td class="h-o" data-g="3b" data-a="1">紹介</td><td class="h-r" data-g="3b" data-a="2">紹介</td><td class="h-r" data-g="3b" data-a="3">紹介</td></tr>
+            <tr><th>G4</th><td class="h-r" data-g="4" data-a="1">紹介</td><td class="h-r" data-g="4" data-a="2">紹介</td><td class="h-r" data-g="4" data-a="3">紹介</td></tr>
+            <tr><th>G5</th><td class="h-r" data-g="5" data-a="1">紹介</td><td class="h-r" data-g="5" data-a="2">紹介</td><td class="h-r" data-g="5" data-a="3">紹介</td></tr>
+          </tbody></table>
+        <span class="src">色は死亡・末期腎不全・心血管死亡のリスクの段階（ガイド2024 表1-4）。</span>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">海外の紹介の目安</div>
+        <div class="tblw"><table class="tbl"><tbody>
+          <tr><th>KDIGO 2024</th><td>G3〜G5 で腎不全リスク式（KFRE）を使う（1A）。5年 <span class="num">3〜5%</span> を紹介の目安にしてよい（PP）。持続する <span class="num">20%</span> 超の低下（血行動態に作用する薬を始めたときは 30% 超）。<b>日本の紹介基準にリスク式は入っていない</b></td></tr>
+          <tr><th>NICE</th><td>4変数 KFRE で5年 <span class="num">5%</span> 超。1年に <span class="num">15</span> 以上の低下</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="links"><a href="NE-26_慢性腎臓病.html">慢性腎臓病</a><a href="https://kidneyfailurerisk.com/" target="_blank" rel="noopener noreferrer">KFRE の計算サイト（英語）</a></div>
+    </article>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">E2</span><h2 class="item__name">K（Na・Mg はリンク先）</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>K <span class="num">4.0 以上 5.5 未満</span>か（GL2023 1C）</span></label></li>
+        <li><label><input type="checkbox"><span>K が高いとき、NSAIDs・ST 合剤・加工食品・便秘・脱水を見直した</span></label></li>
+        <li><label><input type="checkbox"><span>Na・Mg の異常があれば、各ページで確かめた</span></label></li>
+        <li><label><input type="checkbox"><span>RAS 阻害薬・MRA を<b>減らす前に</b>、利尿薬・重曹・吸着薬を足せないか考えた</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">K の値と RAS 阻害薬・MRA（mEq/L）</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>K</th><th>日本</th><th>KDIGO 2024</th></tr></thead>
+          <tbody>
+            <tr><th class="num">6.0 以上</th><td class="jp"><b>ガイド2024</b>：DKD で RA 系阻害薬の中止を考慮<br><b>JSH2025</b>：ARB は 5.5 以上で中止し専門医に相談。MRA は直ちに中止</td><td rowspan="2">5.5 超は、併用薬と食事 → 利尿薬・重曹・吸着薬 → 最後に減量・中止の順（図32）。フィネレノンは休薬</td></tr>
+            <tr><th class="num">5.5〜5.9</th><td class="jp"><b>ガイド2024</b>：休薬や紹介を検討。中止せずに対応できる場合も多い。DKD では減量を考慮<br><b>JSH2025</b>：ARB は中止し専門医に相談。MRA は減量か中止を考慮<br><b>電子添文</b>：フィネレノンは 5.5 超で中止</td></tr>
+            <tr><th class="num">5.0〜5.4</th><td class="jp"><b>GL2023</b>：5.5 未満に保つ（1C）。個別に対応<br><b>JSH2025</b>：MRA は減量<br><b>電子添文</b>：フィネレノンは 4.8 超 5.5 以下で量を維持</td><td>フィネレノンは 4.9〜5.5 なら続ける</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">次の手</div>
+        <ul class="next">
+          <li>心電図の変化や症状がある高 K は、急性期の治療が先（「高カリウム血症」）</li>
+          <li>ロケルマ・ビルタサは効き始めが遅く、緊急には使わない。ロケルマは Na を含む（5 g に約 0.4 g）、ビルタサは便秘と低 Mg</li>
+          <li>SGLT2 阻害薬は、2型糖尿病の試験で重い高 K を減らしたので続ける</li>
+        </ul>
+      </div>
+      <div class="links"><a href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html">CKD の高 K とアシドーシス</a><a href="NE-05_高カリウム血症.html">高カリウム血症</a><a href="NE-06_低カリウム血症.html">低カリウム血症</a><a href="NE-03_低ナトリウム血症.html">低ナトリウム血症</a><a href="NE-04_高ナトリウム血症.html">高ナトリウム血症</a><a href="NE-07_マグネシウムの異常.html">マグネシウムの異常</a></div>
+    </article>
+
+    <!-- ===== F-F ===== -->
+    <div class="letter" id="FF"><span class="letter__k">F-F</span><span class="letter__t">Future planning ＆ Function preservation<br>腎代替療法の準備・腎を守る</span></div>
+
+    <article class="item fi" data-g="3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">F1</span><h2 class="item__name">腎代替療法の準備</h2><span class="when">G3 から静脈を守る、G4 から準備</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li class="fi" data-g="4,5"><label><input type="checkbox"><span>eGFR <span class="num">30 未満</span>で、血液透析・腹膜透析・腎移植と<b>保存的腎臓療法（CKM）</b>の説明を始めた</span></label></li>
+        <li class="fi" data-g="4,5"><label><input type="checkbox"><span>先行的腎移植を考えるなら、移植施設へ紹介した（<span class="num">30 未満</span>で考慮、<span class="num">15 未満</span>で必須）</span></label></li>
+        <li><label><input type="checkbox"><span><b>前腕の静脈を守る</b>：採血・点滴・PICC に使わないよう伝えた</span></label></li>
+        <li class="fi" data-g="4,5"><label><input type="checkbox"><span>導入前に HBs 抗原・抗体を測り、陰性ならワクチン</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">eGFR ごとの準備（日本）</div>
+        <div class="gstrip">
+          <div data-g="12"><b>G1-2</b><span class="off">—</span></div>
+          <div data-g="3a"><b>G3a</b><span class="off">—</span></div>
+          <div data-g="3b"><b>G3b</b>腎臓内科へ紹介</div>
+          <div data-g="4"><b>G4</b>療法の説明を始める<small>移植施設への紹介を考慮</small></div>
+          <div data-g="5"><b>G5</b>移植の紹介は必須<small>献腎の先行登録（1年前後で必要と見込まれる人）。シャントは導入の1か月以上前</small></div>
+        </div>
+      </div>
+      <div class="sec"><div class="sec__lbl">時期の目安</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th></th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><th>多職種・計画</th><td class="jp">日本の指針にリスク式の記載はない</td><td><b>KDIGO</b>：2年リスク <span class="num">10%</span> 超か eGFR 30 未満で多職種のケア、<span class="num">40%</span> 超か GFR 15〜20 未満で先行的腎移植と透析アクセスを計画（PP）</td></tr>
+            <tr><th>シャント（AVF）</th><td class="jp">導入の少なくとも <span class="num">1か月</span>以上前に作る（2C）</td><td><b>KDOQI</b>：eGFR 15〜20 で紹介<br><b>ESVS</b>：G4 で紹介し、導入の <span class="num">3〜6か月</span>前</td></tr>
+            <tr><th>透析の導入</th><td class="jp">GFR <span class="num">15 未満</span>で必要性（1D）。症状・ADL・栄養で決める（1D）。症状がなくても GFR <span class="num">2</span> までに（2C）。腹膜透析は GFR <span class="num">6.0 未満</span>で考慮</td><td><b>KDIGO</b>：症状・QOL・希望・検査で総合判断。多くは GFR 5〜10（PP）</td></tr>
+          </tbody></table></div>
+        <span class="src">選択ガイド2020・GL2023・HD 導入 GL2013・PD GL2019・VA GL2011・KDIGO 2024・KDOQI 2019・ESVS 2018</span>
+      </div>
+      <div class="links"><a href="NE-37_腎代替療法の準備.html">腎代替療法の準備</a><a href="https://kidneyfailurerisk.com/" target="_blank" rel="noopener noreferrer">KFRE の計算サイト（英語）</a></div>
+    </article>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">F2</span><h2 class="item__name">腎を守る薬と、AKI を防ぐ</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li class="fi" data-a="2,3"><label><input type="checkbox"><span>蛋白尿（A2・A3）があれば <b>SGLT2 阻害薬</b>、高血圧も伴えば <b>RAS 阻害薬</b>を並べたか</span></label></li>
+        <li><label><input type="checkbox"><span>糖尿病があれば、A によらず <b>SGLT2 阻害薬</b>を考えたか（GL2023 1A）</span></label></li>
+        <li><label><input type="checkbox"><span>RAS 阻害薬は始めて <span class="num">2〜4週</span>で Cr と K。Cr の上昇 <span class="num">30% 未満</span>なら止めない。SGLT2 阻害薬は <span class="num">2週〜2か月</span>で eGFR</span></label></li>
+        <li><label><input type="checkbox"><span>ACE 阻害薬と ARB を<b>併用していない</b></span></label></li>
+        <li class="fi" data-a="2,3"><label><input type="checkbox"><span>2型糖尿病でアルブミン尿が残る → <b>フィネレノン</b>を考えた</span></label></li>
+        <li><label><input type="checkbox"><span>シックデイに休む薬と、<b>再開の時期</b>を本人に伝えた</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">eGFR 別の扱い（日本の資料）</div>
+        <div class="drug">
+          <p class="drug__nm">RAS 阻害薬（ACE 阻害薬・ARB）</p>
+          <div class="gstrip">
+            <div data-g="12"><b>G1-2</b>蛋白尿と高血圧があれば第一選択</div>
+            <div data-g="3a"><b>G3a</b>同じ<small>少量から（ガイド2024）</small></div>
+            <div data-g="3b"><b>G3b</b>同じ<small>少量から（ガイド2024）</small></div>
+            <div data-g="4"><b>G4</b>少量から<small>飲んでいれば一律に中止しない（2C）</small></div>
+            <div data-g="5"><b>G5</b>少量から<small>飲んでいれば一律に中止しない（2C）</small></div>
+          </div>
+        </div>
+        <div class="drug">
+          <p class="drug__nm">SGLT2 阻害薬</p>
+          <div class="gstrip">
+            <div data-g="12"><b>G1-2</b>推奨<small>糖尿病あり 1A／糖尿病なしで蛋白尿あり 1B</small></div>
+            <div data-g="3a"><b>G3a</b>推奨<small>糖尿病も蛋白尿もなければ慎重に検討</small></div>
+            <div data-g="3b"><b>G3b</b>推奨<small>糖尿病も蛋白尿もなければ慎重に検討</small></div>
+            <div data-g="4"><b>G4</b>始める根拠は 20 以上<small>糖尿病も蛋白尿もなければ慎重に検討。フォシーガ 25・ジャディアンス 20 未満は慎重。カナグルは 30 未満で新しく始めない</small></div>
+            <div data-g="5"><b>G5</b><span class="off">新しく始めない</span><small>始めたあとなら続けてよい</small></div>
+          </div>
+          <p class="drug__cond keep">糖尿病のない CKD に使えるのはフォシーガ・ジャディアンスの 10 mg だけ。透析になれば効能の対象外。糖尿病も蛋白尿もない人は、GL2023 ではエビデンスがないとされ、ガイド2024・JSN は eGFR 60 未満で慎重に検討とする。</p>
+          <p class="drug__cond">KDIGO：2型糖尿病で eGFR 20 以上は 1A、糖尿病によらず ACR 200 以上か心不全で 1A、eGFR 20〜45 で ACR 200 未満は 2B</p>
+        </div>
+        <div class="drug">
+          <p class="drug__nm">フィネレノン（ケレンディア）</p>
+          <div class="gstrip">
+            <div data-g="12"><b>G1-2</b>20 mg から</div>
+            <div data-g="3a"><b>G3a</b>10 mg から</div>
+            <div data-g="3b"><b>G3b</b>10 mg から</div>
+            <div data-g="4"><b>G4</b>10 mg から<small>25 未満は適否を慎重に</small></div>
+            <div data-g="5"><b>G5</b><span class="off">末期腎不全・透析で中止</span></div>
+          </div>
+          <p class="drug__cond keep">2型糖尿病・ACE 阻害薬か ARB を飲んでいる・K <span class="num">4.8 以下</span>で開始（5.5 超は禁忌）。4週後に K と eGFR。GLP-1 受容体作動薬は日本では CKD の効能がない</p>
+        </div>
+      </div>
+      <div class="sec"><div class="sec__lbl">シックデイ・手術（ガイド2024 表12-6・JSN）</div>
+        <div class="tblw"><table class="tbl"><tbody>
+          <tr><th>休薬する</th><td>NSAIDs（アセトアミノフェンで代える）・メトホルミン・SGLT2 阻害薬（糖尿病の治療なら休薬、CKD の治療なら休薬を検討、心不全の治療なら医師が判断）</td></tr>
+          <tr><th>医師が判断</th><td>利尿薬・RAS 阻害薬（自己判断で止めない）</td></tr>
+          <tr><th>手術</th><td>SGLT2 阻害薬は <span class="num">3日前</span>から休み、食事が十分とれたら再開</td></tr>
+        </tbody></table></div>
+        <span class="src">「30%」は資料によって Cr の上昇だったり eGFR の低下だったりする（Cr 30% 上昇 ≒ eGFR 25% 低下）。KDIGO：再開の時期を本人に伝えてカルテに書く（PP）</span>
+      </div>
+      <div class="links"><a href="NE-34_CKDで腎を守る薬.html">CKD で腎を守る薬</a><a href="NE-38_CKDの腎毒性の予防.html">CKD の腎毒性の予防</a></div>
+    </article>
+
+    <!-- ===== G-G ===== -->
+    <div class="letter" id="GG"><span class="letter__k">G-G</span><span class="letter__t">Gout ＆ Guard<br>尿酸・腎を守る備え</span></div>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">G1</span><h2 class="item__name">尿酸</h2><span class="when">尿酸が高い人</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>痛風関節炎・痛風結節があれば、尿酸 <span class="num">6.0 以下</span>を目標にした</span></label></li>
+        <li><label><input type="checkbox"><span>腎障害では<b>尿酸生成抑制薬</b>を選び、アロプリノールは<b>腎機能に合わせた少ない量</b>から始めた</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">痛風のない高尿酸血症を、腎を守る目的で下げるか</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>日本</th><th>KDIGO 2024</th></tr></thead>
+          <tbody><tr><td class="jp">考慮してもよい（GL2023 2C）</td><td>使わないことを提案（2D）。FEATHER・CKD-FIX・PERL はどれも差なし</td></tr></tbody></table></div>
+      </div>
+      <div class="sec"><div class="sec__lbl">アロプリノールの1日量（痛風 GL 表1）</div>
+        <div class="tblw"><table class="tbl"><tbody>
+          <tr><th>CCr 50 超</th><td class="num">100〜300 mg</td><th>30 超 50 以下</th><td class="num">100 mg</td></tr>
+          <tr><th>30 以下</th><td class="num">50 mg</td><th>血液透析</th><td>透析ごとに <span class="num">100 mg</span></td></tr>
+        </tbody></table></div>
+        <span class="src">腹膜透析は 50 mg。ベンズブロマロンは CCr 30 以下か Cr 2.0 以上では使わず尿酸生成抑制薬を選ぶ（痛風 GL 付録③）。フェブキソスタットは CARES で心血管死が多かった</span>
+      </div>
+      <div class="links"><a href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html">CKD の糖尿病・脂質・尿酸の薬</a></div>
+    </article>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">G2</span><h2 class="item__name">ワクチン・腎毒性・薬の量・造影</h2><span class="when">全員</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span><b>B 型肝炎・インフルエンザ・肺炎球菌</b>のワクチン（GL2023 1D）</span></label></li>
+        <li><label><input type="checkbox"><span>NSAIDs を<b>常用していない</b>（頓服か短期間。第一選択はアセトアミノフェン）</span></label></li>
+        <li><label><input type="checkbox"><span>薬の量を、<b>電子添文と同じ物差し</b>の腎機能で決めた</span></label></li>
+        <li><label><input type="checkbox"><span>PPI は治療上必要なときだけか（2C）</span></label></li>
+        <li><label><input type="checkbox"><span>漢方（甘草）・健康食品・市販の痛み止めを聞いた</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">薬の量に使う腎機能（日本）</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>電子添文の表</th><th>使う値</th></tr></thead>
+          <tbody>
+            <tr><th>eGFR（/1.73 m²）</th><td>検査の eGFR（体格が標準から離れていれば体格に戻すことを考慮）</td></tr>
+            <tr><th>CCr（新しい薬）</th><td>CG 式の推算 CCr をそのまま</td></tr>
+            <tr><th>CCr（古い薬）</th><td>体格に戻した eGFR（eGFR × 体表面積 ÷ 1.73、mL/分）</td></tr>
+            <tr><th>やせた高齢者</th><td>実測 CCr かシスタチン C の eGFR を考慮</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="sec"><div class="sec__lbl">造影</div>
+        <div class="tblw"><table class="tbl"><tbody>
+          <tr><th>ヨード（静注）</th><td>eGFR <span class="num">30 未満</span>（動脈内は 60 未満）で生理食塩液：造影 <span class="num">6時間</span>前から 1 mL/kg/時、造影後 <span class="num">6〜12時間</span> 1 mL/kg/時。<b>NAC と予防の透析はしない</b>。腎機能だけを理由に必要な造影を控えない</td></tr>
+          <tr><th>ガドリニウム</th><td>透析中・eGFR <span class="num">30 未満</span>・急性腎不全では、できる限り避ける</td></tr>
+          <tr><th>メトホルミン</th><td>ヨード造影の前に止め、造影後 <span class="num">48時間</span>は再開しない</td></tr>
+        </tbody></table></div>
+        <span class="src">ヨード造影剤 GL2018・ガドリニウム GL 第3版・メトグルコ電子添文</span>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">腎を傷めやすい薬</div>
+        <ul class="next">
+          <li>バンコマイシンは AUC <span class="num">400〜600</span>。TAZ/PIPC・利尿薬の併用、eGFR 30 未満では TDM が必須（TDM GL2022）</li>
+          <li>アミノグリコシドは1日1回、トラフ <span class="num">1 μg/mL 未満</span>。腎障害では間隔をのばす（48時間まで）</li>
+          <li>ST 合剤は CCr 15〜30 で半量。Cr の見かけの上昇と、本物の高 K がある</li>
+          <li>リチウムは腎障害で禁忌。利尿薬＋RAS 阻害薬＋NSAIDs の3つ重ねは、始めて30日が最も危ない</li>
+        </ul>
+      </div>
+      <div class="links"><a href="NE-38_CKDの腎毒性の予防.html">CKD の腎毒性の予防</a><a href="NE-26_慢性腎臓病.html">慢性腎臓病</a></div>
+    </article>
+
+    <!-- ===== H-H ===== -->
+    <div class="letter" id="HH"><span class="letter__k">H-H</span><span class="letter__t">Hematology ＆ Human-centered care<br>貧血・その人に合わせた選択</span></div>
+
+    <article class="item fi" data-g="3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">H1</span><h2 class="item__name">腎性貧血</h2><span class="when">G3a から</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Hb を確かめ、貧血があれば<b>血算・網赤血球・フェリチン・TSAT</b> を測った</span></label></li>
+        <li class="fi" data-g="3a,3b"><label><input type="checkbox"><span>G3b までの貧血は、<b>まず出血・鉄欠乏など腎性以外</b>を探した</span></label></li>
+        <li><label><input type="checkbox"><span>鉄が足りなければ、ESA より先に補った（保存期はまず経口）</span></label></li>
+        <li><label><input type="checkbox"><span>腎移植の候補者には、<b>輸血をできるだけ避ける</b>（1C）</span></label></li>
+      </ul>
+      <div class="sec"><div class="sec__lbl">Hb（g/dL）</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th></th><th>日本</th><th>KDIGO 2026</th></tr></thead>
+          <tbody>
+            <tr><th>始める</th><td class="jp"><span class="num">10 未満</span>にならないよう治療の開始を考慮（ガイド2024）<br>JSDT 2015：保存期は <span class="num">11 未満</span>で始めることを提案（2C）</td><td>推奨の文に数値はない（2D）。本文で多くは <span class="num">8.5〜10.0</span></td></tr>
+            <tr><th>目標</th><td class="jp">ESA で <span class="num">13 以上</span>を目指さない（GL2023 2B）<br>JSDT 2015：<span class="num">11〜13 未満</span>を保つ</td><td><span class="num">11.5 未満</span>（1D）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="sec"><div class="sec__lbl">鉄を補う目安と上限</div>
+        <div class="tblw"><table class="tbl"><thead><tr><th>日本</th><th>KDIGO 2026（保存期）</th></tr></thead>
+          <tbody><tr>
+            <td class="jp">TSAT <span class="num">20% 未満</span>かフェリチン <span class="num">100 未満</span>で補う<br>フェリチン <span class="num">300 以上</span>は上限の目安</td>
+            <td>フェリチン 100 未満かつ TSAT 40% 未満、または 100〜300 かつ TSAT 25% 未満（2D）<br>フェリチン 700 超か TSAT 40% 以上で定期の鉄を控える（PP。保存期に当てはめることには異論がある）</td>
+          </tr></tbody></table></div>
+        <span class="src">Hb を測る頻度（KDIGO 2026）：G3 は年1回、G4 は年2回、G5・透析は3か月ごと（PP）</span>
+      </div>
+      <div class="sec sec--more"><div class="sec__lbl">次の手</div>
+        <ul class="next">
+          <li>ESA か HIF-PH 阻害薬は腎臓内科と決める。2つは併用しない</li>
+          <li>HIF-PH 阻害薬の警告は重篤な血栓塞栓症。始める前に悪性腫瘍と網膜の病変を調べる。4週以内に Hb が 2.0 を超えて上がれば減量か休薬</li>
+          <li>静注鉄（フェジン・フェインジェクト）は低リン血症に注意</li>
+        </ul>
+      </div>
+      <div class="links"><a href="NE-27_腎性貧血.html">腎性貧血</a></div>
+    </article>
+
+    <article class="item fi" data-g="12,3a,3b,4,5">
+      <div class="item__hd"><span class="item__no">H2</span><h2 class="item__name">価値観と療法の選択</h2><span class="when">全員（G4 から重点）</span><span class="na-note">この区分では当てはまらない</span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>価値観・希望・生活（家族・仕事・通院の手段）を聞いた</span></label></li>
+        <li class="fi" data-g="4,5"><label><input type="checkbox"><span>療法（血液透析・腹膜透析・腎移植・<b>CKM</b>）の希望と、誰と一緒に決めるかを確かめた</span></label></li>
+      </ul>
+      <div class="sec sec--more"><div class="sec__lbl">次の手</div>
+        <ul class="next">
+          <li>高齢で併存症の多い人に、透析を当然の道として示さない（ナーシングホームでは導入12か月で 58% が死亡、機能を保てたのは 13%。観察研究）</li>
+          <li>CKM は何もしない選択ではなく、症状の治療と合併症の管理を続ける治療</li>
+        </ul>
+      </div>
+      <div class="links"><a href="NE-37_腎代替療法の準備.html">腎代替療法の準備</a></div>
+    </article>
+  </div>
+  </div>
+
+  <!-- ================================================= 急性期 ================================================= -->
+  <section id="acute" role="tabpanel" hidden>
+    <p class="lead">救急外来や入院で CKD の人を診るときに、危ない順に確かめる。右の札は外来・慢性期タブの項目。</p>
+    <ol class="acute">
+      <li class="fi is-hot" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">1</span><span class="ac__b"><span class="ac__t">K<span class="tag">E2</span></span>
+        <span class="ac__d">心電図変化か症状があれば<b>急性期の治療を先に</b>。ロケルマ・ビルタサは緊急には使わない。原因（NSAIDs・ST 合剤・便秘・脱水）を見直す</span></span></label>
+        <div class="links"><a href="NE-05_高カリウム血症.html">高カリウム血症</a></div></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">2</span><span class="ac__b"><span class="ac__t">AKI が重なっていないか<span class="tag">F2</span></span>
+        <span class="ac__d">ふだんの Cr と比べる。利尿薬＋RAS 阻害薬＋NSAIDs の3つ重ね、造影、脱水を探す</span></span></label>
+        <div class="links"><a href="NE-38_CKDの腎毒性の予防.html">CKD の腎毒性の予防</a></div></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">3</span><span class="ac__b"><span class="ac__t">体液と血圧<span class="tag">B1</span></span>
+        <span class="ac__d">体液が多ければループ利尿薬（GFR 20 以下でも利尿が期待できる）。高血圧緊急症は別のページ</span></span></label>
+        <div class="links"><a href="NE-13_高血圧緊急症・切迫症.html">高血圧緊急症・切迫症</a></div></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">4</span><span class="ac__b"><span class="ac__t">酸塩基・Na・Mg・P<span class="tag">A2</span><span class="tag">E2</span></span>
+        <span class="ac__d">静脈血ガスで HCO3⁻ と pH を見る</span></span></label>
+        <div class="links"><a href="NE-03_低ナトリウム血症.html">低 Na</a><a href="NE-04_高ナトリウム血症.html">高 Na</a><a href="NE-07_マグネシウムの異常.html">Mg</a><a href="NE-31_リンの異常.html">リン</a></div></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">5</span><span class="ac__b"><span class="ac__t">透析が要る状態か<span class="tag">F1</span></span>
+        <span class="ac__d">体液過剰・高 K・アシドーシス・尿毒症症状が治療で良くならなければ、腎臓内科へ</span></span></label>
+        <div class="links"><a href="NE-37_腎代替療法の準備.html">腎代替療法の準備</a></div></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">6</span><span class="ac__b"><span class="ac__t">休む薬<span class="tag">F2</span><span class="tag">G2</span></span>
+        <span class="ac__d">休薬：NSAIDs・メトホルミン。SGLT2 阻害薬は、糖尿病の治療なら休薬、CKD の治療なら休薬を検討、心不全の治療なら医師が判断。医師が判断：利尿薬・RAS 阻害薬。手術なら SGLT2 阻害薬は <b>3日前</b>から</span></span></label></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">7</span><span class="ac__b"><span class="ac__t">薬の量<span class="tag">G2</span><span class="tag">C1</span></span>
+        <span class="ac__d">電子添文と同じ物差し（CCr か eGFR）で決める。バンコマイシンは AUC 400〜600 で TDM。DOAC の量は電子添文の基準で決める（C1）</span></span></label>
+        <div class="links"><a href="NE-38_CKDの腎毒性の予防.html">CKD の腎毒性の予防</a><a href="../心房細動_ACC-AHA-JCS/心房細動_クイックリファレンス.html">心房細動</a></div></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">8</span><span class="ac__b"><span class="ac__t">造影<span class="tag">G2</span></span>
+        <span class="ac__d">ヨード造影剤は静注で eGFR <b>30 未満</b>、動脈内で <b>60 未満</b>なら生理食塩液 1 mL/kg/時（6時間前から、後 6〜12時間）。NAC は推奨されない。ガドリニウムは透析中・eGFR 30 未満・急性腎不全でできる限り避ける。メトホルミンは造影後 48時間再開しない</span></span></label></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">9</span><span class="ac__b"><span class="ac__t">低血糖<span class="tag">D1</span></span>
+        <span class="ac__d">SU 薬・ピオグリタゾン・ナテグリニドは G4 以降で禁忌（ガイド2024）。G4 以降と透析では HbA1c が低く出る</span></span></label></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">10</span><span class="ac__b"><span class="ac__t">貧血・出血<span class="tag">H1</span></span>
+        <span class="ac__d">まず出血を探す。慢性の腎性貧血は、Hb 7 以上では特殊な場合を除いて輸血しない（2C）。移植の候補者は輸血の前に主治医と相談。透析患者は透析施設へ連絡</span></span></label>
+        <div class="links"><a href="NE-27_腎性貧血.html">腎性貧血</a></div></li>
+      <li class="fi" data-g="3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">11</span><span class="ac__b"><span class="ac__t">前腕の静脈<span class="tag">F1</span></span>
+        <span class="ac__d">入院時に「採血・点滴・PICC は前腕を避ける」と指示を出す</span></span></label></li>
+      <li class="fi" data-g="12,3a,3b,4,5"><label class="ac__row"><input type="checkbox"><span class="ac__n">12</span><span class="ac__b"><span class="ac__t">退院のとき<span class="tag">F2</span></span>
+        <span class="ac__d">休んだ薬の再開の時期を本人に伝えてカルテに書く。外来・慢性期のタブに戻る</span></span></label></li>
+    </ol>
+    <p class="lead">透析患者の救急は、まだページがないので入れていない。</p>
+  </section>
+
+  <section class="refs" aria-labelledby="refs-ttl">
+    <h2 id="refs-ttl">略称</h2>
+    <dl>
+      <dt>GL2023</dt><dd>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン 2023</dd>
+      <dt>ガイド2024</dt><dd>日本腎臓学会. CKD 診療ガイド 2024</dd>
+      <dt>紹介基準2024</dt><dd>かかりつけ医から腎臓専門医・専門医療機関への紹介基準（2024年版）</dd>
+      <dt>JSH2025</dt><dd>日本高血圧学会. 高血圧管理・治療ガイドライン 2025</dd>
+      <dt>JSN ステートメント2026</dt><dd>日本腎臓学会. CKD 患者の血圧管理に関するステートメント（2026）</dd>
+      <dt>JSDT 2015</dt><dd>日本透析医学会. 2015年版 慢性腎臓病患者における腎性貧血治療のガイドライン</dd>
+      <dt>JSDT 2025</dt><dd>日本透析医学会. 慢性腎臓病に伴う骨・ミネラル代謝異常の診療ガイドライン（2025年改訂版）</dd>
+      <dt>動脈硬化 GL2022</dt><dd>日本動脈硬化学会. 動脈硬化性疾患予防ガイドライン 2022年版</dd>
+      <dt>食事療法基準2026</dt><dd>日本腎臓学会. 慢性腎臓病に対する食事療法基準 2026</dd>
+      <dt>HD 導入 GL2013</dt><dd>日本透析医学会. 維持血液透析ガイドライン：血液透析導入</dd>
+      <dt>透析学会 2011</dt><dd>日本透析医学会. 血液透析患者における心血管合併症の評価と治療に関するガイドライン（2011）</dd>
+      <dt>JCS 2022・JCS 2023・JCS 2024</dt><dd>日本循環器学会ほか. 安定冠動脈疾患の診断と治療（2022年フォーカスアップデート版）・冠動脈疾患の一次予防に関する診療ガイドライン（2023年改訂版）・不整脈治療（JCS/JHRS 2024年フォーカスアップデート版）</dd>
+      <dt>JCS/JHFS 2025</dt><dd>日本循環器学会・日本心不全学会. 2025年改訂版 心不全診療ガイドライン</dd>
+      <dt>JDS 2024</dt><dd>日本糖尿病学会. 糖尿病診療ガイドライン 2024</dd>
+      <dt>KDIGO</dt><dd>CKD 2024・血圧 2021・CKD-MBD 2017・脂質 2013・糖尿病と CKD 2022・貧血 2026</dd>
+      <dt>AHA 2025</dt><dd>2025 AHA/ACC ほかの高血圧ガイドライン</dd>
+      <dt>ESC 2026・ESC 2024・ESC/EAS 2019</dt><dd>欧州心臓病学会の心血管疾患と CKD のガイドライン 2026・高血圧ガイドライン 2024・欧州心臓病学会と欧州動脈硬化学会の脂質異常症ガイドライン 2019</dd>
+      <dt>UKKA・NICE</dt><dd>英国腎臓学会の高カリウム血症ガイドライン 2026・英国 NICE の CKD ガイドライン（NG203）</dd>
+    </dl>
+    <p>各ページの「出典」と「根拠台帳」に、版・頁・確認日がある。</p>
+  </section>
+</main>
+
+<script src="../assets/lounge.js"></script>
+<script>
+(() => {
+  const st = { tab: 'chronic', g: 'all', a: 'all' };
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const G_LABEL = { all: '全部', '12': 'G1-2', '3a': 'G3a', '3b': 'G3b', '4': 'G4', '5': 'G5' };
+  function apply() {
+    document.getElementById('chronic').hidden = st.tab !== 'chronic';
+    document.getElementById('acute').hidden = st.tab !== 'acute';
+    $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === st.tab)));
+    $$('.chip[data-g]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === st.g)));
+    $$('.chip[data-a]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.a === st.a)));
+    $$('.fi').forEach(el => {
+      const gs = el.dataset.g ? el.dataset.g.split(',') : null;
+      const as = el.dataset.a ? el.dataset.a.split(',') : null;
+      const na = (st.g !== 'all' && gs && !gs.includes(st.g)) || (st.a !== 'all' && as && !as.includes(st.a));
+      el.classList.toggle('is-na', !!na);
+    });
+    $$('.gstrip > div').forEach(d => d.classList.toggle('is-sel', d.dataset.g === st.g));
+    const anySel = st.g !== 'all' || st.a !== 'all';
+    $$('#heat td').forEach(td => td.classList.toggle('is-sel', anySel &&
+      (st.g === 'all' || td.dataset.g === st.g) && (st.a === 'all' || td.dataset.a === st.a)));
+    const tag = document.getElementById('printTag');
+    tag.textContent = (st.tab === 'chronic' ? '外来・慢性期' : '急性期') + '　G：' + G_LABEL[st.g] + '　A：' + (st.a === 'all' ? '全部' : 'A' + st.a) + '　（確認日 2026-12-10）';
+    count();
+  }
+  function count() {
+    const root = document.getElementById(st.tab);
+    const boxes = $$('input[type=checkbox]', root).filter(i => !i.closest('.is-na'));
+    document.getElementById('prog').textContent = boxes.filter(i => i.checked).length + ' / ' + boxes.length;
+  }
+  $$('.tab').forEach(b => b.addEventListener('click', () => { st.tab = b.dataset.tab; apply(); }));
+  $$('.chip[data-g]').forEach(b => b.addEventListener('click', () => { st.g = b.dataset.g; apply(); }));
+  $$('.chip[data-a]').forEach(b => b.addEventListener('click', () => { st.a = b.dataset.a; apply(); }));
+  document.getElementById('hideNa').addEventListener('change', e => document.body.classList.toggle('hide-na', e.target.checked));
+  document.getElementById('reset').addEventListener('click', () => { $$('#chronic input, #acute input').forEach(i => { i.checked = false; }); count(); });
+  document.addEventListener('change', e => { if (e.target.matches('#chronic input, #acute input')) count(); });
+  const hdr = document.querySelector('.lg-header');
+  const bar = document.getElementById('bar');
+  const fit = () => { if (hdr && getComputedStyle(hdr).position === 'sticky') { const t = hdr.getBoundingClientRect().top; const b = Math.max(...[hdr, ...hdr.querySelectorAll('*')].map(e => e.getBoundingClientRect().bottom)); bar.style.top = Math.round(b - t + 2) + 'px'; } };
+  window.addEventListener('resize', fit); setTimeout(fit, 0); fit();
+  apply();
+})();
+</script>
+</body>
+</html>
