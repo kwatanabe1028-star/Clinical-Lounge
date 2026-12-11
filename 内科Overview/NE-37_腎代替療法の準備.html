@@ -515,6 +515,55 @@
       .tl__lane--axis .tl__lbl { display: none; }
     }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="腎代替療法の準備">
 <div id="lg-header"></div>
@@ -531,17 +580,19 @@
         3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
         <small>内科カリキュラム NE-37 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1</small>
       </p>
-      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の高 K とアシドーシス →</a><a class="lg-rel__a" href="NE-36_CKDの食事.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の食事 →</a></p>
+      <details class="fd fd--rel"><summary><span class="fdx">関連ページ（3本）</span></summary><p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の高 K とアシドーシス →</a><a class="lg-rel__a" href="NE-36_CKDの食事.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の食事 →</a></p></details>
       <hr class="lg-pagehead__rule" />
     </div>
     <section class="kp1" id="brief" aria-labelledby="brief-ttl">
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">eGFR 30 を切ったら血液透析・腹膜透析・腎移植の説明を始め、透析は症状・日常生活・栄養を見て始める。</h2>
-        <p class="kp1__lede">腎代替療法の準備の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">説明</span><span class="fdx">選択ガイド2020 は eGFR 30 未満で説明を始めることを推奨する。</span></li><li><span class="tag fdx">移植</span><span class="fdx">先行的腎移植を考えるなら、eGFR 30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で紹介は必須とされる（GL2023）。</span></li><li><span class="tag fdx">シャント</span><span class="fdx">血液透析なら、内シャント（AVF）を導入の少なくとも1か月以上前に作る（HD 導入 GL2013、2C）。前腕の静脈は、採血と点滴に使わず将来のシャントのために守る。</span></li><li><span class="tag fdx">導入</span><span class="fdx">HD 導入 GL2013 は、GFR 15 未満で透析の必要性が生じるとし（1D）、腎不全症候・日常生活の活動性・栄養状態を総合して、透析以外で避けられないときに導入を決める（1D）。</span></li><li><span class="tag fdx">早い導入</span><span class="fdx">IDEAL では、早く始める予定の群と遅く始める予定の群で、死亡は変わらなかった。</span></li><li><span class="tag fdx">CKM</span><span class="fdx">腎代替療法を選ばないと申し出た人には、保存的腎臓療法（CKM）の情報を伝える（提言2020）。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">eGFR 30 未満で3つの説明を始める・導入の数か月前までに準備を終える・透析は症状と生活と栄養を見て始めるの3つと、落とし穴3つ（準備が遅れるとカテーテルで緊急導入・シャントを作る腕の点滴と PICC・高齢で併存症の多い人に透析を当然の道として示す）</span></summary><div class="fd__body"><p class="kp1__lede">腎代替療法の準備の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>eGFR 30 未満で、血液透析・腹膜透析・腎移植の説明を始める</b><span>選択ガイド2020 は eGFR 30 未満で説明を始めることを推奨する。提言2020 は3つの情報を伝えることを原則とし、PD GL2019 は伝える情報を選別しないとする。腎代替療法を選ばないと申し出た人には、保存的腎臓療法（CKM）の情報を伝える（提言2020）。腎臓内科への紹介はその前の G3b で済ませておく（紹介基準2024、NE-26）。KDIGO 2024 は外部検証された腎不全リスク式を使うことを推奨し（1A）、2年リスクを準備の時期の目安にする。代表は KFRE で、年齢・性別・eGFR・尿アルブミンの4つを<a href="https://kidneyfailurerisk.com/" rel="noopener noreferrer" target="_blank">KFRE の計算サイト（英語）↗</a>に入れると出る。日本の指針にリスク式の記載はない。</span></li>
         <li><span class="kp1__no">2</span><b>選んだ療法に合わせ、導入の数か月前までに準備を終える</b><span>先行的腎移植を考えるなら、eGFR 30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で紹介は必須とされる（GL2023）。血液透析なら、内シャント（AVF）を導入の少なくとも1か月以上前に作る（HD 導入 GL2013、2C）。欧米はもっと早く作る（日本と米国の表）。前腕の静脈は、採血と点滴に使わず将来のシャントのために守る。B 型肝炎は導入前に抗体を測り、陰性ならワクチンを打つ（感染予防 GL、強さは早見表）。</span></li>
         <li><span class="kp1__no">3</span><b>透析は eGFR の値だけで決めず、症状・日常生活・栄養を見て始める</b><span>HD 導入 GL2013 は、GFR 15 未満で透析の必要性が生じるとし（1D）、腎不全症候・日常生活の活動性・栄養状態を総合して、透析以外で避けられないときに導入を決める（1D）。症状がなくても GFR 2 までには導入することが望ましい（2C）。IDEAL では、早く始める予定の群と遅く始める予定の群で、死亡は変わらなかった。腹膜透析は GFR 6.0 未満で導入を考慮する（PD GL2019）。</span></li>
@@ -554,7 +605,7 @@
           <li><b>将来シャントを作る腕に、点滴・採血・PICC を入れる</b>：VA GL2011 は、前腕の静脈を守る原則を医療者に徹底し、患者にも説明するよう求める。KDOQI 2019 は G3〜G5 で PICC と不要な静脈穿刺を避けるとする（Expert Opinion）。カテーテルで透析を始めた人のうち、導入前に PICC を入れた人は、使える内シャントか人工血管に移れた人が少なかった（HR 0.85、観察研究）。入院のときは、前腕の静脈を採血と点滴に使わないよう指示を出しておく。</li>
           <li><b>高齢で併存症の多い人に、透析を当然の道として示す</b>：ナーシングホームの入所者では、透析を始めて12か月で 58% が亡くなり、導入前の機能を保てたのは 13% だった（観察研究）。CKM と透析を比べた研究はすべて観察研究である。Voorend 2022 のメタ解析では、80歳以上や併存症の多い人で透析の生存の利点が小さくなるようだった。80歳以上でも透析の死亡が低めの研究は多いが、その多くは有意差がない。CKM は何もしない選択ではなく、症状の治療と合併症の管理を続ける治療である（緩和ケアガイダンス2025）。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -581,6 +632,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -596,8 +649,8 @@
         <h3>eGFR ごとの準備の目安</h3>
         <figure class="tl" id="tlStage"><figcaption><b>説明は eGFR 30 で始め、透析の導入は症状を見て決める</b><span>帯と縦の線は、資料ごとの目安の eGFR を並べた模式図。どれも eGFR だけで決めず、進む速さ・症状・本人の希望と合わせて使う。日本の資料に腎不全リスク式（KFRE）の記載はない。</span></figcaption><p class="tl__leg"><span><i class="tl__sw tl__s--jp"></i>日本の目安</span><span><i class="tl__sw tl__s--us"></i>米国・欧州の目安</span><span><i class="tl__sw tl__s--trial"></i>試験の群（指針の目安ではない）</span></p><p class="tl__grp">紹介と説明</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>紹介基準2024・選択ガイド2020</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 45（45 紹介）、eGFR 30（30 説明）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:25.00%"><span>45 紹介</span></i><i class="tl__mk tl__mk--jp" style="left:50.00%"><span>30 説明</span></i></div><p class="tl__nt">G3b（45 未満）で腎臓内科へ紹介し、30 未満で血液透析・腹膜透析・腎移植の説明を始める（推奨）。HD 導入 GL2013 は GFR 15〜30 で説明（1D）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 2024</b></p><div class="tl__trk" role="img" aria-label="KDIGO 2024：eGFR 30（30 多職種）、eGFR 20（20 計画）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:50.00%"><span>30 多職種</span></i><i class="tl__mk tl__mk--us" style="left:66.67%"><span>20 計画</span></i></div><p class="tl__nt">図15 の eGFR の目安。リスク式では5年 3〜5% で紹介、2年 10% 超で多職種の診療、40% 超で療法の教育と準備（PP）</p></div><p class="tl__grp">腎移植</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>GL2023・献腎の登録基準</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 30（30 紹介を考慮）、eGFR 15（15 紹介は必須）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:50.00%"><span>30 紹介を考慮</span></i><i class="tl__mk tl__mk--jp" style="left:75.00%"><span>15 紹介は必須</span></i></div><p class="tl__nt">30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で必須。成人で eGFR 15 未満かつ1年前後で必要と予測される人は献腎の先行登録の目安。移植を希望する人に先行的腎移植を提案（2C）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 2020</b><small>移植候補者</small></p><div class="tl__trk" role="img" aria-label="KDIGO 2020：eGFR 30（30 説明）、eGFR 10（10 移植）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:50.00%"><span>30 説明</span></i><i class="tl__mk tl__mk--us" style="left:83.33%"><span>10 移植</span></i></div><p class="tl__nt">GFR 30 未満で説明し検討（1D）。成人の先行的腎移植は eGFR 10 未満か、症状があればそれより早く（1D）</p></div><p class="tl__grp">血液透析のアクセス</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>VA GL2011・HD 導入 GL2013</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 15（15 以下で判断）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:75.00%"><span>15 以下で判断</span></i></div><p class="tl__nt">eGFR 15 以下と症状から作る時期を判断（O）。糖尿病ではもっと早く（O）。導入の少なくとも1か月以上前に作る（2C）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDOQI 2019</b></p><div class="tl__trk" role="img" aria-label="KDOQI 2019：eGFR 20〜15（米国・欧州の目安）、eGFR 17.5（15〜20 紹介）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--us" style="left:66.67%;width:8.33%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:70.83%"><span>15〜20 紹介</span></i></div><p class="tl__nt">eGFR 15〜20 で紹介して作る。年 10 を超えて下がる人はもっと早く（Expert Opinion）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ESVS 2018</b></p><div class="tl__trk" role="img" aria-label="ESVS 2018：eGFR 30（30 紹介）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:50.00%"><span>30 紹介</span></i></div><p class="tl__nt">G4（GFR 30 未満）で紹介（I・C）し、導入の3〜6か月前に作る（I・B）。NICE は約6か月前</p></div><p class="tl__grp">透析の導入</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>HD 導入 GL2013</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 15〜0（日本の目安）、eGFR 15（15）、eGFR 8（8）、eGFR 2（2）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--jp" style="left:75.00%;width:25.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:75.00%"><span>15</span></i><i class="tl__mk tl__mk--jp" style="left:86.67%"><span>8</span></i><i class="tl__mk tl__mk--jp" style="left:96.67%"><span>2</span></i></div><p class="tl__nt">GFR 15 未満で必要性が生じ（1D）、症状・ADL・栄養から決める（1D）。8 未満まで待てた人は予後が良く、症状がなくても 2 までに導入（2C）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>緩和ケアガイダンス2025</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 10（10 目安）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:83.33%"><span>10 目安</span></i></div><p class="tl__nt">eGFR 10 未満を目安としつつ、数値だけで判断しない</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>PD GL2019</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 6（6.0）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--jp" style="left:90.00%"><span>6.0</span></i></div><p class="tl__nt">腹膜透析は GFR 6.0 未満で導入を考慮</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 2024</b></p><div class="tl__trk" role="img" aria-label="KDIGO 2024：eGFR 10〜5（米国・欧州の目安）、eGFR 7.5（5〜10）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--us" style="left:83.33%;width:8.33%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:87.50%"><span>5〜10</span></i></div><p class="tl__nt">症状・QOL・希望・検査で総合判断し、多くは GFR 5〜10 になる（PP）</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>NICE NG107</b></p><div class="tl__trk" role="img" aria-label="NICE NG107：eGFR 7〜5（米国・欧州の目安）、eGFR 6（5〜7）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--us" style="left:88.33%;width:3.33%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:90.00%"><span>5〜7</span></i></div><p class="tl__nt">症状がなければ eGFR 5〜7 前後で開始を考慮</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>KDIGO 論争会議</b><small>2019</small></p><div class="tl__trk" role="img" aria-label="KDIGO 論争会議：eGFR 6（6）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__mk tl__mk--us" style="left:90.00%"><span>6</span></i></div><p class="tl__nt">ほかに導入の適応がなければ、高齢者では eGFR 6 未満まで導入を待つ判断もありうる</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>IDEAL 2010</b><small>RCT</small></p><div class="tl__trk" role="img" aria-label="IDEAL 2010：eGFR 14〜10（試験の群（指針の目安ではない））、eGFR 7〜5（試験の群（指針の目安ではない））、eGFR 12（早く）、eGFR 6（遅く）"><i class="tl__tk" style="left:25.00%"></i><i class="tl__tk" style="left:50.00%"></i><i class="tl__tk" style="left:66.67%"></i><i class="tl__tk" style="left:75.00%"></i><i class="tl__tk" style="left:83.33%"></i><i class="tl__tk" style="left:91.67%"></i><i class="tl__s tl__s--trial" style="left:76.67%;width:6.67%" title="試験の群（指針の目安ではない）"><span></span></i><i class="tl__s tl__s--trial" style="left:88.33%;width:3.33%" title="試験の群（指針の目安ではない）"><span></span></i><i class="tl__mk tl__mk--trial" style="left:80.00%"><span>早く</span></i><i class="tl__mk tl__mk--trial" style="left:90.00%"><span>遅く</span></i></div><p class="tl__nt">推算 GFR（Cockcroft-Gault）10〜14 で始める予定の群と 5〜7 で始める予定の群。死亡は変わらず（HR 1.04）、遅い群の4分の3は症状で早く始めた</p></div><div class="tl__lane tl__lane--axis"><p class="tl__lbl"></p><div class="tl__axis"><span style="left:0.00%">60</span><span style="left:25.00%">45</span><span style="left:50.00%">30</span><span style="left:66.67%">20</span><span style="left:75.00%">15</span><span style="left:83.33%">10</span><span style="left:91.67%">5</span><span style="left:100.00%">0</span></div><p class="tl__nt">eGFR（mL/分/1.73 m²）。右へ行くほど腎機能が低い</p></div></figure>
       </div>
-      <div class="box">
-        <h3>4つの選択肢を比べる（日本の資料）</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">4つの選択肢を比べる（日本の資料）</span><span class="fd__sum fdx">代わりになる腎機能は血液透析 10%・腹膜透析 5%・腎移植 50% 程度で、通院は週3回・月1〜2回・早期は月2回。生命予後は移植が優れ、2つの透析は変わらない。CKM は透析による延命は期待できない。献腎の待機は成人で約15年。腹膜の寿命は選択ガイド2020 で5〜8年、CKD 診療ガイド2024 で10年くらい</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>血液透析</th><th>腹膜透析</th><th>腎移植</th><th>保存的腎臓療法（CKM）</th></tr></thead>
           <tbody>
@@ -607,29 +660,23 @@
             <tr><td>準備</td><td>AVF を導入の1か月以上前に作る</td><td>カテーテルを入れる（eGFR 10 未満が目安）</td><td>生体ドナー、または献腎の登録（先行的な登録は、成人で eGFR 15 未満かつ1年前後で必要と予測される人）</td><td>予後と症状の見通しを話し合い、緩和ケアにつなぐ</td></tr>
             <tr><td>注意</td><td>前腕の静脈を守る</td><td>腹膜の寿命がある（<b>選択ガイド2020</b>：5〜8年<br><b>CKD 診療ガイド2024</b>：10年くらい）</td><td>免疫抑制薬をのみ続ける。献腎の待機は成人で約15年</td><td>日本の患者向け冊子2025 は呼吸が苦しいときの一時的な透析を含めるが、緩和ケアガイダンス2025 は含めない</td></tr>
           </tbody></table></div>
-        <p class="lede">出典は選択ガイド2020 の表1-7、CKD 診療ガイド2024 の表14-1、緩和ケアガイダンス2025 の表3 と誌12。日本では腹膜透析の 21.1% が週1回ほどの血液透析を組み合わせている（JSDT 2024年末）。</p>
-      </div>
-      <div class="box">
-        <h3>バスキュラーアクセスの種類</h3>
+        <p class="lede">出典は選択ガイド2020 の表1-7、CKD 診療ガイド2024 の表14-1、緩和ケアガイダンス2025 の表3 と誌12。日本では腹膜透析の 21.1% が週1回ほどの血液透析を組み合わせている（JSDT 2024年末）。</p></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">バスキュラーアクセスの種類</span><span class="fd__sum fdx">日本の VA GL2011 は自己血管の内シャント（AVF）をできる限り第一選択とし、初回穿刺の最低でも2〜4週前に作る。人工血管は心機能が保たれ AVF を作れない人に、カフ型カテーテルは AVF・AVG を作れない人や高度の心不全などに。ESVS 2018 も AVF を第一の選択肢とする</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>種類</th><th>日本（VA GL2011）</th><th>米国・欧州</th><th>穿刺できるまで</th></tr></thead>
           <tbody>
             <tr><td>自己血管の内シャント（AVF）</td><td>できる限り第一選択（1-B）。手首かタバチェールで作る（1-B）</td><td><b>ESVS 2018</b>：第一の選択肢（I・A）<br><b>KDOQI 2019</b>：時間と状態が成熟に向けば AVG より AVF（Conditional, Low）</td><td><b>日本</b>：初回穿刺の最低でも2〜4週前に作る（O）<br><b>ESVS</b>：作製の4〜6週後に穿刺を考慮（IIa・B）</td></tr>
             <tr><td>人工血管（AVG）</td><td>心機能が保たれ、AVF を作れない人に（1-B）</td><td><b>KDOQI 2019</b>：AVF か AVG かは血管・併存症・希望で個別に判断（Expert Opinion）</td><td><b>日本</b>：作製後3〜4週を経て穿刺（O）<br><b>ESVS</b>：標準の AVG は2〜4週後（IIa・B）</td></tr>
             <tr><td>カフ型カテーテル</td><td>AVF・AVG を作れない、高度の心不全、四肢の拘縮・認知症などに（2-C）。概ね3か月以上使うとき（O）</td><td><b>ESVS 2018</b>：AVF・AVG が作れないか、余命が限られる人で考慮（IIa・B）<br><b>KDOQI 2019</b>：余命が限られる人などで長く使ってよい（Expert Opinion）</td><td>入れてすぐ使える</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>導入を考える症状</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">導入を考える症状</span><span class="fd__sum fdx">日本の HD 導入 GL2013 の腎不全症候は、体液貯留・体液異常（高度の低 Na・高 K・代謝性アシドーシスなど）・消化器・循環器・神経・血液・視力の症状で、日常生活の活動度と栄養状態の低下も合わせて判断する。KDIGO 2024 は症状・QOL・希望・GFR・検査をまとめて判断する</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>日本（HD 導入 GL2013 の腎不全症候）</th><th>米国（KDIGO 2024 の表41）</th></tr></thead>
           <tbody>
             <tr><td>体液貯留（浮腫・胸水・腹水・心外膜液・肺水腫）<br>体液異常（高度の低 Na・高 K・低 Ca・高 P・代謝性アシドーシス）<br>消化器症状（食欲不振・悪心・嘔吐・下痢）<br>循環器症状（心不全・不整脈）<br>神経症状（意識障害・不随意運動・睡眠障害・かゆみ・しびれ）<br>血液異常（高度の腎性貧血・出血傾向）<br>視力障害（視力低下・網膜出血・網膜剝離）</td><td>尿毒症の神経症状、心膜炎、食思不振、治療で治らない酸塩基・電解質の異常、難治のかゆみ、漿膜炎<br>体液量と血圧を管理できない<br>食事の介入で改善しない栄養状態の悪化<br>認知障害</td></tr>
             <tr><td>日常生活の活動度の低下（家事・食事・入浴・通院の支障）と栄養状態の低下も合わせて判断する</td><td>症状・QOL・希望・GFR・検査をまとめて判断する（PP 5.4.1）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>生体腎ドナーの条件</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">生体腎ドナーの条件</span><span class="fd__sum fdx">日本は親族が基本。基本の基準は 20〜70歳、実測 GFR 80 以上、蛋白尿 150 mg/日未満かアルブミン尿 30 mg/gCr 未満、血圧 140/90 未満、BMI 30 以下、糖尿病なしで、80歳以下などのマージナル基準もある。KDIGO 2017 は GFR 90 以上を許容し、60 未満は提供しない</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本（生体腎移植のドナーガイドライン・倫理指針 2026）</th><th>米国（KDIGO 2017。多くは等級なし）</th></tr></thead>
           <tbody>
@@ -639,10 +686,8 @@
             <tr><td>尿</td><td>蛋白尿 150 mg/日未満、またはアルブミン尿 30 mg/gCr 未満</td><td>アルブミン 30 mg/日未満は許容、30〜100 は個別に判断、100 超は提供しない</td></tr>
             <tr><td>血圧</td><td>140/90 未満。降圧薬を使うなら 130/80 以下、アルブミン尿 30 未満、高血圧による臓器障害なし（マージナル）</td><td>降圧薬1〜2剤で 140/90 未満に保て、臓器障害がなければ許容しうる</td></tr>
             <tr><td>体格・糖尿病</td><td>BMI 30 以下（マージナル 32 以下）。糖尿病なし（経口薬で HbA1c 6.5% 以下ならマージナル）</td><td>BMI 30 超と2型糖尿病は個別に判断。1型糖尿病は提供しない</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>主な試験と統計</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">主な試験と統計</span><span class="fd__sum fdx">IDEAL は早く始める予定の群でも死亡が変わらず（HR 1.04）、遅い群の 75.9% は症状で予定より早く始めた。観察研究では献腎移植で待機中の透析より長期の死亡率が 48〜82% 低く、先行的腎移植は透析を経た移植より死亡 HR 0.78。65歳以上の CKM の死亡は透析の 1.28倍（確実性は非常に低い）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>研究</th><th>何を見たか</th><th>結果</th></tr></thead>
           <tbody>
@@ -658,20 +703,16 @@
             <tr><td>Kobayashi 2025（日本の請求データ）</td><td>75歳以上で eGFR 8 未満の 428人。シャント手術などがない人を CKM とした</td><td>入院は CKM で少なく（IRR 0.40）、死亡に差はなかった（HR 0.84、0.45〜1.56）</td></tr>
             <tr><td>日本の透析導入（JSDT 2024年末）</td><td>2024年の導入 36,404人</td><td>平均 71.69歳。血液透析 93.3%、腹膜透析 6.7%</td></tr>
             <tr><td>日本の腎移植（2024年）</td><td>1,901例（生体 1,668）</td><td>詳しく登録された生体腎移植 1,417例の 31.0% が、透析を経ない先行的腎移植だった</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>B 型肝炎ワクチン</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">B 型肝炎ワクチン</span><span class="fd__sum fdx">日本の GL2023 は CKD に強く推奨（1D）。感染予防 GL は導入前に HBs 抗原・抗体を測り、抗体が陰性なら3回打ち、反応が不十分なら3回追加。電子添文に腎不全・透析患者の別の量はない。米国の ACIP は成人の血液透析患者に 40 µg を3〜4回、毎年抗体を測り 10 mIU/mL 未満で1回追加</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国（ACIP）</th></tr></thead>
           <tbody>
             <tr><td>推奨</td><td><b>GL2023</b>：CKD に強く推奨（1D）。解説は、高度の腎機能低下では高用量4回以上を推奨するとしつつ、国内の定期接種は3回と規定されていることに留意するとする<br><b>感染予防 GL</b>：導入前に HBs 抗原・抗体を測る（Level 1 A）。透析に移りそうな CKD 患者は前もって打つ（解説）</td><td>透析患者と透析前の人は、接種を勧めるリスク因子に入る（19〜59歳は全員が対象）</td></tr>
             <tr><td>量と回数</td><td><b>電子添文</b>：0.5 mL を4週間隔で2回、初回の20〜24週後に1回。腎不全・透析患者のための別の量はない<br><b>感染予防 GL</b>：抗体陰性なら3回（Level 1 A）</td><td><b>成人の血液透析患者</b>：Engerix-B 40 µg を 0・1・2・6か月の4回、または Recombivax HB 透析用 40 µg を 0・1・6か月の3回<br><b>透析前の人</b>：別の量の定めはない<br><b>Heplisav-B（2回）</b>：血液透析患者での安全性と有効性が確立していない</td></tr>
             <tr><td>反応の確かめ方</td><td><b>感染予防 GL</b>：反応が不十分なら3回追加（Level 1 A）。10 mIU/mL 未満に下がったら1回追加を提案（Level 2 C）</td><td>最後の接種の1〜2か月後に抗 HBs 10 mIU/mL 以上を確かめ、なければもう1シリーズ。血液透析患者は毎年抗体を測り、10 未満で1回追加</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>診療報酬（令和8年度）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-7"><summary><span class="fd__ttl">診療報酬（令和8年度）</span><span class="fd__sum fdx">腎代替療法指導管理料は 500点。届け出た施設で、3か月前までの直近2回の eGFR がどちらも 30 未満（または RPGN など）の外来患者に、血液透析・腹膜透析・腎移植のどれも情報を伝え、1回 30分以上、1人2回まで。導入期加算は 200〜810点。「腎代替療法選択外来」は保険の用語ではない</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>名前</th><th>点数</th><th>主な条件</th></tr></thead>
           <tbody>
@@ -679,12 +720,11 @@
             <tr><td>人工腎臓の導入期加算（J038）</td><td>1：200点、2：410点、3：810点</td><td>導入から1か月。2・3 は腹膜透析の指導の回数と、腎移植の手続きをした人の数が施設の要件</td></tr>
             <tr><td>腎代替療法実績加算（B001「15」）</td><td>100点</td><td>外来の慢性維持透析患者の管理料に加算。施設基準は導入期加算2・3 と同じ</td></tr>
           </tbody></table></div>
-        <p class="lede">「腎代替療法選択外来」は施設の呼び名で、保険の用語ではない。保険の名前は腎代替療法指導管理料である。</p>
-      </div>
+        <p class="lede">「腎代替療法選択外来」は施設の呼び名で、保険の用語ではない。保険の名前は腎代替療法指導管理料である。</p></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">腎不全リスク式、早く始めても長生きにつながらないこと、腎移植と先行的腎移植、血液透析と腹膜透析、CKM と透析の生存の差、アクセスの選び方、共同意思決定、B 型肝炎ワクチンの8つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>腎臓の働きが落ちていく速さは人によって違い、透析が要る日を前もって正確に当てることはできない。準備には数か月から1年かかるので、選択肢の話し合いは症状のないうちに始める。準備が済んでいれば、導入そのものは症状が出るまで待てる。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>準備は eGFR 30 未満で始め、透析の導入は症状を見て決める</b><span>共通の入口（3つの腎代替療法の説明と、腎代替療法を選ぶかの話し合い）のあと、左は日本の GL2023 と HD 導入 GL2013、右は KDIGO 2024 を中心に KDOQI 2019・ESVS 2018・NICE の考え方を図にしたもの。どちらも原図はなく、推奨の文から作った。eGFR ごとの時期は早見表の帯の図にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">eGFR 30 未満の CKD</span><span class="fc__sub">腎代替療法の3つを選別せずに説明する</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>腎代替療法を選ぶ？</span><small>繰り返し話し合って決める</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--info"><span class="fc__t">保存的腎臓療法（CKM）</span><span class="fc__sub">症状の治療と合併症の管理を続ける</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">選んだ療法の準備を始める</span><span class="fc__sub">移植の紹介・アクセス・ワクチン</span></div><div class="fc__fork"><span>準備と導入<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（GL2023・HD 導入 GL2013）</p><div class="fc__box"><span class="fc__t">移植施設への紹介を考慮</span><span class="fc__sub">遅くとも eGFR 15 未満で紹介は必須</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">AVF は導入の1か月以上前に作る</span> <span class="fc__cls">2C</span><span class="fc__sub">前腕の静脈を採血・点滴に使わない</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>透析以外で避けられない？</span><small>GFR 15 未満で症状・ADL・栄養を見る</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">透析を導入する</span> <span class="fc__cls">1D</span><span class="fc__sub">症状・ADL・栄養から決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">保存的治療で経過を見る</span><span class="fc__sub">遅くとも GFR 2 までに導入（2C）</span></div></div></div></div></div><p class="fc__foot">GL2023 は eGFR 30 未満で移植施設への紹介を考慮し、遅くとも 15 未満で紹介は必須とする。HD 導入 GL2013 は、AVF・AVG を導入の少なくとも1か月以上前に作り（2C）、GFR 15 未満で透析の必要性が生じたら（1D）、腎不全症候・日常生活の活動性・栄養状態を総合して、透析以外で避けられないときに導入を決める（1D）。GFR 8 未満まで保存的に見られた人は導入後の予後が良く、症状がなくても GFR 2 までには導入することが望ましい（2C）。症状が出たら、上の問いに戻って判断し直す。腹膜透析は GFR 6.0 未満で導入を考慮する（PD GL2019）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（KDIGO 2024 ほか）</p><div class="fc__box"><span class="fc__t">先行的移植とアクセスの計画を考慮</span> <span class="fc__cls">PP</span><span class="fc__sub">GFR 15〜20 未満か2年リスク 40% 超</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">KDOQI：アクセスの紹介は eGFR 15〜20</span><span class="fc__sub">ESVS は導入の3〜6か月前に作る</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>症状・QOL・検査から必要？</span><small>総合判断で、多くは GFR 5〜10</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">透析を始める</span> <span class="fc__cls">PP</span><span class="fc__sub">症状・希望と合わせて決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">待って経過を見る</span><span class="fc__sub">症状が出たら上の問いに戻る</span></div></div></div></div></div><p class="fc__foot">KDIGO 2024 は、GFR 15〜20 未満か2年の腎代替療法のリスクが 40% を超えたら、先行的腎移植と透析アクセスの計画を考慮し（PP）、透析は症状・徴候・QOL・希望・GFR・検査をまとめて判断して始める（PP）。多くは GFR 5〜10 の範囲になる（PP）。アクセスは、KDOQI 2019 が eGFR 15〜20 で紹介して作るとし（Expert Opinion）、ESVS 2018 は導入の3〜6か月前に作る（I・B）。NICE は症状がなければ eGFR 5〜7 前後で開始を考慮する。待つあいだに症状が出たら、上の問いに戻る。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -698,11 +738,11 @@
           <li><b>共同意思決定は、何度も話し合うことで成り立つ</b>：提言2020 は SDM を、患者と医療チームが最良の医療とケアを決めるために繰り返し話し合うプロセスと定義する。説明は医師・看護師・管理栄養士などの多職種で行うことが望ましい（CKD 診療ガイド2024）。腎代替療法指導管理料は、腎臓内科の経験のある医師と専任の看護師が、3つの療法のどれについても情報を伝えたときに算定できる。米国の RPA 2010 は、75歳以上・併存症が多い・機能障害が強い・低栄養が重いのうち2つ以上がある人には、透析で生存や機能が内科的管理より良くならないことがあると伝えるとする（推奨2）。</li>
           <li><b>B 型肝炎ワクチンは、腎機能が残っているうちに打つ</b>：腎機能が落ちるほど抗体はできにくく、腎不全の 68人の研究では、血清 Cr 4 mg/dL 以下の人の 86%、4 を超える人の 37% に防御抗体ができた。感染予防 GL（六訂版）は、導入前に HBs 抗原・抗体を測り、陰性なら3回打つとする（どちらも Level 1 A）。電子添文に腎不全のための別の量はなく、GL2023 の解説は高用量を勧めつつ国内の定期接種が3回であることに留意するとする（早見表）。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">説明を始める時期とリスク式・移植の紹介・アクセスを作る時期と静脈の温存・透析を始める時期・腹膜透析の位置づけ・CKM と共同意思決定の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -713,11 +753,11 @@
             <tr><td>透析を始める</td><td><b>HD 導入 GL2013</b>：GFR 15 未満で必要性が生じ（1D）、症状・ADL・栄養から透析以外に避けられないときに導入（1D）。症状がなくても GFR 2 までに（2C）<br><b>PD GL2019</b>：GFR 6.0 未満で導入を考慮</td><td><b>KDIGO 2024</b>：症状・徴候・QOL・希望・GFR・検査で総合判断（PP）。多くは GFR 5〜10（PP）<br><b>NICE</b>：症状がなければ eGFR 5〜7 前後で考慮</td></tr>
             <tr><td>腹膜透析の位置づけ</td><td><b>PD GL2019</b>：PD ファースト（尿量のある人で優先して考える）を定義。週1回ほどの血液透析との併用療法は保険で認められている</td><td><b>NICE</b>：在宅か施設かを含めて選べるように。腹膜透析を第一に考慮するのは2歳以下の小児だけ</td></tr>
             <tr><td>CKM と SDM</td><td><b>提言2020</b>：腎代替療法を選ばないと申し出たら CKM の情報を伝える。SDM は繰り返し話し合うプロセス<br><b>CKD 診療ガイド2024</b>：無治療も含めた利点とリスクを説明する。CKM は第4の療法</td><td><b>KDIGO 2024</b>：腎代替療法と CKM の両方を伝え、CKM を選ぶ人を支える（PP）<br><b>NICE</b>：腎代替療法か保存的管理かの選択を示す<br><b>RPA 2010</b>：予後が不確かな人や合意できない人では、期間を決めた透析の試行を考慮（推奨7）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（72歳・2型糖尿病の CKD・eGFR が1年で 22 から 14・HBs 抗原と抗体が陰性・68歳の妻が提供を申し出ている）：いま何をするか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>72歳の男性。2型糖尿病による CKD で、eGFR は1年前の 22 から 14 mL/分/1.73 m² に下がった。下腿の浮腫は利尿薬で体重を保てており、食欲は保たれている。K 5.2 mEq/L、HCO₃⁻ 21 mEq/L、HBs 抗原・抗体はどちらも陰性。右利きで、左前腕には入院中の点滴の跡がある。腎代替療法の話はまだ聞いておらず、68歳の妻が腎臓の提供を申し出ている。妻は降圧薬1剤で血圧 136/84 mmHg、アルブミン尿 12 mg/gCr、HbA1c 5.7%。いま何をするか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -733,11 +773,10 @@
             <tr><td>透析の導入</td><td>症状・ADL・栄養から、透析以外で避けられなくなったとき（1D）。症状がなくても GFR 2 までに（2C）</td><td>症状・QOL・検査で総合判断し、多くは GFR 5〜10（PP）</td></tr>
             <tr><td>ワクチン</td><td>0.5 mL を3回。反応が不十分なら3回追加</td><td>透析前は成人の通常の量。40 µg は血液透析が始まってから。最後の接種の1〜2か月後に抗体を確かめる</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・試験・統計など47件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本腎臓学会・日本透析医学会・日本腹膜透析医学会・日本臨床腎移植学会・日本小児腎臓病学会. 腎代替療法選択ガイド 2020. ライフサイエンス出版, 2020.</li>
         <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン2023. 東京医学社, 2023（6-10・14章・15-2〜15-4）.</li>
@@ -787,7 +826,7 @@
         <li>Yamanouchi M, et al. Value of adding the renal pathological score to the kidney failure risk equation in advanced diabetic nephropathy. PLoS One 2018;13:e0190930.</li>
         <li>Voorend CGN, et al. Survival of patients who opt for dialysis versus conservative care: a systematic review and meta-analysis. Nephrol Dial Transplant 2022;37:1529–1544.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -810,6 +849,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

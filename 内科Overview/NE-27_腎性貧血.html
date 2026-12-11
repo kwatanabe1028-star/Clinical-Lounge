@@ -516,6 +516,55 @@
       .hbx__lane--axis .hbx__lbl { display: none; }
     }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="腎性貧血">
 <div id="lg-header"></div>
@@ -532,17 +581,19 @@
         3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
         <small>内科カリキュラム NE-27 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease; Erythrocyte Disorders ・ 疾患群：腎臓1</small>
       </p>
-      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-31_リンの異常.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">リンの異常 →</a><a class="lg-rel__a" href="NE-32_CKD-MBD.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD-MBD →</a><a class="lg-rel__a" href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の糖尿病・脂質・尿酸の薬 →</a></p>
+      <details class="fd fd--rel"><summary><span class="fdx">関連ページ（4本）</span></summary><p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-31_リンの異常.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">リンの異常 →</a><a class="lg-rel__a" href="NE-32_CKD-MBD.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD-MBD →</a><a class="lg-rel__a" href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の糖尿病・脂質・尿酸の薬 →</a></p></details>
       <hr class="lg-pagehead__rule" />
     </div>
     <section class="kp1" id="brief" aria-labelledby="brief-ttl">
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">CKD の貧血は、まず出血と鉄欠乏を探して直す。そのうえで Hb を上げすぎない範囲で ESA などを使う。</h2>
-        <p class="kp1__lede">腎性貧血の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">先に除く</span><span class="fdx">CKD の貧血は、まず出血と鉄欠乏を探して直す。腎性貧血は一般に正球性で、小球性なら鉄欠乏、網赤血球が増えていれば出血や溶血を考える（ガイド2024 図9-1）。</span></li><li><span class="tag fdx">鉄</span><span class="fdx">日本は TSAT 20% 未満かフェリチン 100 ng/mL 未満を補う目安にし、フェリチン 300 以上を上限の目安にする（ガイド2024）。保存期はまず飲み薬で補い、飲めないか効かないときに静注に替える。</span></li><li><span class="tag fdx">Hb</span><span class="fdx">日本では Hb 10 を下回らないように治療の開始を考え（ガイド2024）、保存期の ESA で 13 以上を目指さない（GL2023、2B）。開始時期と量は腎臓専門医に相談して決めるのが望ましい（ガイド2024）。</span></li><li><span class="tag fdx">HIF-PH</span><span class="fdx">5剤とも電子添文の警告は重篤な血栓塞栓症で、始める前に血栓のリスクを評価する。日本腎臓学会は、始める前に悪性腫瘍と網膜の病変を調べ、ESA と併用しないとする。</span></li><li><span class="tag fdx">効かないとき</span><span class="fdx">高用量の ESA は予後の悪さと関連するので、むやみに増量しない（JSDT 2015）。</span></li><li><span class="tag fdx">輸血</span><span class="fdx">日本の赤血球製剤の使用 GL と JSDT 2015 は、移植の候補者では輸血をできるだけ避けることを推奨する（どちらも 1C）。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">除く病気・鉄を先に補う・Hb を上げすぎないの3つと、落とし穴3つ（小球性や網赤血球の増加・HIF-PH 阻害薬の選び方・移植の候補者への輸血）</span></summary><div class="fd__body"><p class="kp1__lede">腎性貧血の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>腎性貧血と決める前に、出血と鉄欠乏を探す</b><span>G3a 以降で貧血があれば、血算・網赤血球・フェリチン・TSAT を測る。腎性貧血は一般に正球性なので、白血球や血小板の異常、小球性か大球性、網赤血球の増加があればほかの原因を先に疑う（ガイド2024）。G3b まで（eGFR 30 以上）の貧血では、まず消化管出血などを探す。除く病気と検査は早見表にある。</span></li>
         <li><span class="kp1__no">2</span><b>鉄が足りなければ、ESA より先に補う</b><span>日本は TSAT 20% 未満かフェリチン 100 ng/mL 未満を補う目安にし、フェリチン 300 以上を上限の目安にする（ガイド2024）。保存期はまず飲み薬で補い、飲めないか効かないときに静注に替える。KDIGO 2026 は保存期の基準を広げ、TSAT が 40% 未満でもフェリチンが 100 未満なら補う（2D）。</span></li>
         <li><span class="kp1__no">3</span><b>ESA か HIF-PH 阻害薬は腎臓内科と決め、Hb を上げすぎない</b><span>日本では Hb 10 を下回らないように治療の開始を考え（ガイド2024）、保存期の ESA で 13 以上を目指さない（GL2023、2B）。開始時期と量は腎臓専門医に相談して決めるのが望ましい（ガイド2024）。KDIGO 2026 は ESA を第一選択とし（2D）、11.5 未満を目標にする（1D）。</span></li>
@@ -555,7 +606,7 @@
           <li><b>HIF-PH 阻害薬を「飲み薬で手軽」という理由だけで選ばない</b>：5剤とも電子添文の警告は重篤な血栓塞栓症で、始める前に血栓のリスクを評価する。日本腎臓学会は、始める前に悪性腫瘍と網膜の病変を調べ、ESA と併用しないとする。ロキサデュスタット（エベレンゾ）には中枢性甲状腺機能低下症、ダプロデュスタット（ダーブロック）には心不全の注意が、recommendation（2020）のあとで電子添文に加わった。</li>
           <li><b>腎移植の候補者に、安易に輸血しない</b>：輸血で HLA 抗体ができると、移植が遠のく。日本の赤血球製剤の使用 GL と JSDT 2015 は、移植の候補者では輸血をできるだけ避けることを推奨する（どちらも 1C）。白血球除去製剤でも感作は防げない（KDIGO 2026）。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -584,6 +635,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -596,7 +649,11 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
       <p class="lede">すぐ引くための表と図を集めた。推奨の強さと資料ごとの考え方の違いは、下の「日本と米国」の表にある。</p>
       <div class="box">
-        <h3>救急外来と一般内科外来での動き方</h3>
+        <h3>治療を始める Hb と目標</h3>
+        <figure class="hbx" id="hbBand"><figcaption><b>治療を始める Hb と目標は、資料で 1〜2 g/dL ずれる</b><span>模式図。資料の数字を Hb の軸に並べたもので、推奨の強さは表さない。日本の血液透析では約9割が仰臥位で、約8割が週初めの透析で採血するので、他国より Hb が低く出る（DOPPS、1999〜2006年）。KDIGO の開始の帯は、閾値がこの幅のどこかにあり、それ以下で始めるという意味。</span></figcaption><p class="hbx__leg"><span><i class="hbx__sw hbx__s--start"></i>治療を始める目安</span><span><i class="hbx__sw hbx__s--keep"></i>保つ範囲</span><span><i class="hbx__sw hbx__s--avoid"></i>目指さない・減量や休薬を考える</span><span><i class="hbx__sw hbx__sw--mk"></i>電子添文の開始の目安</span></p><p class="hbx__grp">日本</p><div class="hbx__lane"><p class="hbx__lbl"><b>JSN の GL2023・CKD 診療ガイド2024</b><small>保存期・ESA</small></p><div class="hbx__trk" role="img" aria-label="JSN の GL2023・CKD 診療ガイド2024：Hb それ未満〜10：治療を始める目安、Hb 10〜13：保つ範囲、Hb 13〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--keep" style="left:42.86%;width:42.86%" title="保つ範囲"><span>10〜13 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:85.71%;width:14.29%" title="目指さない・減量や休薬を考える"><span>13 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">ガイド2024：10 未満にならないように治療の開始を考慮する。GL2023：下限は 10 を目安（なし D）、13 以上を目指さない（2B）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>JSDT 2015</b><small>保存期・腹膜透析</small></p><div class="hbx__trk" role="img" aria-label="JSDT 2015：Hb それ未満〜11：治療を始める目安、Hb 11〜13：保つ範囲、Hb 13〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:57.14%" title="治療を始める目安"><span>11 未満</span></i><i class="hbx__s hbx__s--keep" style="left:57.14%;width:28.57%" title="保つ範囲"><span>11〜13 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:85.71%;width:14.29%" title="目指さない・減量や休薬を考える"></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">複数回 11 未満で始めることを提案（保存期 2C、腹膜透析 2D）。重い心血管病などでは 12 を超えたら減量・休薬を考慮（not graded）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>JSDT 2015</b><small>血液透析・週初めの採血</small></p><div class="hbx__trk" role="img" aria-label="JSDT 2015：Hb それ未満〜10：治療を始める目安、Hb 10〜12：保つ範囲、Hb 12〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--keep" style="left:42.86%;width:28.57%" title="保つ範囲"><span>10〜12 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:71.43%;width:28.57%" title="目指さない・減量や休薬を考える"><span>12 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">複数回 10 未満で始めることを推奨（1C）。12 を超えたら減量・休薬を考慮</p></div><div class="hbx__lane hbx__lane--mk"><p class="hbx__lbl"><b>電子添文</b><small>ネスプ・ミルセラ・HIF-PH 阻害薬5剤</small></p><div class="hbx__trk" role="img" aria-label="電子添文：Hb 10：血液透析、Hb 11：保存期"><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i><i class="hbx__mk hbx__mk--l" style="left:42.86%"><span>血液透析</span></i><i class="hbx__mk" style="left:57.14%"><span>保存期</span></i></div><p class="hbx__nt">開始の目安は、保存期・腹膜透析が 11 未満、血液透析が 10 未満（HIF-PH 阻害薬は ESA を使っていない人の目安）。ESA は日常生活に支障がある人に限り、活動性の高い若い血液透析も 11 未満とする。目標は学会の GL を参照とし、必要以上の造血の目安はネスプが血液透析で 12 超、エポエチンが 12 以上（エポエチンは開始の目安が保存期も 10 未満）</p></div><p class="hbx__grp">米国・欧州</p><div class="hbx__lane"><p class="hbx__lbl"><b>KDIGO 2026</b><small>保存期</small></p><div class="hbx__trk" role="img" aria-label="KDIGO 2026：Hb 8.5〜10：治療を始める目安、Hb 11.5〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:21.43%;width:21.43%" title="治療を始める目安"><span>8.5〜10</span></i><i class="hbx__s hbx__s--avoid" style="left:64.29%;width:35.71%" title="目指さない・減量や休薬を考える"><span>11.5 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">推奨の文に開始の数値はなく（2D）、本文が多くの人で 8.5〜10.0 とする。目標は 11.5 未満（1D）。保つ範囲の下限は決めていない</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>KDIGO 2026</b><small>透析</small></p><div class="hbx__trk" role="img" aria-label="KDIGO 2026：Hb 9〜10：治療を始める目安、Hb 11.5〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:28.57%;width:14.29%" title="治療を始める目安"><span>9〜10</span></i><i class="hbx__s hbx__s--avoid" style="left:64.29%;width:35.71%" title="目指さない・減量や休薬を考える"><span>11.5 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">9.0〜10.0 以下で始める（2D）。目標は 11.5 未満（1D）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>米国 FDA の添付文書</b><small>ESA・保存期</small></p><div class="hbx__trk" role="img" aria-label="米国 FDA の添付文書：Hb それ未満〜10：治療を始める目安、Hb 10〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:42.86%;width:57.14%" title="目指さない・減量や休薬を考える"><span>10 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">10 未満で、輸血が要りそうで輸血の危険を減らしたいときだけ開始を考慮。10 を超えたら減量か休薬</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>米国 FDA の添付文書</b><small>ESA・透析</small></p><div class="hbx__trk" role="img" aria-label="米国 FDA の添付文書：Hb それ未満〜10：治療を始める目安、Hb 11〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:57.14%;width:42.86%" title="目指さない・減量や休薬を考える"><span>11 前後から</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">10 未満で開始。11 に近づくか超えたら減量か休薬</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>ERBP 2026・NICE・UKKA 2025</b><small>欧州・英国</small></p><div class="hbx__trk" role="img" aria-label="ERBP 2026・NICE・UKKA 2025：Hb 10〜12：保つ範囲、Hb 12〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--keep" style="left:42.86%;width:28.57%" title="保つ範囲"><span>10〜12</span></i><i class="hbx__s hbx__s--avoid" style="left:71.43%;width:28.57%" title="目指さない・減量や休薬を考える"><span>12 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">ERBP は 10 を下回らせず 10〜12 に保つ。NICE は 10〜12 を保ち、12 を超えない。UKKA は 10〜12（1B）</p></div><div class="hbx__lane hbx__lane--axis"><p class="hbx__lbl"></p><div class="hbx__axis"><span style="left:0.00%">7</span><span style="left:14.29%">8</span><span style="left:28.57%">9</span><span style="left:42.86%">10</span><span style="left:57.14%">11</span><span style="left:71.43%">12</span><span style="left:85.71%">13</span><span style="left:100.00%">14</span></div><p class="hbx__nt">Hb（g/dL）。左ほど低く、右へ行くほど高い</p></div></figure>
+      </div>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">救急外来と一般内科外来での動き方</span><span class="fd__sum fdx">救急の急な Hb 低下は出血を探して治し、輸血は症状と徴候で決める。慢性の腎性貧血は Hb 7 以上なら特殊な場合を除き輸血せず（2C）、急な消化管出血は Hb 7〜8 を目安に制限輸血（1A）。外来は鉄を整えても Hb 10〜11 を下回れば ESA か HIF-PH 阻害薬を相談する。透析患者は透析施設と相談</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>何を測るか</th><th>何から始めるか</th><th>腎臓内科・透析施設へ</th></tr></thead>
           <tbody>
@@ -604,10 +661,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>外来：G3a 以降の CKD</td><td>Hb を確かめる。貧血があれば血算・網赤血球・フェリチン・TSAT。必要に応じて B12・葉酸・TSH・便潜血</td><td>ほかの原因を除き、鉄が足りなければ飲み薬で補う。G3b までの貧血は、まず腎性貧血以外を探す</td><td>鉄を整えても Hb が 10〜11 を下回るなら、ESA か HIF-PH 阻害薬の相談をする</td></tr>
             <tr><td>外来：ESA か HIF-PH 阻害薬を使っている人</td><td>Hb を安定するまで1〜2週ごと、安定したら4週ごと（電子添文）、鉄は1〜3か月ごと（資料で違う）</td><td>4週以内に Hb が 2.0 g/dL を超えて上がれば減量か休薬（HIF-PH 阻害薬の電子添文）</td><td>目標に届かない（ESA 低反応性）、血栓や脳卒中が起きた、がんが見つかったときは主治医に戻す</td></tr>
             <tr><td>透析患者</td><td>透析施設の記録を確かめる</td><td>血液透析では、ESA と HIF-PH 阻害薬は人工腎臓の点数に含まれ、透析施設が管理している（令和8年度の留意事項）</td><td>新しく薬を出す前に透析施設と相談する</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>腎性貧血と決める前に除くもの</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">腎性貧血と決める前に除くもの</span><span class="fd__sum fdx">鉄欠乏・出血（小球性・フェリチン低値）、B12・葉酸の欠乏（大球性・胃切除後）、溶血（網赤血球の増加・LDH の上昇）、骨髄の病気（白血球や血小板の異常）、甲状腺機能低下症、炎症・がん（フェリチンが高く TSAT が低い）と、確かめる検査。KDIGO 2026 は最初の検査を血算・網赤血球・フェリチン・TSAT とした</span></summary><div class="fd__body">
         <p class="lede">検査は JSDT 2015・CKD 診療ガイド2024・KDIGO 2026 による。手がかりの欄は MKSAP の記載と一般的な所見である。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>原因</th><th>手がかり</th><th>確かめる検査</th></tr></thead>
@@ -619,20 +674,16 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>甲状腺機能低下症</td><td>倦怠感、むくみ、徐脈、寒がり</td><td>TSH</td></tr>
             <tr><td>炎症・感染・がん</td><td>CRP 高値、フェリチンが高く TSAT が低い</td><td>CRP、原因の検索</td></tr>
           </tbody></table></div>
-        <p class="lede">KDIGO 2026 は、最初の検査を血算・網赤血球・フェリチン・TSAT とし、B12・葉酸・TSH・便潜血などは原因が分からないときの拡大検査に移した（PP）。欧州の ERBP は、大球性・認知機能の低下・低栄養・糖尿病・高齢・フレイルでは B12 と葉酸を測るよう求めている。</p>
-      </div>
-      <div class="box">
-        <h3>Hb を測る頻度と EPO 濃度</h3>
+        <p class="lede">KDIGO 2026 は、最初の検査を血算・網赤血球・フェリチン・TSAT とし、B12・葉酸・TSH・便潜血などは原因が分からないときの拡大検査に移した（PP）。欧州の ERBP は、大球性・認知機能の低下・低栄養・糖尿病・高齢・フレイルでは B12 と葉酸を測るよう求めている。</p></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">Hb を測る頻度と EPO 濃度</span><span class="fd__sum fdx">日本は頻度の数字がなく、KDIGO 2026 は少なくとも G3 年1回・G4 年2回・G5 と透析は3か月ごと。基準は JSDT が年齢・性別で分け、KDIGO は男性 13・女性 12 未満。EPO は保存期の Hb 10 未満で 50 mIU/mL 未満なら矛盾しない（JSDT）が、必須ではない（ガイド2024）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
             <tr><td>Hb を測る頻度</td><td><b>CKD 診療ガイド2024</b>：G3a〜G5 で貧血の有無を確かめる（頻度の数字はない）</td><td><b>KDIGO 2026</b>：少なくとも G3 は年1回、G4 は年2回、G5 と透析は3か月ごと（PP）<br><b>UKKA 2025</b>：G3 は年1回以上、G4〜5 は年2回（2B）</td></tr>
             <tr><td>貧血の基準</td><td><b>JSDT 2015</b>：男性は 60歳未満 13.5、60〜69歳 12.0、70歳以上 11.0。女性は 60歳未満 11.5、60歳以上 10.5 g/dL 未満</td><td><b>KDIGO 2026</b>：男性 13 未満、女性 12 未満（WHO）<br><b>NICE</b>：Hb 11 以下か症状があれば調べる<br><b>UKKA 2025</b>：Hb 11 未満か症状があれば調べる（1A）</td></tr>
             <tr><td>EPO 濃度</td><td><b>JSDT 2015</b>：保存期では診断に役立つことがある。Hb 10 未満で EPO 50 mIU/mL 未満なら腎性貧血として矛盾しない。50 を超えればほかの病気も考え、100 を超えれば特に注意する<br><b>ガイド2024</b>：診断に必須ではない<br><b>保険（令和8年度）</b>：重度の慢性腎不全、または ESA・HIF-PH 阻害薬を使う前の透析患者の腎性貧血の診断に算定できる（ほかに赤血球増加症と骨髄異形成症候群）</td><td><b>KDIGO 2026</b>：記載がない<br><b>NICE</b>：定期的には測らない<br><b>UKKA 2025</b>：定期的には測らない（1A）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>鉄の基準と上限</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">鉄の基準と上限</span><span class="fd__sum fdx">日本は TSAT 20% 未満かフェリチン 100 未満で補い、300 以上が上限の目安。KDIGO 2026 は保存期でフェリチン 100 未満かつ TSAT 40% 未満なども補い、血液透析は 500 以下かつ TSAT 30% 以下、700 超か TSAT 40% 以上で控える。炎症では TSAT を重く見る</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -641,10 +692,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>上限</td><td><b>JSDT 2015</b>：フェリチン 300 以上になる補充は推奨しない（2D）<br><b>ガイド2024</b>：300 以上は上限の目安<br><b>GL2023 の解説</b>：300〜500 ほどで減量か中止</td><td><b>KDIGO 2026</b>：フェリチン 700 超か TSAT 40% 以上なら定期の鉄を控える（PP）。米国の KDOQI は血液透析だけに当てはめるべきとし（腹膜透析も除く）、欧州の ERBP も保存期への一般化を疑問視する<br><b>NICE</b>：800 を超えない。500 で量を見直す<br><b>UKKA 2025</b>：血液透析以外は 600 を超えない（1B）</td></tr>
             <tr><td>測る頻度</td><td><b>JSDT 2015</b>：鉄を使っている間は月1回、使っていないときは3か月に1回ほど（not graded）。静注のあとは1週あけてフェリチンを測る</td><td><b>KDIGO 2026</b>：保存期と腹膜透析は3か月ごと、血液透析は1〜3か月ごと（PP）。静注鉄の2〜4週あとまで TSAT を測らない</td></tr>
             <tr><td>炎症があるとき</td><td><b>JSDT 2015</b>：フェリチンは炎症で上がるので、正常〜高値でも鉄を使えないことがある。ESA で目標を保てない人でフェリチン 100 以上・TSAT 20% 未満なら、炎症やがんを確かめてから補う。CRP で読み替える数字はない</td><td><b>KDIGO 2026</b>：TSAT を重く見る。TSAT 20% 未満でフェリチンが 100〜200 を超える状態を「鉄を使えない造血（iron-restricted erythropoiesis）」と呼ぶ</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>日本の鉄剤（電子添文）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">日本の鉄剤（電子添文）</span><span class="fd__sum fdx">効能はどれも鉄欠乏性貧血で、静注の3剤は経口が困難か不適当なときに限り、CKD・透析患者の用量の記載はない。リオナは高リン血症の量で鉄が最大 1,488 mg/日になる。フェジンとフェインジェクトは 2026年6月の改訂で、やむを得ない場合を除き投与前と投与中に血清リンを測る。モノヴァーは改訂不要とされた</span></summary><div class="fd__body">
         <p class="lede">経口も静注も、効能は鉄欠乏性貧血である。禁忌は鉄欠乏状態にない患者で（リオナの高リン血症の効能を除く）、フェジンは重篤な肝障害も禁忌とする。静注の3剤は、経口が困難か不適当なときに限って使い、CKD・透析患者の用量の記載はない。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>量</th><th>注意</th></tr></thead>
@@ -656,14 +705,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>カルボキシマルトース第二鉄（フェインジェクト）静注</td><td>1回 500 mg を週1回。総量の上限は 1,500 mg（体重と Hb で決める）</td><td>フェジンと同じ 2026年6月の改訂。含糖酸化鉄と比べた国内第Ⅲ相の副作用で、血中リン減少は 18.5%（含糖酸化鉄 20.2%）。国内の承認試験は腎性貧血を除外していた</td></tr>
             <tr><td>デルイソマルトース第二鉄（モノヴァー）静注</td><td>50 kg 以上は1回 1,000 mg までを週1回点滴、または 500 mg までを週2回まで静注。総量の上限は 2,000 mg（50 kg 未満は 1,000 mg）</td><td>2026年6月の改訂は「現時点で不要」とされた。別の国内第Ⅲ相の有害事象で、低リン関連は 7.2%（含糖酸化鉄 80.7%、RMP）。検証試験は中等度以上の腎機能障害を除外していた</td></tr>
           </tbody></table></div>
-        <p class="lede">低リンの割合は試験ごとに集計の仕方が違うので、行をまたいで比べない。ショック・アナフィラキシーは3剤とも重大な副作用で（フェジンの見出しはショック）、投与後に何分観察するかは日本の電子添文に書かれていない。KDIGO 2026 は、急な過敏反応に対応できる場所で投与し、ステロイドや抗ヒスタミン薬の前投与とテスト投与はふつう要らないとする（PP）。</p>
-      </div>
-      <div class="box">
-        <h3>治療を始める Hb と目標</h3>
-        <figure class="hbx" id="hbBand"><figcaption><b>治療を始める Hb と目標は、資料で 1〜2 g/dL ずれる</b><span>模式図。資料の数字を Hb の軸に並べたもので、推奨の強さは表さない。日本の血液透析では約9割が仰臥位で、約8割が週初めの透析で採血するので、他国より Hb が低く出る（DOPPS、1999〜2006年）。KDIGO の開始の帯は、閾値がこの幅のどこかにあり、それ以下で始めるという意味。</span></figcaption><p class="hbx__leg"><span><i class="hbx__sw hbx__s--start"></i>治療を始める目安</span><span><i class="hbx__sw hbx__s--keep"></i>保つ範囲</span><span><i class="hbx__sw hbx__s--avoid"></i>目指さない・減量や休薬を考える</span><span><i class="hbx__sw hbx__sw--mk"></i>電子添文の開始の目安</span></p><p class="hbx__grp">日本</p><div class="hbx__lane"><p class="hbx__lbl"><b>JSN の GL2023・CKD 診療ガイド2024</b><small>保存期・ESA</small></p><div class="hbx__trk" role="img" aria-label="JSN の GL2023・CKD 診療ガイド2024：Hb それ未満〜10：治療を始める目安、Hb 10〜13：保つ範囲、Hb 13〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--keep" style="left:42.86%;width:42.86%" title="保つ範囲"><span>10〜13 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:85.71%;width:14.29%" title="目指さない・減量や休薬を考える"><span>13 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">ガイド2024：10 未満にならないように治療の開始を考慮する。GL2023：下限は 10 を目安（なし D）、13 以上を目指さない（2B）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>JSDT 2015</b><small>保存期・腹膜透析</small></p><div class="hbx__trk" role="img" aria-label="JSDT 2015：Hb それ未満〜11：治療を始める目安、Hb 11〜13：保つ範囲、Hb 13〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:57.14%" title="治療を始める目安"><span>11 未満</span></i><i class="hbx__s hbx__s--keep" style="left:57.14%;width:28.57%" title="保つ範囲"><span>11〜13 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:85.71%;width:14.29%" title="目指さない・減量や休薬を考える"></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">複数回 11 未満で始めることを提案（保存期 2C、腹膜透析 2D）。重い心血管病などでは 12 を超えたら減量・休薬を考慮（not graded）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>JSDT 2015</b><small>血液透析・週初めの採血</small></p><div class="hbx__trk" role="img" aria-label="JSDT 2015：Hb それ未満〜10：治療を始める目安、Hb 10〜12：保つ範囲、Hb 12〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--keep" style="left:42.86%;width:28.57%" title="保つ範囲"><span>10〜12 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:71.43%;width:28.57%" title="目指さない・減量や休薬を考える"><span>12 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">複数回 10 未満で始めることを推奨（1C）。12 を超えたら減量・休薬を考慮</p></div><div class="hbx__lane hbx__lane--mk"><p class="hbx__lbl"><b>電子添文</b><small>ネスプ・ミルセラ・HIF-PH 阻害薬5剤</small></p><div class="hbx__trk" role="img" aria-label="電子添文：Hb 10：血液透析、Hb 11：保存期"><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i><i class="hbx__mk hbx__mk--l" style="left:42.86%"><span>血液透析</span></i><i class="hbx__mk" style="left:57.14%"><span>保存期</span></i></div><p class="hbx__nt">開始の目安は、保存期・腹膜透析が 11 未満、血液透析が 10 未満（HIF-PH 阻害薬は ESA を使っていない人の目安）。ESA は日常生活に支障がある人に限り、活動性の高い若い血液透析も 11 未満とする。目標は学会の GL を参照とし、必要以上の造血の目安はネスプが血液透析で 12 超、エポエチンが 12 以上（エポエチンは開始の目安が保存期も 10 未満）</p></div><p class="hbx__grp">米国・欧州</p><div class="hbx__lane"><p class="hbx__lbl"><b>KDIGO 2026</b><small>保存期</small></p><div class="hbx__trk" role="img" aria-label="KDIGO 2026：Hb 8.5〜10：治療を始める目安、Hb 11.5〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:21.43%;width:21.43%" title="治療を始める目安"><span>8.5〜10</span></i><i class="hbx__s hbx__s--avoid" style="left:64.29%;width:35.71%" title="目指さない・減量や休薬を考える"><span>11.5 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">推奨の文に開始の数値はなく（2D）、本文が多くの人で 8.5〜10.0 とする。目標は 11.5 未満（1D）。保つ範囲の下限は決めていない</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>KDIGO 2026</b><small>透析</small></p><div class="hbx__trk" role="img" aria-label="KDIGO 2026：Hb 9〜10：治療を始める目安、Hb 11.5〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:28.57%;width:14.29%" title="治療を始める目安"><span>9〜10</span></i><i class="hbx__s hbx__s--avoid" style="left:64.29%;width:35.71%" title="目指さない・減量や休薬を考える"><span>11.5 以上</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">9.0〜10.0 以下で始める（2D）。目標は 11.5 未満（1D）</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>米国 FDA の添付文書</b><small>ESA・保存期</small></p><div class="hbx__trk" role="img" aria-label="米国 FDA の添付文書：Hb それ未満〜10：治療を始める目安、Hb 10〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:42.86%;width:57.14%" title="目指さない・減量や休薬を考える"><span>10 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">10 未満で、輸血が要りそうで輸血の危険を減らしたいときだけ開始を考慮。10 を超えたら減量か休薬</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>米国 FDA の添付文書</b><small>ESA・透析</small></p><div class="hbx__trk" role="img" aria-label="米国 FDA の添付文書：Hb それ未満〜10：治療を始める目安、Hb 11〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--start" style="left:0.00%;width:42.86%" title="治療を始める目安"><span>10 未満</span></i><i class="hbx__s hbx__s--avoid" style="left:57.14%;width:42.86%" title="目指さない・減量や休薬を考える"><span>11 前後から</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">10 未満で開始。11 に近づくか超えたら減量か休薬</p></div><div class="hbx__lane"><p class="hbx__lbl"><b>ERBP 2026・NICE・UKKA 2025</b><small>欧州・英国</small></p><div class="hbx__trk" role="img" aria-label="ERBP 2026・NICE・UKKA 2025：Hb 10〜12：保つ範囲、Hb 12〜それ以上：目指さない・減量や休薬を考える"><i class="hbx__s hbx__s--keep" style="left:42.86%;width:28.57%" title="保つ範囲"><span>10〜12</span></i><i class="hbx__s hbx__s--avoid" style="left:71.43%;width:28.57%" title="目指さない・減量や休薬を考える"><span>12 超</span></i><i class="hbx__tk" style="left:14.29%"></i><i class="hbx__tk" style="left:28.57%"></i><i class="hbx__tk" style="left:42.86%"></i><i class="hbx__tk" style="left:57.14%"></i><i class="hbx__tk" style="left:71.43%"></i><i class="hbx__tk" style="left:85.71%"></i></div><p class="hbx__nt">ERBP は 10 を下回らせず 10〜12 に保つ。NICE は 10〜12 を保ち、12 を超えない。UKKA は 10〜12（1B）</p></div><div class="hbx__lane hbx__lane--axis"><p class="hbx__lbl"></p><div class="hbx__axis"><span style="left:0.00%">7</span><span style="left:14.29%">8</span><span style="left:28.57%">9</span><span style="left:42.86%">10</span><span style="left:57.14%">11</span><span style="left:71.43%">12</span><span style="left:85.71%">13</span><span style="left:100.00%">14</span></div><p class="hbx__nt">Hb（g/dL）。左ほど低く、右へ行くほど高い</p></div></figure>
-      </div>
-      <div class="box">
-        <h3>日本の ESA（電子添文）</h3>
+        <p class="lede">低リンの割合は試験ごとに集計の仕方が違うので、行をまたいで比べない。ショック・アナフィラキシーは3剤とも重大な副作用で（フェジンの見出しはショック）、投与後に何分観察するかは日本の電子添文に書かれていない。KDIGO 2026 は、急な過敏反応に対応できる場所で投与し、ステロイドや抗ヒスタミン薬の前投与とテスト投与はふつう要らないとする（PP）。</p></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">日本の ESA（電子添文）</span><span class="fd__sum fdx">貧血で日常生活に支障がある人に限り、腎性貧血と確かめてから使う。保存期の始めの量はネスプが2週に1回 30 μg、ミルセラが2週に1回 25 μg、エポエチンが週1回 6,000 IU 皮下。開始の目安はネスプ・ミルセラが保存期 Hb 11 未満、エポエチンは 10 未満。重大な副作用に脳梗塞・心筋梗塞・赤芽球癆など</span></summary><div class="fd__body">
         <p class="lede">腎性貧血に ESA を使うのは貧血で日常生活に支障がある人に限られ、腎性貧血であることを確かめてから使う（失血性貧血などには使わない。電子添文）。警告欄はなく、重大な副作用には脳梗塞・脳出血・高血圧性脳症・心筋梗塞・肺梗塞・赤芽球癆などがある。JSDT 2015 は、将来のシャントのために腕の静脈を残すよう、保存期と腹膜透析では皮下注を勧めている。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>保存期・腹膜透析</th><th>血液透析</th><th>特徴</th></tr></thead>
@@ -671,10 +714,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>ダルベポエチン アルファ（ネスプ。バイオ後続品あり）</td><td>2週に1回 30 μg から、維持は2週に1回 30〜120 μg。安定すれば4週に1回 60〜180 μg。最高1回 180 μg</td><td>週1回 20 μg 静注から、維持は週1回 15〜60 μg</td><td>半減期はエポエチンの約3倍。開始の目安は保存期・腹膜透析と活動性の高い若い血液透析が Hb 11 未満、ほかの血液透析が 10 未満。血液透析で 12 超を必要以上の造血の目安とする</td></tr>
             <tr><td>エポエチン ベータ ペゴル（ミルセラ）</td><td>2週に1回 25 μg から、維持は4週に1回 25〜250 μg。最高 250 μg</td><td>2週に1回 50 μg 静注から、維持は4週に1回 25〜250 μg</td><td>半減期が最も長い（エポエチンの約7倍）。開始の目安はネスプと同じ。持続型なので、目標を外れる前に増減を考え、超えたら減量か休薬する</td></tr>
             <tr><td>エポエチン アルファ（エスポー）、エポエチン ベータ（エポジン）</td><td>透析導入前（Cr 2 mg/dL 以上か CCr 30 mL/分以下）は週1回 6,000 IU 皮下から、維持は2週に1回 6,000〜12,000 IU（エスポー皮下用24000・エポジン）</td><td>週3回 3,000 IU 静注から</td><td>開始の目安は保存期も透析も Hb 10 未満。2020年の版のまま、目標を Hb 10 前後と書いている。保険で使える上限は2週に 12,000 IU（ガイド2024）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>日本の HIF-PH 阻害薬5剤（電子添文）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-7"><summary><span class="fd__ttl">日本の HIF-PH 阻害薬5剤（電子添文）</span><span class="fd__sum fdx">5剤とも保存期と透析に使え、警告は重篤な血栓塞栓症。ESA 未治療で始める目安は保存期・腹膜透析 Hb 11 未満、血液透析 10 未満で、4週以内に 2.0 g/dL を超えて上がれば減量か休薬。エベレンゾは甲状腺機能、ダーブロックは心不全、バフセオは肝機能、マスーレッドは間質性肺疾患に注意する</span></summary><div class="fd__body">
         <p class="lede">5剤とも保存期・血液透析・腹膜透析に使える。共通の警告は重篤な血栓塞栓症で、ESA を使っていない人で始める目安は、保存期と腹膜透析が Hb 11 未満、血液透析が 10 未満。4週以内に Hb が 2.0 g/dL を超えて上がれば減量か休薬する。ESA から替えたあとに Hb が下がる傾向が、エナロイ（保存期・腹膜透析）、ダーブロック（ESA の量が多い透析）、バフセオ（血液透析）、マスーレッドにある。悪性腫瘍と網膜の病変は、禁忌でなく「合併症・既往歴等のある患者」の欄にある。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>飲み方と始めの量（ESA 未治療）</th><th>禁忌（過敏症のほか）</th><th>薬ごとの注意</th><th>鉄・カルシウムなどを含む薬との間隔</th></tr></thead>
@@ -684,10 +725,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>バダデュスタット（バフセオ）</td><td>1日1回、300 mg</td><td>なし</td><td>肝機能障害（定期的に肝機能を測る）</td><td>前後2時間以上</td></tr>
             <tr><td>エナロデュスタット（エナロイ）</td><td>1日1回、食前か就寝前。保存期と腹膜透析は 2 mg、血液透析は 4 mg</td><td>妊婦</td><td>保存期と腹膜透析で、ESA から替えたあとに Hb が下がる傾向</td><td>吸着薬の3時間後か1時間前</td></tr>
             <tr><td>モリデュスタット（マスーレッド）</td><td>1日1回、食後。保存期は 25 mg、透析は 75 mg</td><td>妊婦</td><td>間質性肺疾患</td><td>前後1時間以上</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>HIF-PH 阻害薬を使う前と使っている間に確かめること（JSN の recommendation・電子添文・KDIGO 2026）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-8"><summary><span class="fd__ttl">HIF-PH 阻害薬を使う前と使っている間に確かめること（JSN の recommendation・電子添文・KDIGO 2026）</span><span class="fd__sum fdx">始める前に悪性腫瘍と網膜の病変、血栓のリスク・肝機能・K・鉄を確かめ、ESA と併用しない。使用中は1か月後に鉄を見直し、腎の画像は少なくとも年1回、Hb の上昇は週 0.5 g/dL を超えないようにする。三尖弁逆流 3.4 m/秒以上で循環器内科への紹介を考え、血栓を思わせる症状が出たら中止する（JSN）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>時期</th><th>確かめること</th></tr></thead>
           <tbody>
@@ -695,10 +734,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>使っている間</td><td>1か月後に鉄を見直す。K と肝機能を定期的に測る。網膜は定期的に眼科で診てもらう。腎は少なくとも年1回、MRI・造影 CT・超音波で画像を確かめる。Hb の上昇は週 0.5 g/dL を超えないようにする。定期的に心電図・心エコー・胸部 X 線で右室の負荷を見て、三尖弁逆流の流速が 3.4 m/秒以上なら循環器内科への紹介を考える（JSN）</td></tr>
             <tr><td>薬ごと</td><td>ロキサデュスタット（エベレンゾ）は甲状腺機能を定期的に測る（KDIGO 2026 は最初の3か月）。ダプロデュスタット（ダーブロック）は心不全、バダデュスタット（バフセオ）は肝機能に注意する（電子添文）</td></tr>
             <tr><td>血栓を疑うとき</td><td>片側の足のむくみ、シャントの脱血不良、TIA、急な視力低下が出たら、血栓を疑って急いで検査する。JSN は、血栓塞栓症を思わせる症状が出たら HIF-PH 阻害薬を中止することを推奨する。KDIGO 2026 は、心血管イベント・シャントを含む血栓・新しいがんで休薬し、再開は個別に判断するとする（PP）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>ESA 低反応性の原因（JSDT 2015 表6・KDIGO 2026 表9）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-9"><summary><span class="fd__ttl">ESA 低反応性の原因（JSDT 2015 表6・KDIGO 2026 表9）</span><span class="fd__sum fdx">JSDT 2015 は数字で定義せず、保険の用法・用量で Hb が上がらないか保てなければ疑う。UKKA 2025 はエポエチン 300 IU/kg/週超などで届かない状態。原因は失血・不足（鉄・亜鉛など）・造血の抑制（炎症・高度の副甲状腺機能亢進症・透析不足など）・血液の病気の4群で、KDIGO では約30% が不明</span></summary><div class="fd__body">
         <p class="lede">JSDT 2015 は数字で定義せず、保険で認められた用法・用量で Hb が上がらないか目標を保てなければ低反応性の可能性があるとする。英国の UKKA 2025 は、皮下のエポエチン 300 IU/kg/週超、ダルベポエチン 1.5 μg/kg/週超でも目標に届かない状態とする（1A）。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>群</th><th>原因</th><th>確かめること</th></tr></thead>
@@ -708,10 +745,8 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>造血の抑制</td><td>感染・炎症、自己免疫疾患、悪性腫瘍、高度の副甲状腺機能亢進症、透析不足、RAS 阻害薬</td><td>CRP、PTH、透析量、内服</td></tr>
             <tr><td>血液の病気</td><td>骨髄腫、溶血、異常ヘモグロビン症、骨髄異形成症候群、抗 EPO 抗体による赤芽球癆</td><td>塗抹、蛋白電気泳動、網赤血球、骨髄検査</td></tr>
           </tbody></table></div>
-        <p class="lede">KDIGO 2026 によれば、約30% は原因が分からない。</p>
-      </div>
-      <div class="box">
-        <h3>主な試験</h3>
+        <p class="lede">KDIGO 2026 によれば、約30% は原因が分からない。</p></div></details>
+      <details class="fd" id="q-10"><summary><span class="fd__ttl">主な試験</span><span class="fd__sum fdx">高い目標 Hb（13〜13.5）で、CHOIR は複合 HR 1.34、TREAT は脳卒中 HR 1.92 と悪かった。日本の PREDICT は目標 11〜13 で腎の予後に差がなかった。HIF-PH 阻害薬の MACE は、ダプロデュスタットが非劣性、バダデュスタットは保存期で示せなかった。静注鉄の試験も並べた</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>試験</th><th>対象</th><th>比べたもの</th><th>結果</th></tr></thead>
           <tbody>
@@ -728,12 +763,11 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>PIVOTAL（2019）</td><td>英国の血液透析 2,141 人</td><td>静注鉄（iron sucrose）月 400 mg の先回り投与と、少ない量の反応的投与</td><td>心血管の複合と死亡 HR 0.85（0.73〜1.00）で優越。ESA の量が少なくて済んだ</td></tr>
             <tr><td>FIND-CKD（2014）・REVOKE（2015）</td><td>保存期の鉄欠乏性貧血 626 人・136 人</td><td>カルボキシマルトース第二鉄と経口鉄、iron sucrose と経口鉄</td><td>FIND-CKD は高いフェリチンを目指す静注で ESA などが要る人が減った。REVOKE は静注群で重い心血管イベント（率比 2.51）と入院を要する感染が多く、早期に中止</td></tr>
             <tr><td>PHOSPHARE-IDA（2020）</td><td>腎機能が保たれた鉄欠乏性貧血 245 人</td><td>デルイソマルトース第二鉄とカルボキシマルトース第二鉄</td><td>P 2.0 mg/dL 未満は 7.9〜8.1% と 73.7〜75.0%。CKD の試験ではない</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">EPO の不足・鉄を使えない・赤血球の寿命の重なり。鉄は ESA の前提、静注鉄の低リン血症、Hb を高くする害、日本の下限 10 の根拠、HIF-PH 阻害薬の日米欧の違いと安全性、ESA が効かないときなど8つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>腎性貧血は、エリスロポエチンが足りないことに、炎症で増えるヘプシジンのために鉄を使えないことと、赤血球の寿命が短いことが重なって起きる。そのため、治療は EPO を補うことと鉄を整えることの2本立てになる。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>出血とほかの原因を先に分け、鉄を整えてから ESA などを考える</b><span>共通の入口のあと、左は日本（CKD 診療ガイド2024・GL2023）、右は KDIGO 2026 の流れを図にしたもの。箱には要点だけを書いた。鉄の基準の細部、推奨の強さ、薬の量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">CKD の人に貧血がある</span><span class="fc__sub">血算・網赤血球・フェリチン・TSAT を測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>出血が続く・症状が強い？</span><small>黒色便・急な Hb 低下・胸痛や息切れ</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">出血を探して治す</span><span class="fc__sub">輸血は症状で決め、移植候補では避ける</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>腎性貧血だけで説明できない？</span><small>小球性・網赤血球が多い・白血球や血小板の異常</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">ほかの原因を探す</span><span class="fc__sub">鉄欠乏と出血、B12・葉酸、溶血、骨髄、甲状腺</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">腎性貧血として進める</span><span class="fc__sub">ESA などの前に鉄を確かめる</span></div><div class="fc__fork"><span>鉄を先に整える<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（CKD 診療ガイド2024・GL2023）</p><div class="fc__q"><span>TSAT 20% 未満かフェリチン 100 未満？</span><small>フェリチン 300 以上は上限の目安</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">鉄を補ってから測り直す</span><span class="fc__sub">保存期はまず経口。効かなければ静注</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">Hb 10 を下回らないよう治療を考える</span><span class="fc__sub">JSDT 2015 は保存期 11 未満（2C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">腎臓内科と ESA か HIF-PH 阻害薬</span><span class="fc__sub">医師が選ぶ。保存期は 13 以上を目指さない</span></div></div></div></div></div><p class="fc__foot">CKD 診療ガイド2024 は、G3b まで（eGFR 30 以上）の貧血では、消化管出血などのほかの原因を探すとする。ESA と HIF-PH 阻害薬の開始時期と量は腎臓専門医に相談して決めるのが望ましい（ガイド2024）。HIF-PH 阻害薬は ESA と併用せず、始める前に悪性腫瘍と網膜の病変を調べる（JSN の recommendation）。JSDT 2015 の目標は、保存期 11 以上 13 未満（2C）、血液透析 10 以上 12 未満（1C）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（KDIGO 2026）</p><div class="fc__q"><span>鉄が足りない？</span><small>保存期はフェリチン 100 未満なども補う</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">鉄を補ってから測り直す</span><span class="fc__sub">保存期は希望と程度で経口か静注（2D）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ESA を第一選択にする（2D）</span><span class="fc__sub">保存期は多くの人で Hb 8.5〜10 で始める</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">Hb 11.5 未満を目標にする（1D）</span><span class="fc__sub">HIF-PH 阻害薬は経口を望む人などの代わり</span></div></div></div></div></div><p class="fc__foot">KDIGO 2026 の保存期の鉄の基準は、フェリチン 100 未満かつ TSAT 40% 未満、またはフェリチン 100 以上 300 未満かつ TSAT 25% 未満（2D）。血液透析はフェリチン 500 以下かつ TSAT 30% 以下で静注鉄（2D）。保存期で始める Hb は推奨の文に数値がなく、本文が多くの人で 8.5〜10.0 とする。米国の FDA の添付文書は、保存期は Hb 10 を超えたら減量か休薬とする。欧州の ERBP 2026 と英国の NICE は 10〜12 に保つ。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -747,11 +781,11 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
           <li><b>HIF-PH 阻害薬の心血管の安全性は、薬と対象で結果が違う</b>：ダプロデュスタット（ダーブロック）は保存期でも透析でも MACE の非劣性を示したが、バダデュスタットは保存期で示せなかった。日本の第3相は小さく短く、長期の安全性はまだ分からない。</li>
           <li><b>ESA が効かないときは、量を増やす前に原因を探す</b>：高用量の ESA は予後の悪さと関連するので、むやみに増量しない（JSDT 2015）。鉄欠乏と炎症が最も多く、出血、副甲状腺機能亢進症、透析不足も探す（早見表）。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">目標 Hb は日本が保存期で 13 以上を目指さず（2B）下限は 10 が目安、KDIGO は 11.5 未満（1D）。ESA を始める Hb・鉄の基準と上限・ESA か HIF-PH 阻害薬か・承認・輸血の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -762,11 +796,11 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
             <tr><td>ESA か HIF-PH 阻害薬か</td><td>患者の状態・好み・通院の回数などで医師が選び、併用しない（JSN の recommendation）。ガイド2024 は HIF-PH 阻害薬をリスクとベネフィットを考えて使うことを推奨。順番は決めていない</td><td><b>KDIGO 2026</b>：ESA を第一選択にする（2D）。経口を望む人は危険を知ったうえで HIF-PH 阻害薬を選んでよい。がん・多発性嚢胞腎・増殖網膜症などでは避ける（PP）<br><b>ERBP 2026</b>：欧州では ESA と承認された HIF-PH 阻害薬のどちらも選択肢<br><b>UKKA 2025</b>：保存期で Hb 10.5 未満の症候性貧血に、鉄を補ったあと提供する（1B）</td></tr>
             <tr><td>HIF-PH 阻害薬の承認</td><td>5剤（ロキサデュスタット〔エベレンゾ〕・ダプロデュスタット〔ダーブロック〕・バダデュスタット〔バフセオ〕・エナロデュスタット〔エナロイ〕・モリデュスタット〔マスーレッド〕）が保存期・透析とも使える</td><td><b>米国</b>：バダデュスタットだけ、透析を3か月以上受けている成人。ダプロデュスタットは販売中止、ロキサデュスタットは未承認<br><b>EU</b>：ロキサデュスタットは保存期も含む。バダデュスタットは透析だけ</td></tr>
             <tr><td>輸血</td><td>慢性の腎性貧血では、Hb 7 以上なら特殊な場合を除いて輸血せず、必要最小限にする（赤血球 GL、弱い推奨 2C）。移植の候補者ではできるだけ避ける（赤血球 GL・JSDT 2015 とも 1C）</td><td><b>KDIGO 2026</b>：Hb の数字でなく症状と徴候で決める。移植の候補者ではできるだけ避ける（どちらも PP）。急な出血などで急いで補正が要るときは輸血を考える（PP）。血行動態の安定した入院中の成人では、Hb 7 未満（心臓手術は 7.5、整形外科手術や心血管病のある人は 8 未満）での制限的な輸血を使える（KDIGO が引用する AABB 2023）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（72歳・G4・Hb 9.4・フェリチン 60・TSAT 15%・大腸がんの術後3年）：次に何をするか、ESA と HIF-PH 阻害薬のどちらを考えるか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>72歳の男性で、糖尿病関連腎臓病の G4（eGFR 22）と言われている。息切れが少し増えた。Hb 9.4 g/dL、MCV 84 fL、網赤血球は正常、フェリチン 60 ng/mL、TSAT 15%、CRP 0.1 mg/dL だった。黒色便はない。3年前に大腸がんの手術を受け、再発はない。次に何をするか、ESA と HIF-PH 阻害薬のどちらを考えるかを話し合う（症例は架空）。</summary><div>
         <ul class="kp">
@@ -774,11 +808,10 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
           <li><b>米国</b>：フェリチン 100 未満かつ TSAT 40% 未満なので、鉄を補う（KDIGO 2026、2D）。経口か静注かは、本人の希望と貧血・鉄欠乏の程度などで選ぶ。KDOQI は TSAT 20% 未満でも出血を探すよう勧める。ESA は Hb が 8.5〜10 ほどで始め、11.5 未満を目標にする。がんの既往では、ESA の得失を本人と話し合う（KDIGO 2026）。活動性のがんや、完全寛解から 2〜5 年たっていないがんでは HIF-PH 阻害薬を避ける（PP、試験の除外基準による）。この人は術後3年で、この幅に入る。そもそも米国では保存期に使える HIF-PH 阻害薬がない。TREAT では、糖尿病で Hb 13 を目指すと脳卒中が増え、がんの既往がある人でがん死が多かった。</li>
           <li><b>教えるポイント</b>：鉄を先に整える（3ステップの2）と、腎臓内科と決めて Hb を上げすぎない（3ステップの3）。がんの既往は、ESA と HIF-PH 阻害薬のどちらを選ぶかにも響く。</li>
         </ul>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・試験など35件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本透析医学会. 2015年版 慢性腎臓病患者における腎性貧血治療のガイドライン. 透析会誌 2016;49(2):89–158.</li>
         <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン 2023. 東京医学社, 2023（第9章 腎性貧血）.</li>
@@ -816,7 +849,7 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
         <li>Leffell MS, et al. Red blood cell transfusions and the risk of allosensitization in patients awaiting primary kidney transplantation. Transplantation 2014;97:525–533. PMID 24300013</li>
         <li>Akizawa T, et al. Japanese haemodialysis anaemia management practices and outcomes (1999–2006): results from the DOPPS. Nephrol Dial Transplant 2008;23:3643–3653. PMID 18577535</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -839,6 +872,51 @@ ESAを増やしてもHbが上がらないときは、量を増やす前に原因
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

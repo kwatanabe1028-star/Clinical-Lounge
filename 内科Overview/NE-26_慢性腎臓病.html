@@ -539,6 +539,55 @@
       .eg__lane--axis .eg__lbl { display: none; }
     }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="慢性腎臓病">
 <div id="lg-header"></div>
@@ -555,17 +604,19 @@
         3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
         <small>内科カリキュラム NE-26 ・ 優先度 A ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1</small>
       </p>
-      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-11_高血圧の診断と治療.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高血圧 →</a><a class="lg-rel__a" href="NE-30_降圧薬の使い分け.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">降圧薬の使い分け →</a><a class="lg-rel__a" href="NE-05_高カリウム血症.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高カリウム血症 →</a><a class="lg-rel__a" href="NE-31_リンの異常.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">リンの異常 →</a><a class="lg-rel__a" href="NE-32_CKD-MBD.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD-MBD →</a><a class="lg-rel__a" href="NE-27_腎性貧血.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎性貧血 →</a><a class="lg-rel__a" href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の高 K とアシドーシス →</a><a class="lg-rel__a" href="NE-34_CKDで腎を守る薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD で腎を守る薬 →</a><a class="lg-rel__a" href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の糖尿病・脂質・尿酸の薬 →</a><a class="lg-rel__a" href="NE-36_CKDの食事.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の食事 →</a><a class="lg-rel__a" href="NE-37_腎代替療法の準備.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎代替療法の準備 →</a><a class="lg-rel__a" href="NE-38_CKDの腎毒性の予防.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の腎毒性の予防 →</a><a class="lg-rel__a" href="CKD_ダブルABCDE.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD チェックリスト →</a></p>
+      <details class="fd fd--rel"><summary><span class="fdx">関連ページ（13本）</span></summary><p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-11_高血圧の診断と治療.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高血圧 →</a><a class="lg-rel__a" href="NE-30_降圧薬の使い分け.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">降圧薬の使い分け →</a><a class="lg-rel__a" href="NE-05_高カリウム血症.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高カリウム血症 →</a><a class="lg-rel__a" href="NE-31_リンの異常.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">リンの異常 →</a><a class="lg-rel__a" href="NE-32_CKD-MBD.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD-MBD →</a><a class="lg-rel__a" href="NE-27_腎性貧血.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎性貧血 →</a><a class="lg-rel__a" href="NE-33_CKDの高カリウム血症と代謝性アシドーシス.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の高 K とアシドーシス →</a><a class="lg-rel__a" href="NE-34_CKDで腎を守る薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD で腎を守る薬 →</a><a class="lg-rel__a" href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の糖尿病・脂質・尿酸の薬 →</a><a class="lg-rel__a" href="NE-36_CKDの食事.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の食事 →</a><a class="lg-rel__a" href="NE-37_腎代替療法の準備.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎代替療法の準備 →</a><a class="lg-rel__a" href="NE-38_CKDの腎毒性の予防.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の腎毒性の予防 →</a><a class="lg-rel__a" href="CKD_ダブルABCDE.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD チェックリスト →</a></p></details>
       <hr class="lg-pagehead__rule" />
     </div>
     <section class="kp1" id="brief" aria-labelledby="brief-ttl">
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">eGFR と尿蛋白の2軸で重さを読み、腎臓を守る薬は早く始める。始めた直後の小さな eGFR の低下では中止しない。</h2>
-        <p class="kp1__lede">慢性腎臓病の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">薬</span><span class="fdx">尿蛋白があれば RAS 阻害薬を土台にして、SGLT2 阻害薬を並べて使う。</span></li><li><span class="tag fdx">血圧</span><span class="fdx">降圧の目標は原則 130/80 未満とする。</span></li><li><span class="tag fdx">始めたあと</span><span class="fdx">始めた直後の小さな eGFR の低下では中止しない。日本の GL は、3か月以内に 30% 以上下がったときに腎臓専門医へ紹介するとしている。</span></li><li><span class="tag fdx">紹介</span><span class="fdx">日本の紹介基準では、G3b（eGFR 45 未満）になったら原因によらず腎臓内科に紹介する。</span></li><li><span class="tag fdx">腎代替療法</span><span class="fdx">eGFR が 30 を切ったら、透析・移植・保存的腎臓療法の説明を始める。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">診断の基準・薬の重ね方・紹介と、落とし穴3つ（始めた直後の eGFR 低下・日本の効能・やせた高齢者）</span></summary><div class="fd__body"><p class="kp1__lede">慢性腎臓病の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>eGFR と尿の2軸で重さを読む</b><span>eGFR 60 未満か、尿蛋白（アルブミン尿）が3か月を越えて続けば CKD と診断し、GFR 区分と尿の区分を掛け合わせたヒートマップで重さを決める。1回の値では慢性と決めず、AKI が混ざっていないかを確かめる。日本の保険では尿アルブミン定量が早期の糖尿病性腎症に限られるので、糖尿病でなければ尿蛋白/Cr 比で区分する。筋肉量が標準と大きく違う人は、シスタチン C の eGFR を併せて読む。</span></li>
         <li><span class="kp1__no">2</span><b>腎臓を守る薬を重ねる</b><span>降圧の目標は原則 130/80 未満とする。尿蛋白があれば RAS 阻害薬を土台にして、SGLT2 阻害薬を並べて使う。SGLT2 阻害薬は、糖尿病があれば第一選択で、糖尿病がなくても蛋白尿があれば勧められる。2型糖尿病でアルブミン尿が残る人には、フィネレノンを考える。始めてよい eGFR は薬と資料で違うので、早見表の「腎臓を守る薬の始め方」を見る。</span></li>
         <li><span class="kp1__no">3</span><b>合併症と薬を見直し、早めに紹介する</b><span>日本の紹介基準では、G3b（eGFR 45 未満）になったら原因によらず腎臓内科に紹介する。貧血・アシドーシス・高 K は、早見表の「合併症の目標」に沿って治す。薬は NSAIDs を避け、腎臓から出る薬を腎機能に合わせて減らす。eGFR が 30 を切ったら、透析・移植・保存的腎臓療法の説明を始める。</span></li>
@@ -578,7 +629,7 @@
           <li><b>海外の試験の結果を、そのまま日本の効能と思わない</b>：米国ではセマグルチドに2型糖尿病を合併する CKD の効能が加わったが、日本の電子添文に CKD の効能はない。フィネレノンとカナグリフロジンの CKD の効能は、2型糖尿病がある人に限られる。糖尿病のない CKD に使える SGLT2 阻害薬は、ダパグリフロジン 10 mg とエンパグリフロジン 10 mg だけだ。ケレンディアの電子添文には、日本人では腎不全への進行を抑える効果が弱い可能性があるという注意がある。</li>
           <li><b>やせた高齢者の eGFR を信じすぎない</b>：筋肉が少ないと Cr が低く出るので、eGFRcr は腎機能を高く見積もる。シスタチン C で確かめる（保険は3か月に1回）。薬の量は、体表面積で補正しない値（mL/分）か、電子添文が使った評価法（多くは CCr）で決める。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -603,6 +654,8 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -619,7 +672,20 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
         <figure class="hm" id="hmGrade"><p class="hm__leg"><span><b class="hm__sw hm__c--1">①</b>低い</span><span><b class="hm__sw hm__c--2">②</b>やや高い</span><span><b class="hm__sw hm__c--3">③</b>高い</span><span><b class="hm__sw hm__c--4">④</b>非常に高い</span></p><div class="hm__wrap" tabindex="0" role="region" aria-label="CKD の重症度分類のヒートマップ（表の中で横にスクロールできます）"><table class="hm__t"><thead><tr><th class="hm__corner" scope="col">GFR 区分＼尿の区分</th><th scope="col"><span>A1</span><small class="hm__nm">正常</small><small>尿Alb 30 未満 mg/gCr</small><small>尿蛋白 0.15 未満 g/gCr</small></th><th scope="col"><span>A2</span><small class="hm__nm">微量アルブミン尿・軽度蛋白尿</small><small>尿Alb 30〜299 mg/gCr</small><small>尿蛋白 0.15〜0.49 g/gCr</small></th><th scope="col"><span>A3</span><small class="hm__nm">顕性アルブミン尿・高度蛋白尿</small><small>尿Alb 300 以上 mg/gCr</small><small>尿蛋白 0.50 以上 g/gCr</small></th></tr></thead><tbody><tr><th scope="row"><span>G1</span><small>eGFR 90 以上</small><small class="hm__nm">正常または高値</small></th><td class="hm__c hm__c--1" aria-label="リスク低い"><b>①</b><span class="hm__lv">低い</span></td><td class="hm__c hm__c--2" aria-label="リスクやや高い・血尿があれば紹介"><b>②</b><span class="hm__lv">やや高い</span><small>血尿があれば紹介</small></td><td class="hm__c hm__c--3" aria-label="リスク高い・紹介"><b>③</b><span class="hm__lv">高い</span><small>紹介</small></td></tr><tr><th scope="row"><span>G2</span><small>eGFR 60〜89</small><small class="hm__nm">正常または軽度低下</small></th><td class="hm__c hm__c--1" aria-label="リスク低い"><b>①</b><span class="hm__lv">低い</span></td><td class="hm__c hm__c--2" aria-label="リスクやや高い・血尿があれば紹介"><b>②</b><span class="hm__lv">やや高い</span><small>血尿があれば紹介</small></td><td class="hm__c hm__c--3" aria-label="リスク高い・紹介"><b>③</b><span class="hm__lv">高い</span><small>紹介</small></td></tr><tr><th scope="row"><span>G3a</span><small>eGFR 45〜59</small><small class="hm__nm">軽度〜中等度低下</small></th><td class="hm__c hm__c--2" aria-label="リスクやや高い・40歳未満は紹介"><b>②</b><span class="hm__lv">やや高い</span><small>40歳未満は紹介</small></td><td class="hm__c hm__c--3" aria-label="リスク高い・紹介"><b>③</b><span class="hm__lv">高い</span><small>紹介</small></td><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td></tr><tr><th scope="row"><span>G3b</span><small>eGFR 30〜44</small><small class="hm__nm">中等度〜高度低下</small></th><td class="hm__c hm__c--3" aria-label="リスク高い・紹介"><b>③</b><span class="hm__lv">高い</span><small>紹介</small></td><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td></tr><tr><th scope="row"><span>G4</span><small>eGFR 15〜29</small><small class="hm__nm">高度低下</small></th><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td></tr><tr><th scope="row"><span>G5</span><small>eGFR 15 未満</small><small class="hm__nm">高度低下〜末期腎不全</small></th><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td><td class="hm__c hm__c--4" aria-label="リスク非常に高い・紹介"><b>④</b><span class="hm__lv">非常に高い</span><small>紹介</small></td></tr></tbody></table></div><figcaption>色は死亡・末期腎不全・心血管死亡のリスクの段階（CKD 診療ガイド2024 表1-4、KDIGO 2024 も同じ配色）。マスの下の小さい字は、日本腎臓学会の「かかりつけ医から腎臓専門医・専門医療機関への紹介基準」（2024年版）。このほか、3か月以内に 30% 以上の腎機能の悪化があれば、区分によらず紹介する。eGFR の単位は mL/分/1.73 m²。糖尿病関連腎臓病は尿アルブミン、それ以外（高血圧性腎硬化症・腎炎・多発性嚢胞腎・移植腎・原因不明など）は尿蛋白で区分する。</figcaption></figure>
       </div>
       <div class="box">
-        <h3>腎機能と尿の測り方</h3>
+        <h3>腎臓を守る薬の始め方</h3>
+        <p class="lede">帯は、日本の資料で始めてよい eGFR の範囲を表した模式図。帯の下の字に、薬ごとの条件を書いた。</p>
+        <figure class="eg" id="egStart"><figcaption><b>始めてよい eGFR は薬ごとに違う（日本の資料）</b><span>帯は始めてよい範囲を表した模式図で、推奨の強さは表さない。KDIGO は SGLT2 阻害薬を eGFR 20 以上、フィネレノンを 25 超で始める。K の条件は下の表にある。</span></figcaption><p class="eg__leg"><span><i class="eg__sw eg__s--go"></i>始めてよい</span><span><i class="eg__sw eg__s--care"></i>慎重に判断する・量を減らす</span><span><i class="eg__sw eg__s--keep"></i>新しく始めない（飲んでいれば続けてよい：JSN）</span><span><i class="eg__sw eg__s--halt"></i>新しく始めない（飲んでいれば続けるかを慎重に判断）</span><span><i class="eg__sw eg__s--stop"></i>禁忌</span></p><div class="eg__lane"><p class="eg__lbl"><b>RAS 阻害薬</b><small>ACE 阻害薬・ARB</small></p><div class="eg__trk" role="img" aria-label="RAS 阻害薬：eGFR 30〜90以上：始めてよい、eGFR 0〜30：慎重に判断する・量を減らす"><i class="eg__s eg__s--go" style="left:0.00%;width:66.67%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:66.67%;width:33.33%" title="慎重に判断する・量を減らす"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">30 未満は少量から慎重に始める（CKD 診療ガイド2024、JSH2025）。飲んでいる人は G4・G5 でも一律に中止しないことを提案（GL2023、2C）</p></div><div class="eg__lane"><p class="eg__lbl"><b>ダパグリフロジン</b><small>フォシーガ</small></p><div class="eg__trk" role="img" aria-label="ダパグリフロジン：eGFR 25〜90以上：始めてよい、eGFR 15〜25：慎重に判断する・量を減らす、eGFR 0〜15：新しく始めない（飲んでいれば続けてよい：JSN）"><i class="eg__s eg__s--go" style="left:0.00%;width:72.22%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:72.22%;width:11.11%" title="慎重に判断する・量を減らす"></i><i class="eg__s eg__s--keep" style="left:83.33%;width:16.67%" title="新しく始めない（飲んでいれば続けてよい：JSN）"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">電子添文：25 未満で必要性を慎重に判断。JSN：20 未満で始めるエビデンスはなく、15 未満では新しく始めない。透析になれば効能の対象外</p></div><div class="eg__lane"><p class="eg__lbl"><b>エンパグリフロジン</b><small>ジャディアンス</small></p><div class="eg__trk" role="img" aria-label="エンパグリフロジン：eGFR 20〜90以上：始めてよい、eGFR 15〜20：慎重に判断する・量を減らす、eGFR 0〜15：新しく始めない（飲んでいれば続けてよい：JSN）"><i class="eg__s eg__s--go" style="left:0.00%;width:77.78%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:77.78%;width:5.56%" title="慎重に判断する・量を減らす"></i><i class="eg__s eg__s--keep" style="left:83.33%;width:16.67%" title="新しく始めない（飲んでいれば続けてよい：JSN）"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">電子添文：20 未満で必要性を慎重に判断。JSN：15 未満では新しく始めない。透析になれば効能の対象外</p></div><div class="eg__lane"><p class="eg__lbl"><b>カナグリフロジン</b><small>2型糖尿病を合併する CKD</small></p><div class="eg__trk" role="img" aria-label="カナグリフロジン：eGFR 30〜90以上：始めてよい、eGFR 0〜30：新しく始めない（飲んでいれば続けるかを慎重に判断）"><i class="eg__s eg__s--go" style="left:0.00%;width:66.67%" title="始めてよい"></i><i class="eg__s eg__s--halt" style="left:66.67%;width:33.33%" title="新しく始めない（飲んでいれば続けるかを慎重に判断）"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">電子添文：30 未満では新しく始めない。飲んでいて 30 を切ったら、続けるかを慎重に判断</p></div><div class="eg__lane eg__lane--mk"><p class="eg__lbl"><b>フィネレノン</b><small>2型糖尿病を合併する CKD</small></p><div class="eg__trk" role="img" aria-label="フィネレノン：eGFR 25〜90以上：始めてよい、eGFR 0〜25：慎重に判断する・量を減らす"><i class="eg__s eg__s--go" style="left:0.00%;width:72.22%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:72.22%;width:27.78%" title="慎重に判断する・量を減らす"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i><i class="eg__mk" style="left:33.33%"><span>量の境</span></i></div><p class="eg__nt">電子添文：60 以上は 20 mg、60 未満は 10 mg から。25 未満は適否を慎重に判断。末期腎不全か透析になったら中止</p></div><div class="eg__lane eg__lane--mk"><p class="eg__lbl"><b>メトホルミン</b><small>メトグルコ</small></p><div class="eg__trk" role="img" aria-label="メトホルミン：eGFR 60〜90以上：始めてよい、eGFR 30〜60：慎重に判断する・量を減らす、eGFR 0〜30：禁忌"><i class="eg__s eg__s--go" style="left:0.00%;width:33.33%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:33.33%;width:33.33%" title="慎重に判断する・量を減らす"></i><i class="eg__s eg__s--stop" style="left:66.67%;width:33.33%" title="禁忌"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i><i class="eg__mk" style="left:50.00%"><span>量の境</span></i></div><p class="eg__nt">電子添文：45 以上 60 未満は1日 1,500 mg まで、30 以上 45 未満は 750 mg まで（有益性が上回るときだけ）、30 未満は禁忌</p></div><div class="eg__lane eg__lane--axis"><p class="eg__lbl"></p><div class="eg__axis"><span style="left:0.00%">90</span><span style="left:33.33%">60</span><span style="left:50.00%">45</span><span style="left:66.67%">30</span><span style="left:72.22%">25</span><span style="left:77.78%">20</span><span style="left:83.33%">15</span><span style="left:100.00%">0</span></div><p class="eg__nt">eGFR（mL/分/1.73 m²）。左ほど高く、右へ行くほど腎機能が下がる</p></div></figure>
+        <details class="fd fd--tbl"><summary><span class="fd__ttl fdx">表を開く</span><span class="fd__sum fdx">表：RAS 阻害薬・SGLT2 阻害薬・フィネレノン・セマグルチドの日本の効能と始める条件を、KDIGO・米国と並べた。SGLT2 阻害薬は JSN が eGFR 15 未満で新しく始めないとする。フィネレノンは K 4.8 以下で始めるのが原則で、5.5 超は禁忌。セマグルチドに日本の CKD の効能はない</span></summary><div class="fd__body"><div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本の効能（電子添文）</th><th>日本の始める条件</th><th>KDIGO・米国</th></tr></thead>
+          <tbody>
+            <tr><td>RAS 阻害薬（ACE 阻害薬・ARB）</td><td>降圧薬。一部に腎症の効能がある（NE-30）</td><td><b>血圧ステートメント2026</b>：蛋白尿（A2・A3）があれば第一選択<br><b>JDS GL2024</b>：アルブミン尿のある糖尿病性腎症に推奨（A）<br><b>CKD 診療ガイド2024・JSH2025</b>：腎機能が下がった人には少量から始める（JSH2025 は eGFR 30 未満で低用量から）<br><b>GL2023</b>：G4・G5 で飲んでいる RAS 阻害薬は、一律に中止しないことを提案（2C）</td><td><b>KDIGO 2024</b>：糖尿病なしの A3 は 1B、A2 は 2C。糖尿病ありの A2〜A3 は 1B。eGFR 30 未満でも続ける（PP）</td></tr>
+            <tr><td>SGLT2 阻害薬</td><td><b>フォシーガ 10 mg・ジャディアンス 10 mg</b>：CKD（糖尿病の有無を問わない。末期腎不全・透析中を除く。1型糖尿病の合併には別の注意がある）<br><b>カナグル 100 mg</b>：2型糖尿病を合併する CKD</td><td><b>GL2023</b>：糖尿病ありは推奨（1A）。糖尿病なしは蛋白尿があれば推奨（1B）、なければエビデンスがないとした<br><b>CKD 診療ガイド2024・JSN の recommendation</b>：糖尿病関連腎臓病では第一選択。糖尿病も蛋白尿もなければ、eGFR 60 未満でベネフィットを勘案して慎重に検討<br><b>JSN の recommendation</b>：20 未満で始めるエビデンスはなく、15 未満では新しく始めない。始めたあとに 15 を切っても続けてよい<br><b>電子添文</b>：フォシーガは 25 未満、ジャディアンスは 20 未満で必要性を慎重に判断。カナグルは 30 未満で新しく始めず、飲んでいて 30 を切ったら続けるかを慎重に判断</td><td><b>KDIGO 2024</b>：2型糖尿病で eGFR 20 以上は 1A。糖尿病によらず eGFR 20 以上で ACR 200 mg/g 以上か心不全があれば 1A。eGFR 20〜45 で ACR 200 未満は 2B<br><b>FDA（ダパグリフロジン）</b>：25 未満では始めることを勧めない</td></tr>
+            <tr><td>フィネレノン（ケレンディア）</td><td>2型糖尿病を合併する CKD（末期腎不全・透析中を除く）。ACE 阻害薬か ARB を飲んでいる人に足す（これらが適さない場合を除く）</td><td><b>電子添文</b>：K 4.8 以下で始めるのが原則。5.0 超 5.5 以下は適否を慎重に判断し、5.5 超は禁忌。eGFR 25 未満は適否を慎重に判断。eGFR 60 以上は 20 mg、60 未満は 10 mg から<br><b>CKD 診療ガイド2024</b>：K が正常でアルブミン尿があるときに考慮<br><b>JDS GL2024</b>：腎症の進行抑制に「寄与し得る」（B）</td><td><b>KDIGO 2024</b>：2型糖尿病・eGFR 25 超・K が正常で、RAS 阻害薬の最大量でもアルブミン尿 30 mg/g 超が残れば提案（2A。KDIGO 2022 は 25 以上・30 以上）<br><b>FDA</b>：K 5.0 超では始めない</td></tr>
+            <tr><td>GLP-1 受容体作動薬（セマグルチド）</td><td>2型糖尿病だけ。<b>CKD の効能はない</b></td><td><b>JDS GL2024</b>：2型糖尿病の腎症の進行抑制に有効（B）。FLOW より前の版<br><b>CKD 診療ガイド2024</b>：腎機能によらず慎重に使える（エキセナチドは G4 以降で禁忌）</td><td><b>FDA</b>：2型糖尿病の CKD で、eGFR の低下・末期腎不全・心血管死を減らす効能（オゼンピック）。腎機能で量を変えない<br><b>KDIGO 2024</b>：血糖が目標に届かないときに長時間作用型を推奨（1B）</td></tr>
+          </tbody></table></div></div></details>
+      </div>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">腎機能と尿の測り方</span><span class="fd__sum fdx">日本人の推算式 eGFRcr が基本で、サルコペニア・るい痩など筋肉量が標準と大きく違う人はシスタチン C を使う。尿蛋白は g/gCr が原則、糖尿病は尿アルブミン/Cr 比で測る。KDIGO は測れるなら Cr とシスタチン C を併せた式を、尿は ACR を勧め、1回の異常値で慢性と決めない</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -628,10 +694,8 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
             <tr><td>海外の式を使うとき</td><td><b>CKD 診療ガイド2024</b>：CKD-EPI 2021 に日本人の係数をかける（Cr の式 × 0.813、Cr とシスタチン C の式 × 0.908）</td><td>日本人向けの補正なので該当しない</td></tr>
             <tr><td>尿の測り方</td><td><b>CKD 診療ガイド2024</b>：尿蛋白を g/gCr で測るのが原則。糖尿病は尿アルブミン/Cr 比。試験紙で代えるなら、(±) を A2、(+) 以上を A3 とする<br><b>保険</b>：尿アルブミン定量は、糖尿病性腎症の第1期・第2期で微量アルブミン尿を疑う人に3か月に1回。糖尿病のない人は算定できない。CKD 診療ガイド2024 表1-4 の注は、試験紙で 1+ 以上の人も対象外としている</td><td><b>KDIGO 2024</b>：最初は尿 ACR で測る（PP）。随時尿の ACR 30 mg/g 以上は早朝第1尿で確かめる（PP）。ACR 300 mg/g 以上は PCR 500 mg/g 以上にほぼ当たる<br><b>NICE</b>：少量の蛋白尿を拾いやすい ACR を PCR より優先</td></tr>
             <tr><td>慢性かどうか</td><td><b>GL2023</b>：3か月を越えて続くことで診断</td><td><b>KDIGO 2024</b>：1回の異常値で慢性と決めない（PP）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>紹介する目安</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">紹介する目安</span><span class="fd__sum fdx">日本は G3b 以下すべて、G3a の A2・A3（40歳未満は A1 も）、3か月以内に 30% 以上の悪化、G1・G2 の A3 か血尿ありの A2。KDIGO は持続する 20% 超の低下（薬の開始時は 30% 超）、続く ACR 700 mg/g 超などで、5年の腎不全リスク 3〜5% も目安にしてよいとする</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>目安</th><th>日本（紹介基準 2024年版）</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -640,23 +704,8 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
             <tr><td>尿</td><td>G1・G2 は A3、または A2 で血尿あり</td><td><b>KDIGO 2024</b>：ACR 300 mg/g 以上が続き血尿もある、ACR 700 mg/g 超が続く、アルブミン尿の多い人で ACR が2倍以上<br><b>NICE</b>：ACR 70 mg/mmol 以上（糖尿病が原因で治療が適切なら除く）</td></tr>
             <tr><td>腎不全のリスク式</td><td>紹介基準には入っていない</td><td><b>KDIGO 2024</b>：G3〜G5 では腎不全リスクの式を使う（1A）。5年のリスク 3〜5% を、eGFR と ACR に加えて紹介の目安にしてよい（PP）<br><b>NICE</b>：4変数 KFRE で5年 5% 超</td></tr>
             <tr><td>そのほか</td><td>紹介基準には、ほかの項目はない</td><td><b>KDIGO 2024</b>：原因が分からない、遺伝性、再発する広い腎結石、4剤以上でも下がらない高血圧、続く K の異常、アシドーシス・貧血・骨の病気、説明のつかない赤血球円柱や血尿</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>腎臓を守る薬の始め方</h3>
-        <p class="lede">帯は、日本の資料で始めてよい eGFR の範囲を表した模式図。帯の下の字に、薬ごとの条件を書いた。</p>
-        <figure class="eg" id="egStart"><figcaption><b>始めてよい eGFR は薬ごとに違う（日本の資料）</b><span>帯は始めてよい範囲を表した模式図で、推奨の強さは表さない。KDIGO は SGLT2 阻害薬を eGFR 20 以上、フィネレノンを 25 超で始める。K の条件は下の表にある。</span></figcaption><p class="eg__leg"><span><i class="eg__sw eg__s--go"></i>始めてよい</span><span><i class="eg__sw eg__s--care"></i>慎重に判断する・量を減らす</span><span><i class="eg__sw eg__s--keep"></i>新しく始めない（飲んでいれば続けてよい：JSN）</span><span><i class="eg__sw eg__s--halt"></i>新しく始めない（飲んでいれば続けるかを慎重に判断）</span><span><i class="eg__sw eg__s--stop"></i>禁忌</span></p><div class="eg__lane"><p class="eg__lbl"><b>RAS 阻害薬</b><small>ACE 阻害薬・ARB</small></p><div class="eg__trk" role="img" aria-label="RAS 阻害薬：eGFR 30〜90以上：始めてよい、eGFR 0〜30：慎重に判断する・量を減らす"><i class="eg__s eg__s--go" style="left:0.00%;width:66.67%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:66.67%;width:33.33%" title="慎重に判断する・量を減らす"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">30 未満は少量から慎重に始める（CKD 診療ガイド2024、JSH2025）。飲んでいる人は G4・G5 でも一律に中止しないことを提案（GL2023、2C）</p></div><div class="eg__lane"><p class="eg__lbl"><b>ダパグリフロジン</b><small>フォシーガ</small></p><div class="eg__trk" role="img" aria-label="ダパグリフロジン：eGFR 25〜90以上：始めてよい、eGFR 15〜25：慎重に判断する・量を減らす、eGFR 0〜15：新しく始めない（飲んでいれば続けてよい：JSN）"><i class="eg__s eg__s--go" style="left:0.00%;width:72.22%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:72.22%;width:11.11%" title="慎重に判断する・量を減らす"></i><i class="eg__s eg__s--keep" style="left:83.33%;width:16.67%" title="新しく始めない（飲んでいれば続けてよい：JSN）"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">電子添文：25 未満で必要性を慎重に判断。JSN：20 未満で始めるエビデンスはなく、15 未満では新しく始めない。透析になれば効能の対象外</p></div><div class="eg__lane"><p class="eg__lbl"><b>エンパグリフロジン</b><small>ジャディアンス</small></p><div class="eg__trk" role="img" aria-label="エンパグリフロジン：eGFR 20〜90以上：始めてよい、eGFR 15〜20：慎重に判断する・量を減らす、eGFR 0〜15：新しく始めない（飲んでいれば続けてよい：JSN）"><i class="eg__s eg__s--go" style="left:0.00%;width:77.78%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:77.78%;width:5.56%" title="慎重に判断する・量を減らす"></i><i class="eg__s eg__s--keep" style="left:83.33%;width:16.67%" title="新しく始めない（飲んでいれば続けてよい：JSN）"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">電子添文：20 未満で必要性を慎重に判断。JSN：15 未満では新しく始めない。透析になれば効能の対象外</p></div><div class="eg__lane"><p class="eg__lbl"><b>カナグリフロジン</b><small>2型糖尿病を合併する CKD</small></p><div class="eg__trk" role="img" aria-label="カナグリフロジン：eGFR 30〜90以上：始めてよい、eGFR 0〜30：新しく始めない（飲んでいれば続けるかを慎重に判断）"><i class="eg__s eg__s--go" style="left:0.00%;width:66.67%" title="始めてよい"></i><i class="eg__s eg__s--halt" style="left:66.67%;width:33.33%" title="新しく始めない（飲んでいれば続けるかを慎重に判断）"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i></div><p class="eg__nt">電子添文：30 未満では新しく始めない。飲んでいて 30 を切ったら、続けるかを慎重に判断</p></div><div class="eg__lane eg__lane--mk"><p class="eg__lbl"><b>フィネレノン</b><small>2型糖尿病を合併する CKD</small></p><div class="eg__trk" role="img" aria-label="フィネレノン：eGFR 25〜90以上：始めてよい、eGFR 0〜25：慎重に判断する・量を減らす"><i class="eg__s eg__s--go" style="left:0.00%;width:72.22%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:72.22%;width:27.78%" title="慎重に判断する・量を減らす"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i><i class="eg__mk" style="left:33.33%"><span>量の境</span></i></div><p class="eg__nt">電子添文：60 以上は 20 mg、60 未満は 10 mg から。25 未満は適否を慎重に判断。末期腎不全か透析になったら中止</p></div><div class="eg__lane eg__lane--mk"><p class="eg__lbl"><b>メトホルミン</b><small>メトグルコ</small></p><div class="eg__trk" role="img" aria-label="メトホルミン：eGFR 60〜90以上：始めてよい、eGFR 30〜60：慎重に判断する・量を減らす、eGFR 0〜30：禁忌"><i class="eg__s eg__s--go" style="left:0.00%;width:33.33%" title="始めてよい"></i><i class="eg__s eg__s--care" style="left:33.33%;width:33.33%" title="慎重に判断する・量を減らす"></i><i class="eg__s eg__s--stop" style="left:66.67%;width:33.33%" title="禁忌"></i><i class="eg__tk" style="left:33.33%"></i><i class="eg__tk" style="left:50.00%"></i><i class="eg__tk" style="left:66.67%"></i><i class="eg__tk" style="left:72.22%"></i><i class="eg__tk" style="left:77.78%"></i><i class="eg__tk" style="left:83.33%"></i><i class="eg__mk" style="left:50.00%"><span>量の境</span></i></div><p class="eg__nt">電子添文：45 以上 60 未満は1日 1,500 mg まで、30 以上 45 未満は 750 mg まで（有益性が上回るときだけ）、30 未満は禁忌</p></div><div class="eg__lane eg__lane--axis"><p class="eg__lbl"></p><div class="eg__axis"><span style="left:0.00%">90</span><span style="left:33.33%">60</span><span style="left:50.00%">45</span><span style="left:66.67%">30</span><span style="left:72.22%">25</span><span style="left:77.78%">20</span><span style="left:83.33%">15</span><span style="left:100.00%">0</span></div><p class="eg__nt">eGFR（mL/分/1.73 m²）。左ほど高く、右へ行くほど腎機能が下がる</p></div></figure>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>薬</th><th>日本の効能（電子添文）</th><th>日本の始める条件</th><th>KDIGO・米国</th></tr></thead>
-          <tbody>
-            <tr><td>RAS 阻害薬（ACE 阻害薬・ARB）</td><td>降圧薬。一部に腎症の効能がある（NE-30）</td><td><b>血圧ステートメント2026</b>：蛋白尿（A2・A3）があれば第一選択<br><b>JDS GL2024</b>：アルブミン尿のある糖尿病性腎症に推奨（A）<br><b>CKD 診療ガイド2024・JSH2025</b>：腎機能が下がった人には少量から始める（JSH2025 は eGFR 30 未満で低用量から）<br><b>GL2023</b>：G4・G5 で飲んでいる RAS 阻害薬は、一律に中止しないことを提案（2C）</td><td><b>KDIGO 2024</b>：糖尿病なしの A3 は 1B、A2 は 2C。糖尿病ありの A2〜A3 は 1B。eGFR 30 未満でも続ける（PP）</td></tr>
-            <tr><td>SGLT2 阻害薬</td><td><b>フォシーガ 10 mg・ジャディアンス 10 mg</b>：CKD（糖尿病の有無を問わない。末期腎不全・透析中を除く。1型糖尿病の合併には別の注意がある）<br><b>カナグル 100 mg</b>：2型糖尿病を合併する CKD</td><td><b>GL2023</b>：糖尿病ありは推奨（1A）。糖尿病なしは蛋白尿があれば推奨（1B）、なければエビデンスがないとした<br><b>CKD 診療ガイド2024・JSN の recommendation</b>：糖尿病関連腎臓病では第一選択。糖尿病も蛋白尿もなければ、eGFR 60 未満でベネフィットを勘案して慎重に検討<br><b>JSN の recommendation</b>：20 未満で始めるエビデンスはなく、15 未満では新しく始めない。始めたあとに 15 を切っても続けてよい<br><b>電子添文</b>：フォシーガは 25 未満、ジャディアンスは 20 未満で必要性を慎重に判断。カナグルは 30 未満で新しく始めず、飲んでいて 30 を切ったら続けるかを慎重に判断</td><td><b>KDIGO 2024</b>：2型糖尿病で eGFR 20 以上は 1A。糖尿病によらず eGFR 20 以上で ACR 200 mg/g 以上か心不全があれば 1A。eGFR 20〜45 で ACR 200 未満は 2B<br><b>FDA（ダパグリフロジン）</b>：25 未満では始めることを勧めない</td></tr>
-            <tr><td>フィネレノン（ケレンディア）</td><td>2型糖尿病を合併する CKD（末期腎不全・透析中を除く）。ACE 阻害薬か ARB を飲んでいる人に足す（これらが適さない場合を除く）</td><td><b>電子添文</b>：K 4.8 以下で始めるのが原則。5.0 超 5.5 以下は適否を慎重に判断し、5.5 超は禁忌。eGFR 25 未満は適否を慎重に判断。eGFR 60 以上は 20 mg、60 未満は 10 mg から<br><b>CKD 診療ガイド2024</b>：K が正常でアルブミン尿があるときに考慮<br><b>JDS GL2024</b>：腎症の進行抑制に「寄与し得る」（B）</td><td><b>KDIGO 2024</b>：2型糖尿病・eGFR 25 超・K が正常で、RAS 阻害薬の最大量でもアルブミン尿 30 mg/g 超が残れば提案（2A。KDIGO 2022 は 25 以上・30 以上）<br><b>FDA</b>：K 5.0 超では始めない</td></tr>
-            <tr><td>GLP-1 受容体作動薬（セマグルチド）</td><td>2型糖尿病だけ。<b>CKD の効能はない</b></td><td><b>JDS GL2024</b>：2型糖尿病の腎症の進行抑制に有効（B）。FLOW より前の版<br><b>CKD 診療ガイド2024</b>：腎機能によらず慎重に使える（エキセナチドは G4 以降で禁忌）</td><td><b>FDA</b>：2型糖尿病の CKD で、eGFR の低下・末期腎不全・心血管死を減らす効能（オゼンピック）。腎機能で量を変えない<br><b>KDIGO 2024</b>：血糖が目標に届かないときに長時間作用型を推奨（1B）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>主な試験</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">主な試験</span><span class="fd__sum fdx">SGLT2 阻害薬3つ・フィネレノン2つ・セマグルチド（FLOW）に、RAS 阻害薬の中止（STOP-ACEi：eGFR に差なし）、重曹、透析を早く始める（IDEAL：死亡は変わらない）を加えた9行。腎の複合評価項目の定義が試験ごとに違うので、HR は横に比べない</span></summary><div class="fd__body">
         <p class="lede">腎の複合評価項目の定義（eGFR の 40%・50% 低下、Cr の倍化など）が試験ごとに違うので、HR の大きさは横に比べない。NEJM の試験は抄録と登録サイトの結果で確かめた。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>試験</th><th>薬</th><th>対象</th><th>主要評価項目</th></tr></thead>
@@ -670,10 +719,8 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
             <tr><td>STOP-ACEi</td><td>RAS 阻害薬の中止と継続</td><td>eGFR 30 未満で進行する CKD（411人）</td><td>3年後の eGFR の差 −0.7（−2.5〜1.0）。末期腎不全か腎代替療法は HR 1.28（0.99–1.65）</td></tr>
             <tr><td>UBI・BiCARB・VALOR-CKD</td><td>重曹・veverimer</td><td>代謝性アシドーシスのある CKD</td><td>非盲検の UBI は Cr の倍化が減った（HR 0.36）。盲検の BiCARB（60歳以上・eGFR 30 未満、主要評価項目は身体機能）と VALOR-CKD（2群の重炭酸の差は約 1 mEq/L）は腎機能の低下に差がなかった</td></tr>
             <tr><td>IDEAL</td><td>透析を早く始める（推算 GFR 10〜14）と遅く始める</td><td>進行した CKD</td><td>死亡は変わらない（HR 1.04、0.83–1.30）。遅く始める群（予定は推算 GFR 5〜7）の 76% は、症状のため予定より早く始めた</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>始めたあとの eGFR と K</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">始めたあとの eGFR と K</span><span class="fd__sum fdx">RAS 阻害薬は2〜4週で K と Cr を測り、Cr の上昇 30% 未満なら続けてよく、K 5.5 以上で休薬や紹介を考える。SGLT2 阻害薬は2週〜2か月で eGFR。フィネレノンは4週後に測り、K 4.8 以下かつ eGFR の低下が 30% 以内なら増量、5.5 超で中止。「30%」の指すものは資料で違う</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>測る時期</th><th>eGFR の低下をどこまで許すか</th><th>K の扱い</th></tr></thead>
           <tbody>
@@ -687,10 +734,8 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
           <tbody>
             <tr><td>Cr の上昇（続けてよい上限）</td><td>CKD 診療ガイド2024 の RA 系阻害薬の項、JSH2025 の表9-4、KDIGO の PP 3.6.4</td></tr>
             <tr><td>eGFR の低下（紹介・中止・原因を調べる目安）</td><td>GL2023 の紹介の目安、JSH2025 の ARB の項、KDIGO の図21・図48</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>合併症の目標</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">合併症の目標</span><span class="fd__sum fdx">腎性貧血は Hb 10 未満にならないよう治療開始を考え、保存期の ESA で 13 以上を目指さない。鉄は TSAT 20% 未満かフェリチン 100 未満で補う。静脈血 HCO3⁻ 22 以上、K 4.0 以上 5.5 未満、食塩 6 g/日未満。スタチン・CKD-MBD の P・3種のワクチンも並べた</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>合併症</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -703,10 +748,8 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
             <tr><td>食事</td><td><b>GL2023</b>：食塩 6 g/日未満（1C）<br><b>食事療法基準2026</b>：蛋白を制限するなら、G3a で 0.8〜1.0、G3b 以降で 0.6〜0.8 g/kg 標準体重/日を標準とし、サルコペニアがあれば緩める。K は予防のためには制限しない<br><b>JDS GL2024</b>：糖尿病性腎症の蛋白制限は、勧めるか決められない（U）</td><td><b>KDIGO 2024</b>：G3〜G5 は蛋白 0.8 g/kg/日（2C）。Na 2 g/日未満（食塩 5 g 未満、2C）</td></tr>
             <tr><td>CKD-MBD</td><td><b>JSDT 2025</b>：保存期の G3b 以上では、上がった P を正常域に下げることを目指す。詳しくは「CKD-MBD」のページ</td><td><b>KDIGO 2024</b>：KDIGO 2017 の CKD-MBD GL による</td></tr>
             <tr><td>ワクチン</td><td><b>GL2023</b>：B 型肝炎・インフルエンザ・肺炎球菌のワクチンを強く推奨（1D）</td><td>今回は調べていない</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>腎機能で量を変える薬・避けたい薬</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">腎機能で量を変える薬・避けたい薬</span><span class="fd__sum fdx">NSAIDs は重い腎機能障害で禁忌（ロキソニン）。メトホルミンは eGFR 30 未満で禁忌、30〜45 未満は有益性が上回るときだけ1日 750 mg まで。ヨード造影剤は静注 eGFR 30 未満・動脈内 60 未満で予防策、ガドリニウムは透析中・30 未満・急性腎不全でできる限り避ける。DOAC の量も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -717,10 +760,8 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
             <tr><td>DOAC（心房細動）</td><td><b>電子添文</b>：エリキュース・リクシアナ・イグザレルトは CCr 15 未満、プラザキサは 30 未満で禁忌。イグザレルトは CCr 30〜49 で 10 mg、15〜29 は適否を慎重に検討し、使うなら 10 mg。リクシアナは CCr 30〜50 で 30 mg、15〜29 は有効性・安全性が確立しておらず適否を慎重に判断し、使うなら 30 mg。エリキュースは 80歳以上・体重 60 kg 以下・Cr 1.5 mg/dL 以上の2つ以上で 2.5 mg を1日2回</td><td><b>KDIGO 2024</b>：G1〜G4 ではワルファリンより DOAC（1C）</td></tr>
             <tr><td>腎臓から出る薬の量</td><td><b>GL2023</b>：電子添文の腎機能別の量は、治験で使った評価法で読む<br><b>CKD 診療ガイド2024</b>：体表面積で補正しない GFR（mL/分）を使う<br><b>電子添文</b>：ガバペンチン・プレガバリン・バラシクロビルなどは CCr ごとの量がある</td><td><b>KDIGO 2024</b>：多くは eGFRcr で足りる。治療域が狭い薬は eGFRcr-cys か実測の GFR（PP）</td></tr>
             <tr><td>手術・絶食・シックデイのとき</td><td><b>JSN の recommendation</b>：食事がとれない手術では、SGLT2 阻害薬を3日前から休み、食べられるようになってから再開する。シックデイ（脱水・食事がとれない急な病気）では休薬・中止を考える<br><b>電子添文</b>：SGLT2 阻害薬3剤は、手術前後・重い感染症・重い外傷で禁忌</td><td><b>KDIGO 2024</b>：メトホルミン・ACE 阻害薬・ARB・SGLT2 阻害薬を予定手術の48〜72時間前に止めることを考える。脱水を伴う急な病気で薬を止めたら、いつ再開するかを本人に伝えて記録する（PP 4.3.2）。再開を忘れると害になる</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>腎代替療法の準備</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-7"><summary><span class="fd__ttl">腎代替療法の準備</span><span class="fd__sum fdx">eGFR 30 未満で血液透析・腹膜透析・移植の説明を始め、ドナーの候補がいれば移植施設へ一度紹介する。シャントは導入の少なくとも1か月前に作る。透析は GFR 15 未満で必要性が出て、症状・ADL・栄養から、透析でしか避けられないときに始める。選ばない人には保存的腎臓療法を伝える</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>時期</th><th>日本</th><th>KDIGO 2024</th></tr></thead>
           <tbody>
@@ -728,12 +769,11 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
             <tr><td>移植とシャントの準備</td><td><b>CKD 診療ガイド2024</b>：ドナーの候補がいれば eGFR 30 未満で一度移植施設へ紹介する。献腎の先行的腎移植の登録は成人で eGFR 15 未満<br><b>血液透析導入 GL2013</b>：シャントは導入の少なくとも1か月前に作る（2C）</td><td>GFR 15〜20 未満か、2年のリスク 40% 超で、先行的腎移植と透析のアクセスを計画する（PP）</td></tr>
             <tr><td>透析を始める</td><td><b>血液透析導入 GL2013</b>：GFR 15 未満で必要性が出てくる（1D）。症状・ADL・栄養から、透析でしか避けられないときに始める（1D）。症状がなくても GFR 2 までに始める（2C）<br><b>腹膜透析 GL2019</b>：GFR 6.0 未満で導入を考える</td><td>症状・QOL・希望・検査をまとめて判断する。多くは GFR 5〜10 だが、いつもではない（PP）</td></tr>
             <tr><td>透析を選ばない</td><td><b>JSDT 2020 の提言</b>：患者が腎代替療法を選ばないと申し出たら、保存的腎臓療法の情報を伝える</td><td>保存的腎臓療法を、腎代替療法を選ばない人の選択肢として支える（PP）</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">ヒートマップの色が表すリスク、流れ図、試験から言える8つのこと（初期の eGFR 低下・糖尿病のない CKD・eGFR 30 未満でも RAS 阻害薬を一律にやめないなど）</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>ヒートマップの色は、eGFR が低いほど、尿蛋白が多いほど、死亡・末期腎不全・心血管死亡のリスクが上がることを表している。だから CKD は eGFR だけでなく尿でも重さを測り、尿蛋白を減らして腎機能の低下をゆっくりにする薬を、早いうちから重ねていく。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>重さを決めたら、腎臓を守る薬を重ねていく</b><span>共通の入口のあと、左は日本（GL2023・CKD 診療ガイド2024・JSN の recommendation・電子添文）、右は KDIGO 2024 の、薬を重ねる順番を図にしたもの。箱には要点だけを書いた。始めてよい eGFR と K の扱いは早見表、推奨の強さは「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">eGFR 60 未満か、尿蛋白がある</span><span class="fc__sub">1回の値では決めない</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>3か月を越えて続く？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">AKI や一時的な変化を考える</span><span class="fc__sub">時間をおいて測り直す</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">G 区分×尿の区分で重さを決める</span><span class="fc__sub">早見表のヒートマップ</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>紹介基準に当たる？</span><small>日本は G3b 以下・3か月で 30% 以上の悪化など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">腎臓内科に紹介する</span><span class="fc__sub">薬は紹介と並行して始める</span></div></div></div><div class="fc__arrow"><span>いいえ・並行して</span></div><div class="fc__box"><span class="fc__t">降圧の目標を決める</span><span class="fc__sub">日本は原則 130/80 未満</span></div><div class="fc__fork"><span>薬を重ねる<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本</p><div class="fc__box"><span class="fc__t">RAS 阻害薬</span><span class="fc__sub">蛋白尿（A2・A3）があれば第一選択</span></div><div class="fc__arrow"><span>並べて使う</span></div><div class="fc__box"><span class="fc__t">SGLT2 阻害薬</span><span class="fc__sub">糖尿病あり、または蛋白尿あり</span></div><div class="fc__arrow"><span>2型糖尿病でアルブミン尿が残れば</span></div><div class="fc__box"><span class="fc__t">フィネレノンを考える</span><span class="fc__sub">原則 K 4.8 以下で始める</span></div><div class="fc__arrow"><span>2〜4週後（フィネレノンは4週後）</span></div><div class="fc__box fc__box--x"><span class="fc__t">K と eGFR を測る</span><span class="fc__sub">3か月以内に 30% 以上の低下で紹介</span></div><p class="fc__foot">糖尿病関連腎臓病では SGLT2 阻害薬が第一選択。糖尿病も蛋白尿もなければ eGFR 60 未満で慎重に検討（CKD 診療ガイド2024）。SGLT2 阻害薬は eGFR 15 未満で新しく始めない（JSN）。糖尿病のない CKD に使えるのはダパグリフロジン 10 mg とエンパグリフロジン 10 mg。GLP-1 受容体作動薬は日本では CKD の効能がない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（KDIGO 2024）</p><div class="fc__box"><span class="fc__t">RAS 阻害薬</span><span class="fc__sub">A2・A3（糖尿病なしの A2 は 2C）</span></div><div class="fc__arrow"><span>足す</span></div><div class="fc__box"><span class="fc__t">SGLT2 阻害薬</span><span class="fc__sub">eGFR 20 以上（20〜45・ACR 200 未満は 2B）</span></div><div class="fc__arrow"><span>2型糖尿病でアルブミン尿が残れば</span></div><div class="fc__box"><span class="fc__t">フィネレノンを提案（2A）</span><span class="fc__sub">eGFR 25 超・K が正常</span></div><div class="fc__arrow"><span>血糖が届かなければ</span></div><div class="fc__box fc__box--x"><span class="fc__t">GLP-1 受容体作動薬（1B）</span><span class="fc__sub">長時間作用型</span></div><p class="fc__foot">RAS 阻害薬は4週以内の Cr の上昇が 30% を超えなければ続ける（PP）。SGLT2 阻害薬は始めたら eGFR 20 を切っても続けるのが妥当（PP）。米国 FDA はセマグルチド（オゼンピック）に2型糖尿病の CKD の効能を認めている。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -747,11 +787,11 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
           <li><b>重曹の効果は、試験によって結果が分かれる</b>：非盲検の UBI では腎機能の低下が減ったが、盲検の BiCARB と VALOR-CKD では差がなかった。日本の GL は、浮腫の悪化に注意しながら使うことを「提案」（2B）にとどめている。</li>
           <li><b>透析は eGFR の数字ではなく症状で始める</b>：IDEAL では、早く始めても死亡は変わらず、遅く始める予定の群も多くは症状のために早めに始めた。日本の血液透析導入 GL も、GFR 15 未満で必要性が出てきたら、症状・ADL・栄養から判断するとしている（1D）。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">降圧の目標は日本が原則 130/80 未満、KDIGO は耐えられれば収縮期 120 未満（2B）。紹介・SGLT2 阻害薬・フィネレノン・貧血の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -761,11 +801,11 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
             <tr><td>SGLT2 阻害薬：蛋白尿の少ない CKD</td><td>糖尿病がなく蛋白尿もない人は、GL2023 はエビデンスがないとした。CKD 診療ガイド2024 と JSN の recommendation は、eGFR 60 未満ならベネフィットを勘案して慎重に検討する</td><td><b>KDIGO</b>：eGFR 20〜45 なら ACR 200 mg/g 未満でも提案（2B）<br><b>ESC 2026</b>：糖尿病がなく eGFR 20〜44・UACR 20 mg/mmol 未満なら考慮（IIa・B）<br><b>NICE</b>：eGFR 20〜45 未満は ACR を問わない</td></tr>
             <tr><td>フィネレノンと GLP-1 受容体作動薬</td><td><b>フィネレノン</b>：2型糖尿病の CKD に効能。JDS GL2024 は B。電子添文に、日本人で効果が弱い可能性の注意<br><b>GLP-1 受容体作動薬</b>：CKD の効能はない</td><td><b>フィネレノン</b>：KDIGO は提案（2A）、ESC 2023 は推奨（I・A。eGFR 60 超は UACR 300 mg/g 以上が条件）。FDA は 2026年9月に1型糖尿病の CKD（UACR を下げる）も効能に入れた<br><b>GLP-1 受容体作動薬</b>：FDA はオゼンピックに2型糖尿病の CKD の効能を認めた。ESC 2026 は FLOW の対象に当たる人にセマグルチド 1.0 mg/週を推奨（I・A）</td></tr>
             <tr><td>腎性貧血とアシドーシス</td><td><b>貧血</b>：Hb 10（JSN）〜11（JSDT）を下限の目安にし、13 以上を目指さない<br><b>アシドーシス</b>：静脈血 HCO3⁻ 22 以上を目指す（CKD 診療ガイド2024）</td><td><b>貧血</b>：KDIGO 2026 は ESA 中は 11.5 未満（1D）。ESA を HIF-PH 阻害薬より先に使う（2D）<br><b>アシドーシス</b>：KDIGO は重炭酸 18 未満などで薬を考える（PP）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（70歳・eGFR 34・尿蛋白 0.8 g/gCr）：次に足す薬と、紹介するか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>70歳の女性で、高血圧性腎硬化症と考えられる。eGFR は 34（3か月前は 36）で、尿蛋白は 0.8 g/gCr、尿潜血は陰性だった。糖尿病はない。オルメサルタン 20 mg を飲んでいて、診察室血圧は 136/78 mmHg、K は 4.9 mEq/L、Hb は 10.6 g/dL だった。次に足す薬と、紹介するかどうかを考える（症例は架空）。</summary><div>
         <ul class="kp">
@@ -773,11 +813,10 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
           <li><b>米国</b>：尿蛋白 0.8 g/gCr は ACR 200 mg/g 以上にほぼ当たるので、KDIGO 2024 でも SGLT2 阻害薬を推奨する（1A）。KDIGO は G3〜G5 で腎不全リスクの式を使うよう推奨し（1A）、5年リスク 3〜5% を eGFR や尿の基準に加えて紹介の目安にしてよいとする（PP）。尿蛋白から ACR を 300〜500 mg/g と見積もると、この人の4変数 KFRE の5年リスクはおよそ 10% で、貧血もあるので、KDIGO でも紹介に当たる。ARB は耐えられる最大量まで増やすことを考え（PP）、降圧は、耐えられれば収縮期 120 未満を目指す（2B）。</li>
           <li><b>教えるポイント</b>：蛋白尿のある CKD では、RAS 阻害薬に SGLT2 阻害薬を重ねる（3ステップの2）。紹介は、日本は eGFR と尿の区分で決め、KDIGO は腎不全リスクの式も使う（3ステップの3）。</li>
         </ul>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・試験など41件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン 2023. 東京医学社, 2023.</li>
         <li>日本腎臓学会. CKD 診療ガイド 2024. 東京医学社, 2024（学会公開 PDF v3、正誤表は第4刷まで 2025年10月30日更新）.</li>
@@ -821,7 +860,7 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
         <li>Cooper BA, et al. A randomized, controlled trial of early versus late initiation of dialysis (IDEAL). N Engl J Med 2010;363:609–619. PMID 20581422</li>
         <li>Oshima M, et al. Insights from CREDENCE trial indicate an acute drop in estimated glomerular filtration rate during treatment with canagliflozin with implications for clinical practice. Kidney Int 2021;99:999–1009. PMID 33316282</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -844,6 +883,51 @@ eGFRと尿で重さを読み、腎臓を守る薬は、始めたあとの小さ�
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

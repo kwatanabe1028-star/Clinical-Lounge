@@ -522,6 +522,55 @@
     .ld figcaption { margin: 8px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
     @media (max-width: 640px) { .ld__row { grid-template-columns: 1fr; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="CKD の糖尿病・脂質・尿酸の薬">
 <div id="lg-header"></div>
@@ -538,17 +587,19 @@
         3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
         <small>内科カリキュラム NE-35 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1</small>
       </p>
-      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-34_CKDで腎を守る薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD で腎を守る薬 →</a><a class="lg-rel__a" href="NE-27_腎性貧血.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎性貧血 →</a><a class="lg-rel__a" href="NE-36_CKDの食事.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の食事 →</a><a class="lg-rel__a" href="NE-38_CKDの腎毒性の予防.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の腎毒性の予防 →</a></p>
+      <details class="fd fd--rel"><summary><span class="fdx">関連ページ（5本）</span></summary><p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-34_CKDで腎を守る薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD で腎を守る薬 →</a><a class="lg-rel__a" href="NE-27_腎性貧血.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎性貧血 →</a><a class="lg-rel__a" href="NE-36_CKDの食事.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の食事 →</a><a class="lg-rel__a" href="NE-38_CKDの腎毒性の予防.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の腎毒性の予防 →</a></p></details>
       <hr class="lg-pagehead__rule" />
     </div>
     <section class="kp1" id="brief" aria-labelledby="brief-ttl">
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">腎機能が落ちるほど薬とインスリンが体に残るので、eGFR を見て量と種類を選び直す。</h2>
-        <p class="kp1__lede">CKD の糖尿病・脂質・尿酸の薬の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">血糖</span><span class="fdx">HbA1c は 7.0% 未満を目安にしながら、低血糖を起こしやすい人では個別に目標を決める（ガイド2024）。</span></li><li><span class="tag fdx">測り方</span><span class="fdx">G4 以降と透析では HbA1c が実際より低く出やすく、透析ではグリコアルブミン（GA）を主に見る。</span></li><li><span class="tag fdx">禁忌の線</span><span class="fdx">SU 薬・ピオグリタゾン・ナテグリニドの電子添文には eGFR の線がない。ガイド2024 は G4 以降（eGFR 30 未満）でこの3つを禁忌とし、透析学会のガイド2025 は透析で SU 薬・チアゾリジン薬・メトホルミンを禁忌とする。</span></li><li><span class="tag fdx">脂質</span><span class="fdx">透析をしていない CKD では、スタチンか、スタチンとエゼチミブを使う（GL2023 は 2B で提案、KDIGO 2013 は 50歳以上で eGFR 60 未満なら 1A）。</span></li><li><span class="tag fdx">尿酸</span><span class="fdx">痛風関節炎や痛風結節があれば 6.0 mg/dL 以下を目標にし、腎障害のある人では原則として尿酸生成抑制薬を使う（痛風 GL）。</span></li><li><span class="tag fdx">始めの量</span><span class="fdx">アロプリノールは腎機能に合わせて少ない量から始める（量は早見表）。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">血糖は低血糖を避けて目標を決める・脂質は透析の前にスタチン・尿酸は痛風があれば 6.0 以下の3つと、落とし穴3つ（「重篤な腎機能障害」の線・目標どおりの HbA1c でも低血糖を疑う・アロプリノールを通常量で始めない）</span></summary><div class="fd__body"><p class="kp1__lede">CKD の糖尿病・脂質・尿酸の薬の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>血糖は低血糖を避けて目標を決める</b><span>HbA1c は 7.0% 未満を目安にしながら、低血糖を起こしやすい人では個別に目標を決める（ガイド2024）。顕性アルブミン尿の糖尿病関連腎臓病では、GL2023 が 2C で提案している。腎機能が落ちるとインスリンと薬が体から抜けにくくなり、腎で糖を作る力も落ちるので、重い低血糖が増える。G4 以降と透析では HbA1c が実際より低く出やすく、透析ではグリコアルブミン（GA）を主に見る。KDIGO 2022 は &lt;6.5% から &lt;8.0% の間で個別に決め（1C）、透析の人には当てはめない。薬ごとの eGFR の線と透析の GA の目標は早見表にある。</span></li>
         <li><span class="kp1__no">2</span><b>脂質は透析の前にスタチンを始める</b><span>透析をしていない CKD では、スタチンか、スタチンとエゼチミブを使う（GL2023 は 2B で提案、KDIGO 2013 は 50歳以上で eGFR 60 未満なら 1A）。根拠の SHARP では主要動脈硬化イベントが 17% 減った。透析の人だけでは有意差がなかった（透析と非透析の差も有意でない）うえ、透析で始めた 4D と AURORA でも差がなかった。KDIGO は透析から新しく始めないことを提案し（2A）、飲んでいれば続けるとする（2C）。日本の資料は透析で始めないとは書いておらず、向きが割れている。LDL の目標は日本の動脈硬化 GL が置き、KDIGO は置かない（早見表）。</span></li>
         <li><span class="kp1__no">3</span><b>尿酸は痛風があれば 6.0 以下へ下げる</b><span>痛風関節炎や痛風結節があれば 6.0 mg/dL 以下を目標にし、腎障害のある人では原則として尿酸生成抑制薬を使う（痛風 GL）。痛風のない高尿酸血症で腎を守る目的に下げるかは、日本の GL2023 が「考慮してもよい」（2C）とし、KDIGO 2024 は使わないことを提案する（2D）。FEATHER と CKD-FIX は eGFR の変化、PERL はイオヘキソールで測った GFR を見て、どれも差がなかった。アロプリノールは腎機能に合わせて少ない量から始める（量は早見表）。</span></li>
@@ -561,7 +612,7 @@
           <li><b>HbA1c が目標どおりでも、低血糖を疑う目を残す</b>：腎性貧血・ESA・輸血・透析と、鉄欠乏性貧血の回復期では、HbA1c が実際より低く出る。GA も低アルブミン血症やネフローゼで低く出るので、症状と血糖の実測を併せて見る。患者が自分で使う CGM（持続血糖測定）の加算は、インスリンなどを毎日自己注射していて血糖の変動が大きい人が対象だ。低血糖を繰り返す2型糖尿病では、医療機関で付ける CGM（D231-2）を検査として算定でき、患者の条件にインスリンは入っていない（施設の基準は別にある）。</li>
           <li><b>アロプリノールを通常量で始めない</b>：腎機能が落ちると活性代謝物のオキシプリノールがたまり、腎不全の人で副作用が出ると重い経過をたどることがある（電子添文）。重い薬疹は HLA-B*58:01 を持つ人に多く、ACR 2020 は東南アジア系（漢民族・韓国人・タイ人など）とアフリカ系の米国人で開始前の検査を条件付きで勧めるが、日本の GL は検査を勧めていない。フェブキソスタットは、心血管病のある痛風の CARES で全死亡と心血管死がアロプリノールより多く、電子添文も注意を促している。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -586,6 +637,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -602,8 +655,8 @@
         <p class="lede">日本の電子添文とガイドから作った目安の図。数字のない「重篤な腎機能障害」は、ガイド2024 の表4-2（G4 以降）と透析学会のガイド2025 で補った。</p>
         <figure class="mx" id="mxDm"><p class="mx__leg"><span><b class="mx__sw mx__c--ok">○</b>使える</span><span><b class="mx__sw mx__c--care">△</b>減量・慎重に</span><span><b class="mx__sw mx__c--no">×</b>禁忌・使わない</span></p><p class="mx__swipe">表の中で縦にも横にも送れます（見出しは残ります）</p><div class="mx__wrap" tabindex="0" role="region" aria-label="eGFR 別の糖尿病薬の早見表（表の中で縦横にスクロールできます）"><table class="mx__t"><thead><tr><th class="mx__corner" scope="col">薬＼eGFR</th><th scope="col"><span>60 以上</span><small>G1・G2</small></th><th scope="col"><span>45〜59</span><small>G3a</small></th><th scope="col"><span>30〜44</span><small>G3b</small></th><th scope="col"><span>15〜29</span><small>G4</small></th><th scope="col"><span>15 未満</span><small>G5（透析なし）</small></th><th scope="col"><span>透析</span></th></tr></thead><tbody><tr><th scope="row"><span>メトホルミン</span><small>メトグルコ</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・最大 1,500 mg"><b>△</b><small>最大 1,500 mg</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・最大 750 mg"><b>△</b><small>最大 750 mg</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>SU 薬</span><small>アマリール・グリミクロン</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>ナテグリニド</span><small>スターシス・ファスティック</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低用量から"><b>△</b><small>低用量から</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低用量から"><b>△</b><small>低用量から</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>ミチグリニド・レパグリニド</span><small>グルファスト・シュアポスト</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・低血糖"><b>△</b><small>低血糖</small></td></tr><tr><th scope="row"><span>DPP-4 阻害薬（多く）</span><small>ジャヌビア・ネシーナ など</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・CCr で判断"><b>△</b><small>CCr で判断</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・減量"><b>△</b><small>減量</small></td></tr><tr><th scope="row"><span>リナグリプチン・テネリグリプチン</span><small>トラゼンタ・テネリア</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td></tr><tr><th scope="row"><span>ピオグリタゾン</span><small>アクトス</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に"><b>△</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に"><b>△</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>α-グルコシダーゼ阻害薬</span><small>ベイスン・セイブル など</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・重い腎障害は添文で注意"><b>△</b><small>重い腎障害は添文で注意</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・重い腎障害は添文で注意"><b>△</b><small>重い腎障害は添文で注意</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・重い腎障害は添文で注意"><b>△</b><small>重い腎障害は添文で注意</small></td></tr><tr><th scope="row"><span>イメグリミン</span><small>ツイミーグ</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・500 mg 1日2回"><b>△</b><small>500 mg 1日2回</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・500 mg 1日2回"><b>△</b><small>500 mg 1日2回</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・10〜14 は1日1回、10 未満は推奨されない"><b>△</b><small>10〜14 は1日1回、10 未満は推奨されない</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>SGLT2 阻害薬（血糖を下げる目的）</span><small>腎を守る目的は別のページ</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・必要性を慎重に"><b>△</b><small>必要性を慎重に</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・必要性を慎重に・45 未満が続けば中止を考える"><b>△</b><small>必要性を慎重に・45 未満が続けば中止を考える</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない・血糖目的では"><b>×</b><small>血糖目的では</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない・血糖目的では"><b>×</b><small>血糖目的では</small></td><td class="mx__c mx__c--no" aria-label="禁忌・使わない"><b>×</b></td></tr><tr><th scope="row"><span>GLP-1 受容体作動薬（注射）</span><small>エキセナチドを除く</small></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td></tr><tr><th scope="row"><span>インスリン</span></th><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--ok" aria-label="使える"><b>○</b></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td><td class="mx__c mx__c--care" aria-label="減量・慎重に・量を調節"><b>△</b><small>量を調節</small></td></tr></tbody></table></div><figcaption>日本の電子添文と、CKD 診療ガイド2024 の表4-2（G4 以降）、透析学会の透析患者の糖尿病治療ガイド2025 から作った目安。SU 薬・ピオグリタゾン・ナテグリニドの電子添文は「重篤な腎機能障害」で禁忌とし、数字を書いていない。G4 以降の × はガイド2024 の表による（ナテグリニドの電子添文の禁忌は透析を要する人）。DPP-4 阻害薬の減量の線は多くが CCr（シタグリプチンは 30 以上 50 未満で 25 mg、30 未満で 12.5 mg）で、オマリグリプチンだけ eGFR で書かれている。イメグリミンはガイド2024 が eGFR 45 未満で推奨されないとするが、2026年1月の電子添文は 10 以上 45 未満で減量して使えるとする（10 以上 15 未満は 500 mg 1日1回）。SGLT2 阻害薬は eGFR が下がるほど血糖を下げる力が弱まり、血糖を下げる目的では重度の腎機能障害と透析で投与しない。腎を守る目的での使い方は「CKD で腎を守る薬」のページにある。GLP-1 受容体作動薬は、ガイド2024 の表で G4 以降のエキセナチドが禁忌、経口セマグルチドとチルゼパチドは慎重投与。α-グルコシダーゼ阻害薬は、ガイド2024 の表で G4 以降も用量調節が要らない（ミグリトールは慎重投与）が、電子添文は3剤とも重い腎障害で注意を書いている。</figcaption></figure>
       </div>
-      <div class="box">
-        <h3>HbA1c・GA・CGM の使い分け</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">HbA1c・GA・CGM の使い分け</span><span class="fd__sum fdx">HbA1c は透析・ESA 治療中・輸血などで低く出る。透析学会 2025 は透析で GA を月1回測って 20% 未満を提案し、心血管疾患の既往や低栄養では 24% 未満に緩める（根拠は観察研究）。KDIGO 2022 は GA に HbA1c より有利な点はないとし、ADA 2026 は進んだ CKD で役立つ</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -612,10 +665,8 @@
             <tr><td>CGM</td><td><b>ガイド2024</b>：インスリンを使う人では適宜使う<br><b>JDS 2章</b>：TIR（70〜180 mg/dL）70% 以上をひとつの目安とする<br><b>保険</b>：血糖自己測定器加算（C150。間歇スキャン式を含む）は、インスリンの在宅自己注射を毎日行う人のうち血糖値の変動が大きい人などが対象（GLP-1 受容体作動薬の週1回以上の自己注射は準じて算定）。医療機関で付ける皮下連続式グルコース測定（D231-2）は、低血糖発作を繰り返すなど血糖コントロールが不安定な2型糖尿病も対象で、インスリンの条件はない</td><td><b>KDIGO 2022</b>：HbA1c と血糖が合わなければ CGM の GMI を使える（PP 2.1.3）。低血糖を起こしうる薬を使うときは CGM か SMBG を毎日（PP 2.1.4）</td></tr>
             <tr><td>透析の血糖</td><td><b>透析学会 2025</b>：透析前の随時血糖 180〜200 mg/dL 未満を暫定の目標とし、透析終了時 90 mg/dL 未満を低血糖のハイリスクとする</td><td><b>KDIGO 2022</b>：透析の HbA1c の目標は分からないとして示さない</td></tr>
             <tr><td>同じ月の検査（保険）</td><td>HbA1c・GA・1,5-AG は、同じ月に2回以上測っても月1回で主なものだけを算定する。例外は妊娠中、1型糖尿病、飲み薬かインスリンを始めて6か月以内など（透析は例外に入っていない）</td><td>日本の保険の決まり</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>LDL の目標</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">LDL の目標</span><span class="fd__sum fdx">日本は CKD を高リスクとして LDL 120 未満、糖尿病で腎症などがあれば 100 未満を考慮、二次予防は 100 未満。透析学会 2025 はプラクティスポイントとしての数値目標を示さない。KDIGO は目標値を置かず、ESC/EAS 2019 は eGFR 30〜59 で 70 未満、30 未満で 55 未満</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>区分</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -623,10 +674,8 @@
             <tr><td>糖尿病で腎症などがある</td><td><b>動脈硬化 GL2022</b>：網膜症・腎症・神経障害・PAD・喫煙のどれかがあれば、100 未満・non-HDL 130 未満を考慮</td><td><b>ADA 2026</b>：CKD などの危険因子がある 40〜75歳の糖尿病は、高強度スタチンで 70 未満（A）</td></tr>
             <tr><td>二次予防</td><td><b>動脈硬化 GL2022</b>：100 未満。急性冠症候群・家族性高コレステロール血症・糖尿病・冠動脈疾患とアテローム血栓性脳梗塞の合併では 70 未満を考慮</td><td><b>ADA 2026</b>：ASCVD のある糖尿病は 55 未満（B）</td></tr>
             <tr><td>透析</td><td><b>透析学会 2011</b>：一次予防 120 未満、二次予防 100 未満（2C）<br><b>透析学会 2025</b>：プラクティスポイントとしての数値目標は示さない（本文では 2011 の 120・100 を紹介）</td><td><b>KDIGO 2013</b>：新しく始めない（2A）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>スタチンと脂質の薬の腎機能での量</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">スタチンと脂質の薬の腎機能での量</span><span class="fd__sum fdx">日本の電子添文で腎機能の量があるスタチンはロスバスタチンだけ（CCr 30 未満は 2.5 mg から、最大 5 mg）。ペマフィブラートは eGFR 30 未満で適否を慎重に判断し 0.2 mg/日、フェノフィブラートは Cr 2.5 以上か CCr 40 未満、ベザフィブラートは透析か Cr 2.0 以上で禁忌</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬（商品名）</th><th>日本の電子添文</th><th>米国（FDA）・KDIGO 2013</th></tr></thead>
           <tbody>
@@ -640,10 +689,8 @@
             <tr><td>フェノフィブラート（リピディル・トライコア）</td><td>Cr 2.5 mg/dL 以上か CCr 40 mL/min 未満は禁忌。Cr 1.5 以上 2.5 未満か CCr 40 以上 60 未満は、減量するか間隔を延ばす（Cr の線では 53.3 mg から始める）</td><td><b>FDA</b>：重度の腎障害（透析を含む）は禁忌<br><b>KDIGO</b>：心血管を減らす目的では勧めない</td></tr>
             <tr><td>ベザフィブラート（ベザトール SR）</td><td>透析・腎不全などの重い腎疾患・Cr 2.0 mg/dL 以上は禁忌。Cr 1.5 超 2.0 未満は 200 mg/日。高齢者は CCr で調節し、50 超 60 未満は 200 mg/日</td><td>調べた米国の資料に記載なし</td></tr>
           </tbody></table></div>
-        <p class="lede">KDIGO 2013 の量は eGFR 60 未満で勧める量で、多くは CKD の試験で使われた量だ。これより多い量は CKD での安全性が示されていないとし、アジアではもっと少ない量が適切かもしれない、と注がある。KDIGO 2024 は、LDL をできるだけ大きく下げる組み合わせを選ぶことをプラクティスポイントに加えた。スタチンとフィブラートの併用は、日本の電子添文では腎機能検査値に異常がある人で「治療上やむを得ないと判断される場合にのみ」とされる（2018年に原則禁忌から慎重投与へ変わった）。KDIGO 2013 は CKD で併用しないとする。</p>
-      </div>
-      <div class="box">
-        <h3>尿酸を下げる薬と腎機能</h3>
+        <p class="lede">KDIGO 2013 の量は eGFR 60 未満で勧める量で、多くは CKD の試験で使われた量だ。これより多い量は CKD での安全性が示されていないとし、アジアではもっと少ない量が適切かもしれない、と注がある。KDIGO 2024 は、LDL をできるだけ大きく下げる組み合わせを選ぶことをプラクティスポイントに加えた。スタチンとフィブラートの併用は、日本の電子添文では腎機能検査値に異常がある人で「治療上やむを得ないと判断される場合にのみ」とされる（2018年に原則禁忌から慎重投与へ変わった）。KDIGO 2013 は CKD で併用しないとする。</p></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">尿酸を下げる薬と腎機能</span><span class="fd__sum fdx">アロプリノールは痛風 GL が腎機能で減量し、フェブキソスタットとトピロキソスタットはガイド2024 が CKD でも比較的安全に使えるとする。電子添文ではドチヌラドは eGFR 30 未満で他剤を考え、ベンズブロマロンとプロベネシドは高度の腎障害で禁忌。米国のフェブキソスタットには心血管死の枠囲み警告がある</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬（商品名）</th><th>日本</th><th>米国</th></tr></thead>
           <tbody>
@@ -653,10 +700,8 @@
             <tr><td>ドチヌラド（ユリス）</td><td><b>電子添文</b>：eGFR 30 未満は他剤を考える。乏尿・無尿では投与を避け、尿路結石があれば原則として投与しない<br><b>GL</b>：腎機能別の記載なし</td><td>調べた米国の資料に記載なし</td></tr>
             <tr><td>ベンズブロマロン（ユリノーム）</td><td><b>電子添文</b>：腎結石と高度の腎機能障害は禁忌。劇症肝炎の警告があり、6か月は定期的に肝機能を測る<br><b>痛風 GL 付録③</b>：CCr 30 以下か Cr 2.0 以上では尿酸生成抑制薬を選ぶ</td><td>調べた米国の資料に記載なし</td></tr>
             <tr><td>プロベネシド（ベネシッド）</td><td><b>電子添文</b>：腎臓結石症と高度の腎障害は禁忌。GFR 30 以下の慢性腎不全には効かない</td><td><b>FDA</b>：GFR 30 以下では効かないことがある<br><b>ACR 2020</b>：CKD 3 以上ではキサンチンオキシダーゼ阻害薬を先に使う（強い推奨）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>アロプリノールの量</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">アロプリノールの量</span><span class="fd__sum fdx">痛風 GL の量は CCr 50 超で 100〜300 mg、30 超 50 以下で 100 mg、30 以下で 50 mg、血液透析は透析が終わるたびに 100 mg、腹膜透析は 50 mg。FDA の添付文書は eGFR ごとの開始量だけを示し、30 超 60 以下は 50 mg/日</span></summary><div class="fd__body">
         <p class="lede">痛風 GL の表1（ガイド2024 の表5-1 と同じ表）。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>腎機能</th><th>1日の量</th></tr></thead>
@@ -676,16 +721,13 @@
             <tr><td>15 超 30 以下</td><td>50 mg を1日おき</td></tr>
             <tr><td>5〜15</td><td>50 mg を週2回</td></tr>
             <tr><td>5 未満</td><td>50 mg を週1回</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>根拠の強さ</h3>
-        <figure class="ld" id="ldEvidence"><p class="ld__leg"><span><b class="ld__k ld__k--a">A</b>真のエンドポイントの RCT で差</span><span><b class="ld__k ld__k--n">N</b>RCT で差なし・害が多い</span><span><b class="ld__k ld__k--c">C</b>代理指標の RCT</span><span><b class="ld__k ld__k--d">D</b>部分集団・少ない件数</span><span><b class="ld__k ld__k--o">O</b>観察研究</span></p><ul class="ld__list"><li class="ld__row ld__row--a"><p class="ld__cl"><b>CKD で動脈硬化のイベントを減らす</b><span>スタチン＋エゼチミブ（SHARP）</span></p><p class="ld__m" aria-label="段階 A：真のエンドポイントの RCT で差"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>A　真のエンドポイントの RCT で差</em></p><p class="ld__nt">主要動脈硬化イベントが RR 0.83 に減った。透析の人だけでは 0.90 で有意でない（透析と非透析の差も有意でない）。全死亡は 1.02。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>透析から始めて心血管を減らす</b><span>アトルバスタチン・ロスバスタチン</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">4D（RR 0.92）と AURORA（HR 0.96）で差がなかった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>スタチンで腎の進行を遅らせる</b><span>スタチン＋エゼチミブ（SHARP）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">末期腎不全は RR 0.97 で減らなかった。</p></li><li class="ld__row ld__row--d"><p class="ld__cl"><b>CKD で心血管を減らす</b><span>エボロクマブ（FOURIER）</span></p><p class="ld__m" aria-label="段階 D：部分集団・少ない件数"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>D　部分集団・少ない件数</em></p><p class="ld__nt">CKD 3 以上の部分集団で主要評価項目は HR 0.89（有意差なし）、重要な副次は 0.79（有意）。効果は CKD の有無で変わらなかった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>中性脂肪を下げて心血管を減らす</b><span>ペマフィブラート（PROMINENT）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">HR 1.03 で減らず、腎の有害事象が多かった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>血糖を厳しく下げて腎を守る</b><span>強化療法（ACCORD）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">強化療法をやめた時点で細小血管の複合は HR 1.00、死亡が増えて中止された。減ったのは顕性アルブミン尿（0.68）。</p></li><li class="ld__row ld__row--d"><p class="ld__cl"><b>血糖を厳しく下げて末期腎不全を減らす</b><span>強化療法（ADVANCE）</span></p><p class="ld__m" aria-label="段階 D：部分集団・少ない件数"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>D　部分集団・少ない件数</em></p><p class="ld__nt">末期腎不全は試験中 7 件と 20 件（HR 0.35）、長期で 29 件と 53 件で、件数が少ない。</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>尿酸を下げて腎を守る</b><span>フェブキソスタット・アロプリノール</span></p><p class="ld__m" aria-label="段階 C：代理指標の RCT"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　代理指標の RCT</em></p><p class="ld__nt">FEATHER と CKD-FIX は eGFR の変化、PERL は測った GFR を見て、どれも差がなかった。</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>尿酸を下げて脳・心・腎の複合を減らす</b><span>フェブキソスタット（FREED）</span></p><p class="ld__m" aria-label="段階 C：代理指標の RCT"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　代理指標の RCT</em></p><p class="ld__nt">複合の HR 0.750 の差は微量アルブミン尿などの腎障害の出現によるもので、死亡などのハードエンドポイントは差がない。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>フェブキソスタットの心血管の安全性</b><span>フェブキソスタット（CARES・FAST）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">CARES で全死亡 HR 1.22・心血管死 1.34 と多かった。FAST では死亡は増えていない。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>eGFR 30〜44 でメトホルミンを使う</b><span>メトホルミン（Lazarus 2018）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">アシドーシスでの入院は 30〜44 で HR 1.09、30 未満で 2.07。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>透析の血糖を GA で見る</b><span>GA 20% 未満（透析学会 2025）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">目標の根拠は日本の統計調査。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>アロプリノールを少ない量から始める</b><span>アロプリノール（Stamp 2012）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">症例対照研究で、重い過敏症の人の 91% が eGFR 1 あたり 1.5 mg 以上で始めていた。</p></li></ul><figcaption>段階は、その効果を示した一番強い根拠で決めた。真のエンドポイントは、死亡・心筋梗塞・脳卒中・末期腎不全などの大きな出来事。代理指標は、eGFR の変化・アルブミン尿などの検査値。C のうち FEATHER・CKD-FIX・PERL は代理指標でも差がなく、FREED の差は代理指標（微量アルブミン尿など）によるもの。多くの試験は抄録と登録サイトの結果で確かめた。</figcaption></figure>
-      </div>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">根拠の強さ</span><span class="fd__sum fdx">段階 A（真のエンドポイントの RCT で差）は SHARP（スタチン＋エゼチミブ）の動脈硬化イベントだけ。透析から始めるスタチン、スタチンによる腎の進行、ペマフィブラート、ACCORD の強化療法、フェブキソスタットの心血管の安全性は差なしか害が多い。尿酸を下げて腎を守る試験は代理指標で差なし</span></summary><div class="fd__body">
+        <figure class="ld" id="ldEvidence"><p class="ld__leg"><span><b class="ld__k ld__k--a">A</b>真のエンドポイントの RCT で差</span><span><b class="ld__k ld__k--n">N</b>RCT で差なし・害が多い</span><span><b class="ld__k ld__k--c">C</b>代理指標の RCT</span><span><b class="ld__k ld__k--d">D</b>部分集団・少ない件数</span><span><b class="ld__k ld__k--o">O</b>観察研究</span></p><ul class="ld__list"><li class="ld__row ld__row--a"><p class="ld__cl"><b>CKD で動脈硬化のイベントを減らす</b><span>スタチン＋エゼチミブ（SHARP）</span></p><p class="ld__m" aria-label="段階 A：真のエンドポイントの RCT で差"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>A　真のエンドポイントの RCT で差</em></p><p class="ld__nt">主要動脈硬化イベントが RR 0.83 に減った。透析の人だけでは 0.90 で有意でない（透析と非透析の差も有意でない）。全死亡は 1.02。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>透析から始めて心血管を減らす</b><span>アトルバスタチン・ロスバスタチン</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">4D（RR 0.92）と AURORA（HR 0.96）で差がなかった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>スタチンで腎の進行を遅らせる</b><span>スタチン＋エゼチミブ（SHARP）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">末期腎不全は RR 0.97 で減らなかった。</p></li><li class="ld__row ld__row--d"><p class="ld__cl"><b>CKD で心血管を減らす</b><span>エボロクマブ（FOURIER）</span></p><p class="ld__m" aria-label="段階 D：部分集団・少ない件数"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>D　部分集団・少ない件数</em></p><p class="ld__nt">CKD 3 以上の部分集団で主要評価項目は HR 0.89（有意差なし）、重要な副次は 0.79（有意）。効果は CKD の有無で変わらなかった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>中性脂肪を下げて心血管を減らす</b><span>ペマフィブラート（PROMINENT）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">HR 1.03 で減らず、腎の有害事象が多かった。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>血糖を厳しく下げて腎を守る</b><span>強化療法（ACCORD）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">強化療法をやめた時点で細小血管の複合は HR 1.00、死亡が増えて中止された。減ったのは顕性アルブミン尿（0.68）。</p></li><li class="ld__row ld__row--d"><p class="ld__cl"><b>血糖を厳しく下げて末期腎不全を減らす</b><span>強化療法（ADVANCE）</span></p><p class="ld__m" aria-label="段階 D：部分集団・少ない件数"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>D　部分集団・少ない件数</em></p><p class="ld__nt">末期腎不全は試験中 7 件と 20 件（HR 0.35）、長期で 29 件と 53 件で、件数が少ない。</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>尿酸を下げて腎を守る</b><span>フェブキソスタット・アロプリノール</span></p><p class="ld__m" aria-label="段階 C：代理指標の RCT"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　代理指標の RCT</em></p><p class="ld__nt">FEATHER と CKD-FIX は eGFR の変化、PERL は測った GFR を見て、どれも差がなかった。</p></li><li class="ld__row ld__row--c"><p class="ld__cl"><b>尿酸を下げて脳・心・腎の複合を減らす</b><span>フェブキソスタット（FREED）</span></p><p class="ld__m" aria-label="段階 C：代理指標の RCT"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><em>C　代理指標の RCT</em></p><p class="ld__nt">複合の HR 0.750 の差は微量アルブミン尿などの腎障害の出現によるもので、死亡などのハードエンドポイントは差がない。</p></li><li class="ld__row ld__row--n"><p class="ld__cl"><b>フェブキソスタットの心血管の安全性</b><span>フェブキソスタット（CARES・FAST）</span></p><p class="ld__m" aria-label="段階 N：RCT で差なし・害が多い"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>N　RCT で差なし・害が多い</em></p><p class="ld__nt">CARES で全死亡 HR 1.22・心血管死 1.34 と多かった。FAST では死亡は増えていない。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>eGFR 30〜44 でメトホルミンを使う</b><span>メトホルミン（Lazarus 2018）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">アシドーシスでの入院は 30〜44 で HR 1.09、30 未満で 2.07。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>透析の血糖を GA で見る</b><span>GA 20% 未満（透析学会 2025）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">目標の根拠は日本の統計調査。</p></li><li class="ld__row ld__row--o"><p class="ld__cl"><b>アロプリノールを少ない量から始める</b><span>アロプリノール（Stamp 2012）</span></p><p class="ld__m" aria-label="段階 O：観察研究"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><em>O　観察研究</em></p><p class="ld__nt">症例対照研究で、重い過敏症の人の 91% が eGFR 1 あたり 1.5 mg 以上で始めていた。</p></li></ul><figcaption>段階は、その効果を示した一番強い根拠で決めた。真のエンドポイントは、死亡・心筋梗塞・脳卒中・末期腎不全などの大きな出来事。代理指標は、eGFR の変化・アルブミン尿などの検査値。C のうち FEATHER・CKD-FIX・PERL は代理指標でも差がなく、FREED の差は代理指標（微量アルブミン尿など）によるもの。多くの試験は抄録と登録サイトの結果で確かめた。</figcaption></figure></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">腎機能が落ちると薬が効きすぎ、検査値もずれる。血糖を厳しく下げる根拠、HbA1c の低値、低血糖、メトホルミンの eGFR 30、スタチン、PCSK9 阻害薬とペマフィブラート、尿酸を下げる試験、アロプリノールの過敏症の8つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>腎臓は多くの薬とインスリンを体の外へ出し、自分でも糖を作る臓器だ。腎機能が落ちると薬が効きすぎ、検査値も実際とずれる。だから同じ薬でも eGFR ごとに量と禁忌が変わり、どの治療も「腎を守るか」と「心臓・血管を守るか」を分けて根拠を見る必要がある。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>透析の前にスタチンを始め、透析からは資料で分かれる</b><span>共通の入口のあと、左は日本（動脈硬化 GL2022・CKD 診療 GL2023・ガイド2024・透析学会）、右は KDIGO 2013・2024 の推奨を図にしたもの。LDL の目標の細部と、スタチンの腎機能での量は早見表にある。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">CKD の人の脂質</span><span class="fc__sub">LDL・non-HDL を測る</span></div><div class="fc__fork"><span>透析の前後で分ける<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（動脈硬化 GL2022・GL2023・ガイド2024）</p><div class="fc__box"><span class="fc__t">CKD を高リスクに入れる</span><span class="fc__sub">動脈硬化 GL2022</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>透析をしている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">スタチンを使う</span> <span class="fc__cls">2B</span><span class="fc__sub">スタチンかスタチン＋エゼチミブ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">LDL 120 未満を目指す</span><span class="fc__sub">腎症のある糖尿病は 100 未満を考慮</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">始めるかは資料で分かれる</span><span class="fc__sub">避ける根拠はない（透析学会 2025）</span></div></div></div></div></div><p class="fc__foot">GL2023 の 2B は、保存期 CKD でスタチンか、スタチンとエゼチミブを使う提案。ガイド2024 は LDL 120 未満（可能なら 100 未満）とする。透析では、透析学会の 2011 年の GL が目標値に届かなければスタチンを考慮するとし（2B）、糖尿病診療 GL2024 は維持透析の2型糖尿病でエビデンスはないとする。透析学会のガイド2025 は数値目標を示さず、海外の「新しく始めない・続ける」を紹介したうえで、使用を避ける根拠はないとする。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（KDIGO 2013・2024）</p><div class="fc__q"><span>透析をしている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">スタチンかスタチン＋エゼチミブ</span> <span class="fc__cls">1A</span><span class="fc__sub">50歳以上で eGFR 60 未満</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">LDL は目標値で追わない</span><span class="fc__sub">多くの人で測り直さなくてよい</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">新しくは始めない</span> <span class="fc__cls">2A</span><span class="fc__sub">飲んでいれば続ける（2C）</span></div></div></div></div></div><p class="fc__foot">KDIGO 2013 の 1A は 50歳以上で eGFR 60 未満の人。60 以上はスタチン（1B）、18〜49歳は冠動脈疾患・糖尿病・脳梗塞の既往・10年リスク 10% 超のどれかで（2A）。KDIGO 2024 はこの推奨を再掲した。欧州の ESC/EAS 2019 は目標値を置き（eGFR 30〜59 は 70 未満、30 未満は 55 未満）、ESC 2026 は ASCVD の既往がある透析の人で始めることを考えてよいとする（IIb C）。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -699,11 +741,11 @@
           <li><b>尿酸を下げて腎を守る試験は、どれも代理指標で差がなかった</b>：日本の FEATHER（CKD 3、無作為化 443人）は eGFR の傾きで差がなく（P=0.1）、CKD-FIX と PERL も同じだった。FREED の複合の差（HR 0.750）は、微量アルブミン尿などの腎障害の出現による。日本の GL2023 が痛風 GL（B）より弱い 2C にしたのは、それ以降の根拠を加えて検証したためだ。</li>
           <li><b>アロプリノールの過敏症には、始める量と遺伝子の両方が関わる</b>：重い過敏症の人の 91% が、eGFR 1 あたり 1.5 mg 以上の量で始めていた（Stamp 2012、症例対照研究）。日本人でも SJS・TEN と HLA-B*58:01 の関連が報告されている。CARES ではフェブキソスタットで全死亡（HR 1.22）と心血管死（1.34）が多かったが、FAST では死亡は増えていない。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">血糖の目標は日本が HbA1c 7.0% 未満を目安にする。糖尿病薬の腎機能の線・透析でのスタチン・LDL の目標（日本は 120 未満、KDIGO は目標値なし）・痛風のない高尿酸血症・痛風の目標と薬の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -714,11 +756,11 @@
             <tr><td>LDL の目標</td><td><b>動脈硬化 GL2022</b>：CKD は高リスクで LDL 120 未満。糖尿病で腎症などがあれば 100 未満を考慮<br><b>ガイド2024</b>：120 未満（可能なら 100 未満）</td><td><b>KDIGO 2013・2024</b>：目標値を置かず、多くの人で LDL を測り直さなくてよい<br><b>ESC/EAS 2019</b>：eGFR 30〜59 は 70 未満、30 未満は 55 未満<br><b>ESC 2026</b>：eGFR 60 未満で透析をしていなければ、脂質の値によらず強いスタチンの組み合わせ（I A）<br><b>ADA 2026</b>：CKD を含む危険因子のある糖尿病で 70 未満（A）</td></tr>
             <tr><td>痛風のない高尿酸血症</td><td><b>GL2023</b>（対象は高尿酸血症のある CKD 全体）：腎機能悪化を抑える可能性があり、尿酸を下げる治療を考慮してもよい（2C）<br><b>痛風 GL</b>：腎機能低下を抑える目的に条件つきで推奨（B）。腎障害などがあれば 8.0 以上で薬を考慮</td><td><b>KDIGO 2024</b>：CKD の進行を遅らせる目的では使わないことを提案（2D）<br><b>ACR 2020</b>：薬を始めないことを条件付きで推奨<br><b>FDA</b>：アロプリノールとフェブキソスタットは無症候性高尿酸血症に勧めない</td></tr>
             <tr><td>痛風の目標と薬</td><td><b>痛風 GL</b>：痛風関節炎の再発予防で 6.0 以下を目標にする。痛風結節があれば 6.0 以下にすることを推奨する（CQ4、C）。腎障害では原則として尿酸生成抑制薬<br><b>ガイド2024</b>：フェブキソスタットとトピロキソスタットは CKD でも比較的安全</td><td><b>ACR 2020</b>：&lt;6 mg/dL（強い推奨）。CKD を含めアロプリノールが第一選択で、少量から増やす<br><b>KDIGO 2024</b>：症状のある高尿酸血症には下げる治療を勧める（1C）<br><b>NICE NG219</b>：アロプリノールかフェブキソスタット。大きな心血管病があればアロプリノール</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（74歳・DKD・eGFR 27・ESA 使用中・HbA1c 6.3%・GA 21%・LDL 128・尿酸 8.4）：メトホルミン・グリメピリド・シタグリプチンの見直しと、血糖の見方・脂質・尿酸の扱い</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>74歳の男性で、2型糖尿病による CKD がある。eGFR は 27、尿アルブミン/Cr 比は 650 mg/gCr、Hb は 10.1 g/dL でダルベポエチンを使っている。HbA1c は 6.3%、GA は 21%、LDL は 128 mg/dL、尿酸は 8.4 mg/dL で、痛風の発作はない。メトホルミン 1,000 mg、グリメピリド 2 mg、シタグリプチン 50 mg を飲んでいる。見直す薬と血糖の見方、脂質と尿酸の扱いを考える（症例は架空）。</summary><div>
         <ul class="kp">
@@ -736,11 +778,10 @@
             <tr><td>脂質</td><td>糖尿病で腎症があるので LDL 100 未満を考慮（動脈硬化 GL2022）。ロスバスタチンなら CCr 30 未満で 2.5 mg から最大 5 mg</td><td>スタチンを始める（KDIGO 1A）。LDL は目標値で追わない。ロスバスタチンは CLcr 30 未満で 5 mg から 10 mg まで（FDA）</td></tr>
             <tr><td>尿酸</td><td>腎障害があり 8.0 以上なので、薬を考慮してもよい（GL2023 2C、痛風 GL）。使うなら尿酸生成抑制薬で、アロプリノールなら CCr 30 以下で 50 mg/日</td><td>痛風がないので使わないことを提案（KDIGO 2024 2D）</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・試験など37件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本腎臓学会 編. エビデンスに基づく CKD 診療ガイドライン2023. 東京医学社; 2023.</li>
         <li>日本腎臓学会 編. CKD 診療ガイド2024（v3）. 東京医学社; 2024. 正誤表 第1〜4刷.</li>
@@ -780,7 +821,7 @@
         <li>Stamp LK, et al. Starting dose is a risk factor for allopurinol hypersensitivity syndrome: a proposed safe starting dose of allopurinol. Arthritis Rheum 2012;64:2529–36.</li>
         <li>Kaniwa N, et al. HLA-B locus in Japanese patients with anti-epileptics and allopurinol-related Stevens-Johnson syndrome and toxic epidermal necrolysis. Pharmacogenomics 2008;9:1617–22. Tohkin M, et al. A whole-genome association study of major determinants for allopurinol-related Stevens-Johnson syndrome and toxic epidermal necrolysis in Japanese patients. Pharmacogenomics J 2013;13:60–9.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -803,6 +844,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

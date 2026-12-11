@@ -515,6 +515,55 @@
       .tl__lane--axis .tl__lbl { display: none; }
     }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="CKD の腎毒性の予防">
 <div id="lg-header"></div>
@@ -531,17 +580,19 @@
         3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
         <small>内科カリキュラム NE-38 ・ 優先度 B ・ MKSAP：Chronic Kidney Disease ・ 疾患群：腎臓1</small>
       </p>
-      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-34_CKDで腎を守る薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD で腎を守る薬 →</a><a class="lg-rel__a" href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の糖尿病・脂質・尿酸の薬 →</a><a class="lg-rel__a" href="NE-30_降圧薬の使い分け.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">降圧薬の使い分け →</a><a class="lg-rel__a" href="NE-06_低カリウム血症.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">低カリウム血症 →</a></p>
+      <details class="fd fd--rel"><summary><span class="fdx">関連ページ（5本）</span></summary><p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-34_CKDで腎を守る薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD で腎を守る薬 →</a><a class="lg-rel__a" href="NE-35_CKDの糖尿病・脂質・尿酸の薬.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD の糖尿病・脂質・尿酸の薬 →</a><a class="lg-rel__a" href="NE-30_降圧薬の使い分け.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">降圧薬の使い分け →</a><a class="lg-rel__a" href="NE-06_低カリウム血症.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">低カリウム血症 →</a></p></details>
       <hr class="lg-pagehead__rule" />
     </div>
     <section class="kp1" id="brief" aria-labelledby="brief-ttl">
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">CKD では処方のたびに腎機能で量を確かめ、腎を傷める NSAIDs は常用しない。</h2>
-        <p class="kp1__lede">CKD の腎毒性の予防の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">量の物差し</span><span class="fdx">GL2023 は、電子添文の腎機能別の量を作ったときの評価法を使うことを原則とする。</span></li><li><span class="tag fdx">やせた人</span><span class="fdx">やせた高齢者やサルコペニアの人では、Cr から出す値はどれも腎機能を高く見積もるので、実測 CCr かシスタチン C で評価することを考慮する（GL2023・CKD 診療ガイド2024）。</span></li><li><span class="tag fdx">NSAIDs</span><span class="fdx">CKD 診療ガイド2024 は NSAIDs を常用せず、頓服か短期間にとどめ、解熱鎮痛薬はアセトアミノフェンを第一選択とする。</span></li><li><span class="tag fdx">バンコマイシン</span><span class="fdx">バンコマイシンは AUC で量を決め、TAZ/PIPC や利尿薬を併用する人では TDM を必須とし、eGFR 30 未満の人では代わりの薬を考慮する（TDM GL2022）。</span></li><li><span class="tag fdx">造影剤</span><span class="fdx">ヨード造影剤 GL2018 は、静注では eGFR 30 未満で予防策をとることを推奨し（動脈内は 60 未満）、予防には生理食塩液を使う（量と時間は早見表）。</span></li><li><span class="tag fdx">シックデイ</span><span class="fdx">CKD 診療ガイド2024 は、脱水のときに休薬する薬（NSAIDs・ビグアナイド・SGLT2 阻害薬）と、医療機関で休薬を判断する薬（利尿薬・RA 系阻害薬）を分けている（早見表）。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">薬の量は電子添文と同じ物差しの腎機能で決める・腎を傷める薬は代わりを先に考える・ヨード造影剤は腎機能だけで控えず静注なら eGFR 30 未満で予防するの3つと、落とし穴3つ（ST 合剤やシメチジンの Cr 上昇・利尿薬と RA 系阻害薬に NSAIDs を足す・シックデイに休む薬を決めないまま帰す）</span></summary><div class="fd__body"><p class="kp1__lede">CKD の腎毒性の予防の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>薬の量は、電子添文の表と同じ物差しの腎機能で決める</b><span>GL2023 は、電子添文の腎機能別の量を作ったときの評価法を使うことを原則とする。新しい薬で CCr の表なら Cockcroft-Gault（CG）式の推算 CCr をそのまま使い、古い薬の CCr は体格に戻した eGFR（mL/分）に読み替える（読み替えは早見表）。やせた高齢者やサルコペニアの人では、Cr から出す値はどれも腎機能を高く見積もるので、実測 CCr かシスタチン C で評価することを考慮する（GL2023・CKD 診療ガイド2024）。KDIGO 2024 も、治療域の狭い薬ではシスタチン C を加えた eGFR か実測 GFR を、体重が極端な人では体表面積で補正しない値を使うことがあるとする（どちらも PP）。</span></li>
         <li><span class="kp1__no">2</span><b>腎を傷める薬は、代わりがないかを先に考え、使うなら腎機能と血中濃度を測る</b><span>CKD 診療ガイド2024 は NSAIDs を常用せず、頓服か短期間にとどめ、解熱鎮痛薬はアセトアミノフェンを第一選択とする。PPI は治療上必要な場合だけ使うことを提案する（GL2023、2C）。バンコマイシンは AUC で量を決め、TAZ/PIPC や利尿薬を併用する人では TDM を必須とし、eGFR 30 未満の人では代わりの薬を考慮する（TDM GL2022）。リチウムは腎障害のある人で電子添文上禁忌である。薬ごとの扱いは早見表にある。</span></li>
         <li><span class="kp1__no">3</span><b>ヨード造影剤は腎機能だけを理由に控えず、静注なら eGFR 30 未満で生理食塩液の予防をする</b><span>ヨード造影剤 GL2018 は、静注では eGFR 30 未満で予防策をとることを推奨し（動脈内は 60 未満）、予防には生理食塩液を使う（量と時間は早見表）。30 以上でもリスク因子は評価し、必要なら予防策をとる。NAC と予防のための透析は推奨しない。米国の ACR 2026 も eGFR 30 未満か AKI で予防を勧め、G4〜G5 でも反射的に造影を控えないとする。メトホルミンの扱いは日本と米国で違う（日本と米国の表）。</span></li>
@@ -554,7 +605,7 @@
           <li><b>利尿薬と RA 系阻害薬を飲んでいる人に、NSAIDs を足す</b>：3つが重なると AKI が増え、使い始めて30日のあいだが一番多い（Lapi 2013、率比は主な試験の表）。この研究は CKD と AKI の既往がある人を除いているので、CKD の人ではもっと注意が要る。CKD 診療ガイド2024 は、脱水・心不全・高齢・糖尿病・RA 系阻害薬・利尿薬を NSAIDs の腎障害の危険因子に挙げる。坐剤も飲み薬と同じリスクになる。市販のロキソニン S も、添付文書で腎臓病の治療を受けている人は服用しないとしている。</li>
           <li><b>シックデイに休む薬を決めないまま帰す</b>：CKD 診療ガイド2024 は、脱水のときに休薬する薬（NSAIDs・ビグアナイド・SGLT2 阻害薬）と、医療機関で休薬を判断する薬（利尿薬・RA 系阻害薬）を分けている（早見表）。止めた薬は、脱水が治ったら再開する。KDIGO 2024 は、いつ再開するかを本人に伝えてカルテに書くとする（PP）。休薬の指導そのものの効果は確かめられていない（Fink 2022 の RCT では差がなかった）ので、受診の目安も一緒に伝える。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -579,6 +630,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -590,20 +643,6 @@
     <section class="sec" id="quick">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
       <p class="lede">すぐ引くための表と図を集めた。推奨の強さと米国・欧州の細かい条件は、下の「日本と米国」の表にもある。</p>
-      <div class="box">
-        <h3>薬の量を決める腎機能の読み替え（日本）</h3>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>電子添文の表の書き方</th><th>患者で使う値</th><th>例</th></tr></thead>
-          <tbody>
-            <tr><td>eGFR（mL/分/1.73 m²）</td><td>検査の eGFR をそのまま。体格が標準から離れていれば、体格に戻すことを考慮する</td><td>バリシチニブ</td></tr>
-            <tr><td>CCr（酵素法の時代の新しい薬）</td><td>CG 式の推算 CCr をそのまま使う</td><td>ダビガトラン、ミロガバリン</td></tr>
-            <tr><td>CCr（Jaffe 法の時代の古い薬）</td><td>体格に戻した eGFR（eGFR × 体表面積 ÷ 1.73、mL/分）</td><td>ファモチジン、ガンシクロビル</td></tr>
-            <tr><td>どちらか分からない</td><td>eGFR と推算 CCr の両方で見て決める</td><td>—</td></tr>
-            <tr><td>筋肉がとても少ない（やせた高齢者・長期臥床・四肢切断）</td><td>Cr から出す値はどれも高く出る。実測 CCr か、シスタチン C の eGFR での評価を考慮する（保険は BUN か Cr で腎機能低下が疑われたとき、3か月に1回）</td><td>—</td></tr>
-            <tr><td>体重で量を決める薬（mg/kg）。例：アミノグリコシド</td><td>体格に戻さない eGFR（mL/分/1.73 m²）</td><td>ゲンタマイシン</td></tr>
-          </tbody></table></div>
-        <p class="lede">出典は GL2023 11-6 の表2、CKD 診療ガイド2024 のコラム⑥、TDM GL2022 の表3 の注。ダビガトランの市販直後調査では、禁忌の高度腎障害に使われた 22例のうち 15例が、CCr では 30 未満なのに eGFR では 30 以上だった（GL2023）。</p>
-      </div>
       <div class="box">
         <h3>腎を傷めやすい薬と CKD での扱い</h3>
         <div class="tbl-wrap"><table class="tbl">
@@ -619,12 +658,22 @@
             <tr><td>アリストロキア酸を含む生薬</td><td>進行する腎障害と尿路上皮がん</td><td><b>厚生省 2000</b>：承認された医薬品には含まれない（2000年時点）。海外では関木通・広防已などが取り違えて使われる</td><td><b>FDA 2001</b>：含む製品の使用中止を勧告。<b>IARC</b>：ヒトに発がん性がある（Group 1）</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>造影剤とメトホルミンの eGFR の目安</h3>
-        <figure class="tl" id="tlStage"><figcaption><b>ヨード造影の静注は、日米とも eGFR 30 未満で予防する</b><span>帯と縦の線は、資料ごとに予防や注意が要るとする eGFR を並べた模式図。どれも eGFR だけで決めず、急ぐ検査かどうかと、AKI・脱水・心不全の有無と合わせて使う。ACR の group II の行は eGFR の線がないので帯を描いていない。</span></figcaption><p class="tl__leg"><span><i class="tl__sw tl__s--jp"></i>日本の目安</span><span><i class="tl__sw tl__s--us"></i>米国・欧州の目安</span><span><i class="tl__sw tl__s--trial"></i>試験の対象（指針の目安ではない）</span></p><p class="tl__grp">ヨード造影剤：静注（造影 CT）</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>ヨード造影剤 GL2018</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 30〜0（日本の目安）、eGFR 30（30 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:60.00%;width:40.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:60.00%"><span>30 未満</span></i></div><p class="tl__nt">eGFR 30 未満で、リスクを説明して予防策をとることを推奨。30 以上では造影剤腎症の可能性は低い</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ACR-NKF 2020・ACR 2026</b></p><div class="tl__trk" role="img" aria-label="ACR-NKF 2020・ACR 2026：eGFR 30〜0（米国・欧州の目安）、eGFR 30（30 未満か AKI）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:60.00%;width:40.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:60.00%"><span>30 未満か AKI</span></i></div><p class="tl__nt">eGFR 30 未満（透析なし）か AKI で生理食塩液の予防。ACR 2026 は尿の出る維持透析も対象とし、30〜45 で ICU・最近の AKI などがあれば考慮</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ESUR 2026</b></p><div class="tl__trk" role="img" aria-label="ESUR 2026：eGFR 30〜0（米国・欧州の目安）、eGFR 30（30 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:60.00%;width:40.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:60.00%"><span>30 未満</span></i></div><p class="tl__nt">静注と second pass の動脈内は eGFR 30 未満で危険因子とする</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>AMACING・Kompas</b><small>RCT</small></p><div class="tl__trk" role="img" aria-label="AMACING・Kompas：eGFR 59〜30（試験の対象（指針の目安ではない））、eGFR 45（30〜59）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--trial" style="left:21.33%;width:38.67%" title="試験の対象（指針の目安ではない）"><span></span></i><i class="tl__mk tl__mk--trial" style="left:40.00%"><span>30〜59</span></i></div><p class="tl__nt">eGFR 30〜59 の予定の検査で、予防の輸液なしが輸液ありに劣らなかった。30 未満・救急・ICU は対象外</p></div><p class="tl__grp">ヨード造影剤：動脈内（冠動脈造影など）</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>ヨード造影剤 GL2018</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 60〜0（日本の目安）、eGFR 60（60 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:20.00%;width:80.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:20.00%"><span>60 未満</span></i></div><p class="tl__nt">eGFR 60 未満で予防策をとることを推奨</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ESUR 2026</b></p><div class="tl__trk" role="img" aria-label="ESUR 2026：eGFR 45〜0（米国・欧州の目安）、eGFR 45（45 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:40.00%;width:60.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:40.00%"><span>45 未満</span></i></div><p class="tl__nt">first pass の動脈内（造影剤が腎臓へ直接届く）と ICU は eGFR 45 未満で危険因子とする</p></div><p class="tl__grp">ガドリニウム造影剤（MRI）</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>ガドリニウム GL 第3版</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 30〜0（日本の目安）、eGFR 30（30 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:60.00%;width:40.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:60.00%"><span>30 未満</span></i></div><p class="tl__nt">使う前に eGFR を評価するのが良い。長期透析・透析をしていない eGFR 30 未満・急性腎不全では、できる限り避けてほかの検査で代えるのが望ましい。eGFR 30〜60 の記載はない</p></div><div class="tl__lane"><p class="tl__lbl"><b>ACR 2026</b><small>group II</small></p><div class="tl__trk" role="img" aria-label="ACR 2026："><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i></div><p class="tl__nt">group II の製剤は必要なときだけ最少量で使い、eGFR の確認は任意。使わないと害が出るなら、eGFR 30 未満や AKI でも控えない。透析患者は定期の透析の前に撮り、透析の予定は変えない</p></div><p class="tl__grp">メトホルミン（ヨード造影剤のとき）</p><div class="tl__lane"><p class="tl__lbl"><b>日本</b><small>電子添文（メトグルコ）</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 75〜30（日本の目安）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:0.00%;width:60.00%" title="日本の目安"><span></span></i></div><p class="tl__nt">腎機能によらず、検査の前に一時中止し（緊急を除く）、造影後48時間は再開しない。eGFR 30 未満はもともと禁忌</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>JDS の Recommendation</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 60〜30（日本の目安）、eGFR 45（30〜60）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:20.00%;width:40.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:40.00%"><span>30〜60</span></i></div><p class="tl__nt">eGFR 30〜60 の人では造影後48時間は再開せず、腎機能が心配なら eGFR を測ってから再開する。eGFR 30 未満はもともと禁忌</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ACR 2026・ESUR 2026</b></p><div class="tl__trk" role="img" aria-label="ACR 2026・ESUR 2026：eGFR 30〜0（米国・欧州の目安）、eGFR 30（30 未満か AKI）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:60.00%;width:40.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:60.00%"><span>30 未満か AKI</span></i></div><p class="tl__nt">eGFR 30 以上で AKI がなければ続ける。30 未満か AKI なら造影のときに止め、腎機能を確かめてから再開する（ACR は48時間休薬）</p></div><div class="tl__lane tl__lane--axis"><p class="tl__lbl"></p><div class="tl__axis"><span style="left:0.00%">75</span><span style="left:20.00%">60</span><span style="left:40.00%">45</span><span style="left:60.00%">30</span><span style="left:80.00%">15</span><span style="left:100.00%">0</span></div><p class="tl__nt">eGFR（mL/分/1.73 m²）。右へ行くほど腎機能が低い</p></div></figure>
-      </div>
-      <div class="box">
-        <h3>eGFR ごとのヨード造影剤の AKI のリスク（ACR-NKF 2020 の見積もり）</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">薬の量を決める腎機能の読み替え（日本）</span><span class="fd__sum fdx">表が eGFR なら検査値のまま（体格が標準から離れれば戻すことを考慮）、新しい薬の CCr は CG 式の推算 CCr、古い薬（Jaffe 法）の CCr は体格に戻した eGFR（mL/分）、不明なら両方で見る。筋肉がとても少ない人は実測 CCr かシスタチン C を考慮、mg/kg の薬は戻さない eGFR</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>電子添文の表の書き方</th><th>患者で使う値</th><th>例</th></tr></thead>
+          <tbody>
+            <tr><td>eGFR（mL/分/1.73 m²）</td><td>検査の eGFR をそのまま。体格が標準から離れていれば、体格に戻すことを考慮する</td><td>バリシチニブ</td></tr>
+            <tr><td>CCr（酵素法の時代の新しい薬）</td><td>CG 式の推算 CCr をそのまま使う</td><td>ダビガトラン、ミロガバリン</td></tr>
+            <tr><td>CCr（Jaffe 法の時代の古い薬）</td><td>体格に戻した eGFR（eGFR × 体表面積 ÷ 1.73、mL/分）</td><td>ファモチジン、ガンシクロビル</td></tr>
+            <tr><td>どちらか分からない</td><td>eGFR と推算 CCr の両方で見て決める</td><td>—</td></tr>
+            <tr><td>筋肉がとても少ない（やせた高齢者・長期臥床・四肢切断）</td><td>Cr から出す値はどれも高く出る。実測 CCr か、シスタチン C の eGFR での評価を考慮する（保険は BUN か Cr で腎機能低下が疑われたとき、3か月に1回）</td><td>—</td></tr>
+            <tr><td>体重で量を決める薬（mg/kg）。例：アミノグリコシド</td><td>体格に戻さない eGFR（mL/分/1.73 m²）</td><td>ゲンタマイシン</td></tr>
+          </tbody></table></div>
+        <p class="lede">出典は GL2023 11-6 の表2、CKD 診療ガイド2024 のコラム⑥、TDM GL2022 の表3 の注。ダビガトランの市販直後調査では、禁忌の高度腎障害に使われた 22例のうち 15例が、CCr では 30 未満なのに eGFR では 30 以上だった（GL2023）。</p></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">造影剤とメトホルミンの eGFR の目安</span><span class="fd__sum fdx">ヨード造影剤の静注は日本の GL2018 も ACR も eGFR 30 未満で予防する（ACR は AKI も）。動脈内は日本が 60 未満。ガドリニウムは日本が長期透析・eGFR 30 未満・急性腎不全でできる限り避ける。メトホルミンは日本の電子添文が腎機能によらず造影前に中止し（緊急を除く）、48時間は再開しない</span></summary><div class="fd__body">
+        <figure class="tl" id="tlStage"><figcaption><b>ヨード造影の静注は、日米とも eGFR 30 未満で予防する</b><span>帯と縦の線は、資料ごとに予防や注意が要るとする eGFR を並べた模式図。どれも eGFR だけで決めず、急ぐ検査かどうかと、AKI・脱水・心不全の有無と合わせて使う。ACR の group II の行は eGFR の線がないので帯を描いていない。</span></figcaption><p class="tl__leg"><span><i class="tl__sw tl__s--jp"></i>日本の目安</span><span><i class="tl__sw tl__s--us"></i>米国・欧州の目安</span><span><i class="tl__sw tl__s--trial"></i>試験の対象（指針の目安ではない）</span></p><p class="tl__grp">ヨード造影剤：静注（造影 CT）</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>ヨード造影剤 GL2018</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 30〜0（日本の目安）、eGFR 30（30 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:60.00%;width:40.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:60.00%"><span>30 未満</span></i></div><p class="tl__nt">eGFR 30 未満で、リスクを説明して予防策をとることを推奨。30 以上では造影剤腎症の可能性は低い</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ACR-NKF 2020・ACR 2026</b></p><div class="tl__trk" role="img" aria-label="ACR-NKF 2020・ACR 2026：eGFR 30〜0（米国・欧州の目安）、eGFR 30（30 未満か AKI）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:60.00%;width:40.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:60.00%"><span>30 未満か AKI</span></i></div><p class="tl__nt">eGFR 30 未満（透析なし）か AKI で生理食塩液の予防。ACR 2026 は尿の出る維持透析も対象とし、30〜45 で ICU・最近の AKI などがあれば考慮</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ESUR 2026</b></p><div class="tl__trk" role="img" aria-label="ESUR 2026：eGFR 30〜0（米国・欧州の目安）、eGFR 30（30 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:60.00%;width:40.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:60.00%"><span>30 未満</span></i></div><p class="tl__nt">静注と second pass の動脈内は eGFR 30 未満で危険因子とする</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>AMACING・Kompas</b><small>RCT</small></p><div class="tl__trk" role="img" aria-label="AMACING・Kompas：eGFR 59〜30（試験の対象（指針の目安ではない））、eGFR 45（30〜59）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--trial" style="left:21.33%;width:38.67%" title="試験の対象（指針の目安ではない）"><span></span></i><i class="tl__mk tl__mk--trial" style="left:40.00%"><span>30〜59</span></i></div><p class="tl__nt">eGFR 30〜59 の予定の検査で、予防の輸液なしが輸液ありに劣らなかった。30 未満・救急・ICU は対象外</p></div><p class="tl__grp">ヨード造影剤：動脈内（冠動脈造影など）</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>ヨード造影剤 GL2018</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 60〜0（日本の目安）、eGFR 60（60 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:20.00%;width:80.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:20.00%"><span>60 未満</span></i></div><p class="tl__nt">eGFR 60 未満で予防策をとることを推奨</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ESUR 2026</b></p><div class="tl__trk" role="img" aria-label="ESUR 2026：eGFR 45〜0（米国・欧州の目安）、eGFR 45（45 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:40.00%;width:60.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:40.00%"><span>45 未満</span></i></div><p class="tl__nt">first pass の動脈内（造影剤が腎臓へ直接届く）と ICU は eGFR 45 未満で危険因子とする</p></div><p class="tl__grp">ガドリニウム造影剤（MRI）</p><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>ガドリニウム GL 第3版</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 30〜0（日本の目安）、eGFR 30（30 未満）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:60.00%;width:40.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:60.00%"><span>30 未満</span></i></div><p class="tl__nt">使う前に eGFR を評価するのが良い。長期透析・透析をしていない eGFR 30 未満・急性腎不全では、できる限り避けてほかの検査で代えるのが望ましい。eGFR 30〜60 の記載はない</p></div><div class="tl__lane"><p class="tl__lbl"><b>ACR 2026</b><small>group II</small></p><div class="tl__trk" role="img" aria-label="ACR 2026："><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i></div><p class="tl__nt">group II の製剤は必要なときだけ最少量で使い、eGFR の確認は任意。使わないと害が出るなら、eGFR 30 未満や AKI でも控えない。透析患者は定期の透析の前に撮り、透析の予定は変えない</p></div><p class="tl__grp">メトホルミン（ヨード造影剤のとき）</p><div class="tl__lane"><p class="tl__lbl"><b>日本</b><small>電子添文（メトグルコ）</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 75〜30（日本の目安）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:0.00%;width:60.00%" title="日本の目安"><span></span></i></div><p class="tl__nt">腎機能によらず、検査の前に一時中止し（緊急を除く）、造影後48時間は再開しない。eGFR 30 未満はもともと禁忌</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>日本</b><small>JDS の Recommendation</small></p><div class="tl__trk" role="img" aria-label="日本：eGFR 60〜30（日本の目安）、eGFR 45（30〜60）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--jp" style="left:20.00%;width:40.00%" title="日本の目安"><span></span></i><i class="tl__mk tl__mk--jp" style="left:40.00%"><span>30〜60</span></i></div><p class="tl__nt">eGFR 30〜60 の人では造影後48時間は再開せず、腎機能が心配なら eGFR を測ってから再開する。eGFR 30 未満はもともと禁忌</p></div><div class="tl__lane tl__lane--mk"><p class="tl__lbl"><b>ACR 2026・ESUR 2026</b></p><div class="tl__trk" role="img" aria-label="ACR 2026・ESUR 2026：eGFR 30〜0（米国・欧州の目安）、eGFR 30（30 未満か AKI）"><i class="tl__tk" style="left:20.00%"></i><i class="tl__tk" style="left:40.00%"></i><i class="tl__tk" style="left:60.00%"></i><i class="tl__tk" style="left:80.00%"></i><i class="tl__s tl__s--us" style="left:60.00%;width:40.00%" title="米国・欧州の目安"><span></span></i><i class="tl__mk tl__mk--us" style="left:60.00%"><span>30 未満か AKI</span></i></div><p class="tl__nt">eGFR 30 以上で AKI がなければ続ける。30 未満か AKI なら造影のときに止め、腎機能を確かめてから再開する（ACR は48時間休薬）</p></div><div class="tl__lane tl__lane--axis"><p class="tl__lbl"></p><div class="tl__axis"><span style="left:0.00%">75</span><span style="left:20.00%">60</span><span style="left:40.00%">45</span><span style="left:60.00%">30</span><span style="left:80.00%">15</span><span style="left:100.00%">0</span></div><p class="tl__nt">eGFR（mL/分/1.73 m²）。右へ行くほど腎機能が低い</p></div></figure></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">eGFR ごとのヨード造影剤の AKI のリスク（ACR-NKF 2020 の見積もり）</span><span class="fd__sum fdx">造影後に起きた AKI（CA-AKI）は eGFR 60 以上で約 5%、45〜59 で約 10%、30〜44 で約 15%、30 未満で約 30%。造影剤が起こした AKI（CI-AKI）は 45 以上でほぼ 0%、30〜44 で 0〜2%、30 未満で 0〜17%。CA-AKI は造影と無関係のものも含む</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>eGFR</th><th>造影後に起きた AKI（CA-AKI）</th><th>造影剤が起こした AKI（CI-AKI）</th></tr></thead>
           <tbody>
@@ -633,10 +682,8 @@
             <tr><td>30〜44</td><td>約 15%</td><td>0〜2%</td></tr>
             <tr><td>30 未満</td><td>約 30%</td><td>0〜17%</td></tr>
           </tbody></table></div>
-        <p class="lede">CA-AKI は造影のあとに起きた AKI のすべてで、造影と関係なく重なったものも含む。CI-AKI はそのうち造影剤が原因のもの。</p>
-      </div>
-      <div class="box">
-        <h3>予防の輸液（ヨード造影剤）</h3>
+        <p class="lede">CA-AKI は造影のあとに起きた AKI のすべてで、造影と関係なく重なったものも含む。CI-AKI はそのうち造影剤が原因のもの。</p></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">予防の輸液（ヨード造影剤）</span><span class="fd__sum fdx">日本の GL2018 は生食を6時間前から 1 mL/kg/時で造影後も6〜12時間、時間が限られれば重曹液を1時間前から 3 mL/kg/時（造影後 1 mL/kg/時で6時間）。ACR-NKF 2020 は生食を1時間前から造影後3〜12時間。日本・ESUR・KDIGO AKI 2012 は飲水だけを勧めない</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>液</th><th>量と時間</th></tr></thead>
           <tbody>
@@ -645,10 +692,8 @@
             <tr><td><b>ACR-NKF 2020</b>（米国）</td><td>生理食塩液が望ましい</td><td>1時間前から造影後3〜12時間（例：前後に 500 mL ずつ、または 1〜3 mL/kg/時）</td></tr>
             <tr><td><b>ESUR 2026</b>（欧州）</td><td>1.4% 重曹液か生理食塩液</td><td>重曹液 3 mL/kg/時を1時間前、または生理食塩液 1 mL/kg/時を前3〜4時間と後4〜6時間</td></tr>
           </tbody></table></div>
-        <p class="lede">日本の GL2018・ESUR 2026・KDIGO AKI 2012 は、飲水だけの予防を勧めていない。ACR は飲水が十分に調べられていないとするだけで、英国の NICE はむしろ飲水を促している。心不全の重い人（NYHA 3〜4）と eGFR 15 未満の人では、量を個別に決める（ESUR 2026）。</p>
-      </div>
-      <div class="box">
-        <h3>シックデイに休む薬</h3>
+        <p class="lede">日本の GL2018・ESUR 2026・KDIGO AKI 2012 は、飲水だけの予防を勧めていない。ACR は飲水が十分に調べられていないとするだけで、英国の NICE はむしろ飲水を促している。心不全の重い人（NYHA 3〜4）と eGFR 15 未満の人では、量を個別に決める（ESUR 2026）。</p></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">シックデイに休む薬</span><span class="fd__sum fdx">CKD 診療ガイド2024 は NSAIDs・メトホルミンを休薬し、SGLT2 阻害薬は糖尿病なら休薬、CKD なら休薬を検討、心不全なら医療機関で判断、利尿薬と ACE 阻害薬・ARB も医療機関で判断する。KDIGO 2024 は SADMANS を紹介するだけで休薬を勧めず、再開の時期を伝えて記録する（PP）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本（CKD 診療ガイド2024 表12-6）</th><th>米国・英国（SADMANS は KDIGO 2024 が紹介した一覧）</th></tr></thead>
           <tbody>
@@ -661,10 +706,8 @@
             <tr><td>活性型ビタミン D</td><td>一時休薬を考慮してもよい</td><td>KDIGO 2024・英国 PrescQIPP の一覧に記載なし</td></tr>
             <tr><td>再開</td><td>脱水などが改善したら再開する</td><td><b>KDIGO 2024</b>：再開の時期を伝えて記録する（PP）。1か月以内の薬の見直しも役立ちうる（解説）<br><b>英国 PrescQIPP</b>：普通に飲食できるようになって24〜48時間後</td></tr>
           </tbody></table></div>
-        <p class="lede">SADMANS は、SU 薬・ACE 阻害薬・利尿薬・メトホルミン・ARB・NSAIDs・SGLT2 阻害薬の頭文字である。KDIGO 2024 は SADMANS を紹介するだけで休薬を勧めてはおらず、AKI を防ぐ根拠は乏しく、害もありうると書いている。英国 PrescQIPP は、個別に AKI の高リスクと判断した人に、休むよう前もって伝えることを考える一覧である。</p>
-      </div>
-      <div class="box">
-        <h3>主な試験と観察研究</h3>
+        <p class="lede">SADMANS は、SU 薬・ACE 阻害薬・利尿薬・メトホルミン・ARB・NSAIDs・SGLT2 阻害薬の頭文字である。KDIGO 2024 は SADMANS を紹介するだけで休薬を勧めてはおらず、AKI を防ぐ根拠は乏しく、害もありうると書いている。英国 PrescQIPP は、個別に AKI の高リスクと判断した人に、休むよう前もって伝えることを考える一覧である。</p></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">主な試験と観察研究</span><span class="fd__sum fdx">PRESERVE は重炭酸・NAC とも差なし。AMACING・Kompas（eGFR 30〜59）は輸液なしが劣らない。eGFR 30 未満の造影 CT の観察研究で結果が割れる。利尿薬と RA 系阻害薬に NSAIDs を足すと最初30日の AKI は率比 1.82（Lapi 2013、CKD・AKI 既往は除外）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>研究</th><th>何を見たか</th><th>結果</th></tr></thead>
           <tbody>
@@ -678,12 +721,11 @@
             <tr><td>Miano 2022（観察研究）</td><td>バンコマイシンに TAZ/PIPC とセフェピムのどちらを併用するか</td><td>Cr だけで決めた AKI は TAZ/PIPC で多かった（RR 1.34）が、シスタチン C・透析・死亡に差はなかった</td></tr>
             <tr><td>ACORN 2023（RCT、抄録）</td><td>救急と ICU の 2,511人（登録時に 77% がバンコマイシンを使用）。セフェピムと TAZ/PIPC を比べた</td><td>AKI の重さか死亡に差はなかった（OR 0.95）</td></tr>
             <tr><td>Fink 2022（RCT）</td><td>CKD の 315人に、シックデイの休薬の指導をするかどうか</td><td>eGFR の変化に差はなかった。シックデイ33回のうち、手順どおりにできたのは14回だった</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">eGFR の数字と薬の量、NSAIDs、PPI、バンコマイシンと TAZ/PIPC、ヨード造影剤の害、ガドリニウムと NSF、シックデイの休薬、漢方・健康食品・市販薬の8つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>CKD の人は、残っているネフロン（腎臓の働きの単位）が少ないので、同じ薬でも腎を傷めやすい。腎から出る薬はたまりやすく、それが副作用を増やす。KDIGO 2024 によると、G3〜G5 の人の 18〜20% が、毎年1つ以上の不適切な腎毒性の薬を処方されている。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>造影 CT の前は、日米とも eGFR 30 未満で生理食塩液の予防をする</b><span>CKD の人にヨード造影剤を静注するときの判断を、左は日本のヨード造影剤 GL2018、右は米国の ACR-NKF 2020 と ACR Manual 2026 から図にしたもの。どちらも原図はなく、推奨の文から作った。入口の2つの箱は日米に共通する手順にした。動脈内の造影・ガドリニウム・メトホルミンの資料ごとの目安は、早見表の帯の図にある。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">CKD の人に造影 CT を考える</span><span class="fc__sub">検査の必要性と代わりの検査を見る</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">最近の eGFR と AKI の有無を見る</span><span class="fc__sub">脱水・心不全・高齢などの因子も見る</span></div><div class="fc__fork"><span>予防の輸液<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（ヨード造影剤 GL2018）</p><div class="fc__q"><span>eGFR 30 未満？</span><small>静注のとき。動脈内は 60 未満</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">生理食塩液で予防する</span> <span class="fc__cls">Ⅱ・A</span><span class="fc__sub">時間がなければ重曹液（Ⅰ・B）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">リスク因子を評価する</span><span class="fc__sub">必要なら予防策をとる</span></div></div></div></div></div><p class="fc__foot">ヨード造影剤 GL2018 は、静注では eGFR 30 未満で、リスクを説明して予防策をとることを推奨する。動脈内では 60 未満で推奨する。30 以上でも、リスク因子を評価して必要なら予防策をとる。予防は生理食塩液を造影の6時間前から 1 mL/kg/時、造影後も 1 mL/kg/時で6〜12時間入れる。輸液の時間が限られるときは、生理食塩液の代わりに重曹液を使う（1時間前から 3 mL/kg/時）。造影の前後24時間は NSAIDs を中止し、予防の利尿薬と NAC は推奨しない。予防のための透析もしない。メトホルミンは、電子添文で腎機能によらず検査の前に一時中止し、造影後48時間は再開しない（緊急を除く）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（ACR-NKF 2020・ACR 2026）</p><div class="fc__q"><span>eGFR 30 未満か AKI？</span><small>ACR 2026 は尿の出る透析患者も</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">生理食塩液で予防する</span><span class="fc__sub">G4〜G5 でも反射的に控えない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">予防は要らない</span><span class="fc__sub">30〜45 で ICU などは考慮</span></div></div></div></div></div><p class="fc__foot">ACR-NKF 2020 は、透析をしていない eGFR 30 未満か AKI の人に生理食塩液の予防をする。量と時間の最適な形は分かっていないとし、よく使う例として1時間前から造影後3〜12時間を挙げる。ACR 2026 はこれに尿の出る維持透析の人を加え、eGFR 30〜45 でも ICU や最近の AKI などがあれば予防を考えてよいとする。命に関わる検査は腎機能を理由に遅らせない（KDIGO 2024・ACR 2026）。造影剤腎症を避けるためだけに造影剤を減らさず、造影のために透析を始めたり予定を変えたりしない。eGFR 30 を超えれば併用薬は変えず、メトホルミンも AKI がなければ続ける。重炭酸・NAC・スタチンは予防に効かない。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -697,11 +739,11 @@
           <li><b>シックデイの休薬は、根拠よりも安全のための工夫として伝える</b>：CKD のシックデイの定義とルールは確立していない（CKD 診療ガイド2024・GL2023）。GL2023 は、自分で正しく休薬できなかった例があるとし、シックデイには早く受診するよう指導するのが大事だとする。英国腎臓学会は、RA 系阻害薬を日常的に止めても益の証拠はないとし、個別に休むことを考えるとする。一覧には SGLT2 阻害薬を加えた。日本でも SGLT2 阻害薬は、使う目的で休薬の言い方が分かれる（CKD で腎を守る薬のページ）。</li>
           <li><b>漢方・健康食品・市販薬は、こちらから聞かないと分からない</b>：KDIGO 2024 は、市販薬・サプリメント・生薬を見直すことを PP とし、NSAIDs・PPI・アリストロキア酸・クレアチン・ビタミン C を挙げる。日本で特に気をつけたいのは甘草で、偽アルドステロン症の副作用報告では芍薬甘草湯（甘草 6.0 g/日）が最も多く、抑肝散がそれに続く（厚労省マニュアル）。甘草を含む漢方を2つ以上飲むと甘草が重なる。アリストロキア酸は、1990年代のベルギーで減量用の漢方を飲んだ女性に進行する腎障害を起こし、のちに尿路上皮がんも多いと分かった（Nortier 2000 では、予防のために腎と尿管を摘出した39人のうち 46%）。日本の承認された医薬品には入っていない（2000年の厚生省の情報）が、個人輸入や海外の製品で取り違えが起こりうる。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">薬の量の腎機能・NSAIDs と PPI・ヨード造影剤・メトホルミン・ガドリニウム造影剤・シックデイの、日本と米国・欧州の違い</span></summary><div class="fd__body">
       <p class="lede">ACR の Strong・Moderate は根拠の強さ（strength of evidence）で、推奨の強さではない。</p>
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
@@ -713,11 +755,11 @@
             <tr><td>メトホルミン</td><td><b>電子添文</b>（メトグルコ 2026年12月）：腎機能によらず検査の前に一時中止し（緊急を除く）、造影後48時間は再開しない<br><b>JDS</b>：eGFR 30〜60 で、造影後48時間は再開しない</td><td><b>ACR 2026</b>：eGFR 30 以上で AKI がなければ続ける（メトホルミンの章の Category I）。メトホルミンは造影後の AKI を増やさないとする（Rec 11.3、Strong）。30 未満か AKI なら止め、48時間休んで腎機能を見て再開<br><b>FDA</b>：eGFR 30〜60 でも止めるとする</td></tr>
             <tr><td>ガドリニウム造影剤</td><td><b>ガドリニウム GL 第3版</b>：緊急などを除き、使う前に eGFR を評価するのが良い。長期透析・eGFR 30 未満・急性腎不全はできる限り避け、ほかの検査で代えるのが望ましい。代わりが難しければ適正量を守り、繰り返すなら間隔をあける。透析患者で撮ったあとの透析の記載はない<br><b>電子添文</b>（プロハンス・マグネスコープ・ガドビスト・アムベルビスト）：重い腎障害は診断上やむを得ない場合を除き使わない</td><td><b>ACR 2026</b>：group II は必要なときだけ最少量で使い、eGFR の確認は任意。使わないと害が出るなら控えない。group I は FDA の禁忌。透析患者は定期の透析の前に撮り、予定を変えない<br><b>KDIGO 2024</b>：GFR 30 未満では ACR の group II の製剤を選ぶ（PP）<br><b>ESUR 2026</b>：大環状型なら直後の透析は不要</td></tr>
             <tr><td>シックデイ</td><td><b>CKD 診療ガイド2024</b>：休薬する薬と、医療機関で判断する薬の2段（早見表）。ルールは確立していない</td><td><b>KDIGO 2024</b>：SADMANS を紹介し、根拠は乏しいとする。再開の計画を伝えて記録（PP）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（78歳・41 kg・eGFR 41・ロサルタンと利尿薬・メトホルミン・PPI・芍薬甘草湯・ロキソプロフェン・来週造影 CT・K 3.3）：何をするか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>78歳の女性。身長 148 cm、体重 41 kg、Cr 1.0 mg/dL、eGFR 41 mL/分/1.73 m² の CKD がある。高血圧でロサルタンとトリクロルメチアジド、2型糖尿病でメトホルミン 500 mg/日、逆流性食道炎で3年前からエソメプラゾール、こむら返りに芍薬甘草湯を毎晩1包のんでいる。腰痛で整形外科からロキソプロフェンが出たと話し、来週、腹部の造影 CT を予定している。K 3.3 mEq/L。何をするか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -733,11 +775,10 @@
             <tr><td>造影 CT の前</td><td>予防策を推奨する eGFR ではないが、リスク因子を見て必要なら予防策。メトホルミンは検査前に止める</td><td>メトホルミンは続ける。危険因子が重なるので予防の輸液を考えてよい</td></tr>
             <tr><td>造影の後</td><td>メトホルミンは48時間再開しない</td><td>続けてよい</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・試験など40件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本腎臓学会. エビデンスに基づく CKD 診療ガイドライン2023. 東京医学社, 2023（3-4・11章）.</li>
         <li>日本腎臓学会. CKD 診療ガイド2024（v3）第1章・第12章・付表と正誤表（第4刷）. 東京医学社, 2024.</li>
@@ -780,7 +821,7 @@
         <li>Urakami T, et al. Is trimethoprim/sulfamethoxazole-associated increase in serum creatinine a pseudo-elevation or true nephrotoxicity? J Infect Chemother 2021;27:1193–1197.</li>
         <li>Nortier JL, et al. Urothelial carcinoma associated with the use of a Chinese herb (Aristolochia fangchi). N Engl J Med 2000;342:1686–1692.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -803,6 +844,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>
