@@ -655,6 +655,60 @@
     .sec > .kp1__charts .kp1__fig { background: var(--lg-white); }
     .sec > .kp1__charts { padding: 16px 0 0; }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="循環器" data-lg-page="心房細動">
 <div id="lg-header"></div>
@@ -678,16 +732,18 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">まず脳梗塞のリスクを測って抗凝固を決め、<br>そのあと心拍数とリズムを整える。</h2>
-        <p class="kp1__lede">心房細動の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">抗凝固</span><span class="fdx">日本は CHADS2 1点以上で DOAC を推奨（HELT-E2S2 も併用を考慮）。米国は CHA2DS2-VASc 男性2点・女性3点以上で推奨。</span></li><li><span class="tag fdx">女性</span><span class="fdx">女性であることだけで抗凝固を始めない（日本の GL）。</span></li><li><span class="tag fdx">DOAC の量</span><span class="fdx">薬は日米とも、頭蓋内出血が少ない DOAC を優先します。リバーロキサバンは日本 15 mg（減量 10 mg）、米国 20 mg（減量 15 mg）。</span></li><li><span class="tag fdx">心拍数</span><span class="fdx">日本のガイドラインの目標は安静時110未満、米国は心不全がない人で100から110未満と、ゆるめです。心機能が落ちていたらベラパミル・ジルチアゼムを使わない：LVEF 40% 未満では日米とも避ける。</span></li><li><span class="tag fdx">リズム</span><span class="fdx">日本は発症早期ならリズム調節を考え、米国は診断から1年以内ならリズム調節を考える、としています。日本のガイドラインでは、症状があり、くり返す発作性の心房細動に、アブレーションを第一選択にできます。</span></li><li><span class="tag fdx">危険因子</span><span class="fdx">高血圧・肥満・飲酒などを治すと、再発と症状が減る（睡眠時無呼吸は、日本は治療を考慮、米国は洞調律を保つ効果が不確か）。</span></li></ul>
+
+      <figure class="dgm" id="dgmAfSteps"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A"/></marker></defs></svg><figcaption><b>心房で起きていることが、3つのステップの理由になる</b><span>模式図（実際の心電図は3章）。縮尺は実際と違う。番号は上の3ステップ</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="脳梗塞の模式図。震える心房の左心耳で血がよどんで血栓ができ、脳へ飛ぶ"><g transform="translate(0,16)"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><path class="fib" d="M22 40q5-9 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="fib" d="M28 53q5-8 10 0t10 0 10 0 10 0 10 0 10 0"/><circle class="clot" cx="124" cy="36" r="6"/><path class="go" d="M124 28V-6" marker-end="url(#dgmA)"/><text x="114" y="40" class="e">血栓</text><text x="118" y="0" class="e">脳へ</text></g></svg><b>① 脳梗塞</b><span>左心耳に血がよどみ、血栓が脳へ飛ぶ</span><em class="dgm__chip" data-pre="対策：">抗凝固</em><small>多くは点数で決める（弁膜症性・肥大型心筋症は別。<a href="#score">2章</a>・<a href="#anticoag">5章</a>）</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="不規則な脈の模式図。心房の震えが房室結節を不規則に通り、心室がばらばらに打つ。速くなることが多いが、遅いこともある"><g transform="translate(0,16)"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><path class="fib" d="M22 40q5-9 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="fib" d="M28 53q5-8 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="thin" d="M16 63L68 77" marker-end="url(#dgmAs)"/><path class="thin" d="M124 48L92 72" marker-end="url(#dgmAs)"/><path class="go" d="M80 92V120" marker-end="url(#dgmA)"/><text x="98" y="86">房室結節</text></g></svg><b>② 不規則な脈</b><span>震えが房室結節を不規則に通り、心室がばらばらに打つ。速くなることが多い（遅いこともある）</span><em class="dgm__chip" data-pre="対策：">心拍数・リズム</em><small><a href="#rate">6章</a>・<a href="#rhythm">7章</a></small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="危険因子の模式図。高血圧・肥満・飲酒などで心房が傷み、心房細動が起きやすく、続きやすくなる"><text x="20" y="10">高血圧・肥満・飲酒</text><g transform="translate(0,16)"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><path class="fib" d="M22 40q5-9 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="fib" d="M28 53q5-8 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="thin" d="M78 -2V20" marker-end="url(#dgmAs)"/><path class="thin" d="M104 -2V20" marker-end="url(#dgmAs)"/><path class="thin" d="M130 -2V20" marker-end="url(#dgmAs)"/></g></svg><b>③ 心房が傷む</b><span>高血圧・肥満・飲酒などで心房が傷み、AF が起きやすく、続きやすくなる</span><em class="dgm__chip" data-pre="対策：">危険因子を治す</em><small>再発と症状が減る（<a href="#risk">8章</a>）</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">抗凝固（日本は CHADS2、米国は CHA2DS2-VASc）・心拍数とリズム・危険因子の3ステップと、落とし穴3つ（DOAC の量が日米で違う・日本は女性を点数にしない・LVEF 40% 未満にベラパミルとジルチアゼムを使わない）</span></summary><div class="fd__body"><p class="kp1__lede">心房細動の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>脳梗塞のリスクと抗凝固</b><span>日本は CHADS<sub>2</sub> 1点以上で DOAC を推奨（HELT-E<sub>2</sub>S<sub>2</sub> も併用を考慮）。米国は CHA<sub>2</sub>DS<sub>2</sub>-VASc 男性2点・女性3点以上で推奨。用量は日本の添付文書で</span></li>
         <li><span class="kp1__no">2</span><b>心拍数とリズム</b><span>日本の心拍数の目標は安静時 110/分未満。発症早期ならリズム調節を考え、症状のある発作性 AF はアブレーションを第一選択にできる</span></li>
         <li><span class="kp1__no">3</span><b>危険因子を減らす</b><span>高血圧・肥満・飲酒などを治すと、再発と症状が減る（睡眠時無呼吸は、日本は治療を考慮、米国は洞調律を保つ効果が不確か）。日米とも治療の土台</span></li>
       </ol>
-
-      <figure class="dgm" id="dgmAfSteps"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A"/></marker></defs></svg><figcaption><b>心房で起きていることが、3つのステップの理由になる</b><span>模式図（実際の心電図は3章）。縮尺は実際と違う。番号は上の3ステップ</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="脳梗塞の模式図。震える心房の左心耳で血がよどんで血栓ができ、脳へ飛ぶ"><g transform="translate(0,16)"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><path class="fib" d="M22 40q5-9 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="fib" d="M28 53q5-8 10 0t10 0 10 0 10 0 10 0 10 0"/><circle class="clot" cx="124" cy="36" r="6"/><path class="go" d="M124 28V-6" marker-end="url(#dgmA)"/><text x="114" y="40" class="e">血栓</text><text x="118" y="0" class="e">脳へ</text></g></svg><b>① 脳梗塞</b><span>左心耳に血がよどみ、血栓が脳へ飛ぶ</span><em class="dgm__chip" data-pre="対策：">抗凝固</em><small>多くは点数で決める（弁膜症性・肥大型心筋症は別。<a href="#score">2章</a>・<a href="#anticoag">5章</a>）</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="不規則な脈の模式図。心房の震えが房室結節を不規則に通り、心室がばらばらに打つ。速くなることが多いが、遅いこともある"><g transform="translate(0,16)"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><path class="fib" d="M22 40q5-9 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="fib" d="M28 53q5-8 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="thin" d="M16 63L68 77" marker-end="url(#dgmAs)"/><path class="thin" d="M124 48L92 72" marker-end="url(#dgmAs)"/><path class="go" d="M80 92V120" marker-end="url(#dgmA)"/><text x="98" y="86">房室結節</text></g></svg><b>② 不規則な脈</b><span>震えが房室結節を不規則に通り、心室がばらばらに打つ。速くなることが多い（遅いこともある）</span><em class="dgm__chip" data-pre="対策：">心拍数・リズム</em><small><a href="#rate">6章</a>・<a href="#rhythm">7章</a></small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="危険因子の模式図。高血圧・肥満・飲酒などで心房が傷み、心房細動が起きやすく、続きやすくなる"><text x="20" y="10">高血圧・肥満・飲酒</text><g transform="translate(0,16)"><rect class="ch" x="12" y="10" width="136" height="56" rx="16"/><path class="ch" d="M12 88h136v22c0 26-34 40-68 40s-68-14-68-40z"/><rect class="av" x="72" y="64" width="16" height="26" rx="8"/><text x="20" y="24">心房</text><path class="fib" d="M22 40q5-9 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="fib" d="M28 53q5-8 10 0t10 0 10 0 10 0 10 0 10 0"/><path class="thin" d="M78 -2V20" marker-end="url(#dgmAs)"/><path class="thin" d="M104 -2V20" marker-end="url(#dgmAs)"/><path class="thin" d="M130 -2V20" marker-end="url(#dgmAs)"/></g></svg><b>③ 心房が傷む</b><span>高血圧・肥満・飲酒などで心房が傷み、AF が起きやすく、続きやすくなる</span><em class="dgm__chip" data-pre="対策：">危険因子を治す</em><small>再発と症状が減る（<a href="#risk">8章</a>）</small></li></ol></figure>
 
       <div class="kp1__traps">
         <p class="kp1__traps-ttl">落とし穴 3つ</p>
@@ -696,7 +752,7 @@
           <li><b>日本では女性を点数にしない</b>：女性であることだけで抗凝固を始めない（日本の GL）。米国は CHA<sub>2</sub>DS<sub>2</sub>-VASc の1点のまま、閾値を男女で分けている</li>
           <li><b>心機能が落ちていたらベラパミル・ジルチアゼムを使わない</b>：LVEF 40% 未満では日米とも避ける。心拍数を下げるならβ遮断薬（日本はビソプロロール・カルベジロール）</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -722,6 +778,8 @@
     <div class="notice">
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の DOAC の量は、日本と違うものがあります）。入力した値は保存も送信もしません。
     </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
 
     <ul class="toc" aria-label="目次">
       <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
@@ -820,8 +878,8 @@
       </div></details>
     </section>
 
-    <section class="sec" id="eval">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Evaluation</span><span class="lg-secttl__jp">評価</span></div>
+    <section class="sec sec--fold" id="eval">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Evaluation</span><span class="lg-secttl__jp">評価</span></div><span class="fd__sum fdx">診断は心電図（日本は12誘導か30秒以上の単極誘導の記録）で、P 波がなく RR がまったく不規則。甲状腺・弁膜症と心機能・睡眠時無呼吸・飲酒を探す。脳梗塞・TIA のあとは長い心電図で隠れた AF を探す（日本は72時間以上 I/B、米国は原因不明なら植込み型も 2a/B-R）。洞調律・AF・粗動の実際の心電図と、型の定義・初診の検査の日米の表</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>AF は、それだけで起きる病気というより、<b>血圧・肥満・睡眠時無呼吸・弁や心筋の病気が心房を傷めた結果</b>です。だから心電図で確かめたら、原因を探します。</p>
       <div class="box">
         <ul class="kp">
@@ -844,11 +902,11 @@
             <tr><td>初診の検査</td><td>心電図、病歴・臨床検査・併存疾患、経胸壁心エコー（I）。心拍数を見る長時間心電図（IIa）</td><td>経胸壁心エコー、血算・生化学・甲状腺機能（1/B-NR）</td></tr>
             <tr><td>健診</td><td>65歳以上の定期的な検脈・心電図（I/A）</td><td>—</td></tr>
           </tbody></table></div>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="acute">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Acute care</span><span class="lg-secttl__jp">急性期と除細動</span></div>
+    <section class="sec sec--fold" id="acute">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Acute care</span><span class="lg-secttl__jp">急性期と除細動</span></div><span class="fd__sum fdx">血行動態が破綻・不安定なら電気的除細動（日本 I/C、米国 1/C-LD）。早期興奮（WPW）があれば房室結節を抑える薬を使わない。LVEF 40% 未満にベラパミル・ジルチアゼムは使わず、日本はランジオロール静注（LVEF 25% 以上で IIa/B）。48時間以上・不明なら除細動の前に3週間の抗凝固か血栓の否定、後は4週間以上（日米）。電気か薬かの表も</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>心房が震えているあいだに左心耳に血栓ができ、<b>洞調律に戻ったときに飛びます</b>。だから「いつからか」で段取りが変わり、血圧が保てないときだけ待たずに戻します。</p>
       <!--FLOW:acute--><figure class="fc fc--ch" id="fcAcute"><figcaption class="fc__cap"><b>速い心房細動、まず何をするか</b><span>日本と米国で、上から順に読む。薬の量は6章。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（2020 薬物GL 図17・図16・表44・45）</p><div class="fc__qrow"><div class="fc__q"><span>血行動態が破綻？</span><small>遷延する心筋虚血、症候性低血圧、心不全の増悪など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">R 波同期の電気的除細動</span> <span class="fc__cls">I/C</span><span class="fc__sub">100 J 以上。48時間以上続いていればヘパリン静注下に</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>早期興奮（WPW）がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">房室結節を抑える薬を使わない</span><span class="fc__sub">ジギタリス・Ca 拮抗薬・β遮断薬などで心室細動に移ることがある → <a href="../上室頻拍_ACC-AHA-HRS-JCS/上室頻拍_クイックリファレンス.html">上室頻拍・WPW のページ</a></span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">心拍数を下げる：安静時 &lt;110/分</span><span class="fc__sub">心機能を確かめてから薬を選ぶ</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>LVEF は？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>&lt;40%</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ランジオロール静注</span> <span class="fc__cls">IIa/B</span><span class="fc__sub">LVEF 25% 以上での推奨</span></div><div class="fc__arrow"><span>追加で</span></div><div class="fc__box"><span class="fc__t">ジゴキシン静注</span> <span class="fc__cls">IIa/B</span></div><div class="fc__box fc__box--x"><span class="fc__t">ベラパミル・ジルチアゼムは使わない</span> <span class="fc__cls">III/C</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>40% 以上</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">β遮断薬か、ベラパミル・ジルチアゼム</span><span class="fc__sub">どれかを通常量で。図16 は飲み薬（ビソプロロールは貼付も）。ジルチアゼムの飲み薬に不整脈の効能はない</span></div><div class="fc__arrow"><span>足りなければ</span></div><div class="fc__box"><span class="fc__t">作用の違う2剤</span><span class="fc__sub">徐脈が強まる。β遮断薬と Ca 拮抗薬の併用は「控える」との記載もある（p.23）</span></div></div></div></div></div><p class="fc__foot">図17（除細動）の最初の分岐と、図16（心拍数調節）の急性期をつないだ。早期興奮の問いは p.23 と表45 から足した。早期興奮があり不安定なら電気的除細動（I/C）。安定した例に薬名の推奨はない。<b>急性心不全</b>では、ランジオロール IIa/B-R → 効かなければジゴキシン IIa/B-NR、心機能低下例への静注 Ca 拮抗薬は III Harm（2025 心不全GL 表35）。アミオダロン静注（IIb）は、注射に心房細動の効能がない。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（2023 GL Figure 17・§7.2.1）</p><div class="fc__qrow"><div class="fc__q"><span>血行動態が不安定？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">電気的除細動</span> <span class="fc__cls">1/C-LD</span><span class="fc__sub">ただちに（§8.2.2）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>早期興奮（WPW）がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">房室結節を抑える薬を使わない</span> <span class="fc__cls">3: Harm/B-NR</span><span class="fc__sub">アミオダロン・アデノシンも。除細動か、ibutilide（日本未承認）・procainamide の静注（1/C-LD）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>非代償性心不全？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">アミオダロン静注</span> <span class="fc__cls">2b/B-NR</span><span class="fc__sub">β遮断薬・Ca 拮抗薬が使えない・効かないときは 2a/B-NR（§9.2）</span></div><div class="fc__box fc__box--x"><span class="fc__t">ベラパミル・ジルチアゼムは使わない</span> <span class="fc__cls">3: Harm</span><span class="fc__sub">中等度以上の左室収縮障害でも使わない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">β遮断薬、またはベラパミル・ジルチアゼム</span> <span class="fc__cls">1/B-R</span><span class="fc__sub">Ca 拮抗薬は EF &gt;40% のときだけ</span></div><div class="fc__arrow"><span>効かない・使えない</span></div><div class="fc__box"><span class="fc__t">ジゴキシン</span> <span class="fc__cls">2a/B-R</span></div><div class="fc__box"><span class="fc__t">アミオダロン静注</span> <span class="fc__cls">2b/B-NR</span><span class="fc__sub">重症で、上の薬が効かない・使えないとき</span></div></div></div></div></div><div class="fc__box fc__box--info"><span class="fc__t">マグネシウム静注を足す</span> <span class="fc__cls">2a/A</span><span class="fc__sub">標準の心拍数調節に追加</span></div><p class="fc__foot">早期興奮の問いは §10.6 から足した。2023 GL に「不安定」の定義はない。</p></div></div></figure><!--/FLOW:acute-->
       <div class="box">
@@ -869,11 +927,11 @@
             <tr><td>器質的心疾患</td><td>アミオダロン（心不全・肥大型心筋症に伴う持続性 IIa/B。効能は錠だけ）、直流除細動<span class="sub">心機能低下・ブルガダ症候群に Na チャネル遮断薬は III/C</span></td><td>HFrEF ではアミオダロン静注（2a/A）</td></tr>
             <tr><td>頓服（pill-in-the-pocket）</td><td>IIa/B。一度は医師が効果と安全を確かめてから<span class="sub">ピルシカイニド 100 mg・フレカイニド 100 mg・プロパフェノン 150 mg・シベンゾリン 100 mg。洞不全・房室伝導障害・脚ブロック、ブルガダ症候群、陰性変力が問題になる器質的心疾患、心房粗動の既往がない人に（表46）</span></td><td>2a/A。flecainide か propafenone を、房室結節を抑える薬と一緒に<span class="sub">左室機能が正常な人。先に監視下で試す</span></td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <section class="sec" id="anticoag">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Anticoagulation</span><span class="lg-secttl__jp">抗凝固</span></div>
+    <section class="sec sec--fold" id="anticoag">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Anticoagulation</span><span class="lg-secttl__jp">抗凝固</span></div><span class="fd__sum fdx">弁膜症性（機械弁・中等度以上の僧帽弁狭窄）はワルファリン、肥大型心筋症はスコアによらず抗凝固（日米）。日本は CHADS2 1点以上で DOAC を推奨し、0点でも「その他のリスク」があれば考慮可。米国は CHA2DS2-VASc 男性2・女性3点以上で推奨（1/A）、男性1・女性2点は妥当（2a/A）。DOAC の量・併用薬・出血したときの表も</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>AF の脳梗塞は、抗血小板薬では十分に防げません。抗凝固は効きますが出血も増やすので、<b>脳梗塞のリスクが、出血の害を上回る人</b>に使います。DOAC は頭蓋内出血が少ないので、日米とも優先します。</p>
       <!--FLOW:oac--><figure class="fc fc--ch" id="fcOac"><figcaption class="fc__cap"><b>抗凝固を始めるか</b><span>日本と米国で、上から順に読む。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（2020 薬物GL 図12・p.50）</p><div class="fc__qrow"><div class="fc__q"><span>弁膜症性？</span><small>機械弁・僧帽弁狭窄症（おもにリウマチ性）</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">ワルファリン</span> <span class="fc__cls">I/B</span><span class="fc__sub">INR 2.0〜3.0。DOAC は使わない。生体弁は非弁膜症性に入れる（術後3か月はワルファリン）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>肥大型心筋症？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗凝固を行う</span> <span class="fc__cls">I/B</span><span class="fc__sub">スコアによらない（心筋症診療GL 2018）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>CHADS<sub>2</sub> が1点以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">DOAC を推奨</span><span class="fc__sub">ワルファリンは考慮可</span></div></div></div><div class="fc__arrow"><span>いいえ（0点）</span></div><div class="fc__qrow"><div class="fc__q"><span>「その他のリスク」がある？</span><small>心筋症、65〜74歳、血管疾患、持続性・永続性、腎機能障害、体重 50 kg 以下、左房径 45 mm 超</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗凝固を考慮可</span><span class="fc__sub">DOAC／ワルファリン</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>脳以外の血栓塞栓症の既往？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗凝固を検討</span><span class="fc__sub">CHA<sub>2</sub>DS<sub>2</sub>-VA が2点になる（p.50）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">抗凝固は不要と考えてよい</span><span class="fc__sub">女性は数えない</span></div><p class="fc__foot">図12 の枠は、弁膜症性・CHADS<sub>2</sub>・その他のリスク の3つ。肥大型心筋症と脳以外の血栓塞栓症の問いは、別の GL と p.50 から足した。I/B の弁膜症性は、機械弁と中等度〜重度の狭窄（表35）。HELT-E<sub>2</sub>S<sub>2</sub> は使用を考慮（IIa/B）。何点から始めるかは決まっていない。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（2023 GL §6.3.1・Figure 10）</p><div class="fc__qrow"><div class="fc__q"><span>弁膜症性？</span><small>リウマチ性または中等度以上の僧帽弁狭窄・機械弁</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">ワルファリン</span> <span class="fc__cls">1/B-R</span><span class="fc__sub">クラスは僧帽弁狭窄（INR 2.0〜3.0）。機械弁の INR は弁の種類と位置で決める</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>肥大型心筋症？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗凝固を推奨</span> <span class="fc__cls">1/B-NR</span><span class="fc__sub">スコアによらない。DOAC が第一選択（2024 HCM GL）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>CHA<sub>2</sub>DS<sub>2</sub>-VASc が 男性2・女性3点以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗凝固を推奨</span> <span class="fc__cls">1/A</span><span class="fc__sub">年 2% 以上。DOAC を優先（1/A）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>男性1・女性2点？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗凝固は妥当</span> <span class="fc__cls">2a/A</span><span class="fc__sub">年 1% 以上 2% 未満。迷えばリスク修飾因子を見る</span></div></div></div><div class="fc__arrow"><span>いいえ（それ未満）</span></div><div class="fc__box"><span class="fc__t">抗凝固の推奨の対象外</span><span class="fc__sub">年 1% 未満。アスピリン単独も益なし（3: No Benefit）</span></div><p class="fc__foot">Figure 10 は年間の塞栓リスク（%）で書いてある。点数は §6.3.1 の推奨1・3 から。弁膜症性と肥大型心筋症の問いは §6.8.5 と 2024 HCM GL から足した。</p></div></div></figure><!--/FLOW:oac-->
       <div class="box">
@@ -918,11 +976,11 @@
             <tr><td>再開</td><td>止血を確かめ、適応があればできるだけ早く（I/C）</td><td>—</td></tr>
           </tbody></table></div>
         <p class="derived">緊急手術の前の中和（日本の効能）：ワルファリンはプロトロンビン複合体、ダビガトランはイダルシズマブ。アンデキサネットに手術前の効能はない。</p>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <section class="sec" id="rate">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Rate control</span><span class="lg-secttl__jp">心拍数調節</span></div>
+    <section class="sec sec--fold" id="rate">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Rate control</span><span class="lg-secttl__jp">心拍数調節</span></div><span class="fd__sum fdx">厳しく（80 未満）下げてもゆるく（110 未満）下げても結果は同じだった（永続性 AF の RACE II）。目標は日本が安静時 110/分未満、米国が心不全のない人で 100〜110/分未満（2a/B-R）。LVEF 40% 未満はβ遮断薬からで、ベラパミル・ジルチアゼムは日米とも使わない。日本の効能と量の表も</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>速い脈が続くと、症状だけでなく心機能も落ちます。ただし、<b>厳しく（80 未満）下げても、ゆるく（110 未満）下げても、結果は変わりませんでした</b>（永続性 AF の RACE II）。だから目標はゆるめから始めます。</p>
       <div class="box">
         <h3><span class="en">JP · US</span>目標と、薬の選び方（長く続けるとき）</h3>
@@ -946,11 +1004,11 @@
             <tr><td>ジルチアゼム</td><td>注射 10 mg を約3分。<b>飲み薬に不整脈の効能はない</b></td></tr>
             <tr><td>ジゴキシン</td><td>維持 1日 0.25〜0.5 mg。高齢・腎機能低下では少なく、血中濃度を測る。閉塞性肥大型心筋症は禁忌、心アミロイドーシスでも使わない</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <section class="sec" id="rhythm">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Rhythm control</span><span class="lg-secttl__jp">リズム調節</span></div>
+    <section class="sec sec--fold" id="rhythm">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Rhythm control</span><span class="lg-secttl__jp">リズム調節</span></div><span class="fd__sum fdx">早いほどリズム調節を考える（日本は発症早期 IIa/A、米国は診断から1年以内 2a/B-R）。器質的心疾患がある人に Na チャネル遮断薬・flecainide は使わない。日本は症候性で再発性の発作性にアブレーションを第一選択にできる。症候性なら80歳以上も年齢だけで外さず、無症候の80歳以上に予後目的では行わない。心不全の合併の表と日本の量の一覧も</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>AF は、続くほど心房が変わって（リモデリング）止まりにくくなります。<b>診断から1年以内に洞調律をめざすと、心血管イベントが減りました</b>（EAST-AFNET 4：100人年あたり 3.9 対 5.0）。早いほど得をするのは、このためです。</p>
       <!--FLOW:rhythm--><figure class="fc fc--ch" id="fcRhythm"><figcaption class="fc__cap"><b>再発を防ぐ：薬かアブレーションか</b><span>発症が早いほどリズム調節を考える（日本 IIa/A、米国は診断から1年以内 2a/B-R）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（2020 薬物GL 図18・図19・表47、2024 FU 表13）</p><div class="fc__box"><span class="fc__t">抗血栓対策＋心拍数調節</span><span class="fc__sub">予防を始めても、リスクに応じて続ける</span></div><div class="fc__arrow"><span></span></div><div class="fc__alt"><p class="fc__or">どれか</p><div class="fc__brin"><p class="fc__or">薬で予防する</p><div class="fc__q"><span>器質的心疾患がある？</span><small>肥大心・不全心・虚血心</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">アミオダロン ＊</span> <span class="fc__cls">I/B</span><span class="fc__sub">心不全か肥大型心筋症に伴うもの</span></div><div class="fc__box"><span class="fc__t">ソタロール ＊</span> <span class="fc__cls">IIa/B</span><span class="fc__sub">それ以外の器質的心疾患</span></div><div class="fc__box fc__box--x"><span class="fc__t">Na チャネル遮断薬は使わない</span> <span class="fc__cls">III/C</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">Na チャネル遮断薬</span> <span class="fc__cls">I/A</span><span class="fc__sub">症状のある再発性</span></div><div class="fc__arrow"><span>効かないとき</span></div><div class="fc__box"><span class="fc__t">ベプリジル</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">催不整脈に注意</span></div></div></div></div></div></div><div class="fc__box"><span class="fc__t">カテーテルアブレーション</span><span class="fc__sub">薬が効かない症候性：発作性 I/A、持続性 IIa/B、長期持続性 IIb/B。第一選択：症候性で再発性の発作性にクライオバルーン I/A、ほかの方法の発作性と、持続性は IIa/B</span></div></div><p class="fc__foot">＊ アミオダロンの AF の効能は、錠で、心不全か肥大型心筋症に伴うものだけ（それ以外の器質的心疾患は IIa/B で保険適用外）。ソタロールは AF に保険適用がない。<b>HFrEF</b> では、アミオダロン経口 IIa/B-R、強い Na チャネル遮断薬は III Harm（2025 心不全GL 表35）。2024 FU：無症候で再発性の発作性でも、CHA<sub>2</sub>DS<sub>2</sub>-VASc 3点以上ならアブレーションを考慮（IIa/B。ただし80歳以上の無症候には、CQ1 を見る）。省いたもの：図18 の「合併・併存疾患 → アップストリーム治療」、「患者の意向・実施施設の条件」、薬とアブレーションを結ぶ点線（治療を考慮）、図19 の「長期持続性の第一選択 IIb」。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（2023 GL Figure 20・23・§8.3.1・§8.4）</p><div class="fc__box"><span class="fc__t">本人と相談して決める</span><span class="fc__sub">心不全があれば、下の表（§9.2）</span></div><div class="fc__arrow"><span></span></div><div class="fc__alt"><p class="fc__or">どれか</p><div class="fc__brin"><p class="fc__or">薬で予防する（Figure 23）</p><div class="fc__q"><span>心筋梗塞の既往・器質的心疾患・HFrEF がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">amiodarone・dofetilide ＊</span> <span class="fc__cls">2a</span></div><div class="fc__box"><span class="fc__t">dronedarone ＊</span> <span class="fc__cls">2a</span><span class="fc__sub">重い心不全では 3: Harm</span></div><div class="fc__box"><span class="fc__t">sotalol</span> <span class="fc__cls">2b/A</span><span class="fc__sub">HFrEF では避ける</span></div><div class="fc__box fc__box--x"><span class="fc__t">flecainide・propafenone は使わない</span> <span class="fc__cls">3: Harm/B-R</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">flecainide・propafenone・dofetilide ＊・dronedarone ＊</span> <span class="fc__cls">2a/A</span></div><div class="fc__box"><span class="fc__t">amiodarone</span> <span class="fc__cls">2a/A</span><span class="fc__sub">ほかが効かない・選べないとき</span></div><div class="fc__box"><span class="fc__t">sotalol</span> <span class="fc__cls">2b/A</span></div></div></div></div></div></div><div class="fc__box"><span class="fc__t">カテーテルアブレーション</span><span class="fc__sub">薬が効かない・使えない症候性 1/A。第一選択：若く併存疾患の少ない症候性の発作性 1/A、そのほかの症候性 2a/B-R</span></div></div><p class="fc__foot">＊ 日本未承認。器質的心疾患は、瘢痕や線維化を伴う明らかなもの。重い心不全は NYHA III・IV か最近の非代償性心不全。省いたもの：Figure 20 の手術の枝（ほかの心臓手術と同時 2a、症候性・持続性で薬が効かない 2b）。「心不全がある？」の問いは、いちばん上の箱の小さい字に移した。</p></div></div></figure><!--/FLOW:rhythm-->
       <div class="box">
@@ -975,11 +1033,11 @@
           <li><b>ベプリジル</b>：1日 100 mg から 200 mg（分2、持続性 AF）。QT 延長に注意。</li>
           <li><b>アミオダロン</b>：導入 1日 400 mg（1〜2週）、維持 1日 200 mg。AF の効能は、心不全（低心機能）・肥大型心筋症に伴うものだけ。使う医師・施設が限られる（警告）。</li>
         </ul>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <section class="sec" id="risk">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Risk factors</span><span class="lg-secttl__jp">危険因子</span></div>
+    <section class="sec sec--fold" id="risk">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Risk factors</span><span class="lg-secttl__jp">危険因子</span></div><span class="fd__sum fdx">土台が残れば薬でもアブレーションでも再発するので、まとめて直す（アブレーション後に血圧だけを強く下げた試験では再発は減らなかった）。日本は高血圧・糖尿病・睡眠時呼吸障害の治療と肥満・喫煙・飲み過ぎの改善（I/B）、米国は包括的なケア（1/A）。減量（米国は BMI 27 超で 10% 以上）・運動・飲酒・血圧・睡眠時無呼吸の日米の違いを表に</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>AF を起こした土台が残っていれば、薬でもアブレーションでも再発します。<b>1つだけ直すより、まとめて直す</b>ほうが効きます（アブレーションのあとに血圧だけを強く下げた試験では、再発は減りませんでした）。</p>
       <div class="box">
         <div class="tbl-wrap"><table class="tbl">
@@ -992,11 +1050,11 @@
             <tr><td>血圧</td><td>高血圧の治療（I/B）。抗凝固の前にも十分に下げる</td><td>最適なコントロール（1/B-NR）</td></tr>
             <tr><td>睡眠時無呼吸</td><td>症状を聞く（I/A）、治療（IIa/B）</td><td>スクリーニングを考慮してよい（2b）<span class="sub">治療が洞調律を保つ効果は不確か</span></td></tr>
           </tbody></table></div>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="special">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Special situations</span><span class="lg-secttl__jp">特別な場面</span></div>
+    <section class="sec sec--fold" id="special">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Special situations</span><span class="lg-secttl__jp">特別な場面</span></div><span class="fd__sum fdx">CrCl 15 未満・透析は日本で DOAC 禁忌、維持透析はワルファリンも推奨しない（機械弁術後・脳梗塞既往などは使用可）。米国はワルファリンかアピキサバンを考慮してよい（2b）。PCI 後は短い3剤（日本は2週間以内、米国は1〜4週）のあと抗凝固薬＋P2Y12 阻害薬、1年以降は抗凝固薬だけ（日米）。アブレーション後は3か月以上。左心耳閉鎖・粗動の表も</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>腎不全・ステント・高齢では、<b>血栓と出血の両方</b>が増えます。日米で答えが分かれるのは、ここに十分な試験がないからです。</p>
       <div class="box">
         <div class="tbl-wrap"><table class="tbl">
@@ -1019,11 +1077,11 @@
           <li><b>やめる試験</b>：アブレーション後に抗凝固をやめる試験（OCEAN：NEJM 2026、ALONE-AF：JAMA 2025）が出たが、日米の GL はまだ変わっていない。</li>
           <li><b>粗動の急性期</b>（日本、2020 薬物GL）：血行動態が不安定か薬が効かなければ、R 波同期の電気的除細動（I/C）。心拍数を下げる薬は、安定していればベラパミル・ジルチアゼム（I/A）、不安定な例ではランジオロール静注（IIa/B）。</li>
         </ul>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例3問：68歳男性・持病なしの発作性 AF で抗凝固の考え方の日米の違い／脈 150/分・LVEF 30% にベラパミルを使ってよいか／アブレーションから3か月・CHADS2 2点で「DOAC をやめたい」と言われたら</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
       <details class="more qa"><summary><b>Q1</b>68歳の男性。持病はなく、発作性 AF。日本と米国で、抗凝固の考え方はどう違いますか？</summary><div>
         <ul class="kp">
@@ -1046,11 +1104,10 @@
           <li>抗凝固をやめる試験も出てきたが、GL はまだ変わっていない。本人の希望、出血リスク、再発の見つけ方を一緒に話す。</li>
           <li><b>教えるポイント</b>：アブレーションは、おもに症状を良くする治療。<b>脈が戻ったことと、脳梗塞のリスクは別</b>（9章）。</li>
         </ul>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会などのガイドライン・指針8件、ACC/AHA 2023 AF GL・2024 HCM GL、OCEAN・ALONE-AF、FDA の安全性情報、電子添文、心電図の PTB-XL など、合わせて20件。2026年11月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本循環器学会/日本不整脈心電学会. <cite>2020年改訂版 不整脈薬物治療ガイドライン</cite>. 2020（2023年10月更新）.</li>
         <li>日本循環器学会/日本不整脈心電学会. <cite>2024年 JCS/JHRS ガイドライン フォーカスアップデート版 不整脈治療</cite>. 2024（2025年5月更新）.</li>
@@ -1073,7 +1130,7 @@
         <li>Wagner P, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data 2020;7:154. doi:10.1038/s41597-020-0495-6</li>
         <li>Pollard T, et al. PhysioNet as a global platform for biomedical research. Nature Health 2026. doi:10.1038/s44360-026-00096-z</li>
       </ol>
-      <p>内容は 2026年11月に、上の版で確認しました。</p>
+      <p>内容は 2026年11月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -1143,6 +1200,51 @@
   render();
 })();
 
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
 </script>
 </body>
 </html>
