@@ -481,6 +481,55 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="感染症" data-lg-page="蜂窩織炎・丹毒">
 <div id="lg-header"></div>
@@ -503,10 +552,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">膿のない蜂窩織炎はレンサ球菌を狙うβ-ラクタム系薬で短く治し、痛みが見た目より強ければすぐ外科を呼ぶ。</h2>
-        <p class="kp1__lede">蜂窩織炎・丹毒の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">診断</span><span class="fdx">赤い脚の診断は、偽性蜂窩織炎を除いてから決める。</span></li><li><span class="tag fdx">外科</span><span class="fdx">手がかりがあれば壊死性軟部組織感染症を疑い、すぐ外科を呼ぶ（IDSA strong, low）。LRINEC は感度が足りないので、点数が低くても否定してはいけない（早見表）。</span></li><li><span class="tag fdx">薬</span><span class="fdx">膿のない蜂窩織炎・丹毒の大多数はβ溶血性レンサ球菌によるので、レンサ球菌に効く薬で治す（IDSA strong, moderate）。日本の電子添文では、内服ならセファレキシン、点滴ならセファゾリンやアンピシリン（ビクシリン）が、効能に皮膚感染症をもつ（量は早見表）。</span></li><li><span class="tag fdx">MRSA</span><span class="fdx">MRSA を狙うのは、条件があるときに限る。日本の MRSA 診療 GL 2024 は、β-ラクタム系薬に反応しない皮膚軟部組織感染症で MRSA を疑うとする。</span></li><li><span class="tag fdx">期間</span><span class="fdx">期間は、日本の抗微生物薬適正使用の手引き 第四版（入院編）が非重症の蜂窩織炎で短期 5〜6日とし、米国 IDSA は5日で、良くならなければ延ばす（strong, high）。</span></li><li><span class="tag fdx">広がり</span><span class="fdx">熱と痛みが落ち着いていれば、治療を始めてすぐの赤みの広がりだけで失敗と決めない。NICE は2〜3日で良くなり始めなければ見直すとする。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">偽性蜂窩織炎を除く・壊死性の手がかりで外科を呼ぶ・レンサ球菌を狙って短く治すの3つと、落とし穴3つ（最初の1〜2日の赤みの広がり・MRSA の薬を全員に足すこと・日本で皮膚の効能がある点滴）</span></summary><div class="fd__body"><p class="kp1__lede">蜂窩織炎・丹毒の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>本当に蜂窩織炎かを確かめる</b><span>赤い脚の診断は、偽性蜂窩織炎を除いてから決める。蜂窩織炎と診断された人には誤診が多く、誤診の中で多いのはうっ滞性皮膚炎、湿疹性の皮膚炎、浮腫やリンパ浮腫だ（割合は早見表）。片側だけであることは ALT-70 の中で一番点数の高い項目だが、ALT-70 は前向きの検証で特異度が低かった（早見表）。偽性蜂窩織炎の見分け方は、確かめた日本の資料には書かれていない（JAID/JSC 感染症治療ガイド2023 には皮膚軟部組織感染症の章があるが、会員限定で本文を確かめられなかった）。</span></li>
         <li><span class="kp1__no">2</span><b>壊死性の手がかりがあれば、すぐ外科を呼ぶ</b><span>手がかりがあれば壊死性軟部組織感染症を疑い、すぐ外科を呼ぶ（IDSA strong, low）。手がかりは、痛みが見た目に合わないこと、水疱、皮膚の壊死などで、IDSA の本文が挙げるものを早見表に並べた。LRINEC は感度が足りないので、点数が低くても否定してはいけない（早見表）。日本の敗血症 GL 2024 は、壊死性軟部組織感染症には早期の外科的デブリードマンが必要とする。初期には画像に所見が出ないことがあるので、外科で皮下組織や筋膜を直接見ることが最も重要ともする。外科の時期について日本の敗血症 GL が挙げる研究と WSES 2018 の推奨は、早見表にある。</span></li>
         <li><span class="kp1__no">3</span><b>典型例はレンサ球菌を狙い、短く治す</b><span>膿のない蜂窩織炎・丹毒の大多数はβ溶血性レンサ球菌によるので、レンサ球菌に効く薬で治す（IDSA strong, moderate）。日本の電子添文では、内服ならセファレキシン、点滴ならセファゾリンやアンピシリン（ビクシリン）が、効能に皮膚感染症をもつ（量は早見表）。期間は、日本の抗微生物薬適正使用の手引き 第四版（入院編）が非重症の蜂窩織炎で短期 5〜6日とし、米国 IDSA は5日で、良くならなければ延ばす（strong, high）。</span></li>
@@ -519,7 +570,7 @@
           <li><b>膿のない蜂窩織炎に、MRSA の薬を全員に足さない</b>：MRSA を狙うのは、条件があるときに限る。日本の MRSA 診療 GL 2024 は、β-ラクタム系薬に反応しない皮膚軟部組織感染症で MRSA を疑うとする。米国 IDSA は、穿通外傷や鼻の MRSA 保菌などの条件があれば MRSA にも効く薬を勧める（strong, moderate）。条件の全部は早見表に並べた。セファレキシンに ST 合剤を足した RCT では治癒は有意には増えなかったが、1つの試験は臨床的に意味のある差を否定しきれないとした（早見表）。ST 合剤は日本の電子添文の効能に皮膚感染症がない。</li>
           <li><b>膿のない蜂窩織炎の点滴は、日本で皮膚の効能がある薬を選ぶ</b>：日本で効能に皮膚感染症をもつ点滴はセファゾリンやアンピシリン（ビクシリン）で、米国で並ぶセフトリアキソンとクリンダマイシン注は、皮膚の効能が「顎骨周辺の蜂巣炎」だけだ。どちらも敗血症の効能はあり、壊死性や劇症型を疑うときは日本の敗血症 GL 2024 の表もこれらを使う（Overview の「壊死性と劇症型」）。ほかの点滴の効能は早見表に並べた。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -546,6 +597,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -557,28 +610,6 @@
     <section class="sec" id="quick">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
       <p class="lede">すぐ引くための表を集めた。推奨の強さは、下の「日本と米国」の表にもまとめた。</p>
-      <div class="box">
-        <h3>偽性蜂窩織炎（赤い脚を見直す）</h3>
-        <p class="lede">偽性蜂窩織炎の見分け方は、確かめた日本の資料には書かれていない。下の割合は Nightingale 2023 のメタ解析のもの。</p>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>誤診の中身</th><th>割合</th></tr></thead>
-          <tbody>
-            <tr><td>蜂窩織炎と診断された人の誤診</td><td>平均 41%（研究により 19〜83%）</td></tr>
-            <tr><td>誤診の中：うっ滞性皮膚炎</td><td>20.3%</td></tr>
-            <tr><td>誤診の中：湿疹性の皮膚炎</td><td>19.8%</td></tr>
-            <tr><td>誤診の中：浮腫やリンパ浮腫</td><td>13.9%</td></tr>
-            <tr><td>誤診の中：深部静脈血栓症</td><td>1.6%</td></tr>
-            <tr><td>誤診の中：痛風</td><td>0.8%</td></tr>
-          </tbody></table></div>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>資料</th><th>記載</th></tr></thead>
-          <tbody>
-            <tr><td><b>日本皮膚科学会</b>の下腿潰瘍・下肢静脈瘤診療 GL</td><td>うっ滞性皮膚炎は、静脈のうっ滞による湿疹・皮膚炎で、下腿に多い</td></tr>
-            <tr><td><b>英国 NICE</b></td><td>見直しのときに、痛風、表在性血栓性静脈炎、湿疹、深部静脈血栓症などを考える</td></tr>
-            <tr><td><b>Weng 2017</b></td><td>救急から下肢の蜂窩織炎で入院した 259人のうち 79人（30.5%）が誤診。蜂窩織炎の治療のために入院した 52人の 84.6% は入院が要らなかった</td></tr>
-            <tr><td><b>ALT-70</b></td><td>片側だけであることが一番点数の高い項目（3点）。前向きの検証では特異度が 22.0% にとどまった</td></tr>
-          </tbody></table></div>
-      </div>
       <div class="box">
         <h3>壊死性を疑う手がかりと、外科の時期</h3>
         <div class="tbl-wrap"><table class="tbl">
@@ -599,8 +630,28 @@
           </tbody></table></div>
         <p class="lede">LRINEC は、Fernando 2019 のメタ解析で6点以上でも感度が 68.2% だった。WSES 2022 は、LRINEC の低い点数は否定にならないとする。</p>
       </div>
-      <div class="box">
-        <h3>日本の電子添文：膿のない蜂窩織炎の薬</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">偽性蜂窩織炎（赤い脚を見直す）</span><span class="fd__sum fdx">見分け方は確かめた日本の資料にない。Nightingale 2023 のメタ解析で、蜂窩織炎と診断された人の誤診は平均 41%（研究により 19〜83%）、誤診の中はうっ滞性皮膚炎 20.3%・湿疹性の皮膚炎 19.8%・浮腫やリンパ浮腫 13.9% が多い。ALT-70 は前向きの検証で特異度が 22.0% だった。Weng 2017 と NICE も表に</span></summary><div class="fd__body">
+        <p class="lede">偽性蜂窩織炎の見分け方は、確かめた日本の資料には書かれていない。下の割合は Nightingale 2023 のメタ解析のもの。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>誤診の中身</th><th>割合</th></tr></thead>
+          <tbody>
+            <tr><td>蜂窩織炎と診断された人の誤診</td><td>平均 41%（研究により 19〜83%）</td></tr>
+            <tr><td>誤診の中：うっ滞性皮膚炎</td><td>20.3%</td></tr>
+            <tr><td>誤診の中：湿疹性の皮膚炎</td><td>19.8%</td></tr>
+            <tr><td>誤診の中：浮腫やリンパ浮腫</td><td>13.9%</td></tr>
+            <tr><td>誤診の中：深部静脈血栓症</td><td>1.6%</td></tr>
+            <tr><td>誤診の中：痛風</td><td>0.8%</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>記載</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本皮膚科学会</b>の下腿潰瘍・下肢静脈瘤診療 GL</td><td>うっ滞性皮膚炎は、静脈のうっ滞による湿疹・皮膚炎で、下腿に多い</td></tr>
+            <tr><td><b>英国 NICE</b></td><td>見直しのときに、痛風、表在性血栓性静脈炎、湿疹、深部静脈血栓症などを考える</td></tr>
+            <tr><td><b>Weng 2017</b></td><td>救急から下肢の蜂窩織炎で入院した 259人のうち 79人（30.5%）が誤診。蜂窩織炎の治療のために入院した 52人の 84.6% は入院が要らなかった</td></tr>
+            <tr><td><b>ALT-70</b></td><td>片側だけであることが一番点数の高い項目（3点）。前向きの検証では特異度が 22.0% にとどまった</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">日本の電子添文：膿のない蜂窩織炎の薬</span><span class="fd__sum fdx">内服はセファレキシン（1回 250 mg 6時間ごと、重症 500 mg）とクリンダマイシン、点滴はセファゾリン（通常1日 1 g を2回、特に重篤なら1日 5 g まで）とビクシリン（1日 1〜4 g）が効能に皮膚感染症をもつ。セフトリアキソンとクリンダマイシン注の皮膚の効能は「顎骨周辺の蜂巣炎」だけで、オーグメンチンは適応菌種にレンサ球菌属がない</span></summary><div class="fd__body">
         <p class="lede">米国 IDSA の表の量は、下の「日本と米国」の表の内服と点滴の行にある。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>電子添文の記載</th></tr></thead>
@@ -614,10 +665,8 @@
             <tr><td>セフトリアキソン、クリンダマイシン注</td><td>皮膚の効能は「顎骨周辺の蜂巣炎」だけ。敗血症の効能はある。クリンダマイシン注は1日 2,400 mg まで</td></tr>
             <tr><td>アンピシリン・スルバクタム</td><td>適応症は肺炎・肺膿瘍・膀胱炎・腹膜炎だけで、皮膚感染症も敗血症も入っていない</td></tr>
             <tr><td>ペニシリン G</td><td>皮膚感染症の量は筋注（1回 30〜60万単位を1日2〜4回）でしか書かれていない</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>MRSA を狙う条件と薬</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">MRSA を狙う条件と薬</span><span class="fd__sum fdx">MRSA 診療 GL 2024 は、β-ラクタム系薬に反応しない皮膚軟部組織感染症で MRSA を疑い、全身症状があればバンコマイシン・リネゾリド・ダプトマイシンのどれか（A-I）を原則1〜2週使う。IDSA は穿通外傷・他の部位の MRSA・鼻の保菌・注射薬物使用・SIRS で MRSA にも効く薬を勧める（strong, moderate）。内服も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国</th></tr></thead>
           <tbody>
@@ -625,10 +674,8 @@
             <tr><td>抗 MRSA 薬と量</td><td><b>MRSA 診療 GL 2024</b>：全身症状があれば、バンコマイシン 15〜20 mg/kg を1日2回、リネゾリド 600 mg を1日2回、ダプトマイシン 4 mg/kg を1日1回のどれか（どれも A-I）。期間は原則1〜2週で、患者に応じて変える<br><b>電子添文</b>：ダプトマイシン・リネゾリド・テジゾリドは効能に深在性皮膚感染症。バンコマイシンの皮膚の効能は MRSA の「外傷・熱傷及び手術創等の二次感染」に限られる</td><td><b>IDSA の表</b>：バンコマイシン 30 mg/kg/日を2回に分ける</td></tr>
             <tr><td>MRSA が分離されたときの内服</td><td><b>MRSA 診療 GL 2024</b>：症状があれば ST 合剤（A-II、保険適応外）、ミノサイクリン（A-II）、クリンダマイシン（A-II）。ドキシサイクリンは、読めた範囲のこの GL に記載がない（電子添文の効能には皮膚感染症がある）</td><td>米国の内服の量は、このページに載せていない</td></tr>
             <tr><td>ST 合剤を足すか</td><td><b>電子添文</b>：ST 合剤は効能に皮膚感染症がなく、適応菌種にブドウ球菌もレンサ球菌もない</td><td><b>Pallin 2013・Moran 2017</b>（膿のない蜂窩織炎の RCT）：セファレキシンに ST 合剤を足しても、治癒は有意には増えなかった。ただし Moran 2017 は、修正 ITT 解析の信頼区間が臨床的に意味のある差を含むので、さらに研究が要るかもしれないとしている</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>壊死性・劇症型を疑うときの抗菌薬（日本の敗血症 GL 2024 の2つの表）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">壊死性・劇症型を疑うときの抗菌薬（日本の敗血症 GL 2024 の2つの表）</span><span class="fd__sum fdx">単一菌を疑えばセフトリアキソンかアンピシリン・スルバクタム、複数菌（糖尿病、フルニエ壊疽）ならメロペネムかタゾバクタム・ピペラシリンを使い、必要に応じてバンコマイシンを加える。β溶血性レンサ球菌でペニシリンに感受性があればペニシリン G かアンピシリンで、その量は電子添文の量の外か、通常量より多い。量、クリンダマイシンを加える場面、IDSA も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>日本の敗血症 GL 2024</th></tr></thead>
           <tbody>
@@ -636,10 +683,8 @@
             <tr><td>複数菌を疑う（糖尿病、フルニエ壊疽。経験的治療の表、表2-3-1）</td><td>メロペネム 1 g を8時間ごとか、タゾバクタム・ピペラシリン 4.5 g を8時間ごと。必要に応じてバンコマイシンを加える</td></tr>
             <tr><td>β溶血性レンサ球菌と分かり、ペニシリンに感受性がある（標的治療の表、表2-3-2）</td><td>ペニシリン G 200〜400万単位を4時間ごとか、アンピシリン 2 g を4〜6時間ごと。トキシックショック症候群ならクリンダマイシン 600 mg を8時間ごとを加える</td></tr>
           </tbody></table></div>
-        <p class="lede">ペニシリン G の静注量は電子添文の皮膚感染症・敗血症の量の外にあり、アンピシリンの量（1日 8〜12 g）も電子添文の通常量（点滴 1日 1〜4 g、適宜増減）より多い。米国 IDSA は、壊死性を疑えば広い範囲に効く抗菌薬を始め（strong, low）、A 群レンサ球菌と分かればペニシリンとクリンダマイシンを勧める（strong, low）。</p>
-      </div>
-      <div class="box">
-        <h3>期間と、経過の見方</h3>
+        <p class="lede">ペニシリン G の静注量は電子添文の皮膚感染症・敗血症の量の外にあり、アンピシリンの量（1日 8〜12 g）も電子添文の通常量（点滴 1日 1〜4 g、適宜増減）より多い。米国 IDSA は、壊死性を疑えば広い範囲に効く抗菌薬を始め（strong, low）、A 群レンサ球菌と分かればペニシリンとクリンダマイシンを勧める（strong, low）。</p></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">期間と、経過の見方</span><span class="fd__sum fdx">日本の手引き（入院編）は非重症の蜂窩織炎で短期 5〜6日、IDSA は5日で良くならなければ延ばし（strong, high）、NICE は5〜7日（計14日まで）とする。NICE は最初は印の線を越えて広がることがあり、2〜3日で良くなり始めなければ見直すとする。重症例の RCT、MRSA の期間、Bruun 2016 の経過、印をつけるかも表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・英国</th></tr></thead>
           <tbody>
@@ -652,21 +697,18 @@
             <tr><td><b>IDSA の本文</b></td><td>治療を始めたあとに、局所の炎症と全身症状がいったん強まる人がいる</td></tr>
             <tr><td><b>NICE</b></td><td>最初は印の線を越えて広がることがある。2〜3日で良くなり始めなければ見直す</td></tr>
             <tr><td><b>Bruun 2016</b>（前向き研究）</td><td>1日目に広がりが止まったのは 55%、3日目までに 90% が反応した。2日目までに薬を広げた人のうち、最初の薬が合っていなかったのは 5%</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>再発予防</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">再発予防</span><span class="fd__sum fdx">確かめた日本の資料に記載はない。IDSA は患肢を挙上して浮腫などの素因を治し、下肢では趾の間（足白癬など）も診て治す（どちらも strong, moderate）。予防投与は IDSA が素因を治しても年3〜4回起こる人で考慮し（weak, moderate）、NICE は過去12か月に入院か専門医のもとで2回以上治療した人で専門医が試してよいとする</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・英国</th></tr></thead>
           <tbody>
             <tr><td>挙上と素因</td><td>確かめた日本の資料には書かれていない</td><td><b>IDSA</b>：患肢を挙上し、浮腫や皮膚の病気などの素因を治す（strong, moderate）。下肢の蜂窩織炎では趾の間（足白癬など）も診て治す（strong, moderate）</td></tr>
             <tr><td>予防投与の対象</td><td>確かめた日本の資料には書かれていない</td><td><b>IDSA</b>：素因を治しても年3〜4回起こる人で考慮（weak, moderate）<br><b>NICE</b>：過去12か月に入院か専門医のもとで2回以上治療した人で、専門医が試してよい<br><b>PATCH I</b>（2回以上の人、ペニシリン 250 mg 1日2回を12か月）：再発は 22% 対 37%、NNT は 5</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">膿のない赤みの大多数はレンサ球菌によるので、レンサ球菌を狙って治し（IDSA）、膿があれば切開する。丹毒と蜂窩織炎の書き分けと、培養・偽性蜂窩織炎・壊死性と劇症型・MRSA の薬・外来か入院か・期間と経過の見方・挙上と再発予防の7つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>膿のない広がる赤みの大多数はレンサ球菌（A 群が多く、B・C・F・G 群もある）によるので、膿のない蜂窩織炎はレンサ球菌を狙って治す（IDSA）。膿があればブドウ球菌（MRSA を含む）を考えて切開する。日本の手引き 第四版の乳幼児編は、丹毒を境界のはっきりした浮腫性紅斑が急に出て発熱を伴うもの、蜂窩織炎を境界のはっきりしない赤みとして書き分け、丹毒は壊死性筋膜炎との見分けが大切だとする。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>壊死性を外科へ回し、膿のない蜂窩織炎はレンサ球菌を狙って短く治す</b><span>共通の入口で偽性蜂窩織炎・壊死性軟部組織感染症・膿のある感染を分けたあと、左は日本の電子添文・抗微生物薬適正使用の手引き 第四版・MRSA 診療 GL 2024、右は米国 IDSA 2014 を流れにしたもの。このページは膿のない蜂窩織炎・丹毒を扱う。箱には要点だけを書いた。くわしい条件・量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">片側の脚が赤く、腫れて、熱く、痛い</span><span class="fc__sub">まず偽性蜂窩織炎を考える（割合は早見表）</span></div><div class="fc__arrow"><span>蜂窩織炎らしい</span></div><div class="fc__qrow"><div class="fc__q"><span>壊死性の手がかりがある？</span><small>痛みが見た目に合わない・水疱など（早見表）</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">すぐ外科を呼ぶ</span> <span class="fc__cls">IDSA strong, low</span><span class="fc__sub">LRINEC が低くても否定しない</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>膿がある（膿瘍・せつ）？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">切開して膿を出す</span><span class="fc__sub">ブドウ球菌（MRSA を含む）を考える</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">印をつけるなら治療の前に</span><span class="fc__sub">英国 NICE が考慮。確かめた日本の資料になし</span></div><div class="fc__fork"><span>どこで、何で治すか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（電子添文・抗微生物薬適正使用の手引き・MRSA 診療 GL 2024）</p><div class="fc__qrow"><div class="fc__q"><span>全身の症状が重い、または飲めない？</span><small>成人の基準は確かめた日本の資料にない</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">入院してセファゾリンを点滴する</span><span class="fc__sub">通常1日1 g を2回（増やし方は早見表）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">外来でセファレキシンを飲む</span><span class="fc__sub">1回250 mg を6時間ごと（電子添文）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">非重症なら5〜6日で終える</span><span class="fc__sub">手引き 第四版（入院編）の短期の目安</span></div><p class="fc__foot">成人の蜂窩織炎・丹毒そのものの日本の GL はなく、外来か入院かの基準も確かめた日本の資料にない。JAID/JSC 感染症治療ガイド2023 には皮膚軟部組織感染症の章があるが、会員限定で本文を確かめられなかったので使っていない。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（IDSA 2014）</p><div class="fc__qrow"><div class="fc__q"><span>SIRS・意識の変化・血行動態の不安定・深部感染の疑い・高度の免疫不全がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">入院して点滴する</span> <span class="fc__cls">strong, moderate</span><span class="fc__sub">セファゾリンなど。MRSA の薬は条件つき</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">外来でレンサ球菌に効く薬を飲む</span> <span class="fc__cls">strong, moderate</span><span class="fc__sub">セファレキシン 500 mg を6時間ごとなど</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">5日で終え、良くならなければ延ばす</span> <span class="fc__cls">strong, high</span><span class="fc__sub">英国 NICE は5〜7日、必要なら計14日まで</span></div><p class="fc__foot">IDSA 2014 は 2026年12月の時点で現行（改訂中の印はない）。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -679,11 +721,11 @@
           <li><b>期間と経過の見方</b>：期間は短くする。日本の手引き 第四版（入院編）は非重症の蜂窩織炎を短期 5〜6日とし、米国 IDSA は5日とする（strong, high）。手引きが添える重症例の RCT と、IDSA の5日の根拠になった RCT の中身は、早見表にある。NICE は治療の前に感染の範囲を使い捨ての外科用マーカーで囲むことを考慮するとし（委員会の経験による）、確かめた日本の資料と IDSA にはこの記載がない。</li>
           <li><b>挙上と再発予防</b>：患肢を挙上し、浮腫や皮膚の病気などの素因を治す（IDSA strong, moderate）。下肢の蜂窩織炎では趾の間（足白癬など）も診て治す（同）。予防投与は、くり返す人で考える（IDSA weak, moderate）。IDSA と NICE の対象と、試験の結果は早見表にある。挙上と再発予防は、確かめた日本の資料には書かれていない。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">日本には蜂窩織炎・丹毒の GL がなく手引き・MRSA 診療 GL・敗血症 GL・電子添文を、米国・欧州は IDSA 2014・WSES・NICE を使う。偽性と壊死性・内服と点滴の量と効能・MRSA を狙う場面・外来か入院か・期間と印の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -694,11 +736,11 @@
             <tr><td>MRSA を狙う場面</td><td>β-ラクタム系薬に反応しないときに疑う。全身症状があればバンコマイシン・リネゾリド・ダプトマイシン（A-I）。MRSA が分離されたら内服は ST 合剤（保険適応外）・ミノサイクリン・クリンダマイシン（A-II）。バンコマイシンの皮膚の効能は外傷・熱傷・手術創等の二次感染だけ</td><td>IDSA：穿通外傷・他の部位の MRSA・鼻の保菌・注射薬物使用・SIRS（strong, moderate）。バンコマイシン 30 mg/kg/日を2回に分ける</td></tr>
             <tr><td>外来か入院か</td><td>成人の基準は、確かめた日本の資料にない。乳幼児が対象の手引き 第四版（乳幼児編）は、重症なら入院して静注を考慮するとする</td><td>IDSA：SIRS・意識の変化・血行動態の不安定がなければ外来、深部感染の疑い・治療を続けられない・高度の免疫不全・外来の失敗で入院（strong, moderate）</td></tr>
             <tr><td>期間と印</td><td>非重症の蜂窩織炎は短期 5〜6日（手引き 入院編）、MRSA で全身症状があれば原則1〜2週。赤みに印をつけることは、確かめた日本の資料にない</td><td>IDSA：5日、良くならなければ延長（strong, high）。NICE：5〜7日（計14日まで）、治療の前に範囲を囲むことを考慮</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（72歳・右下腿の赤み・37.6℃・心拍 84/分・飲食できる・趾の間の白癬）：どこで何で治すか、2日後に赤みが印の線を少し越えていたらどうするか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>72歳の女性。2日前から右の下腿が赤く腫れて痛み、救急外来に来た。体温 37.6℃、心拍 84/分、血圧 132/76 mmHg、意識は清明で、飲食はできる。赤みは右だけで境界がはっきりせず、痛みは見た目に見合っている。水疱や紫斑はなく、右の趾の間に白癬がある。どこで、何で治すか。2日後の再診で、赤みが印の線を少し越えていたらどうするか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -714,11 +756,10 @@
             <tr><td>2日後に印の線を少し越えた</td><td>熱と痛みが落ち着いていれば、少しの広がりだけで MRSA の薬に変えない<br>MRSA 診療 GL 2024 は、β-ラクタム系薬に反応しないときに MRSA を疑うとしている</td><td><b>NICE</b>：最初は線を越えて広がることがあるので、2〜3日で良くなり始めなければ見直すとする</td></tr>
             <tr><td>期間</td><td>手引き 第四版の非重症の目安で 5〜6日とする</td><td><b>IDSA</b>：5日で終え、良くならなければ延ばす（strong, high）</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・研究など19件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>厚生労働省. 抗微生物薬適正使用の手引き 第四版 医科・入院編（2026年1月16日。p.31 表5、p.47 付録表1）.</li>
         <li>厚生労働省. 抗微生物薬適正使用の手引き 第四版 医科・外来編（2026年1月16日。乳幼児編 12. 皮膚軟部組織感染症 p.88-90）.</li>
@@ -740,7 +781,7 @@
         <li>Hepburn MJ, Dooley DP, Skidmore PJ, et al. Comparison of short-course (5 days) and standard (10 days) treatment for uncomplicated cellulitis. Arch Intern Med 2004;164(15):1669-74.</li>
         <li>Thomas KS, Crook AM, Nunn AJ, et al. Penicillin to prevent recurrent leg cellulitis. N Engl J Med 2013;368(18):1695-703.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -763,6 +804,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

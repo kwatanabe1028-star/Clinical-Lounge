@@ -481,6 +481,55 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="リンの異常">
 <div id="lg-header"></div>
@@ -497,17 +546,19 @@
         3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
         <small>内科カリキュラム NE-31 ・ 優先度 A ・ MKSAP：Electrolyte Disorders ・ 疾患群：腎臓6</small>
       </p>
-      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="FD-22_リフィーディング症候群.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">リフィーディング症候群 →</a><a class="lg-rel__a" href="NE-07_マグネシウムの異常.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">マグネシウムの異常 →</a><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-27_腎性貧血.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎性貧血 →</a><a class="lg-rel__a" href="NE-32_CKD-MBD.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD-MBD →</a></p>
+      <details class="fd fd--rel"><summary><span class="fdx">関連ページ（5本）</span></summary><p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="FD-22_リフィーディング症候群.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">リフィーディング症候群 →</a><a class="lg-rel__a" href="NE-07_マグネシウムの異常.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">マグネシウムの異常 →</a><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-27_腎性貧血.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">腎性貧血 →</a><a class="lg-rel__a" href="NE-32_CKD-MBD.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">CKD-MBD →</a></p></details>
       <hr class="lg-pagehead__rule" />
     </div>
     <section class="kp1" id="brief" aria-labelledby="brief-ttl">
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">低リンはまず原因を分け、飲めるなら経口、症状があるか重いときは静注で補う。</h2>
-        <p class="kp1__lede">リンの異常の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">原因</span><span class="fdx">低リンは、リンが細胞の中へ移ったのか、入る量が足りないのか、尿へ失っているのかを分ける。栄養の開始、DKA のインスリン治療、過換気はリンを細胞の中へ移すので、治療を始めてから下がる。</span></li><li><span class="tag fdx">経口か静注</span><span class="fdx">静注に切り替える目安は英国 SPS（重いか症状がある）と米国 FDA（経口ができない・足りない）のもので、日本の資料にはない。日本の AN 初期診療の手引きは経口が望ましいとし、静注が要ることもあるとする。</span></li><li><span class="tag fdx">K を数える</span><span class="fdx">1キットに K が 20 mEq 入り、電子添文は 20 mEq/時を超えないとする。KCl と重ねるときは K の上限に数える。</span></li><li><span class="tag fdx">単位</span><span class="fdx">日本の注射は2つとも 20 mL で P 10 mmol だが、リン酸2カリウムの表示は「20 mEq」だ。海外の mmol/kg の量を写すときは mmol で計算し、最後に mL へ直す（製剤の中身は早見表）。</span></li><li><span class="tag fdx">静注の鉄剤</span><span class="fdx">フェインジェクト（カルボキシマルトース第二鉄）とフェジン（含糖酸化鉄）は、2026年6月の改訂で、投与前（やむを得ない場合を除く）と投与中に P を測ることが重要な基本的注意になった。</span></li><li><span class="tag fdx">高リン</span><span class="fdx">リンを含む輸液や下剤をやめ、腎臓から出せる人は輸液で尿を保つ。腫瘍崩壊症候群（TLS）では、日本のガイダンスが 6.5 mg/dL 以上でリン酸の静注を中止してリン酸結合剤を使うとし、重篤で進行性の 6 mg/dL 超を「予防的」に透析を始める基準の1つに挙げる。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">「原因を3つに分ける」「飲めるなら経口で補い、症状があるか重いときは静注にする」「高リンはリンの入り口を止め、腎臓から出せなければ透析を考える」の3つと、落とし穴3つ（リン酸2カリウムの K・mL と mmol と mEq の取り違え・静注の鉄剤で長引く低リン）</span></summary><div class="fd__body"><p class="kp1__lede">リンの異常の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>原因を3つに分ける</b><span>低リンは、リンが細胞の中へ移ったのか、入る量が足りないのか、尿へ失っているのかを分ける。栄養の開始、DKA のインスリン治療、過換気はリンを細胞の中へ移すので、治療を始めてから下がる。日本の AN 初期診療の手引きは、栄養を始めて3〜7日後に P が最低になるとする。尿へ失っているかは、腎機能が保たれていれば尿のリンで見分ける（早見表の「原因の分け方」）。</span></li>
         <li><span class="kp1__no">2</span><b>飲めるなら経口で補い、症状があるか重いときは静注にする</b><span>静注に切り替える目安は英国 SPS（重いか症状がある）と米国 FDA（経口ができない・足りない）のもので、日本の資料にはない。日本の AN 初期診療の手引きは経口が望ましいとし、静注が要ることもあるとする。1.0 mg/dL 未満で意識障害・心不全・けいれんなどが起こりうることは、日本の審査報告書と AN 初期診療の手引きにある。日本の注射の電子添文は2つとも、Ca・Mg を含む製剤と配合すると沈殿することがあるので注意するとし、リン酸Na補正液の添文は投与中に P と Ca を測るよう求めている。量と速さは早見表の「低リンの補い方」にある。</span></li>
         <li><span class="kp1__no">3</span><b>高リンはリンの入り口を止め、腎臓から出せなければ透析を考える</b><span>リンを含む輸液や下剤をやめ、腎臓から出せる人は輸液で尿を保つ。腫瘍崩壊症候群（TLS）では、日本のガイダンスが 6.5 mg/dL 以上でリン酸の静注を中止してリン酸結合剤を使うとし、重篤で進行性の 6 mg/dL 超を「予防的」に透析を始める基準の1つに挙げる。慢性腎臓病の吸着薬の使い分けは CKD の項に回す。</span></li>
@@ -520,7 +571,7 @@
           <li><b>mL・mmol・mEq を取り違えない</b>：日本の注射は2つとも 20 mL で P 10 mmol だが、リン酸2カリウムの表示は「20 mEq」だ。米国の濃縮液のバイアルは 1 mL に P 3 mmol と濃い。海外の mmol/kg の量を写すときは mmol で計算し、最後に mL へ直す（製剤の中身は早見表）。</li>
           <li><b>静注の鉄剤で低リンが長引く</b>：フェインジェクト（カルボキシマルトース第二鉄）とフェジン（含糖酸化鉄）は、2026年6月の改訂で、投与前（やむを得ない場合を除く）と投与中に P を測ることが重要な基本的注意になった。尿へリンを失う形の低リンで、骨軟化症に至ることがある。米国は 2026年8月に Injectafer の枠付き警告にし、リスクのある人と3か月以内に繰り返す人では、次の投与の前に P を測るとした。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -545,6 +596,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -556,33 +609,6 @@
     <section class="sec" id="quick">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
       <p class="lede">すぐ引くための表を集めた。推奨の強さと日米の考え方の違いは、下の「日本と米国」の表にもまとめた。日本は mg/dL、欧州は mmol/L で書くので、1 mg/dL＝0.323 mmol/L で直した（JCCLS の係数）。</p>
-      <div class="box">
-        <h3>低リンの重さと起こること</h3>
-        <p class="lede">値ごとの症状を書いた日本の資料は、1.0 mg/dL 未満の2つ（審査報告書と AN 初期診療の手引き）と、ICU の診断の目安の紹介（JCCNG2024）だった。ほかの行は米国・欧州の資料による。</p>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>血清 P</th><th>起こること・扱い</th><th>資料</th></tr></thead>
-          <tbody>
-            <tr><td>2.7〜4.6 mg/dL</td><td>基準範囲（0.9〜1.5 mmol/L）</td><td><b>JCCLS 共用基準範囲</b>（日本）</td></tr>
-            <tr><td>2.0 mg/dL 以下、または 0.5 mg/dL を超える低下（栄養開始後）</td><td>72時間以内にこうなればリフィーディング症候群と診断されることが多いと紹介（国際的に統一された基準はないと明記）</td><td><b>JCCNG2024</b>（日本）</td></tr>
-            <tr><td>2.0 mg/dL 未満、または約 0.5 mg/dL を超える低下（ICU で栄養開始後）</td><td>「再栄養の低リン血症」とし、電解質を1日2〜3回測って必要なら補う（GPP）</td><td><b>ESPEN ICU</b></td></tr>
-            <tr><td>1.9 mg/dL 未満（急性）</td><td>近位筋の筋力低下、横紋筋融解、嚥下障害、イレウス</td><td><b>米国の総説</b>（Adhikari 2021）</td></tr>
-            <tr><td>1.5 mg/dL 未満</td><td>心筋の働きの低下、頻脈性不整脈</td><td><b>米国の総説</b>（Adhikari 2021）</td></tr>
-            <tr><td>1.0 mg/dL 未満</td><td>神経障害（けいれん・昏睡など）、心機能低下・心不全・近位筋の筋力低下・横紋筋融解、溶血・血小板減少</td><td><b>審査報告書</b>（リン酸Na補正液の申請資料の概要、日本）</td></tr>
-            <tr><td>1.0 mg/dL 未満</td><td>意識障害・心不全・けいれん。死因になりうる</td><td><b>AN 初期診療の手引き</b>（日本）</td></tr>
-            <tr><td>1.0 mg/dL 未満</td><td>重度の欠乏とし、症状があるかこの値なら静注を考える。酸素を組織へ渡しにくくなり、まれに溶血</td><td><b>米国の総説</b>（Adhikari 2021）</td></tr>
-            <tr><td>約 0.9 mg/dL 未満</td><td>症状はふつう 0.3 mmol/L 未満で出る。この値なら補う</td><td><b>英国 SPS Q&amp;A</b>（適用範囲は下の表）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>原因の分け方</h3>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>原因</th><th>主な場面</th><th>見分けの手がかり</th></tr></thead>
-          <tbody>
-            <tr><td>細胞の中へ移る</td><td>栄養の開始（リフィーディング症候群）、DKA のインスリン治療、過換気（呼吸性アルカローシス）</td><td>栄養やインスリンを始めたあとに下がる。過換気やインスリンによる移動は自然に戻り、ふつう治療は要らないとする総説がある（Netzer 2025）</td></tr>
-            <tr><td>入る量が足りない</td><td>低栄養、長い飲酒（どちらもリフィーディング症候群のリスク因子）</td><td>摂取不足と腸の吸収障害では、尿細管のリン再吸収の上限（TmP/GFR）は下がらない（日本の診断マニュアル）</td></tr>
-            <tr><td>尿へ失う</td><td>静注鉄剤（カルボキシマルトース第二鉄・含糖酸化鉄）、FGF23 関連（腫瘍性骨軟化症など）、Fanconi 症候群</td><td><b>日本</b>：TmP/GFR が成人の基準 2.3〜4.3 mg/dL を下回る。くる病・骨軟化症の鑑別では、P が低く FGF23 が 30 pg/mL 以上なら FGF23 関連（診断マニュアル 2015。当時は保険適用外の検査と注記。FEPO4 の境目は書いていない）<br><b>米国の総説</b>（Adhikari 2021）：低リンのとき FEPO4 5% 超か24時間尿 100 mg 超で腎性喪失</td></tr>
-          </tbody></table></div>
-      </div>
       <div class="box">
         <h3>低リンの補い方</h3>
         <p class="lede">英国 SPS Q&amp;A は、1病院の手順をもとにした成人の急性の低リン向けの資料で、リフィーディング症候群・ICU・腎障害・慢性の低リンは対象にしていない。</p>
@@ -597,8 +623,31 @@
             <tr><td>予防の量（リフィーディング）</td><td><b>静脈経腸栄養 GL の AN の章</b>：栄養の開始と同時に P 9〜18 mg/kg/日（NICE の引用）<br><b>AN 初期診療の手引き</b>：20〜40 mg/kg/日を数回に分け、最大 3,000 mg/日。補充の例はホスリボンと食品で、ホスリボンの効能（くる病・骨軟化症をきたす低リン血症）には当たらないことがある</td><td><b>NICE CG32</b>：高リスクの人に 0.3〜0.6 mmol/kg/日を補うことを考える（should consider）。開始前の値が高ければ補わない。開始前に低値を直す必要はないとする</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>日本のリン製剤</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">低リンの重さと起こること</span><span class="fd__sum fdx">基準範囲は 2.7〜4.6 mg/dL（JCCLS）。日本の資料は、1.0 mg/dL 未満で意識障害・心不全・けいれん（AN 初期診療の手引き）や溶血・横紋筋融解など（審査報告書の申請資料の概要）が起こりうるとする。栄養開始後の目安（JCCNG2024 の紹介・ESPEN ICU）、米国の総説の 1.9・1.5 mg/dL 未満の症状も表に</span></summary><div class="fd__body">
+        <p class="lede">値ごとの症状を書いた日本の資料は、1.0 mg/dL 未満の2つ（審査報告書と AN 初期診療の手引き）と、ICU の診断の目安の紹介（JCCNG2024）だった。ほかの行は米国・欧州の資料による。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>血清 P</th><th>起こること・扱い</th><th>資料</th></tr></thead>
+          <tbody>
+            <tr><td>2.7〜4.6 mg/dL</td><td>基準範囲（0.9〜1.5 mmol/L）</td><td><b>JCCLS 共用基準範囲</b>（日本）</td></tr>
+            <tr><td>2.0 mg/dL 以下、または 0.5 mg/dL を超える低下（栄養開始後）</td><td>72時間以内にこうなればリフィーディング症候群と診断されることが多いと紹介（国際的に統一された基準はないと明記）</td><td><b>JCCNG2024</b>（日本）</td></tr>
+            <tr><td>2.0 mg/dL 未満、または約 0.5 mg/dL を超える低下（ICU で栄養開始後）</td><td>「再栄養の低リン血症」とし、電解質を1日2〜3回測って必要なら補う（GPP）</td><td><b>ESPEN ICU</b></td></tr>
+            <tr><td>1.9 mg/dL 未満（急性）</td><td>近位筋の筋力低下、横紋筋融解、嚥下障害、イレウス</td><td><b>米国の総説</b>（Adhikari 2021）</td></tr>
+            <tr><td>1.5 mg/dL 未満</td><td>心筋の働きの低下、頻脈性不整脈</td><td><b>米国の総説</b>（Adhikari 2021）</td></tr>
+            <tr><td>1.0 mg/dL 未満</td><td>神経障害（けいれん・昏睡など）、心機能低下・心不全・近位筋の筋力低下・横紋筋融解、溶血・血小板減少</td><td><b>審査報告書</b>（リン酸Na補正液の申請資料の概要、日本）</td></tr>
+            <tr><td>1.0 mg/dL 未満</td><td>意識障害・心不全・けいれん。死因になりうる</td><td><b>AN 初期診療の手引き</b>（日本）</td></tr>
+            <tr><td>1.0 mg/dL 未満</td><td>重度の欠乏とし、症状があるかこの値なら静注を考える。酸素を組織へ渡しにくくなり、まれに溶血</td><td><b>米国の総説</b>（Adhikari 2021）</td></tr>
+            <tr><td>約 0.9 mg/dL 未満</td><td>症状はふつう 0.3 mmol/L 未満で出る。この値なら補う</td><td><b>英国 SPS Q&amp;A</b>（適用範囲は下の表）</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">原因の分け方</span><span class="fd__sum fdx">細胞の中へ移る（栄養の開始・DKA のインスリン治療・過換気）、入る量が足りない（低栄養・長い飲酒）、尿へ失う（静注鉄剤・FGF23 関連など）の3つに分ける。尿へ失う形は、日本の診断マニュアルでは TmP/GFR が成人の基準 2.3〜4.3 mg/dL を下回り、米国の総説では FEPO4 5% 超か24時間尿 100 mg 超。FGF23 の目安も表に</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>原因</th><th>主な場面</th><th>見分けの手がかり</th></tr></thead>
+          <tbody>
+            <tr><td>細胞の中へ移る</td><td>栄養の開始（リフィーディング症候群）、DKA のインスリン治療、過換気（呼吸性アルカローシス）</td><td>栄養やインスリンを始めたあとに下がる。過換気やインスリンによる移動は自然に戻り、ふつう治療は要らないとする総説がある（Netzer 2025）</td></tr>
+            <tr><td>入る量が足りない</td><td>低栄養、長い飲酒（どちらもリフィーディング症候群のリスク因子）</td><td>摂取不足と腸の吸収障害では、尿細管のリン再吸収の上限（TmP/GFR）は下がらない（日本の診断マニュアル）</td></tr>
+            <tr><td>尿へ失う</td><td>静注鉄剤（カルボキシマルトース第二鉄・含糖酸化鉄）、FGF23 関連（腫瘍性骨軟化症など）、Fanconi 症候群</td><td><b>日本</b>：TmP/GFR が成人の基準 2.3〜4.3 mg/dL を下回る。くる病・骨軟化症の鑑別では、P が低く FGF23 が 30 pg/mL 以上なら FGF23 関連（診断マニュアル 2015。当時は保険適用外の検査と注記。FEPO4 の境目は書いていない）<br><b>米国の総説</b>（Adhikari 2021）：低リンのとき FEPO4 5% 超か24時間尿 100 mg 超で腎性喪失</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">日本のリン製剤</span><span class="fd__sum fdx">注射は2つとも 20 mL に P 10 mmol（リン酸2カリウムは計算）。リン酸Na補正液は成人の量・速さの数字がなく、必ず薄めて緩徐に入れる。リン酸2カリウムは K 20 mEq を含み、20 mEq/時を超えない。経口のホスリボンは P として 20〜40 mg/kg/日・上限 3,000 mg/日で、効能は低リン血症（くる病・骨軟化症をきたす人）</span></summary><div class="fd__body">
         <p class="lede">米国の濃縮液のバイアル（リン酸 K・リン酸 Na）は 1 mL に P 3 mmol で、日本の注射の6倍の濃さになる。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>製剤</th><th>中身</th><th>効能</th><th>量・速さ</th></tr></thead>
@@ -606,10 +655,8 @@
             <tr><td>リン酸Na補正液 0.5mmol/mL（注射）</td><td>20 mL に P 10 mmol（310 mg）・Na 15 mEq</td><td>電解質補液の電解質補正。文言に「低リン血症」はないが、審査では原因によらず低リン血症の人に使えると整理された</td><td>成人の量・速さの数字はない。必ず薄め、緩徐に</td></tr>
             <tr><td>リン酸2カリウム注 20mEqキット（注射）</td><td>20 mL にリン酸 20 mEq（P として 10 mmol。計算）・K 20 mEq</td><td>電解質補液の電解質補正</td><td>20 mEq/時を超えない。30 mEq/L 以上で血管痛。三方活栓・側管から直接静注しない</td></tr>
             <tr><td>ホスリボン配合顆粒（経口）</td><td>1包に P 100 mg・Na 94 mg</td><td>低リン血症（くる病・骨軟化症をきたす人に投与）</td><td>P として 20〜40 mg/kg/日を数回に分け、上限 3,000 mg/日。警告：同じ成分のビジクリアで急性リン酸腎症</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>高リンの急性期</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">高リンの急性期</span><span class="fd__sum fdx">TLS の高リンは、JSMO ガイダンスが基準値上限を超える値、厚労省マニュアルと Howard 2011（総説）が成人 4.5 mg/dL 超とする。JSMO は 6.5 mg/dL 以上でリン酸の静注を中止してリン酸結合剤を使い、重篤で進行性の 6 mg/dL 超を「予防的」な透析の基準の1つとする。輸液・低 Ca・横紋筋融解・下剤も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -620,12 +667,11 @@
             <tr><td>低 Ca</td><td><b>JSMO ガイダンス</b>：症状がなければ治療しない。Ca×P が 60 mg²/dL² で結晶化する</td><td><b>Howard 2011（総説）</b>：症状があるときだけ最少量の Ca。Ca×P が 60 を超えると結晶化が速まる</td></tr>
             <tr><td>横紋筋融解</td><td><b>厚労省マニュアル</b>：高リン・低 Ca の記載はない。尿量 100 mL/時以上を保つ</td><td><b>Chavez 2016（系統的レビュー）</b>：GL も RCT もない。急いで直す電解質は高 K だけとし、低 Ca に Ca を入れるのは避け、高リンの補正は P と Ca を見ながら行う</td></tr>
             <tr><td>リン酸 Na の下剤</td><td><b>ビジクリア</b>：急性リン酸腎症の警告。透析を含む重篤な腎障害と、高血圧症の高齢者は禁忌。日本で承認されたリン酸の浣腸は、医療用で見つからない（KEGG の検索）</td><td><b>米国</b>：経口の OsmoPrep に枠付き警告（販売中止）。市販のリン酸 Na 浣腸は「24時間に2本以上で害になりうる」「55歳以上は医師に」と表示</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">値が細胞への出入りで動くこと、流れ図、単位と基準・低リンで起こること・リフィーディング症候群・DKA・尿へ失う低リン・日本の製剤の効能・TLS と CKD の高リン（要点8つ）</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>リンはほとんどが骨と細胞の中にあり、血清の値は細胞への出入りで大きく動く。そのため低リンは原因を見て補い方を決めることになり、高リンでも腎臓から出せるかどうかが治療を左右する。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>低リンは原因を分けてから、飲めるなら経口、症状があるか重ければ静注で補う</b><span>入口で原因と Ca・K・腎機能を確かめ、そのあと補い方を分ける。左は日本の電子添文と AN 初期診療の手引き、右は米国の FDA 添付文書と英国の SPS Q&A を流れにしたもの。静注に切り替える目安は米英の資料にあり、日本の資料にはない。箱には要点だけを書いた。量・速さ・濃さは早見表の「低リンの補い方」、高リンは「高リンの急性期」の表にある。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">血清 P が低い</span><span class="fc__sub">基準範囲は 2.7〜4.6 mg/dL（JCCLS）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">原因を3つに分ける</span><span class="fc__sub">細胞の中へ移る・入る量が足りない・尿へ失う</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">Ca・K・腎機能を確かめる</span><span class="fc__sub">どの製剤を選ぶか、どこまで入れるかが決まる</span></div><div class="fc__fork"><span>どう補うか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（電子添文・AN 初期診療の手引き）</p><div class="fc__qrow"><div class="fc__q"><span>経口で補えるか？</span><small>分ける基準は日本の資料にない</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box"><span class="fc__t">注射を薄めて緩徐に入れる</span><span class="fc__sub">リン酸Na補正液かリン酸2カリウム</span></div></div></div><div class="fc__arrow"><span>はい、または静注のあと</span></div><div class="fc__box fc__box--x"><span class="fc__t">経口で補う</span><span class="fc__sub">手引きは経口が望ましいとする</span></div><p class="fc__foot">いつ静注にするかを書いた日本の資料はない。量・速さの日本の GL もなく、速さの数字はリン酸2カリウムの 20 mEq/時（P にすると 10 mmol/時。計算）だけ。リン酸Na補正液の添文は投与中に P と Ca を測るとし、2製剤とも Ca・Mg を含む製剤との配合で沈殿することがあるとする。経口のホスリボンは、くる病・骨軟化症をきたす低リン血症の人に投与するとされる。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（FDA 添付文書）・英国（SPS Q&amp;A）</p><div class="fc__qrow"><div class="fc__q"><span>重い・症状がある、または経口できない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">血清 P で量を決めて静注</span><span class="fc__sub">追加の前に P・Ca・K を測る（FDA）</span></div></div></div><div class="fc__arrow"><span>いいえ、または静注のあと</span></div><div class="fc__box fc__box--x"><span class="fc__t">食事か経口で補う</span><span class="fc__sub">SPS は無症状なら、食事で足りなければ経口を考える</span></div><p class="fc__foot">「重い・症状がある」は SPS（重い＝0.3 mmol/L、約 0.9 mg/dL 未満）、「経口できない・足りない」は FDA の条件。SPS は1病院の手順をもとにした成人の急性の低リン向けで、リフィーディング症候群・ICU・腎障害・慢性の低リンは対象にしていない。FDA はリン酸 K 注を血清 K 4 未満の人に使い、Ca を先に正常化し、eGFR 30 未満では禁忌とする。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -639,11 +685,11 @@
           <li><b>TLS の高リン</b>：日本のガイダンスは、ラスブリカーゼで尿酸を管理できるようになり、TLS が高尿酸型から高リン型へ変わったとする。P を頻回に測ることを勧める（推奨グレード B）。予防のための尿のアルカリ化は、効く証拠がなく、高リンではリン酸 Ca の析出も増えるので勧めない（D）。</li>
           <li><b>CKD の高リン</b>：日本透析医学会は、血液透析患者の P を 3.5 mg/dL 以上 5.5 mg/dL 未満に管理することを提案する（2C）。栄養状態の悪い高齢者はこの限りでなく、糖尿病や動脈硬化性疾患では上限を下げることを提案している。保存期の CKD に効能があるリン吸着薬は、沈降炭酸 Ca・炭酸ランタン・ビキサロマー・クエン酸第二鉄の4つ。使い分けは「CKD-MBD」のページ（NE-32）にまとめる。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">静注の量と速さは、日本に GL がなく成人の数字はリン酸2カリウムの 20 mEq/時だけで、FDA は血清 P ごとに 0.16〜0.64 mmol/kg・末梢 6.8 mmol/時まで。DKA・静注鉄剤・TLS・CKD の目標の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -653,11 +699,11 @@
             <tr><td>静注鉄剤</td><td>フェインジェクト・フェジン：投与前と投与中に P を測り、必要に応じてリンの補充を検討する（2026年6月、重要な基本的注意）。モノヴァーは「現時点で改訂不要」とされた</td><td>米国：Injectafer に「症候性低リン血症」の枠付き警告（2026年8月）。リスクのある人と3か月以内に繰り返す人は次の投与の前に P を測り、もとの低リンは投与の前に直す。PHOSPHARE で P 2.0 mg/dL 未満はカルボキシマルトース第二鉄 74〜75%、デルイソマルトース第二鉄 8%</td></tr>
             <tr><td>TLS</td><td>6.5 mg/dL 以上でリン酸の静注を中止してリン酸結合剤。重篤で進行性の 6 mg/dL 超を「予防的」な透析の基準の1つに挙げる（パブリックコメント版で確認）</td><td>Howard 2011（総説）：成人 4.5 mg/dL 超で定義。結合剤は研究がないがふつう使う。透析は一般の AKI より低い閾値で</td></tr>
             <tr><td>CKD の目標</td><td>血液透析患者は 3.5 以上 5.5 mg/dL 未満を提案（2C。栄養状態の悪い高齢者は除き、糖尿病・動脈硬化性疾患では上限を下げることを提案）。保存期（G3b 以上）は上がった P を正常域へ下げることを目指す（Practice Point）。炭酸 Ca は 3,000 mg/日を上限の目安</td><td>KDIGO 2017：数字の目標を置かず、上がった P を正常範囲へ向けて下げることを提案（2C）。Ca を含む吸着薬の量を制限することを提案（2B）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（28歳・1型糖尿病の DKA・インスリン開始14時間後に P 0.8 mg/dL・K 3.4・呼吸が浅く腕に力が入りにくい）：リンをどうするか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>28歳の女性。1型糖尿病で、DKA（pH 7.08）で入院した。インスリンの持続静注と生理食塩液を始めて14時間後、血糖 210 mg/dL、K 3.4 mEq/L、補正 Ca 8.8 mg/dL、P 0.8 mg/dL（入院時 5.1 mg/dL）、eGFR 82。体重 50 kg。呼吸が浅く、両腕に力が入りにくいと言う。リンをどうするか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -673,11 +719,10 @@
             <tr><td>速さ</td><td>リン酸2カリウムは 20 mEq/時（P にすると 10 mmol/時。計算）を超えない</td><td><b>FDA</b>：末梢から 6.8 mmol/時まで</td></tr>
             <tr><td>測るもの</td><td>投与中は P と Ca を測る（リン酸Na補正液の電子添文）。Ca・Mg を含む液と配合すると沈殿することがある（2製剤とも）</td><td><b>FDA</b>：追加の前に P・Ca・K を測る。DKA では Mg と Ca が下がった報告があり、Mg も測る</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・総説など29件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本臨床検査標準協議会（JCCLS）基準範囲共用化委員会. 日本における主要な臨床検査項目の共用基準範囲―解説と利用の手引き―. 2022年10月1日版（表1-1 p.5、Table 1-2・換算表 p.6）.</li>
         <li>PMDA 医療用医薬品 添付文書（電子添文）：リン酸Na補正液0.5mmol/mL 2023年10月改訂（第1版）、リン酸2カリウム注20mEqキット「テルモ」2023年4月改訂（第1版）、ホスリボン配合顆粒 2023年7月改訂（第1版）.</li>
@@ -709,7 +754,7 @@
         <li>Kidney Disease: Improving Global Outcomes（KDIGO）CKD-MBD Update Work Group. KDIGO 2017 clinical practice guideline update for the diagnosis, evaluation, prevention, and treatment of CKD-MBD. Kidney Int Suppl 2017;7(1):1-59.</li>
         <li>Salix. OSMOPREP prescribing information（Revised 11/2018）. Fleet Saline Enema, Drug Facts（DailyMed 2025年11月）.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -732,6 +777,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

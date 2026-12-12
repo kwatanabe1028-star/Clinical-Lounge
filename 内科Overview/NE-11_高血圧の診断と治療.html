@@ -481,6 +481,55 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="高血圧">
 <div id="lg-header"></div>
@@ -497,17 +546,19 @@
         3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
         <small>内科カリキュラム NE-11 ・ 優先度 A ・ MKSAP：Hypertension ・ 疾患群：循環器3</small>
       </p>
-      <p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-30_降圧薬の使い分け.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">降圧薬の使い分け →</a><a class="lg-rel__a" href="NE-12_二次性高血圧.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">二次性高血圧 →</a><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-13_高血圧緊急症・切迫症.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高血圧緊急症・切迫症 →</a></p>
+      <details class="fd fd--rel"><summary><span class="fdx">関連ページ（4本）</span></summary><p class="lg-rel" style="margin:14px 0 0;font-size:.8125rem;color:var(--lg-text-sub)"><span class="lg-rel__l">関連ページ</span><a class="lg-rel__a" href="NE-30_降圧薬の使い分け.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">降圧薬の使い分け →</a><a class="lg-rel__a" href="NE-12_二次性高血圧.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">二次性高血圧 →</a><a class="lg-rel__a" href="NE-26_慢性腎臓病.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">慢性腎臓病 →</a><a class="lg-rel__a" href="NE-13_高血圧緊急症・切迫症.html" style="display:inline-block;margin:0 0 0 .6em;padding:.15em .8em;border:1px solid var(--lg-blue);border-radius:999px;color:var(--lg-blue);text-decoration:none;font-weight:700">高血圧緊急症・切迫症 →</a></p></details>
       <hr class="lg-pagehead__rule" />
     </div>
     <section class="kp1" id="brief" aria-labelledby="brief-ttl">
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">血圧の数字より先に、急な臓器障害があるかを見る。なければ急いで下げず、家庭血圧で確かめてから治療を組む。</h2>
-        <p class="kp1__lede">高血圧の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">急ぐか</span><span class="fdx">180/120 を超えていても、急な臓器障害がなければ緊急症ではないので、点滴で急いで下げない。障害があれば緊急症として入院させ、調節しやすい静注薬で下げる。</span></li><li><span class="tag fdx">緊急症</span><span class="fdx">最初の1時間は 25% 以内にとどめる点は日本と米国で同じだが、病態で例外がある。大動脈解離はもっと速く下げ、脳出血もできるだけ早く収縮期 140 未満にする。急性脳梗塞は、血栓溶解や血栓回収をする場合を除いて原則として下げない（早見表の「緊急症の下げ方」）。</span></li><li><span class="tag fdx">診断</span><span class="fdx">日本は、診察室と家庭で判定が違えば家庭血圧を優先する。高血圧の基準は日本と欧州が診察室 140/90・家庭 135/85 で、米国はどちらも 130/80 と低い（早見表の「高血圧の基準」）。</span></li><li><span class="tag fdx">二次性</span><span class="fdx">初診では二次性の手がかりを拾い、低 K・治療抵抗性・若い発症などがあれば、原発性アルドステロン症をレニンとアルドステロンで調べる。</span></li><li><span class="tag fdx">目標と薬</span><span class="fdx">JSH2025 は年齢と病態によらず、診察室 130/80 未満・家庭 125/75 未満を目標にした。同じ薬を倍にするより、違う系統を足すほうがよく下がる。</span></li><li><span class="tag fdx">抵抗性</span><span class="fdx">3剤で届かなければ、測り方と飲み方と二次性を確かめてから MR 拮抗薬を足す。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">急な臓器障害の有無で急ぐかを決める・診察室の外の血圧で診断を確かめる・目標を決めて違う系統の併用へ早めに進むの3つと、落とし穴3つ（ニフェジピンカプセルを舌下に使わない・一時的に上がった血圧をすぐ薬で下げない・治療抵抗性と決める前に見かけの抵抗性を除く）</span></summary><div class="fd__body"><p class="kp1__lede">高血圧の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>急な臓器障害の有無で、急ぐかを決める</b><span>180/120 を超えていても、急な臓器障害がなければ緊急症ではないので、点滴で急いで下げない。障害があれば緊急症として入院させ、調節しやすい静注薬で下げる。最初の1時間は 25% 以内にとどめる点は日本と米国で同じだが、病態で例外がある。大動脈解離はもっと速く下げ、脳出血もできるだけ早く収縮期 140 未満にする。急性脳梗塞は、血栓溶解や血栓回収をする場合を除いて原則として下げない（早見表の「緊急症の下げ方」）。</span></li>
         <li><span class="kp1__no">2</span><b>診察室の外の血圧で診断を確かめる</b><span>日本は、診察室と家庭で判定が違えば家庭血圧を優先する。高血圧の基準は日本と欧州が診察室 140/90・家庭 135/85 で、米国はどちらも 130/80 と低い（早見表の「高血圧の基準」）。初診では二次性の手がかりを拾い、低 K・治療抵抗性・若い発症などがあれば、原発性アルドステロン症をレニンとアルドステロンで調べる。</span></li>
         <li><span class="kp1__no">3</span><b>目標を決め、違う系統の併用へ早めに進む</b><span>JSH2025 は年齢と病態によらず、診察室 130/80 未満・家庭 125/75 未満を目標にした。同じ薬を倍にするより、違う系統を足すほうがよく下がる。3剤で届かなければ、測り方と飲み方と二次性を確かめてから MR 拮抗薬を足す。</span></li>
@@ -520,7 +571,7 @@
           <li><b>一時的に上がった血圧を、すぐ薬で下げない</b>：JSH2025 は、臓器障害の進行がない一時的な重症の血圧上昇には、褐色細胞腫を除いて緊急の降圧薬を使わないとする。痛みや尿閉があればそれに対処し、30分休んでも収縮期 180 を超えるときに降圧薬を考慮して、160/100 ほどを目安にする。AHA 2025 も、心臓以外の病気で入院し急な臓器障害のない 180/120 超の人に、静注や経口の降圧薬を間欠的に足すことを有害とした（3: Harm・B-NR）。</li>
           <li><b>治療抵抗性と決める前に、見かけの抵抗性を除く</b>：小さすぎるカフ、白衣現象、飲み忘れ、NSAIDs や甘草、食塩のとりすぎで、下がらないように見えることが多い。JSH2025 は、診察室外の血圧と服薬を確かめ、二次性を除いたうえで真の抵抗性と診断するとしている。睡眠時無呼吸は抵抗性の 80% 超に合併する。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -542,6 +593,8 @@
     <div class="notice">
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
 
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
@@ -567,8 +620,8 @@
             <tr><td>家庭血圧の測り方</td><td>朝（起床後1時間以内・排尿後・服薬前・朝食前）と就床前に、2回ずつ測って平均。朝・晩それぞれ7日（最低5日）の平均のどちらかが基準以上なら高血圧</td><td><b>米国</b>：朝と寝る前に、1分おきに2回ずつ。最低3日、できれば7日<br><b>欧州</b>：朝と夕に、1〜2分おきに2回ずつ。少なくとも3日、できれば7日</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>日本の分類（診察室血圧、JSH2025）</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">日本の分類（診察室血圧、JSH2025）</span><span class="fd__sum fdx">正常血圧は 120 未満かつ 80 未満、正常高値血圧は 120〜129 かつ 80 未満、高値血圧は 130〜139 かつ／または 80〜89。Ⅰ度高血圧は 140〜159 かつ／または 90〜99、Ⅱ度は 160〜179 かつ／または 100〜109、Ⅲ度は 180 以上かつ／または 110 以上。予後因子で分ける3つの層と高リスクも表の下に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>分類</th><th>収縮期／拡張期（mmHg）</th></tr></thead>
           <tbody>
@@ -579,19 +632,15 @@
             <tr><td>Ⅱ度高血圧</td><td>160〜179 かつ／または 100〜109</td></tr>
             <tr><td>Ⅲ度高血圧</td><td>180以上 かつ／または 110以上</td></tr>
           </tbody></table></div>
-        <p class="lede">リスクは予後因子で3つの層に分ける。第一層は血圧のほかに予後因子がない人、第二層は 65歳以上・男性・脂質異常症・喫煙のどれかがある人、第三層は脳心血管病の既往・心房細動・糖尿病・蛋白尿のある CKD のどれかがあるか、第二層の因子が3つ以上ある人だ。高血圧で高リスクになるのは、第三層のすべて、第二層のⅡ度以上、第一層のⅢ度になる。</p>
-      </div>
-      <div class="box">
-        <h3>薬を始める境目</h3>
+        <p class="lede">リスクは予後因子で3つの層に分ける。第一層は血圧のほかに予後因子がない人、第二層は 65歳以上・男性・脂質異常症・喫煙のどれかがある人、第三層は脳心血管病の既往・心房細動・糖尿病・蛋白尿のある CKD のどれかがあるか、第二層の因子が3つ以上ある人だ。高血圧で高リスクになるのは、第三層のすべて、第二層のⅡ度以上、第一層のⅢ度になる。</p></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">薬を始める境目</span><span class="fd__sum fdx">JSH2025 は 140/90 以上で高リスクならすぐ薬を始め、脳心血管病の既往があれば 130/80 を目安にできるだけ早く。高血圧の低・中等リスクは生活習慣の修正から入り、1か月以内に再評価して原則 130/80 未満に届かなければ薬。米国は 140/90 以上で全員（1・A）、欧州も 140/90 以上はリスクによらず（I・A）。高値血圧の扱いも表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>日本（JSH2025）</th><th>米国・欧州</th></tr></thead>
           <tbody>
             <tr><td>すぐ薬を始める</td><td>高血圧（140/90 以上）で高リスク。脳心血管病の既往があれば、130/80 を目安にできるだけ早く</td><td><b>米国</b>：140/90 以上は全員（1・A）。130/80 以上で心血管病・糖尿病・CKD・PREVENT 7.5% 以上（収縮期 1・A、拡張期 1・C-LD）<br><b>欧州</b>：140/90 以上はリスクによらず（I・A）</td></tr>
             <tr><td>生活習慣の修正から</td><td>高血圧の低・中等リスク：1か月以内に再評価し、原則 130/80 未満に届かなければ薬<br>高値血圧の高リスク：1か月以内に再評価し、不十分なら薬<br>高値血圧の低・中等リスク：3か月以内に再評価し、不十分なら修正を強める</td><td><b>米国</b>：130〜139/80〜89 で低リスク：3〜6か月の修正のあともなお 130/80 以上なら薬（1・B-R）<br><b>欧州</b>：120/70〜139/89 でリスクが十分高い人：3か月の修正のあと、確かめた 130/80 以上なら薬（I・A）<br>85歳以上・中等度以上のフレイルなどは 140/90 以上からだけ（IIa・B）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>降圧目標</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">降圧目標</span><span class="fd__sum fdx">JSH2025 は診察室 130/80 未満・家庭 125/75 未満（120 未満は下げすぎに注意）。75歳以上も忍容性があれば収縮期 130 未満（1・A）、機能が落ちた人（65〜74歳も）は区分で決める。収縮期は米国が 130 未満で 120 未満を目指し（高リスク 1・A、低リスク 2b・B-NR）、欧州が耐えられれば 120〜129（I・A）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>対象</th><th>日本（JSH2025）</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -600,10 +649,8 @@
             <tr><td>CKD</td><td>蛋白尿の有無によらず 130/80 未満（1・A）。糖尿病がなく蛋白尿もなければ、腎機能の悪化に注意し、140/90 未満を中間目標にして慎重に下げる（第9章）</td><td><b>米国</b>：収縮期 130 未満（1・A）<br><b>欧州</b>：eGFR 30 超で収縮期 120〜129（I・A）<br><b>KDIGO 2021</b>：耐えられれば、標準化した診察室血圧で収縮期 120 未満（2B）</td></tr>
             <tr><td>糖尿病</td><td>130/80 未満（1・B）</td><td><b>米国</b>：収縮期 130 未満、120 未満を目指す（1・A）<br><b>欧州</b>：収縮期 120〜129（I・A）</td></tr>
           </tbody></table></div>
-        <p class="lede">JSH2025 の推奨は「推奨の強さ（1 強い・2 弱い）・エビデンスの強さ」、AHA は「COR・LOE」、ESC は「Class・Level」で書いた。</p>
-      </div>
-      <div class="box">
-        <h3>内服薬（日本の電子添文と JSH2025）</h3>
+        <p class="lede">JSH2025 の推奨は「推奨の強さ（1 強い・2 弱い）・エビデンスの強さ」、AHA は「COR・LOE」、ESC は「Class・Level」で書いた。</p></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">内服薬（日本の電子添文と JSH2025）</span><span class="fd__sum fdx">アムロジピンは 2.5〜5 mg（10 mg まで）で妊婦は禁忌でない。カンデサルタンは 4〜8 mg（12 mg まで、腎障害は 2 mg から 8 mg まで）で妊婦は禁忌。トリクロルメチアジドとインダパミドは JSH2025 の「少量」が 0.5〜1 mg。エプレレノンとエサキセレノンは K 5.0 超で開始が禁忌。ほかの薬と禁忌も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>製剤</th><th>高血圧の量（電子添文）</th><th>注意</th></tr></thead>
           <tbody>
@@ -616,10 +663,8 @@
             <tr><td>エプレレノン（セララ）</td><td>50 mg を1日1回から、100 mg まで</td><td>K 5.0 超で開始は禁忌。高血圧では、微量アルブミン尿か蛋白尿のある糖尿病と CCr 50 未満も禁忌</td></tr>
             <tr><td>エサキセレノン（ミネブロ）</td><td>2.5 mg を1日1回、5 mg まで</td><td>K 5.0 超で開始は禁忌。中等度腎障害と、アルブミン尿か蛋白尿のある糖尿病は 1.25 mg から</td></tr>
             <tr><td>サクビトリルバルサルタン（エンレスト）</td><td>200 mg を1日1回、400 mg まで（100 mg から始めることも考慮）</td><td>電子添文は原則として第一選択にしないとする。ACE 阻害薬から替えるときは36時間あける</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>緊急症の下げ方</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">緊急症の下げ方</span><span class="fd__sum fdx">JSH2025 は最初の1時間で 25% 以内、2〜6時間で約 160/100、24〜48時間で 140/90 未満へ。AHA 2025 も1時間は 25% 以内（1・C-LD）だが、24〜48時間で慎重に収縮期 130〜140 へ。大動脈解離は日本が直ちに収縮期 100〜120・心拍数 60 未満、米国が1時間で 120 未満。脳出血・脳梗塞・妊娠も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>時点・病態</th><th>日本（JSH2025）</th><th>米国（AHA 2025）</th></tr></thead>
           <tbody>
@@ -633,10 +678,8 @@
             <tr><td>くも膜下出血</td><td>軽症〜中等症なら、動脈瘤の治療までは収縮期 160 未満</td><td>高血圧 GL の記載は確かめていない</td></tr>
             <tr><td>ほかの強い適応</td><td><b>急性冠症候群</b>：JSH2025 は 140 未満。JCS 急性冠症候群 GL2018 に降圧目標の数字はない<br><b>褐色細胞腫クリーゼ</b>：JSH2025 は1時間以内に 140 未満。日本内分泌学会 GL2025 は、まず拡張期 110 以下、2〜6時間で約 160/100 とする<br><b>子癇・重症の妊娠高血圧腎症・HELLP 症候群</b>：JSH2025 は直ちに 160/105 未満（根拠は欧州・国際の文献）。日本妊娠高血圧学会の指針2021 は目標の数字を置かない。JCS/JSOG フォーカスアップデート2026 は表33 で 140〜150/90〜100 とするが、同じ文書の本文は指針2021 で数字が削除されたと書き、版の中で食い違う</td><td>強い適応（例は急性大動脈症候群）の多くは、最初の1時間で収縮期 140 未満（1・C-LD）。褐色細胞腫は、解説文が速やかに下げる緊急症としつつ、1時間で 120 や 140 未満に下げる強い適応とはみなさない。一方、Figure 9 は1時間で 140 未満（COR 1）とし、版の中で食い違う。妊娠は 30〜60分で 160/110 未満（1・B-R）</td></tr>
           </tbody></table></div>
-        <p class="lede">AHA の Figure 9 は、1時間で 25%、6時間で 160/100〜110 未満、24〜48時間で正常へ、と推奨文と違う書き方をしている。表は推奨文に従った（このページで読んだ初回オンライン版の中の食い違いで、訂正で直ったかは未確認）。ESC 2024 は本文に下げる速さの数字を書いていない。検査は補足表 S12、病態ごとの薬は S13 にあり、どちらも未確認。脳出血では、収縮期 220 以上なら1時間で 70 を超えて下げないこと（III・B）を挙げ、発症6時間以内に 140〜160 を目標に下げることを考慮する（IIa・A）として、米国と目標が違う。</p>
-      </div>
-      <div class="box">
-        <h3>静注薬の量</h3>
+        <p class="lede">AHA の Figure 9 は、1時間で 25%、6時間で 160/100〜110 未満、24〜48時間で正常へ、と推奨文と違う書き方をしている。表は推奨文に従った（このページで読んだ初回オンライン版の中の食い違いで、訂正で直ったかは未確認）。ESC 2024 は本文に下げる速さの数字を書いていない。検査は補足表 S12、病態ごとの薬は S13 にあり、どちらも未確認。脳出血では、収縮期 220 以上なら1時間で 70 を超えて下げないこと（III・B）を挙げ、発症6時間以内に 140〜160 を目標に下げることを考慮する（IIa・A）として、米国と目標が違う。</p></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">静注薬の量</span><span class="fd__sum fdx">日本の電子添文で高血圧性緊急症の効能があるのは、ニカルジピン（0.5〜6 µg/kg/分）・ジルチアゼム（5〜15 µg/kg/分）・ヒドララジン（1回 20 mg）。ニトロプルシドの緊急症の用法は小児だけ（成人は手術時だけ）で、ニトログリセリンにこの効能はない。日本の静注 β遮断薬に高血圧・大動脈解離の効能はない。禁忌と AHA 2025 の量も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本の電子添文</th><th>AHA 2025（Table 26）</th></tr></thead>
           <tbody>
@@ -647,22 +690,19 @@
             <tr><td>ニトロプルシド</td><td>高血圧性緊急症の用法は小児だけ。成人の用法は手術時だけ</td><td>0.3〜0.5 µg/kg/分から、最大 10 µg/kg/分。できるだけ短く使う</td></tr>
             <tr><td>フェントラミン</td><td>効能は褐色細胞腫の手術前・手術中の血圧調整と診断だけ</td><td>5 mg を静注、10分ごとに追加できる</td></tr>
           </tbody></table></div>
-        <p class="lede">JSH2025 は、ほかに積極的に選ぶ薬がなければ、日本ではニカルジピンをよく使うと書いている。大動脈解離では、先に β遮断薬で脈を落とす。ただし日本の静注 β遮断薬（ランジオロール・エスモロール・プロプラノロール）には高血圧・大動脈解離の効能がなく、効能外の使い方になる。JSH2025 の日本で使える静注薬の表に、ラベタロール・エスモロール・クレビジピンは載っていない。β遮断薬で載っているのはプロプラノロールだけで、ほかの薬で起きた頻脈を抑える薬とされている。</p>
-      </div>
-      <div class="box">
-        <h3>原発性アルドステロン症のスクリーニング</h3>
+        <p class="lede">JSH2025 は、ほかに積極的に選ぶ薬がなければ、日本ではニカルジピンをよく使うと書いている。大動脈解離では、先に β遮断薬で脈を落とす。ただし日本の静注 β遮断薬（ランジオロール・エスモロール・プロプラノロール）には高血圧・大動脈解離の効能がなく、効能外の使い方になる。JSH2025 の日本で使える静注薬の表に、ラベタロール・エスモロール・クレビジピンは載っていない。β遮断薬で載っているのはプロプラノロールだけで、ほかの薬で起きた頻脈を抑える薬とされている。</p></div></details>
+      <details class="fd" id="q-7"><summary><span class="fd__ttl">原発性アルドステロン症のスクリーニング</span><span class="fd__sum fdx">対象は JSH2025 が低 K・40歳未満・抵抗性など、米国が抵抗性・低 K など（1・C-EO）、欧州が確かめた高血圧の成人すべて（IIa・B）。陽性は日本が ARR 200 以上かつ PAC 60 pg/mL 以上で、ARR 100〜200 でも PAC 60 以上なら暫定的に陽性（2C）。米国は単位の違う ARR 30 がよく使われる。採血も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
             <tr><td>調べる人</td><td><b>JSH2025</b>：低 K（利尿薬によるものを含む）、40歳未満、治療抵抗性、150/100 以上が続く、副腎偶発腫、若い人の脳血管障害、睡眠時無呼吸<br><b>内分泌学会 GL2021</b>：高血圧全般が望ましく、とくに頻度の高い群で推奨（1B）</td><td><b>AHA 2025</b>：抵抗性（K によらない）、自然か利尿薬による低 K、睡眠時無呼吸、副腎偶発腫、若年発症の高血圧か40歳未満の脳卒中の家族歴（1・C-EO）。Stage 2 全員は 2b・C-EO<br><b>ESC 2024</b>：確かめた高血圧（140/90 以上）の成人すべて（IIa・B）</td></tr>
             <tr><td>陽性の目安</td><td>ARR（PAC pg/mL ÷ PRA ng/mL/時）200 以上 かつ PAC 60 pg/mL 以上（2C）。ARR 100〜200 は境界域で、PAC 60 以上なら暫定的に陽性とし、確認検査をするかは個別に決める（2C）。PAC は 2021年4月からの CLEIA 法の値</td><td><b>AHA 2025</b>（解説文）：ARR（PAC ng/dL ÷ PRA ng/mL/時）30 がよく使われる境目（20 や 40 とする資料もある）。PAC 10 ng/dL 以上、PRA 1 ng/mL/時未満の抑制が目安。pg/mL に直すと ARR 300・PAC 100</td></tr>
             <tr><td>採血のしかた</td><td>随時座位でよい（2C）。できれば Ca 拮抗薬か α遮断薬に替えて測る（2C）が、血圧と低 K の管理を優先し、適切な薬のもとで測る（1B）。JSH2025 は、休薬するなら MR 拮抗薬 4週、β遮断薬・利尿薬・ARB・ACE 阻害薬 2週とし、実際には替えずに測れることが多いとする</td><td><b>AHA 2025</b>：MR 拮抗薬のほかは、降圧薬を続けたまま初回のスクリーニングをする（1・C-EO）。解説文は、塩分を制限せず、K を正常にし、MR 拮抗薬はできれば4週以上休薬するとする</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">外来では正確に測って長く下げ続け、救急では急な臓器障害がある人だけを急いで下げる理由と、測り方で診断が変わる・初診で行うこと・二次性は少なくとも1割・目標は一本になった・生活習慣の修正・薬の組み方・治療抵抗性・緊急症と切迫症の分け方（要点8つ）</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>血圧の害は、何年もかけて脳・心臓・腎臓に積み重なる。急に上がった血圧で臓器がその場で傷むのは一部の人だけだ。だから外来では正確に測って長く下げ続け、救急では急な臓器障害がある人だけを急いで下げる。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>臓器障害で急ぐかを決め、診察室の外の血圧で確かめる</b><span>共通の入口のあと、左は JSH2025、右は AHA 2025 の診断の流れを図にしたもの。箱には要点だけを書いた。基準・目標・下げ方の数字は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血圧が高い</span><span class="fc__sub">数字より先に、急な臓器障害を探す</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急な臓器障害がある？</span><small>脳症・大動脈解離・急性心不全・急な腎障害など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">緊急症：入院して静注で下げる</span><span class="fc__sub">1時間は 25% 以内（解離・脳卒中などは別）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">急いで下げない</span><span class="fc__sub">180/120 以上なら日本は切迫症として内服</span></div><div class="fc__fork"><span>家庭血圧で確かめる<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JSH2025）</p><div class="fc__q"><span>家庭血圧が 135/85 以上？</span><small>朝・晩それぞれ7日の平均</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">白衣高血圧を考える</span><span class="fc__sub">生活習慣を整え、家庭血圧で経過を見る</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">リスクの層で始め方を決める</span><span class="fc__sub">目標は診察室 130/80 未満</span></div></div></div></div></div><p class="fc__foot">高リスク（第三層のすべて、第二層のⅡ度以上、第一層のⅢ度）はすぐ薬を始める。層の分け方は早見表。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（AHA 2025）</p><div class="fc__q"><span>診察室の外で 130/80 以上？</span><small>家庭血圧か昼間の ABPM</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">白衣高血圧を考える</span><span class="fc__sub">診察室の外で測り直して経過を見る</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">ステージとリスクで始め方を決める</span><span class="fc__sub">Stage 2 は2剤から（できれば配合剤）</span></div></div></div></div></div><p class="fc__foot">欧州（ESC 2024）は 140/90 以上を高血圧とし、多くを2剤の配合剤から始める。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -676,11 +716,11 @@
           <li><b>治療抵抗性</b>：日本は、利尿薬を含む3系統を使っても目標に届かないものを治療抵抗性とし、4剤目に MR 拮抗薬を足すことを推奨する。腎デナベーションは日本で 2025年に機器が承認され、2026年1月の中医協の資料で、2026年3月1日に保険収載する予定とされた。JSH2025 はこれを将来の補助的な選択肢としている（2・B）。米国と欧州の推奨の強さは「日本と米国」の表にある。</li>
           <li><b>緊急症と切迫症の分け方</b>：急な臓器障害の有無で分ける。日本は臓器障害の急な進行がない重症高血圧を切迫症とし、数時間以内に内服を始めて 24〜48時間で 160/100 ほどへ下げ、投与後 5〜6時間は施設で様子を見る。前の内服を再開か増量してよく、脳心血管病の既往など強い危険因子があれば入院を勧める。米国は「切迫症」の名前をやめて重症高血圧と呼び、救急で急いで下げることを Figure 9 で有害とした。ただし 3: Harm の推奨文が対象にするのは、心臓以外の病気で入院中で、急な臓器障害のない人だけだ。欧州は経口薬で下げ、ふつう入院はいらないとする。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">基準は日本が診察室 140/90・家庭 135/85、米国は両方 130/80。目標は日本が診察室 130/80 未満（75歳以上は忍容性があれば、機能低下は区分で）、米国は収縮期 130 未満、120 未満を勧め（高リスク 1・A、ほか 2b・B-NR）、欧州は 120〜129（I・A、85歳以上・フレイルは緩める）。第一選択・重症高血圧・抵抗性も表に</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -690,11 +730,11 @@
             <tr><td>第一選択と始め方</td><td>Ca 拮抗薬・ARB・ACE 阻害薬・少量サイアザイド系・β遮断薬の5系統。高リスクのⅠ度とⅡ度以上は2剤からを考慮</td><td>米国：サイアザイド系・長時間作用型ジヒドロピリジン系 Ca 拮抗薬・ACE 阻害薬か ARB（1・A）、β遮断薬は冠動脈疾患か心不全のときだけ。Stage 2 は違う2系統から、できれば配合剤で（1・B-R）。欧州：多くを2剤の配合剤から（I・B）</td></tr>
             <tr><td>臓器障害のない重症高血圧</td><td>切迫症：数時間以内に内服を始め、24〜48時間で約 160/100。カプセルの中身とニカルジピンの単回静注は避ける</td><td>米国：重症高血圧と呼び、救急で静注や内服の強化で急いで下げない（Figure 9 に 3: Harm の印。3: Harm の推奨文の対象は、心臓以外の病気で入院中で、急な臓器障害のない人だけ）。4週で外来で経過を見る。欧州：経口薬で、ふつう入院しない</td></tr>
             <tr><td>治療抵抗性</td><td>利尿薬を含む3系統で届かない。4剤目は MR 拮抗薬。腎デナベーションは、2026年1月の中医協の資料で 2026年3月1日に保険収載する予定とされた</td><td>米国：MR 拮抗薬（eGFR 45 以上、1・B-R）、腎デナベーション 2b・B-R。欧州：スピロノラクトン（IIa・B）、腎デナベーション IIb・B</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（62歳・アムロジピンを2週間飲み忘れ・軽い頭痛・198/114 mmHg・急な臓器障害なし）：救急外来でどうするか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>62歳の男性。アムロジピンを2週間飲み忘れていて、軽い頭痛で救急外来に来た。血圧は 15分あけて2回とも 198/114 mmHg。意識は清明で神経所見はなく、胸痛も息苦しさもない。尿蛋白はなく、Cr は前回と同じで、心電図も以前と変わらない。救急外来でどうするか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -702,11 +742,10 @@
           <li><b>米国</b>：急な臓器障害がないので重症高血圧（severe hypertension）で、救急で静注や内服の強化によって急いで下げるのは有害とされる（AHA 2025 の Figure 9、3: Harm）。3: Harm の推奨文が対象にしているのは、心臓以外の病気で入院中で、急な臓器障害のない人だ。入院か帰宅かは血圧以外の理由で決める。飲み忘れた薬は外来で再開・調整し、4週で外来で経過を見る。ESC 2024 も経口薬で下げ、ふつう入院はいらないとする。</li>
           <li><b>教えるポイント</b>：数字ではなく急な臓器障害の有無で、急ぐかを決める（3ステップの1）。日本は数時間以内に内服を始めて施設で見守り、米国は救急では下げずに外来へつなぐ、という時間の感覚の違いも押さえる。</li>
         </ul>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・中医協の資料など16件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本高血圧学会 高血圧管理・治療ガイドライン委員会. 高血圧管理・治療ガイドライン2025（JSH2025）. 日本高血圧学会, 2025年8月. 値は公式英語版で確認：Ohya Y, et al. The Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025 (JSH2025). Hypertens Res 2026;49:9–235.</li>
         <li>Ohya Y, et al. Key highlights of the Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025 (JSH2025). Hypertens Res 2025;48:2500–2511.</li>
@@ -725,7 +764,7 @@
         <li>McEvoy JW, McCarthy CP, Bruno RM, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024;45:3912–4018.</li>
         <li>Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int 2021;99(3S):S1–S87.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -748,6 +787,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>
