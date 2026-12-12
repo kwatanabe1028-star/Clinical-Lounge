@@ -516,6 +516,55 @@
       .rp__trk { height: 52px; }
     }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="リフィーディング症候群">
 <div id="lg-header"></div>
@@ -538,10 +587,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">長く食べていない人の栄養は少ないカロリーから始め、最初の数日は P・K・Mg を測り続ける。</h2>
-        <p class="kp1__lede">リフィーディング症候群の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">リスク</span><span class="fdx">栄養やブドウ糖の点滴を始める前に、NICE の基準でリスクを決める（早見表の1つ目）。</span></li><li><span class="tag fdx">始め方</span><span class="fdx">高リスクなら、栄養やブドウ糖を含む点滴の前にチアミンを入れ、10 kcal/kg/日ほどから始める。</span></li><li><span class="tag fdx">低血糖</span><span class="fdx">低血糖ならブドウ糖をすぐ入れ、チアミンは同時かすぐ後に入れる。</span></li><li><span class="tag fdx">チアミン</span><span class="fdx">高リスクの人には、輸液に入った B1 とは別にチアミンを入れる。ビーフリード 500 mL の B1 は 0.96 mg で、NICE の 200〜300 mg/日とは2桁違う。</span></li><li><span class="tag fdx">測る</span><span class="fdx">栄養を始めてから1週間ほどは P・K・Mg を測り続ける。多くは開始から72時間以内に崩れる（資料ごとの時期は早見表）。</span></li><li><span class="tag fdx">K の上限</span><span class="fdx">リン酸2カリウム注キットは1本に K 20 mEq が入るので、KCl と重ねるときは K の上限に数える。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">高リスクを見つける・チアミンを先に入れて少なく始める・最初の数日は P・K・Mg を追い、下がれば補うの3つと、落とし穴3つ（低血糖の人のブドウ糖・ビーフリードの B1・リン酸2カリウムの K）</span></summary><div class="fd__body"><p class="kp1__lede">リフィーディング症候群の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>始める前に高リスクを見つける</b><span>栄養やブドウ糖の点滴を始める前に、NICE の基準でリスクを決める（早見表の1つ目）。日本の静脈経腸栄養ガイドライン 第3版も神経性食思不振症の章に NICE の表をそのまま載せていて、日本独自の基準はない。救急で出会うのは、低栄養の高齢者、アルコール使用障害、摂食障害、長く食べられなかった人、がんの人が多い。</span></li>
         <li><span class="kp1__no">2</span><b>チアミンを先に入れ、少なく始める</b><span>高リスクなら、栄養やブドウ糖を含む点滴の前にチアミンを入れ、10 kcal/kg/日ほどから始める。日本の GL は静脈栄養の項で5〜7日かけて増やし（AⅡ、日数は本文）、英国の NICE は4〜7日で全量にすることを考えるよう勧める（should consider）。極端な低栄養ではもっと少なく始め、その条件は早見表と「日本と米国」の表にある。</span></li>
         <li><span class="kp1__no">3</span><b>最初の数日は P・K・Mg を追い、下がれば補う</b><span>栄養を始めてから1週間ほどは P・K・Mg を測り続ける。多くは開始から72時間以内に崩れる（資料ごとの時期は早見表）。日本の GL も開始時に P・K・Mg・血糖を厳重に測るとする（AⅢ）。崩れたときの手順は静脈経腸栄養 GL と重症患者の栄養療法 GL になく、AN 初期診療の手引きが摂取エネルギーの減量の検討を挙げる。米国・欧州の手順と、測る頻度は、早見表の帯の図と「日本と米国」の表にある。</span></li>
@@ -554,7 +605,7 @@
           <li><b>ビーフリードの B1 で足りると思わない</b>：高リスクの人には、輸液に入った B1 とは別にチアミンを入れる。ビーフリード 500 mL の B1 は 0.96 mg で、NICE の 200〜300 mg/日とは2桁違う。電子添文も、状態に応じて B1 の追加を含めてほかのビタミンを入れるよう求めている（早見表の B1 の表）。</li>
           <li><b>リン酸2カリウムの K を数え忘れない</b>：リン酸2カリウム注キットは1本に K 20 mEq が入るので、KCl と重ねるときは K の上限に数える。上限は KCl 注の電子添文で、40 mEq/L 以下・20 mEq/時以下・1日 100 mEq 以下だ。リンの注射は2つとも必ず希釈し、Ca や Mg を含む製剤と混ぜると沈殿することがある。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -578,6 +629,8 @@
     <div class="notice">
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
 
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
@@ -608,8 +661,8 @@
         <figure class="rp" id="rpStart"><figcaption><b>カロリーは 10 kcal/kg ほどから始め、1週ほどかけて目標量へ（神経性食思不振症の重度は 5 kcal/kg から1〜2週）</b><span>帯の高さは目標量に対する目安（模式図）。日本の重症病態の章の本文は、BMI 16未満なら 10、14未満なら 5 kcal/kg/日から始めるとしている（日数の記載なし）。英国 MEED は摂食障害で入院前より少なく始めないよう求め、BMI 13未満と炎症反応・低アルブミン・電解質異常などがあれば約 10 kcal/kg/日から毎日増やす。ASPEN は目標に届く日数を書いていない（図は、始めを目標の 1/3 と置き、1/3 ずつ上げた例）。</span></figcaption><p class="rp__leg"><span><i class="rp__sw rp__sw--hi"></i>遅いほうの上げ方</span><span><i class="rp__sw rp__sw--lo"></i>早いほうとの幅</span><span><i class="rp__sw rp__sw--goal"></i>目標量</span></p><p class="rp__grp">日本（静脈経腸栄養ガイドライン 第3版）</p><div class="rp__lane"><p class="rp__lbl"><b>静脈栄養の項</b> <em>AⅡ</em><span>高度の栄養障害：10 kcal/kg から、5〜7日かけて増やす（日数は本文）。経腸・経口を含む項は「少量から慎重に増量」（AⅢ）</span></p><div class="rp__trk" style="--rp-d:14" role="img" aria-label="10 kcal/kg から始め、5日目から7日目の終わりまでに目標量に届く"><i class="rp__lo" style="clip-path:polygon(0.00% 72.0%,7.14% 72.0%,35.71% 16.0%,100.00% 16.0%,100.00% 16.0%,50.00% 16.0%,7.14% 72.0%,0.00% 72.0%)"></i><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 72.0%,7.14% 72.0%,50.00% 16.0%,100.00% 16.0%,100.00% 100%)"></i><span class="rp__tag" style="bottom:calc(28.0% + 3px)">10</span></div></div><div class="rp__lane"><p class="rp__lbl"><b>神経性食思不振症の章・中等度</b> <em>本文</em><span>推定必要量の半量以下から（AⅡ）。中等度は 10 kcal/kg/日から4〜7日で目標量</span></p><div class="rp__trk" style="--rp-d:14" role="img" aria-label="10 kcal/kg から始め、4日目から7日目の終わりまでに目標量に届く"><i class="rp__lo" style="clip-path:polygon(0.00% 72.0%,7.14% 72.0%,28.57% 16.0%,100.00% 16.0%,100.00% 16.0%,50.00% 16.0%,7.14% 72.0%,0.00% 72.0%)"></i><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 72.0%,7.14% 72.0%,50.00% 16.0%,100.00% 16.0%,100.00% 100%)"></i><span class="rp__tag" style="bottom:calc(28.0% + 3px)">10</span></div></div><div class="rp__lane"><p class="rp__lbl"><b>神経性食思不振症の章・重度</b> <em>本文</em><span>BMI 14以下か半飢餓が2週間以上：5 kcal/kg/日から1〜2週で目標量</span></p><div class="rp__trk" style="--rp-d:14" role="img" aria-label="5 kcal/kg から始め、1週から2週で目標量に届く"><i class="rp__lo" style="clip-path:polygon(0.00% 86.0%,7.14% 86.0%,50.00% 16.0%,100.00% 16.0%,100.00% 16.0%,100.00% 16.0%,7.14% 86.0%,0.00% 86.0%)"></i><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 86.0%,7.14% 86.0%,100.00% 16.0%,100.00% 16.0%,100.00% 100%)"></i><span class="rp__tag" style="bottom:calc(14.0% + 3px)">5</span></div></div><p class="rp__grp">米国・欧州</p><div class="rp__lane"><p class="rp__lbl"><b>英国 NICE CG32</b> <em>should consider</em><span>最大 10 kcal/kg/日から4〜7日で全量。BMI 14未満や15日超ほとんど食べていなければ 5 kcal/kg/日で、心電図を持続監視（不整脈がある・出た人も）</span></p><div class="rp__trk" style="--rp-d:14" role="img" aria-label="最大 10 kcal/kg から始め、4日目から7日目の終わりまでに全量に届く"><i class="rp__lo" style="clip-path:polygon(0.00% 72.0%,7.14% 72.0%,28.57% 16.0%,100.00% 16.0%,100.00% 16.0%,50.00% 16.0%,7.14% 72.0%,0.00% 72.0%)"></i><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 72.0%,7.14% 72.0%,50.00% 16.0%,100.00% 16.0%,100.00% 100%)"></i><span class="rp__tag" style="bottom:calc(28.0% + 3px)">10</span></div></div><div class="rp__lane"><p class="rp__lbl"><b>米国 ASPEN 2020</b> <em>改変された表</em><span>最初の24時間はブドウ糖 100〜150 g（点滴などほかのブドウ糖も含める）か 10〜20 kcal/kg。そのあと1〜2日ごとに目標の 1/3 ずつ</span></p><div class="rp__trk" style="--rp-d:14" role="img" aria-label="最初の24時間は 10〜20 kcal/kg、そのあと1〜2日ごとに目標の3分の1ずつ増やす"><i class="rp__lo" style="clip-path:polygon(0.00% 72.0%,7.14% 72.0%,7.14% 44.0%,14.29% 44.0%,14.29% 16.0%,100.00% 16.0%,100.00% 16.0%,28.57% 16.0%,28.57% 44.0%,14.29% 44.0%,14.29% 72.0%,0.00% 72.0%)"></i><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 72.0%,14.29% 72.0%,14.29% 44.0%,28.57% 44.0%,28.57% 16.0%,100.00% 16.0%,100.00% 100%)"></i><span class="rp__tag" style="bottom:calc(28.0% + 3px)">10〜20</span></div></div><div class="rp__lane rp__lane--axis"><p class="rp__lbl"></p><div class="rp__axis" style="--rp-d:14"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div></div><p class="rp__unit">日目（横軸）</p></figure>
         <figure class="rp" id="rpDip"><figcaption><b>崩れたとき、米国・欧州にはカロリーを下げてから戻す推奨がある（日本の手引きは減量の検討）</b><span>例として3日目に P などが下がったとき。帯の高さは目安で、模式図。日本の静脈経腸栄養 GL と重症患者の栄養療法 GL には、崩れたときの手順がない。</span></figcaption><p class="rp__leg"><span><i class="rp__sw rp__sw--hi"></i>遅いほうの上げ方</span><span><i class="rp__sw rp__sw--lo"></i>早いほうとの幅</span><span><i class="rp__sw rp__sw--goal"></i>目標量</span><span><i class="rp__sw rp__sw--ev"></i>P などが下がった日</span></p><p class="rp__grp">日本</p><div class="rp__lane"><p class="rp__lbl"><b>AN 初期診療の手引き（2019）</b> <em>手引き</em><span>低リン血症では摂取エネルギーの減量を検討する。P が急に下がれば1日1〜2回測る</span></p><div class="rp__trk" style="--rp-d:8" role="img" aria-label="3日目までカロリーを上げ、崩れたあとは減量を検討する（量と日数の記載はない）"><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 72.0%,12.50% 72.0%,37.50% 39.5%,37.50% 100%)"></i><i class="rp__ev" style="left:37.50%"></i><span class="rp__note" style="left:calc(37.50% + 6px)">減量を検討<br>（量・日数の記載なし）</span></div></div><p class="rp__grp">米国・欧州</p><div class="rp__lane"><p class="rp__lbl"><b>米国 ASPEN 2020</b> <em>改変された表</em><span>重いか補正しにくければ、ブドウ糖・カロリーを 50% に減らし、1〜2日ごとに目標の 1/3 ずつ戻す</span></p><div class="rp__trk" style="--rp-d:8" role="img" aria-label="崩れた日に半分に減らし、1〜2日ごとに目標の3分の1ずつ戻す"><i class="rp__lo" style="clip-path:polygon(0.00% 72.0%,12.50% 72.0%,37.50% 39.5%,37.50% 69.8%,50.00% 69.8%,50.00% 42.0%,62.50% 42.0%,62.50% 16.0%,100.00% 16.0%,100.00% 16.0%,87.50% 16.0%,87.50% 42.0%,62.50% 42.0%,62.50% 69.8%,37.50% 69.8%,37.50% 39.5%,12.50% 72.0%,0.00% 72.0%)"></i><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 72.0%,12.50% 72.0%,37.50% 39.5%,37.50% 69.8%,62.50% 69.8%,62.50% 42.0%,87.50% 42.0%,87.50% 16.0%,100.00% 16.0%,100.00% 100%)"></i><i class="rp__ev" style="left:37.50%"></i></div></div><div class="rp__lane"><p class="rp__lbl"><b>欧州 ESPEN ICU</b> <em>B</em><span>ICU の患者で 0.65 mmol/L 未満か 0.16 mmol/L を超える低下：エネルギーを48時間制限し、徐々に増やす</span></p><div class="rp__trk" style="--rp-d:8" role="img" aria-label="3日目までカロリーを上げ、崩れたあとはエネルギーを48時間制限して徐々に増やす（制限の量と増やす日数の記載はない）"><i class="rp__hi" style="clip-path:polygon(0% 100%,0.00% 72.0%,12.50% 72.0%,37.50% 39.5%,37.50% 100%)"></i><i class="rp__ev" style="left:37.50%"></i><span class="rp__note" style="left:calc(37.50% + 6px)">48時間制限し、徐々に増やす<br>（制限の量と増やす日数の記載なし）</span></div></div><div class="rp__lane rp__lane--axis"><p class="rp__lbl"></p><div class="rp__axis" style="--rp-d:8"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div><p class="rp__unit">日目（横軸）</p></figure>
       </div>
-      <div class="box">
-        <h3>摂食障害の開始量</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">摂食障害の開始量</span><span class="fd__sum fdx">静脈経腸栄養 GL の AN の章は推定必要量の半量以下から（AⅡ）、本文では中等度は 10 kcal/kg/日から4〜7日で、重度（BMI 14以下か半飢餓2週間以上）は 5 kcal/kg/日から1〜2週で目標量にする。英国 MEED は入院前より少なく始めず、BMI 13未満で炎症反応などがあれば約 10 kcal/kg/日から毎日増やす</span></summary><div class="fd__body">
         <p class="lede">日本の静脈経腸栄養 GL は少なく始め、英国の MEED は入院前より少ないカロリーで始めないよう求める。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>始め方</th></tr></thead>
@@ -620,10 +673,8 @@
             <tr><td><b>AMED 研究班の連携指針</b>（2020）</td><td>中等度までの AN では、電解質を注意深く見れば 1,400 kcal/日以上から始めても安全とされる、と紹介している</td></tr>
             <tr><td><b>英国 MEED</b>（2022）</td><td>入院前より少ないカロリーで始めない。BMI 13未満で炎症反応・低アルブミン・電解質異常などがあれば、約 10 kcal/kg/日から毎日増やす</td></tr>
           </tbody></table></div>
-        <p class="lede">AN 初期診療の手引きは、K 2.5 mEq/L 未満、P 2 mg/dL 未満、BMI 12未満などで緊急入院を検討するとしている。</p>
-      </div>
-      <div class="box">
-        <h3>予防に補う量（高リスクの人に）</h3>
+        <p class="lede">AN 初期診療の手引きは、K 2.5 mEq/L 未満、P 2 mg/dL 未満、BMI 12未満などで緊急入院を検討するとしている。</p></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">予防に補う量（高リスクの人に）</span><span class="fd__sum fdx">静脈経腸栄養 GL の AN の章は開始時から P・K・Mg・B1 を補って正常範囲に保つ（AⅢ）。量は本文で NICE を引き、K 2〜4 mEq/kg/日、P 9〜18 mg/kg/日など。NICE は開始前に直す必要はない（should consider）、ASPEN は補正まで開始を遅らせる。Mg とチアミンの量も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>補うもの</th><th>日本（静脈経腸栄養 GL の神経性食思不振症の章。本文で NICE を引用）</th><th>英国 NICE（should consider）</th><th>米国・欧州のほか</th></tr></thead>
           <tbody>
@@ -632,10 +683,8 @@
             <tr><td>P</td><td>9〜18 mg/kg/日</td><td>0.3〜0.6 mmol/kg/日</td><td><b>MEED</b>：特に高リスクの成人で P 500 mg（16.1 mmol）1日2回を予防に使ってよい（may）</td></tr>
             <tr><td>Mg</td><td>0.4 mEq/kg/日（静注）か 9.2 mg/kg/日（経口）</td><td>0.2（静注）か 0.4（経口）mmol/kg/日。経口の 0.4 mmol/kg/日は約 9.7 mg/kg/日</td><td>このページでは扱わない</td></tr>
           </tbody></table></div>
-        <p class="lede">日本の神経性食思不振症の章は、開始時から P・K・Mg・B1 を補って正常範囲に保つとする（AⅢ）。NICE は開始前の値が高くなければ補い、開始前に直す必要はないとする。米国 ASPEN は、低い電解質を補正するまで開始を遅らせる。TPN では、静脈経腸栄養 GL が B1 を1日 3 mg 以上必ず入れるとしている（AⅢ）。</p>
-      </div>
-      <div class="box">
-        <h3>定義と、崩れる時期</h3>
+        <p class="lede">日本の神経性食思不振症の章は、開始時から P・K・Mg・B1 を補って正常範囲に保つとする（AⅢ）。NICE は開始前の値が高くなければ補い、開始前に直す必要はないとする。米国 ASPEN は、低い電解質を補正するまで開始を遅らせる。TPN では、静脈経腸栄養 GL が B1 を1日 3 mg 以上必ず入れるとしている（AⅢ）。</p></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">定義と、崩れる時期</span><span class="fd__sum fdx">日本の GL に数値の基準はない。ASPEN 2020 は再開から5日以内の P・K・Mg のどれかの低下で、10〜20% 軽症、20〜30% 中等症、30% 超か、低下やチアミン欠乏による臓器障害で重症（抄録）。時期は日本の AN の手引きが P の最低を3〜7日後、レビューは多くが72時間以内、MEED は1〜5日（重い低栄養で18日目の例も）</span></summary><div class="fd__body">
         <p class="lede">日本の GL は言葉で定義していて、何%下がればという数値の基準はない。米国 ASPEN 2020 は、カロリー再開から5日以内に P・K・Mg のどれかが下がるものとし、下がり幅で重さを分ける（抄録）。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>重さ</th><th>ASPEN 2020 の下がり幅</th></tr></thead>
@@ -652,10 +701,8 @@
             <tr><td>系統的レビュー（45研究、抄録）</td><td>多くは開始から72時間以内</td></tr>
             <tr><td><b>英国 MEED</b>（2022）</td><td>幅は1〜5日。重い低栄養では18日目の例もある</td></tr>
           </tbody></table></div>
-        <p class="lede">低栄養で栄養療法を受けた内科入院患者 967人（EFFORT 試験の二次解析）では、リフィーディング症候群が 14.6% に起こり、180日死亡が多かった（調整 OR 1.53、観察）。</p>
-      </div>
-      <div class="box">
-        <h3>日本の製剤：リンと Mg</h3>
+        <p class="lede">低栄養で栄養療法を受けた内科入院患者 967人（EFFORT 試験の二次解析）では、リフィーディング症候群が 14.6% に起こり、180日死亡が多かった（調整 OR 1.53、観察）。</p></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">日本の製剤：リンと Mg</span><span class="fd__sum fdx">リンの注射はリン酸Na補正液とリン酸2カリウム（K 20 mEq）の2つで、どちらも1本に P 10 mmol、低リン血症の効能はない。必ず希釈し、リン酸2カリウムは K を上限に数える。飲み薬のホスリボンは効能がくる病・骨軟化症をきたす低リン血症。低 Mg 血症の効能をもつ Mg の注射は硫酸マグネシウム「東海」だけ。量と注意も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>製剤</th><th>中身</th><th>効能</th><th>量と注意</th></tr></thead>
           <tbody>
@@ -665,10 +712,8 @@
             <tr><td>硫酸マグネシウム「東海」（原末）</td><td>—</td><td>低 Mg 血症（Mg の注射でこの効能をもつのはこれだけ）</td><td>1日 2〜4 g を数回に分けて筋注か、ごくゆっくり静注</td></tr>
             <tr><td>硫酸Mg補正液 1mEq/mL（注射）</td><td>—</td><td>電解質補液の電解質補正</td><td>AN 初期診療の手引き：緊急時に 50 mL を生食 250 mL に混ぜて3時間</td></tr>
           </tbody></table></div>
-        <p class="lede">リンの注射は2つとも、Ca や Mg を含む製剤と混ぜると沈殿することがある。K の上限は、KCl 注の電子添文で 40 mEq/L 以下・20 mEq/時以下・1日 100 mEq 以下になる。</p>
-      </div>
-      <div class="box">
-        <h3>日本の製剤：チアミン（B1）</h3>
+        <p class="lede">リンの注射は2つとも、Ca や Mg を含む製剤と混ぜると沈殿することがある。K の上限は、KCl 注の電子添文で 40 mEq/L 以下・20 mEq/時以下・1日 100 mEq 以下になる。</p></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">日本の製剤：チアミン（B1）</span><span class="fd__sum fdx">ウェルニッケ脳症の効能があるのはアリナミンF注（フルスルチアミンとして1日 25〜100 mg を緩徐に静注）とメタボリン注（1日 1〜50 mg）で、どちらも適宜増減、上限の数字はない。ビタメジン静注用とネオラミン・スリービーにはない。ビーフリード 500 mL の B1 は 0.96 mg。ハイカリックの警告と目安の量も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>製剤</th><th>B1 の成分と量</th><th>ウェルニッケ脳症の効能</th><th>量と注意</th></tr></thead>
           <tbody>
@@ -679,12 +724,11 @@
             <tr><td>ハイカリック液（高カロリー輸液）</td><td>—</td><td>—（輸液）</td><td>警告：B1 なしで重いアシドーシスが起こるので、B1 を必ず併用する。量は1日 3 mg 以上が目安。B1 欠乏症と思われる重いアシドーシスには、直ちに 100〜400 mg を急速静注する</td></tr>
           </tbody></table></div>
         <p class="lede">1997年の厚生省の安全性情報は、TPN 中の重いアシドーシスが15例（死亡7例、因果関係の不明な例を含む）報告され、そのうち9例は B1 を入れていなかったとした。</p>
-        <p class="lede">同じ安全性情報は、B1 欠乏のアシドーシスはアルカリ化剤では戻らず、100〜400 mg を急速静注するとしている。</p>
-      </div>
+        <p class="lede">同じ安全性情報は、B1 欠乏のアシドーシスはアルカリ化剤では戻らず、100〜400 mg を急速静注するとしている。</p></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">飢餓のあとの糖でインスリンが出て P・K・Mg が細胞へ移るしくみ。定義・いつ崩れるか・低 P で起こること・チアミンとウェルニッケ脳症・日本の B1 注射・P と Mg の製剤・摂食障害の開始量の7つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>リフィーディング症候群は、栄養を始めたあとに起こる。飢餓のあとに糖が入ると、インスリンが出る。すると P・K・Mg が細胞の中へ移り、Na と水が体にたまる。体の蓄えが減っているので血清の値が急に下がり、チアミンも糖の代謝で使われて足りなくなる。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>チアミンを先に入れて少なく始め、最初の数日は P を追う</b><span>共通の入口でリスクを決めたあと、左は日本の静脈経腸栄養ガイドライン 第3版・電子添文・AN 初期診療の手引き、右は米国 ASPEN 2020・英国 NICE CG32・欧州 ESPEN の ICU と微量栄養素の GL を流れにしたもの。箱には要点だけを書いた。くわしい条件・量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">長く食べていない人に、栄養やブドウ糖の点滴を始める</span><span class="fc__sub">低栄養の高齢者、アルコール使用障害、摂食障害などで多い</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">NICE の基準で高リスクかを決める</span><span class="fc__sub">基準は早見表の1つ目（日本の GL も同じ表）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">低血糖ならブドウ糖を待たせず、チアミンは同時かすぐ後に</span><span class="fc__sub">「ブドウ糖の前に」と書いた日本の GL はない</span></div><div class="fc__fork"><span>高リスクなら<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（静脈経腸栄養 GL 第3版・電子添文・摂食障害の手引き）</p><div class="fc__box"><span class="fc__t">TPN なら B1 を必ず入れる</span> <span class="fc__cls">AⅢ</span><span class="fc__sub">1日 3 mg 以上（予防量は表に）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">10 kcal/kg から始め、5〜7日かけて増やす</span> <span class="fc__cls">AⅡ</span><span class="fc__sub">静脈栄養の項・高度の栄養障害（日数は本文）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">開始時に P・K・Mg・血糖を厳重に測る</span> <span class="fc__cls">AⅢ</span><span class="fc__sub">神経性食思不振症の章は開始時は毎日</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow fc__qrow--end"><div class="fc__q"><span>P・K・Mg が下がった？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">補い、エネルギーの減量を検討する</span> <span class="fc__cls">手引き</span><span class="fc__sub">リンの注射は必ず希釈する</span></div></div></div><p class="fc__foot">下がらなければ、安定するまで測り続ける。量・製剤・測る頻度は早見表と「日本と米国」の表にある。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（ASPEN 2020・NICE CG32・ESPEN）</p><div class="fc__box"><span class="fc__t">開始直前からチアミン 200〜300 mg/日を10日</span> <span class="fc__cls">NICE consider</span><span class="fc__sub">経口で、ビタミンB群も</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">最大 10 kcal/kg/日で始め、4〜7日で全量に</span> <span class="fc__cls">NICE consider</span><span class="fc__sub">極端な例は 5 kcal/kg/日から</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">リスクがあれば Mg・P を毎日測る</span> <span class="fc__cls">NICE</span><span class="fc__sub">ASPEN は最初の3日、12時間ごと</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow fc__qrow--end"><div class="fc__q"><span>P 0.65 mmol/L 未満か、0.16 mmol/L を超えて低下？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">ICU ならエネルギーを48時間制限し、徐々に戻す</span> <span class="fc__cls">ESPEN B</span><span class="fc__sub">ASPEN は重いか補正しにくければ 50% に</span></div></div></div><p class="fc__foot">下がらなければ、安定するまで測り続ける。ASPEN 2020 は本文を読めず、表は転載・改変で確かめた。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -697,11 +741,11 @@
           <li><b>日本の P・Mg の製剤</b>：日本でリンの注射は2つしかなく、どちらも効能は「電解質補液の電解質補正」で、低リン血症という効能はない。飲み薬のホスリボンは効能が低リン血症でも、くる病・骨軟化症をきたす人に投与するとされ、急性腎障害・急性リン酸腎症の警告がある。Mg の注射で低 Mg 血症を効能にもつのは硫酸マグネシウム「東海」（原末）だけだ。中身と量は早見表に並べた。</li>
           <li><b>摂食障害は開始量の考え方が違う</b>：日本の静脈経腸栄養 GL の AN の章は、推定必要量の半量以下から始める（AⅡ）。英国の MEED は、入院前より少ないカロリーで始めないよう求める。同じ日本でも AMED 研究班の連携指針は、中等度までの AN なら、電解質を注意深く見れば多めの量から始めても安全とされる、と紹介している。量と日数、緊急入院を考える値は早見表に並べた。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">開始量は日本の静脈栄養の項（高度の栄養障害で 10 kcal/kg から5〜7日、AⅡ、日数は本文）と NICE がほぼ同じ。崩れたときに下げて戻す手順は ASPEN・ESPEN ICU にあり、日本の GL にはない（手引きは減量の検討）。基準・チアミン・補充・測る頻度の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -712,11 +756,11 @@
             <tr><td>予防の補充</td><td><b>静脈経腸栄養 GL</b>：開始時に P・K・Mg・血糖を厳重に測る（AⅢ）<br><b>AN の章</b>：開始時から P・K・Mg・B1 を補って正常範囲に保つ（AⅢ）。量は開始と同時に K 2〜4 mEq/kg/日、P 9〜18 mg/kg/日、Mg 0.4 mEq/kg/日（静注）か 9.2 mg/kg/日（経口）（本文、NICE を引用。NICE の経口 0.4 mmol/kg/日は約 9.7 mg/kg/日）<br><b>AN 初期診療の手引き</b>：細心の注意のもとで、補正と栄養補給は同時並行で安全に行える</td><td><b>ASPEN</b>：低い電解質を補正するまで開始を遅らせる<br><b>NICE</b>：高リスクの人に開始時から K 2〜4、P 0.3〜0.6、Mg 0.2（静注）か 0.4（経口）mmol/kg/日を、開始前の値が高くなければ補う。開始前に直す必要はない（どちらも should consider）<br><b>MEED</b>：補正のために開始を遅らせる必要はなく、特に高リスクの成人では P 500 mg（16.1 mmol）1日2回を予防に使ってよい（may）</td></tr>
             <tr><td>測る頻度</td><td><b>AN の章</b>：開始時は毎日、安定後は週1〜2回<br><b>AN 初期診療の手引き</b>：少なくとも72時間は頻回、著しい異常なら1日1回以上、P が急に下がれば1日1〜2回<br><b>重症患者の GL</b>：P・Mg・K を測る（1C、頻度は書いていない）</td><td><b>ASPEN</b>：高リスクは最初の3日、12時間ごと<br><b>NICE</b>：リスクがあれば Mg・P を毎日、安定まで週3回、その後は週1回<br><b>ESPEN ICU</b>：最初の1週は1日1回以上（GPP）、低リン血症なら1日2〜3回（GPP）</td></tr>
             <tr><td>崩れたとき</td><td><b>静脈経腸栄養 GL・重症患者の GL</b>：手順はない<br><b>AN 初期診療の手引き</b>：低リン血症では摂取エネルギーの減量を検討し、P は経口で 20〜40 mg/kg/日（最大 3,000 mg/日。例はホスリボンで、効能はくる病・骨軟化症をきたす低 P 血症）、Mg は緊急時に硫酸Mg補正液 50 mL を生食 250 mL に混ぜて3時間</td><td><b>ASPEN</b>：重いか補正しにくければブドウ糖・カロリーを 50% に減らし、1〜2日ごとに目標の 1/3 ずつ戻す<br><b>ESPEN ICU</b>（ICU の患者）：低リン血症（0.65 mmol/L 未満か 0.16 mmol/L 超の低下）でエネルギーを48時間制限し、徐々に増やす（B。根拠の Doig 2015 は主要評価項目で差がなく、60日生存（副次）が制限群で多かった）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（68歳・飲酒・2週間ほとんど食べていない・BMI 17.2・血糖 58 mg/dL・K 3.3 mEq/L）：最初の1時間と、3日目に P 1.1 mg/dL・呼吸数 28回/分・せん妄が出たときの組み立て</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>68歳の男性。毎日焼酎を飲み、この2週間ほとんど食べていない。自宅で倒れているところを救急搬送された。BMI は 17.2 で、血糖 58 mg/dL、K 3.3 mEq/L、P 2.6 mg/dL、Mg 1.7 mg/dL だった。一般病棟に入院して経腸栄養を始める予定である。最初の1時間と、入院3日目に P 1.1 mg/dL・呼吸数 28回/分・せん妄が出たときを、どう組み立てるか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -732,11 +776,10 @@
             <tr><td>始め方</td><td>経腸栄養なので、静脈経腸栄養 GL では経腸を含む項の「少量から慎重に増やす」（AⅢ）に当たり、静脈栄養の項の 10 kcal/kg から5〜7日（AⅡ）が数字の目安になる<br>開始時は P・K・Mg・血糖を厳重に測る（AⅢ）</td><td><b>ASPEN</b>：ブドウ糖 100〜150 g（点滴のブドウ糖も含める）か 10〜20 kcal/kg で始め、最初の3日は12時間ごとに電解質を測る<br><b>NICE</b>：最大 10 kcal/kg/日で始めて4〜7日で全量にし、チアミン 200〜300 mg/日とビタミンB群を開始直前から10日入れることを考える（should consider）</td></tr>
             <tr><td>3日目に P 1.1 mg/dL・呼吸数 28回/分・せん妄</td><td>P 1.1 mg/dL は、AN 初期診療の手引きが危険とする 1.0 mg/dL 未満に近い<br>リン酸Na補正液かリン酸2カリウムを希釈して補い、Ca を含む製剤と混ぜると沈殿することに気をつける。リン酸2カリウムなら K を上限に数える<br>補正の量と、カロリーを減らすかは静脈経腸栄養 GL に記載がなく、摂食障害の手引きはエネルギーの減量の検討を挙げている</td><td><b>ASPEN</b>：P 1.1 mg/dL を重い低値とみれば「重いか補正しにくければ」に当たり、ブドウ糖・カロリーを 50% に減らして1〜2日ごとに目標の 1/3 ずつ戻す<br><b>ESPEN ICU</b>：ICU に移すなら低リン血症（0.65 mmol/L＝約 2.0 mg/dL 未満）に当たり、エネルギーを48時間制限してから徐々に戻す（Grade B）</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・手引き・電子添文・論文など26件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本静脈経腸栄養学会（現 日本栄養治療学会）編. 静脈経腸栄養ガイドライン 第3版. 照林社; 2013（Minds 掲載 c00230）.</li>
         <li>日本集中治療医学会. 日本版重症患者の栄養療法ガイドライン. 日集中医誌 2016;23:185-281.</li>
@@ -765,7 +808,7 @@
         <li>O'Connor LR, Wheeler WS, Bethune JE. Effect of hypophosphatemia on myocardial performance in man. N Engl J Med 1977;297(17):901-903. doi:10.1056/NEJM197710272971702（抄録）.</li>
         <li>Ponzo V, Pellegrini M, Cioffi I, et al. The refeeding syndrome: a neglected but potentially serious condition for inpatients. A narrative review. Intern Emerg Med 2021;16(1):49-60. doi:10.1007/s11739-020-02525-7.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -788,6 +831,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

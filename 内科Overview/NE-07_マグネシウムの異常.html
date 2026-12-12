@@ -502,6 +502,55 @@
       .mgl__r { grid-template-columns: 6em 1fr; gap: 8px; }
     }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="マグネシウムの異常">
 <div id="lg-header"></div>
@@ -524,10 +573,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">余った Mg を体の外へ出すのは腎臓だけなので、補う量も、高 Mg を防ぐ薬の選び方も、腎機能を見て決める。</h2>
-        <p class="kp1__lede">マグネシウムの異常の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">測る</span><span class="fdx">低 K・低 Ca が治らないとき、QT 延長や不整脈、けいれん・テタニーがあるとき、原因薬を長く使っているときに Mg を測る。</span></li><li><span class="tag fdx">補う</span><span class="fdx">TdP には Mg の値を待たずに硫酸 Mg を静注する（日本の不整脈 GL 2020、ERC 2025）。ほかの低 Mg は、不整脈・テタニー・意識障害で急ぐときだけ静注にし、急がなければ経口にする。腎機能が落ちていれば減らして測り直す。</span></li><li><span class="tag fdx">製剤</span><span class="fdx">不整脈 GL の「硫酸マグネシウム 2 g（1A）」はマグネゾール1管（20 mL・2 g）に一致する。硫酸Mg補正液は同じ 20 mL でも硫酸 Mg 水和物 2.46 g（Mg 20 mEq）で、製品ごとに1管の量が違う。</span></li><li><span class="tag fdx">PPI・P-CAB</span><span class="fdx">2026年7月の改訂で、PPI とボノプラザンの電子添文の重大な副作用に低 Mg 血症が入り、長期投与では定期的に測ることになった。</span></li><li><span class="tag fdx">酸化 Mg</span><span class="fdx">日本の電子添文は、便秘症では腎機能が正常でも、通常量以下でも重篤な例があるとし、高齢者と長期投与では定期的に血清 Mg を測るよう求めている。</span></li><li><span class="tag fdx">高 Mg</span><span class="fdx">腱反射が消えたら呼吸が止まる手前と考えて、Mg を止めて Ca を静注する。日本の Ca 注は重い腎障害が禁忌なので、腎不全ではこの禁忌にぶつかる（落とし穴）。腎機能が悪ければ透析も考える。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">測る場面と原因の分け方・TdP は静注で急がなければ経口・高 Mg は Mg の薬をやめ重ければ Ca の3つと、落とし穴3つ（補正液の1管の量・腎機能が正常でも起きる酸化 Mg の高 Mg・腎不全での Ca 注の禁忌）</span></summary><div class="fd__body"><p class="kp1__lede">マグネシウムの異常の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>測る場面を決め、原因を分ける</b><span>低 K・低 Ca が治らないとき、QT 延長や不整脈、けいれん・テタニーがあるとき、原因薬を長く使っているときに Mg を測る。日本に共用の基準範囲はなく、施設の基準の下限は 1.8 mg/dL 前後だ。英国 SPS は 0.5 mmol/L（約 1.2 mg/dL）未満を重度とし、テタニー・けいれん・不整脈を挙げる。腸から失うのか腎臓から失うのかは、腎機能が保たれていれば、尿へ出た Mg の割合（FEMg）で見分ける。原因と境目は早見表にある。</span></li>
         <li><span class="kp1__no">2</span><b>TdP は静注し、急がなければ経口で補う</b><span>TdP には Mg の値を待たずに硫酸 Mg を静注する（日本の不整脈 GL 2020、ERC 2025）。ほかの低 Mg は、不整脈・テタニー・意識障害で急ぐときだけ静注にし、急がなければ経口にする。日本でこの分け方を書いたのは、日本透析医学会 CKD-MBD GL 2025 の保存期 CKD（G3b 以上）の低 Ca 血症の章の解説（Practice Point 2.2.3）だけだ。腎機能が落ちていれば減らして測り直す。場面ごとの量と速さ、製剤は早見表にある。</span></li>
         <li><span class="kp1__no">3</span><b>高 Mg は Mg の薬をやめ、重ければ Ca を静注する</b><span>高 Mg のほとんどは、腎機能の落ちた人に Mg を含む下剤・制酸薬や子癇の硫酸 Mg が入って起こる。腱反射が消えたら呼吸が止まる手前と考えて、Mg を止めて Ca を静注する。日本の Ca 注は重い腎障害が禁忌なので、腎不全ではこの禁忌にぶつかる（落とし穴）。腎機能が悪ければ透析も考える。濃度ごとの症状ははしごの図、Ca の量は早見表にある。</span></li>
@@ -540,7 +591,7 @@
           <li><b>酸化 Mg は腎機能が正常でも高 Mg を起こす</b>：日本の電子添文は、便秘症では腎機能が正常でも、通常量以下でも重篤な例があるとし、高齢者と長期投与では定期的に血清 Mg を測るよう求めている。2012〜2015年の報告29例（死亡4）のうち、1日 2 g 以下の例が15あった。日本の便秘の GL（便通異常症 GL 2023）も、浸透圧性下剤を勧める推奨（強、A）の但し書きで、Mg を含む下剤では定期的に血清 Mg を測るよう求めている。吐き気・徐脈・脱力・傾眠が出たら中止して測る。</li>
           <li><b>高 Mg の解毒の Ca は、腎不全で添文の禁忌にぶつかる</b>：硫酸マグネシウム「東海」の電子添文は解毒に Ca 剤を静注すると書き、マグネゾール・マグセント・酸化 Mg はグルコン酸 Ca が有効との報告を挙げる（どれも量はない）。Mg 中毒症の効能をもつのは塩化 Ca 注 2% で、カルチコールにはない。どちらも重い腎障害は禁忌で、高 Mg は腎不全で起きやすい。この扱いを書いた日本の資料はなく、ERC 2025 は重い高 Mg に Ca の静注を挙げている。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -565,6 +616,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -581,30 +634,6 @@
         <figure class="mgl" id="mgLadder"><figcaption><b>血清 Mg の濃度と起きること（模式図）</b><span>左の札の単位は mg/dL。上ほど濃度が高く、濃度の目盛りは等間隔ではない。中毒の濃度は資料ごとに違い、腱反射が消える濃度は 8.4〜12.2 mg/dL に分かれる。日本の検査は mg/dL なので先に書き、mmol/L・mEq/L の資料は換算を（ ）に入れた。</span></figcaption><p class="mgl__leg"><span><i class="mgl__sw mgl__sw--danger"></i>命に関わる</span><span><i class="mgl__sw mgl__sw--warn"></i>注意する</span><span><i class="mgl__sw mgl__sw--line"></i>資料の境目</span><span><i class="mgl__sw mgl__sw--ok"></i>基準の例</span></p><ol class="mgl__list"><li class="mgl__g">高い</li><li class="mgl__r mgl__r--danger"><span class="mgl__v">約 30</span><p class="mgl__t">心停止<small>硫酸マグネシウム「東海」の電子添文（25 mEq/L 以上）・産科編2023</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">約 18 以上</span><p class="mgl__t">昏睡、呼吸筋麻痺、血圧低下、心停止<small>酸化 Mg の適正使用のお願い（18.2〜）・東海の電子添文（15 mEq/L 以上で昏睡・呼吸麻痺）</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">14.4 以上</span><p class="mgl__t">呼吸麻痺・呼吸停止、房室ブロックなどの不整脈<small>マグネゾールの電子添文</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">12〜14.4</span><p class="mgl__t">呼吸が抑えられる<small>マグネゾールの電子添文（産科編2023 は 12 で呼吸抑制）</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">8.4〜12</span><p class="mgl__t">膝蓋腱反射が消える<small>マグネゾールの電子添文。酸化 Mg の適正使用のお願いは 9.7〜、東海と米国の添付文書は 12.2 前後（10 mEq/L）</small></p></li><li class="mgl__r mgl__r--warn"><span class="mgl__v">4.9〜</span><p class="mgl__t">悪心・嘔吐、起立性低血圧、徐脈、筋力低下、傾眠、腱反射の減弱<small>酸化 Mg の適正使用のお願い（4 mEq/L）</small></p></li><li class="mgl__r mgl__r--warn"><span class="mgl__v">4.8〜8.4</span><p class="mgl__t">子癇の予防で治療域と報告されてきた範囲。至適濃度は分かっておらず、目標を 4〜6 や 4〜5.5 に下げる案もある<small>産科編2023（旧版）・妊娠高血圧症候群の診療指針2021</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 4.3</span><p class="mgl__t">ERC が治療を考える値（1.75 mmol/L 超）<small>ERC 2025</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 2.7</span><p class="mgl__t">ERC の高 Mg の境目（1.1 mmol/L 超）<small>ERC 2025</small></p></li><li class="mgl__g">基準</li><li class="mgl__r mgl__r--ok"><span class="mgl__v">1.8〜2.3</span><p class="mgl__t">基準範囲の例。日本に共用の基準範囲はなく、施設と試薬で違う<small>大学病院の基準値一覧・JCCLS 共用基準範囲（Mg は入っていない）</small></p></li><li class="mgl__g">低い</li><li class="mgl__r mgl__r--line"><span class="mgl__v">1.8 未満</span><p class="mgl__t">低 Mg（基準値未満、通常 1.8 未満）<small>日本透析医学会 CKD-MBD GL 2025</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 1.7 未満</span><p class="mgl__t">英国 SPS の低 Mg（0.7 mmol/L 未満）<small>NHS SPS 2024</small></p></li><li class="mgl__r mgl__r--line"><span class="mgl__v">約 1.5 未満</span><p class="mgl__t">ERC の低 Mg（0.6 mmol/L 未満）<small>ERC 2025</small></p></li><li class="mgl__r mgl__r--danger"><span class="mgl__v">約 1.2 未満</span><p class="mgl__t">英国 SPS の重度（0.5 mmol/L 未満）。眼振・テタニー・けいれん・不整脈<small>NHS SPS 2024</small></p></li></ol></figure>
       </div>
       <div class="box">
-        <h3>低 Mg の原因と見分け方</h3>
-        <p class="lede">原因と見分け方を書いた日本の GL・手引きはない。FEMg（尿へ出た Mg の割合）は、尿と血清の Mg・クレアチニンから計算し、腎機能が正常なときに使う。</p>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>見るもの</th><th>腸から失う・足りない</th><th>腎臓から失う</th></tr></thead>
-          <tbody>
-            <tr><td>主な原因</td><td>食べられない・アルコール、下痢・吸収不良、PPI（大腸での吸収が落ちると考えられている）・P-CAB</td><td>ループ・サイアザイド利尿薬、シスプラチン、カルシニューリン阻害薬、抗 EGFR 抗体、アミノグリコシド、Gitelman 症候群</td></tr>
-            <tr><td>FEMg</td><td><b>Elisaf 1997</b>：腸からの喪失では平均 1.4%（0.5〜2.7%）</td><td><b>Elisaf 1997・KDIGO 2017</b>：4% を超えれば腎からの不適切な喪失</td></tr>
-            <tr><td>24時間尿の Mg</td><td>10 mg/日未満（<b>Papagiannidou 2026</b>、総説）</td><td>10〜30 mg/日を超える（同）</td></tr>
-            <tr><td>日本の分け方</td><td><b>CKD-MBD GL 2025</b>：経口摂取不足（神経性やせ症、refeeding）・腸管吸収障害（PPI、慢性膵炎、慢性下痢）・尿中排泄亢進（ループ利尿薬、抗 EGFR 抗体）に分け、薬剤性ならまず中止・変更を検討する。見分ける検査は書いていない</td><td>（左と同じ）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>原因薬と監視</h3>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>薬</th><th>日本の電子添文</th><th>米国・欧州</th></tr></thead>
-          <tbody>
-            <tr><td>PPI・P-CAB（ボノプラザン）</td><td>2026年7月の改訂で、低 Mg 血症を重大な副作用に加え、長期投与では定期的に血中 Mg を測るよう求めた。QT 延長・けいれんや、低 Ca・低 K を伴うことがある</td><td><b>FDA 2011</b>：多くは1年を超える使用で起こり、約4分の1は Mg を補うだけでは治らず PPI の中止が要った。長期の予定なら、始める前と定期的に測ることを考える<br><b>MHRA 2012</b>：3か月後の例もあるが、多くは1年後</td></tr>
-            <tr><td>抗 EGFR 抗体</td><td><b>パニツムマブ</b>：重大な副作用で 22%<br><b>セツキシマブ</b>：重大な副作用で 8.2%<br>どちらも開始前・投与中・終了後に Mg・K・Ca を測る</td><td><b>セツキシマブ</b>：投与中は毎週、終了後も少なくとも8週<br><b>パニツムマブ</b>：開始前・投与中に定期的に、終了後8週まで</td></tr>
-            <tr><td>シスプラチン</td><td>その他の副作用（電解質の異常、1〜10% 未満）。Mg を名指しした監視の指示はない</td><td>予防しなければ最大 90%（Liamis 2021、総説）</td></tr>
-            <tr><td>カルシニューリン阻害薬</td><td><b>タクロリムス</b>：低 Mg 血症 5% 以上（その他の副作用）<br><b>シクロスポリン</b>：移植直後は血清 Mg に注意し、下がれば補う（重要な基本的注意）</td><td>腎からの喪失（Liamis 2021、総説）</td></tr>
-            <tr><td>ループ・サイアザイド利尿薬</td><td>Mg の記載はない（電解質を定期的に検査、だけ）</td><td>一般の人ではサイアザイドで低 Mg が2〜3倍、ループ利尿薬では増えなかった（総説の Liamis 2021 が引く観察研究）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
         <h3>低 Mg の補い方（場面ごと）</h3>
         <p class="lede">日本の数字は GL と電子添文から、米国・欧州は ERC・英国 SPS・FDA と英国の添付文書から取った。ERC と SPS に推奨の強さの記号はない。</p>
         <div class="tbl-wrap"><table class="tbl">
@@ -618,8 +647,28 @@
             <tr><td>最大の速さ</td><td>電子添文に数字はない（東海は「極めて徐々に」）</td><td><b>FDA</b>：ふつうは 150 mg/分（9 g/時）まで。けいれんのある重い子癇は除く<br><b>SPS 2024</b>：9 g/時（ふだんは 1〜2 g/時）<br><b>英国の添付文書 2025</b>：低 Mg の点滴で 2 g/時まで</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>日本の Mg 製剤</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">低 Mg の原因と見分け方</span><span class="fd__sum fdx">見分け方を書いた日本の GL・手引きはない。腎機能が正常なら FEMg 4% 超で腎からの不適切な喪失（Elisaf 1997・KDIGO 2017）、腸からの喪失は平均 1.4%。24時間尿の Mg は腸から失う・足りないとき 10 mg/日未満、腎から失うとき 10〜30 mg/日超（総説）。日本の分け方も表に</span></summary><div class="fd__body">
+        <p class="lede">原因と見分け方を書いた日本の GL・手引きはない。FEMg（尿へ出た Mg の割合）は、尿と血清の Mg・クレアチニンから計算し、腎機能が正常なときに使う。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>見るもの</th><th>腸から失う・足りない</th><th>腎臓から失う</th></tr></thead>
+          <tbody>
+            <tr><td>主な原因</td><td>食べられない・アルコール、下痢・吸収不良、PPI（大腸での吸収が落ちると考えられている）・P-CAB</td><td>ループ・サイアザイド利尿薬、シスプラチン、カルシニューリン阻害薬、抗 EGFR 抗体、アミノグリコシド、Gitelman 症候群</td></tr>
+            <tr><td>FEMg</td><td><b>Elisaf 1997</b>：腸からの喪失では平均 1.4%（0.5〜2.7%）</td><td><b>Elisaf 1997・KDIGO 2017</b>：4% を超えれば腎からの不適切な喪失</td></tr>
+            <tr><td>24時間尿の Mg</td><td>10 mg/日未満（<b>Papagiannidou 2026</b>、総説）</td><td>10〜30 mg/日を超える（同）</td></tr>
+            <tr><td>日本の分け方</td><td><b>CKD-MBD GL 2025</b>：経口摂取不足（神経性やせ症、refeeding）・腸管吸収障害（PPI、慢性膵炎、慢性下痢）・尿中排泄亢進（ループ利尿薬、抗 EGFR 抗体）に分け、薬剤性ならまず中止・変更を検討する。見分ける検査は書いていない</td><td>（左と同じ）</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">原因薬と監視</span><span class="fd__sum fdx">PPI・P-CAB は2026年7月の電子添文の改訂で低 Mg 血症が重大な副作用になり、長期投与では定期的に測る。FDA 2011 では多くが1年を超える使用で起こり、約4分の1は補うだけでは治らず PPI の中止が要った。抗 EGFR 抗体は日本の電子添文で開始前・投与中・終了後に Mg・K・Ca を測る。ほかの薬も表に</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本の電子添文</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>PPI・P-CAB（ボノプラザン）</td><td>2026年7月の改訂で、低 Mg 血症を重大な副作用に加え、長期投与では定期的に血中 Mg を測るよう求めた。QT 延長・けいれんや、低 Ca・低 K を伴うことがある</td><td><b>FDA 2011</b>：多くは1年を超える使用で起こり、約4分の1は Mg を補うだけでは治らず PPI の中止が要った。長期の予定なら、始める前と定期的に測ることを考える<br><b>MHRA 2012</b>：3か月後の例もあるが、多くは1年後</td></tr>
+            <tr><td>抗 EGFR 抗体</td><td><b>パニツムマブ</b>：重大な副作用で 22%<br><b>セツキシマブ</b>：重大な副作用で 8.2%<br>どちらも開始前・投与中・終了後に Mg・K・Ca を測る</td><td><b>セツキシマブ</b>：投与中は毎週、終了後も少なくとも8週<br><b>パニツムマブ</b>：開始前・投与中に定期的に、終了後8週まで</td></tr>
+            <tr><td>シスプラチン</td><td>その他の副作用（電解質の異常、1〜10% 未満）。Mg を名指しした監視の指示はない</td><td>予防しなければ最大 90%（Liamis 2021、総説）</td></tr>
+            <tr><td>カルシニューリン阻害薬</td><td><b>タクロリムス</b>：低 Mg 血症 5% 以上（その他の副作用）<br><b>シクロスポリン</b>：移植直後は血清 Mg に注意し、下がれば補う（重要な基本的注意）</td><td>腎からの喪失（Liamis 2021、総説）</td></tr>
+            <tr><td>ループ・サイアザイド利尿薬</td><td>Mg の記載はない（電解質を定期的に検査、だけ）</td><td>一般の人ではサイアザイドで低 Mg が2〜3倍、ループ利尿薬では増えなかった（総説の Liamis 2021 が引く観察研究）</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">日本の Mg 製剤</span><span class="fd__sum fdx">1管の量は製品ごとに違い、硫酸Mg補正液 20 mL は硫酸 Mg 水和物 2.46 g（Mg 20 mEq）、マグネゾール 20 mL は 2 g（16.2 mEq）。補正液は電解質補液に加えて必ず薄め（不足を補うのは用法どおり）、速さと1日量の記載はない。低 Mg 血症の効能は東海（原末）の注射にあり、酸化 Mg にはない。ほかの製剤も表に</span></summary><div class="fd__body">
         <p class="lede">1管の Mg の量は製品ごとに違う。換算は硫酸 Mg 水和物 1 g＝Mg 8.11 mEq（4.06 mmol）。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>製剤</th><th>1管・1錠の量</th><th>効能</th><th>用量・速さ・注意</th></tr></thead>
@@ -631,10 +680,8 @@
             <tr><td><b>アスパラ注射液</b> 10 mL</td><td>Mg 3.47 mEq＋K 2.92 mEq</td><td>Mg 欠乏を合併している疑いがあるときの K の補給</td><td>K 40 mEq/L 以下、毎分 8 mL 以下で点滴。高 Mg 血症・重い腎機能障害は禁忌</td></tr>
             <tr><td><b>アスパラ配合錠</b></td><td>Mg 0.52 mEq＋K 0.44 mEq</td><td>Mg 欠乏を合併している疑いがあるときの K の補給</td><td>1日 3〜10錠で Mg は 1.6〜5.2 mEq。低 Mg を補うには少ない。高 Mg 血症・重い腎機能障害は禁忌</td></tr>
             <tr><td><b>酸化マグネシウム</b>（マグミット錠 330 mg など）</td><td>330 mg 錠で Mg 約 16 mEq</td><td>制酸、便秘症、シュウ酸 Ca 結石の予防（低 Mg 血症の効能はない）</td><td>便秘症は1日 2 g。高齢者・長期投与では定期的に血清 Mg を測る</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>高 Mg の治療</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">高 Mg の治療</span><span class="fd__sum fdx">日本の GL に治療を考える値はなく（電子添文は症状と腱反射で見る）、ERC 2025 は 1.75 mmol/L（約 4.3 mg/dL）超。日本は塩化 Ca 注 2% に Mg 中毒症の効能がある（20 mL を5〜10分）が、カルチコールとともに重い腎障害は禁忌。ERC の Ca の量、尿から出す方法、透析も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>治療</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -643,10 +690,8 @@
             <tr><td>尿から出す</td><td>日本の GL なし</td><td><b>ERC 2025</b>：生理食塩水 150 mL/時とフロセミド 1 mg/kg</td></tr>
             <tr><td>透析</td><td><b>酸化 Mg の電子添文</b>：Mg の除去に血液透析が有効。始める基準を書いた日本の資料はない</td><td><b>ERC 2025</b>：腎機能が悪いか症状が重いとき。低 Ca を起こしうる</td></tr>
             <tr><td>子癇の Mg 中毒</td><td><b>産科編2023</b>（旧版。産科編2026 の本文は未確認）：減量・一時中断と、グルコン酸 Ca 1 g を考慮<br><b>妊娠高血圧症候群の診療指針2021</b>：例えばカルチコール 10 mL を生理食塩水 100 mL に混ぜて30分で</td><td><b>AHA 2025</b>：硫酸 Mg を静注中の妊婦が心停止したら Ca を入れるのは妥当（2a, C-EO）<br><b>ERC 2025</b>：10% 塩化 Ca 10 mL</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>子癇の硫酸 Mg</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">子癇の硫酸 Mg</span><span class="fd__sum fdx">日本の電子添文は初回 4 g を20分以上、毎時 1 g から最大毎時 2 g、48時間が原則で、産科編2023（旧版）は分娩後24時間続ける。NICE は 4 g を5〜15分、毎時 1 g を24時間。産科編2023・診療指針2021 は治療域を 4.8〜8.4 mg/dL と報告されてきたとし、至適濃度は分からないとする。監視も表に</span></summary><div class="fd__body">
         <p class="lede">日本の産科の記載は産科編2023 による。2026年4月に産科編2026 が出たが、本文は確かめていない。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
@@ -656,12 +701,11 @@
             <tr><td>目標の濃度</td><td><b>産科編2023・診療指針2021</b>：治療域 4.8〜8.4 mg/dL と報告されてきたが、至適濃度は分かっていない。4〜6 や 4〜5.5 mg/dL を目標にしてもよいかもしれない</td><td><b>FDA</b>：けいれんを抑えるのに 3〜6 mg/dL（2.5〜5 mEq/L）</td></tr>
             <tr><td>発作への対応</td><td><b>産科編2023</b>：Mg はけいれんを止めるためでなく、再発を防ぐために入れる。ボーラスのあと持続で続け（B）、再発したら Mg のボーラスかベンゾジアゼピンを静注する（B）<br><b>診療指針2021</b>：続くけいれんはジアゼパムで止め、Mg は再発予防に持続で入れる（ワンショットでの高 Mg を懸念）</td><td><b>NICE</b>：硫酸 Mg を使い、ジアゼパムやフェニトインで代えない</td></tr>
             <tr><td>腎機能と監視</td><td>膝蓋腱反射・呼吸数・尿量・血中 Mg を見る（電子添文）。尿が減ると Mg が上がりやすい（診療指針2021）</td><td><b>FDA</b>：重い腎障害か尿 0.5 mL/kg/時未満なら 4 g のあと毎時 1 g、48時間で 20 g まで。尿が4時間で 100 mL 未満なら中止を勧める</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">血清の Mg は体の Mg のごく一部で、余りを出すのは腎臓だけ。定義の違い・低 K と低 Ca が治らない理由・PPI と P-CAB の2026年の改訂・静注した Mg の多くは尿へ出る・TdP の推奨の強さ・酸化 Mg の高 Mg・子癇の治療域と中毒域の7つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>血清の Mg は体の Mg のごく一部なので、血清の値が正常でも足りないことがある。余った Mg を体の外へ出すのは腎臓だけで、腎機能が保たれていればすぐ尿へ出る。そのため低 Mg は「失う理由」を探し、高 Mg は「腎機能と Mg の入り口」を探す。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>TdP はすぐ静注し、急がない低 Mg は経口で補って原因を止める</b><span>入口で TdP を先に分け（Mg の値を待たない）、そのあと Mg を測って補い方を分ける。左は日本の不整脈 GL・CKD-MBD GL・電子添文、右は ERC 2025 と英国の NHS SPS を流れにしたもの。箱には要点だけを書いた。量・速さ・腎機能での調整は早見表、高 Mg ははしごの図と「高 Mg の治療」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__qrow"><div class="fc__q"><span>TdP（QT 延長に伴う多形性 VT）？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">Mg の値を待たずに硫酸 Mg 2 g を静注</span><span class="fc__sub">続く・脈がなければ電気ショックが先</span></div></div></div><div class="fc__arrow"><span>落ち着いたら、または TdP でなければ</span></div><div class="fc__box"><span class="fc__t">Mg を測る</span><span class="fc__sub">低 K・低 Ca が治らない、QT 延長、原因薬がある</span></div><div class="fc__arrow"><span>低い</span></div><div class="fc__box"><span class="fc__t">心電図をとり、K・Ca・腎機能も見る</span><span class="fc__sub">原因薬（PPI・P-CAB・利尿薬など）を確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">失った Mg を補い、原因を止める</span><span class="fc__sub">腎機能が保たれていれば FEMg で腸か腎臓かを見分ける</span></div><div class="fc__fork"><span>どう補うか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（不整脈 GL・CKD-MBD GL・電子添文）</p><div class="fc__qrow"><div class="fc__q"><span>不整脈・テタニー・意識障害で急ぐ？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">静注で補う</span><span class="fc__sub">東海の電子添文は 1日 2〜4 g を極めて徐々に</span></div></div></div><div class="fc__arrow"><span>いいえ、または静注のあと</span></div><div class="fc__box fc__box--x"><span class="fc__t">経口で補い、原因薬を見直す</span><span class="fc__sub">腎機能が落ちていれば Mg を測って量を決める</span></div><p class="fc__foot">低 Mg 血症そのものの日本の GL はない。急ぐかどうかで静注と経口を分ける日本の記載は、日本透析医学会 CKD-MBD GL 2025 の保存期 CKD（G3b 以上）の低 Ca 血症の章（Practice Point 2.2.3 の解説、推奨の強さなし）だけで、量は書いていない。低 Mg 血症を効能にもつ注射は硫酸マグネシウム「東海」だけで、経口薬にはない。TdP の量と速さは不整脈 GL 2020 と厚労省のマニュアルで違う（早見表）。TdP にマグネゾールや硫酸 Mg 注を使うのは効能外で、審査上認められている。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ERC 2025）・英国（NHS SPS 2024）</p><div class="fc__qrow"><div class="fc__q"><span>けいれん・重い症状、または 0.5 mmol/L 未満？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">静注で補う</span><span class="fc__sub">ERC は 2 g を15分、SPS は 5 g から</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>K を静注で補っている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">Mg も要れば 2 g を4時間で</span><span class="fc__sub">ERC。Mg を補うと K も早く戻る</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">経口で補う</span><span class="fc__sub">SPS は 1日 10〜24 mmol を分けて</span></div></div></div></div></div><p class="fc__foot">ERC が K の静注の場面で Mg を入れるのは「要れば」で、急がない低 Mg 全体の話ではない。ERC に推奨の強さの記号はなく、SPS は学会の GL でない実務の指針。腎機能が落ちているときの減らし方と最大の速さは早見表にある。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -674,11 +718,11 @@
           <li><b>日本では酸化 Mg による高 Mg に繰り返し注意が出ている</b>：酸化 Mg は日本で便秘に広く使われ、2013年の推定使用患者数は約1,000万人だった。2015年の厚労省の安全性情報では、因果関係を否定できない19例（死亡1）があった。電子添文は2008年と2015年に改訂され、2020年にも製造販売会社が適正使用をお願いしている。米国の酸化 Mg 錠は医薬品でなく栄養補助食品の扱いで、規制当局の警告は調べた範囲で見つからなかった。</li>
           <li><b>子癇の硫酸 Mg は治療域と中毒域が近い</b>：日本の指針は 4.8〜8.4 mg/dL が治療域と報告されてきたとしつつ、至適濃度は分からないとする。マグネゾールの電子添文では 8.4 mg/dL から腱反射が消える。妊娠高血圧腎症では尿が減ると同じ量でも Mg が急に上がるので、腱反射と尿量を見ながら続ける。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">低 Mg・高 Mg そのものの GL は日本にも米国・欧州にもない。低 Mg の定義（日本は共用の基準範囲がなく CKD-MBD GL は通常 1.8 mg/dL 未満、ERC は 0.6 mmol/L 未満）・補う量と製剤・TdP・腎機能・高 Mg・子癇の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -689,11 +733,11 @@
             <tr><td>腎機能が落ちているとき</td><td>血清 Mg を測って調整（不整脈 GL の TdP の項）。電子添文は高齢者で速さを緩めて減らすとし、減らす量の記載はない</td><td>SPS：CKD 1〜3 は静注を慎重に使い、初回量を 25〜50% 減らすことを考える。英国の添付文書：腎機能が落ちていれば初回量の 25〜50%、重い腎障害・腎不全・無尿は禁忌。FDA（子癇の量の項）：重い腎障害は48時間で 20 g まで</td></tr>
             <tr><td>高 Mg の治療</td><td>塩化 Ca 注 2% に Mg 中毒症の効能（腎不全は禁忌）。東海は解毒に Ca を静注すると書く。透析は酸化 Mg の電子添文に「有効」</td><td>ERC：1.75 mmol/L 超で治療を考え、Ca 静注、生理食塩水とフロセミド、透析</td></tr>
             <tr><td>子癇の硫酸 Mg</td><td>4 g を20分以上、毎時 1〜2 g、48時間が原則。Mg を再発予防に使う点は同じで、ボーラスと再発時の扱いが産科編と診療指針で違う</td><td>NICE：4 g を5〜15分、毎時 1 g を24時間。FDA：妊娠中は5〜7日を超えない</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（79歳・ボノプラザン3年とサイアザイド・QTc 590 ms・短い多形性 VT の繰り返し・Mg 0.8・eGFR 52）：最初の1時間と、落ち着いたあとの組み立て</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>79歳の女性。逆流性食道炎でボノプラザンを3年、高血圧にサイアザイドを飲んでいる。自宅で意識を失い、救急外来へ運ばれた。心電図は QTc 590 ms で、モニターで短い多形性の心室頻拍が繰り返し出ている。K 2.9 mEq/L、Ca 7.4 mg/dL、Mg 0.8 mg/dL、eGFR 52。最初の1時間と、落ち着いたあとをどう組み立てるか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -708,11 +752,10 @@
             <tr><td>そのあと</td><td><b>不整脈 GL 2020</b>：効けば 3〜20 mg/分で続け、腎機能障害・高齢者では血清 Mg を測って調整。K は 4.5〜5.0 mEq/L を目標に補う（二次性 QT 延長の TdP）</td><td><b>SPS 2024</b>：CKD 1〜3 は静注を慎重に使い、初回量を 25〜50% 減らすことを考える。静注のたびに Mg を測る</td></tr>
             <tr><td>落ち着いたあと</td><td><b>電子添文</b>：ボノプラザンは長期投与で定期的に血中 Mg を測る。サイアザイドは電解質を定期的に検査</td><td><b>FDA 2011</b>：PPI による低 Mg の約4分の1は、Mg を補うだけでは治らず PPI の中止が要った</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・安全性情報・総説など28件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本循環器学会／日本不整脈心電学会. 2020年改訂版 不整脈薬物治療ガイドライン（JCS/JHRS 2020）. p.94、p.96（表61）、p.97（図29）.</li>
         <li>厚生労働省. 重篤副作用疾患別対応マニュアル 心室頻拍（日本循環器学会作成、令和3年4月改定）.</li>
@@ -743,7 +786,7 @@
         <li>Blanchard A, et al. Gitelman syndrome: consensus and guidance from a KDIGO Controversies Conference. Kidney Int 2017;91(1):24-33.</li>
         <li>Papagiannidou A, et al. Hypomagnesemia: a clinical and nutritional update. Curr Nutr Rep 2026. doi:10.1007/s13668-026-00745-5（PMC13009017）.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -766,6 +809,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

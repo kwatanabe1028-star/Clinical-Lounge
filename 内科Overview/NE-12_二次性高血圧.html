@@ -481,6 +481,55 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="二次性高血圧">
 <div id="lg-header"></div>
@@ -503,10 +552,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">二次性は手がかりに合う検査から調べ、原発性アルドステロン症だけは対象を広くとって ARR で拾う。</h2>
-        <p class="kp1__lede">二次性高血圧の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">手がかり</span><span class="fdx">若い発症、治療抵抗性、低 K、急な発症やよかった管理の悪化、血圧に比べて重い臓器障害、発作性の血圧上昇が手がかりになる。NSAIDs や甘草を含む漢方、ステロイド、経口避妊薬と、いびきや日中の眠気は、問診だけで確かめられる。</span></li><li><span class="tag fdx">救急外来</span><span class="fdx">救急外来では緊急症かどうかの判断と治療を先にし、原因の精査は落ち着いてから入院中か外来で行う。</span></li><li><span class="tag fdx">誰に ARR</span><span class="fdx">日本内分泌学会の GL2021 は、低 K・治療抵抗性・40歳未満の発症・副腎腫瘍などの群で調べることを推奨し（1B）、高血圧の全員で調べるのも望ましいとする。</span></li><li><span class="tag fdx">ARR の読み方</span><span class="fdx">採血は朝の座位で、降圧薬はまず今のままでよい。レニンを下げるβ遮断薬は偽陽性を、レニンを上げる MR 拮抗薬・利尿薬・ACE 阻害薬・ARB は偽陰性を招く。</span></li><li><span class="tag fdx">局在</span><span class="fdx">CT は小さな腺腫が写らず、年齢とともにホルモンを出さない腫瘍も増えるので、手術を考えるなら AVS を行う（GL2021 1A）。</span></li><li><span class="tag fdx">褐色細胞腫</span><span class="fdx">α遮断を十分にする前のβ遮断薬は禁忌（日本内分泌学会 GL2025、1A）で、血圧をかえって上げる。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">手がかりと薬・眠りを聞く・原発性アルドステロン症は広く ARR・ほかの原因は検査を1つの3つと、落とし穴3つ（β遮断薬を飲んだままの ARR・褐色細胞腫へのβ遮断薬・甘草による偽アルドステロン症）</span></summary><div class="fd__body"><p class="kp1__lede">二次性高血圧の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>手がかりを拾い、検査の前に薬と眠りを聞く</b><span>二次性は高血圧の少なくとも 10% にある（JSH2025）。若い発症、治療抵抗性、低 K、急な発症やよかった管理の悪化、血圧に比べて重い臓器障害、発作性の血圧上昇が手がかりになる。NSAIDs や甘草を含む漢方、ステロイド、経口避妊薬と、いびきや日中の眠気は、問診だけで確かめられる。救急外来では緊急症かどうかの判断と治療を先にし、原因の精査は落ち着いてから入院中か外来で行う。褐色細胞腫クリーゼや、MAO 阻害薬・交感神経刺激薬によるカテコラミン過剰を疑うときは、その場で原因を考えて薬を選ぶ（褐色細胞腫は落とし穴の2つ目）。</span></li>
         <li><span class="kp1__no">2</span><b>原発性アルドステロン症は、調べる群を広くとって ARR を測る</b><span>日本内分泌学会の GL2021 は、低 K・治療抵抗性・40歳未満の発症・副腎腫瘍などの群で調べることを推奨し（1B）、高血圧の全員で調べるのも望ましいとする。採血は朝の座位で、降圧薬はまず今のままでよい。結果は飲んでいる薬と K と合わせて読む。陽性なら確認検査を1つ行い、手術を望む人は専門施設の副腎静脈サンプリング（AVS）で左右を決める（境目と検査は早見表）。</span></li>
         <li><span class="kp1__no">3</span><b>ほかの原因は、手がかりに合う検査を1つ選んで専門医につなぐ</b><span>全部を一度に測らない。腎血管性なら腎動脈ドプラ、褐色細胞腫ならメタネフリンのように、原因ごとに最初の検査が決まっている（早見表の「原因ごとの手がかりと最初の検査」）。陽性なら、確定と局在と治療は専門医が決める。</span></li>
@@ -519,7 +570,7 @@
           <li><b>褐色細胞腫を疑う人に、β遮断薬を先に使わない</b>：α遮断を十分にする前のβ遮断薬は禁忌（日本内分泌学会 GL2025、1A）で、血圧をかえって上げる。メトクロプラミド、グルカゴン、2 mg を超えるデキサメタゾンもクリーゼを起こしうる。発作性の高血圧と動悸・頭痛・発汗のある人では、救急外来の制吐薬の選び方にも気をつける。</li>
           <li><b>甘草による低 K と高血圧を、原発性アルドステロン症と取り違えない</b>：甘草による偽アルドステロン症ではアルドステロンも低いので、アルドステロンが高い原発性アルドステロン症と見分けられる。副作用報告が最も多いのは芍薬甘草湯で（厚労省マニュアル）、低 K 血症とアルドステロン症の人には禁忌とされている（電子添文）。甘草を含む薬を中止し、すぐにやめられなければ MR 拮抗薬に置き換える（JSH2025）。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -543,6 +594,8 @@
     <div class="notice">
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
 
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
@@ -572,8 +625,8 @@
             <tr><td>大動脈縮窄</td><td>上肢と下肢の血圧差、下肢の脈が弱い、血管雑音、若い人</td><td>下肢の血圧と脈、心エコー</td><td>胸腹部 CT・MRA。差の数字は日本の GL にない</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>原発性アルドステロン症の ARR（スクリーニング）</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">原発性アルドステロン症の ARR（スクリーニング）</span><span class="fd__sum fdx">日本は ARR 200 以上かつ PAC 60 pg/mL 以上で陽性（GL2021、2C）、100〜200 かつ PAC 60 以上は境界域。米国内分泌学会 2025 は PRA 1 以下なども満たし、免疫測定で日本の単位の 200 超、AHA は解説文で 300 とする。今の薬で判定できる条件と休薬の期間も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -582,10 +635,8 @@
             <tr><td>陽性</td><td><b>GL2021</b>：ARR（PAC pg/mL ÷ PRA ng/mL/時）≥200 かつ PAC ≥60 pg/mL（2C）。PAC は 2021年4月からの CLEIA 法の値（1A）。PAC &lt;60 でも完全には否定できない（2C）<br>ARC なら PAC ÷ ARC ≥40（2D）</td><td><b>AHA 2025</b>（解説文）：ARR 30（ng/dL ÷ ng/mL/時）、日本の単位で 300（20 や 40 を支持するデータもある）。PAC ≥10 ng/dL（100 pg/mL）、PRA &lt;1<br><b>米国内分泌学会 2025</b>：PRA ≤1 で、PAC が免疫測定 ≥10 ng/dL（LC-MS/MS ≥7.5）、かつ ARR が免疫測定 &gt;20（日本の単位で 200）、LC-MS/MS &gt;15（150）<br><b>ESC 2024</b>：数値を示さない</td></tr>
             <tr><td>境界域</td><td>ARR 100〜200 かつ PAC ≥60 は暫定的に陽性とし、確認検査をするか個別に決める（2C）</td><td><b>米国内分泌学会 2025</b>：止めずに測って陰性でも、低 K や治療抵抗性で疑いが強ければ別の日に測り直す</td></tr>
           </tbody></table></div>
-        <p class="lede">pg/mL の値は ng/dL の10倍。GL2021 は CLEIA 法の値を LC-MS/MS の値にほぼ等しいとするが、単位を換算しただけで日米の境目が同じとは言えない。</p>
-      </div>
-      <div class="box">
-        <h3>確認検査と局在（日本：GL2021・JSH2025）</h3>
+        <p class="lede">pg/mL の値は ng/dL の10倍。GL2021 は CLEIA 法の値を LC-MS/MS の値にほぼ等しいとするが、単位を換算しただけで日米の境目が同じとは言えない。</p></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">確認検査と局在（日本：GL2021・JSH2025）</span><span class="fd__sum fdx">確認検査は1種類の陽性を確かめ（1C）、まずカプトプリル試験（2C）。K &lt;3.5・PAC &gt;100 pg/mL・レニン検出限界以下がすべてそろえば省ける（2B）。局在はまず CT（1B）、手術を考えるなら専門施設で AVS（1A）をし、ACTH 負荷後 LR &gt;4 で手術を決める（1B）。35歳未満の例外も表に</span></summary><div class="fd__body">
         <p class="lede">確認検査は1種類の陽性を確かめる（1C）。どれを選ぶかの十分な根拠はなく、GL2021 は利便性と安全性からまずカプトプリル試験を勧める（2C）。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>検査</th><th>やり方</th><th>陽性の目安</th><th>注意</th></tr></thead>
@@ -596,10 +647,8 @@
             <tr><td>経口食塩負荷試験</td><td>食塩を3日とり、24時間蓄尿</td><td>尿アルドステロン ≥6 μg/日（GL2021 は &gt;6）。尿 Na &gt;170 mEq/日で負荷が足りたと判断</td><td>生理食塩水負荷試験と同じ人には行わない。蓄尿の手間がある</td></tr>
             <tr><td>確認検査を省く</td><td>低 K（&lt;3.5 mEq/L）、PAC &gt;100 pg/mL、レニンが検出限界以下（PRA &lt;0.5 が目安）のすべてを満たす</td><td>省いて確定できる（2B）</td><td>JSH2025 は PAC &gt;171 かつ PRA ≤0.6 も挙げる</td></tr>
             <tr><td>局在</td><td>まず副腎 CT（1B）。手術を考えるなら専門施設で ACTH 負荷の AVS（AVS は 1A、ACTH 負荷は 1B）</td><td>ACTH 負荷後の LR &gt;4 で手術を決める（1B）</td><td>35歳未満で低 K・PAC 高値・片側の腫瘍がそろえば、AVS を省いて手術を考慮できる（2B）。K が正常で CT に腫瘍がなければ、ほかの所見も参考に、説明と同意のうえで局在を調べずに薬を選べる（2B）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>褐色細胞腫・パラガングリオーマ</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">褐色細胞腫・パラガングリオーマ</span><span class="fd__sum fdx">日本 GL2025 は随時尿メタネフリン分画か血中カテコラミン分画の上限3倍超、血漿遊離メタネフリン分画の上限超のどれか1つを外来で測り（1B）、最初に測らなかったものを1つ以上で確かめ（1B）、血液・尿の検査で示されてから CT・MRI（1B）。術前は選択的α1遮断薬が第一選択（1B）で、β遮断薬を先に使うのは禁忌（1A）。クリーゼの目標は資料で違う</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -609,10 +658,8 @@
             <tr><td>画像</td><td>血液・尿の検査で示されてから CT・MRI（1B）</td><td><b>AHA 2025</b>：腹部・骨盤 CT か MRI、Ga-DOTATATE PET/CT</td></tr>
             <tr><td>術前の薬</td><td>選択的α1遮断薬が第一選択（1B）。β遮断薬を先に使うのは禁忌（1A）<br><b>カルデナリン</b>（電子添文）：褐色細胞腫による高血圧症は 0.5 mg から、最大 16 mg/日（GL2025 は 1〜2 mg から）<br><b>デムサー</b>（電子添文）：遮断薬で足りないとき 500 mg/日から、最大 4,000 mg/日。eGFR 30 未満は禁忌</td><td><b>ESC 2024</b>：ドキサゾシンかテラゾシン、そのあとβ遮断薬</td></tr>
             <tr><td>クリーゼ</td><td><b>JSH2025</b>：治療開始1時間以内に収縮期 140 未満。フェントラミン 2〜5 mg を 1 mg/分で静注（レギチーンの効能は手術前・手術中の血圧調整と診断で、冠動脈疾患と低血圧は禁忌）<br><b>GL2025</b>：まず拡張期 110 以下、2〜6時間で 160/100 ほど</td><td><b>AHA 2025</b>：速やかに下げる緊急症だが、最初の1時間で 140 未満にする強い適応とはしない（解説文。同じ版の Figure 9 は 140 未満で、食い違う）<br><b>ESC 2024</b>：静注のα1遮断薬（フェントラミンなど）かラベタロール</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>クッシング症候群の 1 mg デキサメタゾン抑制試験</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">クッシング症候群の 1 mg デキサメタゾン抑制試験</span><span class="fd__sum fdx">JSH2025 は 5 μg/dL 超を顕性の診断の一部とし、日本内分泌学会 2018 は必須の3項目を満たせば 5 以上だけで、3 以上は副項目1つと、1.8 以上は ACTH 低値と日内変動の消失の両方と合わせてサブクリニカルと判断できる。米国内分泌学会 2008・ESE 2023 は 1.8 超でクッシング症候群を示唆する</span></summary><div class="fd__body">
         <p class="lede">23時ごろに 1 mg を飲み、翌朝のコルチゾールを測る。境目の数字は資料と目的で違う。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>翌朝のコルチゾール</th><th>何を言うか</th><th>資料</th></tr></thead>
@@ -622,10 +669,8 @@
             <tr><td>≥3 μg/dL</td><td>ACTH 低値などの副項目1つと合わせてサブクリニカル</td><td>日本内分泌学会 2018</td></tr>
             <tr><td>≥1.8 μg/dL</td><td>ACTH 低値と日内変動の消失の両方と合わせてサブクリニカル。原発性アルドステロン症で腫瘍があれば、コルチゾールの過剰産生と診断する</td><td>日本内分泌学会 2018、PA GL2021</td></tr>
             <tr><td>&gt;1.8 μg/dL（50 nmol/L）</td><td>クッシング症候群を示唆する。副腎偶発腫では軽症の自律性コルチゾール分泌（MACS）</td><td>米国内分泌学会 2008、ESE 2023</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>腎血管性と睡眠時無呼吸</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">腎血管性と睡眠時無呼吸</span><span class="fd__sum fdx">ドプラは PSV &gt;200 cm/s・RAR &gt;3.5 で 60% 以上の狭窄（JSH2025）。動脈硬化性の血行再建は JSH2025 が適宜考慮（推奨保留・C）、JCS 2022 は特段の理由がなければ推奨せず（III, A）、薬で管理できない高血圧などでステントを考慮（IIa, B）。睡眠時無呼吸は治療抵抗性で調べる（JCS 2023、I, A）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -635,10 +680,8 @@
             <tr><td>両側の狭窄と RAS 阻害薬</td><td><b>JSH2025</b>：原則禁忌<br><b>JCS 2022</b>：腎機能を見ながら考慮してもよい（IIb, B）<br><b>カプトリル</b>（電子添文）：やむを得ない場合を除き避ける</td><td><b>AHA 2025</b>（降圧薬の表）：ACE 阻害薬・ARB は、重い両側の狭窄で急性腎不全の危険がある<br><b>ESC 2024</b>：線維筋性異形成で血管形成術ができなければ RAS 阻害薬が第一選択。強い両側の狭窄と単腎の狭窄では急性腎不全を起こしうるので腎機能を追う（本文）</td></tr>
             <tr><td>睡眠時無呼吸を調べる人</td><td><b>JCS 2023</b>：治療抵抗性では行う（I, A）。夜間・早朝高血圧の治療をしても家庭の早朝血圧 135/85 以上が続く人でも疑う</td><td><b>ESC 2024</b>：治療抵抗性の全員と、夜に血圧が下がらない人。40歳未満の肥満はまず睡眠時無呼吸から（I・B）</td></tr>
             <tr><td>CPAP</td><td><b>JCS 2023</b>：中等症以上の睡眠時無呼吸を伴う高血圧に考慮（IIa, A）。下がる幅は収縮期 2.6・拡張期 2.0 mmHg（メタ解析）<br><b>保険（令和8年度）</b>：AHI 15 以上で強い症状と PSG の所見がある、または AHI 30 以上で強い症状がある</td><td><b>AHA 2025</b>：治療抵抗性で中等症以上なら CPAP（2a・B-R）。下がる幅は 2〜5 mmHg</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>血圧を上げる薬（JSH2025 表15-6）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-6"><summary><span class="fd__ttl">血圧を上げる薬（JSH2025 表15-6）</span><span class="fd__sum fdx">NSAIDs（COX-2 選択的も同じ）は減量か中止で、Ca 拮抗薬なら影響を受けにくい。甘草は中止か MR 拮抗薬で、治るまで数週〜4か月かかる。グルココルチコイドは高齢者でプレドニゾロン 20 mg/日以上で上がりやすい。エストロゲンは中止してほかの避妊法へ（続けるなら ACE 阻害薬か ARB）。ほかの4群も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>対処</th></tr></thead>
           <tbody>
@@ -650,10 +693,8 @@
             <tr><td>エストロゲン（経口避妊薬・ホルモン補充）</td><td>中止してほかの避妊法へ。続けるなら ACE 阻害薬か ARB</td></tr>
             <tr><td>交感神経に働く薬（かぜ薬のフェニルプロパノールアミン、三環系・四環系抗うつ薬、SNRI、MAO 阻害薬）</td><td>減量か中止、α遮断薬</td></tr>
             <tr><td>血管新生阻害薬などの分子標的薬</td><td>できれば減量か中止。始める前から血圧を整え、RAS 阻害薬と Ca 拮抗薬を使う</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>日本の MR 拮抗薬（電子添文）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-7"><summary><span class="fd__ttl">日本の MR 拮抗薬（電子添文）</span><span class="fd__sum fdx">原発性アルドステロン症の効能はスピロノラクトンだけで、GL2021 は禁忌を考えて選ぶとする（1A）。エプレレノンは開始時の K &gt;5.0・CCr &lt;30 が禁忌で、高血圧ではさらに CCr &lt;50、微量アルブミン尿か蛋白尿のある糖尿病、K 製剤も禁忌。エサキセレノンは開始時の K &gt;5.0・eGFR &lt;30 で禁忌。量も表に</span></summary><div class="fd__body">
         <p class="lede">原発性アルドステロン症の効能があるのはスピロノラクトンだけ。GL2021 は、薬の差を示す根拠はないので電子添文の禁忌を考えて選ぶとする（1A）。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>効能</th><th>量</th><th>禁忌の要点</th></tr></thead>
@@ -661,12 +702,11 @@
             <tr><td>スピロノラクトン（アルダクトンA）</td><td>高血圧症、浮腫、原発性アルドステロン症の診断と症状の改善</td><td>1日 50〜100 mg を分けて</td><td>無尿・急性腎不全、高 K、アジソン病、エプレレノン・エサキセレノン・タクロリムス・ミトタンを使用中</td></tr>
             <tr><td>エプレレノン（セララ）</td><td>高血圧症（25・50 mg 錠は慢性心不全も）</td><td>高血圧は1日1回 50 mg から、100 mg まで</td><td>開始時の K &gt;5.0、CCr &lt;30、K 保持性利尿薬・MR 拮抗薬を使用中。高血圧ではさらに、微量アルブミン尿か蛋白尿のある糖尿病、CCr &lt;50、K 製剤</td></tr>
             <tr><td>エサキセレノン（ミネブロ）</td><td>高血圧症</td><td>1日1回 2.5 mg、5 mg まで。eGFR 30〜60 と、アルブミン尿か蛋白尿のある糖尿病は 1.25 mg から</td><td>開始時の K &gt;5.0、eGFR &lt;30、K 保持性利尿薬・エプレレノン・K 製剤を使用中</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">原発性アルドステロン症は同じ血圧の本態性より心血管病が 2〜5倍。二次性は少なくとも1割、調べる広さと確認検査の日米の違い、ARR と薬・K、AVS、褐色細胞腫は生化学が先、腎血管性の分かれ目、CPAP で下がる幅など8つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>二次性高血圧は、原因を治せば血圧が下がり、薬を減らせることがある。原発性アルドステロン症は、同じ血圧の本態性高血圧より心血管病が 2〜5倍多く（JSH2025）、見つける意味が大きい。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>緊急症を先に分け、原発性アルドステロン症は ARR から確定へ進む</b><span>共通の入口のあと、左は日本（GL2021・JSH2025）、右は米国内分泌学会 2025 の原発性アルドステロン症の流れを図にしたもの。箱には要点だけを書いた。ほかの原因の検査、境目の数字、推奨の強さは早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">高血圧の人を診る</span><span class="fc__sub">薬・甘草・いびき・低 K・若い発症を聞く</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急な臓器障害がある？</span><small>脳症・大動脈解離・急性心不全など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">緊急症の治療を先に</span><span class="fc__sub">カテコラミン過剰を疑えば原因もその場で考える</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">手がかりに合う検査を1つ選ぶ</span><span class="fc__sub">腎・睡眠・褐色細胞腫などは早見表</span></div><div class="fc__fork"><span>PA は ARR で拾う<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（GL2021・JSH2025）</p><div class="fc__box"><span class="fc__t">朝・座位で PAC と PRA を測る</span><span class="fc__sub">薬はまず今のまま。β遮断薬は偽陽性</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>ARR 200 以上かつ PAC 60 以上？</span><small>ARR 100〜200 は境界域</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">境界域なら暫定陽性</span><span class="fc__sub">測り直しか確認検査。外れても疑えば再検</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">確認検査を1つ</span><span class="fc__sub">まずカプトプリル試験（2C）</span></div><div class="fc__arrow"><span>陽性</span></div><div class="fc__box fc__box--x"><span class="fc__t">CT、手術を望めば AVS</span><span class="fc__sub">専門施設で左右を決める（1A）</span></div></div></div></div></div><p class="fc__foot">重い典型例（低 K・PAC 100 超・レニンが測れないほど低い）は確認検査を省ける（2B）。境界域（ARR 100〜200 かつ PAC 60 以上）は暫定的に陽性とし、確認検査をするかを個別に決める（2C）。JSH2025 は、薬を替えて2週後に測り直すことを考えるとする。確認検査が陰性でも否定はできないので、降圧治療をして（1A）経過を見る（2C）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（米国内分泌学会 2025）</p><div class="fc__box"><span class="fc__t">午前・座位で測る</span><span class="fc__sub">薬は止めないか最小限。K も一緒に測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>レニン抑制、アルドステロン高値、ARR 高値？</span><small>ARR 免疫測定 &gt;20、LC-MS/MS &gt;15</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">偽陰性の心配があれば測り直す</span><span class="fc__sub">低 K は補ってから。MR 拮抗薬・強い疑い</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">手術を望むか話し合う</span><span class="fc__sub">確認検査は片側の確率が中間のときだけ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">CT と AVS、または MR 拮抗薬</span><span class="fc__sub">手術しないならスピロノラクトン</span></div></div></div></div></div><p class="fc__foot">ARR を10倍すると日本の単位になる。日本の CLEIA 法の値に近いのは LC-MS/MS の列（150）。推奨はすべて条件付きで、確実性は低いか非常に低い。AHA 2025 は調べる人を絞り（1・C-EO）、ESC 2024 は確定した高血圧の全員で考慮する（IIa・B）。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -680,11 +720,11 @@
           <li><b>腎血管性は、動脈硬化か線維筋性異形成かで治療が分かれる</b>：動脈硬化性は薬が基本で、ステントの上乗せの効果は CORAL 試験で示されなかった。女性に多く若い人にも起こる線維筋性異形成は、血管形成術で血圧が下がりやすい。</li>
           <li><b>CPAP で下がる血圧は数 mmHg</b>：睡眠時無呼吸は治療抵抗性の 80% 超に合併するが（JSH2025）、CPAP だけで血圧の治療は終わらない。日本の CPAP の保険の基準は、令和8年度から AHI 15 以上（強い症状と PSG の所見が要る）、または AHI 30 以上（強い症状が要る）に下がった。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">原発性アルドステロン症を調べる人は、日本が低 K・治療抵抗性などの群で推奨し（1B）全員を望ましいとする。米国内分泌学会 2025 は全員（条件付き・確実性低い）、ESC は確定した高血圧の全員で考慮（IIa・B）、AHA は絞る。頻度・ARR の境目・確認検査・局在と治療の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -694,11 +734,11 @@
             <tr><td>ARR の境目</td><td>ARR ≥200 かつ PAC ≥60 pg/mL（2C）。100〜200 は境界域</td><td><b>AHA</b>：日本の単位で 300（解説文で、推奨ではない）<br><b>米国内分泌学会 2025</b>：日本の単位で免疫測定 200、LC-MS/MS 150。レニン抑制とアルドステロン高値も同時に満たす<br><b>ESC</b>：数値を示さない</td></tr>
             <tr><td>確認検査</td><td>1種類の陽性を確かめる（1C）。まずカプトプリル試験（2C）。典型的な重い例は省ける（2B）</td><td><b>米国内分泌学会 2025</b>：手術を目指し、片側性の確率が中間の人だけ（条件付き・確実性非常に低い）<br><b>AHA</b>：抑制試験が要ることがある（解説文）。陽性なら専門医へ（1・C-EO）</td></tr>
             <tr><td>局在と治療</td><td>手術を考えるなら AVS（1A）。片側性の手術は GL2021 が 1A、JSH2025 が【2, B】。両側性は MR 拮抗薬（GL2021 1A、JSH2025【1, B】）</td><td><b>米国内分泌学会 2025</b>：手術を考えるなら CT と AVS（条件付き）。35歳未満で、低 K を伴う顕著な原発性アルドステロン症と 1 cm を超える片側の腺腫があれば AVS を省けることがある。MR 拮抗薬はスピロノラクトンを（条件付き）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（46歳・186/106 mmHg・3剤で家庭血圧 150/95 前後・K 3.2・芍薬甘草湯）：救急外来と、その後の外来で何をするか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>46歳の女性。頭痛で救急外来に来た。血圧は 15分あけて2回とも 186/106 mmHg。意識は清明で神経所見はなく、胸痛も息苦しさもない。尿蛋白はなく、Cr は正常で、心電図は左室肥大の所見だけだった。アムロジピン 10 mg・オルメサルタン 40 mg・トリクロルメチアジド 1 mg を2年飲んでいて、家庭血圧は 150/95 前後で推移している。血清 K は 3.2 mEq/L だった。こむら返りのときに芍薬甘草湯を飲んでいる。救急外来と、その後の外来で何をするか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -713,11 +753,10 @@
             <tr><td>外来の初回</td><td>芍薬甘草湯を中止し、K を補う（GL2021 は低 K の管理を優先してから測る、1B）。今の薬のまま朝の座位で PAC と PRA を測る。ARB と利尿薬はレニンを上げる向きなので、それでも PRA ≤1 なら判定できることがある（JSH2025）。睡眠時無呼吸も問診する</td><td><b>AHA</b>：MR 拮抗薬以外は続けたまま測る（1・C-EO）。K は正常にしておく（解説文）<br><b>米国内分泌学会 2025</b>：止めずに測ってよい。K も一緒に測り、陰性で低 K なら補ってから測り直す</td></tr>
             <tr><td>結果の読み方</td><td>ARR ≥200 かつ PAC ≥60 pg/mL なら確認検査へ（まずカプトプリル試験）。PAC も低ければ、甘草による偽アルドステロン症を考え、中止から数週あけて測り直す（回復には最大4か月、JSH2025）</td><td><b>米国内分泌学会 2025</b>：PRA &lt;0.2 で PAC &gt;20 ng/dL（免疫測定）のような明らかな例は、確認検査をせずに手術を望むかを話し合い、CT と AVS へ<br><b>AHA</b>：陽性なら専門医へ（1・C-EO）</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・試験など16件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本高血圧学会 高血圧管理・治療ガイドライン委員会. 高血圧管理・治療ガイドライン2025（JSH2025）. 日本高血圧学会, 2025年8月. 値は公式英語版で確認：Ohya Y, et al. The Japanese Society of Hypertension Guidelines for the management of elevated blood pressure and hypertension 2025 (JSH2025). Hypertens Res 2026;49:9–235.</li>
         <li>日本内分泌学会. 原発性アルドステロン症診療ガイドライン2021. 診断と治療社, 2021年10月（Minds 掲載の本文で確認）.</li>
@@ -736,7 +775,7 @@
         <li>Cooper CJ, et al. Stenting and medical therapy for atherosclerotic renal-artery stenosis (CORAL). N Engl J Med 2014;370:13–22. doi:10.1056/NEJMoa1310753</li>
         <li>Correction to "Pheochromocytoma and Paraganglioma: An Endocrine Society Clinical Practice Guideline"（2022年12月2日の廃止の告知）. J Clin Endocrinol Metab 2023;108:e200. doi:10.1210/clinem/dgad064</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -759,6 +798,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

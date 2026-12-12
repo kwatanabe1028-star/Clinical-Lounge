@@ -481,6 +481,55 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="神経" data-lg-page="急性期の脳梗塞">
 <div id="lg-header"></div>
@@ -503,10 +552,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">脳梗塞を疑ったら最終健常時刻と血糖を押さえ、CT のあと静注と血栓回収を同時に決める。</h2>
-        <p class="kp1__lede">急性期の脳梗塞の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">時刻と血糖</span><span class="fdx">治療の時間は、最後に普段どおりだった時刻（最終健常確認時刻）から数える。低血糖は脳卒中にそっくりの症状を出すので、直ちに補正する（推奨度A・エビデンスレベル低）。</span></li><li><span class="tag fdx">静注</span><span class="fdx">CT で出血がなければ、静注血栓溶解と血栓回収の適応を同時に確かめる。日本はアルテプラーゼ 0.6 mg/kg を、来院から遅くとも1時間以内に始める（A・高）。テネクテプラーゼは本邦未承認で、日本の GL はアルテプラーゼ以外の t-PA 製剤を勧めない（D・中）。</span></li><li><span class="tag fdx">回収</span><span class="fdx">回収できる人にも、静注の適応があれば静注を行う（血栓回収の適正使用指針 A・高）が、静注の効果を見るために回収を遅らせない（rt-PA 指針【D，高】、適正使用指針 A・高）。日本は 6〜24時間でも、救える領域が画像で十分なら回収を勧める（A・高）。</span></li><li><span class="tag fdx">血圧</span><span class="fdx">日本は脳梗塞急性期の高血圧をふつう下げない（D・高）が、静注する人は、静注の前と静注後24時間の上限を守る（A・低）。日本は血栓回収のあと収縮期 180 mmHg 以下へ速やかに下げるのを妥当とし（B・中）、回収中も回収後も 140 mmHg 以下への過度な低下は避けるよう勧める（E・中）。</span></li><li><span class="tag fdx">抗血栓薬</span><span class="fdx">アスピリンは発症48時間以内に始める（A・高）が、静注した人は24時間たつまで抗血栓薬を使わない。</span></li><li><span class="tag fdx">めまい</span><span class="fdx">NIHSS が低くても、後方循環の脳梗塞は否定できない。日本めまい平衡医学会の急性期めまいの診療フローチャートは、中枢の所見も眼振もないときに起立と歩行を確かめ、異常があれば脳卒中によるめまいをもう一度考えるとする。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">時刻と血糖・静注と回収を同時に決める・入院後の管理と病型の3つと、落とし穴3つ（めまいだけの脳梗塞・アルテプラーゼの量・回収のあとの血圧の下げすぎ）</span></summary><div class="fd__body"><p class="kp1__lede">急性期の脳梗塞の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>時刻と血糖を押さえる</b><span>治療の時間は、最後に普段どおりだった時刻（最終健常確認時刻）から数える。発見した時刻から数えると治療できる時間を長く見積もってしまうので、日本の rt-PA 指針は、発症時刻が分からなければ最終健常確認時刻を発症時刻とする【A，低】。TIA が先にあったときの数え方は早見表にある。低血糖は脳卒中にそっくりの症状を出すので、直ちに補正する（推奨度A・エビデンスレベル低）。補正する境目と、補正しても症状が残るときの扱いは、早見表の「静注の適応外と血糖」にある。</span></li>
         <li><span class="kp1__no">2</span><b>CT で出血を除き、静注と回収を同時に決める</b><span>CT で出血がなければ、静注血栓溶解と血栓回収の適応を同時に確かめる。日本はアルテプラーゼ 0.6 mg/kg を、来院から遅くとも1時間以内に始める（A・高）。主幹動脈閉塞（LVO）を疑う人では、静注を始めた直後までに CTA か MRA で閉塞を確かめる（rt-PA 指針【A，高】）。回収できる人にも、静注の適応があれば静注を行う（血栓回収の適正使用指針 A・高）が、静注の効果を見るために回収を遅らせない（rt-PA 指針【D，高】、適正使用指針 A・高）。時間の窓、回収の条件、静注を省いて回収から始める選択肢は、早見表にある。</span></li>
         <li><span class="kp1__no">3</span><b>入院後は全身を管理しながら病型を決める</b><span>血圧・血糖・嚥下・深部静脈血栓を管理し、退院までに病型（血栓がどこでどうできたか）を決める。日本は脳梗塞急性期の高血圧をふつう下げない（D・高）が、静注する人は、静注の前と静注後24時間の上限を守る（A・低）。上限の数字は早見表の血圧の表にある。飲食や内服の前には嚥下を評価する（A・中）。血糖の目安は早見表の「入院後の管理と急性期の抗血栓薬」にある。病型で再発予防の薬が変わるので、心電図モニター・頸部と頭蓋内の血管画像・心エコーをそろえる。</span></li>
@@ -519,7 +570,7 @@
           <li><b>アルテプラーゼを米国の量で計算しない</b>：日本の承認量は 0.6 mg/kg で、米国の 0.9 mg/kg とは違う（最大量は早見表の薬の表）。テネクテプラーゼは本邦未承認で、日本の GL はアルテプラーゼ以外の t-PA 製剤を勧めない（D・中）。日本の承認に向けた動きと、米国のテネクテプラーゼの量も、早見表の薬の表にある。</li>
           <li><b>血栓回収のあとに血圧を下げすぎない</b>：日本は血栓回収のあと収縮期 180 mmHg 以下へ速やかに下げるのを妥当とし（B・中）、回収中も回収後も 140 mmHg 以下への過度な低下は避けるよう勧める（E・中）。米国（COR 3: Harm）と欧州（Strong against / High）も、回収で再開通した人を、収縮期 140 未満を目標に下げないよう求める。対象と期間の違いと、回収の前の降圧の扱いが日米で違うことは、早見表の血圧の表にある。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -545,6 +596,8 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
     <div class="notice">
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
 
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
@@ -573,8 +626,8 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>テネクテプラーゼ</td><td>本邦未承認<br><b>脳卒中治療 GL</b>：アルテプラーゼ以外の t-PA 製剤を勧めない D・中<br><b>先進医療B</b>：臨床試験が完了して取り下げられた（2026年6月23日受付）<br><b>日本脳卒中学会</b>：0.25 mg/kg を発症4.5時間以内に使う承認を要望している</td><td><b>2026 AHA</b>：4.5時間以内に 0.25 mg/kg（最大 25 mg）COR 1<br><b>FDA の TNKase</b>：発症3時間以内で承認（2025-02-28）。体重別の量で、70 kg 以上 80 kg 未満は 20 mg<br><b>ESO</b>：テネクテプラーゼを優先する合意。0.4 mg/kg は使わない（Strong against / Low）</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>静注の適応外と血糖</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">静注の適応外と血糖</span><span class="fd__sum fdx">日本は rt-PA 指針の適応外が1つでもあれば静注しない。降圧しても 185/110 以上、補正しても血糖 50 未満か 400 超、PT-INR 1.7 超、DOAC の最終服用から4時間以内など。ESO は DOAC を48時間以内に飲み特異的な凝固検査ができなければ静注しない（Strong / Very low）。指針より広い電子添文の禁忌なども表に</span></summary><div class="fd__body">
         <p class="lede">日本は rt-PA 指針のチェックリストで適応外の項目を確かめ、1つでも当てはまれば静注しない。電子添文は指針より広く禁忌にしているので、行ごとにどちらの文書かを見る。米国 2026 AHA の禁忌の表（Table 8）は画像で、値を確かめていない。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
@@ -589,10 +642,8 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>年齢と重症度</td><td><b>rt-PA 指針</b>：81歳以上と NIHSS 26以上は慎重投与<br><b>電子添文</b>：75歳以上（9.8）と NIHSS 23以上（9.1.3）は慎重に検討する患者</td><td><b>ESO</b>：80歳を超える人にも静注を勧める（Strong / High）</td></tr>
             <tr><td>症状が軽い人・急速に良くなっている人</td><td><b>rt-PA 指針</b>：軽症と、症候の急速な軽症化は慎重投与<br><b>電子添文</b>：症状が急速に良くなっている人や、ごく軽い症状（失調・感覚障害・構音障害・軽い運動障害）だけの人には投与しないことが望ましい（5.2）<br><b>脳卒中治療 GL</b>：軽症の人へのアルテプラーゼは慎重に検討する C・中</td><td><b>2026 AHA</b>：生活に支障のない軽症の人には静注せず、抗血小板薬2剤を使う</td></tr>
             <tr><td>抗アミロイド抗体（レカネマブなど）を使っている人</td><td><b>脳卒中治療 GL</b>：静注の前に MRI を確かめ、通常より慎重に判断する B・低<br><b>rt-PA 指針 2023年9月追補</b>：MRI で ARIA（浮腫や微小出血）があれば適応外</td><td>このページでは扱わない（AHA の禁忌の表は値を確かめていない）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>血栓回収の適応</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">血栓回収の適応</span><span class="fd__sum fdx">日本の GL は6時間以内の ICA・M1 閉塞で NIHSS 6以上・ASPECTS 6以上・発症前 mRS 0〜1・18歳以上なら A・高、6〜24時間も救える領域が画像で十分なら A・高、ASPECTS 3〜5 は B・高。米国は 0〜6時間なら同じ NIHSS と mRS の条件で ASPECTS 3〜10 を COR 1。脳底動脈・M2・軽症も表に</span></summary><div class="fd__body">
         <p class="lede">日本は脳卒中治療 GL と血栓回収の適正使用指針で書き方が違うので、行ごとに資料名を見る。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>対象</th><th>日本</th><th>米国・欧州</th></tr></thead>
@@ -604,10 +655,8 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>M2 閉塞・軽症の人</td><td><b>脳卒中治療 GL</b>：M2 閉塞・軽症・発症前 mRS 2以上の人への回収は C・低</td><td><b>2026 AHA</b>：中・遠位の血管閉塞には益を示せなかった</td></tr>
             <tr><td>静注の適応もある人</td><td><b>適正使用指針</b>：静注の適応があれば静注を行う A・高<br><b>rt-PA 指針</b>（D・高）と<b>適正使用指針</b>（A・高）：静注の効果を見るために回収を遅らせない<br><b>脳卒中治療 GL</b>：迅速に回収できる施設では、発症から2時間20分以降の ICA・M1 閉塞で、静注を行わずに回収から始めることを考慮してもよい C・高<br><b>適正使用指針</b>：迅速に回収できる施設では、4.5時間以内の ICA・M1 閉塞で、静注を行わずに回収することを考慮してもよい C・中<br>静注を省く方法は非劣性が示されていないので、説明と同意のうえで行う</td><td><b>2026 AHA</b>：すぐに回収を受ける LVO の人では、4.5〜24時間の静注の上乗せに益がなかった（TIMELESS）</td></tr>
             <tr><td>LVO を疑う人の搬送先</td><td><b>脳卒中治療 GL</b>：回収できる施設へ直接運ぶこと（Mothership）を考慮してもよい C・中<br><b>学会の提言</b>（消防庁の検討会の資料）：発症3.5時間以内で静注の適応が見込まれ、搬送が15〜30分以上延びるなら、近くの施設への搬送を考える</td><td>このページでは扱わない</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>血圧の目標（mmHg）</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">血圧の目標（mmHg）</span><span class="fd__sum fdx">日本は急性期の高血圧をふつう下げない（D・高）。静注は 185/110 以上なら下げてから始め、静注後24時間は 180/105 以下に保つ（A・低）。回収後は収縮期 180 以下が妥当（B・中）で、回収中も回収後も 140 以下への過度な低下は避ける（E・中）。米国・欧州も回収で再開通した人の目標を 140 未満にしない（期間は表に）</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -616,10 +665,8 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>静注をした人：静注後24時間</td><td><b>脳卒中治療 GL</b>：180/105 を超えたら下げ、180/105 以下に保つ A・低</td><td><b>2026 AHA</b>：180/105 以下に保つ<br><b>2026 AHA</b>：静注後は収縮期 140〜180 に保つことを勧める（補足文で、期間の記載はない）<br><b>2026 AHA</b>：軽症〜中等症で静注をした人に、収縮期 140 未満を目標にしない（180 未満を目標にするのと比べた推奨で、期間の記載はない。COR 3: No Benefit）</td></tr>
             <tr><td>血栓回収をする人：回収の前</td><td><b>脳卒中治療 GL</b>：回収の前の降圧は必ずしも要らない。静注もする人は、静注の前に 185/110 未満へ下げる A・低</td><td><b>2026 AHA</b>：回収の前も 185/110 未満にするのが妥当（補足文）</td></tr>
             <tr><td>血栓回収をした人：回収中と回収後</td><td><b>脳卒中治療 GL</b>：回収のあとは収縮期 180 以下へ速やかに下げるのが妥当 B・中。回収中も回収後も、140 以下への過度な低下は避ける E・中</td><td><b>2026 AHA</b>：前方循環 LVO が回収で再開通した（mTICI 2b〜3）人に、最初の72時間で収縮期 140 未満を目標にするのは有害（COR 3: Harm）<br><b>ESO</b>（血圧の GL 2025 更新）：回収が成功したあと24時間は、140 未満に積極的に下げないよう強く勧める（Strong against / High）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>入院後の管理と急性期の抗血栓薬</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">入院後の管理と急性期の抗血栓薬</span><span class="fd__sum fdx">日本の GL はアスピリン 160〜300 mg を発症48時間以内に始め（A・高）、軽症の非心原性ではクロピドグレルとの併用を1か月以内を目安に続ける（A・高）。血糖は 180 mg/dL 未満を考慮してもよい（C・低）。静注した人は24時間たつまで抗血栓薬を使わない（rt-PA 指針）。嚥下・外減圧・DOAC の時期なども表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -644,10 +691,8 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>オザグレル（点滴）</td><td>非心原性脳梗塞に 160 mg/日を考慮してよい</td><td>C・中</td></tr>
             <tr><td>DOAC</td><td>非弁膜症性心房細動の人で、発症早期（例えば4日以内）から始めるのが妥当</td><td>B・中</td></tr>
           </tbody></table></div>
-        <p class="lede">静注した人は、24時間たつまで抗血栓薬を使わない（rt-PA 指針）。米国 2026 AHA は、生活に支障のない軽症に静注をせず、抗血小板薬2剤を勧める。</p>
-      </div>
-      <div class="box">
-        <h3>見逃しと、もどきに関わる数字</h3>
+        <p class="lede">静注した人は、24時間たつまで抗血栓薬を使わない（rt-PA 指針）。米国 2026 AHA は、生活に支障のない軽症に静注をせず、抗血小板薬2剤を勧める。</p></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">見逃しと、もどきに関わる数字</span><span class="fd__sum fdx">急性めまいの脳卒中に対する CT の感度は 28.5%（GRACE-3）、急性前庭症候群の脳卒中で発症48時間以内の DWI は 12% が偽陰性（Kattah 2009）。初回 NIHSS の中央値は前方循環 7・後方循環 2。脳卒中を疑った人のもどきは研究ごとの中央値で 19%。LVO を予測する道具と救急隊の観察6項目も表に</span></summary><div class="fd__body">
         <p class="lede">研究・提言・指針が載せる数字を集めた。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>見るもの</th><th>値</th><th>資料</th></tr></thead>
@@ -660,12 +705,11 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>静注のあとで、もどきと分かった割合</td><td>1.4〜10.4%</td><td><b>日本の rt-PA 指針</b>が載せる値</td></tr>
             <tr><td>脳卒中を疑った人のうちの脳卒中もどき</td><td>研究ごとの割合の中央値で 19%</td><td><b>McClelland 2019</b>（抄録）</td></tr>
             <tr><td>もどきに静注したときの症候性頭蓋内出血</td><td>0.5%</td><td><b>Tsivgoulis 2015</b>（抄録）</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">最終健常確認時刻と脳卒中もどき、NIHSS と LVO を疑う所見、画像、静注の適応外、血栓回収と搬送、入院後の管理、急性期の抗血栓薬、病型と原因検索（TOAST・ESUS・植込み型心電図記録計・PFO）の8つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>急性期の脳梗塞は、閉塞した血管を早く開けるほど脳が残る。だから救急では時刻・血糖・CT を短い時間でそろえ、静注血栓溶解と血栓回収の両方を同時に判断する。入院後は合併症を防ぎながら原因を調べ、病型に合った再発予防の薬を決める。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>時刻と血糖を押さえ、CT のあと静注と血栓回収を同時に決める</b><span>共通の入口で時刻・血糖・CT をそろえたあと、左は日本の脳卒中治療 GL 2021〔改訂2025〕・rt-PA 適正治療指針・血栓回収の適正使用指針、右は米国 2026 AHA/ASA 急性期 GL と欧州 ESO の GL を流れにしたもの。箱には要点だけを書いた。くわしい条件・量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">最終健常確認時刻と血糖を確かめる</span><span class="fc__sub">発見した時刻ではない。低血糖はすぐに補正</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">非造影 CT（日本は CT か MRI）で出血を除く</span><span class="fc__sub">LVO 疑いは静注を遅らせず CTA・MRA</span></div><div class="fc__fork"><span>治療を決める<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（脳卒中治療 GL 2021〔改訂2025〕・rt-PA 適正治療指針 第三版と追補・血栓回収の適正使用指針 第5版）</p><div class="fc__qrow"><div class="fc__q"><span>最終健常確認から 4.5時間以内？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">適応外の項目がなければアルテプラーゼ 0.6 mg/kg（最大 60 mg）</span> <span class="fc__cls">A・高</span><span class="fc__sub">来院から遅くとも1時間以内（A・高）</span></div></div></div><div class="fc__arrow"><span>いいえ（起床時など）</span></div><div class="fc__qrow"><div class="fc__q"><span>発見から 4.5時間以内で、DWI の病変が FLAIR で目立たない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">アルテプラーゼを考慮してもよい</span> <span class="fc__cls">C・中</span><span class="fc__sub">rt-PA 指針では慎重投与</span></div></div></div><div class="fc__arrow"><span>並行して</span></div><div class="fc__qrow"><div class="fc__q"><span>ICA・M1 の閉塞で、NIHSS 6以上・ASPECTS 6以上・発症前 mRS 0〜1・18歳以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">6時間以内に血栓回収</span> <span class="fc__cls">A・高</span><span class="fc__sub">静注をしても効果を待たずに回収へ</span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">回収後は収縮期 180 以下、140 以下には下げすぎない</span> <span class="fc__cls">B・中／E・中</span><span class="fc__sub">回収の前の降圧は必ずしも要らない</span></div><p class="fc__foot">テネクテプラーゼは本邦未承認（アルテプラーゼ以外の t-PA は D・中）。電子添文は rt-PA 指針より広く禁忌にしている（早見表の適応外の表）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（2026 AHA/ASA 急性期 GL・ESO の各 GL）</p><div class="fc__qrow"><div class="fc__q"><span>発症か最終健常から 4.5時間以内で、生活に支障のある症状？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">テネクテプラーゼ 0.25 mg/kg（最大 25 mg）かアルテプラーゼ 0.9 mg/kg</span> <span class="fc__cls">COR 1</span><span class="fc__sub">CTA などのために遅らせない（COR 1）</span></div></div></div><div class="fc__arrow"><span>いいえ（4.5〜9時間・起床時）</span></div><div class="fc__qrow"><div class="fc__q"><span>自動解析の灌流画像で救える領域がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">静注血栓溶解を考慮してもよい</span> <span class="fc__cls">COR 2a</span><span class="fc__sub">睡眠の中間点から9時間まで</span></div></div></div><div class="fc__arrow"><span>並行して</span></div><div class="fc__qrow"><div class="fc__q"><span>ICA・M1 の閉塞で NIHSS 6以上・発症前 mRS 0〜1？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">0〜6時間は ASPECTS 3〜10 で血栓回収</span> <span class="fc__cls">COR 1</span><span class="fc__sub">6〜24時間 ASPECTS 6以上で COR 1</span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">前方循環 LVO の再開通後72時間、収縮期 140 未満を目標にしない</span> <span class="fc__cls">COR 3: Harm</span><span class="fc__sub">静注後24時間は 180/105 以下</span></div><p class="fc__foot">2026 AHA の推奨表は画像で、LOE の多くと禁忌の表（Table 8）は確かめていない。FDA の TNKase は発症3時間以内で承認（2025-02-28）。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -679,11 +723,11 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
           <li><b>急性期の抗血栓薬</b>：アスピリンは発症48時間以内に始める（A・高）が、静注した人は24時間たつまで抗血栓薬を使わない。軽症の非心原性脳梗塞では、アスピリンとクロピドグレルの併用を1か月以内を目安に続ける（A・高）。非心原性の人の点滴や内服、非弁膜症性心房細動の人の DOAC を始める時期にも日本の推奨があり、量・対象・強さは早見表の抗血栓薬の表にある。米国は生活に支障のない軽症に静注をせず、2剤併用を勧める。</li>
           <li><b>病型と原因検索</b>：TOAST 分類は、大血管のアテローム硬化・心原性塞栓・小血管閉塞（ラクナ）・その他の原因・原因不明の5つに分ける。若い人や危険因子の少ない人では、頸部動脈解離・奇異性塞栓・抗リン脂質抗体などの凝固異常を探す。原因不明の塞栓性脳梗塞（ESUS）や、心房心筋症のある原因不明の脳梗塞に抗凝固薬を使っても、3つの試験で再発は減らなかった。隠れた心房細動は長く記録するほど見つかり、植込み型心電図記録計（ICM）で 12か月 12.4% 対 2.0%（CRYSTAL AF）だった。日本の ICM は、施設基準を満たす医療機関で、学会の基準で潜因性脳梗塞と判断された人に原因を調べる目的で使うときに保険の対象になる。卵円孔開存（PFO）が関わる脳梗塞の閉鎖術は、年齢と、シャントが多いなど高リスクの PFO かで、推奨の強さが変わる（「日本と米国」の表の原因検索の行）。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">4.5時間以内の静注は、日本がアルテプラーゼ 0.6 mg/kg（最大 60 mg）で A・高、米国はテネクテプラーゼ 0.25 mg/kg（最大 25 mg）かアルテプラーゼ 0.9 mg/kg（最大 90 mg）で COR 1。適応外の線・血栓回収・血圧・入院後の管理・原因検索の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -694,11 +738,11 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>血圧</td><td>降圧しない D・高、220/120 超が続くか、解離・心筋梗塞・心不全・腎不全の合併で慎重な降圧を考慮 C・低。静注前 ≥185/110・静注後 &gt;180/105 で降圧 A・低。回収前の降圧は必ずしも要らない。回収後は収縮期 ≤180 B・中、回収中・回収後の ≤140 の過度な低下は避ける E・中</td><td>静注前・回収前 &lt;185/110、静注後 ≤180/105（補足文は静注後の収縮期を 140〜180 に保つことを勧める。期間の記載はない）。軽症〜中等症で静注をした人に収縮期 &lt;140 を目標にしない（COR 3: No Benefit）、前方循環 LVO の再開通後72時間の &lt;140 は有害（COR 3: Harm）。ESO：回収成功後24時間 &lt;140 にしない（Strong against / High）</td></tr>
             <tr><td>入院後の管理</td><td>呼吸と SpO2 のモニター A・高、低酸素がなければルーチンの酸素 D・中。血糖 ≤60 は直ちに補正 A・低、&lt;180 C・低。嚥下評価 A・中、口腔ケア A・中、禁食と補液（意識障害・嚥下障害など）A・中。間欠的空気圧迫（体動困難な人）A・中、弾性ストッキング E・中。予防的抗菌薬 D・高、低体温療法 D・低。外減圧（18〜60歳・48時間以内など）A・高、60歳以上 C・中。発熱の管理は 2021 本体で未確認</td><td>&gt;180 mg/dL を治療、静注インスリンで 80〜130 を目指さない（COR 3: No Benefit）。経口摂取の前に嚥下スクリーニング、動けない人に間欠的空気圧迫、高体温を治療して正常体温を保つ（いずれも二次資料の転記で COR 1）。24時間以内の高用量の離床は転帰が悪い</td></tr>
             <tr><td>原因検索</td><td>ICM は施設基準を満たす医療機関で、潜因性脳梗塞の手引きの基準に合う人が保険の対象（D210-3、留意事項通知）。PFO 閉鎖：60歳未満 B・高、高リスク PFO（シャントが多いなど）A・高、60歳以上 C・低。手引きは原則60歳未満</td><td>ESUS と心房心筋症の抗凝固3試験は差なし。AAN：PFO 閉鎖を検討する人で AF のリスクがあれば 28日以上の心電図（Level B）、60歳未満で塞栓らしい梗塞と PFO があり他の原因がなければ閉鎖を勧めてよい（Level C）。SCAI：18〜60歳の PFO 関連脳梗塞に閉鎖（strong）</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（72歳男性・起床時に右手が動かず言葉が出ない・前夜23時まで普段どおり・NIHSS 14・ASPECTS 9・M1 閉塞を疑う）：静注血栓溶解と血栓回収をどう考えるか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>72歳の男性（症例は架空）。朝6時に起きてきたとき右手が動かず、言葉が出なかった。家族によると、前夜23時に寝るまでは普段どおりだった。7時に来院し、血圧 192/100 mmHg、血糖 110 mg/dL、体重 70 kg で、NIHSS は14点だった。CT で出血はなく、ASPECTS は9だった。左中大脳動脈 M1 の閉塞を疑う。静注血栓溶解と血栓回収をどう考えるか。</summary><div>
         <ul class="kp">
@@ -714,11 +758,10 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
             <tr><td>血圧</td><td>日本の GL は回収の前の降圧を必ずしも必要としないが、静注するなら先に 185/110 未満へ下げる（A・低）</td><td><b>2026 AHA</b>：回収の前も血圧を 185/110 未満に下げるのが妥当とされる（補足文）</td></tr>
             <tr><td>静注するときの量</td><td>アルテプラーゼ 0.6 mg/kg×70 kg＝42 mg のうち、4.2 mg を1〜2分で、残りを1時間で入れる</td><td><b>FDA の TNKase</b>：テネクテプラーゼを使う場合は、70 kg 以上 80 kg 未満の帯で 20 mg になる。承認は発症3時間以内だけ</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・試験など39件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本脳卒中学会 脳卒中ガイドライン委員会. 脳卒中治療ガイドライン2021〔改訂2025〕改訂項目. 2025年6月30日（PDF p.29、p.31、p.35、p.39、p.41-42、p.45-48、p.50、p.55、p.58、p.62）.</li>
         <li>日本脳卒中学会 脳卒中ガイドライン委員会. 脳卒中治療ガイドライン2021〔改訂2023〕改訂項目. 2023年6月30日（PDF p.33、p.52、p.76）.</li>
@@ -760,7 +803,7 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
         <li>McClelland G, et al. The frequency, characteristics and aetiology of stroke mimic presentations: a narrative review. Eur J Emerg Med 2019;26:2-8.</li>
         <li>Turc G, Tsivgoulis G, Audebert HJ, et al. European Stroke Organisation - European Society for Minimally Invasive Neurological Therapy expedited recommendation on indication for intravenous thrombolysis before mechanical thrombectomy in patients with acute ischaemic stroke and anterior circulation large vessel occlusion. Eur Stroke J 2022;7(1):I-XXVI（PMID 35300256）.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -783,6 +826,51 @@ CT で出血がなく、最終健常から4.5時間以内で適応外の項目�
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

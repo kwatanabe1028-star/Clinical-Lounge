@@ -481,6 +481,55 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="精神・老年医療（評価）" data-lg-page="高齢者の「なんとなく元気がない」・ADL 低下">
 <div id="lg-header"></div>
@@ -503,10 +552,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">「なんとなく元気がない」高齢者では、急性の病気と薬の害を先に探し、せん妄を 4AT で確かめる。</h2>
-        <p class="kp1__lede">高齢者の「なんとなく元気がない」・ADL 低下の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">急性の原因</span><span class="fdx">年のせいと決める前に、感染症・急性冠症候群・電解質異常・薬の害を探す。非特異的な訴えで救急に来た人の半数を超える人に急性の病気があったという研究がある。</span></li><li><span class="tag fdx">せん妄</span><span class="fdx">ぼんやりして静かな人ほど、せん妄を道具で確かめる。4AT が 4点以上ならせん妄を疑い、原因を探す。4点以上はせん妄の可能性を示すが、診断ではない。</span></li><li><span class="tag fdx">転倒</span><span class="fdx">転んだ理由を失神・起立性低血圧・薬から探し、抗凝固薬を飲んでいれば頭部 CT を判定ルールで省かない。</span></li><li><span class="tag fdx">眠れない人</span><span class="fdx">ベンゾジアゼピンや抗ヒスタミン薬を始めない：眠れない・落ち着かないという理由では、救急で新しく出さない。けいれん発作、アルコール離脱、処置の前後の麻酔は別で、Beers 2023 もこれらではベンゾジアゼピンを使ってよい場合があるとする（重いアレルギー反応へのジフェンヒドラミンも同じ）。</span></li><li><span class="tag fdx">せん妄の薬</span><span class="fdx">まず原因を治し、非薬物の対応で落ち着かせる。Beers 2023 は、非薬物の対応が効かないかできず、しかも本人や他人に重い害を及ぼしそうなときを除き、せん妄に抗精神病薬を使わないとする（Moderate/Strong）。</span></li><li><span class="tag fdx">治療の強さ</span><span class="fdx">日本の高齢者救急の提言 2024（日本救急医学会など14団体）は、救急外来でも ACP の話し合いがあるかを確かめ、治療とケアのゴールを確認するよう求める。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">急性の病気と薬の害を先に探す・せん妄を 4AT で探す・転倒の理由とけがを両方診るの3つと、落とし穴3つ（低活動型せん妄・ベンゾジアゼピンと抗ヒスタミン薬・せん妄への抗精神病薬）</span></summary><div class="fd__body"><p class="kp1__lede">高齢者の「なんとなく元気がない」・ADL 低下の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>裏の急性疾患と薬の害を先に探す</b><span>年のせいと決める前に、感染症・急性冠症候群・電解質異常・薬の害を探す。非特異的な訴えで救急に来た人の半数を超える人に急性の病気があったという研究がある。日本の ACS GL と敗血症 GL は高齢者での症状の出方を挙げ、厚労省の指針 総論編は新しい症状が出たらまず薬剤を疑うとする（それぞれの記載と研究の数字は早見表）。Na・Ca・血糖も測る（低 Na は NE-03 で扱う）。</span></li>
         <li><span class="kp1__no">2</span><b>せん妄は 4AT で探し、静かな低活動型を見落とさない</b><span>4AT が 4点以上ならせん妄を疑い、原因を探す。4点以上はせん妄の可能性を示すが、診断ではない。英国 SIGN 157 は救急と急性期病院で 4AT を使うよう勧める（strong）。米国の救急の研究では救急医がせん妄の多くを見逃し、その大半が低活動型だった。救急外来でのせん妄の見つけ方を書いた日本の GL は、確かめた日本の資料にない（せん妄の臨床指針は書籍だけで本文を確かめていない）。4AT の項目、精度、日本の ICU の道具と日本語版の検証は早見表にある。</span></li>
         <li><span class="kp1__no">3</span><b>転倒は、転んだ理由とけがを両方診る</b><span>転んだ理由を失神・起立性低血圧・薬から探し、抗凝固薬を飲んでいれば頭部 CT を判定ルールで省かない。World Falls GL 2022 は、原因のわからない転倒を失神と同じように調べるとする（1A）。米国 ACEP 2023 は、抗凝固薬かアスピリン以外の抗血小板薬を飲む人では、判定ルールで CT を省かないとする（Level C）。受診時に聞くこと、多因子評価の中身、英国 NICE NG232 の CT の時間は早見表にある。日本の頭部外傷治療・管理のガイドライン 第4版は書籍だけで本文を確かめられず、この点は確かめた日本の資料にない。</span></li>
@@ -519,7 +570,7 @@
           <li><b>眠れない・落ち着かない高齢者に、ベンゾジアゼピンや抗ヒスタミン薬を始めない</b>：眠れない・落ち着かないという理由では、救急で新しく出さない。どちらもせん妄と転倒を増やすからだ。けいれん発作、アルコール離脱、処置の前後の麻酔は別で、Beers 2023 もこれらではベンゾジアゼピンを使ってよい場合があるとする（重いアレルギー反応へのジフェンヒドラミンも同じ）。日本の STOPP-J 2015 はベンゾジアゼピンと第一世代 H1 受容体拮抗薬を可能な限り控えるとし、米国 Beers 2023 もベンゾジアゼピン・Z-drug・第一世代抗ヒスタミン薬を避ける薬に挙げる（推奨の強さと STOPP-J の対象は「日本と米国」の表）。慢性不眠の第一選択は認知行動療法だ。薬が要るときの代わりとして、Beers の代わりの薬の論文（AGS 2025）はラメルテオンとオレキシン受容体拮抗薬を挙げる。ただし完全に安全な薬ではなく、短期に使うものとしている。代わりの薬の量と、ヒドロキシジン・ジアゼパム・ブチルスコポラミンの注射薬の日本の電子添文の注意は、早見表にある。</li>
           <li><b>せん妄に抗精神病薬を「いつもの対応」として使わない</b>：まず原因を治し、非薬物の対応で落ち着かせる。STOPP-J 2015 は、認知症の人では定型抗精神病薬をできるだけ控え、非定型抗精神病薬は必要最小限にとどめるとする（質 中・推奨度 強）。日本の電子添文の効能に、ハロペリドール・クエチアピン・リスペリドンのどれもせん妄は入っておらず、2011年の厚労省の通知が、器質的疾患に伴うせん妄などへの使用を原則として審査上認めている（通知が挙げる薬と、電子添文の禁忌は早見表）。Beers 2023 は、非薬物の対応が効かないかできず、しかも本人や他人に重い害を及ぼしそうなときを除き、せん妄に抗精神病薬を使わないとする（Moderate/Strong）。NICE CG103 は、苦痛や危険があって非薬物の対応が効かないとき、ハロペリドールを短期（ふつう1週以内）・最小量で使うことを考慮するとする。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -546,6 +597,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -557,17 +610,6 @@
     <section class="sec" id="quick">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
       <p class="lede">すぐ引くための表を集めた。推奨の強さは、下の「日本と米国」の表にもまとめた。</p>
-      <div class="box">
-        <h3>見落としやすい急性の原因</h3>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>資料</th><th>記載</th></tr></thead>
-          <tbody>
-            <tr><td><b>日本 ACS GL</b>（2018 年改訂版）</td><td>症状の性状だけで ACS を除外しない。高齢者では全身倦怠感・食欲不振・失神・意識レベルの低下が唯一の症状のこともある</td></tr>
-            <tr><td><b>日本 敗血症 GL 2024</b></td><td>意識障害（特に高齢者）や原因のわからない低体温を、敗血症を疑うきっかけに挙げる</td></tr>
-            <tr><td><b>厚労省 高齢者の医薬品適正使用の指針 総論編</b></td><td>新しい症状が出たら、まず薬剤が原因ではないかと疑う</td></tr>
-            <tr><td><b>スイス・バーゼルの研究</b>（Karakoumis 2015）</td><td>非特異的な訴えで救急に来た 1,210人の 58.7% に急性の病気があり、30日死亡は 6.4% だった</td></tr>
-          </tbody></table></div>
-      </div>
       <div class="box">
         <h3>せん妄を探す 4AT</h3>
         <div class="tbl-wrap"><table class="tbl">
@@ -589,8 +631,17 @@
             <tr><td><b>米国の救急の研究</b>（Han 2009、せん妄 25人）</td><td>救急医がせん妄の 76.0%（19人）を見逃し、せん妄の 92.0% は低活動型だった</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>フレイルを測る CFS</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">見落としやすい急性の原因</span><span class="fd__sum fdx">日本の ACS GL（2018 年改訂版）は、高齢者では全身倦怠感・食欲不振・失神・意識レベルの低下が唯一の症状のこともあるとする。敗血症 GL 2024 は意識障害（特に高齢者）や原因のわからない低体温を疑うきっかけに挙げ、厚労省の指針は新しい症状が出たらまず薬剤を疑う。スイスの研究では非特異的な訴えで救急に来た人の 58.7% に急性の病気があった</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>記載</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本 ACS GL</b>（2018 年改訂版）</td><td>症状の性状だけで ACS を除外しない。高齢者では全身倦怠感・食欲不振・失神・意識レベルの低下が唯一の症状のこともある</td></tr>
+            <tr><td><b>日本 敗血症 GL 2024</b></td><td>意識障害（特に高齢者）や原因のわからない低体温を、敗血症を疑うきっかけに挙げる</td></tr>
+            <tr><td><b>厚労省 高齢者の医薬品適正使用の指針 総論編</b></td><td>新しい症状が出たら、まず薬剤が原因ではないかと疑う</td></tr>
+            <tr><td><b>スイス・バーゼルの研究</b>（Karakoumis 2015）</td><td>非特異的な訴えで救急に来た 1,210人の 58.7% に急性の病気があり、30日死亡は 6.4% だった</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">フレイルを測る CFS</span><span class="fd__sum fdx">日本語版の 5「軽度の虚弱」は金銭管理・交通機関の利用・重い家事に介助が要る。急な病気の前のふだんの状態（2週間前）で付け、作者らは 65歳以上だけに使う。J-CHS 2020 は5項目中3項目以上、World Falls は CFS 4 以上をフレイルとする。救急のメタ解析（Ku 2025）では CFS 5 以上で 30日死亡の AUC 0.82</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>CFS</th><th>中身</th></tr></thead>
           <tbody>
@@ -606,10 +657,8 @@
             <tr><td><b>日本 J-CHS 2020</b></td><td>5項目のうち3項目以上でフレイル</td></tr>
             <tr><td><b>World Falls GL 2022</b></td><td>CFS 4 以上をフレイルとする</td></tr>
             <tr><td><b>救急のメタ解析</b>（Ku 2025、抄録）</td><td>CFS 5 以上で 30日死亡の AUC 0.82</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>転倒の評価と、抗凝固中の頭部外傷</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">転倒の評価と、抗凝固中の頭部外傷</span><span class="fd__sum fdx">救急の転倒の評価は確かめた日本の資料になく、抗凝固中の CT の適応は頭部外傷 GL 第4版の本文を確かめられなかった。World Falls は原因のわからない転倒を失神と同じように調べる（1A）。ACEP 2023 は軽症頭部外傷で抗凝固薬かアスピリン以外の抗血小板薬を飲む人に判定ルールで CT を省かない（Level C）。NICE も表に</span></summary><div class="fd__body">
         <p class="lede">救急で転倒した人の評価と帰宅の基準を書いた日本の GL は、確かめた日本の資料にない（読めたのは介護施設内の転倒のステートメント 2021 だけ）。抗凝固中の頭部外傷の CT の適応を書いた頭部外傷治療・管理のガイドライン 第4版は、本文を確かめられなかった。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>誰に・場面</th><th>World Falls GL 2022</th></tr></thead>
@@ -635,10 +684,8 @@
             <tr><td><b>米国 ACEP 2023</b>（帰宅する人）</td><td>帰宅時に遅れて出る出血の症状を伝え、転倒リスクと抗凝固薬の利益・害の評価への紹介を考える（Level C、合意）</td></tr>
             <tr><td><b>メタ解析</b>（Puzio 2021、抄録）</td><td>最初の CT が陰性だったあとに遅れて出る出血は、DOAC 2.43%、ワルファリン 2.31% とほぼ同じで、その 86% は臨床的な影響がなかった</td></tr>
             <tr><td><b>ワルファリンだけのメタ解析</b>（Chauny 2016、抄録）</td><td>24時間後の再 CT で遅れて出る出血は 0.60%、手術か死亡は 0.13% だった</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>抗凝固薬の中和</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">抗凝固薬の中和</span><span class="fd__sum fdx">外傷でない脳出血で、日本の脳卒中治療 GL〔改訂2025〕はワルファリンに PT-INR 2.0 以上で PCC（B・高）とビタミン K（B・低）、Xa 阻害薬にアンデキサネット（B・低）、ダビガトランに条件つきでイダルシズマブ（B・低）を妥当とし、抗血小板薬に血小板輸血は勧められない（D・高）。外傷に当てはめるのは推論になる。日本の製剤の量も表に</span></summary><div class="fd__body">
         <p class="lede">日本の推奨は、外傷でない脳出血についての脳卒中治療 GL 2021〔改訂2025〕の CQⅢ-b のものだ。外傷の出血に当てはめるのは推論になる。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>飲んでいる薬</th><th>脳卒中治療 GL〔改訂2025〕CQⅢ-b（外傷でない脳出血）</th><th>日本の製剤（電子添文）</th></tr></thead>
@@ -647,10 +694,8 @@
             <tr><td>ダビガトラン</td><td>イダルシズマブ（B・低）を、最終内服から24時間以内（腎機能障害や P 糖蛋白阻害薬の併用では48時間以内）で、血腫拡大で重くなるおそれが高いときに妥当とする</td><td><b>プリズバインド</b>（イダルシズマブ）：1回 5 g。効能は生命を脅かす出血か止血困難な出血での中和</td></tr>
             <tr><td>Xa 阻害薬</td><td>アンデキサネット アルファ（B・低）を妥当とする</td><td><b>オンデキサ</b>（アンデキサネット アルファ）：最終投与からの時間と量で、A法（400 mg を 30 mg/分のあと 480 mg を2時間）か B法（800 mg を 30 mg/分のあと 960 mg を2時間）を選ぶ。効能は生命を脅かす出血か止血困難な出血での中和で、抗凝固作用が残っていると推定される人にだけ使い、血栓塞栓症に注意する</td></tr>
             <tr><td>抗血小板薬</td><td>血小板輸血は勧められない（D・高）</td><td>—</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>見直す薬と、日本の電子添文</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">見直す薬と、日本の電子添文</span><span class="fd__sum fdx">厚労省の指針は降圧薬・睡眠薬・抗不安薬・抗うつ薬・抗精神病薬・抗ヒスタミン薬などをふらつき・転倒の原因に挙げる。Beers 2023 は転倒・骨折の既往がある人で抗コリン薬・抗精神病薬・ベンゾジアゼピン・Z-drug などを、より安全な代わりがなければ避け、中枢に作用する薬 3剤以上も避ける（High/Strong）。電子添文の記載も表に</span></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>見直しの対象として挙げる薬</th></tr></thead>
           <tbody>
@@ -673,12 +718,11 @@
             <tr><td>クエチアピン（セロクエル）</td><td>効能にせん妄は入っていない。糖尿病とその既往などで禁忌</td></tr>
             <tr><td>リスペリドン（リスパダール）</td><td>効能にせん妄は入っていない</td></tr>
           </tbody></table></div>
-        <p class="lede">2011年の厚労省の通知（保医発0928第1号）は、器質的疾患に伴うせん妄・精神運動興奮状態・易怒性にクエチアピン・ハロペリドール（内服と注射）・ペロスピロン・リスペリドンを使った場合を原則として審査上認めるとし、用量は書いていない。</p>
-      </div>
+        <p class="lede">2011年の厚労省の通知（保医発0928第1号）は、器質的疾患に伴うせん妄・精神運動興奮状態・易怒性にクエチアピン・ハロペリドール（内服と注射）・ペロスピロン・リスペリドンを使った場合を原則として審査上認めるとし、用量は書いていない。</p></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">流れ図と、要点7つ（CFS は2週間前の状態で付ける・治療の強さは本人の意向と ACP を確かめて決める・薬の見直し・抗凝固中の中和・帰すかどうか・入院後のせん妄を防ぐ加算・4Ms と CGA の使い分け）</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>ふだんの状態からどれだけ落ちたかで重さを測る。高齢者は体の予備力が小さいので、肺炎や心筋梗塞も「元気がない」「食べない」「動けない」という形で出やすい。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>裏の病気とせん妄を先に確かめ、抗凝固中の頭部外傷は CT を省かない</b><span>共通の入口で急性疾患とせん妄を確かめたあと、左は日本の脳卒中治療 GL 2021〔改訂2025〕・厚労省の高齢者の医薬品適正使用の指針・安全な薬物療法 GL 2015・電子添文、右は米国 ACEP 2023・英国 NICE NG232・World Falls GL 2022・Beers 2023 を流れにしたもの。箱には要点だけを書いた。くわしい条件・量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">「なんとなく元気がない」「動けない」「転んだ」高齢者</span><span class="fc__sub">2週間前の状態と変化の時期を家族や施設に聞く</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">年のせいと決める前に、裏の急性疾患を探す</span><span class="fc__sub">熱がなくても感染症を探す。手がかりは早見表</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>4AT が 4点以上？</span><small>低活動型を見落とさない。項目は早見表</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">せん妄として原因を探す</span><span class="fc__sub">原因を探し、入院を考える。下の評価も行う</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">転倒と薬を評価する</span><span class="fc__sub">転んだ理由とけがを両方診る</span></div><div class="fc__fork"><span>どう扱うか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（脳卒中治療 GL〔改訂2025〕・厚労省の指針・安全な薬物療法 GL 2015・電子添文）</p><div class="fc__qrow"><div class="fc__q"><span>抗凝固薬を飲んでいて頭を打った？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">頭部 CT を撮る。出血があれば中和を考える</span><span class="fc__sub">推奨は外傷でない脳出血のもの（早見表）</span></div></div></div><div class="fc__arrow"><span>いいえ、または CT のあと</span></div><div class="fc__box"><span class="fc__t">症状の原因になりうる薬を見直す</span><span class="fc__sub">疑えば可能な限り中止して経過をみる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">眠れない・落ち着かないという理由で、ベンゾジアゼピンや抗ヒスタミン薬を新しく始めない</span><span class="fc__sub">STOPP-J は可能な限り控える（推奨度 強）</span></div><p class="fc__foot">救急外来のせん妄・転倒・CFS の使い方は、確かめた日本の資料にない。STOPP-J は 75歳以上と、75歳未満でもフレイル〜要介護の人を対象に、慢性期、特に1か月以上の長期投与を基本とし、短期でも十分に注意するとする。2025 年版（本文未確認）で H2 受容体拮抗薬と抗血小板薬はリストから削除された。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・英国（ACEP 2023・NICE NG232・World Falls GL 2022・Beers 2023）</p><div class="fc__qrow"><div class="fc__q"><span>抗凝固薬か、アスピリン以外の抗血小板薬を飲んでいて頭を打った？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">判定ルールで CT を省かない</span> <span class="fc__cls">Level C</span><span class="fc__sub">NICE NG232 の CT の時間は早見表</span></div></div></div><div class="fc__arrow"><span>いいえ、または CT のあと</span></div><div class="fc__qrow"><div class="fc__q"><span>医療を要するけが・12か月に2回以上・1時間以上起き上がれない・フレイル・意識消失の疑いのどれか？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">高リスクとして多因子評価をする</span> <span class="fc__cls">1B</span><span class="fc__sub">臥位と立位の血圧と心電図をとる（1B）</span></div></div></div><div class="fc__arrow"><span>いいえ、または評価と並行して</span></div><div class="fc__box fc__box--x"><span class="fc__t">転倒とせん妄を増やす薬を避ける</span> <span class="fc__cls">Moderate / Strong</span><span class="fc__sub">ベンゾジアゼピン・Z-drug・第一世代 H1</span></div><p class="fc__foot">World Falls GL 2022 は転倒によるけがの管理を対象外とする。ACEP の対象は GCS 14〜15（14 なら受傷2時間で 15 に戻る）の軽症頭部外傷で、帰宅時に遅れて出る出血の症状を伝えるとする（Level C、合意）。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -691,11 +735,11 @@
           <li><b>入院したら、日本の制度に沿ってせん妄を防ぐ</b>：せん妄ハイリスク患者ケア加算（令和8年度 100点、入院中1回）は、対象病棟の全入院患者に、入院前か入院後3日以内にリスク因子を確かめる。因子は 70歳以上、脳器質的障害、認知症、アルコール多飲、せん妄の既往、リスクとなる薬剤（特にベンゾジアゼピン系）の使用、全身麻酔を要する手術で、1つでもあれば見当識の維持、脱水の治療、リスクとなる薬剤の漸減・中止、早期離床、疼痛管理、睡眠管理、本人と家族への情報提供を行う。総合機能評価加算（50点）は、65歳以上などで ADL・認知機能・意欲を総合的に評価して入退院支援を行った場合に算定する。</li>
           <li><b>全体を見る枠組みを使い分ける</b>：救急では 4Ms で抜けを探す。抜けが見つかった人は、入院後に CGA で深く評価する。4Ms は米国 IHI の Age-Friendly Health Systems の枠組みで、What Matters（本人の目標）、Medication、Mentation（認知症・うつ・せん妄）、Mobility を見る。老年医学の 5Ms は、Mentation を Mind と呼び、Multicomplexity（多疾患と複雑な事情）を足したものだ。DEEP-IN は米国の外来の機能評価の覚え方（Sherman 2001）で、D（Delirium・dementia・depression・drugs）、E（Eyes）、E（Ears）、P（Physical performance と falls）、I（Incontinence）、N（Nutrition）を拾う。日本の CGA GL 2024 は CGA によるスクリーニングを推奨し（エビデンスの強さ B・推奨度 1）、CGA7 は 5分以内でできる。ICF（WHO 2001、厚労省の日本語版 2002）は、心身機能・身体構造、活動、参加を、環境因子と個人因子と合わせて見る。生物心理社会モデル（Engel 1977）は、病気を体だけでなく心理と社会の面からも見る考え方だ。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">救急外来のせん妄の見つけ方は確かめた日本の資料になく、ICU は J-PAD 2014 が CAM-ICU と ICDSC を挙げる（A）。SIGN は救急と急性期病院で 4AT を使う（strong）。始めない薬・せん妄の薬・転倒の評価・抗凝固中の頭部外傷・フレイルの違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -706,11 +750,11 @@
             <tr><td>転倒の評価</td><td>救急で転倒した人の評価を書いた日本の GL は、確かめた日本の資料にない（読めたのは介護施設内の転倒のステートメント 2021 だけ）</td><td>World Falls：受診時の問診と高リスクの判定（E）、高リスクの人に多因子評価（1B）、原因不明の転倒は失神と同じように調べる（1A）</td></tr>
             <tr><td>抗凝固中の頭部外傷</td><td>CT の適応と外傷の出血の扱いは、頭部外傷治療・管理のガイドライン 第4版の本文を確かめられず未確認。外傷でない脳出血には脳卒中治療 GL が PCC（B・高）、ビタミン K（B・低）、イダルシズマブ・アンデキサネット（B・低）を妥当とする</td><td>ACEP：判定ルールで CT を省かない（Level C）。最初の CT が陰性で神経所見がふだんどおりならルーチンの再 CT をせず、ほかに経過観察の理由がなければルーチンの入院もしない（Level B）。NICE：65歳以上で意識消失か健忘があれば 8時間以内（8時間を過ぎて来たら1時間以内）に CT を撮る。ほかに適応がなくても抗凝固中は CT を考慮（8時間以内、8時間を過ぎて来たら1時間以内）</td></tr>
             <tr><td>フレイル</td><td>CFS 日本語版 v2.0（JA）。CGA GL 2024 はフレイル評価を提案（C・2）。J-CHS 2020 は5項目のうち3項目以上でフレイル。CFS で救急の方針を決める日本の GL は確かめた日本の資料にない</td><td>CFS v2.0（65歳以上、2週間前の状態）。World Falls は CFS 4 以上をフレイルとする。救急では CFS 5 以上で 30日死亡の AUC 0.82</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（86歳・アピキサバンとゾルピデムを内服・倒れていて額に皮下血腫・呼びかけで目を開けるがすぐ眠る）：何を考え、何をするか</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>86歳の女性。娘と2人で暮らしている。2日前から食べる量が減って元気がなく、今朝トイレの前で倒れているのを娘が見つけた。額に皮下血腫がある。心房細動でアピキサバン 5 mg を1日2回（最後は昨夜 21時、来院は朝 8時）、不眠でゾルピデム 5 mg を飲んでいる。体重は 62 kg で、血清クレアチニンは 0.8 mg/dL だ。体温 37.3℃、心拍 98/分、血圧 104/60 mmHg、SpO2 95%。呼びかけで目を開けるがすぐ眠り、12月から月を逆に言う課題は途中でやめる。2週間前は身の回りのことは自分ででき、買い物と金銭管理は娘がしていた。何を考え、何をするか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -727,11 +771,10 @@
             <tr><td>フレイルと転倒</td><td>CFS は 5（軽度の虚弱）で、治療の強さは本人と娘に ACP の話し合いがあるかを確かめて決める（高齢者救急の提言 2024）</td><td><b>World Falls</b>：フレイル（CFS 4 以上）があり意識消失も否定できないので、転倒の高リスクとし（E）、多因子評価をする（1B）</td></tr>
             <tr><td>ゾルピデム</td><td>STOPP-J 2015 が漫然と長期投与せず減量・中止を検討するとしている（中・強）</td><td><b>Beers 2023</b>：避ける薬に挙げる（Moderate/Strong）</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">指針・電子添文・試験など32件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>日本老年医学会・日本医療研究開発機構研究費「高齢者の薬物治療の安全性に関する研究」研究班 編. 高齢者の安全な薬物療法ガイドライン2015. メジカルビュー社, 2015（p.22、p.26-31「特に慎重な投与を要する薬物のリスト」）.</li>
         <li>厚生労働省 第21回高齢者医薬品適正使用検討会 資料3「新しい高齢者の安全な薬物療法ガイドライン（高齢者の安全な薬物療法ガイドライン2025）」（2025年12月25日）.</li>
@@ -766,7 +809,7 @@
         <li>Sherman FT. Functional assessment: easy-to-use screening tools speed initial office work-up. Geriatrics 2001;56(8):36-40.</li>
         <li>Engel GL. The need for a new medical model: a challenge for biomedicine. Science 1977;196(4286):129-136.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -789,6 +832,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>
