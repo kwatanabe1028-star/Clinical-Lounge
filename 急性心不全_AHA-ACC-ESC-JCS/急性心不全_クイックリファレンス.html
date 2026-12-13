@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>急性心不全 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 急性心不全：模式図の部品 ---- */
+    .dgm__svg .lng { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.4; }
+    .dgm__svg .wat { fill: color-mix(in srgb, var(--lg-blue) 45%, #fff); }
+    .dgm__svg .lmb.wrm { fill: color-mix(in srgb, var(--lg-amber) 35%, #fff); stroke: var(--lg-amber); stroke-width: 1.2; }
+    .dgm__svg .lmb.cld { fill: #fff; stroke: var(--lg-text-faint); stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .dgm__svg .us { fill: color-mix(in srgb, var(--lg-ink) 82%, #fff); }
+    .dgm__svg .rb { fill: color-mix(in srgb, var(--lg-ink) 95%, #000); }
+    .dgm__svg .pl { fill: none; stroke: #fff; stroke-width: 2.4; }
+    .dgm__svg .al { fill: none; stroke: #fff; stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .75; }
+    .dgm__svg .bln { fill: none; stroke: #fff; stroke-width: 3; opacity: .9; }
+    /* 地図：日欧とも縦1列 */
+    #fcMap .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="急性心不全">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Acute Heart Failure</span>
+      <h1 class="lg-pagehead__ttl">急性心不全</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。とくに、うっ血と低灌流の2つで最初の薬を選ぶ理由と、利尿薬の効き方を早く測る理由、強心薬の推奨の強さが国で違う理由を扱います。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">最初の10分で呼吸不全と心原性ショックを見つけて手を打ち、次の1時間で、うっ血と低灌流があるかどうかから最初の薬を選ぶ。<br>原因を並行して探し、予後を良くする内服を入院中に始めてから帰す。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">呼吸不全</span><span class="fdx">日本は、呼吸数 25回/分超・SpO2 90%未満の呼吸不全に速やかに NPPV を始める（I/A）。</span></li><li><span class="tag fdx">日本・ショック</span><span class="fdx">収縮期血圧 90 mmHg 未満か平均血圧 60 mmHg 未満で低灌流があれば、心原性ショックとして扱う（図30）。</span></li><li><span class="tag fdx">最初の薬</span><span class="fdx">日本は、うっ血があればループ利尿薬（I）を使い、血圧が保たれていれば血管拡張薬を考慮し（IIb）、低灌流があれば強心薬を考慮する（IIa、図32）。</span></li><li><span class="tag fdx">日本・利尿薬</span><span class="fdx">ループ利尿薬は受診から1時間以内に静注し、1〜2時間後に尿量と尿中ナトリウムで効き方を見る（図35）。</span></li><li><span class="tag fdx">カルペリチド</span><span class="fdx">日本 2025 GL は本文で、急性非代償性心不全へのルーチン使用を推奨しない（p.108）。</span></li><li><span class="tag fdx">日本・退院まで</span><span class="fdx">GDMT はできるだけ早く導入し、退院後も至適用量へ調整を続ける（I/B-R）。</span></li></ul>
+
+      <figure class="dgm" id="dgmKey"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>うっ血（湿っているか）と灌流（温かいか）の2つで、最初の一手が決まる</b><span>模式図。Nohria-Stevenson 分類（Nohria 2003）の4つの型を、肺の水と手足の温かさで描いた。日本 2025 GL は同じ2つの軸（うっ血、低心拍出・組織低灌流）で初期治療を分け、利尿薬 I、血管拡張薬 IIb、強心薬 IIa とする（図30・図32）。入院する人の多くは Warm & Wet</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="Warm & Wet の模式図。肺に水がたまり、手足は温かい"><path class="lng" d="M40 14C24 16 14 40 14 62C14 80 22 88 34 88C42 88 46 82 46 74V22C46 17 44 14 40 14z"/><path class="lng" d="M62 14C78 16 88 40 88 62C88 80 80 88 68 88C60 88 56 82 56 74V22C56 17 58 14 62 14z"/><path class="wat" d="M15 66H46V74C46 82 42 88 34 88C22 88 15 80 15 66z"/><path class="wat" d="M56 66H87C87 80 80 88 68 88C60 88 56 82 56 74z"/><rect class="lmb wrm" x="104" y="18" width="40" height="70" rx="18"/><text x="40" y="106">肺</text><text x="112" y="106">手足</text><text x="10" y="140">水がたまる・温かい</text></svg><b>Warm & Wet（B）</b><span>うっ血あり・灌流は保たれる</span><em class="dgm__chip" data-pre="最初の一手：">利尿薬</em><small>血圧が保たれていれば血管拡張薬を考慮</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="Cold & Wet の模式図。肺に水がたまり、手足は冷たい"><path class="lng" d="M40 14C24 16 14 40 14 62C14 80 22 88 34 88C42 88 46 82 46 74V22C46 17 44 14 40 14z"/><path class="lng" d="M62 14C78 16 88 40 88 62C88 80 80 88 68 88C60 88 56 82 56 74V22C56 17 58 14 62 14z"/><path class="wat" d="M15 66H46V74C46 82 42 88 34 88C22 88 15 80 15 66z"/><path class="wat" d="M56 66H87C87 80 80 88 68 88C60 88 56 82 56 74z"/><rect class="lmb cld" x="104" y="18" width="40" height="70" rx="18"/><text x="40" y="106">肺</text><text x="112" y="106">手足</text><text x="10" y="140">水がたまる・冷たい</text></svg><b>Cold & Wet（C）</b><span>うっ血あり・低灌流</span><em class="dgm__chip is-hot" data-pre="最初の一手：">利尿薬と強心薬</em><small>血圧が低ければ先に昇圧薬。反応がなければ機械的補助循環</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="Cold & Dry の模式図。肺に水はなく、手足は冷たい"><path class="lng" d="M40 14C24 16 14 40 14 62C14 80 22 88 34 88C42 88 46 82 46 74V22C46 17 44 14 40 14z"/><path class="lng" d="M62 14C78 16 88 40 88 62C88 80 80 88 68 88C60 88 56 82 56 74V22C56 17 58 14 62 14z"/><rect class="lmb cld" x="104" y="18" width="40" height="70" rx="18"/><text x="40" y="106">肺</text><text x="112" y="106">手足</text><text x="10" y="140">水はない・冷たい</text></svg><b>Cold & Dry（L）</b><span>うっ血なし・低灌流</span><em class="dgm__chip" data-pre="最初の一手：">補液</em><small>必要なら強心薬を足す</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="Warm & Dry の模式図。肺に水はなく、手足は温かい"><path class="lng" d="M40 14C24 16 14 40 14 62C14 80 22 88 34 88C42 88 46 82 46 74V22C46 17 44 14 40 14z"/><path class="lng" d="M62 14C78 16 88 40 88 62C88 80 80 88 68 88C60 88 56 82 56 74V22C56 17 58 14 62 14z"/><rect class="lmb wrm" x="104" y="18" width="40" height="70" rx="18"/><text x="40" y="106">肺</text><text x="112" y="106">手足</text><text x="10" y="140">水はない・温かい</text></svg><b>Warm & Dry（A）</b><span>うっ血も低灌流もない</span><em class="dgm__chip" data-pre="最初の一手：">呼吸・循環を保つ</em><small>息切れのほかの原因を探す</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">最初の10分で呼吸不全とショックに手を打つ・うっ血と低灌流の2つで最初の薬を選ぶ・原因を探し入院中に内服を整えて帰すの3ステップと、落とし穴3つ（カルペリチドをルーチンに使わない・非代償の時期に β遮断薬を新しく始めない・トルバプタンは入院で始めナトリウムを何度も測る）</span></summary><div class="fd__body"><p class="kp1__lede">急性心不全の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>最初の10分で、呼吸不全とショックに手を打つ</b><span>日本は、呼吸数 25回/分超・SpO<sub>2</sub> 90%未満の呼吸不全に速やかに NPPV を始める（I/A）。SpO<sub>2</sub> 90%未満か PaO<sub>2</sub> 60 mmHg 未満なら酸素を使う（I/C-EO）。収縮期血圧 90 mmHg 未満か平均血圧 60 mmHg 未満で低灌流があれば、心原性ショックとして扱う（図30）。欧州 2026 も呼吸不全と酸素の値は同じで、酸素は I/C、NPPV は IIa/B2 とする。心原性ショックには血圧の境目を置かず、乳酸 2 mmol/L 超などの低灌流で判断する（7.3.4）。</span></li>
+        <li><span class="kp1__no">2</span><b>うっ血と低灌流の2つで、最初の薬を選ぶ</b><span>日本は、うっ血があればループ利尿薬（I）を使い、血圧が保たれていれば血管拡張薬を考慮し（IIb）、低灌流があれば強心薬を考慮する（IIa、図32）。ループ利尿薬は受診から1時間以内に静注し、1〜2時間後に尿量と尿中ナトリウムで効き方を見る（図35）。</span></li>
+        <li><span class="kp1__no">3</span><b>原因を探し、入院中に内服を整えて帰す</b><span>日本は MR.CHAMPH の語呂で ACS・不整脈・高血圧緊急症などを探す（図30）。GDMT はできるだけ早く導入し、退院後も至適用量へ調整を続ける（I/B-R）。退院後14日以内の外来受診を考慮する（IIa/B-NR）。米国は7日以内（2a/B-NR）とし、欧州 2026 は退院後6週の間に頻回に診る（I/B2）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>カルペリチドをルーチンに使わない</b>：日本で使える薬だが、日本 2025 GL は本文で、急性非代償性心不全へのルーチン使用を推奨しない（p.108）。添付文書は 0.1 µg/kg/分で始め、重篤な低血圧・心原性ショック・右室梗塞・脱水を禁忌とし、60分で改善しなければほかの治療に移るとする</li>
+          <li><b>非代償の時期に β遮断薬を新しく始めない</b>：日本は本文で、急性非代償性心不全での経口β遮断薬の新規投与を禁忌とする（p.103）。心機能が低下した人で、血行動態が不安定な非代償期に心拍数を下げる目的で経口β遮断薬を使わない（III Harm/C-EO、推奨表41）。カルベジロールとビソプロロールの添付文書も「強心薬又は血管拡張薬を静脈内投与する必要のある心不全」「非代償性の心不全」を禁忌とする。すでに飲んでいる β遮断薬は、なるべく続ける（p.70）。ただし、血行動態の不安定化、症候性低血圧、高度腎機能障害があれば減量や中止を考え、安定したら GDMT を最適化する（p.114〜115）</li>
+          <li><b>トルバプタンは入院で始め、ナトリウムを何度も測る</b>：添付文書は入院下での開始を警告し、投与開始の4〜6時間後と8〜12時間後に血清ナトリウムを測るとする。血清ナトリウム 125 mEq/L 未満や高齢者では、半量の 7.5 mg から始めるのが望ましい。ループ利尿薬などほかの利尿薬と併用する</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>急性心不全では、最初の10分で呼吸不全と心原性ショックを見つけ、その場で手を打ちます。
+
+日本のガイドラインは、呼吸数が25回を超え、SpO2 が90%を下回る呼吸不全には、すぐに NPPV を始めるとしています。陽圧で肺胞が開き、胸の中の圧が上がって左室の負担が減るので、挿管を避けられることが多いからです。収縮期血圧が90を下回るか平均血圧が60を下回り、手足が冷たい、尿が出ない、乳酸が高いといった低灌流があれば、心原性ショックとして扱います。
+
+次の1時間で、うっ血と低灌流の2つを見て、最初の薬を選びます。肺や体に水がたまっていればループ利尿薬を使い、血圧が保たれていれば血管拡張薬を考えます。低灌流があるときに初めて強心薬を考えます。Nohria と Stevenson が示した、温かいか冷たいか、湿っているか乾いているかの4つの型は、この考え方を一目で表しています。
+
+ループ利尿薬は、受診から1時間以内に静注します。量はフロセミドで20から40ミリグラム以上、すでに飲んでいる人には内服量の1から2倍です。1から2時間後に尿量と尿中ナトリウムで効き方を確かめます。日本は尿量を体重あたりで見るので、60キロの人なら1時間に90から120ミリリットルを超えれば効いています。足りなければ倍に増やすか、サイアザイドやトルバプタンを足します。トルバプタンは入院して始め、血清ナトリウムを何度も測ります。
+
+日本では、カルペリチドやニコランジルといった血管拡張薬も使えます。ただ、カルペリチドをルーチンに使うことは勧められていません。血圧が低い人、右室梗塞、脱水のある人には、どの血管拡張薬も使いません。
+
+治療と並行して、引き金を探します。日本は MR.CHAMPH という語呂で、急性冠症候群、不整脈、高血圧緊急症、肺塞栓などを挙げています。急性冠症候群を疑えば、緊急の冠動脈造影を考えます。
+
+強心薬の推奨の強さは、国によって違います。心原性ショックで、米国は強心薬をクラス1とし、欧州はクラス2bにとどめ、日本は2aとしています。どの国にも、強心薬で死亡が減ると示した試験はありません。米国は、どこでもすぐ使えて扱い慣れていることから、輸液と昇圧薬でも低灌流が続くときの最初の手としてクラス1にしました。一方で欧州は、不整脈や心筋虚血が増えることを理由に、標準治療に反応しないときに限っています。どの国も、低灌流のない人にはルーチンに使いません。
+
+入院は、予後を良くする薬を始める機会でもあります。飲んでいる薬はなるべく続け、状態が落ち着いたら、SGLT2 阻害薬や ARNI などを早く始め、退院後も増やします。退院前にうっ血が残っていないかを確かめ、日本では退院後14日以内に外来で診ることを考えます。
+
+退院後の3から6か月は再入院の多い時期なので、退院までの準備が、その後の経過を左右します。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国・欧州の量は、日本の承認用量と違うものがあります）。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">2</span>早見：病型と最初の治療</a></li>
+      <li><a href="#dx" data-short="診断"><span class="n">3</span>診断：BNP・エコー・X線</a></li>
+      <li><a href="#cause" data-short="原因"><span class="n">4</span>原因と増悪因子</a></li>
+      <li><a href="#resp" data-short="呼吸"><span class="n">5</span>酸素と NPPV</a></li>
+      <li><a href="#diur" data-short="利尿薬"><span class="n">6</span>利尿薬</a></li>
+      <li><a href="#vaso" data-short="拡張薬"><span class="n">7</span>血管拡張薬</a></li>
+      <li><a href="#ino" data-short="強心薬"><span class="n">8</span>強心薬と昇圧薬</a></li>
+      <li><a href="#shock" data-short="ショック"><span class="n">9</span>心原性ショック</a></li>
+      <li><a href="#gdmt" data-short="退院"><span class="n">10</span>入院中の内服と退院</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">11</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日米欧とも、<b>呼吸とショックに手を打つ → うっ血と灌流で治療を選ぶ → 原因を探して治す</b>の順です。違うのは、日本が時間の枠（10分・60分・60分）で図を組むのに対して欧州は4つの臨床像で分けること、米国には流れ図がないこと、強心薬の推奨の強さです。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>最初の10分で呼吸とショックに手を打ち、次の1時間でうっ血と低灌流から治療を選ぶ</b><span>日本と欧州の図を、救急外来の順に並べた。どちらも、治療と並行して、すぐ治すべき原因（ACS・不整脈・高血圧緊急症・肺塞栓など）を探す。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（JCS/JHFS 2025 GL 図30・図32）</p><div class="fc__box"><span class="fc__t">10分以内：トリアージ</span><span class="fc__sub">意識・四肢冷感・血圧・SpO<sub>2</sub>・心電図モニター</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>呼吸不全？</span><small>呼吸数 25回/分超・SpO<sub>2</sub> 90%未満</small></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box"><span class="fc__t">酸素・NPPV・HFNC・挿管</span><span class="fc__sub">NPPV は I/A（推奨表46）</span></div></div></div><div class="fc__arrow"><span>並行して</span></div><div class="fc__qrow"><div class="fc__q"><span>心原性ショック？</span><small>低灌流（四肢冷感・乏尿・乳酸 2 mmol/L 超を参考）と、SBP 90 未満か MBP 60 未満</small></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">うっ血がなければ補液。強心薬、改善が乏しければ MCS</span> <span class="fc__cls">IIa</span><span class="fc__sub">呼吸管理。ACS を除外する（図33）</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__qrow"><div class="fc__q"><span>次の60分以内：ACS が疑わしい？</span></div><div class="fc__side"><span class="fc__yes"><span>疑わしい</span></span><div class="fc__box fc__box--x"><span class="fc__t">緊急 CAG・PCI/CABG</span><span class="fc__sub">適応を検討し、並行してうっ血と低灌流で治療を選ぶ</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">うっ血と低灌流で分ける</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">うっ血だけ</span><span class="fc__sub">利尿薬 I、血管拡張薬 IIb</span></div><div class="fc__box"><span class="fc__t">うっ血と低灌流</span><span class="fc__sub">利尿薬 I、強心薬 IIa（±MCS）</span></div><div class="fc__box"><span class="fc__t">低灌流だけ</span><span class="fc__sub">補液（±強心薬）</span></div><div class="fc__box"><span class="fc__t">どちらもない</span><span class="fc__sub">呼吸・循環を保つ</span></div></div></div><div class="fc__arrow"><span>次の60分以内</span></div><div class="fc__box"><span class="fc__t">MR.CHAMPH で原因を探す</span><span class="fc__sub">効果を判定し、入院先を決める</span></div><p class="fc__foot">図30 は時間で3段（10分以内・次の60分以内・次の60分以内）に分ける。推奨クラスと呼吸不全の基準（推奨表46）は図30 にはなく、図32（利尿薬 I、血管拡張薬 IIb、強心薬 IIa）・推奨表39・推奨表46 から足した。図30 では、緊急 CAG の箱からうっ血・血行動態の評価へ矢印が戻る（ACS でも並行して治療を選ぶ）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2026 Figure 13）。米国 2022 は図なし</p><div class="fc__box"><span class="fc__t">急性の原因と臨床像を同時に探す</span><span class="fc__sub">原因は CHAMPIT で探す</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">4つの臨床像（重なることもある）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">心原性ショック</span><span class="fc__sub">強心薬・昇圧薬・MCS、要れば利尿薬</span></div><div class="fc__box"><span class="fc__t">急性肺水腫</span><span class="fc__sub">利尿薬、SBP 110 超で血管拡張薬</span></div><div class="fc__box"><span class="fc__t">非代償性左心不全</span><span class="fc__sub">利尿薬</span></div><div class="fc__box"><span class="fc__t">非代償性右心不全</span><span class="fc__sub">輸液の最適化と利尿薬</span></div></div></div><div class="fc__arrow"><span>どの臨床像でも</span></div><div class="fc__box"><span class="fc__t">低酸素なら換気補助</span><span class="fc__sub">酸素 I/C、NPPV IIa/B2</span></div><p class="fc__foot">Figure 13 では、換気補助は臨床像と治療の間にあり、どの臨床像でも治療より先に考える。このページの図では、4つの臨床像に共通なので最後の箱にまとめた。心原性ショックはショックチームに相談する。推奨クラスは推奨表9・10 から足した（利尿薬 I/A、血管拡張薬・強心薬・昇圧薬は IIb/C）。米国 2022 AHA/ACC/HFSA GL に急性期の流れ図はなく、うっ血の程度と灌流の適否を評価して振り分ける（1/C-LD、9.1）。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：病型と最初の治療</span></div>
+      <p class="lede">病型の分け方は国で違いますが、どれも「うっ血があるか」と「臓器への灌流が足りているか」を見ています。日本 2025 GL は、うっ血（肺うっ血・体うっ血）と低心拍出・組織低灌流の2つの軸で初期治療を決め、クリニカルシナリオは「初期対応のために提唱された」とだけ書いて表にしていません（p.96）。</p>
+      <div class="box">
+        <h3>うっ血と灌流の4つの型（Nohria-Stevenson） <span class="en">JP · EU · US</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>型（低灌流のあるものから）</th><th>日本（JCS/JHFS 2025 GL 図30・図32）</th><th>欧州（ESC 2026 Figure 13・推奨表9）</th><th>米国（2022 GL 9.1）</th></tr></thead>
+          <tbody>
+            <tr><td>Cold &amp; Wet（C）<span class="sub">うっ血あり・低灌流</span></td><td>利尿薬（I）と強心薬（IIa）、必要なら MCS</td><td>心原性ショックとして、強心薬・昇圧薬（どちらも IIb/C）と MCS、必要なら利尿薬。ショックチームに相談する</td><td>うっ血の程度と灌流の適否を評価して、振り分けと最初の治療を決める（1/C-LD）。型ごとの推奨はない</td></tr>
+            <tr><td>Cold &amp; Dry（L）<span class="sub">うっ血なし・低灌流</span></td><td>補液（±強心薬）。利尿過剰・脱水なら利尿薬を減らすか補液（図32）</td><td>型としては扱わない</td><td>同上</td></tr>
+            <tr><td>Warm &amp; Wet（B）<span class="sub">うっ血あり・灌流は保たれる</span></td><td>利尿薬（I）、血圧が保たれていれば血管拡張薬（IIb）</td><td>非代償性左心不全はループ利尿薬の静注（I/A）。急性肺水腫で SBP 110 mmHg 超なら血管拡張薬も（IIb/C）</td><td>同上。入院する人の多くはこの型（本文）</td></tr>
+            <tr><td>Warm &amp; Dry（A）<span class="sub">うっ血も低灌流もない</span></td><td>呼吸・循環を保つ（図30）</td><td>型としては扱わない</td><td>同上</td></tr>
+          </tbody></table></div>
+        <p class="derived">型の名前と定義は Nohria 2003（452人。B と C は1年の死亡・緊急移植が多い）。どの資料も、1人の患者で型が重なり、時間で移ると書く。</p>
+      </div>
+      <div class="box">
+        <h3>クリニカルシナリオ（CS1〜5）と、それぞれで見る章 <span class="en">Mebazaa 2008</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>CS</th><th>定義（来院時の収縮期血圧と症状）</th><th>このページで見る章と、各 GL の推奨</th></tr></thead>
+          <tbody>
+            <tr><td>CS1</td><td>呼吸困難・うっ血で、収縮期血圧 140 mmHg 超</td><td>血管拡張薬（日本 IIb/B-NR、欧州 SBP 110 超で IIb/C）と NPPV（日本 I/A）。急性肺水腫は水の再分布が主（日本 p.98〜99）</td></tr>
+            <tr><td>CS2</td><td>呼吸困難・うっ血で、収縮期血圧 100〜140 mmHg</td><td>体液貯留があればループ利尿薬（日本 I/C-EO）</td></tr>
+            <tr><td>CS3</td><td>呼吸困難・うっ血で、収縮期血圧 100 mmHg 未満</td><td>低灌流を探す。強心薬（日本 IIa）、ショックなら「心原性ショック」</td></tr>
+            <tr><td>CS4</td><td>呼吸困難・うっ血に、急性冠症候群の徴候がある</td><td>緊急 CAG・PCI/CABG の適応を検討（日本 図30）</td></tr>
+            <tr><td>CS5</td><td>孤立性の右室不全</td><td>欧州 2026 Figure 13：非代償性右心不全は輸液の最適化と利尿薬。肺塞栓と右室を含む心筋梗塞を除外する（7.3.2）</td></tr>
+          </tbody></table></div>
+        <p class="derived">CS は救急・来院後6〜12時間の初期対応のために、欧米の専門家が作った分類（Mebazaa 2008）。ガイドラインの推奨ではなく、右の列はこのページの各章の推奨につないだもの。</p>
+      </div>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：BNP・エコー・X線</span></div><span class="fd__sum fdx">日本は BNP・NT-proBNP で診断と除外をし（I/A）、入院・増悪時の境目は BNP 100、NT-proBNP 300 pg/mL。欧州 2026 も同じ値を除外に使い、NT-proBNP には年齢で変える「可能性が高い値」を置く。胸部X線は日米欧とも撮る。肺エコーは日本 IIa/B-NR。値の比べは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心不全の息切れは、左室の充満圧が上がり、肺の間質と肺胞に水がしみ出して起きます。ナトリウム利尿ペプチドは心室の壁が引き伸ばされると出るので、低ければ心不全らしくないと言えます。エコーと胸部X線は、水がどこにあるかと、原因の心臓病を見る検査です。</p>
+      <figure class="dgm" id="dgmLus"><figcaption><b>胸膜から縦に伸びる B ラインが1つの視野に3本以上あれば異常とする</b><span>模式図（縮尺は実際と違う）。日本 2025 GL は、1つの視野に3本以上の B ラインを異常とし（p.40）、肺うっ血の評価に肺エコーを考慮する（IIa/B-NR、推奨表6）。B ラインは肺炎や非心原性肺水腫でも出るので、両側の複数の部位で見て、心エコー・ナトリウム利尿ペプチドと合わせて判断する</span></figcaption><ol class="dgm__l" style="--dgm-n:2"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="肺エコーの A ラインの模式図。胸膜の線の下に、胸膜と平行な横の線が繰り返す"><path class="us" d="M80 8L150 120H10z"/><path class="rb" d="M80 8L10 120H34L80 36zM80 8L150 120H126L80 36z"/><path class="pl" d="M58 44H102"/><path class="al" d="M44 70H116M30 92H130"/><text x="4" y="140">胸膜と平行な横の線</text></svg><b>A ライン</b><span>胸膜の反射が繰り返して見える</span><em class="dgm__chip" data-pre="意味：">空気が多い</em><small>正常の肺で見える</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="肺エコーの B ラインの模式図。胸膜から画面の下まで縦に伸びる明るい線が3本ある"><path class="us" d="M80 8L150 120H10z"/><path class="rb" d="M80 8L10 120H34L80 36zM80 8L150 120H126L80 36z"/><path class="pl" d="M58 44H102"/><path class="bln" d="M58 44L52 120M80 44V120M102 44L108 120"/><text x="4" y="140">胸膜から縦に3本</text></svg><b>B ライン（3本以上）</b><span>胸膜から画面の下まで届く縦の線</span><em class="dgm__chip is-hot" data-pre="意味：">間質に水がある</em><small>肺炎や非心原性肺水腫でも出る</small></li></ol></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>BNP・NT-proBNP で診断と除外をする</b>：日本は心不全の診断・除外に測る（I/A、推奨表3）。入院・増悪時のカットオフ値は BNP 100 pg/mL、NT-proBNP 300 pg/mL（表13）。欧州 2026 も BNP 100 未満、NT-proBNP 300 未満で非代償性心不全の可能性が低いとする（p.5387）。米国も診断・除外に 1/A で、値は推奨に書かない。</li>
+          <li><b>心エコーは早く行う</b>：日本は増悪の原因や血行動態をつかむために行い（I/C-LD、推奨表4）、急性期は可及的速やかに行う（p.97）。欧州 2026 は NT-proBNP が高い人と、臨床的に強く疑う人に行うとする（本文 p.5387）。米国は新規発症・疑いの初期評価で TTE（1/C-LD）。</li>
+          <li><b>胸部X線は日米欧とも撮る</b>：日本は心拡大とうっ血の評価・心肺疾患の鑑別に撮る（I/C-EO、推奨表2）。米国も撮るべきとする（1/C-LD）。欧州 2026 は、心不全を疑う全員に胸部X線を推奨する（I/C、推奨表3 p.5369）。非代償性心不全の章（7章）には、胸部X線だけの推奨の行はない。</li>
+          <li><b>肺エコーで B ラインを探す</b>：日本は肺うっ血の評価に考慮する（IIa/B-NR、推奨表6）。欧州 2026 は本文で、訓練を受けた人がいれば肺うっ血を見つけ、経過を追うのに役立つと書く（推奨の行はない）。米国 2022 に推奨の行はない。</li>
+          <li><b>心電図とトロポニンで ACS を探す</b>：日本は速やかに心電図で ACS と不整脈を確かめる（I/C-EO、推奨表2・p.33）。トロポニンは高いと予後が悪いとだけ書き、推奨の行はない（p.36）。欧州 2026 は、早く心電図をとり、引き金を探す初期検査をすぐ行うとする（p.5387）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：ナトリウム利尿ペプチドの値（日本｜欧州｜米国）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2025 GL 表13・図12）</th><th>欧州（2026 GL p.5387・Figure 11）</th><th>米国（2022 GL 4.2）</th></tr></thead>
+          <tbody>
+            <tr><td>急性期・入院時の境目</td><td>入院・心不全増悪時のカットオフ値：BNP 100 pg/mL 以上、NT-proBNP 300 pg/mL 以上</td><td>可能性が低い：BNP 100 未満、NT-proBNP 300 未満、MR-proANP 120 pg/mL 未満</td><td>数値の記載なし（診断・除外に有用 1/A）</td></tr>
+            <tr><td>年齢で変える値</td><td>記載なし</td><td>NT-proBNP で非代償性心不全の可能性が高い値：50歳未満 450、50〜74歳 900、74歳超 1800 pg/mL を超える。5000 pg/mL を超えれば非常に高リスクで、多くは入院（本文）</td><td>記載なし</td></tr>
+            <tr><td>外来での境目（参考）</td><td>BNP 35 pg/mL 以上、NT-proBNP 125 pg/mL 以上</td><td>慢性心不全：BNP 35 未満、NT-proBNP 125 未満で可能性が低い</td><td>記載なし</td></tr>
+            <tr><td>値を上げるもの</td><td>高齢・腎疾患・貧血・敗血症・不整脈・肺塞栓・ACS など。eGFR 30 未満で上昇が大きい（p.34）</td><td colspan="2">（このページでは比べていない）</td></tr>
+            <tr><td>値を下げるもの</td><td>肥満（BMI の増加）、心膜疾患（心膜液があると低いことがある）</td><td colspan="2">（このページでは比べていない）</td></tr>
+            <tr><td>入院時・退院前に測る意味</td><td>予後の評価に測る（I/A）。NT-proBNP が入院時から退院時に30%以上上がった群は、30%以上下がった群より退院後の死亡・再入院が約6倍（p.35）</td><td>退院前にうっ血が残っていないかを見る道具の1つ（Figure 14。どの道具も任意）</td><td>入院時は予後のため（1/A）、退院前は経過を知るため（2a/B-NR）</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州の年齢の区切りは、2021 年版の 55歳・75歳から、2026 年版で 50歳・74歳に変わった（Figure 11 の注）。2026 年版の本文は BNP の単位を ng/mL と書くが、ほかの値と同じ pg/mL の誤りとみて、このページは pg/mL で書いた。日本の図12 は、BNP 18.4・35・100・200 pg/mL、NT-proBNP 55・125・300・900 pg/mL で、心不全の可能性を段階に分ける（18.4・55 未満は可能性が極めて低い）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="cause">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Precipitants</span><span class="lg-secttl__jp">原因と増悪因子</span></div><span class="fd__sum fdx">日本は MR.CHAMPH、欧州は CHAMPIT で、治療と並行してすぐ治すべき原因を探す。頻脈性心房細動は日本ではランジオロール（IIa/B-R）で心拍数を下げ、血行動態が破綻すれば緊急に電気的除細動（I/C-EO）。欧州 2026 も不安定なら緊急の除細動（I/C）。日欧の薬の比べは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>非代償には引き金があります。引き金を治さないと、利尿薬でうっ血を取っても、すぐに戻ってきます。ACS・不整脈・高血圧緊急症・肺塞栓などは、その場で原因の治療が要るので、うっ血の治療と並行して最初の1〜2時間で探します。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は MR.CHAMPH で探す</b>：心筋炎・右心不全・急性冠症候群・高血圧緊急症・不整脈・急性の機械的原因・急性肺血栓塞栓症・高拍出性心不全の頭文字（図30）。初期治療と並行して、基礎心疾患と特殊な病態を診断する。</li>
+          <li><b>欧州は CHAMPIT で探す</b>：ACS・高血圧緊急症・不整脈・機械的原因・肺塞栓・感染と炎症・タンポナーデ。2026 年版は、臨床像を見分けるのと同時に探すとする（Figure 13）。米国は、よくある引き金と経過を評価して治療を決める（1/C-LD）。</li>
+          <li><b>怠薬・塩分・感染・薬も引き金になる</b>：日本 表23 は、感染症・貧血・慢性腎臓病の悪化・甲状腺などの代謝異常・治療アドヒアランス不良（怠薬・塩分摂取過多・過活動）・NSAIDs などの薬を挙げる。米国 Table 21 もほぼ同じ一覧。</li>
+          <li><b>ACS を疑えば緊急 CAG を考える</b>：日本は緊急 CAG・PCI/CABG の適応を検討する（図30）。新規発症の心不全では、冠動脈疾患の評価を考慮する（IIa/B-NR、推奨表64）。</li>
+          <li><b>頻脈性心房細動はランジオロールで心拍数を下げる</b>：日本は IIa/B-R（推奨表35・41）。血行動態が破綻すれば、すぐに電気的除細動を行う（I/C-EO）。心機能が低下していれば、非ジヒドロピリジン系カルシウム拮抗薬の静注は使わない（III Harm/C-LD）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：急性心不全に合併した頻脈性心房細動（日本｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>治療</th><th>日本（2025 GL 推奨表35・41）</th><th>欧州（2026 GL）</th></tr></thead>
+          <tbody>
+            <tr><td>電気的除細動</td><td>薬で心拍数を調節できず血行動態が破綻すれば緊急に（I/C-EO）</td><td>非代償性心不全で心拍数が速く、血行動態が不安定なら、洞調律に戻すため緊急に行う（I/C、p.5405）。本文は、HFrEF で血行動態が不安定なら、静注薬で心拍数を下げるより電気的除細動を第一選択とする（9.1.1.4）</td></tr>
+            <tr><td>ランジオロール静注</td><td>IIa/B-R（表35・表41 とも）</td><td>日本の薬（欧州 GL に記載なし）</td></tr>
+            <tr><td>ジゴキシン静注</td><td>IIa。表35 は B-NR（ランジオロールが無効のとき）、表41 は C-EO。0.125〜0.25 mg を緩徐に静注（p.110）</td><td>血行動態が不安定な HFrEF の心房細動で、静注のアミオダロンかジゴキシンを考慮してもよい（IIb/C、p.5405）</td></tr>
+            <tr><td>アミオダロン静注</td><td>IIb。表35（B-R）は心機能で限らず、表41（C-EO）は心機能低下例で、保険適用外と注記</td><td>ジゴキシンと同じ推奨（IIb/C）</td></tr>
+            <tr><td>経口β遮断薬</td><td>心機能低下例で、血行動態が不安定な非代償期に心拍数を下げる目的では使わない（III Harm/C-EO、表41）</td><td>このページでは扱わない</td></tr>
+            <tr><td>非ジヒドロピリジン系カルシウム拮抗薬</td><td>心機能低下例で使わない（III Harm/C-LD）</td><td>このページでは扱わない</td></tr>
+            <tr><td>静注のナトリウムチャネル遮断薬</td><td>心機能低下例で使わない（III Harm/B-R、表35）</td><td>このページでは扱わない</td></tr>
+          </tbody></table></div>
+        <p class="derived">同じ日本 2025 GL の中で、表35 と表41 のエビデンスレベルが違う（原文のまま）。ジギタリスの血中濃度 1.2 ng/mL 以上で死亡が増える（p.104）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="resp">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Oxygen &amp; NPPV</span><span class="lg-secttl__jp">酸素と NPPV</span></div><span class="fd__sum fdx">日本は呼吸数 25回/分超・SpO2 90%未満の呼吸不全に速やかに NPPV を始め（I/A）、酸素は SpO2 90%未満か PaO2 60 mmHg 未満で使う（I/C-EO）。欧州 2026 は NPPV IIa/B2・酸素 I/C、米国 2022 に推奨はない。モルヒネはルーチンに使わない。NPPV の適応と禁忌は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>肺胞に水があふれると酸素を取り込めず、呼吸の仕事も増えます。陽圧は肺胞を開き、胸の中の圧を上げて静脈から戻る血液と左室の後負荷を減らすので、心原性肺水腫によく効きます。酸素は低酸素のときだけに使います。低酸素のない人に見境なく使うと、害になりうるからです（欧州 2026 GL p.5393）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>呼吸不全には早く NPPV を始める</b>：日本は呼吸数 25回/分超・SpO<sub>2</sub> 90%未満の呼吸不全に、呼吸困難の改善と挿管の回避のため速やかに導入する（I/A、推奨表46）。CPAP が第一選択で、高二酸化炭素や呼吸困難が続けば bi-level にする（p.111）。欧州 2026 は同じ条件で IIa/B2 とし、前負荷の余裕が少ない人（非代償性右心不全など）や低血圧では慎重に使うと書く（p.5393）。</li>
+          <li><b>酸素は低酸素のときだけ使う</b>：日本は SpO<sub>2</sub> 90%未満か PaO<sub>2</sub> 60 mmHg 未満で使う（I/C-EO）。欧州 2026 も同じ値で I/C とする。米国 2022 に酸素・NPPV の推奨はない。</li>
+          <li><b>マスクを着けられなければ HFNC を考える</b>：日本 IIb/C-LD（推奨表46）。</li>
+          <li><b>改善しなければ挿管する</b>：日本は、治療しても PaO<sub>2</sub> 60 mmHg 未満・PaCO<sub>2</sub> 50 mmHg 超・pH 7.35 未満が改善しなければ挿管する（I/C-EO）。心肺停止、意識の悪化、気道確保が要るとき、血行動態の不安定が続くときは、NPPV を経ずに挿管する（I/C-EO）。欧州 2026 も I/C。</li>
+          <li><b>モルヒネをルーチンに使わない</b>：日本は本文で、挿管や死亡の増加と関連したためルーチン投与を推奨しない（p.110）。欧州 2026 も III/C。日本のモルヒネ注に心不全の効能はなく、慢性肺疾患に続発する心不全は禁忌。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：NPPV の適応・禁忌・挿管へ移る目安（日本 2025 GL 表27）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2025 GL 表27 p.111）</th></tr></thead>
+          <tbody>
+            <tr><td>使える条件</td><td>意識があり協力的、気道が確保できている、痰を出せる、顔面の外傷がない、マスクを着けられる</td></tr>
+            <tr><td>禁忌</td><td>ドレナージしていない気胸、嘔吐・腸管の閉塞・活動性の消化管出血、大量の気道分泌物、誤嚥の危険性が高い</td></tr>
+            <tr><td>挿管へ移る目安</td><td>病態が悪化する、動脈血ガスが改善しないか悪化する、気胸・痰の滞留・鼻梁のびらんなど新しい合併症、症状が軽くならない、意識レベルが悪化する</td></tr>
+            <tr><td>血液ガス</td><td>肺水腫や COPD の合併では静脈血の pH・CO<sub>2</sub>・乳酸を測り、心原性ショックでは動脈血で測ることを考慮する（IIa/C-EO）</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州 2026 GL の挿管の基準も同じ値（PaO<sub>2</sub> 60 mmHg 未満・PaCO<sub>2</sub> 50 mmHg 超・pH 7.35 未満）で、NIV に耐えられないときも挙げる（推奨表9 の注）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="diur">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diuretics</span><span class="lg-secttl__jp">利尿薬</span></div><span class="fd__sum fdx">日本は体液貯留があれば1時間以内にループ利尿薬を静注し（I/C-EO、フロセミド 20〜40 mg 以上か内服量の1〜2倍）、1〜2時間後に尿量と尿中 Na で判定し、足りなければ倍量か併用を考慮する（IIa/B-R）。欧州 2026 は2時間後の尿中 Na 70 以上か6時間の尿量 100 mL/時以上。承認用量は表に、DOSE 試験は表の下に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>体に水がたまった心不全では、腎臓からナトリウムと水を出すことでしかうっ血は取れません。ループ利尿薬は尿細管に届いてから効くので、腎血流が落ちた人や腸がむくんだ人では効きが鈍ります。だから、決まった量を入れて終わりにせず、早く効き方を測って、足りなければ早く増やします。</p>
+      <!--FLOW:diur--><figure class="fc fc--ch" id="fcDiur"><figcaption class="fc__cap"><b>ループ利尿薬は早く静注し、1〜6時間のうちに効き方を測って、足りなければ増やす</b><span>日本と欧州の図。どちらも尿量と尿中ナトリウムで効き方を見るが、尿量の物差し（体重あたりか、1時間あたりか）と、足す利尿薬（日本はトルバプタンも、欧州はアセタゾラミドも）が違う。くわしい量は下の表にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS/JHFS 2025 GL 図35）</p><div class="fc__box"><span class="fc__t">1時間以内にループ利尿薬を静注</span> <span class="fc__cls">I/C-EO</span><span class="fc__sub">20〜40 mg 以上か、内服量の1〜2倍</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>1〜2時間後に反応がある？</span><small>尿量 1.5〜2 mL/kg/時超・尿中 Na 50〜70 超・うっ血の改善</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">同じ量を12時間ごと</span><span class="fc__sub">または同じ量を持続投与</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">2〜4倍まで倍量か、併用</span> <span class="fc__cls">IIa/B-R</span><span class="fc__sub">サイアザイド・トルバプタンなど</span></div><div class="fc__arrow"><span>6時間ごとに評価し増量・併用をくり返す。それでも反応しない</span></div><div class="fc__box fc__box--x"><span class="fc__t">腎代替療法</span> <span class="fc__cls">IIa/C-EO</span><span class="fc__sub">初回投与から24時間以内</span></div></div></div></div></div><p class="fc__foot">併用の候補のアセタゾラミドは、図35 で「国内適応外使用」とされる（注射剤に心不全の効能はない）。量はフロセミド相当量。尿中 Na の単位は mEq/L。原図の、6時間ごとの評価で改善したら同じ量の12時間ごとに戻る矢印と、改善しなければ増量・併用に戻る矢印は省いた。推奨クラスは図35 にはなく、推奨表43（I/C-EO・IIa/B-R）と推奨表48（IIa/C-EO）から足した。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2026 Figure 15）。米国 2022 は図なし</p><div class="fc__box"><span class="fc__t">ループ利尿薬を静注</span> <span class="fc__cls">I/A</span><span class="fc__sub">未使用 40 mg、内服中は1日量の2倍</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>届いている？</span><small>2時間後の尿中 Na 70 以上か、6時間の尿量 100 mL/時以上</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>届く</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">同じ量を12時間ごと</span><span class="fc__sub">うっ血が完全に取れるまで</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>届かない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">倍量にする</span><span class="fc__sub">使っていた人には非ループ利尿薬を足すことを考慮する（IIa/B1）</span></div><div class="fc__arrow"><span>それでも届かない</span></div><div class="fc__box fc__box--x"><span class="fc__t">上限まで増やし、ほかの利尿薬も</span><span class="fc__sub">取れなければ限外濾過を考慮</span></div></div></div></div></div><p class="fc__foot">推奨クラスは Figure 15 にはなく、推奨表9 から足した（静注 I/A、非ループ利尿薬を足すのは IIa/B1）。このページの図では、2回目の判定（2〜6時間後に同じ目安で、届けば12時間ごとに戻る）と、図の下の帯（並行して FMT を始めて増やす、低血圧・低灌流を頻回に確かめる）を省いた。CKD では初回の静注量を多めにする（注）。足す薬はアセタゾラミド 500 mg 静注か、eGFR に合わせたヒドロクロロチアジド内服（アセタゾラミドの静注は日本では心不全に保険適用外）。尿中 Na の単位は mmol/L。上限の目安はフロセミド 600 mg/日（高度の腎障害で 1000 mg）。クレアチニンと電解質を少なくとも24時間ごとに測る。米国 2022 は速やかな静注を推奨し（1/B-NR）、支持文で自宅の量の少なくとも2倍から始めることが多いと書く。足りなければ増量か2剤目を足し（2a/B-NR）、尿の数値の目標は置かない。</p></div></div></figure><!--/FLOW:diur-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>受診から1時間以内にループ利尿薬を静注する</b>：日本は体液貯留のある急性非代償性心不全に使う（I/C-EO、推奨表43）。初回はフロセミド相当で 20〜40 mg 以上、飲んでいれば内服量の1〜2倍（図35）。欧州 2026 は、利尿薬をまだ使っていなければフロセミド 40 mg、飲んでいれば1日の内服量の2倍を静注する（静注は I/A、量は Figure 15）。米国は速やかに静注し（1/B-NR）、支持文で自宅の量の少なくとも2倍から始めることが多いと書く。</li>
+          <li><b>1〜2時間後に効き方を測る</b>：日本は尿量 1.5〜2 mL/kg/時超、尿中ナトリウム 50〜70 mEq/L 超、うっ血の改善で判定する（図35）。欧州 2026 は2時間後の尿中ナトリウム 70 mmol/L 以上か、最初の6時間の尿量 100 mL/時以上とし、尿中ナトリウムで量を決める方法を考慮してもよい（IIb/B1）とする。日本は、トルバプタンをよく使う日本での尿中ナトリウムの有用性は十分に検証されていないと書く（p.106）。</li>
+          <li><b>足りなければ倍量にするか、ほかの利尿薬を足す</b>：日本はループ利尿薬の増量か、トルバプタン・サイアザイド系などの併用を考慮する（IIa/B-R、推奨表43）。増量は初回量の2〜4倍までを目安にする。欧州 2026 は、ループ利尿薬を使っていた人に短期のアセタゾラミド静注かヒドロクロロチアジド内服を足すことを考慮する（IIa/B1）。米国は増量か2剤目が 2a/B-NR。</li>
+          <li><b>24時間で反応しなければ血液浄化を考える</b>：日本は十分な利尿薬で尿が出ず、腎機能が悪化してうっ血が残れば急性血液浄化療法を考慮する（IIa/C-EO、推奨表48）。ルーチンの血液浄化はしない（III Harm/B-R）。欧州 2026 は、最大量の利尿薬でもうっ血が取れなければ限外濾過を考慮するとする（Figure 15。推奨の行はない）。</li>
+          <li><b>クレアチニンが少し上がっても利尿をやめない</b>：日本は、0.3 mg/dL までの上昇はうっ血が残らなければ予後の悪化と関連しないとし、安易に減量・中止しない（p.115）。米国も同じ考え（支持文）。日本は、うっ血を症状・所見・尿量・画像・血液検査で続けて評価し、腎機能と電解質を経時的に見る（どちらも I/B-NR、推奨表38）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：利尿薬の日本の承認用量（電子添文）と、試験</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（販売名）</th><th>日本の承認用量</th><th>使い方の注意（添付文書）</th></tr></thead>
+          <tbody>
+            <tr><td>フロセミド注（ラシックス注）</td><td>1日1回 20 mg を静注か筋注。年齢・症状で適宜増減し、腎機能不全などではさらに大量に使うこともある</td><td>静注は緩徐に。大量なら毎分 4 mg 以下に（急速な大量静注で難聴）。無尿は禁忌</td></tr>
+            <tr><td>トルバプタン（サムスカ OD 錠）</td><td>15 mg を1日1回。ループ利尿薬などで効果不十分な心不全の体液貯留</td><td>入院下で開始・再開。血清ナトリウム 125 mEq/L 未満・高齢者などは半量 7.5 mg から。開始4〜6時間後と8〜12時間後に血清ナトリウム。ほかの利尿薬と併用。高ナトリウム血症は禁忌</td></tr>
+            <tr><td>トルバプタン静注（サムタス点滴静注用）</td><td>16 mg を1日1回、1時間かけて点滴静注。飲めない人は 8 mg から</td><td>入院下で開始・増量・再開。血清ナトリウムとカリウムを経口と同じ時点で測る</td></tr>
+            <tr><td>トリクロルメチアジド（フルイトラン）</td><td>1日 2〜8 mg を1〜2回に分けて内服</td><td>無尿・急性腎不全、ナトリウム・カリウムが明らかに少ない人は禁忌</td></tr>
+            <tr><td>アセタゾラミド（ダイアモックス）</td><td>経口（末・錠）は心性浮腫に1日1回 250〜500 mg</td><td>注射用に心不全の効能はない。ADVOR 試験は 500 mg を静注し、日本 2025 GL は静注を「心不全では保険適用外」とする（p.107）</td></tr>
+          </tbody></table></div>
+        <p class="derived">DOSE 試験（2011）は、経口量と同じ量と2.5倍の量、12時間ごとのボーラスと持続静注を比べ、症状と72時間のクレアチニン変化の主要評価項目はどちらも差がなかった。2.5倍の群で呼吸困難の改善と体重減少が大きく、クレアチニンが 0.3 mg/dL を超えて上がった人は2.5倍の群 23%、同量の群 14% だった。60日の死亡・再入院・救急受診には差がなかった。欧州 2026 GL は、静注ループ利尿薬の1日の上限の目安をフロセミド 600 mg（高度の腎障害では 1000 mg まで）とし、24時間の尿量が 3 L 未満でうっ血が残れば2日目にさらに増やすとする（Figure 15 の注）。日本 2025 GL は、低〜正常カリウムなら早くから MRA を併用することを考慮すると書く（p.107）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="vaso">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Vasodilators</span><span class="lg-secttl__jp">血管拡張薬</span></div><span class="fd__sum fdx">日本は、主に起坐呼吸のある高度な肺うっ血・著明な高血圧・中等度以上の僧帽弁逆流で血管拡張薬を考慮し（IIb/B-NR）、低血圧・ショック・脱水・右室梗塞では使わない（III Harm）。カルペリチドはルーチンに使わない（本文）。欧州 2026 は SBP 110 超で IIb/C、米国は低血圧がなければ利尿薬の補助に 2b/B-NR。承認用量は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>急性肺水腫の多くは、体の水が大きく増えたというより、交感神経の緊張で腹部の静脈にたまっていた血液が中心へ移った状態です（日本 p.98〜99、欧州 2026 GL 7.3.3 の「水の再分布」）。静脈を広げると前負荷が、動脈を広げると後負荷が下がり、肺の水が引きます。血圧が低い人や右室梗塞では、下げた分だけ心拍出が落ちるので使いません。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>血圧が保たれていれば考慮する</b>：日本は、主に起坐呼吸のある高度な肺うっ血、著明な高血圧、中等度以上の僧帽弁逆流で考慮する（IIb/B-NR、推奨表44）。欧州 2026 は収縮期血圧 110 mmHg 超で初期治療として考慮してもよい（IIb/C）とし、米国は低血圧がなければ利尿薬の補助として考慮する（2b/B-NR）。</li>
+          <li><b>低血圧・ショック・脱水・右室梗塞では使わない</b>：日本 III Harm/C-EO（推奨表44）。硝酸薬とニコランジルは、PDE5 阻害薬かリオシグアトを使っている人には禁忌（添付文書）。</li>
+          <li><b>カルペリチドはルーチンに使わない</b>：日本 2025 GL は本文で、急性非代償性心不全へのルーチン使用を推奨しない（p.108）。推奨表に行はない。</li>
+          <li><b>硝酸薬は24時間を超えると効きにくくなる</b>：日本 p.107〜108。ニコランジルは硝酸薬より過度の降圧と耐性が起きにくいと書くが、推奨表に行はない（p.108）。</li>
+          <li><b>予後を良くする証拠はない</b>：日本は、ルーチン使用で予後が良くなるエビデンスはないと書く（p.107）。欧州 2026 も、大きな試験で死亡などを減らした証拠はなく、メタ解析で挿管が減ったと書く（p.5395）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：血管拡張薬の日本の承認用量（電子添文）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（販売名）</th><th>日本の承認用量（急性心不全）</th><th>禁忌と注意（添付文書）</th></tr></thead>
+          <tbody>
+            <tr><td>ニトログリセリン舌下錠（ニトロペン）</td><td>0.3〜0.6 mg（1〜2錠）を舌下。効能に心臓喘息がある</td><td>重篤な低血圧・心原性ショック、PDE5 阻害薬・リオシグアトで禁忌。舌下スプレー（ミオコール）の効能は狭心症発作だけ</td></tr>
+            <tr><td>ニトログリセリン注（ミリスロール）</td><td>0.05〜0.1 µg/kg/分で始め、5〜15分ごとに 0.1〜0.2 µg/kg/分ずつ増やす</td><td>PDE5 阻害薬・リオシグアトで禁忌。塩化ビニル製の輸液セットに吸着する</td></tr>
+            <tr><td>硝酸イソソルビド注（ニトロール注）</td><td>1時間あたり 1.5〜8 mg を点滴静注。増量は1時間あたり 10 mg まで</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水・PDE5 阻害薬で禁忌</td></tr>
+            <tr><td>ニコランジル注（シグマート注）</td><td>0.2 mg/kg を5分ほどで静注し、続けて1時間あたり 0.2 mg/kg。1時間あたり 0.05〜0.2 mg/kg で調整</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水・PDE5 阻害薬で禁忌。急性心不全で48時間を超える使用経験は少ない</td></tr>
+            <tr><td>カルペリチド（ハンプ）</td><td>0.1 µg/kg/分で持続静注。0.2 µg/kg/分まで増量できる</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水で禁忌。60分で改善しなければほかの治療へ。投与前に PDE5 阻害薬を飲んでいないか確かめる</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国で使われたネシリチドは、日本に添付文書がない。ミリスロール注の添付文書は、急性心不全ではスワン・ガンツカテーテルなどで血行動態をモニターしながら使うとする。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="ino">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Inotropes &amp; vasopressors</span><span class="lg-secttl__jp">強心薬と昇圧薬</span></div><span class="fd__sum fdx">日本は低灌流のない人に強心薬をルーチンに使わない（III Harm/C-EO）。低灌流と肺うっ血ならドブタミンを考え（IIa/C-LD）、適正な体液量でも低血圧ならノルアドレナリンを考慮する（IIa/B-R）。心原性ショックの強心薬は日本 IIa、米国 1、欧州 2026 は標準治療に反応しないときの IIb で、米国が最も強い。承認用量は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>強心薬は心筋の酸素消費と不整脈を増やすので、臓器に血が届いていない人だけに使います。血圧が低いままでは臓器に血が届かないので、体液量を整えても血圧が上がらなければ、まず昇圧薬で血圧を保ちます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>低灌流がなければ強心薬を使わない</b>：日本は低心拍出・組織低灌流・ショックのない人にルーチンに使わない（III Harm/C-EO、推奨表45）。欧州 2026 も、不整脈と心筋虚血の危険からルーチンには使わないとする（本文 p.5395）。</li>
+          <li><b>低灌流と肺うっ血ならドブタミンを考える</b>：日本 IIa/C-LD。β遮断薬を飲んでいる人にも効く PDE III 阻害薬は、非虚血性なら IIa/B-R、虚血性なら IIb/B-R（推奨表45）。</li>
+          <li><b>血圧が上がらなければノルアドレナリン</b>：日本は、適正な体液量でもショック・低血圧なら考慮する（IIa/B-R）。速やかな昇圧が要るときの第一選択で、0.03〜0.3 µg/kg/分で始める（p.109）。欧州 2026 は心原性ショックで、昇圧薬はノルアドレナリンを優先して考慮してもよい（IIb/C）とする。</li>
+          <li><b>尿を出す目的のドパミンは「考慮してもよい」にとどまる</b>：日本は、腎機能障害のある HFrEF・HFmrEF で尿量の増加を期待して使うことを IIb/B-R とする。低用量ドパミンで尿量や腎機能が良くなるとは示されていないと書く（p.109）。</li>
+          <li><b>心原性ショックの強心薬は、米国が最も強い</b>：米国は臓器の灌流を保つために使うべきとし（1/B-NR）、日本は考慮（IIa/B-NR、推奨表39）、欧州 2026 は、補液を含む標準治療に反応しない収縮期血圧 90 mmHg 未満と低灌流に考慮してもよい（IIb/C）とする。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：強心薬と昇圧薬の日本の承認用量（電子添文）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（販売名）</th><th>日本の承認用量</th><th>禁忌と注意（添付文書）</th></tr></thead>
+          <tbody>
+            <tr><td>ノルアドレナリン（ノルアドリナリン注）</td><td>1 mg を 250 mL に溶かし、1分間に 0.5〜1.0 mL で点滴静注し、血圧を見て調節する（µg/kg/分の記載はない）</td><td>輸血・輸液に代わるものではない。過量で急性肺水腫・不整脈・心停止</td></tr>
+            <tr><td>ドブタミン（ドブトレックス）</td><td>1〜5 µg/kg/分。20 µg/kg/分まで増量できる</td><td>閉塞性肥大型心筋症で禁忌。72時間以上で耐性。血管を収縮させないので、血圧が低ければ昇圧薬を考える（GL 本文 p.109）</td></tr>
+            <tr><td>ミルリノン（ミルリーラ）</td><td>50 µg/kg を10分で静注し、0.5 µg/kg/分で続ける（0.25〜0.75 µg/kg/分）。点滴から始めてもよい</td><td>ほかの薬で効果が不十分なときに使う。1日 1.13 mg/kg を超えない。腎機能が低ければ 0.25 µg/kg/分から。閉塞性肥大型心筋症で禁忌</td></tr>
+            <tr><td>オルプリノン（コアテック）</td><td>10 µg/kg を5分で静注し、0.1〜0.3 µg/kg/分で続ける。0.4 µg/kg/分まで</td><td>ほかの薬で効果が不十分なときに使う。120分で改善しなければ中止。1日 0.6 mg/kg を超えない。閉塞性肥大型心筋症・妊婦で禁忌</td></tr>
+            <tr><td>ドパミン（イノバン）</td><td>1〜5 µg/kg/分。20 µg/kg/分まで増量できる</td><td>褐色細胞腫で禁忌。先に輸液・輸血・呼吸管理を考える</td></tr>
+          </tbody></table></div>
+        <p class="derived">ノルアドレナリンの 0.03〜0.3 µg/kg/分は日本 2025 GL 本文の開始量（p.109）。収縮期血圧が 70 mmHg 未満なら、ドパミンかドブタミンとノルアドレナリンを併用し、必要なら機械的補助循環を使うと書く。欧州で使われるレボシメンダンは、日本に添付文書がない。日本 2025 GL は、SOAP-II の心原性ショックのサブ解析で、ドパミン群の死亡と不整脈が多かったと紹介する（p.109）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="shock">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Cardiogenic shock</span><span class="lg-secttl__jp">心原性ショック</span></div><span class="fd__sum fdx">日本は低血圧と組織低灌流の両方で心原性ショックとし、ICU/CCU へ運ぶ（I/C-EO）。体液貯留がなければ急速輸液を、薬で戻らなければ一時的 MCS を考慮する（IIa）。欧州 2026 は血圧の境目を置かず、乳酸 2 mmol/L 超などの持続する低灌流で判断する。SCAI 分類と MCS の日欧米の比べは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心原性ショックは、心臓のポンプが落ちて臓器に血が届かない状態です。時間がたつほど臓器障害が進み、薬が効きにくくなります。そのため段階を共通の言葉（SCAI 分類）で表し、薬で戻らなければ機械的補助循環（MCS）を早く考えます。原因が ACS なら、血行再建が治療の中心になります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>低血圧と低灌流の両方で決める</b>：日本は本文で、収縮期血圧 90 mmHg 未満、平均血圧 60 mmHg 未満、基礎値から 30 mmHg 以上の低下を低血圧とし、尿量 30 mL/時未満・乳酸 2 mmol/L 超などの組織低灌流が加わったものとする（p.100）。表24 は、収縮期血圧 90 mmHg 未満か平均血圧 60 mmHg 未満が30分以上続くか、90 以上を保つのに昇圧薬が要る、という SCAI の古典的な基準を載せる。米国 Table 22 も同じ基準。</li>
+          <li><b>補助循環を管理できる施設へ運ぶ</b>：日本は心電図と動脈圧を連続で見ながら（I/C-EO）、ICU/CCU への搬入（転院搬送）を行う（I/C-EO、どちらも推奨表39）。経験豊富な施設での集学的管理を考慮する（IIa/B-NR、推奨表47）。米国はショックに慣れた多職種チーム（2a/B-NR）、MCS のできる施設への搬送（2b/C-LD）。欧州 2026 は、一時的 MCS の候補にショックチームを推奨する（I/C）。</li>
+          <li><b>体液貯留がなければ、まず急速輸液</b>：日本は生理食塩液かリンゲル液を15〜30分で 200 mL 以上入れることを考慮する（IIa/C-EO、推奨表39）。</li>
+          <li><b>薬で戻らなければ一時的 MCS を考える</b>：日本 IIa/B-R（推奨表47）。米国は 2a/B-NR。欧州 2026 は、選ばれた人に考慮し（推奨表10）、選ばずに使うことは推奨しない（急性心筋梗塞のショックで III/B1）。日本は IABP のルーチン使用を推奨しない（本文 p.101）。欧州 2026 も、選ばない心原性ショックへの IABP を推奨しない（III/B1）。</li>
+          <li><b>ACS が原因なら緊急に冠動脈を開く</b>：日本は、ACS なら緊急 CAG・PCI/CABG、機械的合併症があれば外科手術へ進む（図33）。そのほか心筋炎・心タンポナーデ・不整脈・肺塞栓症を探して治す。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>SCAI 分類（重いものから） <span class="en">SCAI 2022</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>段階</th><th>どんな状態か（SCAI 2022 update）</th><th>目安の例（同）</th></tr></thead>
+          <tbody>
+            <tr><td>E（Extremis）<span class="sub">院内死亡 67.0%</span></td><td>循環の虚脱が迫っているか、進んでいる</td><td>乳酸 8 mmol/L 以上、pH 7.2 未満、心肺蘇生中、最大の支持でも高度の低血圧</td></tr>
+            <tr><td>D（Deteriorating）<span class="sub">院内死亡 40.4%</span></td><td>C と同じだが、最初の治療で良くならないか、悪化している</td><td>乳酸が上がり続け、昇圧薬の追加や MCS が要る</td></tr>
+            <tr><td>C（Classic）<span class="sub">院内死亡 12.4%</span></td><td>低灌流があり、輸液のほかに薬か機械の支持が1つ要る</td><td>乳酸 2 mmol/L 以上、尿量 30 mL/時未満、心係数 2.2 未満、PCWP 15 超など</td></tr>
+            <tr><td>B（Beginning）<span class="sub">院内死亡 7.1%</span></td><td>低灌流はないが、血行動態が不安定（相対的な低血圧・頻脈）</td><td>収縮期血圧 90 mmHg 未満か平均血圧 60 mmHg 未満、平常から 30 mmHg を超える低下、心拍 100/分以上。乳酸は正常</td></tr>
+            <tr><td>A（At risk）<span class="sub">院内死亡 3.0%</span></td><td>ショックの徴候はないが、大きな心筋梗塞や心不全の急な悪化で、起きるおそれがある</td><td>収縮期血圧 100 mmHg 以上か平常値、乳酸は正常</td></tr>
+          </tbody></table></div>
+        <p class="derived">段階の下の院内死亡率は日本 2025 GL 本文（p.101）の値。SCAI 2022 update は、乳酸 2 mmol/L を超えれば少なくとも C とし、D と判断するには時間の経過が要るとする。米国 2022 GL は 2019 年版の SCAI 分類を Table 24 に載せる（2022 update で基準が簡潔になった）。</p>
+      </div>
+      <details class="more"><summary>くわしく：機械的補助循環と右心カテーテル（日本｜欧州｜米国）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2025 GL）</th><th>欧州（2026 GL 推奨表10）</th><th>米国（2022 GL 9.5）</th></tr></thead>
+          <tbody>
+            <tr><td>一時的 MCS 全体</td><td>薬物治療抵抗性の心原性ショックに考慮（IIa/B-R、推奨表47）。年齢・高次脳機能・合併症・社会的要因を考えて短期に使うことを考慮（IIa/C-EO、推奨表39）</td><td>装置の選択はショックチームで（I/C）。心筋梗塞の機械的合併症（IIa/C）と進行した心不全のショック（IIa/C）で橋渡しとして考慮。選ばない急性心筋梗塞のショックには使わない（III/B1）</td><td>薬で臓器機能を保てなければ妥当（2a/B-NR）</td></tr>
+            <tr><td>IABP</td><td>ルーチン使用は推奨しない（本文 p.101、IABP-SHOCK II）</td><td>選ばない心原性ショックには使わない（III/B1）</td><td>装置ごとの推奨はない</td></tr>
+            <tr><td>Impella</td><td>DanGer Shock（2024）で、急性心筋梗塞のショックに6か月の生存が良かったと紹介。施設基準がある（p.112）。HFrEF の薬物治療抵抗性のショックで回復・決定への橋渡しに考慮（IIa/B-NR、推奨表52）</td><td>ST 上昇型心筋梗塞の心原性ショックで、左室収縮不全があり低酸素脳症のおそれがない人に考慮（IIa/B1）</td><td>2022 年版は DanGer Shock の前</td></tr>
+            <tr><td>右心カテーテル</td><td>ARDS や循環不全で体液量の評価が足りないとき（I/C-EO）。症状が続くか血行動態が不安定なとき、MCS を検討するとき（IIa/C-EO）。MCS を併用するとき（IIa/B-NR）。肺高血圧を伴う心不全で考慮してもよい（IIb/C-EO）。ルーチンには行わない（III No benefit/B-R、推奨表40）</td><td>このページでは扱わない</td><td>病型と治療を決めるために考慮してもよい（2b/B-NR）</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州 2026 GL は、血圧の境目を決めず、臨床と生化学の両方で持続する組織低灌流（動脈血の乳酸 2 mmol/L 超）を心原性ショックとする（7.3.4）。米国 2025 ACC/AHA ACS GL も DanGer Shock を受けてマイクロアキシャルポンプを推奨したと報じられているが、このページでは本文で確かめていない。日本には、2023年 JCS/JSCVS/JCC/CVIT フォーカスアップデート版「PCPS/ECMO/循環補助用心内留置型ポンプカテーテルの適応・操作」もある（このページでは読んでいない）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="gdmt">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">In-hospital GDMT &amp; discharge</span><span class="lg-secttl__jp">入院中の内服と退院</span></div><span class="fd__sum fdx">日本は HFrEF の GDMT を忍容性に応じて続け（I/B-NR）、導入はできるだけ早く行い退院後も至適用量へ調整する（I/B-R）。退院前にうっ血を確かめ（I/B-NR）、14日以内の外来を考慮する（IIa/B-NR）。米国は7日以内（2a/B-NR）、欧州 2026 は退院後6週の頻回の受診（I/B2）。承認用量と退院の比べは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>入院は、予後を良くする薬（GDMT）を始めて増やす機会です。退院後3〜6か月は再入院と死亡が多い「脆弱期」なので（日本 p.113）、退院前にうっ血を取りきってから帰します。退院後も早く外来で診て、薬の量を上げ続けます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>飲んでいる GDMT は続ける</b>：日本は HFrEF の GDMT を忍容性に応じて続け、中止・減量したら早く再開する（I/B-NR、推奨表49）。血行動態の不安定化、症候性の低血圧、高度の腎機能障害では減量や中止を考慮する（p.114〜115）。米国も続けるとし（1/B-NR）、軽い腎機能の低下や無症状の血圧低下ではルーチンにやめない（1/B-NR）。欧州 2026 も、明らかな低灌流などがなければ中止せず、続けるか早く再開するとする（本文 7.4.1）。</li>
+          <li><b>安定したら、入院中に始める</b>：日本は GDMT の導入をできるだけ早期に行い、退院後も至適用量への調整を続ける（I/B-R、推奨表49）。米国は HFrEF で、安定したら入院中に始める（1/B-NR）。欧州 2026 は、退院前から速く始めて増やし、退院後6週は頻回に診る方法を推奨する（I/B2、STRONG-HF）。</li>
+          <li><b>ARNI は退院前に考慮する</b>：日本は、急性非代償性心不全で LVEF 40%以下、血行動態が安定した後の退院前に NYHA II〜III なら考慮する（IIa/B-R、推奨表22）。添付文書は ACE 阻害薬か ARB からの切り替えを求め、飲んでいない人に入院中に始めるのは保険適用外（図24 の注）。ACE 阻害薬は36時間あける。</li>
+          <li><b>SGLT2 阻害薬は EF によらず使う</b>：日本は症候性の HFrEF・HFmrEF・HFpEF で I/A（推奨表22〜24）。入院中に始める専用の推奨の行はなく、EMPULSE 試験を紹介する（p.71）。欧州 2026 は、初期の安定後に入院中に SGLT2 阻害薬を始めることを推奨する（I/B1）。米国 2022 は入院中に始める研究を今後の課題に挙げる。</li>
+          <li><b>退院前にうっ血を確かめ、14日以内に外来で診る</b>：日本は退院前にうっ血を評価し、残っていれば薬を最適化する（I/B-NR）。退院後14日以内の外来を考慮する（IIa/B-NR）。米国は7日以内（2a/B-NR）。欧州 2026 は日数を決めず、退院後6週の間の頻回の受診を推奨する（I/B2）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：GDMT の日本の承認用量と禁忌（電子添文）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（販売名）</th><th>日本の承認用量（慢性心不全）</th><th>入院中に気をつける禁忌・条件（添付文書）</th></tr></thead>
+          <tbody>
+            <tr><td>サクビトリル・バルサルタン（エンレスト）</td><td>50 mg を1日2回で始め、2〜4週ごとに 200 mg 1日2回まで増やす</td><td>ACE 阻害薬か ARB から切り替える。ACE 阻害薬の中止から36時間以内は禁忌。症候性の低血圧に注意</td></tr>
+            <tr><td>カルベジロール（アーチスト）</td><td>1.25 mg を1日2回で始め、1週間以上あけて段階的に増やす。維持は 2.5〜10 mg を1日2回</td><td>虚血性心疾患か拡張型心筋症に基づく慢性心不全。強心薬・血管拡張薬の静注が要る心不全、非代償性の心不全、心原性ショックは禁忌。重症では開始・増量の初期を入院下で</td></tr>
+            <tr><td>ビソプロロール（メインテート）</td><td>0.625 mg を1日1回で始め、2週間以上で 1.25 mg、その後4週間以上あけて増やす。維持は 1.25〜5 mg、上限 5 mg</td><td>カルベジロールと同じ禁忌。開始・増量の初期は入院下が望ましい</td></tr>
+            <tr><td>エプレレノン（セララ）</td><td>25 mg を1日1回で始め、4週以降を目安に 50 mg</td><td>開始時に血清カリウムが 5.0 mEq/L を超える、クレアチニンクリアランス 30 mL/分未満は禁忌。開始後1週間以内と1か月後にカリウム</td></tr>
+            <tr><td>スピロノラクトン（アルダクトン A）</td><td>1日 50〜100 mg を分けて内服（効能は心性浮腫）</td><td>「慢性心不全」の効能はない。高カリウム血症・無尿は禁忌。エプレレノンとの併用は禁忌</td></tr>
+            <tr><td>ダパグリフロジン（フォシーガ）</td><td>10 mg を1日1回</td><td>eGFR 25 未満の試験はなく、重度の腎機能障害では必要性を慎重に判断。脱水とケトアシドーシスに注意</td></tr>
+            <tr><td>エンパグリフロジン（ジャディアンス）</td><td>10 mg を1日1回</td><td>心不全で 25 mg は使わない。eGFR 20 未満では必要性を慎重に判断</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2025 GL）</th><th>欧州（2026 GL）</th><th>米国（2022 GL）</th></tr></thead>
+          <tbody>
+            <tr><td>退院の目安</td><td>うっ血所見が消えたことで判断し、増悪前の体重や前回の退院時の体重を参考にする（p.99）。数値の基準はない</td><td>退院前にうっ血が残っていないかを注意して評価する（I/C、推奨表8）。評価の道具は Figure 14（どれも任意）</td><td>移行期ケアの計画を渡す（1/B-NR、Table 25）</td></tr>
+            <tr><td>移行期ケア</td><td>退院支援と継続的なケアを行う（I/A）。退院後3〜6か月の脆弱期は心不全の徴候を注意して見る（IIa/C-LD、推奨表49）</td><td>退院前から速く薬を増やし、退院後6週は頻回に診る（I/B2、推奨表8）</td><td>移行期ケアの計画を渡す（1/B-NR）</td></tr>
+            <tr><td>静脈血栓塞栓症の予防</td><td>早期離床（I/C-EO、推奨表42）。低分子ヘパリンは保険適用外で、低用量の未分画ヘパリンを考慮する（p.105）</td><td>決まった推奨はない。寝たきりなどの危険因子があれば、予防は一般に適応（本文 7.5.12）</td><td>予防を推奨（1/B-R）</td></tr>
+            <tr><td>鉄欠乏</td><td>血球数・フェリチン・TSAT で調べる（I/C-EO）。HFrEF/HFmrEF の静注鉄剤は IIa/B-R だが、保険適用は鉄欠乏性貧血だけ（推奨表70）</td><td>症候性 HFrEF の鉄欠乏に静注鉄剤：症状と QOL のために推奨（I/B1）、入院を減らすために考慮（IIa/B1）。退院前に補ってもよい（本文 7.4.3）</td><td>このページでは扱わない</td></tr>
+            <tr><td>リハビリ</td><td>入院中の早期離床・個別の運動療法・多職種介入（I/B-NR、推奨表81）</td><td>このページでは扱わない</td><td>このページでは扱わない</td></tr>
+          </tbody></table></div>
+        <p class="derived">STRONG-HF は、退院前2日以内に推奨用量の半量まで、退院後2週間以内に推奨用量まで増やし、1・2・3・6週後に診た試験。日本 2025 GL は、日本で実践できるかは今後の検証が要るとする（p.115）。イバブラジン（コララン）は不安定・急性の心不全で禁忌。欧州 2026 は HFrEF を LVEF 50%未満に広げ、HFmrEF の区分をなくした（Table 4）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">架空の症例で3問。血圧の高い急性肺水腫で利尿薬だけに頼らない理由と、利尿薬が効かないときの次の一手を考える。最後に、心原性ショックで強心薬の推奨の強さが国で違う理由を問う。答えは日本、米国・欧州、教えるポイントの順に並び、押して開くと読める。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>82歳。夜中に急に息が苦しくなった。血圧 196/104 mmHg、呼吸数 32回/分、SpO<sub>2</sub> 84%（室内気）、手足は温かく、両肺に水泡音、下腿浮腫は軽い。最初に何をし、なぜ利尿薬だけに頼らないのか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：呼吸数 25回/分超・SpO<sub>2</sub> 90%未満の呼吸不全なので、速やかに NPPV を始める（I/A、CPAP から）。血圧が保たれ起坐呼吸を伴う高度な肺うっ血なので、硝酸薬などの血管拡張薬を考慮する（IIb/B-NR）。体液貯留があればループ利尿薬を静注する（I/C-EO）。</li>
+          <li><b>米国・欧州</b>：欧州 2026 は NPPV が IIa/B2、収縮期血圧 110 mmHg 超で血管拡張薬が IIb/C、ループ利尿薬の静注が I/A。米国は低血圧がなければ硝酸薬を利尿薬の補助として考慮し（2b/B-NR）、NPPV の推奨はない。</li>
+          <li><b>教えるポイント</b>：急性肺水腫の主な原因は、体の水が増えたことより、腹部の静脈にたまった血液が中心へ移ったこと（日本 p.98〜99。欧州 2026 GL 7.3.3 も水の再分布とする）。だから陽圧と後負荷を下げる治療が効く（5章・7章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>70歳、体重 60 kg。フロセミド錠 40 mg を毎日飲んでいる。Warm &amp; Wet で入院し、フロセミド 40 mg を静注したが、2時間の尿は 80 mL だった。次に何をするか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：図35 の目安（尿量 1.5〜2 mL/kg/時超、この人なら1時間に 90〜120 mL 超）に届いていない（1時間に 40 mL）。初回量の2〜4倍までを目安に倍量にするか、サイアザイド系やトルバプタンを併用する（IIa/B-R）。6時間ごとに効き方を見て、24時間で反応しなければ腎代替療法を考える。トルバプタンは入院下で始め、血清ナトリウムを測る。</li>
+          <li><b>米国・欧州</b>：欧州 2026 は2時間後の尿中ナトリウム 70 mmol/L 以上か、6時間の尿量 100 mL/時以上を目安にし、届かなければ倍量にするか、アセタゾラミド静注（日本では心不全に保険適用外）かヒドロクロロチアジドを足す（ループ利尿薬を使っていた人に IIa/B1）。米国は増量か2剤目を足す（2a/B-NR）。</li>
+          <li><b>教えるポイント</b>：量を決めて待つのではなく、数時間で効き方を測って増やす（6章）。尿量の目安は日本が体重で変わり（60 kg なら1時間に 90〜120 mL 超）、欧州は体重によらず1時間に 100 mL 以上である。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>血圧 82/50 mmHg、手足が冷たく、乳酸 4.1 mmol/L、両肺にラ音がある（Cold &amp; Wet）。心原性ショックで強心薬を使う推奨の強さが、日本・米国・欧州で違うのはなぜか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：心原性ショックで、心拍出量と組織灌流を保つための強心薬を考慮する（IIa/B-NR、推奨表39）。低灌流のある肺うっ血にはドブタミン（IIa/C-LD）、適正な体液量でも低血圧ならノルアドレナリン（IIa/B-R）。補助循環を管理できる ICU/CCU へ運ぶ（I/C-EO）。</li>
+          <li><b>米国・欧州</b>：米国は臓器の灌流を保つために使うべきとする（1/B-NR）。欧州 2026 は、補液を含む標準治療に反応しない低血圧と低灌流に考慮してもよい（IIb/C）にとどめ、不整脈と心筋虚血の危険からルーチンには使わないとする。</li>
+          <li><b>教えるポイント</b>：死亡を減らすと示した強心薬の試験はどの国にもない。米国は、広く使えて扱い慣れていることから、輸液と昇圧薬でも低灌流が続くときの最初の手とした（2022 GL 9.5 の支持文）。欧州が強さを抑えた理由は、不整脈と心筋虚血が増えることにある（8章）。どの国も、低灌流のない人にはルーチンに使わない。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">JCS/JHFS 2025 心不全診療ガイドライン、PMDA 電子添文、2022 AHA/ACC/HFSA、2026 ESC など、合わせて9件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（2025年3月発行、2026年11月更新・正誤表反映。推奨表2〜6・19〜24・35・38〜49・52・64・70・81、表13・22〜24・27、図12・13・30・32・33・35・36、p.33〜125）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ラシックス注（2026年4月）、サムスカ OD 錠（2025年12月）、サムタス点滴静注用（2026年7月）、フルイトラン錠（2025年5月）、ダイアモックス末・錠・注射用（2025年5月）、ハンプ注射用（2022年3月）、ミリスロール注（2023年11月）、ニトロール注（2023年3月）、ニトロペン舌下錠（2023年8月）、ミオコールスプレー（2025年10月）、シグマート注（2022年1月）、ドブトレックス注射液（2026年3月）、ミルリーラ注射液（2025年3月）、コアテック注（2026年12月）、イノバン注（2026年3月）、ノルアドリナリン注（2026年4月）、エンレスト錠（2026年10月）、アーチスト錠（2024年4月）、メインテート錠（2026年9月）、セララ錠（2026年10月）、アルダクトン A（2025年3月）、フォシーガ錠（2025年4月）、ジャディアンス錠（2025年9月）、コララン錠（2026年3月）、モルヒネ塩酸塩注射液「第一三共」（2025年4月）</li>
+        <li>Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145:e895–e1032（4.2・4.4・9.1〜9.6、Table 21〜25）</li>
+        <li>Køber L, Adamo M, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026;47:5346–5457. doi:10.1093/eurheartj/ehag100（7章 非代償性心不全、推奨表3・8〜10・15・19、Figure 11・13〜15、Table 4・13、p.5387〜5397）</li>
+        <li>McDonagh TA, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J. 2021;42:3599–3726（NT-proBNP の年齢の区切りの比較にだけ使った）</li>
+        <li>Naidu SS, et al. SCAI SHOCK Stage Classification Expert Consensus Update: A Review and Incorporation of Validation Studies. J Soc Cardiovasc Angiogr Interv. 2022;1:100008（PMC11308837）</li>
+        <li>Nohria A, et al. Clinical assessment identifies hemodynamic profiles that predict outcomes in patients admitted with heart failure. J Am Coll Cardiol. 2003;41:1797–1804</li>
+        <li>Mebazaa A, et al. Practical recommendations for prehospital and early in-hospital management of patients presenting with acute heart failure syndromes. Crit Care Med. 2008;36(1 Suppl):S129–S139</li>
+        <li>Felker GM, et al. Diuretic strategies in patients with acute decompensated heart failure（DOSE）. N Engl J Med. 2011;364:797–805</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
