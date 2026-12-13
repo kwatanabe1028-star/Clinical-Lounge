@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>急性冠症候群 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 心電図 ---- */
+    .ecg { margin: 0 0 14px; padding: 18px 20px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .ecg figcaption b { display: block; font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); }
+    .ecg figcaption span { font-size: .75rem; color: var(--lg-text-sub); }
+    .ecg__row { margin-top: 16px; }
+    .ecg__nm { margin: 0 0 6px; font-size: .8125rem; line-height: 1.8; }
+    .ecg__nm b { color: var(--lg-ink); }
+    .ecg__nm b:first-child { display: block; font-family: var(--lg-mincho); font-size: .9375rem; }
+    .ecg__svg { display: block; width: 100%; height: auto; border: .5px solid var(--lg-line); }
+    .ecg__svg + .ecg__svg { border-top: 0; }
+    .ecg__tr { fill: none; stroke: var(--lg-ink); stroke-width: .32; stroke-linejoin: round; stroke-linecap: round; }
+    .ecg__rr { fill: none; stroke: var(--lg-green); stroke-width: .3; }
+    .ecg__mk { fill: none; stroke: var(--lg-green); stroke-width: .5; }
+    .ecg__sep { fill: none; stroke: var(--lg-ink); stroke-width: .25; }
+    .ecg text { font-family: var(--lg-en); font-size: 3.6px; letter-spacing: 0; fill: var(--lg-ink); }
+    .ecg text.rr, .ecg text.mk { font-size: 3px; text-anchor: middle; fill: var(--lg-green); }
+    .ecg__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ecg__scroll .ecg__svg { min-width: 720px; }
+    @media (min-width: 900px) { .ecg__row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; } .ecg__row--w { display: block; } }
+    @media (max-width: 640px) { .ecg { padding: 14px 12px; } .ecg__st .ecg__svg text.lead { font-size: 4.6px; } .ecg__st .ecg__svg text.rr, .ecg__st .ecg__svg text.mk { font-size: 4.4px; } }
+    /* ---- 急性冠症候群：模式図の部品 ---- */
+    .dgm__svg .art { fill: none; stroke: var(--lg-line); stroke-width: 1.6; }
+    .dgm__svg .plq { fill: color-mix(in srgb, var(--lg-amber) 35%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .thr { fill: color-mix(in srgb, var(--lg-ink) 70%, #fff); }
+    .dgm__svg .myo { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .nec { fill: color-mix(in srgb, var(--lg-ink) 22%, #fff); }
+    .dgm__svg .trc { fill: none; stroke: var(--lg-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .dgm__svg .bl { fill: none; stroke: var(--lg-text-faint); stroke-width: 1; stroke-dasharray: 3 3; }
+    .dgm__svg .ms { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    /* 地図：日米とも縦1列 */
+    #fcMap .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    /* 心電図：3誘導を横に並べる（スマホは縦） */
+    #fig-ecgstemi .ecg__st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #fig-ecgstemi .ecg__svg + .ecg__svg { border-top: .5px solid var(--lg-line); border-left: 0; }
+    @media (max-width: 640px) { #fig-ecgstemi .ecg__st { grid-template-columns: minmax(0, 1fr); } #fig-ecgstemi .ecg__svg + .ecg__svg { border-top: 0; border-left: .5px solid var(--lg-line); } }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="急性冠症候群">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Acute Coronary Syndrome</span>
+      <h1 class="lg-pagehead__ttl">急性冠症候群</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べた、急性冠症候群を学ぶ・教えるための1枚です。とくに、ST 上昇でトロポニンを待たない理由と、日本のプラスグレルが欧米の約3分の1の量である理由を扱います。
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">最初の10分の心電図で冠動脈の閉塞を探し、見つけたらトロポニンを待たずに再灌流へ進む。<br>閉塞が見えなければ、高感度トロポニンを繰り返して心筋梗塞かを決め、リスクに応じて造影の時期を選ぶ。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">心電図</span><span class="fdx">日本は ACS を疑ったら10分以内（I/C）、欧州は最初の医療接触から10分以内（I/B）に記録する。</span></li><li><span class="tag fdx">相当所見</span><span class="fdx">日本は、胸部症状のある新規左脚ブロックと ST が上がらない純後壁梗塞も STEMI として扱う。</span></li><li><span class="tag fdx">再灌流</span><span class="fdx">日本は発症から120分以内の再灌流を目標にし、primary PCI が中心になる。</span></li><li><span class="tag fdx">ST上昇なら</span><span class="fdx">採血の結果を待って再灌流を遅らせない（日本 p.23・図2）。</span></li><li><span class="tag fdx">プラスグレル</span><span class="fdx">日本の承認用量は負荷 20 mg・維持 3.75 mg で、欧米の 60 mg・10 mg は日本の承認用量を超える。</span></li><li><span class="tag fdx">MINOCA</span><span class="fdx">MINOCA は作業診断で、冠攣縮・心筋炎・たこつぼ症候群などを探す。</span></li></ul>
+
+      <figure class="dgm" id="dgmKey"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>血栓が冠動脈を塞ぐ程度と、心筋が壊死する深さで分ける</b><span>模式図（縮尺は実際と違う）。完全閉塞は心電図の ST 上昇として現れ、分単位で再灌流を急ぐ。トロポニンの上昇は心筋の壊死を示す。ただし ST が上がらない NSTEMI の最大4分の1にも責任血管の急性閉塞がある（第5版）。日本 2018 ACS GL はプラークの血栓による心筋梗塞（Type 1）を主な対象とする（p.13）。旧2型のうち、ほかの病気による需要と供給のずれを、第5版の心筋梗塞の世界定義（2026）は secondary（二次性）と呼ぶ（SCAD・塞栓・攣縮は primary に移った）</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="STEMI の模式図。血栓が冠動脈を完全に塞ぎ、心筋の壁の全層が壊死する"><path class="art" d="M8 22H152M8 56H152"/><path class="plq" d="M58 56C62 42 92 40 100 56z"/><path class="thr" d="M62 22C66 34 66 44 64 50L98 50C96 40 96 30 100 22z"/><path class="go" d="M14 39H52" marker-end="url(#dgmA)"/><path class="blk" d="M50 33l12 12M62 33l-12 12"/><rect class="myo" x="8" y="70" width="144" height="62" rx="6"/><rect class="nec" x="40" y="70" width="80" height="62" rx="3"/><text x="10" y="150">心筋の壁を貫く壊死</text></svg><b>STEMI</b><span>完全閉塞。ST 上昇（または相当所見）</span><em class="dgm__chip is-hot" data-pre="最初の一手：">すぐ再灌流</em><small>トロポニンを待たない</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="NSTEMI の模式図。血栓は冠動脈を完全には塞がず、心内膜側だけが壊死する"><path class="art" d="M8 22H152M8 56H152"/><path class="plq" d="M58 56C62 42 92 40 100 56z"/><path class="thr" d="M66 47C70 38 88 37 94 47z"/><path class="go" d="M14 33H146" marker-end="url(#dgmA)"/><rect class="myo" x="8" y="70" width="144" height="62" rx="6"/><rect class="nec" x="40" y="110" width="80" height="22" rx="3"/><text x="10" y="150">心内膜側の壊死</text></svg><b>NSTEMI</b><span>不完全閉塞。トロポニンが上がる</span><em class="dgm__chip" data-pre="最初の一手：">リスクで時期</em><small>日本は非常に高リスクで2時間以内</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="不安定狭心症の模式図。血栓で流れは減るが、心筋の壊死はない"><path class="art" d="M8 22H152M8 56H152"/><path class="plq" d="M58 56C62 42 92 40 100 56z"/><path class="thr" d="M66 47C70 38 88 37 94 47z"/><path class="go" d="M14 33H146" marker-end="url(#dgmA)"/><rect class="myo" x="8" y="70" width="144" height="62" rx="6"/><text x="10" y="150">壊死はない</text></svg><b>不安定狭心症</b><span>不完全閉塞。トロポニンは上がらない</span><em class="dgm__chip" data-pre="最初の一手：">リスクで時期</em><small>高感度トロポニンで減った</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="二次性の心筋梗塞（旧2型の一部）の模式図。血栓はなく、貧血・頻拍・低血圧などで酸素の需要に供給が追いつかない"><path class="art" d="M8 22H152M8 56H152"/><path class="plq" d="M58 56C62 48 92 46 100 56z"/><path class="thin" d="M14 33H146" marker-end="url(#dgmAs)"/><rect class="myo" x="8" y="70" width="144" height="62" rx="6"/><rect class="nec" x="40" y="116" width="80" height="16" rx="3"/><text x="10" y="150">需要に供給が足りない</text></svg><b>二次性の心筋梗塞（旧2型の一部）</b><span>血栓がない需要と供給のずれ</span><em class="dgm__chip" data-pre="最初の一手：">原因を治す</em><small>貧血・頻拍・低血圧など</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">10分以内の心電図で閉塞を探す・STEMI なら再灌流までの時間を数える・ST が上がらなければトロポニンとリスクで時期を決めるの3ステップと、落とし穴3つ（プラスグレルを欧米の量で使わない・下壁梗塞ですぐ硝酸薬を使わない・造影で狭窄がなくても診断を終えない）</span></summary><div class="fd__body"><p class="kp1__lede">急性冠症候群の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>10分以内の心電図で閉塞を探す</b><span>日本は ACS を疑ったら10分以内（I/C）、欧州は最初の医療接触から10分以内（I/B）に記録する。日本は、胸部症状のある新規左脚ブロックと ST が上がらない純後壁梗塞も STEMI として扱う。下壁梗塞では V4R を記録する（日本 I/B）</span></li>
+        <li><span class="kp1__no">2</span><b>STEMI なら、再灌流までの時間を数える</b><span>日本は発症から120分以内の再灌流を目標にし、primary PCI が中心になる。最初の接触から2時間以内に PCI ができないと見込むときだけ、発症12時間以内に線溶を行う（I/A）。日本で使える2剤の添付文書は発症6時間以内で、線溶は再灌流の10%以下にとどまる</span></li>
+        <li><span class="kp1__no">3</span><b>ST が上がらなければ、トロポニンとリスクで時期を決める</b><span>日本は高感度トロポニンを1〜3時間後に再検し、非常に高リスクは2時間以内、高リスクは24時間以内に造影する（表36）。欧州は 0/1h か 0/2h のアルゴリズム（I/B）を使い、高リスクの24時間以内を IIa/A とする</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>プラスグレルを欧米の量で使わない</b>：日本の承認用量は負荷 20 mg・維持 3.75 mg で、欧米の 60 mg・10 mg は日本の承認用量を超える。チカグレロルは、日本ではほかの P2Y12 阻害薬が使えないときだけ考える（IIb/B）</li>
+          <li><b>下壁梗塞で、すぐ硝酸薬を使わない</b>：右室梗塞を伴う下壁梗塞、収縮期血圧 90 mmHg 未満か普段より30 mmHg 以上の低下、心拍 50/分未満か 100/分超（III Harm/C）、PDE5 阻害薬を飲んで24時間以内（III Harm/B）では、硝酸薬を使わない（日本 表15）。先に V4R を記録する</li>
+          <li><b>造影で狭窄がなくても診断を終えない</b>：MINOCA は作業診断で、冠攣縮・心筋炎・たこつぼ症候群などを探す。原因探しの心臓 MRI は日本 IIa/B、欧州 I/B</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>急性冠症候群では、来院から10分以内の心電図で、冠動脈が完全に塞がっているかを探します。
+
+ACS は、プラークの破綻やびらんの上に血栓ができ、冠動脈の流れが急に減る病気です。完全に塞がると心筋の壁の全層が傷み、心電図に ST 上昇が出ます。これが STEMI です。心筋は分単位で失われるので、トロポニンの結果を待たずに再灌流へ進みます。日本のガイドラインは、胸の症状がある新しい左脚ブロックと、ST が上がらない純後壁梗塞も STEMI として扱います。下壁梗塞では右側胸部誘導の V4R を記録します。右室梗塞があれば、硝酸薬は使いません。
+
+再灌流は、日本では primary PCI が中心です。発症から120分以内の再灌流を目標にし、PCI 施設では、STEMI の診断からワイヤーが通るまで60分以内をめざします。最初の接触から2時間以内に PCI ができないと見込むときに限って、発症12時間以内なら線溶を行います。ただし日本で使える線溶薬の添付文書は、発症6時間以内です。日本は PCI 施設が多く、線溶は再灌流の10%以下です。欧州は救急車の中での線溶も選択肢に入れ、テネクテプラーゼなどのフィブリン特異的な薬を使います。この薬は日本では販売されていません。
+
+ST が上がらなければ、高感度トロポニンを繰り返して心筋梗塞かを決めます。日本は1〜3時間後に再検し、欧州は0時間と1時間、または0時間と2時間の値を組み合わせるアルゴリズムを使います。欧州のアルゴリズムの基準値は測定法ごとに違うので、自分の施設の測定法の値を確かめておきます。そのうえでリスクを評価します。日本は、ショックや止まらない胸痛があれば2時間以内、GRACE スコアが140を超えるような高リスクなら24時間以内に造影します。
+
+薬では、日本の量に注意します。アスピリンは、強く疑った時点で162から324ミリグラムをかみ砕いて飲ませます。プラスグレルは負荷20ミリグラム、維持3.75ミリグラムで、欧米の60ミリグラムと10ミリグラムの約3分の1です。日本人で薬の濃度が高く出ることが理由です。チカグレロルは、ほかの2剤が使えないときだけ考えます。日本人は出血しやすいので、出血リスクが高ければ、2剤併用の期間を1〜3か月に短くします。
+
+心原性ショックでも、まず責任病変への PCI を急ぎ、IABP はルーチンには使いません。
+
+造影で狭窄がなくても、診断は終わりません。MINOCA は作業診断で、心筋炎やたこつぼ症候群、冠攣縮を、心臓 MRI などで探します。
+
+まとめると、閉塞が心電図に出ているかどうかが、最初の10分の分かれ道です。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国・欧州の量は、日本の承認用量を超えるものがあります）。米国 2025 ACC/AHA GL は本文を入手できず、米国の推奨の強さは、公式の要約と解説論文で確かめた分だけ書きました。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">2</span>早見：心電図とトロポニン</a></li>
+      <li><a href="#dx" data-short="病型"><span class="n">3</span>病型を分ける</a></li>
+      <li><a href="#ecg" data-short="心電図"><span class="n">4</span>心電図：STEMI と相当所見</a></li>
+      <li><a href="#trop" data-short="トロポニン"><span class="n">5</span>高感度トロポニン</a></li>
+      <li><a href="#nste" data-short="造影の時期"><span class="n">6</span>リスクと造影の時期</a></li>
+      <li><a href="#reperf" data-short="再灌流"><span class="n">7</span>再灌流：PCI と線溶</a></li>
+      <li><a href="#drug" data-short="抗血栓薬"><span class="n">8</span>抗血小板薬・抗凝固薬</a></li>
+      <li><a href="#shock" data-short="ショック"><span class="n">9</span>心原性ショックと機械的合併症</a></li>
+      <li><a href="#minoca" data-short="MINOCA"><span class="n">10</span>MINOCA</a></li>
+      <li><a href="#secondary" data-short="二次予防"><span class="n">11</span>退院までと二次予防</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">12</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日米欧とも、<b>心電図で閉塞を探す → ST 上昇なら再灌流 → なければトロポニンとリスクで造影の時期</b>の順です。違うのは、日本は primary PCI が中心で線溶が少ないこと、トロポニンを測り直す間隔、NSTE-ACS の時期の段の分け方です。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>心電図で閉塞を探し、ST 上昇なら再灌流、なければトロポニンとリスクで造影の時期</b><span>日本と欧州の図を、救急外来の順に並べた。どちらも、ST 上昇がなくても血行動態が不安定なら閉塞と同じように急ぐ。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS 2018 ACS GL 図2・表18・表29・表36）</p><div class="fc__box"><span class="fc__t">10分以内に12誘導心電図</span> <span class="fc__cls">I/C</span><span class="fc__sub">症状が続けば5〜10分ごとに記録する</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>ST 上昇か、STEMI として扱う所見？</span><small>新規左脚ブロック＋胸部症状・純後壁梗塞を含む</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">primary PCI</span> <span class="fc__cls">I/A</span><span class="fc__sub">発症12時間以内。トロポニンを待たない</span></div><div class="fc__arrow"><span>2時間以内に PCI できない</span></div><div class="fc__box"><span class="fc__t">線溶</span> <span class="fc__cls">I/A</span><span class="fc__sub">発症12時間以内。日本の薬の添付文書は6時間以内</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">高感度トロポニン</span> <span class="fc__cls">I/C</span><span class="fc__sub">症状から6時間以内で上がらなければ1〜3時間後に再検</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">リスクで造影の時期</span><span class="fc__sub">2時間・24時間・72時間以内か保存的（表36）</span></div></div></div></div></div><p class="fc__foot">図2（p.18）は「ST 上昇あり → 再灌流」「なし → リスクスコアで早期侵襲・待機的侵襲・外来管理」の2つに分ける。線溶の条件は表29、トロポニンの再検は図3（p.25）、時期の4段は表36（p.46）から足した。表36 にクラスはなく、高リスクの早期侵襲は I/A（表35）。PCI のできない施設は、中等度以上のリスクで循環器専門施設へすぐ送る（I/C、表35）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2023 Figure 5〜8）。米国 2025 の図は未確認</p><div class="fc__box"><span class="fc__t">最初の接触から10分以内に心電図</span> <span class="fc__cls">I/B</span><span class="fc__sub">迷えば繰り返す（I/C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>ST 上昇か、STEMI 相当？</span><small>虚血が強く疑われれば、脚ブロック・ペーシングは新旧を問わない</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">primary PCI</span> <span class="fc__cls">I/A</span><span class="fc__sub">診断から120分以内に行けるとき</span></div><div class="fc__arrow"><span>120分以内に行けない</span></div><div class="fc__box"><span class="fc__t">線溶</span> <span class="fc__cls">I/A</span><span class="fc__sub">発症12時間以内・禁忌なし。診断から10分以内に投与</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">非常に高リスクなら即時の造影</span> <span class="fc__cls">I/C</span><span class="fc__sub">ショック・止まらない胸痛・致死的不整脈など</span></div><div class="fc__arrow"><span>なければ</span></div><div class="fc__box"><span class="fc__t">hs-cTn 0/1h か 0/2h</span> <span class="fc__cls">I/B</span><span class="fc__sub">決まらなければ3時間後に追加</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">リスクで造影の時期</span><span class="fc__sub">即時・24時間以内・入院中・選択的</span></div></div></div></div></div><p class="fc__foot">発症12時間を過ぎたら線溶でなく PCI を選ぶ（p.3746）。米国 2025 ACC/AHA GL は本文を入手できず、図の番号と推奨の強さを確かめていない。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：心電図とトロポニン</span></div>
+      <p class="lede">STEMI の心電図の基準は、日本と欧州で同じ値です（どちらも心筋梗塞の世界定義を使う）。違いが大きいのはトロポニンです。欧州は測定法ごとの基準値を使うアルゴリズムを推奨するのに対し、日本の GL に数値のアルゴリズムはなく、測り直す間隔を幅で示します。</p>
+      <div class="box">
+        <h3>STEMI と判断する心電図 <span class="en">JP · US/EU</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>所見</th><th>日本（JCS 2018 ACS GL p.21〜22）</th><th>米国・欧州（ESC 2023・世界定義 第5版）</th></tr></thead>
+          <tbody>
+            <tr><td>V2・V3 の ST 上昇</td><td>40歳以上の男性 2.0 mm 以上、40歳未満の男性 2.5 mm 以上、女性 1.5 mm 以上（隣り合う2誘導、J 点で測る）</td><td>欧州・第5版とも同じ値</td></tr>
+            <tr><td>ほかの誘導の ST 上昇</td><td>1.0 mm 以上（左室肥大・左脚ブロックがないとき）</td><td>同じ</td></tr>
+            <tr><td>後壁</td><td>背側部誘導 V7〜V9 で 0.5 mm 以上 → STEMI として再灌流。ST が上がらない純後壁梗塞も STEMI として扱う</td><td>欧州：V1〜V3 の ST 低下（終末 T 陽性）か V7〜V9 の ST 上昇で後壁の閉塞を考える。第5版：V1〜V3 の ST 低下 1 mm 以上</td></tr>
+            <tr><td>右室</td><td>V4R の 1.0 mm 以上の ST 上昇。約半数は発症10時間以内に消える</td><td>欧州：V3R・V4R の ST 上昇は右室虚血を強く示す（値の記載なし）</td></tr>
+            <tr><td>左脚ブロック・ペーシング</td><td>胸部症状のある新規左脚ブロックは STEMI として扱う。Sgarbossa 基準は診断能が高くない</td><td>欧州：虚血が強く疑われれば、脚ブロック・ペーシングは新旧を問わず ST 上昇と同じに扱う</td></tr>
+            <tr><td>広い ST 低下＋aVR の ST 上昇</td><td>左主幹部・多枝病変を疑い、緊急 CABG も念頭に置く</td><td>欧州：6誘導以上の ST 低下（1 mm 以上）と aVR か V1 の ST 上昇で、多枝か左主幹部を考える</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>トロポニンの測り方 <span class="en">JP · US/EU</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（JCS 2018 ACS GL 図3 p.25）</th><th>米国・欧州（ESC 2023 Figure 6・世界定義 第5版）</th></tr></thead>
+          <tbody>
+            <tr><td>上昇の定義</td><td>健常人の99パーセンタイル値を超える（p.24）</td><td>第5版：99パーセンタイルを男女別に使う。欧州 2023：男女共通の基準値を標準とする</td></tr>
+            <tr><td>測り直す間隔</td><td>初回が上がらず症状から6時間以内なら、高感度は1〜3時間後、定性検査は6時間後</td><td>欧州：0/1h が最良、次が 0/2h（I/B）。決まらなければ3時間後に追加（I/B）</td></tr>
+            <tr><td>判定の基準値</td><td>数値のアルゴリズムの記載なし</td><td>欧州：測定法ごとに違い、補足資料にある（このページでは確かめていない）</td></tr>
+            <tr><td>結果を待つか</td><td>採血の結果を待って再灌流を遅らせない</td><td>欧州：採血から60分以内に結果を出す（I/B）。STEMI は再灌流を優先</td></tr>
+            <tr><td>発症時刻が分からない</td><td>来院時を発症とみなす（I/A）</td><td>欧州：very low での除外は、胸痛から3時間を超えたときだけ使える</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Classification</span><span class="lg-secttl__jp">病型を分ける</span></div><span class="fd__sum fdx">日本も欧州も、ST 上昇の有無で最初の道を分ける。日本は胸部症状のある新規左脚ブロックと純後壁梗塞も STEMI に入れる。第5版の世界定義（2026）は1〜5型をやめて3つに分け、旧2型の SCAD・塞栓・攣縮は primary に移した。日本の 2018 GL にはまだ入っていない。定義の変化は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>ACS は、プラークの破綻やびらんの上に血栓ができ、冠動脈の流れが急に減る病気です。完全に塞がると心筋の壁の全層が傷み、心電図に ST 上昇が出ます。塞がりきらなければ ST は上がらず、トロポニンが上がれば NSTEMI、上がらなければ不安定狭心症と呼びます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>ST 上昇の有無で最初の道が分かれる</b>：日本の診断・治療の図は、ST 上昇があれば再灌流、なければリスク評価へ進む（JCS 2018 ACS GL 図2 p.18）。欧州も同じ順（ESC 2023 Figure 5）。</li>
+          <li><b>日本の STEMI には相当所見が入る</b>：胸部症状のある新規左脚ブロックと、標準12誘導で ST が上がらない純後壁梗塞も STEMI として扱う（日本 p.22）。</li>
+          <li><b>心筋梗塞の分け方が2026年に変わった</b>：第5版の世界定義は1〜5型の番号をやめ、自然に起きる primary、ほかの病気による需要と供給のずれで起きる secondary、手技に伴う procedure-related に分けた。旧2型のうち、SCAD・塞栓・攣縮は primary に移る。日本の 2018 GL は、血栓による心筋梗塞（Type 1）を主な対象とする（p.13）。</li>
+          <li><b>不安定狭心症は減った</b>：トロポニンで、以前なら不安定狭心症とされた人が心筋梗塞と分かるようになった（日本 p.13）。第5版も、トロポニンを繰り返し測って心筋梗塞を否定してから考えるとする。</li>
+          <li><b>高感度トロポニンは虚血がなくても上がる</b>：高齢者・腎機能低下・心不全などで高く出るため、1回の値でなく上昇か下降を確かめる（日本 p.13）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：心筋梗塞の定義の変化（第4版 2018 → 第5版 2026）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>第4版（2018）</th><th>第5版（2026）</th></tr></thead>
+          <tbody>
+            <tr><td>心筋傷害</td><td>トロポニンが99パーセンタイルを超える値が1つ以上。上下に動けば急性</td><td>上昇か下降があり、<b>男女別の</b>99パーセンタイルを超える値が1つ以上</td></tr>
+            <tr><td>分類</td><td>1型（アテローム血栓）、2型（需要と供給のずれ）、3型（検査前の心臓死）、4〜5型（手技）</td><td>primary（SCAD・塞栓・攣縮・30日を超えたステント血栓を含む）、secondary（画像で確かめる）、procedure-related。3型はなくなった</td></tr>
+            <tr><td>MINOCA</td><td>myocardial infarction with non-obstructive coronary arteries</td><td>I を injury（心筋傷害）に変え、最終診断ではなく作業診断とした</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の 2018 ACS GL は、世界定義の ST 上昇の基準をそのまま使う（p.21）。第5版（2026年8月）の分類は、日本の GL にはまだ入っていない（2026年12月時点で ACS GL の改訂は見つからない）。第4版の本文は入手できず、内容は AHA 2019 声明と ESC 2023 の記載で確かめた。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="ecg">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">ECG</span><span class="lg-secttl__jp">心電図：STEMI と相当所見</span></div><span class="fd__sum fdx">日本は症状が続き初回で決まらなければ5〜10分ごとに記録し（I/C）、下壁では V4R（I/B）、決まらなければ V7〜V9 も考慮（IIa/C）。日本は V7〜V9 の 0.5 mm 以上の上昇を STEMI として扱う。広い ST 低下と aVR の上昇は左主幹部・多枝を考える。実際の記録2件と模式図があり、Sgarbossa などの原典は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>閉塞した冠動脈が養う領域に面した誘導で ST が上がり、反対側の誘導では鏡のように下がります。後壁や右室は標準12誘導の電極から遠いので、追加の誘導で見に行きます。左脚ブロックやペーシングでは ST がもともと QRS と逆向きに動くため、読み方の基準を変えます。</p>
+      <figure class="ecg" id="fig-ecgstemi"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ecgS" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#f0dfd6" stroke-width=".1"/></pattern><pattern id="ecgG" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fffdfb"/><rect width="5" height="5" fill="url(#ecgS)"/><path d="M5 0H0V5" fill="none" stroke="#e6c9bb" stroke-width=".18"/></pattern></defs></svg><figcaption><b>心電図で見る：ST が上がる誘導と、反対側で下がる誘導</b><span>どれも実際の記録（各3秒）。25 mm/秒、10 mm/mV。ST の高さは PR 区間を基線にして、J 点のおよそ 60 ms 後で測った（約 0.5 mm 単位）。波形：PTB-XL 1.0.3（Wagner ほか、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>、一部改変。<a href="#ref">出典欄</a>）</span></figcaption><div class="ecg__row"><p class="ecg__nm"><b>前壁の ST 上昇</b>73歳の男性。V2・V3・V4 で ST が約 3・4・3 mm 上がる（V2・V3 の基準は40歳以上の男性で 2 mm）。前壁を養う左前下行枝の閉塞を考える所見。</p><div class="ecg__st"><svg class="ecg__svg " viewBox="0 0 75 30" role="img" aria-label="前壁の ST 上昇の V2 誘導"><rect width="75" height="30" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">V2</text><path class="ecg__tr" d="M0 19.92l0.25 0.2 4.1 -0.13 0.3 0.58 1.95 -0.45 0.25 0.64 0.15 -0.04 0.05 -0.25 0.15 -1.98 0.65 20.18 0.25 -3.13 0.45 -15.06 0.35 -2.81 0.35 0.1 0.2 -0.45 1.7 -0.26 0.6 0.06 0.9 -0.51 0.65 0.08 0.1 -0.28 0.35 0.21 0.75 0.9 0.8 1.68 0.8 0.71 0.5 0.22 1.4 -0.06 1.2 -0.3 0.45 0.2 2.7 -0.05 0.3 0.2 4.1 -0.1 0.35 0.04 0.25 0.51 0.2 0.06 0.8 -0.32 1.05 -0.21 0.3 0.96 0.25 -2.64 0.7 20.56 0.2 -2.55 0.5 -16.18 0.2 -2.26 0.3 -0.05 0.1 -0.4 0.7 -0.23 1.15 0.01 0.5 -0.05 0.4 -0.2 0.45 0.01 0.15 -0.21 0.65 -0.26 0.9 0.25 1.45 2.59 0.5 0.36 1.3 0.22 1.15 -0.26 1.6 -0.16 0.9 0.16 0.25 0.3 1.35 -0.06 0.8 0.12 1.95 -0.12 1.75 0.11 0.5 0.48 1.7 -0.7 0.35 1.04 0.2 -0.58 0.15 -2.04 0.7 20.53 0.2 -2.86 0.45 -15.12 0.35 -3.17 0.5 -0.19 0.15 -0.34 2.1 -0.05 0.1 -0.11 0.05 0.1 0.1 -0.33 0.6 -0.01 0.75 -0.25 0.9 0.37 1.15 2.24 0.3 0.37 0.5 0.33 1.1 0.24 1.15 -0.26 3 0.27 1.25 -0.03 0.1 0.27 1.2 -0.3 0.4 0.16 2.8 -0.22 0.1 0.36 0.3 0.25 1.6 -0.56 0.2 -0.01 0.1 0.27"/></svg><svg class="ecg__svg " viewBox="0 0 75 30" role="img" aria-label="前壁の ST 上昇の V3 誘導"><rect width="75" height="30" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">V3</text><path class="ecg__tr" d="M0 20l3.3 0.05 1.35 -0.1 0.4 -0.16 0.35 0.49 0.8 -0.28 0.45 0.12 0.3 0.99 0.2 -0.4 0.05 0.08 0.6 15.61 0.3 -4.67 0.45 -12.23 0.15 -1.82 0.2 -0.87 0.4 -0.09 0.25 -0.37 0.7 -0.05 0.45 -0.3 0.9 -0.18 0.15 -0.27 0.6 -0.1 1.3 0.09 0.9 1.73 0.15 0.62 0.6 1.28 0.45 0.73 4.1 -0.11 1.35 0.26 3.15 0.04 1 0.16 2.1 -0.31 0.15 0.37 0.35 0.04 1.45 -0.18 0.3 1.25 0.25 -0.58 0.05 0.56 0.35 10.5 0.3 4.92 0.65 -16.47 0.25 -2.93 0.6 -0.6 1.15 -0.46 0.45 -0.01 0.25 -0.2 1.1 -0.24 0.2 -0.25 0.95 -0.11 0.75 1.25 0.9 2.24 0.35 0.56 0.75 0.5 0.9 0.11 3.15 -0.11 1.1 -0.21 0.75 0.22 5.4 -0.06 0.6 0.16 1.3 -0.02 0.3 1.01 0.25 -0.45 0.05 0.59 0.35 10.74 0.25 4.21 0.75 -17.13 0.25 -2.07 0.35 -0.09 0.15 -0.33 0.55 -0.28 1.9 -0.57 0.1 -0.25 0.8 -0.22 0.95 0.21 0.35 0.47 1.15 2.94 0.8 0.93 1.25 -0.2 0.65 0.16 2.9 0.03 0.1 0.16 0.6 -0.05 0.15 0.15 1 -0.02 0.1 0.22 1.45 -0.3 1.65 0.1 1.5 -0.27 0.1 0.25 0.6 0.12 0.15 0.31 0.85 -0.37 0.4 0.17"/></svg><svg class="ecg__svg " viewBox="0 0 75 30" role="img" aria-label="前壁の ST 上昇の V4 誘導"><rect width="75" height="30" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">V4</text><path class="ecg__tr" d="M0 20.14l0.85 -0.1 2.4 0.1 0.45 -0.31 0.55 -0.09 0.65 -0.3 0.55 0.7 1.15 -0.13 0.25 0.69 0.45 3.68 0.35 -0.08 0.1 0.44 0.25 -3.65 0.15 -0.26 0.15 1.87 0.5 -4.34 0.25 -0.01 0.35 -0.8 0.85 -0.06 0.1 -0.19 0.65 -0.21 0.1 -0.25 0.55 -0.2 0.5 0.01 0.15 -0.16 1.4 0.42 0.75 1.41 0.25 0.74 0.95 1.14 1.4 -0.26 1.85 0.21 1.4 -0.12 0.15 0.16 2.65 -0.16 0.35 0.16 1.3 0.05 1.35 -0.19 1.75 -0.52 0.4 0.66 1.15 -0.09 0.25 0.83 0.5 3.9 0.05 -0.11 0.3 -0.03 0.1 -0.29 0.2 -2.64 0.2 -0.27 0.15 1.29 0.25 -3.45 0.2 -0.97 0.25 -0.16 0.25 -0.45 1.2 -0.4 0.1 -0.16 0.35 0.05 0.15 -0.39 0.6 -0.01 0.6 -0.25 1.25 0.29 0.15 0.16 0.6 0.9 0.6 1.42 0.4 0.38 0.1 0.37 0.95 -0.18 3 0.26 1.1 -0.2 0.55 0.11 0.95 -0.16 1.55 0 0.2 0.1 0.8 -0.06 0.15 0.16 1.35 0 1.5 -0.49 0.25 -0.31 0.45 0.6 1 0.25 0.25 -0.05 0.65 4.28 0.35 -0.33 0.05 0.35 0.1 -0.27 0.15 -2.75 0.15 -0.75 0.2 2.05 0.35 -3.93 0.15 -0.61 0.2 0.04 0.2 -0.51 0.2 -0.02 0.1 -0.25 0.55 -0.04 0.25 -0.24 0.55 -0.23 0.9 -0.22 0.1 -0.24 1.35 0.01 0.35 0.33 0.45 0.66 1.05 2.22 0.4 0.35 0.8 -0.1 3.8 0.09 0.15 0.16 2.35 0.01 0.1 0.24 4.25 -0.65 0.85 -0.26 0.4 0.66 0.35 -0.26 0.15 0.31 0.6 -0.06 0.1 0.14"/></svg></div></div><div class="ecg__row"><p class="ecg__nm"><b>下壁・側壁の ST 上昇と、V2・V3 の ST 低下</b>III・aVF で約 2.5・2 mm、V6 で約 1.5 mm 上がり、反対側の aVL で約 2 mm 下がる。<b>V2・V3 の ST 低下（約 3.5・3.5 mm）は、後壁の ST 上昇を前から見た鏡の像と考えられる</b>（この記録に V7〜V9 はない）。報告文も後壁を含む急性梗塞としている。</p><div class="ecg__st"><svg class="ecg__svg " viewBox="0 0 75 30" role="img" aria-label="下壁の ST 上昇の III 誘導"><rect width="75" height="30" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">III</text><path class="ecg__tr" d="M0 20l0.15 -0.05 0.1 0.3 0.25 0.1 0.7 -0.27 0.1 0.28 0.25 -0.55 0.15 0.97 0.35 -0.68 0.1 0.15 0.45 -0.17 0.1 0.34 0.45 -0.33 0.95 -0.14 0.45 -0.02 0.15 0.68 0.75 -0.32 0.7 -0.12 0.1 0.38 0.6 -0.12 0.25 -1.12 0.05 0.14 0.05 -0.11 0.05 -0.84 0.4 3.48 0.35 5.47 0.1 -0.01 0.05 -0.25 0.1 -0.99 0.25 -5.2 0.25 -1.7 0.25 -0.5 0.3 -0.4 0.5 -0.19 0.35 0.01 0.1 -0.17 0.25 0.5 0.1 -0.95 0.05 0.13 1.05 -0.03 0.1 -0.18 0.35 -0.01 0.1 -0.16 0.1 0.43 0.1 -0.89 0.05 0.11 0.55 0.09 0.25 0.32 0.15 -0.89 0.85 0.46 0.1 -0.3 0.2 0.72 0.1 -1.56 0.05 0.16 0.8 0.19 0.35 0.57 0.1 -0.36 0.9 0.28 0.3 0.43 0.45 0.32 0.7 1.04 0.75 1.47 0.1 -0.06 0.05 0.22 0.35 -0.08 0.1 0.29 0.25 -0.1 0.1 0.45 0.35 -0.78 0.1 0.27 0.4 -0.12 0.1 0.27 1.25 0 0.35 -0.32 0.1 0.34 0.75 -0.32 0.45 -0.04 0.1 0.44 0.45 -0.2 1.35 -0.22 0.2 0.37 0.6 -0.13 0.1 0.29 0.25 -0.28 0.1 0.49 0.35 -0.46 0.15 0.42 0.35 -0.41 0.15 0.08 0.15 -0.11 0.15 0.41 0.3 -0.57 0.1 0.22 0.3 -0.02 0.05 -0.15 0.1 1.07 0.15 -1.22 0.15 0.17 0.2 0.01 0.15 0.43 1.45 -0.36 0.2 0.27 0.45 -0.4 0.75 -0.3 0.4 -0.01 0.4 0.86 0.05 -0.47 0.1 0.78 0.05 -0.08 0.15 0.09 0.45 -0.94 0.15 0.62 1.35 -0.24 0.5 -1.17 0.35 2.39 0.35 4.67 0.25 -1.1 0.25 -4.6 0.6 -1.86 0.55 -0.12 0.1 -0.17 0.1 0.32 0.1 -0.61 0.4 0.36 0.1 -0.57 1.1 -0.06 0.35 0.38 0.15 -0.91 0.15 0.28 0.1 0.76 0.1 -1.15 0.05 0.18 0.8 -0.03 0.1 -0.24 0.3 0.16 0.25 -0.46 0.7 0.05 0.2 -0.26 0.95 0 0.15 0.16 0.1 -0.61 0.35 0.51 0.1 -0.24 0.35 -0.03 0.15 0.37 0.35 0.18 0.35 0.78 0.1 -0.22 0.35 0.32 0.9 1.73 0.25 0.05 0.1 0.25 0.45 -0.02 0.2 0.32 0.25 0 0.15 0.45 0.4 -0.59 0.8 0 0.4 -0.36 0.2 0.36 1.35 -0.24 0.05 -0.14 0.1 0.55 0.4 -0.6 0.15 0.77 0.4 -0.66 0.1 0.26 0.25 -0.1 0.1 0.3 0.45 -0.4 0.1 0.57 0.35 -0.57 0.1 0.2 0.7 0.09 0.1 0.16 1.35 -0.2 0.2 0.12 0.05 0.38 0.35 -0.58 0.15 0.23 0.6 -0.26 0.2 0.42 0.35 -0.08 0.1 0.27 0.5 -0.85 0.1 1.17 0.05 -0.1 0.3 0.01 0.35 -0.72 0.15 0.02 0.2 0.31 0.35 -0.39 0.1 0.46 0.6 -0.17 0.35 -0.54 0.15 0.11 0.05 0.29 0.6 -0.7 0.2 0.62 0.25 -0.04 0.1 0.28 1.4 -0.05 0.15 -0.35 0.1 0.54 0.25 -0.26 0.15 0.44 0.35 -1.05 0.25 -0.29 0.3 1.78 0.4 5.68 0.45 -5.74 0.35 -1.62 0.3 -0.49 0.1 -0.51 0.4 0.75 0.15 -1.09 0.35 0.01 0.35 -0.36 0.85 0.07 0.1 -0.36 0.2 0.6 0.1 -0.92 0.4 0.75 0.1 -0.5 0.1 0.5 0.1 -0.78 0.6 0.04 0.15 0.51 0.1 -0.76 0.35 0.36 0.1 -0.76 0.05 0.1 0.8 0.14 0.2 0.46 0.1 -0.93 0.05 0.11 0.7 0.05 0.1 -0.29 0.25 0.16"/></svg><svg class="ecg__svg " viewBox="0 0 75 30" role="img" aria-label="aVL 誘導の鏡像の ST 低下"><rect width="75" height="30" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">aVL</text><path class="ecg__tr" d="M0 20.08l0.15 0.02 0.2 -0.39 0.9 0.22 0.1 -0.16 0.2 0.6 0.15 -1 0.35 0.61 0.1 -0.13 0.45 0.17 0.1 -0.32 0.05 0.18 0.6 -0.07 0.9 -0.43 0.2 -0.25 0.1 0.33 0.15 -0.53 0.3 0.5 0.35 0.09 0.15 0.33 0.65 0.07 0.1 -0.39 0.2 0.36 0.4 -0.07 0.35 1.5 0.05 0.76 0.15 -0.58 0.2 -2.55 0.45 -9.63 0.2 1.99 0.25 6.12 0.25 2.3 0.5 1.18 0.45 0.37 0.15 -0.24 0.3 0.22 0.1 -0.18 0.15 0.26 0.1 -0.31 0.1 0.9 0.1 -0.48 1.55 0.46 0.1 -0.22 0.1 0.32 0.35 0.13 0.1 -0.14 0.15 0.02 0.25 -0.35 0.15 0.62 0.45 -0.17 0.2 -0.24 0.2 -0.01 0.1 0.35 0.2 -0.52 0.1 0.92 0.4 -0.23 0.15 0.09 0.05 -0.25 0.25 -0.05 0.35 -0.51 0.1 0.14 0.5 -0.18 0.1 -0.15 0.25 0.05 0.35 -0.41 0.35 -0.19 0.55 -0.79 1.15 -1.26 0.35 0.36 0.1 -0.18 0.25 0.37 0.1 -0.32 0.35 0.91 0.1 -0.27 0.4 0.11 0.7 -0.16 0.1 0.26 0.1 -0.19 0.1 0.16 0.25 -0.26 0.1 0.33 0.1 -0.2 0.15 -0.02 0.1 0.49 0.1 -0.35 1.2 0.21 0.1 -0.33 1.8 0.32 0.1 -0.27 0.7 0.11 0.1 -0.18 0.25 0.09 0.15 -0.26 0.3 0.32 0.15 -0.22 0.35 0.18 0.15 -0.06 0.15 0.16 0.15 -0.44 0.3 0.52 0.1 -0.24 0.35 0 0.1 -0.57 0.15 1.04 0.5 -0.67 1.45 0.27 0.15 -0.31 0.85 0.49 0.4 -0.1 0.45 -0.26 0.25 -0.36 0.1 -0.5 0.05 0.37 0.1 -0.64 0.65 1.36 0.1 -0.55 0.05 0.1 0.1 -0.08 0.2 0.33 0.4 -0.1 0.25 0.33 0.4 -0.04 0.5 1.46 0.3 -2.05 0.3 -7.66 0.2 -1.51 0.3 6.02 0.25 2.64 0.45 1.87 0.55 0.31 0.1 0.18 0.1 -0.36 0.1 0.58 0.05 -0.09 0.1 0.21 0.25 -0.39 0.1 0.46 0.5 0.23 0.35 -0.21 0.15 0.06 0.45 -0.42 0.15 0.79 0.25 -0.82 0.1 0.94 0.05 -0.25 0.55 0.1 0.2 -0.29 0.1 0.43 0.1 -0.52 0.25 0.02 0.2 0.37 0.75 -0.12 0.7 0.24 0.1 -0.18 0.35 -0.05 0.15 -0.21 0.1 0.61 0.35 -0.63 0.1 0.24 0.25 -0.06 0.05 0.1 0.1 -0.32 0.45 -0.37 0.35 -0.56 0.1 0.1 0.35 -0.22 0.5 -0.77 0.4 -0.38 0.25 0.07 0.1 -0.17 0.3 0.21 0.3 -0.06 0.05 -0.13 0.3 0.19 0.1 -0.19 0.4 0.56 0.8 -0.02 0.4 0.46 0.2 -0.36 0.2 -0.03 0.45 0.13 0.2 0.21 0.5 -0.09 0.05 0.1 0.1 -0.33 0.4 0.34 0.15 -0.57 0.4 0.5 0.1 -0.3 0.05 0.16 0.2 0.06 0.1 -0.32 0.45 0.3 0.1 -0.32 0.3 0.2 0.1 -0.15 0.15 0.32 0.2 -0.49 0.15 0.37 0.25 -0.01 0.1 -0.2 1.35 0.1 0.2 -0.05 0.05 -0.17 0.35 0.36 0.15 -0.26 0.6 0.26 0.2 -0.38 0.1 0.09 0.2 -0.09 0.1 0.25 0.1 -0.15 0.45 0.79 0.1 -1.18 0.35 0.07 0.45 0.58 0.25 -0.41 0.35 0.19 0.05 -0.25 0.1 0.2 0.35 -0.35 0.1 0.31 0.45 0.28 0.2 -0.49 0.3 0.32 0.3 0.12 0.25 -0.77 0.2 0.2 0.1 -0.2 0.2 0.18 0.25 0.01 0.1 0.17 0.15 -0.14 0.1 0.33 0.2 -0.06 0.1 0.19 0.25 -0.05 0.2 0.32 0.1 -0.32 0.25 0.24 0.15 -0.48 0.6 1.74 0.2 -0.85 0.1 -1.58 0.4 -9.24 0.45 7.54 0.3 2.21 0.45 1.55 0.4 -0.34 0.1 0.97 0.45 -0.23 0.35 0.72 0.25 -0.42 0.35 0.14 0.2 -0.27 0.1 0.3 0.2 -0.6 0.1 0.92 0.4 -0.75 0.1 0.5 0.1 -0.49 0.1 0.62 0.6 -0.07 0.15 -0.25 0.1 0.65 0.1 -0.32 0.2 0.08 0.05 -0.2 0.1 0.43 0.4 -0.03 0.25 -0.27 0.2 0.11 0.15 -0.26 0.1 0.24 0.8 -0.11 0.1 0.29 0.25 -0.16"/></svg><svg class="ecg__svg " viewBox="0 0 75 30" role="img" aria-label="V2 誘導の ST 低下。後壁の ST 上昇の鏡像"><rect width="75" height="30" fill="url(#ecgG)"/><text x="1.5" y="5.0" class="lead">V2</text><path class="ecg__tr" d="M0 22.2l0.65 -0.2 2.05 -0.1 0.65 0.08 0.1 -0.3 0.35 0.04 0.5 -0.64 0.4 0.14 0.35 0.64 0.1 -0.16 1.45 0.42 0.15 -0.22 0.35 0.08 0.2 -1.78 0.15 -5.46 0.25 -1.42 0.15 0.36 0.05 0.84 0.55 13.99 0.45 -3.13 0.4 -0.72 0.2 0.1 0.4 -0.18 0.15 0.38 0.95 0.05 0.35 0.33 0.7 0.06 0.15 0.16 0.15 -0.22 0.1 0.5 0.6 -0.08 0.15 0.1 0.1 -0.1 0.2 0.34 0.9 0.02 0.2 -0.32 0.1 0.64 0.4 -0.46 0.6 -0.08 0.7 -0.5 1.15 -1.72 1 -2.34 0.75 -2.26 0.2 -0.28 0.1 0.18 0.15 -0.48 0.65 0.43 0.4 0.63 0.9 0.1 0.4 0 1 -0.3 0.8 -0.04 0.1 -0.16 0.95 0.14 0.8 -0.1 1.2 0.07 0.15 -0.25 1.3 0.16 0.1 0.18 0.1 -0.36 0.5 0.24 0.1 -0.5 0.75 0.32 1.5 -0.11 0.1 0.13 0.1 -0.31 0.85 0.03 0.15 -0.08 0.25 0.14 0.1 -0.36 0.4 -0.34 0.45 0.68 2.3 0.4 0.3 -6.74 0.3 -1.64 0.15 0.72 0.2 3.74 0.35 9.98 0.5 -2.58 0.35 -0.36 1 0.14 0.1 0.14 0.35 0.06 0.1 0.2 0.6 0.02 0.15 0.24 0.3 -0.04 0.1 0.34 0.25 0 0.05 -0.16 0.1 0.42 0.7 0.12 0.15 0.22 0.65 0.04 0.1 0.16 1.35 -0.1 0.65 -0.3 0.75 -0.8 0.75 -1.1 0.2 -0.54 0.1 0.02 0.8 -1.99 0.35 -1.29 0.4 -0.8 0.3 -0.06 0.3 0.02 0.35 0.64 0.1 -0.23 0.25 0.61 0.45 0.32 2.25 -0.02 0.1 -0.3 2.8 0.66 1.3 0 1.35 0.32 0.1 -0.16 1.1 0.26 0.1 -0.16 0.55 0.24 0.1 -0.4 1.3 0.32 1.9 -0.1 0.1 -0.22 0.7 0.5 1.6 0.66 0.25 -0.26 0.35 0.36 0.15 -0.91 0.2 -5.93 0.1 -0.02 0.2 -0.7 0.15 0.62 0.2 3.1 0.2 7.28 0.2 2.64 0.5 -2.84 1.35 0.16 0.7 0.44 0.3 0.04 0.1 0.16 0.1 -0.2 0.15 0.46 0.35 -0.26 0.45 0.62 0.35 -0.02 0.25 0.36 0.55 0.14 0.15 0.2 1.9 -0.04 0.3 -0.32"/></svg></div></div></figure><details class="more"><summary>くわしく：2つの記録の12誘導（横に動かして見る）</summary><div><figure class="ecg" style="border:0;padding:0"><div class="ecg__row"><p class="ecg__nm"><b>前壁の ST 上昇（記録 11353）</b>V2〜V4 の ST 上昇。I・aVL・下壁誘導に目立った ST 低下はない。</p><div class="ecg__st"><div class="ecg__scroll"><svg class="ecg__svg " viewBox="0 0 250 160" role="img" aria-label="前壁の ST 上昇の12誘導"><rect width="250" height="160" fill="url(#ecgG)"/><path class="ecg__tr" d="M0 28.53l0.25 0 0.7 -0.45 0.2 -0.01 0.25 0.57 0.4 -0.56 0.3 -0.04 0.1 0.47 0.6 -0.28 0.35 -0.44 0.2 0.72 0.1 -0.52 0.05 0.09 0.3 -0.06 0.25 0.17 0.1 0.43 0.4 -0.03 0.55 0.17 0.1 0.23 0.2 -0.07 0.3 0.1 0.1 -0.12 0.15 0.84 0.3 -0.56 0.4 -0.32 0.2 0.4 0.6 -0.33 0.7 0.1 0.7 -0.29 0.1 0.32 0.45 -0.02 0.75 -0.33 0.3 0.71 0.35 -0.35 0.1 0.24 0.65 -0.28 0.95 0 0.15 -0.42 0.1 0.37 1.25 0.3 0.2 0.2 0.9 -0.41 0.15 0.01 0.1 0.35 0.2 -0.2 0.25 0.06 0.4 -0.62 0.2 0.17 0.3 0.05 0.1 -0.11 0.05 0.1 0.1 -0.43 0.35 0.18 0.1 -0.65 0.1 0.2 0.25 0.1 0.15 0.39 0.6 0.76 0.15 0.02 0.35 -0.32 0.3 0.48 0.25 -0.55 0.1 0.45 0.35 -2.43 0.1 -1.69 0.35 -1.89 0.05 0.18 0.05 -0.14 0.3 4.34 0.1 0.43 0.35 0.11 0.25 0.5 0.6 -0.22 0.1 -0.27 0.1 0.5 0.45 0.12 0.3 -0.69 0.25 0.03 0.3 -0.16 1.85 0 0.15 -0.5 0.25 0.6 0.25 -0.2 0.35 0 0.1 0.32 0.95 0.88 0.25 -0.06 0.1 0.24 0.35 -0.68 0.25 0.65 1.05 -0.81 0.3 0.79 1.2 -0.44 0.25 0.32 0.15 -0.03 0.1 -0.29 0.15 0.41 0.5 -0.5 0.3 0.65 0.35 -0.69 0.15 0.34 0.65 0.17 0.4 -0.79 0.35 0.19 0.1 0.43 0.55 0.1 0.8 -0.09 0.25 -0.44 0.4 0.68 0.2 -0.07 0.05 0.17 0.75 -0.4 0.6 0.21 0.65 -0.61 0.1 0.33 0.35 -0.23 0.15 0.15 0.1 -0.53 0.35 0.38 0.1 -0.73 0.1 0.33 0.15 -0.33 0.65 1.01 0.3 0.14 0.1 0.35 0.3 -0.32 0.3 0.45 0.15 -0.57 0.2 0.37 0.05 -0.14 0.45 -4.47 0.3 -1.39 0.15 0.56 0.3 4.08 0.2 0.71 0.15 -0.05 0.3 0.3 0.35 -0.51 0.1 0.36 0.25 -0.25 0.6 0.16 0.1 -0.6 0.75 0.19 0.6 0 0.15 -0.15 1.4 -0.01 0.2 -0.14 0.1 -0.39 0.2 0.52 0.3 -0.27 0.5 0.37 0.55 1.02 0.4 -0.22 0.15 -0.33 0.25 0.35 0.55 -0.26 0.15 0.15 0.65 -0.31 0.15 0.57 0.55 -0.26 0.95 0.06 0.35 -0.16 0.15 0.31 0.4 -0.21 0.1 0.36 0.85 -0.09 0.4 -0.46 0.25 0.5 0.3 -0.1 0.5 0.05 0.65 -0.1 0.65 -0.57 0.3 0.82 0.2 -0.16 0.1 0.27 1.4 -0.48 0.3 -0.22 0.2 0.23 0.4 -0.24 0.1 0.2 0.35 -0.39 0.1 0.33 0.15 -0.5 0.25 -0.31"/><text x="1.5" y="6.0" class="lead">I</text><path class="ecg__tr" d="M62.5 30.13l0.35 0.26 0.3 -0.86 0.55 -0.99 0.35 0.14 0.2 -0.08 0.05 -0.22 0.1 0.09 0.2 -0.07 0.1 0.3 0.05 -0.38 0.3 -0.29 0.55 6.1 0.2 -0.66 0.4 -4.51 0.1 0.1 0.25 -0.21 0.15 0.02 0.15 0.28 0.1 -0.03 0.15 0.29 0.3 0.11 0.4 0.09 0.2 -0.26 0.7 0.16 0.1 -0.12 0.1 0.18 0.4 0.17 0.1 -0.19 0.6 0.17 0.2 0.19 0.65 -0.26 0.1 0.21 0.1 -0.11 0.25 0.13 1 -0.74 0.05 0.1 0.15 -0.39 0.6 -0.22 0.1 0.18 0.35 -0.27 0.6 0.12 0.6 -0.14 0.35 0.5 0.7 0.18 0.55 -0.37 0.4 0.02 0.1 -0.24 1.2 0.18 0.15 0.29 0.3 0.04 0.1 -0.48 0.4 0.31 0.55 0.06 0.15 -0.29 0.85 0.14 0.3 0.19 0.2 -0.07 0.1 -0.33 0.15 0.17 0.25 -0.17 0.15 0.25 1.35 -0.14 0.1 -0.12 0.7 0.05 0.65 0.66 0.3 -0.02 0.25 0.82 0.4 -0.1 0.25 0.14 0.9 -1.53 0.6 -0.21 0.15 0.1 0.1 -0.28 0.15 0.3 0.2 -0.52 0.6 6.16 0.2 -0.62 0.3 -3.93 0.05 -0.45 0.1 -0.03 0.45 0.27 0.45 -0.01 0.15 -0.25 0.45 -0.14 0.25 0.42 0.75 0.03 0.2 0.28 0.3 0.09 0.25 0.37 0.4 -0.19 0.25 0.07 0.5 -0.42 0.55 0.37 0.4 -0.54 0.1 0.27 0.55 -0.33 0.2 0.05 0.6 -0.78 0.55 0.1 0.7 -0.2 0.9 0.41 0.45 0.01 0.15 -0.12 0.85 0.03 0.1 0.12 0.35 -0.11 0.35 0.12 0.25 -0.37 0.2 -0.03 0.2 0.17 0.15 -0.14 0.4 0.21 0.25 -0.24 1.35 0.1 0.4 0.32 0.45 -0.53 1.45 0.23 0.35 -0.11 0.9 0.12 0.3 0.45 0.7 0.07 0.15 0.35 0.3 -0.13 0.15 0.67 0.85 -1.12 0.2 -0.57 0.35 0.16 0.15 -0.04 0.05 -0.27 0.15 0.15 0.35 -0.06 0.2 -0.79 0.55 6.21 0.1 -0.01 0.05 0.26 0.5 -5.11 0.1 0.19 0.1 -0.16 0.6 -0.13 1.5 0.7 0.15 -0.17 0.85 0.05 0.15 0.11 0.8 -0.05 0.3 0.31 1.15 -0.43 0.2 -0.1 0.1 -0.23 0.35 -0.02 0.6 -0.41 0.65 -0.03 0.05 0.1 0.1 -0.45 0.35 0.37 0.25 -0.05 0.4 0.15 0.25 -0.35 0.55 0.18 0.8 -0.03 0.35 0.17 0.1 -0.12 0.4 0.35 0.15 -0.37 0.5 -0.08 0.4 0.1 0.2 -0.23 0.8 0.27"/><text x="64.0" y="6.0" class="lead">aVR</text><path class="ecg__sep" d="M62.5 25v8"/><path class="ecg__tr" d="M125 28.95l0.95 0.2 1.3 -0.2 1.65 0.15 1.15 -0.36 0.4 0.48 0.5 0.99 0.4 -0.26 0.7 -1.09 0.9 0.31 0.2 0.47 0.15 -1.1 0.2 1.46 0.05 -0.3 0.05 0.22 0.5 8.46 0.15 -0.78 0.35 -6.63 0.35 -2.73 0.55 0.01 0.1 -0.24 1.4 0.34 3.1 0.14 3.3 0.57 3.15 -0.26 1.1 0.21 3 0.09 0.5 -0.16 1.5 0.07 0.15 -0.2 0.7 1.34 0.7 -0.31 0.4 -0.57 0.65 -0.17 0.2 0.02 0.35 0.39 0.05 0.28 0.15 -1.54 0.35 2.63 0.4 7.62 0.15 -0.53 0.4 -7.4 0.35 -2.26 1 -0.1 1.45 0.39 1.25 -0.01 1 0.16 1.75 -0.06 1.25 0.36 1.5 -0.01 0.5 0.16 1.5 -0.26 0.8 0.12 3.35 0.04 1.35 0.16 1.15 -0.31 0.4 1.12 0.2 0.22 0.65 -0.14 0.3 -0.75 0.85 -0.16 0.2 -0.01 0.25 0.66 0.2 -1.41 0.35 2.24 0.35 7.03 0.15 0.32 0.45 -7.25 0.35 -2.53 6.85 0.26 0.4 0.2"/><text x="126.5" y="6.0" class="lead">V1</text><path class="ecg__sep" d="M125 25v8"/><path class="ecg__tr" d="M187.5 28.75l2.15 -0.1 0.65 0.1 0.2 0.15 2.65 0.05 0.9 0.15 0.8 -0.1 1.8 0.06 0.75 -0.42 1.4 -0.05 0.35 0.31 1.15 0.09 0.25 0.67 0.45 3.69 0.35 -0.44 0.1 0.48 0.25 -3.84 0.15 -0.21 0.15 2.16 0.45 -4.2 0.3 -0.1 0.2 -0.64 0.35 -0.01 1.15 -0.55 0.25 0.14 0.15 -0.44 0.55 0.01 0.15 -0.16 0.3 -0.05 1.4 0.25 1.75 3.35 1.35 -0.11 3.15 0.31 0.95 -0.15 0.55 0.1 0.65 -0.16 0.25 0.01 0.1 0.25 0.75 -0.1 2 0.05 2.5 -0.65 0.35 0.64 1.2 0.1 0.25 0.82 0.45 3.54 0.5 -0.2 0.3 -3.68 0.2 2.03 0.45 -4.42 1.05 -1.03 1.75 -0.45 0.1 -0.25 1.2 -0.04 0.15 -0.16 0.6 0.39 1.65 3.42 1.45 -0.37 1.4 -0.1 0.1 0.2 1.25 0.17 1.85 0.04 1.45 -0.16 0.15 0.23 1.3 -0.02 1.85 -0.4 0.45 -0.17 0.35 -0.33 0.35 0.21 0.4 -0.14 0.1 0.44 1.35 0.09 0.5 2.5 0.25 2.5 0.5 -0.3 0.15 -2.83 0.2 -0.58 0.15 1.86 0.35 -4.08 2.6 0.03"/><text x="189.0" y="6.0" class="lead">V4</text><path class="ecg__sep" d="M187.5 25v8"/><path class="ecg__tr" d="M0 68.33l0.95 -0.2 0.35 0.08 0.1 -0.34 1.95 0.31 0.1 -0.47 0.45 0.55 0.6 0.47 1.2 0.5 1.35 -0.15 0.4 -0.3 1.35 0.18 0.1 -0.4 0.55 0.37 1.4 -0.01 1.4 0.11 0.2 0.11 0.2 -0.41 1.45 0.43 0.1 0.23 1.1 -0.2 0.25 -0.26 0.25 0.06 0.45 -0.66 0.55 -0.08 0.15 -0.68 0.35 0.4 0.1 -0.56 0.75 1.47 0.45 0.54 0.35 -0.2 0.2 0.17 0.2 -0.4 0.05 0.07 0.3 1.86 0.25 -1.78 0.4 -5.39 0.45 5.23 0.15 0.39 0.4 -0.65 0.8 0.02 0.3 -0.31 0.35 0.28 0.3 -0.62 0.25 0.09 2.85 0.01 0.6 0.39 0.75 0.9 1.4 -0.31 0.6 -0.3 0.25 0.45 0.9 -0.2 0.35 -0.2 0.25 0.31 0.25 -0.36 0.15 0.52 1.15 -0.26 0.8 0.26 0.25 -0.25 0.1 -0.46 1.3 0.64 1.35 -0.01 0.1 0.22 1.4 -0.22 0.75 -0.71 0.4 -0.21 0.15 -0.69 0.35 0.38 0.1 -0.72 0.55 1.24 0.45 0.71 0.2 0.08 0.1 0.41 0.45 -0.38 0.3 0 0.25 1.72 0.15 -0.64 0.5 -6.74 0.55 5.99 0.3 -0.43 0.4 -0.18 0.65 -0.56 0.6 0.16 0.1 -0.6 1.2 0.35 0.3 -0.1 1.6 0.32 0.1 -0.35 1 0.6 0.45 0.43 0.1 0.3 1.2 -0.37 0.3 0.15 1.2 -0.3 1.1 0.26 0.8 -0.1 0.1 -0.11 0.1 0.36 1.35 -0.16 1.4 0.16 1.35 -0.33 0.1 0.29 1.35 -0.16 1.5 -0.84 0.2 -0.71 0.2 -0.06"/><text x="1.5" y="46.0" class="lead">II</text><path class="ecg__tr" d="M62.5 69.04l0.4 -0.42 0.8 0.71 0.55 -0.1 0.35 0.63 0.4 -1.75 0.55 -1.65 0.1 0.38 0.2 -1.29 0.35 2.71 0.3 0.72 0.2 0.13 0.15 -0.08 0.1 0.34 0.25 -0.26 0.6 -0.16 0.15 0.48 0.75 -0.5 0.2 0.34 0.4 -0.49 0.1 0.34 0.35 -0.28 0.45 -0.64 0.85 0.32 0.25 -0.41 1.15 0.55 0.05 -0.15 0.45 0.47 0.15 0.04 0.1 -0.35 0.35 0.63 0.6 -0.33 0.5 0.2 0.45 -0.19 0.45 0.06 0.25 -0.1 0.25 0.26 0.7 -0.02 0.1 0.13 1.2 -0.31 0.15 -0.58 0.3 0.06 0.1 0.26 0.95 -0.01 0.15 0.18 0.95 -0.02 0.15 -0.26 0.35 0.49 0.15 -0.26 0.25 0.42 0.15 -0.51 0.3 0.24 1.05 0.28 0.1 0.24 0.7 -0.04 0.4 -0.23 0.1 0.21 0.45 -0.07 0.25 -0.42 0.15 0.04 0.05 0.17 0.35 -0.16 0.4 -0.59 0.3 0.5 0.4 0.33 0.55 0.19 0.1 -0.2 0.1 0.56 0.5 -2.48 0.2 -0.67 0.1 0.09 0.1 -0.21 0.1 0.27 0.2 -1.31 0.4 2.68 0.25 0.32 0.65 0.18 0.2 0.6 0.4 -0.04 0.25 -0.26 0.55 -0.16 0.35 0.23 0.35 -0.26 0.25 -0.68 0.35 0.45 0.25 -0.14 0.2 0.32 0.9 -0.36 0.15 0.22 0.25 0.05 0.1 -0.17 0.65 0.08 0.1 -0.21 0.6 0.77 0.4 -0.02 0.15 -0.14 0.7 0.4 0.65 -0.39 0.15 -0.28 0.7 0.52 0.9 -0.21 0.05 -0.22 0.4 0.28 0.3 -0.16 0.45 0.41 0.2 -0.33 0.15 0.28 0.4 -0.34 0.25 0.48 1.35 -0.12 0.35 -0.5 0.3 0.55 0.15 0.05 1.55 -0.39 0.3 0.25 0.95 -0.08 0.1 -0.41 0.45 0.6 0.35 -0.28 0.15 0.35 0.35 -0.15 0.15 -0.43 0.15 0.05 0.35 -0.58 0.55 0.71 0.5 -0.02 0.05 0.1 0.15 -0.13 0.25 0.45 0.2 -1.02 0.35 -0.88 0.15 -1.22 0.25 0.54 0.2 -1.66 0.3 2.48 0.25 0.78 0.6 0.68 0.85 -0.36 0.25 0.2 0.4 -0.33 0.15 0.34 1.65 -0.19 0.3 -0.1 0.15 -0.48 1.35 0.46 0.1 0.39 0.25 -0.18 0.45 -0.07 0.95 0.18 0.1 0.23 0.3 -0.14 0.3 0.05 0.4 -0.29 0.25 0.78 0.75 -0.26 0.6 -0.05 0.35 -0.33 0.1 0.08 0.4 -0.09 0.1 0.19 0.45 0.17 0.45 -0.21 0.15 0.07 0.1 0.41 0.8 -0.29"/><text x="64.0" y="46.0" class="lead">aVL</text><path class="ecg__sep" d="M62.5 65v8"/><path class="ecg__tr" d="M125 69.19l1.75 0.15 0.95 -0.15 1.05 0.05 0.1 -0.16 0.15 0.36 1.35 -0.36 0.6 0.71 0.85 -0.25 0.4 -0.3 0.6 0.14 0.2 0.66 0.15 -0.35 0.15 -2.16 0.7 20.21 0.2 -2.51 0.45 -15.02 0.3 -3.19 0.3 -0.13 0.4 -0.45 1.3 -0.2 0.5 0.1 0.15 -0.4 1.8 -0.24 0.2 -0.2 0.75 0.66 0.95 1.86 0.75 0.85 1.05 0.32 0.15 0 0.1 -0.19 0.15 0.44 0.7 -0.35 2.25 -0.25 1.3 0.2 0.25 0.25 1.35 -0.11 2.75 0.07 0.9 -0.16 0.5 0.55 1.85 -0.51 0.35 0.94 0.3 -2.63 0.7 20.42 0.2 -3.13 0.4 -14.14 0.35 -3.69 0.2 0.06 0.4 -0.42 0.3 0.01 0.1 -0.2 1.85 -0.11 0.15 -0.23 0.4 0.05 0.1 -0.26 0.6 -0.11 1.15 0.33 0.35 0.47 0.95 1.91 1.25 0.7 2.8 -0.31 1.35 0.09 1.25 0.36 2.3 -0.26 1.45 0.21 0.65 -0.45 0.4 0.18 0.5 0.77 0.6 -0.05 0.45 -0.55 0.75 -0.01 0.3 0.71 0.15 -0.32 0.15 -1.93 0.7 19.15 0.2 -2.76 0.4 -13.2 0.35 -4.01 0.35 0.03 0.2 -0.21 0.35 0.02 0.1 -0.23 0.85 0.12 0.1 -0.2 0.6 -0.06 0.45 -0.2 0.55 0 0.3 -0.31 1.35 0.3 0.4 0.39 0.8 1.68 0.3 0.37 0.55 0.32"/><text x="126.5" y="46.0" class="lead">V2</text><path class="ecg__sep" d="M125 65v8"/><path class="ecg__tr" d="M187.5 68.85l1.4 -0.25 1.2 0.25 3.7 -0.05 0.25 0.25 1.1 -0.21 1.65 0.01 1.15 -0.36 0.7 -0.37 0.65 0.57 1.1 0.39 0.15 0.26 0.35 1.75 0.15 -0.52 0.65 -9.69 0.4 9.07 0.3 -1.08 0.35 -0.17 0.35 -0.44 0.4 0.04 0.7 -0.4 0.55 -0.1 0.1 -0.24 2.45 0.18 0.8 1.15 0.3 0.12 0.1 0.29 0.35 -0.01 0.3 0.22 1 -0.42 0.7 -0.04 1.3 0.13 0.1 0.22 1.35 -0.21 0.4 0.11 1.6 -0.11 0.35 0.17 2.8 -0.11 1.2 -0.35 1.05 -0.15 0.25 -0.3 0.4 0.66 0.2 -0.02 0.25 0.21 0.6 0.01 0.2 0.22 0.45 1.95 0.15 -0.33 0.7 -9.94 0.35 8.94 0.3 -0.83 0.75 -0.9 0.7 -0.07 0.2 -0.15 0.55 0.01 0.25 -0.22 0.8 0.03 0.1 -0.24 1.35 0.01 0.85 0.94 0.4 0.26 0.35 0.57 1.35 -0.31 0.35 -0.25 1.4 0 0.5 0.2 1.85 0.09 0.15 0.16 0.35 -0.34 0.3 0.02 0.1 0.22 1.15 -0.26 1.2 0.16 1.75 -0.09 0.9 -0.11 0.4 -0.23 0.3 -0.44 0.3 0.02 0.1 -0.27 0.75 0.76 0.95 0.25 0.4 1.01 0.2 0.99 0.1 -0.09 0.7 -10.11 0.35 9.19 0.3 -1.05 2.6 0.02"/><text x="189.0" y="46.0" class="lead">V5</text><path class="ecg__sep" d="M187.5 65v8"/><path class="ecg__tr" d="M0 108.8l1.15 0.31 0.25 -0.88 0.4 0.61 0.3 0.1 0.1 -0.47 0.6 0.37 0.35 0.5 0.25 -0.73 0.3 0.4 0.35 0.17 0.1 -0.35 0.4 0.31 0.55 0.03 0.1 -0.17 0.6 0.28 0.15 -0.84 0.3 0.51 0.4 0.27 0.15 -0.4 1.35 0.03 0.65 0.27 0.15 -0.53 1.2 0.63 0.3 -0.71 0.35 0.35 0.1 -0.22 0.4 0.25 1.1 0.22 0.25 0.02 0.1 -0.33 1.35 0.04 1.1 0.27 0.15 -0.42 0.85 0 0.5 -0.35 0.1 0.13 0.1 -0.45 1.15 0.82 1.05 0.32 0.2 -0.67 0.55 2.87 0.3 -1.38 0.15 -1.51 0.3 2.96 0.4 -1.53 0.55 -1.09 0.6 0.23 0.1 0.16 0.15 -0.71 1.25 0.41 1.85 0.05 0.1 0.5 0.3 -0.6 0.55 0.41 0.15 -0.25 1.2 0.11 0.1 -0.25 0.35 0.63 0.25 -0.75 1.2 0.51 0.2 -0.46 0.45 0.15 1 -0.03 0.1 -0.22 0.75 0.64 0.3 -0.69 0.35 0.59 0.15 -0.34 1.4 0.23 0.1 -0.38 1.35 0.34 0.25 0.44 0.4 -0.68 1.1 0.35 0.45 -0.24 0.7 -0.01 0.1 -0.41 0.35 -0.01 0.2 -0.35 0.55 0.01 0.2 0.65 1.25 0.36 0.1 0 0.3 -0.59 0.5 2.63 0.15 -0.25 0.1 -0.91 0.05 0.14 0.05 -0.07 0.15 -1.58 0.3 2.73 0.2 -0.33 0.3 -1.45 0.45 -0.56 0.35 0.23 0.1 -0.44 1.35 0.04 1.4 0.21 1.1 0.24 0.25 0.31 0.25 -0.35 0.3 0.44 0.6 -0.14 0.25 -0.35 0.6 0.14 0.15 0.31 0.25 -0.45 1.35 0.32 0.15 -0.62 1.85 0.47 0.15 -0.32 1.35 0.04 0.4 0.41 0.25 -0.45 1.15 0.26 0.35 -0.06 0.6 0.43 0.3 -0.9 1.95 0.48 0.25 -0.38 0.4 0.02 0.1 -0.25 0.3 0.22 0.35 -0.62 0.2 0.26"/><text x="1.5" y="86.0" class="lead">III</text><path class="ecg__tr" d="M62.5 107.84l0.35 0.16 0.25 0.49 0.6 0.62 0.35 -0.02 0.3 0.19 0.3 -0.53 0.35 2.14 0.05 -0.13 0.1 0.04 0.45 -4.77 0.25 2.4 0.35 1.34 0.75 -1.25 0.15 -0.1 0.7 0.03 0.15 -0.23 0.8 0.35 0.15 -0.4 0.4 0.33 0.1 -0.16 0.3 0.16 0.5 0.39 0.65 -0.06 0.1 -0.15 0.4 0.34 1.05 0.22 0.1 0.4 0.45 -0.28 0.15 -0.02 0.1 0.17 0.35 -0.35 0.6 0.2 0.6 -0.05 0.45 -0.37 0.8 -0.17 0.75 0.19 0.05 0.11 1.25 0.13 0.15 0.29 0.3 -0.1 0.1 0.21 0.8 -0.35 0.3 0.11 0.95 -0.18 0.15 0.13 0.25 -0.17 0.25 0.17 0.25 -0.25 0.15 0.25 1.35 -0.36 0.1 -0.12 0.7 -0.01 0.4 -0.23 0.1 -0.28 0.45 -0.03 0.25 -0.41 0.2 -0.1 0.4 0.14 0.4 1.03 0.55 0.19 0.55 -0.06 0.2 0.12 0.1 -0.27 0.4 2.02 0.1 -0.13 0.45 -4.76 0.3 2.77 0.25 1.16 0.4 -0.84 0.55 -0.22 0.25 -0.38 0.4 0.18 0.3 -0.19 0.65 0.09 0.2 -0.4 0.35 0.11 0.25 0.3 0.35 -0.26 0.25 0.08 0.15 -0.16 0.4 0.33 0.45 0.03 0.1 -0.11 1.25 0.57 0.35 -0.1 0.75 0.18 0.75 -0.2 0.8 0.28 0.6 -0.43 1 0.17 0.05 0.11 0.5 -0.18 0.4 0.12 0.25 -0.1 0.2 0.17 0.15 -0.14 0.4 0.14 0.25 -0.24 1.35 0.03 0.4 0.16 0.2 -0.27 0.25 0.21 1.35 0.17 0.45 -0.15 1.05 0.02 0.45 -0.75 0.35 0.27 0.15 -0.67 0.35 0.23 0.15 -0.24 0.35 0.66 0.15 0.6 0.4 0.06 0.15 0.19 0.35 -0.16 0.25 0.26 0.35 -0.47 0.35 1.96 0.55 -4.79 0.3 2.96 0.25 0.95 0.25 -0.66 0.35 -0.42 0.45 -0.15 0.6 0 0.35 -0.31 0.35 0.14 0.15 -0.17 1.75 0.12 0.2 -0.08 0.15 0.3 1.35 0.06 0.1 -0.14 0.7 0.47 0.25 0.09 0.7 -0.14 0.1 0.22 0.35 -0.25 0.65 0.15 0.25 -0.41 1.3 0.12 0.5 0.23 0.4 -0.26 0.15 0.16 0.5 -0.08 0.4 0.1 0.2 -0.23 0.8 0.03"/><text x="64.0" y="86.0" class="lead">aVF</text><path class="ecg__sep" d="M62.5 105v8"/><path class="ecg__tr" d="M125 108.9l0.85 0.08 0.1 0.17 1.35 -0.05 0.25 -0.11 0.15 0.32 1.2 -0.37 0.3 0.11 1.2 -0.31 0.4 0.05 0.1 0.2 0.3 0.12 1.4 -0.16 0.2 0.2 0.2 0.9 0.3 -0.26 0.65 15.44 0.8 -17.73 0.15 -1.33 0.3 0.01 0.4 -0.62 1.85 -0.56 0.15 -0.3 0.6 -0.06 0.45 -0.2 1.05 -0.03 0.85 1.67 0.95 2.32 0.4 0.41 0.95 0 0.1 0.25 0.75 -0.11 3.35 0.1 3.7 0.3 1.3 0 1.35 -0.26 0.1 0.11 0.35 -0.07 0.1 0.18 0.15 -0.04 0.1 0.29 0.7 -0.22 0.5 -0.01 0.3 1.03 0.25 -0.45 0.05 0.09 0.4 11.69 0.25 4.06 0.75 -17.94 0.2 -1.51 0.05 -0.11 0.2 0.1 0.1 -0.41 0.25 0.06 0.15 -0.34 0.3 -0.09 0.6 0.09 0.1 -0.41 1.6 -0.3 0.6 -0.3 0.9 0.32 0.75 1.32 0.75 2.09 0.5 0.55 0.3 0.13 3.3 0 0.35 -0.11 0.15 0.17 0.05 -0.07 0.1 0.27 1.45 -0.27 0.75 -0.01 0.1 0.27 2.35 -0.3 1 0.11 1.4 -0.31 0.65 0.36 1.6 -0.01 0.3 1.11 0.25 -0.53 0.35 10.54 0.3 4.96 0.7 -16.34 0.3 -2.86 0.35 -0.08 0.15 -0.31 0.4 0.05 0.15 -0.34 0.8 0.01 0.2 -0.21 1.15 -0.29 0.65 -0.36 1.1 0.24 1.5 3.35 0.45 0.5 0.35 0.11"/><text x="126.5" y="86.0" class="lead">V3</text><path class="ecg__sep" d="M125 105v8"/><path class="ecg__tr" d="M187.5 108.85l1.9 -0.05 0.55 0.2 2.85 -0.1 0.85 0.16 1.65 -0.21 1.25 0.04 0.15 0.21 1.1 -0.35 0.35 -0.26 0.25 0.13 0.3 -0.46 0.7 0.82 0.65 -0.05 0.1 0.26 0.4 0.03 0.1 0.49 0.25 0.31 0.8 -11.32 0.4 9.12 0.1 0.79 0.5 0.59 1.45 -0.36 2.65 -0.19 1.4 0.31 0.35 0.24 1.75 -0.26 0.15 0.21 3.85 0.04 0.1 0.16 0.95 -0.15 0.4 0 0.2 0.15 2.15 -0.25 1.25 0.16 0.9 -0.21 1 -0.7 0.75 0.95 0.65 -0.05 0.15 0.09 0.25 0.29 0.25 0.69 0.15 -0.32 0.1 -1.13 0.25 -5.24 0.4 -4.75 0.35 9.01 0.15 1.05 0.35 0.41 2.45 -0.5 0.3 -0.01 0.15 0.21 0.45 -0.35 0.5 -0.01 0.15 0.25 0.85 -0.09 0.5 0.31 0.6 0.14 0.35 -0.06 0.1 0.27 2.85 -0.67 0.15 0.52 0.8 -0.16 1.4 0.1 1.2 -0.25 0.55 0.16 1.2 -0.26 0.65 0.2 1.3 0 1.4 -0.31 0.35 -0.49 0.2 0.05 0.1 -0.3 0.35 0.21 0.5 0.59 0.55 0.25 0.45 0.05 0.35 0.69 0.15 -0.29 0.1 -1.13 0.6 -9.78 0.5 9.87 0.2 0.09 2.6 0"/><text x="189.0" y="86.0" class="lead">V6</text><path class="ecg__sep" d="M187.5 105v8"/><path class="ecg__tr" d="M0 148.04l0.95 -0.2 0.35 0.08 0.1 -0.34 1.95 0.31 0.1 -0.47 0.45 0.55 0.6 0.47 1.2 0.5 1.35 -0.15 0.4 -0.3 1.35 0.18 0.1 -0.4 0.55 0.37 1.4 -0.01 1.4 0.11 0.2 0.11 0.2 -0.41 1.45 0.43 0.1 0.23 1.1 -0.2 0.25 -0.26 0.25 0.06 0.45 -0.66 0.55 -0.08 0.15 -0.68 0.35 0.4 0.1 -0.56 0.75 1.47 0.45 0.54 0.35 -0.2 0.2 0.17 0.2 -0.4 0.05 0.07 0.3 1.86 0.25 -1.78 0.4 -5.39 0.45 5.23 0.15 0.39 0.4 -0.65 0.8 0.02 0.3 -0.31 0.35 0.28 0.3 -0.62 0.25 0.09 2.85 0.01 0.6 0.39 0.75 0.9 1.4 -0.31 0.6 -0.3 0.25 0.45 0.9 -0.2 0.35 -0.2 0.25 0.31 0.25 -0.36 0.15 0.52 1.15 -0.26 0.8 0.26 0.25 -0.25 0.1 -0.46 1.3 0.64 1.35 -0.01 0.1 0.22 1.4 -0.22 0.75 -0.71 0.4 -0.21 0.15 -0.69 0.35 0.38 0.1 -0.72 0.55 1.24 0.45 0.71 0.2 0.08 0.1 0.41 0.45 -0.38 0.3 0 0.25 1.72 0.15 -0.64 0.5 -6.74 0.55 5.99 0.3 -0.43 0.4 -0.18 0.65 -0.56 0.6 0.16 0.1 -0.6 1.2 0.35 0.3 -0.1 1.6 0.32 0.1 -0.35 1 0.6 0.45 0.43 0.1 0.3 1.2 -0.37 0.3 0.15 1.2 -0.3 1.1 0.26 0.8 -0.1 0.1 -0.11 0.1 0.36 1.35 -0.16 1.4 0.16 1.35 -0.33 0.1 0.29 1.35 -0.16 1.5 -0.84 0.25 -0.76 0.55 -0.12 0.3 0.94 0.55 1.04 0.35 -0.11 0.3 0.32 0.3 -0.5 0.35 1.83 0.2 -1.05 0.4 -6.27 0.6 5.94 0.1 -0.26 0.4 -0.18 0.4 -0.77 0.8 -0.11 0.9 0.18 0.1 -0.34 1.75 0.37 0.2 0.01 0.1 -0.23 1.35 0.87 0.05 -0.09 0.15 0.53 1.35 -0.11 0.9 0.11 0.4 -0.57 0.7 -0.18 0.55 0.3 0.35 0 0.1 0.24 1.65 -0.14 0.1 0.46 0.4 -0.36 0.4 -0.11 0.15 0 0.15 0.26 1.2 -0.31 0.15 -0.01 0.1 0.28 1.45 -0.26 1.25 -0.04 0.5 -0.7 0.45 -0.09 0.3 -0.87 0.6 0.13 0.35 1.04 0.55 0.72 0.95 0.1 0.25 1.49 0.15 -0.6 0.45 -6.75 0.55 5.95 0.55 -0.78 0.65 -0.16 0.4 0.21 0.25 -0.39 0.75 0 0.2 -0.41 0.9 -0.11 0.4 0 0.4 0.41 0.2 -0.15 0.25 0.01 0.1 -0.16 0.4 0.54 0.1 -0.24 1 0.55 0.35 0.44 2 -0.09 0.6 -0.31 1.15 0.17 0.65 -0.11 0.25 0.3 2.75 -0.15 0.35 -0.21 0.3 0.42 2.7 -0.15 0.6 -0.82 0.35 0.17 0.15 -0.65 0.35 0.21 0.15 -0.61 0.5 1.32 0.4 0.38 0.15 0.44 0.35 -0.21 0.15 0.06 0.1 0.32 0.35 -0.39 0.3 1.82 0.15 -0.82 0.45 -6.51 0.1 0.18 0.5 5.69 0.1 -0.36 0.3 -0.27 1.2 -0.35 0.4 -0.36 1.35 0.01 0.1 -0.1 0.8 0.1 0.1 -0.14 1.4 0.39 0.6 0.28 0.6 0.52 0.7 -0.14 0.1 0.45 0.35 -0.42 0.6 0.05 1.15 -0.15 0.85 0.09 0.1 0.11 0.4 -0.41 0.15 0.36 1.3 0.01 1.25 -0.36 0.9 0.05 0.2 0.09 0.05 0.21 1.45 -0.36 0.15 0.2 1.05 -0.09 0.85 -0.8 0.15 0.02 0.25 -0.55 0.35 -0.12 0.05 -0.26 0.55 1.28 0.3 0.28 0.1 0.3 0.2 0.11 0.1 -0.12 0.1 0.32 0.3 -0.17 0.4 0.14 0.3 1.37 0.55 -7.27 0.55 5.92 0.45 -0.6 1.3 -0.45 0.8 -0.03 0.1 -0.23 0.3 0.27 0.2 -0.36 0.85 0.05 0.1 -0.14 0.85 0.4 0.25 -0.45 0.35 0.55 0.1 -0.09 0.35 0.38 0.15 -0.29 0.6 0.24 0.35 0.54 1.25 -0.35 0.15 0.01 0.1 0.19 1.7 -0.25 0.25 0.45 2.15 -0.34 0.6 -0.02 0.1 0.22 0.75 -0.3 0.1 0 0.2 0.51 1.2 -0.37 0.25 0.05 0.1 0.21 1.35 -0.14 0.5 -0.55 0.4 0.14 0.5 -1 0.35 0.33 0.1 -0.77 0.8 1.79 0.35 0.44 0.9 0.01 0.35 1.33 0.55 -6.95 0.5 5.33 1.4 -0.5 0.15 -0.36 0.85 0.1 0.2 -0.35 1.3 -0.05 1.4 0.11 1.5 1.14 0.9 -0.13 0.1 0.35 0.55 -0.27 0.4 0.05 1.25 -0.36 0.6 0.21 0.55 -0.13 0.1 0.34 2.7 -0.21 0.25 -0.23 0.1 0.46 0.95 -0.19 1 0.11 0.4 -0.16 0.25 0.39 0.5 -0.52 1 -0.5 0.2 -0.66 0.1 0.03 0.1 -0.24 0.6 0.3 0.3 0.88 0.4 0.38 0.1 0.46 0.5 -0.21 0.45 0.08 0.25 1.69 0.2 -1.02 0.45 -6.6 0.5 5.74 0.7 -0.35 1.05 -0.1 0.6 -0.28 0.25 -0.31 1.35 0.12 0.1 -0.22 0.5 -0.1 0.65 0.26 1.1 0.89 0.35 -0.16 0.2 0.44 1.35 -0.3 0.15 0.23 1.55 -0.16 1.75 0.16 1.4 -0.11 0.15 -0.23 0.1 0.48 1.1 -0.26 1.4 0.11 1.35 -0.34 0.1 0.41 0.4 -0.66 0.35 -0.08 0.5 -1.05 0.4 -0.03 0.1 -0.24 0.5 1.52 0.35 0.26 0.1 0.25 0.3 0.12 0.65 -0.23 0.3 1.58 0.25 -1.52 0.35 -5.59 0.6 5.72 0.6 -0.33 0.35 -0.42 0.1 0.44 0.3 -0.53 0.2 0.21 0.85 -0.34 0.25 -0.3 1.35 0.04 1.4 0.26 0.7 0.55 0.5 0.1 0.2 -0.17 0.2 0.61 0.5 -0.33 0.55 -0.17 0.25 0.08 0.15 0.32 0.35 -0.43 0.1 0.14 1.35 -0.06 0.8 0.12 1.8 -0.13 0.15 0.4 0.35 -0.38 3.1 0.08 0.1 0.22 0.6 -0.2 0.75 -0.6 0.4 -0.35 0.2 -0.54 0.4 0.14 0.15 -0.47 0.45 1.17 0.4 0.35 0.05 0.21 0.25 -0.09 0.1 0.34 0.35 -0.11 0.25 -0.4 0.45 1.77 0.55 -7.07 0.45 4.67 0.35 0.72 1.2 -0.54 0.15 0.07 0.15 -0.36 1.35 0.21 0.1 -0.22 1.35 0.22 0.15 -0.47 1.25 0.7 0.15 0.31 0.35 -0.01 0.2 0.3 1.3 0.05 1.35 -0.31 0.65 0.16 0.05 0.3 0.4 -0.69 0.15 0.33 0.35 0.06 1.6 -0.15 0.85 -0.21 0.3 0.46 1.35 -0.36 0.15 0.37 2.5 -0.62 0.3 -0.49 0.3 -0.02 0.1 -0.41 0.1 0.13 0.15 -0.55 0.45 -0.1 0.55 1.3 0.45 0.65 0.95 -0.32 0.3 1.77 0.15 -0.15 0.05 -0.58 0.45 -6.97 0.55 6.29 0.3 -0.35 2.6 0.01"/><text x="1.5" y="126.0" class="lead">II</text></svg></div></div></div><div class="ecg__row"><p class="ecg__nm"><b>下壁・側壁と後壁（記録 2993）</b>II・III・aVF・V5・V6 の ST 上昇、I・aVL と V1〜V4 の ST 低下。心拍は約 51/分。</p><div class="ecg__st"><div class="ecg__scroll"><svg class="ecg__svg " viewBox="0 0 250 160" role="img" aria-label="下壁・側壁と後壁の急性梗塞の12誘導"><rect width="250" height="160" fill="url(#ecgG)"/><path class="ecg__tr" d="M0 28.84l0.25 0 0.1 -0.2 0.1 0.45 0.05 -0.5 0.4 0.46 0.25 -0.17 0.8 0.06 0.1 -0.12 0.05 0.15 0.1 -0.36 0.6 -0.1 0.1 0.42 0.25 -0.08 0.1 0.19 0.2 -0.46 0.1 0.78 0.4 -0.47 1.45 0 0.35 0.2 0.05 -0.17 0.1 0.07 0.1 -0.45 0.7 0.05 0.15 0.39 0.1 -0.26 0.05 0.27 0.2 -0.87 0.05 0.32 0.15 0.13 0.9 -0.03 0.3 0.19 0.4 -0.39 0.1 -0.53 0.1 0.47 0.05 -0.39 0.1 0.87 0.4 -1.87 1.1 2.15 0.4 0.1 0.4 -0.09 0.15 0.13 0.15 -0.09 0.1 0.75 0.1 0.23 0.1 -0.43 0.35 1.33 0.15 0.17 0.15 -1.37 0.35 -13.18 0.15 -2.09 0.55 11.49 0.45 2.72 0.25 0.52 0.2 0.03 0.1 0.26 0.15 -0.58 0.25 1.22 0.05 -0.1 1.15 0.27 0.1 -0.46 0.2 0.65 0.15 -0.73 0.2 0.31 0.85 -0.01 0.15 -0.17 0.15 0.37 0.35 -0.07 0.15 -0.24 0.3 -0.01 0.1 0.17 0.35 -0.23 0.1 0.08 0.4 -0.24 0.15 0.04 0.3 -0.78 0.1 0.83 0.1 -0.6 0.35 -0.02 0.1 -0.34 0.6 0.56 0.2 -0.95 0.5 -0.15 0.5 -0.35 0.15 0.48 0.1 -1.03 0.1 0.1 1 0.05 0.1 -0.36 0.15 0.39 0.15 -0.23 0.85 0.72 0.4 0.53 0.1 -0.09 0.1 0.14 0.1 -0.06 0.4 0.61 0.2 -0.3 0.3 0.07 0.1 -0.47 0.15 1.02 0.3 -0.07 0.1 -0.43 0.05 0.12 0.45 0.14 0.1 -0.3 0.65 0.13 0.3 -0.19 0.1 0.28 0.9 0 0.1 -0.3 1.4 0.16 0.5 -0.14 0.1 0.13 0.3 -0.04 0.1 -0.15 0.15 0.17 0.15 -0.26 0.1 0.7 0.15 -1.01 0.05 0.99 0.35 -0.44 0.1 0.63 0.45 -0.17 0.1 -0.52 0.55 0.25 0.35 -0.51 0.15 0.19 0.45 -0.08 0.25 0.15 0.1 -0.07 0.2 0.66 0.15 -1.02 0.35 0.52 0.45 -0.04 0.1 0.13 0.1 -0.3 0.05 0.27 0.3 -0.39 0.35 -0.1 0.45 -0.65 0.15 -0.01 0.15 -0.34 0.1 0.09 0.2 -0.49 0.1 0.62 0.15 -0.37 0.25 0.77 0.35 0.22 0.05 -0.07 0.15 0.62 0.65 0 0.15 -0.41 0.15 0.67 0.4 -0.19 0.2 0.74 0.2 1.84 0.05 -0.37 0.1 -0.01 0.2 -2.94 0.45 -13.29 0.45 9.81 0.25 2.9 0.55 1.59 0.45 0.46 0.1 -0.54 0.3 0.47 0.1 -0.53 0.1 0.74 0.15 -0.34 0.1 0.85 0.1 -0.87 1 0.61 0.1 -0.28 0.5 0.24 0.15 -0.26 0.35 0.42 0.5 -0.57 0.1 0.36 0.1 0 0.4 -0.1 0.2 -0.36 0.2 0.07 0.1 0.41 0.1 -0.57 0.2 0.52 0.35 0.01 0.1 -0.25 0.1 0.27 0.1 -0.62 0.2 0.07 0.5 -0.64 0.45 -0.11 0.1 -0.25 0.25 0.14 0.35 -0.35 0.35 -0.11 0.1 -0.32 0.45 -0.48 0.55 -0.2 0.45 -0.4 0.1 0.15 0.05 -0.13 0.35 0.64 0.1 -0.07 0.25 0.64 0.1 -0.18 0.35 1.04 0.1 -0.27 0.5 0.2 0.6 -0.2 0.1 0.52 0.1 -0.39 0.1 0.34 0.25 -0.49 0.1 0.67 0.1 -0.49 0.15 -0.16 0.1 0.88 0.1 -0.36 1.15 -0.04 0.1 0.09 0.1 -0.23 1.75 0.23 0.1 -0.24 0.05 0.13 0.45 0.05 0.7 -0.22 0.35 0.15"/><text x="1.5" y="6.0" class="lead">I</text><path class="ecg__tr" d="M62.5 28.7l0.1 -0.17 0.45 0.28 0.1 -0.19 0.2 0.28 0.35 -0.18 0.05 0.15 0.25 0.03 0.1 0.21 0.2 -0.74 0.3 0.54 1.55 -0.09 0.3 0.21 0.85 -0.13 1 1.14 0.1 -0.16 0.1 0.42 0.15 0.07 0.25 -0.85 0.35 -0.05 0.05 -0.44 0.1 0.29 0.05 -0.31 0.1 0.23 0.2 -0.59 0.4 0.28 0.25 -0.58 0.4 0.12 0.25 -0.25 0.2 -1.02 0.05 0.13 0.1 -0.19 0.2 1.41 0.3 8.38 0.2 2.38 0.55 -8.25 0.55 -1.84 0.55 -0.32 0.1 0.24 0.15 -0.19 0.1 -0.54 0.25 0.49 0.15 0 0.45 -0.54 0.35 0.52 0.15 -0.13 0.15 0.34 0.35 -0.06 0.1 -0.19 0.15 0.33 0.15 -0.49 0.1 0.32 0.1 -0.08 0.35 0.09 0.1 -0.18 0.2 0.57 0.1 -0.53 0.1 1.02 0.4 -0.51 0.15 0.39 1.25 0.09 0.1 -0.16 0.1 0.36 0.35 0.09 0.15 0.19 0.1 -0.31 0.35 0.51 0.25 -0.17 0.1 0.19 0.05 -0.21 0.1 0.47 0.1 -0.13 0.35 0.24 0.35 -0.06 0.1 0.13 0.3 -0.05 0.45 0.15 0.35 -0.39 0.5 -0.3 0.3 -0.41 0.1 0.17 0.45 -0.48 0.2 -0.45 0.4 -0.24 1 0.01 0.2 -0.34 0.45 0.35 0.4 -0.13 0.15 -0.37 0.55 0.24 0.15 -0.14 0.35 0.23 0.6 -0.04 0.1 0.21 0.1 -0.32 0.15 0.02 0.1 0.21 0.35 -0.11 0.1 0.09 0.1 -0.2 0.4 0.56 0.15 -0.76 0.2 0.92 0.15 -0.82 0.35 0.19 1.4 0.12 0.2 -0.32 0.5 0.32 0.6 -0.12 0.2 0.13 0.1 -0.17 0.2 0.25 0.1 -0.57 0.05 0.11 0.5 -0.43 0.1 0.62 0.3 -0.03 0.4 0.31 0.1 -0.34 0.6 0.49 0.15 -0.47 0.35 0.82 0.15 -0.69 0.5 0.45 0.1 0.27 0.6 0.18 0.25 0.58 0.65 -0.79 0.1 0.09 0.1 -0.35 0.15 0.28 0.1 -0.65 0.2 0.2 0.1 -0.39 0.2 0.12 0.1 -0.28 0.15 0.13 0.1 -0.18 0.25 -0.08 0.1 0.25 0.1 -0.01 0.2 -0.25 0.15 -0.72 0.25 -0.5 0.15 0.62 0.1 1.64 0.25 7.65 0.2 2.72 0.6 -8.8 0.55 -1.66 0.2 -0.1 0.3 -0.74 0.4 0.58 0.15 -0.01 0.15 -0.25 0.1 -0.7 0.25 0.85 0.35 -0.27 0.2 0.42 0.1 -0.04 0.2 0.29 0.1 -0.46 0.4 0.38 0.1 -0.25 0.1 0.23 0.8 -0.03 0.1 -0.55 0.1 0.61 0.25 -0.3 0.1 0.43 0.4 -0.17 0.15 0.09 0.1 0.36 0.3 -0.25 0.05 0.09 0.1 -0.31 0.1 1.04 0.7 -0.04 0.15 -0.18 0.6 0.21 0.15 0.25 0.4 0.03 0.2 0.42 0.65 0.05 0.35 -0.13 0.8 0.02 0.1 -0.18 0.1 0.14 0.35 -0.28 0.1 -0.6 0.1 0.72 0.35 -0.88 0.3 -0.39 0.15 0.26 0.15 -0.79 0.25 0.82 0.2 -0.87 0.4 -0.06 0.15 -0.16 0.25 0.1 0.15 -0.09 0.15 0.28 0.3 -0.26 0.3 0.14 0.4 0.01 0.1 -0.1 0.15 0.21 0.6 0.06 0.25 -0.4 0.15 0.19 0.25 -0.01 0.2 0.21 0.25 0.03 0.1 -0.39 0.1 0.22 0.1 -0.33 0.15 0.68 0.25 -0.4 0.35 0.26 0.1 -0.51 0.45 0.54 0.1 -0.39 0.25 0.9 0.15 -0.83 0.05 0.15 0.5 0.01 0.15 -0.23 0.3 0.47 0.1 -0.45 0.05 0.24 0.1 -0.3 0.15 -0.02 0.3 0.43 0.1 -0.27 0.1 0.14 1.05 0.05 0.1 0.11 0.3 -0.15 0.05 -0.18 0.4 0.13"/><text x="64.0" y="6.0" class="lead">aVR</text><path class="ecg__sep" d="M62.5 25v8"/><path class="ecg__tr" d="M125 28.46l0.7 0.14 0.75 0 0.1 0.14 0.6 -0.24 0.4 0.6 0.35 -0.06 0.1 0.16 0.8 -0.54 1.3 -0.04 0.35 -1.76 0.25 -4.02 0.2 1.98 0.25 13.34 0.2 4.14 0.55 -8.84 0.25 -1.88 0.4 -1.18 0.55 -0.18 0.25 -0.32 0.15 0.46 0.75 -0.3 0.15 -0.02 0.1 0.16 0.5 -0.14 0.1 0.4 1.5 0.08 1.15 0.42 0.55 0.04 0.25 0.3 0.55 0.08 0.15 -0.52 0.15 0.72 0.05 -0.08 1.3 -0.1 1 -0.6 0.8 -1.08 1.15 -0.26 0.55 0.04 0.1 0.3 0.65 -0.34 1.3 -0.14 0.1 -0.18 0.1 0.36 1.35 -0.16 0.25 0.28 1.95 -0.12 0.15 0.26 1.35 -0.36 0.35 -0.22 0.1 0.38 1.3 -0.54 2.05 -0.42 0.15 0 0.1 0.26 0.8 0.04 0.15 0.2 0.45 -0.04 0.5 -0.96 0.15 -0.06 0.1 -0.38 0.1 0.3 0.1 -0.5 1.15 -0.08 0.25 -1.3 0.3 -4.86 0.2 1.94 0.25 13.44 0.2 4.37 0.65 -9.87 0.25 -1.5 0.4 -0.64 1 -0.26 0.95 0 0.1 -0.1 0.1 0.3 1.4 -0.26 0.15 0.4 0.5 -0.02 0.1 0.34 0.35 -0.16 0.3 0.36 0.6 0 0.25 0.3 0.85 0 0.25 0.24 1.35 -0.14 0.4 -0.4 0.35 0.06 0.85 -1.28 0.65 -0.58 1.15 -0.16 0.35 0.18 0.2 -0.32 0.8 -0.04 0.1 -0.16 2.15 0.3 0.85 -0.04 0.15 -0.16 0.65 0.34 1 0.16 0.4 -0.06 0.4 0.12 0.1 -0.22 1.05 0.2 1.4 0 0.15 0.1 0.15 -0.54 0.45 0.44 0.75 0.02 0.25 -0.22 0.3 0 0.4 0.8 1.2 -0.54 0.6 0.16 0.15 -0.02 0.05 -0.16 0.15 0.02"/><text x="126.5" y="6.0" class="lead">V1</text><path class="ecg__sep" d="M125 25v8"/><path class="ecg__tr" d="M187.5 29.49l0.1 -0.07 0.3 0.4 0.15 0.55 0.15 -0.65 0.55 -12.43 0.1 0.68 0.1 -0.19 0.35 11.56 0.05 0.68 0.2 0.01 0.15 0.41 1.35 -0.27 0.2 0.42 0.95 -0.11 0.15 0.31 1.25 -0.42 0.2 -0.19 0.15 0.41 2.35 -0.84 0.45 -0.56 0.1 0.19 1.15 -0.69 1.15 -0.29 0.25 -0.14 0.1 -0.22 0.25 0.05 0.1 -0.3 0.6 0.41 0.4 0.51 0.1 -0.08 0.05 0.31 0.9 -0.01 0.15 0.21 0.7 0 0.05 0.09 0.35 -0.29 0.1 0.35 0.7 -0.4 1.35 -0.01 0.1 0.18 1.55 -0.03 0.15 0.2 1.15 -0.34 0.15 -0.01 0.1 0.16 1.2 -0.3 0.3 0.15 1.35 -0.04 1.4 -0.21 0.3 -0.24 0.25 0 0.2 -0.26 0.05 0.19 0.15 -0.5 0.45 -0.15 0.35 0.51 0.45 0.16 0.35 0.48 0.25 0 0.1 0.18 0.35 -0.02 0.55 0.31 0.05 -0.13 0.2 1.17 0.3 -3.43 0.4 -11.82 0.1 0.28 0.05 -0.12 0.05 0.35 0.4 13.73 0.2 0.59 0.35 0.4 0.95 0.01 0.15 0.21 0.4 0.06 0.65 0.01 0.05 -0.12 0.1 0.32 1.05 -0.22 0.85 0.01 1.85 -0.47 1.15 -0.78 0.6 -0.22 0.4 -0.37 1.05 -0.16 0.3 -0.51 1.1 0.34 0.9 0.46 0.75 0.09 2.95 -0.26 0.1 0.22 1.4 -0.11 0.1 0.16 0.25 -0.1 0.15 0.25 1.95 -0.33 0.1 0.29 1.35 -0.22 0.1 0.18 2.7 -0.01 1.75 -0.3 0.4 -0.61 1.3 0.78 0.25 0.31 1.2 0.16 0.3 0.89 2.65 0.01"/><text x="189.0" y="6.0" class="lead">V4</text><path class="ecg__sep" d="M187.5 25v8"/><path class="ecg__tr" d="M0 69.08l0.25 0 0.1 -0.14 0.1 0.51 0.35 -0.37 1.4 0.2 0.6 -0.38 0.1 0.35 0.25 -0.23 0.1 0.51 0.1 -0.32 0.1 0.5 0.45 -0.77 0.15 0.46 1.3 -0.01 1.35 -0.37 0.15 0.3 0.15 0.01 0.05 0.4 0.15 -0.83 0.05 0.23 1.35 -0.29 0.4 -0.51 0.05 -0.35 0.25 0.55 0.3 -1.25 1.25 2.15 0.95 0.07 0.05 -0.1 0.1 0.58 0.65 0 0.25 0.71 0.45 -7.05 0.15 -0.6 0.55 4.24 0.35 0.54 2.2 0.4 0.1 -0.47 0.2 0.83 0.15 -0.6 0.05 0.24 0.1 -0.61 0.9 0.13 0.3 -0.32 0.3 0.02 0.15 -0.21 0.45 0 0.1 -0.25 0.2 0.19 0.1 -0.5 0.6 0.11 0.15 -0.51 0.2 0.09 0.15 -0.63 0.35 -0.02 0.1 -0.34 0.6 0.85 0.2 -0.84 0.85 0.18 0.3 0.97 0.15 -0.9 1.05 1.61 0.1 -0.21 0.45 0.88 0.85 0.72 0.15 -0.1 0.15 0.09 0.05 1.16 0.1 -1.58 0.1 0.91 0.85 -0.06 0.15 -0.57 0.15 0.97 0.85 -0.28 0.15 0.31 0.95 -0.48 0.1 0.28 1.35 -0.16 0.4 0.06 0.1 0.19 0.65 -0.14 0.1 0.32 0.3 -0.31 0.1 0.14 0.5 -0.05 0.05 0.14 0.15 -0.32 0.1 0.7 0.15 -1.06 0.05 0.99 0.35 -0.55 0.1 0.64 1.45 -0.65 0.2 0.25 0.55 -0.3 0.3 0.53 0.6 -0.33 0.6 0.04 0.1 0.27 0.25 -0.55 0.4 -0.23 0.45 -0.71 0.15 -0.01 0.1 -0.34 0.15 0.04 0.2 -0.49 0.1 0.6 0.4 0.96 0.35 0.09 0.05 -0.08 0.15 0.57 0.8 -0.18 0.15 0.63 0.6 -0.37 0.15 0.94 0.1 -0.34 0.1 0.57 0.15 -0.17 0.5 -7.92 0.5 3.94 0.2 0.65 0.7 0.86 0.3 0.14 0.1 -0.59 0.3 0.48 0.1 -0.69 0.15 1.1 0.15 -0.59 0.05 0.29 0.05 -0.16 0.05 -0.61 0.95 0.6 0.15 -0.44 0.35 0.23 0.1 -0.17 0.1 0.42 0.1 -1.15 0.35 0.59 0.1 -0.18 0.45 -0.02 0.1 -0.54 0.45 0.14 0.2 -0.24 0.3 0.28 0.1 -0.25 0.1 0.64 0.1 -1.29 0.05 0.15 0.3 0.13 0.1 -0.26 0.1 0.33 0.1 -0.62 0.55 0.2 0.15 -0.49 0.45 0.01 0.1 -0.19 0.95 0.46 0.1 -0.28 0.6 0.31 1.15 1.5 0.75 1.66 0.75 -0.04 0.1 0.38 0.6 -0.25 0.1 0.52 0.1 -0.39 0.1 0.36 0.25 -0.46 0.1 0.67 0.25 -0.85 0.15 0.8 1 -0.41 0.25 0.03 0.1 0.23 1.75 -0.25 0.2 0.27 0.65 -0.07 0.1 0.21 0.25 -0.38 0.1 0.5 0.4 -0.32"/><text x="1.5" y="46.0" class="lead">II</text><path class="ecg__tr" d="M62.5 68.67l0.05 -0.09 0.35 0.18 0.15 -0.06 0.15 0.16 0.15 -0.44 0.35 0.51 0.05 -0.23 0.35 0 0.1 -0.57 0.1 1.04 0.55 -0.67 1.45 0.27 0.15 -0.31 0.85 0.49 0.8 -0.3 0.3 -0.42 0.1 -0.5 0.05 0.37 0.1 -0.64 0.65 1.36 0.1 -0.55 0.05 0.1 0.1 -0.08 0.2 0.33 0.4 -0.1 0.25 0.33 0.4 -0.04 0.5 1.46 0.3 -2.05 0.3 -7.66 0.2 -1.51 0.3 6.02 0.25 2.64 0.45 1.87 0.55 0.31 0.1 0.18 0.1 -0.36 0.1 0.58 0.05 -0.09 0.1 0.21 0.25 -0.39 0.1 0.46 0.5 0.23 0.35 -0.21 0.15 0.06 0.45 -0.42 0.15 0.79 0.25 -0.82 0.1 0.94 0.05 -0.25 0.55 0.1 0.2 -0.29 0.1 0.43 0.1 -0.52 0.25 0.02 0.2 0.37 0.75 -0.12 0.7 0.24 0.1 -0.18 0.35 -0.05 0.15 -0.21 0.1 0.61 0.35 -0.63 0.1 0.24 0.25 -0.06 0.05 0.1 0.1 -0.32 0.45 -0.37 0.35 -0.56 0.1 0.1 0.35 -0.22 0.5 -0.77 0.4 -0.38 0.25 0.07 0.1 -0.17 0.3 0.21 0.3 -0.06 0.05 -0.13 0.3 0.19 0.1 -0.19 0.4 0.56 0.8 -0.02 0.4 0.46 0.2 -0.36 0.2 -0.03 0.45 0.13 0.2 0.21 0.5 -0.09 0.05 0.1 0.1 -0.33 0.4 0.34 0.15 -0.57 0.4 0.5 0.1 -0.3 0.05 0.16 0.2 0.06 0.1 -0.32 0.45 0.3 0.1 -0.32 0.3 0.2 0.1 -0.15 0.15 0.32 0.2 -0.49 0.15 0.37 0.25 -0.01 0.1 -0.2 1.35 0.1 0.2 -0.05 0.05 -0.17 0.35 0.36 0.15 -0.26 0.6 0.26 0.2 -0.38 0.1 0.09 0.2 -0.09 0.1 0.25 0.1 -0.15 0.45 0.79 0.1 -1.18 0.35 0.07 0.45 0.58 0.25 -0.41 0.35 0.19 0.05 -0.25 0.1 0.2 0.35 -0.35 0.1 0.31 0.45 0.28 0.2 -0.49 0.3 0.32 0.3 0.12 0.25 -0.77 0.2 0.2 0.1 -0.2 0.2 0.18 0.25 0.01 0.1 0.17 0.15 -0.14 0.1 0.33 0.2 -0.06 0.1 0.19 0.25 -0.05 0.2 0.32 0.1 -0.32 0.25 0.24 0.15 -0.48 0.6 1.74 0.2 -0.85 0.1 -1.58 0.4 -9.24 0.45 7.54 0.35 2.46 0.4 1.3 0.4 -0.34 0.1 0.97 0.45 -0.23 0.35 0.72 0.25 -0.42 0.35 0.14 0.2 -0.27 0.1 0.3 0.2 -0.6 0.1 0.92 0.4 -0.75 0.1 0.5 0.1 -0.49 0.1 0.62 0.6 -0.07 0.15 -0.25 0.1 0.65 0.1 -0.32 0.2 0.08 0.05 -0.2 0.1 0.43 0.4 -0.03 0.25 -0.27 0.2 0.11 0.15 -0.26 0.1 0.24 0.8 -0.11 0.1 0.29 0.6 -0.39 0.45 -0.07 1 -1.07 0.35 -0.04 0.75 -1.15 0.1 0.24 0.4 -0.77 0.1 0.24 0.1 -0.42 0.4 0.69 0.3 0.23 0.2 -0.35 0.3 0.7 0.1 -0.3 0.15 0.42 0.4 0.1 0.15 0.28 0.25 -0.28 0.15 0.18 0.1 -0.47 0.35 0.52 0.1 -0.25 0.6 0.08 0.1 0.21 0.1 -0.37 0.6 -0.03 0.25 0.4 0.2 -0.34 0.25 0.08 0.1 -0.31 0.35 -0.07 0.15 0.46 0.3 -0.76 0.25 0.57 0.45 -0.31 0.45 0.14 0.1 0.22 0.25 -0.29 0.1 0.31 0.1 -0.35 0.55 0.03 0.1 0.11 0.2 -0.18 0.2 0.4 0.15 -0.55 0.15 0.38 0.3 0.01 0.1 0.17 0.1 -0.24 1.05 0 0.1 -0.23 0.35 0.33 0.1 -0.17 0.3 0.02"/><text x="64.0" y="46.0" class="lead">aVL</text><path class="ecg__sep" d="M62.5 65v8"/><path class="ecg__tr" d="M125 67.69l0.9 0.05 0.65 0.23 0.1 -0.44 0.2 0.02 0.15 -0.21 0.55 -0.2 0.4 0.21 0.4 0.55 0.1 -0.27 0.4 0.4 1.3 0.35 0.15 0.17 0.15 -0.57 0.2 -6.23 0.2 -0.61 0.15 -0.1 0.3 3.84 0.4 9.99 0.5 -2.77 0.35 -0.61 0.1 0.19 0.35 0.06 0.05 0.13 0.35 -0.16 0.1 0.33 0.55 -0.07 0.1 0.43 0.35 -0.01 0.1 -0.17 0.1 0.29 0.25 -0.22 0.15 0.56 0.9 0.09 0.15 0.23 0.35 0.02 0.7 0.4 0.35 -0.01 0.2 0.21 1.75 -0.6 1 -1.25 1.1 -2.45 0.7 -2.17 0.35 -0.34 0.65 0.4 0.4 0.62 0.45 0.34 1 0.02 0.15 -0.27 0.3 -0.01 2.55 0.67 1.95 0.07 0.1 0.23 1.4 -0.08 0.1 0.23 0.2 -0.19 0.1 0.33 0.25 -0.35 0.15 0.54 1.3 -0.2 0.15 0.2 2.2 -0.03 0.4 -0.61 0.35 0.07 0.3 0.84 0.7 -0.06 0.1 0.58 0.05 -0.1 1.05 -0.08 0.3 0.37 0.3 -7.1 0.2 -0.92 0.15 0.19 0.1 0.89 0.4 10.83 0.2 2.6 0.4 -2.97 0.55 -0.85 0.2 0.26 0.95 0 0.1 0.25 0.3 -0.22 0.3 0.48 0.2 -0.14 0.1 0.28 0.35 -0.03 0.1 0.35 0.1 -0.08 0.6 0.09 0.1 0.22 0.15 -0.2 0.1 0.35 0.35 -0.06 0.3 0.26 0.65 0.06 1.1 -0.3 1.05 -0.52 0.35 -0.42 1 -1.9 1.2 -3.22 0.3 -0.53 0.25 -0.17 0.75 0.49 0.45 0.61 0.4 0.11 1.9 -0.29 0.05 -0.12 0.1 0.37 3.25 -0.37 2.7 0.1 1.65 -0.21 0.1 -0.47 0.55 0.39 0.8 -0.31 0.25 0.15 0.2 -0.71 0.6 0.05 0.45 0.61 1.45 0.06"/><text x="126.5" y="46.0" class="lead">V2</text><path class="ecg__sep" d="M125 65v8"/><path class="ecg__tr" d="M187.5 69.67l0.1 -0.09 0.35 0.76 0.15 0.88 0.15 -0.26 0.1 -0.68 0.4 -10.56 0.2 -1.3 0.5 7.64 0.25 1.61 0.35 0.69 0.15 0 0.15 0.24 1.4 0.01 1.1 -0.33 0.7 -0.28 0.1 -0.32 0.85 -0.07 0.25 -0.35 0.3 0 0.75 -0.34 0.2 -0.36 0.45 -0.14 0.15 0.06 0.1 -0.45 0.35 0.03 0.2 -0.14 0.35 0.05 0.2 -0.19 0.1 0.06 0.1 -0.28 0.6 0.3 1.1 1.03 0.1 -0.21 0.15 0.56 0.4 0.44 0.65 1.18 0.25 -0.3 0.15 0.58 1.1 -0.03 0.3 0.29 2.55 -0.08 0.1 0.3 1.2 -0.31 0.95 0.05 0.25 0.24 0.65 -0.34 1.3 -0.04 0.85 -0.18 0.1 0.38 1.2 -0.36 1.3 -0.2 0.4 -0.56 0.6 -0.19 0.35 0.49 0.3 0.09 0.25 0.45 1.3 0.28 0.1 0.25 0.05 -0.14 0.25 1.57 0.15 -0.28 0.1 -1.04 0.4 -11.52 0.2 -1.4 0.5 8.82 0.35 2.1 0.45 0.58 0.55 0.08 0.05 -0.12 0.1 0.32 2.7 -0.82 0.35 0 0.2 -0.3 0.8 -0.16 0.4 -0.47 0.7 -0.15 0.1 -0.3 0.2 0 0.1 -0.27 0.35 0.01 0.15 -0.22 0.65 -0.1 1.8 0.53 1.1 1.8 0.45 0.42 0.25 0 0.3 0.35 0.45 -0.04 0.1 0.14 0.65 0.16 2.4 0.04 0.1 0.16 1.1 -0.2 0.3 0 0.1 0.2 2.75 -0.16 0.2 0.21 1.15 -0.25 0.3 0.09 2.05 -0.21 0.15 0.26 1.35 -0.36 0.7 -0.4 0.8 0.01 0.1 0.19 0.25 -0.04 0.65 0.71 1 -0.05 0.4 1.56 2.6 -0.02"/><text x="189.0" y="46.0" class="lead">V5</text><path class="ecg__sep" d="M187.5 65v8"/><path class="ecg__tr" d="M0 109.05l0.4 0.01 0.1 0.49 0.4 -0.66 0.25 0.16 0.8 0 0.1 0.11 0.05 -0.11 0.1 0.43 0.95 -0.51 0.1 0.33 0.05 0.07 0.05 -0.1 0.1 0.66 0.15 -1.03 0.2 0.05 0.1 -0.11 0.15 0.48 1.3 -0.02 0.4 -0.3 0.05 0.13 0.1 -0.07 0.1 0.39 0.85 -0.3 0.1 0.29 0.05 -0.29 0.1 0.6 0.4 -0.5 0.8 -0.1 0.75 -0.38 0.05 0.21 0.1 -0.2 0.05 0.52 0.15 -0.98 0.25 0.51 0.1 0.67 1.2 -0.35 0.7 0.09 0.2 -0.22 0.1 0.68 0.1 -0.75 0.1 -0.24 0.1 0.44 0.35 -1.33 0.15 0.33 0.15 1.35 0.35 7.05 0.15 0.84 0.2 -1.38 0.3 -5.66 0.35 -2.05 0.4 -0.9 0.2 0.03 0.1 -0.26 0.15 0.61 0.25 -1.2 0.05 0.09 1.25 0.02 0.4 0.39 0.15 -0.78 1 0.13 0.15 -0.49 0.8 0.12 0.2 -0.29 0.2 0.2 0.15 -0.47 0.6 0.33 0.1 -0.28 0.15 0.57 0.1 -0.94 0.05 0.14 0.55 -0.02 0.65 0.31 0.95 0.71 0.15 0.43 0.4 0.33 1.05 1.54 0.15 -0.06 0.2 0.58 0.8 0.07 0.45 -0.35 0.05 1.19 0.1 -1.73 0.1 0.97 0.4 -0.64 0.2 0.25 0.8 -0.27 0.15 0.4 0.45 -0.33 0.15 0.57 0.7 -0.43 1.25 -0.11 0.1 0.27 0.6 -0.06 0.2 0.19 0.65 -0.13 0.15 0.29 0.3 -0.19 0.4 -0.01 0.1 0.16 1.5 -0.29 0.1 0.49 0.65 -0.5 0.15 0.35 0.3 0.05 0.6 -0.27 0.1 0.28 0.25 -0.55 0.15 0.97 0.35 -0.68 0.1 0.15 0.45 -0.17 0.1 0.34 0.45 -0.33 0.95 -0.14 0.45 -0.02 0.15 0.68 0.75 -0.32 0.7 -0.12 0.1 0.38 0.6 -0.12 0.25 -1.12 0.05 0.14 0.05 -0.11 0.05 -0.84 0.4 3.48 0.35 5.47 0.1 -0.01 0.15 -1.24 0.25 -5.2 0.25 -1.7 0.25 -0.5 0.3 -0.4 0.5 -0.19 0.35 0.01 0.1 -0.17 0.25 0.5 0.1 -0.95 0.05 0.13 1.05 -0.03 0.1 -0.18 0.35 -0.01 0.1 -0.16 0.1 0.43 0.1 -0.89 0.05 0.11 0.55 0.09 0.25 0.32 0.15 -0.89 0.85 0.46 0.1 -0.3 0.2 0.72 0.1 -1.56 0.05 0.16 0.8 0.19 0.35 0.57 0.1 -0.36 0.9 0.28 0.3 0.43 0.45 0.32 0.7 1.04 0.75 1.47 0.1 -0.06 0.05 0.22 0.35 -0.08 0.1 0.29 0.25 -0.1 0.1 0.45 0.35 -0.78 0.1 0.27 0.4 -0.12 0.1 0.27 1.25 0 0.35 -0.32 0.1 0.34 0.75 -0.32 0.45 -0.04 0.1 0.44 0.45 -0.2 1.35 -0.22 0.2 0.37 0.6 -0.13 0.1 0.29 0.25 -0.28 0.1 0.49 0.4 -0.45"/><text x="1.5" y="86.0" class="lead">III</text><path class="ecg__tr" d="M62.5 109.71l0.05 0.25 0.35 -0.43 0.3 0.05 0.15 0.18 0.3 -0.34 0.1 0.09 0.3 -0.06 0.05 -0.18 0.1 1.02 0.1 -0.75 0.25 -0.14 0.15 0 0.15 0.35 1.45 -0.27 0.2 0.11 0.8 -0.34 0.85 -0.56 0.3 0.38 0.1 -0.34 0.1 0.53 0.25 0.37 0.35 -0.57 0.2 0.65 0.1 -0.16 0.2 0.26 0.4 -0.18 0.25 0.26 0.4 -0.09 0.25 -0.43 0.15 0.25 0.1 -0.13 0.25 0.96 0.2 -0.41 0.05 0.1 0.3 -1.42 0.15 0.29 0.15 -1.17 0.25 0.49 0.45 -0.28 0.15 0.17 0.5 -0.1 0.1 0.12 0.1 -0.35 0.2 0.43 0.2 -0.15 0.15 -0.43 0.45 0.28 0.6 -0.4 0.35 0.29 0.15 -0.58 0.1 -0.01 0.15 0.76 0.1 -0.79 0.6 0.08 0.2 -0.28 0.1 0.09 0.1 -0.48 0.4 0.19 0.15 -0.41 0.7 0.04 0.15 -0.23 0.5 0.08 0.1 -0.18 0.5 -0.02 0.1 -0.3 0.35 0.12 0.35 -0.2 0.05 0.1 0.05 -0.19 0.15 0.3 0.35 0.01 0.35 0.62 0.1 -0.24 0.35 0.26 0.85 1.39 0.6 0.56 0.25 -0.01 0.4 0.44 0.2 0.57 0.4 -0.34 0.8 -0.01 0.2 -0.14 0.4 0.23 0.25 -0.14 0.4 0 0.15 0.19 0.6 -0.28 0.1 0.47 0.4 -0.56 0.15 0.59 0.4 -0.48 0.15 0.19 0.2 -0.03 0.1 0.12 0.45 -0.29 0.1 0.53 0.35 -0.66 0.2 0.49 0.2 -0.43 0.15 0.44 1.85 -0.15 0.1 0.5 0.4 -0.52 0.1 0.09 0.7 -0.1 0.15 0.3 0.25 -0.16 0.15 0.41 0.5 -0.42 0.1 0.57 0.35 -0.07 0.35 -0.68 0.35 0.27 0.35 -0.39 0.1 0.54 0.4 -0.49 0.15 0.35 0.4 -0.6 0.15 -0.01 0.05 0.13 0.6 -0.61 0.85 0.72 0.15 -0.03 0.1 0.17 0.15 -0.13 0.1 0.33 0.2 -0.14 0.1 0.19 0.25 -0.05 0.05 0.14 0.15 -0.33 0.1 0.49 0.25 -0.15 0.15 0.19 0.3 -0.49 0.5 0.5 0.2 -0.13 0.2 -0.73 0.1 0.09 0.05 -0.43 0.2 0.18 0.2 -0.82 0.15 0.37 0.2 -0.34 0.3 -0.03 0.1 -0.17 0.4 0.79 0.1 -0.58 0.55 -0.52 0.15 0.08 0.1 0.32 0.25 -0.42 0.35 0.13 0.3 -0.41 0.2 0.31 0.1 -0.46 0.4 0.37 0.1 -0.25 0.1 0.26 0.1 -0.55 0.55 -0.01 0.25 0.61 0.1 -0.8 0.3 0.31 0.1 -0.7 0.3 0.21 0.2 0 0.1 -0.19 0.25 0.15 0.2 0.47 0.1 -1.21 0.05 0.09 0.7 0.04 0.1 -0.13 0.6 0.18 0.1 -0.27 0.45 0.14 0.25 -0.07 1.05 0.81 0.7 1.08 0.1 -0.05 0.1 0.17 0.4 0.79 0.05 0.45 0.1 -0.47 0.6 0.32 0.1 0.21 0.05 -0.18 0.2 0.76 0.15 -1.1 0.3 0.46 0.55 -0.15 0.25 0.17 0.15 -0.09 0.1 0.21 0.35 -0.27 0.1 0.13 0.7 -0.23 0.1 0.19 0.65 -0.07 0.15 -0.14 0.1 0.22 0.2 0.1 0.2 -0.08 0.15 0.16 0.35 -0.01 0.1 -0.14 0.2 0.75 0.1 -0.5 0.6 -0.27 0.1 0.65 0.45 -0.69 0.1 0.18 0.25 -0.6 0.2 0.73 0.5 -0.06 0.15 0.11 0.3 -0.33 0.1 0.1 0.05 -0.18 0.1 0.79 0.45 -0.8 0.15 0.19 1.1 -0.03 0.1 0.11 0.3 -0.08 0.1 0.14 0.35 -0.04"/><text x="64.0" y="86.0" class="lead">aVF</text><path class="ecg__sep" d="M62.5 105v8"/><path class="ecg__tr" d="M125 109.15l1.35 -0.11 0.2 0.22 0.1 -0.48 0.2 0.04 0.1 -0.25 0.45 -0.2 0.4 0.02 0.4 0.71 0.1 -0.06 0.95 0.46 1.15 0.26 0.25 -4.89 0.45 -4 0.25 2.34 0.35 10.96 0.4 -1.42 0.35 -0.66 0.55 0.06 0.1 0.25 0.95 -0.03 0.1 0.36 0.45 -0.14 0.1 0.21 0.25 -0.25 0.15 0.45 1.05 0.03 0.1 0.22 0.85 -0.07 0.1 0.17 2 -0.56 0.35 -0.5 0.1 0.2 1.1 -1.39 1.1 -2.1 0.35 -0.93 0.35 -0.37 0.65 0.26 0.8 0.79 0.85 0.15 0.25 -0.02 0.15 -0.33 3.5 0.3 2 -0.05 1.35 0.32 0.15 -0.37 0.35 0.53 0.1 -0.4 1.2 0.38 0.3 -0.17 1.35 0.02 0.15 -0.36 0.35 0.17 0.3 -0.59 0.35 -0.14 0.3 0.71 0.25 0.2 0.35 0.21 0.15 -0.11 1.35 0.39 0.15 0.31 0.2 -1.12 0.35 -6.23 0.1 -0.82 0.15 -0.17 0.2 2.29 0.4 10.87 0.35 -1.77 0.4 -0.66 1.35 0.01 0.05 0.13 0.25 -0.05 0.1 0.3 0.35 -0.03 0.15 -0.15 0.1 0.3 0.35 -0.13 0.25 0.42 0.8 -0.11 0.1 0.27 0.5 -0.1 0.15 0.36 1.35 -0.21 1.25 -0.65 0.75 -0.75 0.75 -1.05 0.6 -1 0.7 -1.74 0.35 -0.2 0.6 0.14 0.45 0.45 0.95 0.3 0.95 -0.03 0.1 -0.17 2.7 0.1 1.1 0.2 3.3 0.05 1.25 -0.13 0.1 -0.26 0.35 0.44 0.7 -0.15 0.3 -0.3 0.35 -0.07 0.1 -0.45 0.6 0.11 0.45 0.66 1.45 0.36"/><text x="126.5" y="86.0" class="lead">V3</text><path class="ecg__sep" d="M125 105v8"/><path class="ecg__tr" d="M187.5 109.1l0.45 0.58 0.3 1.07 0.1 -0.21 0.6 -8.77 0.8 5.03 0.1 0.32 0.4 0.48 1.7 -0.1 0.4 0.09 0.15 -0.29 0.6 0.01 0.15 -0.21 0.4 0.01 0.15 -0.21 0.7 -0.1 0.15 -0.23 0.35 -0.17 0.85 -0.17 0.25 -0.37 1.1 -0.17 0.15 -0.27 1.1 0.29 0.35 0.23 0.75 0.75 1.2 1.51 0.1 0.31 0.45 0.17 0.1 0.32 1.35 0 0.05 0.09 0.6 -0.22 0.1 0.38 1.35 -0.2 0.3 0.25 1.7 -0.27 0.1 0.17 2.5 -0.21 0.15 0.2 1.3 -0.04 0.4 0.1 1.4 -0.21 0.6 -0.28 0.4 -0.45 1.1 0.18 0.3 0.45 0.45 0.05 0.15 0.16 0.8 0.1 0.1 -0.19 0.25 1.3 0.2 0.23 0.65 -9.78 0.7 5.42 0.2 0.75 0.4 0.42 1.3 0.25 0.5 -0.24 0.1 -0.2 1.1 -0.01 0.3 -0.12 0.1 -0.24 0.35 0.21 0.2 -0.3 0.85 -0.09 0.1 -0.2 0.95 -0.33 0.15 -0.33 0.8 0 0.2 -0.15 0.55 0.01 0.1 -0.16 0.95 0.54 0.5 0.53 0.1 -0.26 0.35 0.87 0.6 0.58 0.25 0.54 0.15 -0.01 0.15 0.27 1.2 0.45 0.5 -0.02 0.15 0.16 0.35 0.06 1.05 -0.07 0.15 0.23 2.7 -0.14 0.1 0.22 1.95 -0.17 0.1 0.23 1.35 -0.28 0.1 0.22 2.7 -0.04 1.4 -0.16 0.7 -0.35 1 -0.06 0.15 0.32 0.35 0.29 1.3 0.15 0.35 1.18 2.6 -0.03"/><text x="189.0" y="86.0" class="lead">V6</text><path class="ecg__sep" d="M187.5 105v8"/><path class="ecg__tr" d="M0 149.03l0.25 0 0.1 -0.14 0.1 0.51 0.35 -0.37 1.4 0.2 0.6 -0.38 0.1 0.35 0.25 -0.23 0.1 0.51 0.1 -0.32 0.1 0.5 0.45 -0.77 0.15 0.46 1.3 -0.01 1.35 -0.37 0.15 0.3 0.15 0.01 0.05 0.4 0.15 -0.83 0.05 0.23 1.35 -0.29 0.4 -0.51 0.05 -0.35 0.25 0.55 0.3 -1.25 1.25 2.15 0.95 0.07 0.05 -0.1 0.1 0.58 0.65 0 0.25 0.71 0.45 -7.05 0.15 -0.6 0.55 4.24 0.35 0.54 2.2 0.4 0.1 -0.47 0.2 0.83 0.15 -0.6 0.05 0.24 0.1 -0.61 0.9 0.13 0.3 -0.32 0.3 0.02 0.15 -0.21 0.45 0 0.1 -0.25 0.2 0.19 0.1 -0.5 0.6 0.11 0.15 -0.51 0.2 0.09 0.15 -0.63 0.35 -0.02 0.1 -0.34 0.6 0.85 0.2 -0.84 0.85 0.18 0.3 0.97 0.15 -0.9 1.05 1.61 0.1 -0.21 0.45 0.88 0.85 0.72 0.15 -0.1 0.15 0.09 0.05 1.16 0.1 -1.58 0.1 0.91 0.85 -0.06 0.15 -0.57 0.15 0.97 0.85 -0.28 0.15 0.31 0.95 -0.48 0.1 0.28 1.35 -0.16 0.4 0.06 0.1 0.19 0.65 -0.14 0.1 0.32 0.3 -0.31 0.1 0.14 0.5 -0.05 0.05 0.14 0.15 -0.32 0.1 0.7 0.15 -1.06 0.05 0.99 0.35 -0.55 0.1 0.64 1.45 -0.65 0.2 0.25 0.55 -0.3 0.3 0.53 0.6 -0.33 0.6 0.04 0.1 0.27 0.25 -0.55 0.4 -0.23 0.45 -0.71 0.15 -0.01 0.1 -0.34 0.15 0.04 0.2 -0.49 0.1 0.6 0.4 0.96 0.35 0.09 0.05 -0.08 0.15 0.57 0.8 -0.18 0.15 0.63 0.6 -0.37 0.15 0.94 0.1 -0.34 0.1 0.57 0.15 -0.17 0.5 -7.92 0.5 3.94 0.2 0.65 0.7 0.86 0.3 0.14 0.1 -0.59 0.3 0.48 0.1 -0.69 0.15 1.1 0.15 -0.59 0.05 0.29 0.05 -0.16 0.05 -0.61 0.95 0.6 0.15 -0.44 0.35 0.23 0.1 -0.17 0.1 0.42 0.1 -1.15 0.35 0.59 0.1 -0.18 0.45 -0.02 0.1 -0.54 0.45 0.14 0.2 -0.24 0.3 0.28 0.1 -0.25 0.1 0.64 0.1 -1.29 0.05 0.15 0.3 0.13 0.1 -0.26 0.1 0.33 0.1 -0.62 0.55 0.2 0.15 -0.49 0.45 0.01 0.1 -0.19 0.95 0.46 0.1 -0.28 0.6 0.31 1.15 1.5 0.75 1.66 0.75 -0.04 0.1 0.38 0.6 -0.25 0.1 0.52 0.1 -0.39 0.1 0.36 0.25 -0.46 0.1 0.67 0.25 -0.85 0.15 0.8 0.65 -0.34 0.55 -0.07 0.15 0.26 1.75 -0.25 0.2 0.27 0.65 -0.07 0.1 0.21 0.25 -0.38 0.1 0.5 0.4 -0.32 0.15 0.41 0.3 -0.45 0.25 0.18 0.85 -0.3 0.1 -0.27 0.1 0.97 0.4 -0.76 0.25 0.29 2.45 -0.37 0.95 -1.06 0.2 0.22 0.1 -0.41 0.35 1.09 0.35 -0.35 0.2 0.74 0.1 -0.26 0.2 0.57 0.4 -0.31 0.25 0.56 0.65 -0.26 0.35 1.11 0.15 -0.18 0.05 -0.53 0.5 -8.23 0.55 5.24 0.6 1.2 0.1 -0.06 0.35 0.17 0.3 -0.16 0.15 0.62 0.35 -0.72 0.45 0.54 0.35 -0.54 0.15 0.13 0.1 -0.32 0.35 0.2 0.25 -0.43 0.15 0.65 0.15 -0.59 0.45 -0.02 0.1 0.18 0.2 -0.57 0.1 0.42 0.1 -1 0.4 0.46 0.15 -0.53 0.7 0.04 0.15 -0.23 0.45 0.01 0.05 0.15 0.1 -0.36 0.6 -0.19 0.3 -0.24 0.3 0.02 0.1 -0.19 0.05 0.21 0.1 -0.42 0.1 0.27 0.35 -0.15 0.35 0.45 0.1 -0.25 0.75 0.45 0.4 0.79 0.65 0.84 0.1 0.09 0.1 -0.17 0.45 0.63 0.2 0.69 1.4 -0.18 0.1 0.25 0.2 0.07 0.35 -0.27 0.4 0.09 0.15 0.37 0.6 -0.34 0.1 0.41 0.4 -0.53 0.15 0.41 0.5 -0.4 0.1 0.3 0.6 -0.15 0.1 -0.14 0.1 0.49 0.4 -0.78 0.15 0.8 0.2 -0.9 0.15 0.84 1.75 -0.32 0.15 0.15 0.05 0.41 0.45 -0.5 0.8 0 0.15 0.23 0.2 -0.27 0.1 0.59 0.6 0 0.4 -0.07 0.35 -0.64 0.1 0.33 0.35 -0.12 0.25 -0.4 0.15 0.66 0.35 -0.86 0.15 0.7 0.35 -0.6 1.1 -0.99 0.65 0.89 0.1 -0.09 0.1 0.35 0.15 -0.28 0.1 0.65 0.2 -0.22 0.1 0.39 0.25 -0.1 0.05 0.26 0.15 -0.31 0.15 0.49 0.6 -0.24 0.4 1.02 0.15 -0.32 0.1 -1.13 0.45 -7.68 0.55 5.42 0.75 1.21 0.25 0.65 0.65 -0.87 0.15 0.22 0.1 0.68 0.25 -0.85 0.35 0.27 0.3 -0.53 0.9 0.03 0.1 -0.32 0.6 -0.05 0.2 0.79 0.1 -0.95 0.25 0.41 0.15 -0.77 0.35 0.28 0.15 -0.07 0.15 -0.35 0.3 0.27 0.1 0.44 0.1 -1.49 1.4 0.14 0.15 -0.34 0.45 0.05 0.25 -0.34 1.2 0.67 0.35 0.48 0.4 0.27 0.35 0.64 0.1 0.77 0.1 -0.8 0.7 1.18 0.1 -0.23 0.15 1 0.15 -1.18 0.05 0.23 0.05 -0.3 0.2 0.85 1 0.1 2 -0.25 0.2 0.31 0.85 -0.18 0.1 0.23 0.1 -0.11 0.15 0.61 0.1 -0.76 0.1 0.19 0.5 -0.27 0.1 0.76 0.45 -0.82 0.1 0.39 0.25 -1 0.15 1.02 0.55 -0.13 0.15 0.23 0.3 -0.54 0.1 0.37 0.05 -0.28 0.1 0.72 0.45 -0.8 0.15 0.26 1.35 -0.11 0.25 0.25 1.45 -0.35 0.15 0.29 0.25 -0.81 0.1 0.66 0.1 -0.15 0.1 -1.38 0.1 0.97 0.15 -0.82 0.85 0.35 0.4 0.6 0.1 -0.07 0.1 0.71 0.25 -0.34 0.1 0.4 0.4 0 0.15 0.3 0.85 0.05 0.1 -0.11 0.1 0.76 0.1 -0.25 0.1 0.57 0.2 -0.49 0.05 -0.56 0.45 -7.63 0.65 5.56 0.05 -0.15 0.45 0.61 0.15 -0.25 0.3 0.25 0.3 0.53 0.35 -0.49 0.4 0.12 0.1 0.33 0.15 -0.56 0.35 0.27 0.05 0.25 0.1 -0.75 0.25 0.74 0.15 -0.95 1.05 0.29 0.1 -0.54 0.85 0.18 0.1 -0.36 0.2 -0.13 0.1 0.56 0.1 -0.72 0.45 0.09 0.1 -0.23 0.15 0.05 0.1 -0.37 0.4 -0.01 0.15 -1.06 0.2 0.48 0.1 -1.03 0.1 0.87 0.3 0.43 0.1 0.45 0.1 -0.65 0.15 0.05 0.1 0.86 0.1 -1.21 0.35 0.35 0.05 0.31 0.1 -0.98 0.2 0.4 0.8 0.74 1.85 2.42 0.3 -0.02 0.1 0.3 0.2 -0.22 0.1 0.35 0.25 -0.15 0.05 0.39 0.35 -0.67 0.1 0.28 0.1 -0.04 0.15 -0.81 0.1 1.26 0.3 -0.59 0.15 0.87 0.1 0.06 0.55 -0.01 0.6 -0.83 0.15 0.62 0.5 -0.23 0.15 0.01 0.1 0.19 1.6 -0.27 0.1 0.22 0.95 -0.15 0.5 0.09 0.1 -0.17 0.05 0.43 0.1 -0.45 0.1 0.38 0.35 -0.32 0.1 -0.3 0.1 0.79 0.35 -0.79 0.25 0.99 0.55 -0.8 0.1 0.3 0.25 -0.15 0.1 0.36 0.3 -0.03 0.1 0.22 0.45 -0.5 0.8 -0.15 0.4 -0.65 0.1 0.4 0.1 -0.32 0.4 -0.33 0.15 -0.45 0.35 0.25 0.05 0.52 0.15 -0.56 0.2 0.58 0.1 0.01 0.1 0.68 0.25 -0.03 0.1 0.23 0.1 -0.93 0.1 1.71 0.1 -1.21 0.05 0.4 0.1 -0.09 0.05 0.44 0.1 -0.14 0.1 0.41 0.3 -0.28 0.15 0.15 0.4 -0.29 0.35 1.08 0.25 -1.75 0.4 -6.13 0.6 4.47 0.5 1.42 0.55 -0.28 0.1 0.34 0.1 -0.54 0.1 0.26 0.05 -0.57 0.25 0.7 0.25 -0.55 0.1 0.36 0.1 -1.02 0.35 0.88 0.1 -0.34 0.3 0.29 0.1 -0.26 0.05 0.17 0.05 -0.07 0.05 -0.25 0.1 0.88 0.15 -1.28 1.35 -0.06 0.25 0.24 0.1 -0.63 0.05 0.11 0.55 0.03 0.15 -0.57 0.35 0.27 0.2 -0.42 0.4 -0.02 0.1 -0.18 0.4 -0.17 0.1 -0.22 0.35 0.02 0.1 -0.16 0.35 0.25 0.15 -0.56 0.4 0.45 0.55 0.2 0.4 0.71 0.15 -0.67 0.3 0.65 0.4 0.34 0.8 1.35 0.15 0.59 0.8 0.02 0.1 0.18 0.2 -0.2 0.1 0.39 1.35 -0.05 0.35 -0.22 0.15 0.4 0.35 -0.33 1 0.18 0.1 0.55 0.15 -0.66 0.6 -0.09 0.3 0.72 1.25 -0.3 0.9 0.05 0.1 0.27 0.35 -0.51 0.55 -0.06 0.1 0.35 1.15 -0.3 0.4 0.15 0.35 -0.2 0.1 1.38 0.1 -1.52 0.1 0.56 0.4 -0.42 0.35 0.01 0.75 -0.87 0.15 0.4 0.3 -0.89 0.55 1.06 0.25 0.03 0.4 0.71 0.6 -0.06 0.2 0.21 0.25 0 0.1 0.68 0.55 -0.07 0.2 0.55 0.55 -8.34 0.65 4.67 0.15 0.38 0.35 0.22 0.4 0.56 0.45 -0.33 0.2 0.29 0.15 -0.56 0.15 0.63 0.35 -0.43 0.5 0.1 0.1 -0.35 0.3 0.23 0.15 -0.44 0.55 0 0.5 0.24 0.1 -0.47 0.1 0.06 0.1 -0.2 0.85 -0.02 0.1 -0.57 0.05 0.09 0.5 -0.01 0.25 -0.36 0.3 0.22 0.15 -0.37 0.35 0.2 0.15 -0.37 0.2 0.31 0.1 -0.58 0.05 0.11 0.3 -0.02 0.1 -0.18 1.05 0.34 0.1 -0.16 0.75 0.85 0.05 -0.27 0.25 1.5 0.1 -1.04 0.95 1.78 0.25 -0.1 0.15 0.53 0.4 -0.28 0.25 0.53 0.35 0 0.05 0.13 0.75 -0.04 0.15 0.41 0.35 -0.57 0.1 0.95 0.2 -0.74 0.35 -0.06 0.15 0.42 1.3 -0.11 0.2 0.43 0.4 -0.62 0.15 -0.04 0.1 0.24 1.45 -0.16 0.15 0.15 0.2 -0.22 0.1 1.01 0.05 -0.16 0.3 -0.17 0.1 -0.51 0.1 0.23 0.45 -0.15 0.1 0.38 0.6 -0.15 0.4 -0.25 0.2 0.41 0.4 -0.26 0.05 -0.24 0.1 0.69 0.15 -0.85 0.35 0.1 0.15 0.41 0.6 -0.36 0.45 -0.5 0.65 -0.14 0.15 -1.01 0.35 -0.07 0.35 1 0.35 0.01 0.25 0.64 0.75 0.07 0.15 0.36 0.6 -0.14 0.1 1.04 0.2 -0.31 0.15 0.45 0.25 -1.8 0.4 -7.2 0.65 5.34 0.3 0.48 0.45 0.32 0.25 0.51 0.4 -0.7 0.3 0.35 0.25 -0.3 0.35 0.26 0.15 -0.11 0.15 0.57 0.45 -0.92 0.85 -0.04 0.15 0.25 0.15 -0.76 0.85 0.02 0.1 -0.25 0.4 -0.09 0.15 -0.23 0.3 0.01 0.55 -0.38 0.1 0.44 0.1 -0.75 1.1 -0.28 1.25 0.1 0.65 0.44 0.1 0.97 0.1 -1.25 0.15 0.83 0.35 0.17 0.85 1.59 0.8 0.39 0.1 0.27 1.1 -0.22 0.2 0.74 0.4 -0.57 0.45 0.11 0.2 -0.16 0.1 0.33 1 0.12 0.6 0 0.6 -0.21 0.15 0.05 0.1 0.75 0.35 -0.59 0.6 0.05 0.15 -0.2 0.1 0.44 0.3 -0.56 0.1 0.27 0.35 -0.02 0.1 0.18 0.6 -0.43 0.1 0.79 0.35 -0.67 0.45 0.11 0.4 -0.08 0.1 0.17 1 -0.3 0.2 0.09 0.6 -0.14 0.25 0.5 0.4 -0.32 0.1 0.57 1 -0.45 0.3 -0.48 0.45 -0.17 0.75 -0.9 0.45 0.88 0.2 -0.05 0.4 0.57 0.2 0 0.35 0.31 0.95 -0.07 0.3 0.98 2.6 -0.02"/><text x="1.5" y="126.0" class="lead">II</text></svg></div></div></div></figure></div></details><figure class="dgm" id="dgmEquiv"><figcaption><b>ST 上昇の基準を満たさなくても、冠動脈の閉塞を考える形</b><span>模式図（実際の記録は「心電図で見る」の図）。どれも1拍だけを描いた。日本 2018 ACS GL は、背側部誘導 V7〜V9 の 0.5 mm 以上の ST 上昇を STEMI として扱う（p.22）。de Winter 型と Wellens 症候群は、第5版の心筋梗塞の世界定義（2026）が閉塞を示しうる形に挙げる</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="後壁梗塞の模式図。V1〜V3 で R が高く、ST が水平に下がる"><path class="bl" d="M4 80H156"/><path class="trc" d="M6 80H18q5-7 10 0H34l3 3 5-48 5 58 2-2H76q14-30 30-11H154"/><text x="6" y="20">V1〜V3</text><text x="70" y="118">水平な ST 低下</text></svg><b>後壁梗塞</b><span>V1〜V3 の ST 低下と高い R</span><em class="dgm__chip is-hot" data-pre="扱い：">STEMI として扱う</em><small>V7〜V9 で ST 上昇を確かめる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="de Winter 型の模式図。J 点で ST が下がり、そこから上向きに高く左右対称な T 波へつながる"><path class="bl" d="M4 80H156"/><path class="trc" d="M6 80H18q5-7 10 0H34l3 3 5-44 4 52C58 88 64 86 70 72C76 46 80 28 86 28C92 28 96 60 104 80H154"/><text x="6" y="20">V2〜V5</text><text x="66" y="118">J 点から上がる</text></svg><b>de Winter 型</b><span>J 点の ST 低下と、高く対称な T 波</span><em class="dgm__chip" data-pre="扱い：">閉塞を考える</em><small>ST 上昇の基準は満たさない</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="左脚ブロックで Sgarbossa 改訂基準を満たす模式図。深い S 波と逆向きに ST が上がり、その高さが S の深さの4分の1以上"><path class="bl" d="M4 80H156"/><path class="trc" d="M6 80H18q5-7 10 0H34l4-6 8 62 10-76H62C68 58 74 40 84 42C92 44 98 72 108 80H154"/><text x="6" y="20">V2</text><path class="ms" d="M42 80V134M60 80V62"/><text x="66" y="118">ST が S の 1/4 以上</text></svg><b>左脚ブロック（改訂 Sgarbossa）</b><span>S と逆向きに ST が大きく上がる</span><em class="dgm__chip" data-pre="扱い：">閉塞を強く疑う</em><small>日本は胸痛と新規で STEMI 扱い</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="Wellens 症候群の模式図。胸痛が治まった時に、ST はほぼ基線のまま、V2・V3 の T 波が二相性か、深く左右対称に陰転する"><path class="bl" d="M4 80H156"/><path class="trc" d="M4 80H10q4-6 8 0H22l2 3 4-36 4 33H46q6-14 12 0q6 18 12 0H78"/><path class="trc" d="M82 80H88q4-6 8 0H100l2 3 4-36 4 33H118q12 40 24 0H154"/><text x="6" y="20">V2・V3</text><text x="26" y="128">二相性</text><text x="104" y="128">深い陰転</text></svg><b>Wellens 症候群</b><span>痛みが治まった時の T 波の変化</span><em class="dgm__chip" data-pre="扱い：">早く冠動脈造影を考える</em><small>欧州は NSTE-ACS の所見とする</small></li></ol></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>迷えば何度でも記録する</b>：日本は、症状が続いて AMI が強く疑われ初回で診断できなければ5〜10分ごとに記録する（I/C）。欧州も迷うときは再記録（I/C）。</li>
+          <li><b>下壁梗塞では右側胸部誘導を記録する</b>：日本は V4R（I/B）。初回で診断できなければ背側部の V7〜V9 も考慮する（IIa/C）。欧州は、下壁 STEMI か、閉塞が疑われるのに標準誘導で決められないときに追加誘導（I/B）。</li>
+          <li><b>左脚ブロックは症状と合わせて決める</b>：日本は胸部症状のある新規左脚ブロックを STEMI として扱い、Sgarbossa 基準は診断能が高くないと書く（p.22）。欧州は、脚ブロック・ペーシングを新旧を問わず ST 上昇と同じに扱う。</li>
+          <li><b>広い ST 低下と aVR の ST 上昇は、左主幹部・多枝病変を考える</b>：日本は緊急 CABG も念頭に置く（p.22）。</li>
+          <li><b>前胸部の陰性 T 波は左前下行枝の病変を考える</b>：日本の 2018 GL は Wellens の報告を引いてこう書き、肺塞栓とたこつぼ症候群を見分ける相手に挙げる（p.23）。de Winter 型は日本の GL に説明がない。欧州は Wellens 型を NSTE-ACS の所見とする。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：左脚ブロックの基準と、名前のついた心電図の型（原典）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>基準・型</th><th>中身</th><th>原典の成績</th></tr></thead>
+          <tbody>
+            <tr><td>Sgarbossa 基準（1996）</td><td>① QRS と同じ向きの ST 上昇 1 mm 以上 ② V1〜V3 の ST 低下 1 mm 以上 ③ QRS と逆向きの ST 上昇 5 mm 以上</td><td>左脚ブロックの急性心筋梗塞 131例から作った。特異度は高い</td></tr>
+            <tr><td>改訂 Sgarbossa（Smith 2012）</td><td>③を「逆向きの ST 上昇が S 波の深さの1/4以上（ST/S 比 −0.25 以下）」に置き換え、3項目のどれか1つで陽性</td><td>感度 91%・特異度 90%。検証（Meyers 2015）は感度 80%・特異度 99%</td></tr>
+            <tr><td>Barcelona（2020）</td><td>どの誘導でも QRS と同じ向きの ST 偏位 1 mm 以上、または QRS が 6 mm 以下の誘導で逆向きの ST 偏位 1 mm 以上</td><td>感度 93〜95%、特異度 89〜94%</td></tr>
+            <tr><td>de Winter 型</td><td>V2〜V5 で J 点から上向きの ST 低下と、高く左右対称な T 波</td><td>原典は短い報告（全文は確かめていない）</td></tr>
+            <tr><td>Wellens 症候群</td><td>胸痛が治まった時期の V2・V3 の二相性 T 波か、深い陰性 T 波</td><td>不安定狭心症 145例中 26例に見られ、手術しなかった 16例中 12例が数週以内に広い前壁梗塞になった（de Zwaan 1982）</td></tr>
+          </tbody></table></div>
+        <p class="derived">第5版の世界定義（2026）は、上の型に加え Aslanger 型（III 誘導だけの ST 上昇と V4〜V6 の ST 低下）と South African flag 型（I・aVL・V2 の ST 上昇と III の ST 低下）を、閉塞を示しうる形に挙げる。ESC 2023 の STEMI 相当の一覧は補足資料にあり、このページでは確かめていない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="trop">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">High-sensitivity troponin</span><span class="lg-secttl__jp">高感度トロポニン</span></div><span class="fd__sum fdx">日本は初回が上がらなければ高感度で1〜3時間後に再検し、早期のリスク層別化に測る（I/C）。トロポニンが測れるなら CK-MB・ミオグロビンは要らない（III No benefit/A）。陰性でも冠攣縮は否定できない。欧州は 0/1h が最良で 0/2h が次（I/B）。ST 上昇があれば結果を待たない。欧州のアルゴリズムは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>トロポニンは心筋の中にあるたんぱくで、心筋が傷むと血液に出てきます。1回の値より、時間をおいた上昇や下降で、いま起きている傷害だと分かります。高感度の測定は健康な人のわずかな値も測れるので、短い間隔の変化で判断できるようになりました。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は1〜3時間後に再検する</b>：初回が上がっていなければ、高感度は1〜3時間後、定性検査は6時間後（JCS 2018 ACS GL 図3 p.25）。早期のリスク層別化にトロポニンを測る（I/C）。</li>
+          <li><b>欧州は 0/1h が最良、0/2h が次</b>：どちらでも決まらなければ3時間後に追加する（いずれも I/B）。米国 2025 の扱いは確かめていない。</li>
+          <li><b>ST 上昇があれば、トロポニンを待たない</b>：採血の結果を待って再灌流を遅らせない（日本 p.23・図2）。</li>
+          <li><b>CK-MB・ミオグロビンは要らない</b>：トロポニンが測れるなら、診断に使わない（日本 III No benefit/A）。</li>
+          <li><b>陰性でも冠攣縮は否定できない</b>：トロポニンが上がらなくても、冠攣縮による ACS はありうる（日本 p.24）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：欧州の 0/1h・0/2h アルゴリズムの読み方</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>判定</th><th>条件（ESC 2023 Figure 6）</th><th>次に</th></tr></thead>
+          <tbody>
+            <tr><td>rule-in（心筋梗塞とみなす）</td><td>0時間の値が高い、または1時間（2時間）で上昇した</td><td>NSTEMI としてリスクで造影の時期を決める</td></tr>
+            <tr><td>observe（経過を見る）</td><td>どちらにも入らない</td><td>3時間後に再検し、心エコーを考える</td></tr>
+            <tr><td>rule-out（否定する）</td><td>0時間の値がごく低い（胸痛から3時間を超えるときだけ）、または低くて1時間（2時間）で上がらない</td><td>ほかの原因を考える。必要なら外来で検査</td></tr>
+          </tbody></table></div>
+        <p class="derived">基準値（ng/L）は測定法ごとに違い、ESC 2023 の補足資料 Table S4 にある（取得できず、このページでは書いていない）。本文は、rule-out の感度・陰性的中率が99%以上、rule-in の陽性的中率が70%以上になるよう選んだと書く。日本の 2018 ACS GL には、数値つきのアルゴリズムの記載はない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="nste">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Risk &amp; timing</span><span class="lg-secttl__jp">リスクと造影の時期</span></div><span class="fd__sum fdx">日本は非常に高リスクを2時間以内、高リスクを24時間以内に造影する（表36、クラスなし。早期侵襲は I/A）。PCI のできない施設は中等度以上で専門施設へすぐ送る（I/C）。欧州は即時（I/C）・24時間以内（IIa/A）・入院中（I/A）。GRACE と HEART の中身は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>NSTE-ACS は冠動脈が塞がりきっていないので、全員をすぐ造影するわけではありません。閉塞に進みそうか、死亡の危険が高いかで、造影までの時間を決めます。ショックや止まらない胸痛があれば、ST が上がらなくても閉塞と同じように急ぎます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>非常に高リスクは、すぐ造影する</b>：日本は2時間以内（JCS 2018 ACS GL 表36 p.46）。欧州は時間の数字を書かず「できるだけ早く」（I/C）。</li>
+          <li><b>高リスクは24時間以内</b>：日本は高リスクに早期侵襲的戦略を選ぶ（I/A、表35）。欧州は24時間以内を考慮し（IIa/A）、入院中には必ず行う（I/A）。</li>
+          <li><b>GRACE は日本の患者で作られていない</b>：日本は TIMI・GRACE などで予後を評価する（I/A）。ただ GRACE 研究に日本・アジアの施設は入っていないと書き、日本の登録データでの成績を示す（p.28）。欧州も確立したスコアを使う（IIa/B）。</li>
+          <li><b>HEART スコアは、帰せる胸痛を選ぶ道具</b>：日本は ACS に至らない低リスクの胸痛の評価に紹介する（推奨クラスなし、p.18）。欧州の推奨表に HEART はない。</li>
+          <li><b>PCI のできない施設では、中等度以上のリスクで循環器専門施設へすぐ送る</b>：日本 I/C（表35）。非常に高リスクはすぐ転院させ、中リスクも造影は72時間以内に行う（p.45・p.47）。ACS の可能性がきわめて低い人と、重い併存疾患で利点が小さい人には早期の造影をしない（III Harm/C）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：時期の段と、GRACE・HEART の中身（日本｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>時期</th><th>日本（JCS 2018 ACS GL 表36）</th><th>欧州（ESC 2023 Figure 8）。米国 2025 は未確認</th></tr></thead>
+          <tbody>
+            <tr><td>即時</td><td>2時間以内：薬が効かない胸痛の持続・再発、心不全、血行動態が不安定、致死性不整脈・心停止、機械的合併症、一過性 ST 上昇・繰り返す ST-T 変化</td><td>できるだけ早く（I/C）：ほぼ同じ6項目（ショック、止まらない胸痛、致死的不整脈、機械的合併症、虚血による急性心不全、繰り返す ST-T 変化）</td></tr>
+            <tr><td>早期</td><td>24時間以内：心筋梗塞に合うトロポニンの上昇・下降、新たな ST-T 変化、GRACE 140 超</td><td>24時間以内を考慮（IIa/A）：アルゴリズムで NSTEMI 確定、ST-T 変化、一過性 ST 上昇、GRACE 140 超</td></tr>
+            <tr><td>後期</td><td>72時間以内：糖尿病、eGFR 60 未満、LVEF 40% 未満、早期の梗塞後狭心症、PCI・CABG の既往、GRACE 109〜140</td><td>この段はない。高リスクか、不安定狭心症の疑いが強ければ入院中（I/A）</td></tr>
+            <tr><td>保存的・選択的</td><td>上のどれもなく、GRACE 109 未満：初期保存的治療</td><td>どれもなく ACS の疑いが低い：選択的に（I/A）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>スコア</th><th>中身</th><th>成績</th></tr></thead>
+          <tbody>
+            <tr><td>GRACE</td><td>年齢、Killip 分類、収縮期血圧、ST 偏位、来院時の心停止、クレアチニン、心筋マーカー陽性、心拍数の8項目で院内死亡を予測</td><td>日本（大阪の登録）：退院時 GRACE 141 以上・121〜140・101〜120・100 未満の長期死亡は 16.8・11.8・6.3・2.0%（日本 p.28）</td></tr>
+            <tr><td>HEART</td><td>病歴・心電図・年齢・危険因子・トロポニンを各0〜2点、合計0〜10点（年齢は45歳未満0点、45〜65歳1点、65歳以上2点）</td><td>オランダ10施設 2440例：6週の主要心血管イベントは 7〜10点 50.1%、4〜6点 16.6%、0〜3点 1.7%</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の表36 は推奨クラスのない「リスク別の治療の時期」の表。転院搬送でも、中リスクの造影は72時間以内に行う（日本 p.47）。ESC 2023 は、即時の造影に時間の数字を書いていない。HEART の原典の表は2点の年齢を「65歳以下」と書くが、1点が45〜65歳なので誤植と考えた。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="reperf">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Reperfusion</span><span class="lg-secttl__jp">再灌流：PCI と線溶</span></div><span class="fd__sum fdx">日本は発症12時間以内の primary PCI が I/A。最初の接触から2時間以内に PCI できないと見込めば線溶（I/A）で、使える2剤の添付文書は発症6時間以内。欧州も線溶は発症12時間以内に限る。日本は虚血が残れば非責任病変を同じ入院中に治療する（I/B）。時間の目標・線溶薬の量・12時間以降・心停止後の造影は表と注に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>塞がった冠動脈の先の心筋は、時間がたつほど内側から外側へ壊死が広がります。早く流れを戻すほど救える心筋が多いので、発症から再灌流までの時間を区切って数えます。PCI が間に合わないときに、病院の外や PCI のできない施設でも始められるのが線溶です。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>発症12時間以内なら、できるだけ早く primary PCI</b>：日本 I/A（表18）。欧州も、診断から120分以内に PCI ができると見込めれば primary PCI（I/A）。</li>
+          <li><b>線溶は PCI が間に合わないときに選ぶ</b>：日本は、発症12時間以内で、最初の接触から2時間以内に PCI ができないと見込むとき（I/A）。欧州も発症12時間以内に限り（I/A）、12時間を過ぎたら線溶でなく PCI を選ぶ。発症3時間以上たっていれば、時間がかかっても PCI 施設への搬送を考える（p.39）。日本の線溶は再灌流の10%以下。</li>
+          <li><b>日本で使える線溶薬は2つ</b>：アルテプラーゼとモンテプラーゼで、どちらも添付文書は発症6時間以内。欧州が勧めるテネクテプラーゼは日本では販売されていない。日本の GL に薬の名前と量の記載はない。</li>
+          <li><b>線溶のあとは PCI 施設へ</b>：日本は線溶後3〜24時間で造影し、安定していれば2〜3時間以内の PCI は勧めない（III No benefit/B）。再灌流が不成功か再閉塞なら PCI を考慮し（IIa/B）、ショック・急性重症心不全なら PCI（I/B、表30）。欧州は2〜24時間（I/A）で、60〜90分で ST の低下が50%未満なら救済 PCI（I/A）。</li>
+          <li><b>非責任病変は同じ入院中に治療する</b>：日本は虚血が残れば I/B、段階的な PCI は IIa/A。primary PCI の最中にルーチンで行うのは勧めない（III No benefit/B）。欧州は、安定した STEMI で最初の手技か45日以内の完全血行再建（I/A）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：時間の目標、線溶薬の量、12時間を過ぎたとき（日本｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>時間の目標</th><th>日本（JCS 2018 ACS GL p.16〜17・p.34）</th><th>欧州（ESC 2023 Figure 7）。米国 2025 は未確認</th></tr></thead>
+          <tbody>
+            <tr><td>全体</td><td>発症から120分以内に再灌流</td><td>診断から PCI まで120分以内に行けるかで道を分ける</td></tr>
+            <tr><td>PCI 施設に直接来た</td><td>STEMI の診断からワイヤー通過まで60分以内を目標にする。最初の接触から PCI まで90分以内は最低限で、目標ではない</td><td>ワイヤー通過まで60分以内</td></tr>
+            <tr><td>救急車・ほかの施設から</td><td>PCI のできない施設は、到着から転送まで（door-in-door-out）30分以内</td><td>ワイヤー通過まで90分以内。door-in-door-out は30分以内（本文）</td></tr>
+            <tr><td>線溶を選んだ</td><td>最初の接触（か到着）から投与まで30分以内</td><td>診断から10分以内に投与を始める（I/A）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>線溶薬</th><th>日本（添付文書）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>アルテプラーゼ（アクチバシン・グルトパ）</td><td>29万〜43.5万 IU/kg（0.5〜0.75 mg/kg）。10%を1〜2分で、残りを1時間で静注。発症6時間以内に始める</td><td>欧州はフィブリン特異的薬として推奨（I/B）</td></tr>
+            <tr><td>モンテプラーゼ（クリアクター）</td><td>27,500 IU/kg を静注。発症6時間以内に始める</td><td>日本だけの薬</td></tr>
+            <tr><td>テネクテプラーゼ</td><td>日本では販売されていない</td><td>米国ラベル：体重で 30〜50 mg を5秒で1回静注。欧州：75歳を超えたら半量（IIa/B）</td></tr>
+            <tr><td>75歳以上</td><td>半量を考慮（IIa/B）</td><td>欧州：上のとおり（75歳超）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>発症から</th><th>日本（表18・表29）</th><th>欧州（ESC 2023 推奨表4）。米国 2025 は欧州と扱いが分かれると解説されるが、本文は未確認</th></tr></thead>
+          <tbody>
+            <tr><td>12〜24時間</td><td>虚血が続けば primary PCI（IIa/B）、安定して症状が消えていれば考慮してもよい（IIb/B）。PCI ができず広い虚血か不安定なら線溶を考慮（IIa/C）</td><td>症状が続く・不安定なら primary PCI（I/C）。12〜48時間でもルーチンに primary PCI（IIa/B）</td></tr>
+            <tr><td>それ以降</td><td>24時間以上で安定し症状がなければ primary PCI は勧めない（III No benefit/A）</td><td>48時間を超え症状がなければ、閉塞した責任血管の PCI はしない（III/A）</td></tr>
+          </tbody></table></div>
+        <p class="derived">心停止から自己心拍が戻った人：日本は、12誘導心電図で ST 上昇か新規の左脚ブロックがあれば緊急の冠動脈造影（I/B）、ST 上昇がなくても心筋虚血が強く疑われれば考慮する（IIa/C、2018 GL 表21）。</p>
+        <p class="derived">線溶の絶対禁忌（日本 p.40）：頭蓋内出血の既往、6か月以内の脳梗塞、頭蓋内の腫瘍・動静脈奇形、最近の大きな外傷・手術・頭部外傷、1か月以内の消化管出血、活動性出血、大動脈解離（疑いを含む）。ST 上昇がなければ線溶は行わない（純後壁梗塞を除く、III Harm/B）。米国 2025 の時間目標と推奨の強さは、本文を入手できず確かめていない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="drug">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Antithrombotic therapy</span><span class="lg-secttl__jp">抗血小板薬・抗凝固薬</span></div><span class="fd__sum fdx">日本のアスピリンは 162〜324 mg をかみ砕く（I/A）。プラスグレル 20 mg／3.75 mg が第一で、欧米の 60 mg／10 mg は日本の承認用量を超える。3剤の効能は PCI が適用される ACS に限る（添付文書）。DAPT は DES 後に出血リスクが高ければ1〜3か月（I/A）。薬の量・日本版 HBR・期間は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>ACS の血栓は血小板が中心になってできるので、作用の違う2つの抗血小板薬（アスピリンと P2Y12 阻害薬）で止めます。PCI の最中は凝固系も止めるため、ヘパリンを加えます。東アジアの人は出血しやすく血栓は起きにくいとされ（East Asian paradox）、日本は量を下げ、出血を優先して期間を決めます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>アスピリンは、強く疑った時点でかみ砕いて飲ませる</b>：日本 162〜324 mg（I/A、2020 抗血栓 FU 表11・12）。欧州は 150〜300 mg（I/A）。</li>
+          <li><b>P2Y12 阻害薬の第一はプラスグレル</b>：日本は STEMI では PCI の前に、NSTE-ACS では冠動脈の病変を確かめてから PCI の前に 20 mg（I/A）。使いにくければクロピドグレル 300 mg（I/A）、どちらも難しいときだけチカグレロル 180 mg（IIb/B）。日本の3剤の ACS での効能は PCI が適用される ACS に限られ、造影で保存的治療か CABG に決まれば以後の投与を控える（各添付文書）。GL は、PCI をしない ACS にアスピリンとクロピドグレルを少なくとも6〜12か月続けるとする（I/B、2020 FU 表19。添付文書の効能外）。欧州は、PCI に進む ACS でプラスグレルをチカグレロルより優先する（IIa/B）。</li>
+          <li><b>PCI の最中は未分画ヘパリン</b>：日本 70〜100 単位/kg を急速静注し、ACT 250秒以上を保つ（I/C）。低分子ヘパリン・フォンダパリヌクスは、日本では ACS の効能がない。</li>
+          <li><b>DAPT の期間は、出血と血栓のリスクで1〜3か月か3〜12か月に分ける</b>：日本は、DES 留置後に出血リスクが高ければ1〜3か月（I/A、2020 FU 表15）。出血リスクが高くなくても血栓リスクが低ければ1〜3か月、出血リスクが低く血栓リスクが高ければ3〜12か月とする（図3、クラスなし。表15 はステント後3〜12か月を I/A）。欧州は12か月を基本とする（I/A）。</li>
+          <li><b>消化管出血のリスクが高ければ PPI を併用する</b>：日本 I/B、欧州 I/A。日本の PPI の効能は、低用量アスピリンによる潰瘍の再発抑制で、潰瘍の既往を確かめる。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：薬の量、日本版 HBR、期間（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本（2020 抗血栓 FU と添付文書）</th><th>米国・欧州（ESC 2023 表6・米国ラベル）</th></tr></thead>
+          <tbody>
+            <tr><td>アスピリン</td><td>負荷 162〜324 mg をかみ砕く。維持 81〜162 mg/日を無期限（I/A）<span class="sub">添付文書：バイアスピリン 100 mg（1回 300 mg まで）、バファリン A81（1回 324 mg まで）。初回は「常用量の数倍」。P2Y12 阻害薬と併用するときの維持量は添付文書では 81〜100 mg/日</span></td><td>欧州：負荷 150〜300 mg、維持 75〜100 mg/日</td></tr>
+            <tr><td>プラスグレル（エフィエント）</td><td>負荷 20 mg、維持 3.75 mg/日<span class="sub">体重 50 kg 以下は維持 2.5 mg への減量を考慮。年齢による減量の規定はない</span></td><td>欧州・米国：負荷 60 mg、維持 10 mg/日（日本の承認用量を超える）。欧州：75歳以上か 60 kg 未満は維持 5 mg（I/B）。米国ラベル：60 kg 未満は 5 mg を考慮し、75歳以上には糖尿病か心筋梗塞の既往などの高リスクでなければ原則勧めない。脳卒中・TIA の既往には使わない</td></tr>
+            <tr><td>クロピドグレル（プラビックス）</td><td>投与開始日 300 mg、維持 75 mg/日<span class="sub">600 mg の負荷は日本の用法にない</span></td><td>欧州：300〜600 mg、維持 75 mg/日（I/C、ほかの2剤が使えないとき）。米国ラベルは 300 mg</td></tr>
+            <tr><td>チカグレロル（ブリリンタ）</td><td>初回 180 mg、維持 90 mg 1日2回<span class="sub">効能は、アスピリンと併用するほかの抗血小板薬が困難な場合に限る</span></td><td>欧州：180 mg・90 mg 1日2回を第一選択の1つに（I/B）</td></tr>
+            <tr><td>未分画ヘパリン</td><td>PCI 時 70〜100 単位/kg 静注、ACT 250秒以上（GL）<span class="sub">添付文書は体重あたりの量を書かず、凝固時間を正常の2〜3倍に合わせる</span></td><td>欧州：70〜100 U/kg（I/C）</td></tr>
+            <tr><td>エノキサパリン・フォンダパリヌクス</td><td>ACS の効能なし（術後の静脈血栓塞栓症の予防など）</td><td>欧州：エノキサパリン 1 mg/kg 1日2回、フォンダパリヌクス 2.5 mg/日（24時間以内に造影しない NSTE-ACS、I/B）</td></tr>
+            <tr><td>カングレロル・GP IIb/IIIa 阻害薬・ビバリルジン</td><td>日本では承認されていない（GP IIb/IIIa 阻害薬とカングレロルは 2018 GL p.37・2020 FU p.21）</td><td>欧州：カングレロル IIb/A、GP IIb/IIIa は PCI 中の救済に IIa/C、ビバリルジンは STEMI の primary PCI で IIa/A</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>期間と出血</th><th>日本（2020 抗血栓 FU 表10・表15）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>DAPT の期間</td><td>ステント後3〜12か月（I/A、表15）。出血リスクが高ければ1〜3か月（I/A、表15）。図3（クラスなし）は、出血リスクが高くなくても血栓リスクが低ければ1〜3か月で単剤へ、出血リスクが低く血栓リスクが高ければ3〜12か月とする。血栓と出血の両方が高ければ短く終えて P2Y12 阻害薬の単剤（IIa/A）。出血リスクが低く血栓リスクが高ければ長期の継続を考慮（IIa/B）</td><td>欧州：12か月（I/A）。3〜6か月で単剤へ（IIa/A）。出血リスクが高ければ1か月のあと単剤（IIb/B）。米国：出血リスクが高くなければ少なくとも12か月（公式の要約）</td></tr>
+            <tr><td>出血リスクの高い人（HBR）</td><td>日本版 HBR：主要項目1つか副次項目2つで該当。主要項目に低体重・フレイル（男性 55 kg 未満、女性 50 kg 未満）、心不全、末梢血管疾患、eGFR 30 未満・透析、Hb 11 g/dL 未満、抗凝固薬の長期服用など。75歳以上は副次項目</td><td>このページでは扱わない。日本版は、国際的な ARC-HBR の基準に、低体重・フレイル、心不全、末梢血管疾患を主要項目として足したもの（2020 FU p.16）</td></tr>
+            <tr><td>抗凝固薬が要る人</td><td>周術期（2週間以内）は3剤（I/C）、そのあと抗凝固薬と P2Y12 阻害薬の2剤（I/A）を12か月まで（図3）。心房細動の抗凝固薬は DOAC を優先（I/A）。心房細動で出血リスクがとくに高ければ、3剤を1か月以上続けない（III Harm/B）</td><td>欧州：心房細動の人は、3剤を最大1週間、そのあと NOAC と単剤（できればクロピドグレル）を最大12か月（I/A）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の量が低いのは、日本人などでプラスグレルの活性代謝物の濃度が40%以上高く出たため（2020 FU p.23）。チカグレロルは日本人が中心の PHILO 試験で有効性を示せなかった（2020 FU p.21）。初期治療では、日本は SpO2 90%未満か心不全の徴候があれば酸素を使い（I/C）、90%以上のルーチン投与は勧めない（III No benefit/A、2018 GL 表14）。硝酸薬のあとも続く胸痛にはモルヒネを使う（I/C、表16）が、モルヒネは P2Y12 阻害薬の吸収を遅らせうる（ESC 2023 p.3743、プラビックス・エフィエントの添付文書）。アスピリンの量は 2018 GL の中でも表17 と表24 で違い、このページは 2020 FU の 162〜324 mg に合わせた。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="shock">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Cardiogenic shock &amp; mechanical complications</span><span class="lg-secttl__jp">心原性ショックと機械的合併症</span></div><span class="fd__sum fdx">日本はショックでもまず primary PCI（75歳未満 I/A、以上 IIa/B）。IABP はルーチンに使わず（III No benefit/B）、機械的合併症のショックに使う（I/C）。薬が効かないときの補助循環は 2025 心不全 GL が IIa/B-R、米国 2025 は選ばれた例に Impella を 2a、欧州は IIb/C。合併症は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>広い梗塞で心臓のポンプが落ちると、血圧が下がり臓器への血流が減ります。原因は閉塞なので、まず血行再建を急ぎます。乳頭筋断裂・心室中隔穿孔・自由壁破裂は、梗塞で弱った壁が裂ける合併症で、手術でしか治せません。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>ショックでも、まず primary PCI</b>：日本は75歳未満 I/A、75歳以上 IIa/B（表20）。欧州は即時の造影と責任病変の PCI（I/B）で、多枝病変でも最初は責任病変だけ（I/B）。</li>
+          <li><b>IABP はルーチンに使わない</b>：日本 III No benefit/B。機械的合併症によるショックには使い（I/C）、治療抵抗性のショックや再灌流後も虚血が続くときは考慮する（IIa/C、表49）。欧州もルーチンの IABP は勧めず（III/B）、米国 2025 はルーチンの IABP を 3: No Benefit とした（解説論文）。</li>
+          <li><b>Impella の位置づけは国で違う</b>：日本 2018 ACS GL は推奨クラスなし。2025 心不全 GL は、薬が効かない心原性ショックに一時的機械的補助循環の導入を考慮し（IIa/B-R、推奨表47）、補助循環を管理できる ICU/CCU へ運ぶ（I/C-EO、推奨表39）。米国 2025 は選ばれた STEMI のショックに 2a（DanGer Shock 試験）、欧州 2023 は短期補助循環を IIb/C。</li>
+          <li><b>右室梗塞は輸液で前負荷を保つ</b>：生理食塩液などを 500〜1000 mL 急速に入れ、反応がなければカテコラミンや IABP を使う（日本 p.66〜67）。硝酸薬は使わない（III Harm/C）。</li>
+          <li><b>機械的合併症は心エコーで見つけ、心臓外科へ</b>：日本 I/C（表62）。欧州も、不安定ならハートチームで緊急に修復を決める（I/C）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：機械的合併症、昇圧薬、補助循環（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>合併症</th><th>頻度と時期（日本 2018 GL p.67〜69）</th><th>治療と成績</th></tr></thead>
+          <tbody>
+            <tr><td>左室自由壁破裂</td><td>貫壁性梗塞の1%以下。発症7日以内</td><td>緊急手術だけが治療。死亡率は約80%</td></tr>
+            <tr><td>心室中隔穿孔</td><td>0.17〜0.31%</td><td>日本の2017年の手術死亡は 23.2%</td></tr>
+            <tr><td>乳頭筋断裂</td><td>1%以下。70〜80%が5日以内で、約90%は後乳頭筋（右冠動脈だけが養うため）</td><td>手術。VA-ECMO・IABP で循環を保って早く手術する</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>昇圧薬・強心薬</td><td>2018 ACS GL：血圧が低ければドパミン 5〜15 µg/kg/分、保てていればドブタミン 2〜15 µg/kg/分、不十分ならノルアドレナリン 0.03〜0.3 µg/kg/分を足す（p.66）。2025 心不全 GL：血圧を保つ目的ではノルアドレナリン（p.101）</td><td>このページでは扱わない</td></tr>
+            <tr><td>VA-ECMO</td><td>薬が効かない心原性ショックに考慮（IIa/C、表50）</td><td>米国 2025：早期のルーチン使用は 3: No Benefit（解説論文）</td></tr>
+            <tr><td>Impella</td><td>添付文書：IABP か PCPS だけでは補助が足りないと想定されるときに考慮。施設基準がある</td><td>DanGer Shock（2024）：180日死亡 45.8% 対 58.5%。重い出血・下肢虚血などは 24.0% 対 6.2% と増えた</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の 2018 GL と 2025 心不全 GL で、昇圧薬の最初の1剤が違う（ドパミン → ノルアドレナリン）。日本の IABP の推奨は「中小規模の PCI 施設が多い本邦の特性」を考えて決めたと書かれる（2018 GL p.58）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="minoca">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">MINOCA</span><span class="lg-secttl__jp">MINOCA</span></div><span class="fd__sum fdx">日本の 2023 冠攣縮 FU も MINOCA を作業診断とする。原因を探す心臓 MRI は日本 IIa/B、欧州 I/B。日本は急性期の誘発試験を条件がそろうときだけ考慮してよい（IIb/C）。冠攣縮には β遮断薬だけを使わず（III Harm/B）、長時間作用型 Ca 拮抗薬を使う（I/B）。頻度と原因は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>造影で50%以上の狭窄がないのに、心筋梗塞の基準を満たすことがあります。冠攣縮・小さな血栓・特発性冠動脈解離（SCAD）のように冠動脈に原因があることもあれば、心筋炎やたこつぼ症候群のように冠動脈の外に原因があることもあります。原因で治療が変わるので、造影の時点では作業診断として扱います。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>MINOCA は作業診断</b>：日本の 2023 冠攣縮 FU も "working diagnosis" と書き、心筋傷害を含む上位の呼び名を TP-NOCA とする（p.8〜9）。第5版の世界定義（2026）は MINOCA の I を injury（心筋傷害）に変えた。</li>
+          <li><b>心臓 MRI で原因を探す</b>：日本は TP-NOCA の原因検索に考慮（IIa/B、2023 FU 表16）。欧州は、造影のあとも診断がはっきりしなければ MRI（I/B）。</li>
+          <li><b>急性期の冠攣縮誘発試験は、条件がそろうときだけ</b>：日本は、プラーク破綻や SCAD などが確実に除外され、安全に配慮できるとき考慮してもよい（IIb/C）。自然の発作がとらえられた人には行わない（III No benefit/C）。高度の心機能低下やうっ血性心不全では行わない（III Harm/C、表4）。</li>
+          <li><b>冠攣縮の見方が変わった</b>：2018 ACS GL は「日本は欧米より約3倍多い」と書いたが、2023 FU は「人種差は認めないとの考えが共通認識」とする（p.10）。</li>
+          <li><b>冠攣縮がある人に β遮断薬だけを使わない</b>：日本 III Harm/B（表85）。冠攣縮が原因なら長時間作用型 Ca 拮抗薬を使う（I/B）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：頻度と原因（日本｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2023 冠攣縮 FU・2018 ACS GL）</th><th>欧州（ESC 2023 11章・Figure 15）。米国 2025 は未確認</th></tr></thead>
+          <tbody>
+            <tr><td>頻度</td><td>急性心筋梗塞の約3.5〜11.1%（2023 FU）。2018 GL は3〜18%で、その3〜5割がアセチルコリン誘発試験で陽性</td><td>ACS で造影を受けた人の約1〜14%</td></tr>
+            <tr><td>冠動脈の原因</td><td>プラーク破綻・びらん、冠攣縮、冠微小循環障害、冠微小血管攣縮、SCAD、冠動脈に及ぶ大動脈解離、冠動脈塞栓症、slow flow（2023 FU 図2）</td><td>塞栓、微小血管障害、攣縮、血栓、心筋ブリッジ、プラーク破綻・びらん、SCAD</td></tr>
+            <tr><td>冠動脈の外の原因</td><td>心臓：心筋炎、たこつぼ症候群、心筋症、心不全など。心臓の外：腎機能障害、肺血栓塞栓症、敗血症など。日本はこれらを TP-NOCA に入れ、確定診断としての MINOCA は冠動脈の原因に限る</td><td>心筋炎、たこつぼ症候群、心筋症、肺塞栓、敗血症、脳卒中など</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国 2025 GL の MINOCA の扱いは、本文を入手できず確かめていない（米国には AHA 2019 の MINOCA 声明がある）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="secondary">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Secondary prevention</span><span class="lg-secttl__jp">退院までと二次予防</span></div><span class="fd__sum fdx">日本は最大耐用量のストロング・スタチン（I/A）で、承認用量は米国の高強度に届かない。日本の LDL は 100 mg/dL 未満、ACS は 70 mg/dL 未満を考慮し、欧州は 55 mg/dL 未満かつ50%以上の低下（I/A）。日本の長期の β遮断薬は LVEF 40%以下か心不全に I/A、正常なら IIb/C。脂質・β遮断薬は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>ACS を起こした人は、別のプラークでも同じことが起きやすい状態です。LDL を下げてプラークを安定させることと、弱った心筋を守る薬を足すことが、再発と死亡を減らす中心になります。心臓リハビリで運動と生活の習慣を整えることが、その土台になります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>スタチンは、最大耐用量のストロング・スタチン</b>：日本 I/A（2018 GL 表48・表89）。日本の承認の上限は、アトルバスタチン 20 mg（家族性高コレステロール血症は 40 mg）、ロスバスタチンは重症に限り 20 mg で、米国の高強度の量に届かない。</li>
+          <li><b>LDL の目標は日本と欧州で違う</b>：日本 2022 動脈硬化 GL は二次予防で 100 mg/dL 未満とし、ACS では 70 mg/dL 未満を考慮する（表5の注）。欧州は 55 mg/dL 未満かつ50%以上の低下（I/A）、米国は 70 mg/dL 以上なら非スタチン薬を足す。</li>
+          <li><b>β遮断薬は LVEF で強さが変わる</b>：日本は入院中、禁忌がなければ経口の β遮断薬を考慮し（IIa/A、表44）、長期では心不全か LVEF 40%以下で I/A、正常なら考慮してもよい（IIb/C、表85）。低血圧・急性心不全・重い徐脈では静注しない（III Harm/B、表44）。長期でも、これらの人には使わない（III Harm/B、表85）。欧州 2023 は LVEF を問わず IIa/B だが、そのあとの REDUCE-AMI（LVEF 50%以上）と REBOOT（40%超）は差を示さなかった。</li>
+          <li><b>ACE 阻害薬は全員に考慮する</b>：日本 IIa/A。LVEF 40%以下・心不全では I/A。MRA は、ACE 阻害薬と β遮断薬を使っていて腎不全・高カリウム血症がなく、LVEF 40%以下で心不全か糖尿病がある人に I/A。日本の添付文書（調べた製品）には「心筋梗塞後」の効能はない。</li>
+          <li><b>外来の心臓リハビリにつなぐ</b>：日本 I/A（表92）、欧州 I/A。インフルエンザワクチンは日本 I/B（発症1年以内）、禁煙指導は I/A。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：脂質・β遮断薬・そのほか（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>LDL の目標</td><td>2022 動脈硬化 GL：二次予防 100 mg/dL 未満。ACS・家族性高コレステロール血症・糖尿病・冠動脈疾患とアテローム血栓性脳梗塞の合併は 70 mg/dL 未満を考慮（表5の注）。FQ19 は 70 mg/dL 未満を目標にした薬物療法を推奨</td><td>欧州：55 mg/dL 未満かつ50%以上の低下（I/A）。2年以内の再発は 40 mg/dL 未満を考えてもよい（IIb/B）。米国：最大耐用量のスタチンで 70 mg/dL 以上なら非スタチン薬を足す（公式の要約）</td></tr>
+            <tr><td>足す薬</td><td>最大量のスタチンで 70 mg/dL に届かない高リスク：エゼチミブ（IIa/B）、PCSK9 阻害薬（IIb/B、家族性高コレステロール血症は IIa/B）（2018 GL 表89）</td><td>欧州：4〜6週で届かなければエゼチミブ（I/B）、さらに届かなければ PCSK9 阻害薬（I/A）</td></tr>
+            <tr><td>スタチンの量</td><td>アトルバスタチン 20 mg まで（家族性高コレステロール血症 40 mg）、ロスバスタチン 10 mg まで（重症は 20 mg）</td><td>欧州：LDL の値にかかわらず、できるだけ早く高用量のスタチン（I/A）。米国：全員に高強度スタチン（公式の要約）。高強度の量は日本の承認用量を超えるものがある</td></tr>
+            <tr><td>β遮断薬</td><td>入院中は禁忌がなければ経口で考慮（IIa/A、表44）。長期は LVEF 40%以下か心不全 I/A、正常なら IIb/C（表85）。Ca 拮抗薬（長時間作用型）は β遮断薬の代わりに考慮（IIa/B、日本の JBCMI 試験）</td><td>欧州：LVEF 40%以下 I/A、保たれていれば IIa/B（2023）。REDUCE-AMI（2024）・REBOOT（2025）は保たれた LVEF で死亡・再梗塞に差がなかった</td></tr>
+            <tr><td>そのほか</td><td>SGLT2 阻害薬は糖尿病合併で考慮（IIa/B）。肺炎球菌ワクチンは高齢・高リスクで考慮（IIa/C）。急性期の運動負荷試験（I/A）</td><td>欧州：低用量コルヒチン 0.5 mg（IIb/A）。入院中の心エコーで左室機能を評価（I/C）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の「ACS は LDL 70 mg/dL 未満」は、表5では「考慮」、FQ19 では「推奨」と書かれ、同じ GL の中で強さが違う。日本語の書籍版は手元になく、英語版（J Atheroscler Thromb 2024）で確かめた。米国 2025 の β遮断薬の推奨は確かめていない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">日本と欧州で考え方を比べる3問。Q1 は下壁 STEMI で血圧が低い人に硝酸薬を使うか、Q2 は 78歳・46 kg の女性でプラスグレルの量と DAPT の期間、Q3 は PCI まで150分かかる地域の STEMI で線溶を選ぶか。答えは「日本」「米国・欧州」「教えるポイント」に分けた。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>下壁誘導の ST 上昇で来た人の血圧が 86/50 mmHg。胸痛にニトログリセリンを舌下で使ってよいか。まず何を記録するか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：使わない。収縮期血圧 90 mmHg 未満と、右室梗塞を伴う下壁梗塞は、どちらも硝酸薬が III Harm（2018 GL 表15）。V4R を記録し（I/B）、1.0 mm 以上の ST 上昇なら右室梗塞を考える。右室の前負荷を保つために 500〜1000 mL を急速に輸液したうえで、primary PCI を急ぐ。</li>
+          <li><b>米国・欧州</b>：欧州も、低血圧と右室梗塞では硝酸薬を使わず、硝酸薬で痛みが和らいでも診断の手がかりにしないと書く（ESC 2023 p.3743）。</li>
+          <li><b>教えるポイント</b>：右室梗塞では、心臓に戻る血液（前負荷）で拍出を保っている。硝酸薬は静脈を広げて前負荷を減らすので、血圧が一気に下がる（4章・9章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>78歳の女性、体重 46 kg。NSTEMI で翌日に造影の予定。プラスグレルの量と、DAPT の期間をどう考えるか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：NSTE-ACS では、冠動脈の病変を確かめてから PCI の前に 20 mg を飲ませる（I/A）。維持は 3.75 mg で、体重 50 kg 以下なので 2.5 mg への減量を考える（添付文書）。日本版 HBR の主要項目（女性 50 kg 未満）に当たるので、DAPT は1〜3か月に短くする（I/A）。</li>
+          <li><b>米国・欧州</b>：量は 60 mg・維持 10 mg で、欧州は75歳以上か 60 kg 未満なら維持 5 mg。米国のラベルは 60 kg 未満で 5 mg を考慮し、75歳以上には高リスクでなければ原則勧めない。欧州は、24時間以内に造影する NSTE-ACS で、病変が分かる前のルーチンの前投与はしない（III/A）。</li>
+          <li><b>教えるポイント</b>：日本の量が欧米の約3分の1なのは、日本人で活性代謝物の濃度が高く出るから。出血のリスクを、量と期間の両方で調整する（8章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>発症1時間の STEMI。いちばん近い PCI 施設まで搬送に150分かかる地域では、どうするか。日本と欧州で考え方は同じか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：最初の接触から2時間以内に PCI ができないと見込むので、発症12時間以内として線溶を行う（I/A）。発症3時間以内で、PCI と線溶の開始の差が1時間以上あることも線溶を勧める理由になる（I/B）。日本で使えるのはアルテプラーゼかモンテプラーゼで、どちらも発症6時間以内。線溶のあとは PCI 施設へ搬送し、3〜24時間で造影する。</li>
+          <li><b>米国・欧州</b>：欧州も、発症12時間以内で、診断から PCI まで120分を超えると見込めば線溶を選び、病院の外でも10分以内に投与を始める（I/A）。薬はテネクテプラーゼなどで、線溶のあと2〜24時間で造影する（I/A）。</li>
+          <li><b>教えるポイント</b>：考え方は同じで、違うのは前提。日本は PCI 施設が多く、線溶は再灌流の10%以下にとどまる。地域の搬送時間で、同じ患者でも道が変わる（7章）。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会の ACS・抗血栓療法・冠攣縮・心不全のガイドライン、動脈硬化性疾患予防ガイドライン、PMDA の電子添文、ACC/AHA 2025 と ESC 2023 の ACS ガイドライン、第5版の世界定義、心電図の PTB-XL など、合わせて 18件。2026年12月に確認した版</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会. 急性冠症候群ガイドライン 2018年改訂版（2019年6月更新、正誤表 2022年12月。表5〜92・図2〜3・p.13〜96）</li>
+        <li>日本循環器学会. 2020年 JCS ガイドライン フォーカスアップデート版 冠動脈疾患患者における抗血栓療法（正誤表 2024年2月。表10〜20・図3・p.16〜28）</li>
+        <li>日本循環器学会／日本心血管インターベンション治療学会／日本心臓病学会. 2023年 JCS/CVIT/JCC ガイドライン フォーカスアップデート版 冠攣縮性狭心症と冠微小循環障害の診断と治療（図1〜2・表4・表16・p.8〜14）</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（推奨表39・47、p.101・p.112）</li>
+        <li>日本動脈硬化学会. 動脈硬化性疾患予防ガイドライン 2022年版（英語版：Okamura T, et al. J Atheroscler Thromb. 2024;31:641–853。表5・表6・FQ19）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：バイアスピリン錠（2026年10月）、バファリン配合錠 A81（2026年1月）、エフィエント錠（2026年2月）、プラビックス錠（2023年1月）、ブリリンタ錠（2026年11月）、ヘパリン Na 注「モチダ」（2024年7月）、クレキサン皮下注キット（2020年1月）、アリクストラ皮下注（2023年9月）、アクチバシン注・グルトパ注（2026年11月）、クリアクター静注用（2024年1月）、ニトロペン舌下錠（2023年8月）、ミリスロール注（2023年11月）、リピトール錠（2026年5月）、クレストール錠（2026年3月）、タケプロンカプセル（2026年7月）。医療機器：IMPELLA 補助循環用ポンプカテーテル（2024年4月）</li>
+        <li>Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. Circulation. 2025;151:e771–e862. doi:10.1161/CIR.0000000000001309（本文は入手できず、ACC の公式要約と下の解説論文で確認）</li>
+        <li>Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J. 2023;44:3720–3826（推奨表1〜16・Figure 5〜8・15）</li>
+        <li>Fifth Universal Definition of Myocardial Infarction（ESC/ACC/AHA/WHF, 2026）. Global Heart 版（PMC13523810）</li>
+        <li>Murugiah K, et al. Mechanical Circulatory Support in Acute Myocardial Infarction-Cardiogenic Shock: 2025 Acute Coronary Syndrome Guideline in Context. J Am Coll Cardiol. 2025;85:2103–2106. doi:10.1016/j.jacc.2025.04.025</li>
+        <li>米国の添付文書（DailyMed）：Effient（2022年9月）、Plavix（2025年5月）、Brilinta（2026年5月）、TNKase（2025年12月）</li>
+        <li>Sgarbossa EB, et al. N Engl J Med. 1996;334:481–487 ／ Smith SW, et al. Ann Emerg Med. 2012;60:766–776 ／ Meyers HP, et al. Am Heart J. 2015;170:1255–1264 ／ Di Marco A, et al. J Am Heart Assoc. 2020;9:e015573</li>
+        <li>de Zwaan C, et al. Am Heart J. 1982;103:730–736 ／ de Winter RJ, et al. N Engl J Med. 2008;359:2071–2073</li>
+        <li>Six AJ, et al. Neth Heart J. 2008;16:191–196 ／ Backus BE, et al. Int J Cardiol. 2013;168:2153–2158 ／ Granger CB, et al. Arch Intern Med. 2003;163:2345–2353</li>
+        <li>Møller JE, et al. DanGer Shock. N Engl J Med. 2024 ／ REDUCE-AMI（N Engl J Med. 2024）／ REBOOT（N Engl J Med. 2025）</li>
+        <li>Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T. PTB-XL, a large publicly available electrocardiography dataset (version 1.0.3). PhysioNet 2022. <a href="https://doi.org/10.13026/kfzx-aw45">doi:10.13026/kfzx-aw45</a>。心電図の波形（記録番号 11353・2993）。ライセンス：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（https://creativecommons.org/licenses/by/4.0/）。改変：3秒と10秒を切り出し、基線をそろえ、点を間引いた。誘導名を書き足した。</li>
+        <li>Wagner P, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data 2020;7:154. doi:10.1038/s41597-020-0495-6</li>
+        <li>Pollard T, et al. PhysioNet as a global platform for biomedical research. Nature Health 2026. doi:10.1038/s44360-026-00096-z</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
