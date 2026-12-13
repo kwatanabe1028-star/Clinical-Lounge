@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.41.0",
+  "version": "1.42.0",
   "updated": "2026-12-13",
-  "changelogNote": "2026-12-13 循環器デスクに急性冠症候群を追加",
+  "changelogNote": "2026-12-13 循環器デスクに急性大動脈解離を追加",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -410,6 +410,70 @@ window.PORTAL_MANIFEST = {
             "JCS",
             "JHFS",
             "AHA/ACC/HFSA",
+            "ESC"
+          ]
+        },
+        {
+          "href": "../急性大動脈解離_ACC-AHA-ESC-JCS/急性大動脈解離_クイックリファレンス.html",
+          "title": "急性大動脈解離",
+          "desc": "ER で解離を疑い、見逃さずに診断し、外科・IVR につなぐまで。Stanford・DeBakey 分類、壁内血腫と穿通性潰瘍、疑う場面と非典型例、ADD-RS と D ダイマー、POCUS と造影 CT、ACS との見分けと抗血栓薬、降圧・心拍数・鎮痛の静注薬（日本の承認用量）、A 型の手術、B 型の合併症と TEVAR、退院後のフォローを日本と米国・欧州（ESC 2024）で並べ、考えてみる問い3つ",
+          "keywords": [
+            "急性大動脈解離",
+            "大動脈解離",
+            "解離",
+            "AAD",
+            "急性大動脈症候群",
+            "AAS",
+            "壁内血腫",
+            "IMH",
+            "偽腔閉塞型",
+            "偽腔開存型",
+            "ULP",
+            "穿通性潰瘍",
+            "PAU",
+            "Stanford",
+            "DeBakey",
+            "TEM 分類",
+            "A 型",
+            "B 型",
+            "ADD-RS",
+            "ADvISED",
+            "D ダイマー",
+            "POCUS",
+            "FOCUS",
+            "造影 CT",
+            "心電図同期 CT",
+            "経食道心エコー",
+            "心タンポナーデ",
+            "心嚢穿刺",
+            "灌流障害",
+            "malperfusion",
+            "ACS",
+            "STEMI",
+            "血栓溶解",
+            "抗血小板薬",
+            "DAPT",
+            "β遮断薬",
+            "ランジオロール",
+            "オノアクト",
+            "エスモロール",
+            "プロプラノロール",
+            "ジルチアゼム",
+            "ヘルベッサー",
+            "ニカルジピン",
+            "ペルジピン",
+            "ヒドララジン",
+            "ラベタロール",
+            "オピオイド",
+            "TEVAR",
+            "complicated",
+            "uncomplicated",
+            "予防的 TEVAR",
+            "逆行性 A 型解離",
+            "Marfan",
+            "JCS",
+            "JSCVS",
+            "ACC/AHA",
             "ESC"
           ]
         }
@@ -2053,9 +2117,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.36.0",
+  "version": "1.37.0",
   "updated": "2026-12-13",
   "news": [
+    {
+      "date": "2026-12-13",
+      "category": "新ツール",
+      "title": "急性大動脈解離を公開しました",
+      "body": "循環器デスクに急性大動脈解離のページを足しました。救急外来で解離を疑い、見逃さずに診断し、外科・IVR につなぐまでと、B 型の最初の管理を扱います。開いた直後に、要点、全体の地図、救急外来の流れの図（日本と欧州）、病型と最初の治療の早見が見えます。DeBakey 分類と、CT の輪切りで見る解離・壁内血腫・穿通性潰瘍を模式図にしました。降圧と心拍数の静注薬は日本の電子添文の効能と量を先に書き、日本で使えない薬・禁忌の薬も示しています。ほかの章は押すと開きます。",
+      "href": "../急性大動脈解離_ACC-AHA-ESC-JCS/急性大動脈解離_クイックリファレンス.html"
+    },
     {
       "date": "2026-12-13",
       "category": "新ツール",

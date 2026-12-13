@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>急性大動脈解離 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 急性大動脈解離：模式図の部品 ---- */
+    .dgm__svg .ao { fill: none; stroke: color-mix(in srgb, var(--lg-ink) 18%, #fff); stroke-width: 18; stroke-linecap: round; }
+    .dgm__svg .br { fill: none; stroke: color-mix(in srgb, var(--lg-ink) 18%, #fff); stroke-width: 6; stroke-linecap: round; }
+    .dgm__svg .dis { fill: none; stroke: var(--lg-amber); stroke-width: 6; stroke-linecap: round; }
+    .dgm__svg .ent { fill: #fff; stroke: var(--lg-ink); stroke-width: 2; }
+    .dgm__svg .wal { fill: color-mix(in srgb, var(--lg-ink) 30%, #fff); }
+    .dgm__svg .lum { fill: #fff; stroke: none; }
+    .dgm__svg .hem { fill: none; stroke: color-mix(in srgb, var(--lg-ink) 60%, #fff); stroke-width: 11; stroke-linecap: round; }
+    .dgm__svg .flp { fill: none; stroke: color-mix(in srgb, var(--lg-ink) 70%, #fff); stroke-width: 3.5; }
+    /* 地図・ER：縦1列 */
+    #fcMap .fc__grid--w, #fcEr .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    #acs .tbl td.num { white-space: nowrap; min-width: 4.6em; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="急性大動脈解離">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Acute Aortic Dissection</span>
+      <h1 class="lg-pagehead__ttl">急性大動脈解離</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。中心は、上行大動脈に解離があるかどうかで治療が分かれる理由です。ACS に見えても抗血栓薬の前に解離を確かめることと、心拍数を先に下げてから血管拡張薬を足す順番も扱います。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">解離を疑ったら、抗血栓薬を使う前に造影 CT で確かめる。<br>A 型なら緊急手術につなぎ、B 型は心拍数と血圧を下げながら、破裂と臓器の虚血がないかを探す。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">疑う</span><span class="fdx">日本は、解離と灌流障害を見つけるきっかけとして両側上下肢の血圧を測るとする（p.115）。</span></li><li><span class="tag fdx">Dダイマー</span><span class="fdx">日本 GL は、500 ng/mL を境にすると感度 96.6%・特異度 46.6% で除外に役立つとする。</span></li><li><span class="tag fdx">Dダイマー</span><span class="fdx">日本 GL は、偽腔閉塞型や若年者では D ダイマーが上がらないことがあると注意する（p.28）。</span></li><li><span class="tag fdx">血栓溶解</span><span class="fdx">日本の ACS GL は、血栓溶解療法の絶対的禁忌に「大動脈解離およびその疑い」を挙げる（p.40）。</span></li><li><span class="tag fdx">薬の順番</span><span class="fdx">血管拡張薬を先に使うと反射性頻脈が起きるので、心拍数を下げてから足す。</span></li><li><span class="tag fdx">日本・禁忌</span><span class="fdx">アプレゾリン注の電子添文は、解離性大動脈瘤のある患者を禁忌とする。</span></li><li><span class="tag fdx">日本・A型</span><span class="fdx">日本は偽腔開存型の A 型に緊急手術を行う（I/B）。</span></li><li><span class="tag fdx">日本・B型</span><span class="fdx">B 型は破裂・灌流障害などの合併症があれば TEVAR を行い（I/C）、なければ内科治療とする（I/C）。</span></li></ul>
+
+      <figure class="dgm" id="dgmKey"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>上行大動脈に解離が及ぶかどうかで、最初の治療の道が分かれる</b><span>模式図（縮尺は実際と違う）。橙の線が解離のある範囲、丸が裂け目（エントリー）。日本 2020 GL は、裂け目の位置にかかわらず上行に解離があれば Stanford A 型とする（表5、p.18）。偽腔開存型の A 型は緊急手術（I/B、表34）。B 型は、合併症があれば TEVAR（I/C、表40）、なければ内科治療（I/C、表41）。A 型でも偽腔閉塞型は内科治療を選べることがある（IIa/C、表34）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="DeBakey I 型の模式図。上行大動脈に裂け目があり、解離が弓部をこえて下行大動脈まで及ぶ"><path class="br" d="M70 34V10M84 29V8M98 34V12"/><path class="ao" d="M50 128V62C50 18 110 18 110 62V128"/><path class="dis" d="M50 120V62C50 18 110 18 110 62V128"/><circle class="ent" cx="50" cy="82" r="5"/><text x="4" y="152">上行から下行まで</text></svg><b>DeBakey I 型（Stanford A）</b><span>上行に裂け目、下行まで広がる</span><em class="dgm__chip is-hot" data-pre="最初の一手：">緊急手術</em><small>最も多い型</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="DeBakey II 型の模式図。上行大動脈に裂け目があり、解離は上行大動脈にとどまる"><path class="br" d="M70 34V10M84 29V8M98 34V12"/><path class="ao" d="M50 128V62C50 18 110 18 110 62V128"/><path class="dis" d="M50 120V62"/><circle class="ent" cx="50" cy="82" r="5"/><text x="4" y="152">上行だけ</text></svg><b>DeBakey II 型（Stanford A）</b><span>上行に裂け目、上行だけ</span><em class="dgm__chip is-hot" data-pre="最初の一手：">緊急手術</em><small>心タンポナーデ・弁逆流に注意</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="DeBakey III 型の模式図。左鎖骨下動脈より先の下行大動脈に裂け目があり、上行大動脈に解離はない"><path class="br" d="M70 34V10M84 29V8M98 34V12"/><path class="ao" d="M50 128V62C50 18 110 18 110 62V128"/><path class="dis" d="M110 48V128"/><circle class="ent" cx="110" cy="56" r="5"/><text x="4" y="152">下行から先</text></svg><b>DeBakey III 型（Stanford B）</b><span>下行に裂け目、上行に及ばない</span><em class="dgm__chip" data-pre="最初の一手：">心拍数と血圧を下げる</em><small>合併症があれば TEVAR</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">疑ったら両側の上下肢で血圧を測って CT へ急ぐ・痛みを取り心拍数を先に下げてから血圧を下げる・上行に解離があれば緊急手術で B 型は合併症で分けるの3ステップと、落とし穴3つ（ST が上がっていても抗血栓薬の前に解離を考える・D ダイマーが低くても偽腔閉塞型と若年者は否定できない・ヒドララジン注は禁忌でラベタロール注は日本にない）</span></summary><div class="fd__body"><p class="kp1__lede">急性大動脈解離の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>疑ったら、両側の上下肢で血圧を測って CT へ急ぐ</b><span>日本は、胸背部痛・分枝の虚血症状・脈の触れにくさ・血圧の左右差 20 mmHg 超・D ダイマー 0.5 µg/mL 超などの所見から疑い、心電図・心エコー・胸部X線で ACS や心嚢水を見てから CT で診断する（図49）。欧州は ADD-RS と D ダイマーを組み合わせて振り分けることを推奨する（I/B）。米国はこの組み合わせを本文で紹介するだけで、推奨の行にはしていない。</span></li>
+        <li><span class="kp1__no">2</span><b>痛みを取り、心拍数を先に下げてから血圧を下げる</b><span>日本は心拍数 60/分未満・収縮期血圧 100〜120 mmHg を目標にし、禁忌がなければ β遮断薬の静注から始める（B 型の章、表40 I/C・p.118）。欧州も心拍数 60/分以下・収縮期 120 mmHg 未満とし（I/B）、米国は心拍数 60〜80/分・収縮期 120 mmHg 未満とする（1/C-LD）。血管拡張薬を先に使うと反射性頻脈が起きるので、心拍数を下げてから足す。</span></li>
+        <li><span class="kp1__no">3</span><b>上行に解離があれば緊急手術、B 型は合併症で分ける</b><span>日本は偽腔開存型の A 型に緊急手術を行う（I/B）。偽腔閉塞型の A 型では、緊急手術と内科治療がどちらも IIa/C である。B 型は破裂・灌流障害などの合併症があれば TEVAR を行い（I/C）、なければ内科治療とする（I/C）。将来拡大しそうな B 型には、亜急性期〜慢性早期の TEVAR を考慮する（IIa/B）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>ST が上がっていても、抗血栓薬の前に解離を考える</b>：A 型の 3〜15% に ACS を合併し、右冠動脈が多い（日本 ACS GL 2018 p.83）。日本の ACS GL は、血栓溶解療法の絶対的禁忌に「大動脈解離およびその疑い」を挙げる（p.40）。日本の大動脈 GL も、AMI と誤って線溶療法を行うと救命が難しくなり、抗凝固薬・抗血小板薬を使うと長期の死亡率が上がることがあると書く（p.43）。北欧の登録では、手術の前に抗血小板薬を2剤飲んでいた A 型で大出血が多かった（51.3% 対 39.3%、Hansson 2019）</li>
+          <li><b>D ダイマーが低くても、偽腔閉塞型と若年者は否定できない</b>：日本 GL は、500 ng/mL を境にすると感度 96.6%・特異度 46.6% で除外に役立つとする。一方で、偽腔閉塞型や若年者では上がらないことがあると注意している（p.28）。日本の検査室では単位が µg/mL のことが多く、カットオフ値は試薬で違う（p.29）</li>
+          <li><b>ヒドララジン注は禁忌で、ラベタロール注は日本で手に入らない</b>：アプレゾリン注の電子添文は、解離性大動脈瘤のある患者を禁忌とする。米欧が β遮断薬の例に挙げるラベタロール注とメトプロロール注は、日本で販売されていない。日本で「高血圧性緊急症」の効能と成人の用量の両方を持つ静注薬のうち、解離で禁忌でないのはニカルジピン注とジルチアゼム注である。β遮断薬の静注薬には降圧の効能がない</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>急性大動脈解離を疑ったら、抗血栓薬を使う前に造影 CT で確かめます。
+
+解離は、裂けた場所とふさがれた枝で見え方が変わります。冠動脈の入口に及べば心電図は本物の ST 上昇になり、頸動脈なら脳卒中に、腸骨動脈なら下肢の虚血に見えます。約6%は痛みがなく、典型的な痛みのないまま失神で来る人もいます。だから胸背部痛だけを探さず、両側の上下肢で血圧を測ります。日本のガイドラインは、血圧の左右差 20 mmHg 超や D ダイマーの上昇を疑う所見に挙げ、心電図・心エコー・胸部X線で ACS と心嚢水を見てから CT で診断する流れを示しています。
+
+ST 上昇を見ても、抗血小板薬や血栓溶解薬の前に、背部痛と血圧の左右差、弁逆流の雑音、心嚢水を数分で確かめてください。日本の ACS ガイドラインは、解離の疑いだけで血栓溶解療法を絶対的禁忌としています。
+
+D ダイマーは、低ければ解離らしくないと言える検査です。欧州は ADD-RS と組み合わせて除外に使うよう勧めていますが、日本のガイドラインは、偽腔閉塞型と若年者では上がらないことがあると注意しています。単位は µg/mL のことが多く、境目は試薬で違います。CT は単純と造影の両方を撮ります。偽腔閉塞型は、造影するとかえって見えにくいからです。
+
+診断がついたら、まず痛みを取り、心拍数を下げてから血圧を下げます。日本の目標は心拍数 60 未満、収縮期血圧 100〜120 です。β遮断薬を先に使います。血管拡張薬から始めると、反射で脈が速くなって壁にかかる力が増えるからです。日本ではラベタロール注が手に入らず、ヒドララジン注は解離が禁忌です。解離で禁忌でなく、高血圧性緊急症に成人の用量がある静注薬は、ニカルジピン注とジルチアゼム注です。
+
+上行大動脈に解離があれば A 型で、手術をしなければ1時間に1〜2%ずつ死亡が増えます。すぐに心臓血管外科へつなぎます。脳の虚血があっても、神経症状が出てから5時間以内に手術室に入れば改善したという報告があります。心タンポナーデで心停止が迫るとき、欧州は手術室の前に一時的な心膜穿刺を考慮するとしています。B 型は、破裂や臓器の虚血などの合併症があれば TEVAR を行い、なければ内科治療から始めます。合併症のない B 型でも、大動脈が太く偽腔が広いなど拡大しそうな例には、亜急性期の TEVAR を考えます。
+
+退院後は血圧を 130/80 未満に保ち、β遮断薬を中心に使いながら、CT で拡大を追います。家族に同じ病気が隠れていることもあるので、退院のときに家族歴も聞きます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国・欧州が挙げる静注薬には、日本で販売されていないものがあります）。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#er" data-short="ERの流れ"><span class="n">2</span>ER での判断の流れ</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">3</span>早見：分類と最初の治療</a></li>
+      <li><a href="#class" data-short="分類"><span class="n">4</span>分類と病期</a></li>
+      <li><a href="#aas" data-short="IMH・PAU"><span class="n">5</span>壁内血腫と穿通性潰瘍</a></li>
+      <li><a href="#suspect" data-short="疑う"><span class="n">6</span>疑う場面と非典型例</a></li>
+      <li><a href="#rule" data-short="Dダイマー"><span class="n">7</span>ADD-RS と D ダイマー</a></li>
+      <li><a href="#image" data-short="画像"><span class="n">8</span>POCUS と造影 CT</a></li>
+      <li><a href="#acs" data-short="ACS"><span class="n">9</span>ACS との見分けと抗血栓薬</a></li>
+      <li><a href="#med" data-short="降圧"><span class="n">10</span>降圧・心拍数・鎮痛の薬</a></li>
+      <li><a href="#typea" data-short="A型"><span class="n">11</span>A 型：手術と待つ間の管理</a></li>
+      <li><a href="#typeb" data-short="B型"><span class="n">12</span>B 型：合併症と TEVAR</a></li>
+      <li><a href="#follow" data-short="退院後"><span class="n">13</span>退院後の降圧とフォロー</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">14</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日米欧とも、<b>疑う → CT で診断する → 心拍数と血圧を下げる → 上行に解離があれば手術、なければ合併症で治療を選ぶ</b>の順です。いちばん大きな違いは、ADD-RS と D ダイマーの組み合わせを推奨にしているのが欧州だけなことです。心拍数の目標（日本・欧州は 60/分未満・以下、米国は 60〜80/分）と、合併症のない B 型に TEVAR を考える強さも国で違います。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>疑ったら CT で確かめ、上行に解離があれば手術、なければ合併症で治療を選ぶ</b><span>日本と欧州・米国の流れを並べた。どちらも、診断した時点から痛みを取り、心拍数と血圧を下げる。違うのは、ADD-RS を推奨にしているかと、合併症のない B 型の TEVAR の強さ。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS/JSCVS 2020 GL 図49・表34・表40・表41）</p><div class="fc__box"><span class="fc__t">疑う</span><span class="fc__sub">胸背部痛・分枝の虚血症状・血圧の左右差・D ダイマー上昇など</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">心電図・心エコー・胸部X線</span><span class="fc__sub">ACS・心嚢水・フラップを見る</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">造影 CT（単純 CT も）で診断</span><span class="fc__sub">痛みを取り、心拍数と血圧を下げながら</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>上行大動脈に解離がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある：A 型</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">偽腔開存型は緊急手術</span> <span class="fc__cls">I/B</span><span class="fc__sub">偽腔閉塞型は緊急手術も内科治療も IIa/C</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない：B 型</span></p><div class="fc__brin"><div class="fc__q"><span>合併症がある？</span><small>破裂・灌流障害・続く痛みなど</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">TEVAR</span> <span class="fc__cls">I/C</span><span class="fc__sub">専門の施設へ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">内科治療</span> <span class="fc__cls">I/C</span><span class="fc__sub">拡大しそうなら亜急性期以降に TEVAR</span></div></div></div></div></div></div></div></div></div><p class="fc__foot">図49 は診断から最初の治療までの流れで、推奨クラスは図49 にはなく、表34（A 型）・表40（合併症のある B 型）・表41（合併症のない B 型）から足した。合併症のない B 型の予防的 TEVAR は、亜急性期〜慢性早期が IIa/B、急性期が IIb/B（表41）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2024 Figure 30・31・33）と米国（ACC/AHA 2022）</p><div class="fc__box"><span class="fc__t">ADD-RS で見込みを分ける</span><span class="fc__sub">欧州は D ダイマー・POCUS と組み合わせる（I/B）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">CT で診断</span><span class="fc__sub">欧州は心電図同期・頸部〜骨盤（I/C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">痛みを取り、β遮断薬の静注で心拍数と血圧を下げる</span><span class="fc__sub">欧州 I/B、米国 1/B-NR</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>上行大動脈に解離がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある：A 型</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">緊急手術</span> <span class="fc__cls">I/B</span><span class="fc__sub">米国も 1/B-NR</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない：B 型</span></p><div class="fc__brin"><div class="fc__q"><span>合併症がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">TEVAR が第一</span> <span class="fc__cls">I/B</span><span class="fc__sub">米国は介入 1/C-LD</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">内科治療</span> <span class="fc__cls">I/B</span><span class="fc__sub">高リスクなら14〜90日に TEVAR（IIa/B）</span></div></div></div></div></div></div></div></div></div><p class="fc__foot">推奨クラスは欧州の推奨表44〜46・49 と米国の推奨表（7.2〜7.4）から足した。米国は ADD-RS を推奨の行にしておらず、合併症のない高リスクの B 型への血管内治療は「考慮してもよい」（2b/B-R）とする。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="er">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">In the ER</span><span class="lg-secttl__jp">ER での判断の流れ</span></div>
+      <p class="lede">日本の図49 は、疑う所見を拾い、心電図・心エコー・胸部X線で ACS・心嚢水・フラップを見てから CT に進む流れです。欧州の Figure 30 は、ADD-RS で先に2つに分け、低リスクなら D ダイマー・胸部X線・POCUS のどれかが陽性のときに CT へ進みます。日本 GL は ADD-RS を、欧米のガイドラインで推奨されている方法として紹介するだけで、推奨の行にしていません（p.28）。</p>
+      <!--FLOW:er--><figure class="fc fc--ch" id="fcEr"><figcaption class="fc__cap"><b>日本は所見と心エコーから CT へ、欧州は ADD-RS で先に2つに分ける</b><span>日本の図49 と欧州の Figure 30。日本は所見を拾って CT で診断する。欧州は ADD-RS 2点未満で D ダイマー・胸部X線などが陰性なら CT を省き、ほかの原因を考える。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS/JSCVS 2020 GL 図49）</p><div class="fc__box"><span class="fc__t">大動脈解離を疑う所見</span><span class="fc__sub">胸背部痛・分枝の虚血・脈の触れにくさなど</span></div><div class="fc__box"><span class="fc__t">身体所見・血液検査で疑う所見</span><span class="fc__sub">左右差 20 mmHg 超・D ダイマー 0.5 µg/mL 超など</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">心電図・心エコー・胸部X線</span><span class="fc__sub">ACS・心嚢水・壁運動・フラップ・心拡大・胸水を見る</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">造影 CT か単純 CT で診断</span><span class="fc__sub">単純＋造影の早期相・後期相が基本（p.36）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>A 型か B 型か</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>A 型</span></p><div class="fc__brin"><div class="fc__q"><span>偽腔が閉塞している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">緊急手術</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">緊急手術か内科治療</span><span class="fc__sub">上行径・血腫の厚さで（p.104）</span></div></div></div></div></div></div></div><div class="fc__br"><p class="fc__brlab"><span>B 型</span></p><div class="fc__brin"><div class="fc__q"><span>合併症がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">侵襲的治療を検討</span><span class="fc__sub">専門のチームで</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">内科治療</span></div></div></div></div></div></div></div></div></div><p class="fc__foot">図49 の所見は一部だけ載せた（全部は「疑う場面」の章）。原図では、心電図・心エコー・胸部X線の箱は CT へ向かう矢印の横に並べて置かれ、このページの図では順に並べた。「上行径・血腫の厚さで」は図49 になく、p.104 から足した。日本 GL は ADD-RS を欧米の考えとして紹介するだけで、図49 にも推奨表にも入れていない（p.28）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2024 Figure 30）</p><div class="fc__box"><span class="fc__t">疑わしい症状（胸痛・背部痛・腹痛・失神・灌流障害）</span><span class="fc__sub">不安定なら、すぐに TTE か TOE</span></div><div class="fc__arrow"><span>安定していれば</span></div><div class="fc__q"><span>ADD-RS は？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>2点以上</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">遅れずに CT</span><span class="fc__sub">経胸壁心エコーも行う</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>2点未満</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">心電図で STEMI を除く</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>D ダイマー・胸部X線・POCUS のどれかが陽性？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>陽性</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">CT</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>陰性</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ほかの原因を考える</span></div></div></div></div></div></div></div></div></div><p class="fc__foot">最初の箱の症状の並びは Figure 30 にはなく、ADvISED 試験（Nazerian 2018）の組み入れの症状から足した。POCUS は使えるときに使う。推奨表44 は、この流れで除外・確定することを推奨する（I/B）。米国 2022 には ER の流れ図がなく、ADD-RS は本文と Table 24 で紹介する。</p></div></div></figure><!--/FLOW:er-->
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：分類と最初の治療</span></div>
+      <p class="lede">最初の治療は「上行大動脈に解離があるか」と「合併症があるか」の2つで決まります。日本は偽腔の血流の状態（開存か閉塞か）でも A 型の扱いを分けます。</p>
+      <div class="box">
+        <h3>病型ごとの最初の治療（危険の高い順） <span class="en">JP · US · EU</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>病型</th><th>日本（2020 GL）</th><th>米国（2022 ACC/AHA）</th><th>欧州（2024 ESC）</th></tr></thead>
+          <tbody>
+            <tr><td>A 型・偽腔開存型<span class="sub">古典的な解離</span></td><td>緊急外科手術（I/B、表34）</td><td>すぐに外科へ相談し、すぐに手術（1/B-NR）</td><td>すぐに外科へ相談し、すぐに手術（I/B）</td></tr>
+            <tr><td>A 型・偽腔閉塞型<span class="sub">壁内血腫（IMH）</span></td><td>緊急外科手術を考慮（IIa/C）と、内科治療を考慮（IIa/C）が並ぶ（表34）。上行径 50 mm 未満かつ偽腔厚 11 mm 未満なら、厳重な管理下で内科治療もできる（p.94）。上行の偽腔に血流があれば（ULP 型・偽腔開存型）早期の手術（p.104）</td><td>速やかな手術（1/B-NR）。手術リスクが高く高リスクの画像所見がなければ、内科治療を考慮してもよい（2b/C-LD）</td><td>緊急手術（I/C）。手術リスクが高く高リスクの画像所見がなければ、待って様子を見ることを考慮してもよい（IIb/C）</td></tr>
+            <tr><td>B 型・合併症あり<span class="sub">complicated</span></td><td>TEVAR（急性・亜急性 I/C、表40）</td><td>介入する（1/C-LD）。破裂は解剖が合えば血管内治療（1/C-EO）、ほかの合併症も血管内治療が妥当（2a/C-LD）</td><td>緊急の介入（I/B）。TEVAR が第一（I/B、遺伝性の大動脈疾患を除く）</td></tr>
+            <tr><td>B 型・合併症なし<span class="sub">uncomplicated</span></td><td>内科治療（I/C、表41）。拡大が予測されれば亜急性期〜慢性早期に予防的 TEVAR を考慮（IIa/B）、急性期なら考慮してもよい（IIb/B）</td><td>内科治療（1/B-NR）。高リスクの解剖学的特徴があれば血管内治療を考慮してもよい（2b/B-R）</td><td>内科治療（I/B）。高リスクの特徴があれば亜急性期（14〜90日）の TEVAR を考慮（IIa/B）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>最初の管理の目標と薬 <span class="en">JP · US · EU</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2020 GL・JSH2025）</th><th>米国（2022 ACC/AHA）</th><th>欧州（2024 ESC）</th></tr></thead>
+          <tbody>
+            <tr><td>心拍数</td><td class="num">60/分未満</td><td class="num">60〜80/分</td><td class="num">60/分以下</td></tr>
+            <tr><td>収縮期血圧</td><td>100〜120 mmHg（表40 I/C・p.118）</td><td>120 mmHg 未満か、臓器の灌流を保てる最も低い血圧（1/C-LD）</td><td>120 mmHg 未満（I/B）。脊髄虚血・脳障害では平均血圧を高めに保つ</td></tr>
+            <tr><td>最初の薬</td><td>禁忌がなければ β遮断薬の静注（p.118）。合併症のない B 型では β遮断薬を第一選択として考慮（IIa/C、表41）</td><td>β遮断薬の静注（1/B-NR）</td><td>β遮断薬の静注（I/B）</td></tr>
+            <tr><td>β遮断薬が使えないとき</td><td>非ジヒドロピリジン系 Ca 拮抗薬で心拍数を下げる（p.118）</td><td>非ジヒドロピリジン系 Ca 拮抗薬の静注が妥当（2a/B-NR）</td><td>非ジヒドロピリジン系 Ca 拮抗薬を考慮（IIa/B）</td></tr>
+            <tr><td>まだ血圧が高いとき</td><td>他の Ca 拮抗薬・ACE 阻害薬・ARB などを併用（p.118）。JSH2025 はニカルジピン・ニトログリセリン・ニトロプルシドを挙げる</td><td>β遮断薬のあとに血管拡張薬の静注を足す（1/C-LD）</td><td>必要なら血管拡張薬の静注を足す（I/B）</td></tr>
+            <tr><td>鎮痛</td><td>静注オピオイド（p.118、推奨表なし）</td><td>必要に応じて鎮痛する（1/C-EO）</td><td>目標に届くよう十分に鎮痛する（I/C）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の目標値は B 型の章（表40・p.118）と JSH2025 の大動脈解離の項にある。A 型の偽腔閉塞型で内科治療を選ぶときも、収縮期 120 mmHg 以下・心拍数 60/分未満が望ましいとする（p.104）。日本の静注薬の量と効能は「降圧・心拍数・鎮痛の薬」の章の表にある。</p>
+      </div>
+    </section>
+
+    <section class="sec sec--fold" id="class">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Classification</span><span class="lg-secttl__jp">分類と病期</span></div><span class="fd__sum fdx">日米欧とも、上行大動脈に解離があれば Stanford A 型、なければ B 型とし、DeBakey は裂け目の場所で I・II・III 型に分ける。日本は偽腔の血流でも偽腔開存型・ULP 型・偽腔閉塞型に分ける。急性期は日米欧とも発症2週まで。TEM 分類は欧州が本文で紹介するだけ。定義の違いは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>上行大動脈は心膜の中にあり、冠動脈と大動脈弁の根元でもあります。ここに解離があると、心タンポナーデ・大動脈弁逆流・冠動脈の閉塞で急に亡くなるので、裂け目の位置にかかわらず「上行に解離があるか」で分けます。偽腔に血流が残るかどうかは、破裂や拡大のしやすさに関わるので、日本はこれでも分けます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>Stanford は上行に解離があるか、DeBakey は裂け目の場所で分ける</b>：日本は Stanford A 型を「上行大動脈に解離があるもの」、B 型を「上行大動脈に解離がないもの」とする（表5、p.18）。DeBakey は I 型（上行に裂け目、弓部より先まで）・II 型（上行に限る）・III 型（下行に裂け目）で、III 型は腹部に及ぶかで a・b に分ける。米欧も同じ2つを使う。</li>
+          <li><b>日本は偽腔の血流でも分ける</b>：偽腔開存型・ULP 型・偽腔閉塞型の3つ（表5）。ULP 型は偽腔開存型の一部として扱い、画像で厳重に経過を見る（PQ9、p.93）。</li>
+          <li><b>急性期の区切りは日米欧とも発症2週</b>：日本は急性期を2週以内、亜急性期を2週〜3か月、慢性期を3か月超とする（表5）。超急性期は表5 が48時間以内、B 型の本文が24時間以内と書き、同じ GL の中でずれている（p.119）。米欧は超急性期を24時間未満、急性期を1〜14日、亜急性期を15〜90日、慢性期を90日超とする。</li>
+          <li><b>TEM 分類は日本 GL に載っていない</b>：欧州 2024 は本文で TEM 分類（Type・Entry・Malperfusion）を紹介し、欧州心臓胸部外科学会（EACTS）が推奨していると書く。ESC 自身の推奨の行はない。米国 2022 は SVS/STS の分類（裂け目がゾーン0 にあるかで A・B）を図で紹介する。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：分類の定義（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>分け方</th><th>日本（2020 GL 表5）</th><th>米国（2022 GL 2.4.1）</th><th>欧州（2024 GL 9.3.1）</th></tr></thead>
+          <tbody>
+            <tr><td>範囲</td><td>Stanford A・B。DeBakey I・II・III（IIIa は腹部に及ばない、IIIb は及ぶ）。「逆行性 III 型解離」という表現は使わない</td><td>Stanford・DeBakey。SVS/STS 2020：裂け目がゾーン0 なら A、ゾーン1 より先なら B、ゾーン0 に解離があり裂け目が見つからなければ I（Figure 8）</td><td>Stanford・DeBakey、SVS/STS 型（Figure 29）。弓部だけの解離を non-A non-B と呼ぶ</td></tr>
+            <tr><td>偽腔の血流</td><td>偽腔開存型・ULP 型（ULP は頭尾方向 15 mm 未満の造影域）・偽腔閉塞型</td><td>解離と IMH を分ける（IMH は 5 mm を超える三日月形・輪状の壁肥厚で血流がないもの）</td><td>classic AAD・IMH・PAU を分ける</td></tr>
+            <tr><td>病期</td><td>超急性期 48時間以内（表5）／急性期 2週以内／亜急性期 2週〜3か月／慢性期 3か月超</td><td>超急性期 24時間未満／急性期 1〜14日／亜急性期 15〜90日／慢性期 90日超（SVS/STS 2020、Table 3）</td><td>米国と同じ4つ（Figure 28）</td></tr>
+            <tr><td>TEM 分類</td><td>記載なし</td><td>記載なし</td><td>本文で紹介（EACTS が推奨）。推奨の行なし</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本 GL は Stanford 分類を、裂け目（entry）の位置にかかわらず上行に解離が及ぶかで分けると書く（p.18）。DeBakey I 型が全体の約60%、II 型が10〜15%、III 型が25〜30%（欧州 Figure 28）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="aas">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">IMH and PAU</span><span class="lg-secttl__jp">壁内血腫と穿通性潰瘍</span></div><span class="fd__sum fdx">日本は IMH を偽腔閉塞型の解離として扱い、PAU は解離とは別の病態とする。偽腔閉塞型の A 型は、上行径 50 mm 以上か血腫 11 mm 以上なら早期の手術が望ましく、内科治療なら収縮期 120 mmHg 以下・心拍数 60/分未満を目指す。米欧は A 型 IMH を手術、合併症のない B 型を内科治療から始める。高リスク所見は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>急性大動脈症候群は、古典的な解離・壁内血腫（IMH）・穿通性潰瘍（PAU）をまとめた呼び名で、どれも大動脈の壁が内側から壊れて破裂しうる病気です。壁内血腫では偽腔に血流がないので造影 CT ではかえって分かりにくく、単純 CT が要ります。日本では偽腔閉塞型が多いので、この見分けが大事になります。</p>
+      <figure class="dgm" id="dgmAas"><figcaption><b>造影 CT の輪切りで、解離・壁内血腫・穿通性潰瘍を見分ける</b><span>模式図（縮尺は実際と違う）。白い所が造影される血液。日本 2020 GL は、裂け目が見えない壁内血腫を偽腔閉塞型の解離として扱い（表4、p.17）、穿通性潰瘍は解離とは別の病態とする（p.16）。壁内血腫は造影 CT ではかえって分かりにくいので、単純 CT で三日月状の高濃度域を探す（p.38）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="古典的な解離の造影 CT の模式図。内膜のフラップで、造影される真腔と偽腔の2つに分かれる"><circle class="wal" cx="80" cy="68" r="52"/><circle class="lum" cx="80" cy="68" r="40"/><path class="flp" d="M42 80C62 58 98 58 118 80"/><text x="4" y="146">2つの腔が造影される</text></svg><b>古典的な解離</b><span>内膜が裂け、2つの腔に血が流れる</span><em class="dgm__chip" data-pre="造影 CT：">フラップが見える</em><small>日本の偽腔開存型</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="壁内血腫の造影 CT の模式図。造影される内腔のまわりの壁に、造影されない三日月形の血腫がある"><circle class="wal" cx="80" cy="68" r="52"/><circle class="lum" cx="80" cy="74" r="36"/><path class="hem" d="M38 54A46 46 0 0 1 122 54"/><text x="4" y="146">三日月が造影されない</text></svg><b>壁内血腫（IMH）</b><span>壁の中に血がたまり、流れはない</span><em class="dgm__chip is-hot" data-pre="造影 CT：">造影されない三日月</em><small>日本の偽腔閉塞型。単純 CT で白く見える</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="穿通性潰瘍の造影 CT の模式図。造影される内腔から、壁の中へ潰瘍のくぼみが張り出す"><circle class="wal" cx="80" cy="68" r="52"/><circle class="lum" cx="80" cy="68" r="40"/><path class="lum" d="M116 58Q130 56 130 68Q130 80 116 78z"/><text x="4" y="146">潰瘍が壁にくい込む</text></svg><b>穿通性潰瘍（PAU）</b><span>動脈硬化の潰瘍が壁の奥まで掘れる</span><em class="dgm__chip" data-pre="造影 CT：">造影剤が壁にくい込む</em><small>解離とは別の病態</small></li></ol></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は IMH を偽腔閉塞型の解離として扱う</b>：内膜の裂け目が見えないものを偽腔閉塞型大動脈解離と呼び、英語の IMH にあてる（表4、p.17）。日本では A 型解離の30〜40%、B 型解離の40〜70% が偽腔閉塞型か ULP 型である（p.94）。</li>
+          <li><b>A 型の偽腔閉塞型は、上行径と血腫の厚さで手術の時期を考える</b>：上行の径が 50 mm 以上か血腫が 11 mm 以上なら高リスクで、早期の手術が望ましい。ただし循環が安定していれば準緊急でよい（p.104）。内科治療を選ぶなら収縮期 120 mmHg 以下・心拍数 60/分未満が望ましく、経過中に上行の偽腔に血流が出てきたら（ULP 型・偽腔開存型）早期の手術が推奨される（p.104）。はじめから上行に明らかな血流があれば ULP 型に移ったとみて、早期の手術を考慮するべきとする（p.104）。内科治療を選んでも30〜40% は解離が進んで手術になる（p.104）。心筋虚血・大動脈弁逆流・心タンポナーデを合併していれば緊急手術にする（p.104）。</li>
+          <li><b>PAU は解離とは別の病態</b>：日本は、動脈硬化の病変が潰瘍になり内弾性板より深く達したものと定義し、解離とは異なる病態とする（p.16）。ULP は画像の形の呼び名で、PAU は病態の呼び名である（PQ9）。</li>
+          <li><b>米欧も、A 型は手術、B 型は内科治療から始める</b>：A 型の IMH は米国が速やかな手術（1/B-NR）、欧州が緊急手術（I/C）。合併症のない B 型の IMH は米欧とも内科治療から始める（米国 1/B-NR、欧州 I/C）。破裂・灌流障害などの合併症があれば、米国は A 型・B 型とも緊急の修復（1/B-NR）、欧州は B 型に TEVAR（I/C）とする。高リスクの画像所見があれば、米国は介入を考慮してもよい（2b/C-LD）、欧州は TEVAR を考慮する（IIa/C）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：IMH・PAU の高リスク所見と治療（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2020 GL）</th><th>米国（2022 GL 7.5・7.6）</th><th>欧州（2024 GL 推奨表51・52、Table 16）</th></tr></thead>
+          <tbody>
+            <tr><td>A 型 IMH の高リスク所見</td><td>上行径 48・50・55 mm 以上、血腫の径 11・16 mm 以上などが報告される（p.104）</td><td>径 45〜50 mm 超、血腫の厚さ 10 mm 以上、上行・弓部の ULP、入院時の心嚢液（Table 30）</td><td>径 45〜50 mm 超、血腫の厚さ 10 mm 超、入院時の心嚢液、ULP を伴うもの（Table 16）</td></tr>
+            <tr><td>B 型 IMH の高リスク所見</td><td>独立した記載なし（B 型解離の拡大の予測因子は表39）</td><td>径 47〜50 mm 超、血腫の厚さ 13 mm 以上、急性期の ULP、増える胸水（Table 30）</td><td>径 47〜50 mm 超、血腫の厚さ 13 mm 超、くり返す胸水（Table 16）</td></tr>
+            <tr><td>合併症のある IMH<span class="sub">破裂・灌流障害など</span></td><td>IMH だけの推奨表なし（偽腔閉塞型の解離として、A 型は表34、B 型は表40・41 で扱う）</td><td>A 型・B 型とも緊急の修復（1/B-NR、7.5）</td><td>B 型は TEVAR（I/C、推奨表51）</td></tr>
+            <tr><td>A 型 PAU</td><td>独立した推奨表なし（本文 p.94〜95）</td><td>上行の PAU と IMH は緊急の修復（1/B-NR）</td><td>手術（I/C）。手術リスクが高ければ待って様子を見ることを考慮してもよい（IIb/C）</td></tr>
+            <tr><td>B 型 PAU</td><td>独立した推奨表なし</td><td>症状が続けば修復（1/B-NR）。弓部・下行の PAU と IMH は緊急の修復が妥当（2a/C-LD）</td><td>内科治療から（I/C）。合併症があれば TEVAR（I/C）、高リスクの画像所見があれば血管内治療を考慮（IIa/C）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の偽腔閉塞型 A 型の扱いは、欧米で緊急手術とすることが多いのに対し、日本と韓国では条件つきで内科治療を選べるとしてきた（p.94・p.104）。米国 2022 GL も、アジアの成績はほかの地域の患者に当てはまらないかもしれないと書く（7.5）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="suspect">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">When to suspect</span><span class="lg-secttl__jp">疑う場面と非典型例</span></div><span class="fd__sum fdx">日本は両側の上下肢で血圧を測るとする。約6% は痛みがなく、9〜20% は典型的な痛みなしに失神で来る。脳卒中に見えたら t-PA の前に解離を考える（日本 p.43）。下肢の虚血・腹痛・対麻痺、妊娠中と産後の解離もある。見え方としくみと日本の頻度は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>解離は、裂けた場所と、ふさがれた枝によって症状が変わります。頸動脈がふさがれば脳卒中、冠動脈なら ACS、腸骨動脈なら下肢の虚血に見えます。心膜の中で破れれば、痛みより先に失神やショックで来ます。<b>典型的な胸背部痛だけを探さず、脈と血圧の左右差・神経症状・心嚢水まで見ます。</b></p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>必ず両側の上下肢で血圧を測る</b>：日本は、解離と灌流障害を見つけるきっかけとして両側上下肢の血圧を測るとする（p.115）。上肢の左右差 20 mmHg 超まで含めると、A 型の約半数に見られる（p.27）。米国も両腕と両下肢で測るとする（7.1）。</li>
+          <li><b>痛みのない解離と、失神だけの解離がある</b>：日本は約6% が無痛性で、9〜20% が典型的な痛みなしに失神すると書く（p.26）。欧州も約6.4% に痛みがないとする（p.3622）。</li>
+          <li><b>脳卒中に見えたら、血栓溶解の前に解離を考える</b>：日本 GL は、神経症状のある解離の患者に t-PA を使うと致命的になり、日本でも死亡例があったと書く。国立循環器病研究センターの声明は、D ダイマーと頸動脈エコーを勧めている（p.43）。脳虚血は解離の3〜7% に合併する（p.27）。</li>
+          <li><b>下肢の虚血・腹痛・対麻痺も解離の顔</b>：下肢の虚血は7〜18%、腸管虚血は2〜7%、腎虚血は約7%、対麻痺は約4% に合併する（p.27）。腹痛をくり返し、CK・乳酸・LDH が上がれば、腸の灌流障害を疑う（p.29）。</li>
+          <li><b>妊娠中と産後も疑う</b>：日本の妊娠出産フォーカスアップデート 2026 では、心大血管疾患による妊産婦死亡 50例のうち20例が大動脈解離で最も多く（表5）、妊娠中より産後の発症が多い。説明のつかない、または鎮痛薬で治まらない強い胸背部痛では解離を考えるとする（p.17）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：症状と、そのしくみ（日本 2020 GL の頻度）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>見え方</th><th>しくみ</th><th>頻度（日本 2020 GL）</th></tr></thead>
+          <tbody>
+            <tr><td>失神・ショック</td><td>心タンポナーデ・脳虚血・痛みによる迷走神経反射</td><td>典型的な痛みなしに失神 9〜20%（p.26）</td></tr>
+            <tr><td>ACS（とくに下壁）</td><td>解離が冠動脈の入口に及ぶ。右冠動脈が多い</td><td>冠動脈への波及 3〜7%（剖検）、ショック例を除く心筋虚血は A 型の 3〜9%（p.27）</td></tr>
+            <tr><td>脳卒中・意識障害</td><td>腕頭動脈・左総頸動脈の狭窄や閉塞</td><td>3〜7%（p.27）</td></tr>
+            <tr><td>上肢の脈・血圧の左右差</td><td>腕頭動脈・鎖骨下動脈の狭窄や閉塞</td><td>上肢の虚血は A 型の 2〜15%、20 mmHg 超の左右差まで含めると約半数（p.27）</td></tr>
+            <tr><td>下肢の虚血</td><td>腸骨動脈の狭窄・閉塞</td><td>7〜18%（p.27）</td></tr>
+            <tr><td>腹痛・下血</td><td>腹腔動脈・上腸間膜動脈の狭窄・閉塞</td><td>2〜7%（p.27）</td></tr>
+            <tr><td>乏尿・血尿</td><td>腎動脈の灌流障害</td><td>約7%（p.27）</td></tr>
+            <tr><td>対麻痺</td><td>肋間動脈・腰動脈の血流障害</td><td>約4%（p.27）</td></tr>
+            <tr><td>発熱</td><td>大動脈の炎症</td><td>約1/3。発熱が診断の遅れにつながる（p.29）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の ACS GL 2018 は四肢の血圧差を 15 mmHg 超と書き（p.20）、日本の大動脈 GL の図49 と米国 2022 は 20 mmHg 超とする。心タンポナーデは A 型の死因で最も多く、検死となった例の85% 程度である（p.17）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="rule">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">ADD-RS and D-dimer</span><span class="lg-secttl__jp">ADD-RS と D ダイマー</span></div><span class="fd__sum fdx">日本は ADD-RS を欧米の考えとして紹介するだけで、D ダイマー 500 ng/mL で感度 96.6%・特異度 46.6% とし、偽腔閉塞型と若年者では上がらないことがあると注意する。欧州は ADD-RS と D ダイマー・胸部X線・POCUS を組み合わせた流れを推奨し（I/B）、米国は推奨の行にしていない。項目と数字は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>D ダイマーは解離の多くで上がるので、低ければ解離らしくないと言えます。ただ、それだけでは特異度が低く、全員を CT に送ることになります。ADD-RS（解離を疑う臨床所見を3つの群に分けて数える点数）で検査の前の見込みを下げておくと、D ダイマーの陰性で安全に除外できる人を選べます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>欧州は ADD-RS と D ダイマーの組み合わせを推奨する</b>：疑わしい症状の人に、ADD-RS を使った多段の流れで除外・確定することを推奨する（I/B、Figure 30）。2点以上なら遅れずに CT、2点未満なら D ダイマー・胸部X線・POCUS を使う。</li>
+          <li><b>日本と米国は推奨の行にしていない</b>：日本 GL は、ADD-RS が0か1点で D ダイマーが 500 ng/mL 未満なら除外でき CT を省けるとする欧米の考えを紹介するだけである（p.28）。米国 2022 は、低い点数と低い D ダイマーの組み合わせは除外に役立つかもしれないと本文で書く（7.2）。</li>
+          <li><b>ADvISED 試験では、ADD-RS 1点以下と D ダイマー陰性で見逃しは 0.3%</b>：1850人のうち、この組み合わせの924人で急性大動脈症候群は3人だった（95%CI 0.1〜1%）。この組み合わせで除外できたのは49.9% だった（Nazerian 2018）。</li>
+          <li><b>D ダイマーの陰性でも、偽腔閉塞型・若年者は残る</b>：日本 GL は、偽腔閉塞型や若年者では D ダイマーが上がらないことがあると注意する（p.28）。ADvISED でも、急性大動脈症候群の241人のうち8人は D ダイマーが陰性だった。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：ADD-RS の項目と、D ダイマーの数字</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>群（1つでもあれば1点）</th><th>項目（米国 2022 Table 24・欧州 Figure 30。日本 GL は本文で紹介するだけ）</th></tr></thead>
+          <tbody>
+            <tr><td>高リスクの背景</td><td>Marfan 症候群などの結合組織病、大動脈疾患の家族歴、既知の大動脈弁疾患、最近の大動脈の手技、既知の胸部大動脈瘤</td></tr>
+            <tr><td>高リスクの痛み</td><td>胸・背・腹の痛みが、突然始まる・激しい・裂けるようのどれか</td></tr>
+            <tr><td>高リスクの身体所見</td><td>脈の欠損か収縮期血圧の左右差、痛みを伴う局所の神経症状、痛みを伴う新しい大動脈弁逆流の雑音、低血圧・ショック</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2020 GL）</th><th>米国（2022 GL）</th><th>欧州（2024 GL）</th></tr></thead>
+          <tbody>
+            <tr><td>点数の区切り</td><td>0か1点で D ダイマー 500 ng/mL 未満なら除外できるとする欧米の考えを紹介（p.28）</td><td>0点 低、1点 中、2〜3点 高（Table 24）</td><td>2点未満と2点以上の2段（Figure 30）</td></tr>
+            <tr><td>D ダイマーの境目</td><td>500 ng/mL で感度 96.6%・特異度 46.6%（p.28）。図49 は 0.5 µg/mL（＝500 ng/mL）超を疑う所見とする</td><td>前もっての見込みが低い人で 500 ng/mL 未満なら可能性は低い（本文）</td><td>500 ng/mL 未満なら可能性は低い（本文）</td></tr>
+            <tr><td>推奨の強さ</td><td>推奨表なし</td><td>推奨の行なし</td><td>I/B</td></tr>
+          </tbody></table></div>
+        <p class="derived">ADD-RS の元の研究（Rogers 2011）は、解離のある 2538人で、12項目のどれかがあった人が95.7% だったことを示した。解離のない人を含まないので、除外の力は示していない。ADvISED（2018）は 6施設の前向き研究で、D ダイマー陽性の感度は96.7%・特異度は64% だった。ADD-RS 0点かつ D ダイマー陰性の294人では見逃し1人（0.3%）だった。米国 2022 は AORTAs という別の点数も紹介する（Table 25）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="image">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">POCUS and CT</span><span class="lg-secttl__jp">POCUS と造影 CT</span></div><span class="fd__sum fdx">日本の CT は単純と造影の早期相・後期相が基本で、偽腔閉塞型は単純 CT で探す。欧州は心電図同期で頸部から骨盤まで撮る（I/C）。POCUS で心嚢水・弁逆流・フラップを見るが、経食道心エコーは ER の最初の検査に向かない（日本）。eGFR 30 未満でも予防策をとって造影を考慮してよい（日本 IIb/C）。推奨の違いは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心エコーはベッドサイドで、心嚢水・大動脈弁逆流・上行のフラップを数分で見られます。ただ、上行の遠い所・弓部・下行はよく見えないので、エコーが正常でも解離は否定できません。診断を決め、手術の計画を立てるのは造影 CT です。偽腔閉塞型は造影するとかえって分かりにくいので、単純 CT も一緒に撮ります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本の CT は単純と造影の早期相・後期相が基本</b>：単純 CT で内膜の石灰化が内側に寄っていないかと、偽腔閉塞型の三日月状の高濃度域を見る（p.36〜38）。偽腔閉塞型は造影 CT ではむしろ分かりにくいので、単純 CT が要る（p.38）。上行のフラップの動きが激しいときは、心電図同期で撮る（p.37・p.39）。</li>
+          <li><b>欧州は心電図同期で頸から骨盤まで撮る</b>：心電図同期の CT を頸部から骨盤まで撮ることを第一の画像検査として推奨する（I/C）。米国は CT を最初の画像検査として推奨し（1/C-LD）、撮り方は本文で非造影のあと動脈相、胸郭入口から大腿動脈までと書く（3.2.1）。</li>
+          <li><b>POCUS で心嚢水・弁逆流・フラップを見る</b>：日本は、POCUS・FOCUS で誤診と診断までの時間を減らせるとする（p.43、推奨表なし）。欧州は初めの評価で簡易な経胸壁心エコーを推奨する（I/C）。脳卒中に見えるときは、頸動脈エコーでフラップを探す（日本 p.43）。</li>
+          <li><b>経食道心エコーは ER の最初の検査に向かない</b>：日本は、CT と同じほど診断できるが、入れる刺激で破裂を起こすことがあるとする（p.43）。欧州は、CT に運べない不安定な人に推奨する（I/B）。</li>
+          <li><b>腎機能が悪くても、疑えば造影する</b>：日本は eGFR 30 未満でも、造影剤腎症の予防策をとったうえで造影 CT を考慮してもよいとする（IIb/C、表69）。造影できず単純 CT だけになるときは、エコーで補う（p.43）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：画像検査の推奨（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>日本（2020 GL）</th><th>米国（2022 GL 7.2）</th><th>欧州（2024 GL 推奨表44）</th></tr></thead>
+          <tbody>
+            <tr><td>CT</td><td>単純＋造影の早期相・後期相（p.36）。1 mm 以下の薄いスライスで裂け目を探す（p.37）。推奨表なし</td><td>最初の画像検査（1/C-LD）。心電図同期は近位の大動脈・冠動脈の入口を見るときに考慮（本文）</td><td>心電図同期・頸部〜骨盤を第一に（I/C）。トリプルルールアウトは造影剤と被ばくが多く、解離の精度が落ちうる（本文）</td></tr>
+            <tr><td>経胸壁心エコー・POCUS</td><td>図49 で心嚢水・壁運動・フラップを見る。推奨表なし</td><td>推奨の行なし。弁逆流・心嚢水を早く見つけるのに役立つ（本文）</td><td>初めの評価で簡易な経胸壁心エコー（I/C）</td></tr>
+            <tr><td>経食道心エコー</td><td>入れる刺激で破裂することがあり、初めの診断には最適でない（p.43）</td><td>MRI とともに初めの画像の代わりとして妥当（2a/C-LD）</td><td>運べない不安定な人に（I/B）。周術期にも（I/C）</td></tr>
+            <tr><td>胸部X線</td><td>図49 で心拡大・胸水を見る。ACS GL は上縦隔の拡大・二重陰影・内膜石灰化の偏位を挙げる（p.24）</td><td>感度も特異度も足りず、診断には使えない（本文）</td><td>ほかの原因を除くのに推奨。所見がなくても検査を遅らせない（本文）</td></tr>
+            <tr><td>MRI</td><td>このページでは扱わない</td><td>代わりとして妥当（2a/C-LD）</td><td>CT が使えなければ考慮（IIa/C）</td></tr>
+          </tbody></table></div>
+        <p class="derived">血性の心嚢液は単純 CT で高吸収になるが、少ないと高吸収にならないことがある（日本 p.39）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="acs">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">ACS or dissection</span><span class="lg-secttl__jp">ACS との見分けと抗血栓薬</span></div><span class="fd__sum fdx">A 型の 3〜15% に ACS を合併し、右冠動脈が多い（日本 ACS GL）。日本は解離の疑いだけで血栓溶解を絶対的禁忌とする。日本はカテーテル中に解離と分かれば、外科の準備と同時に再疎通を考慮する（IIa/C）。北欧の登録では、手術前の抗血小板薬2剤で大出血が多かった。日本の冠動脈の灌流障害の推奨は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>A 型の解離が冠動脈の入口に及ぶと、心電図は本物の STEMI になります。ACS の治療（抗血小板薬・ヘパリン・血栓溶解薬）は解離の出血を止めにくくし、手術の出血も増やします。だから、ST 上昇を見ても、背部痛・血圧の左右差・弁逆流の雑音・心嚢水がないかを数分で確かめます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>A 型の 3〜15% に ACS を合併し、右冠動脈が多い</b>：日本の ACS GL 2018 は、解離が冠動脈の入口を圧迫したり、剥がれた内膜が入口をふさいだりして起きると書く（p.83〜84）。虚血性の心電図変化があると診断が遅れ、院内死亡が増える要因になる（p.84）。</li>
+          <li><b>血栓溶解は解離の疑いだけで使わない</b>：日本の ACS GL は、血栓溶解療法の絶対的禁忌に「大動脈解離およびその疑い」を挙げる（p.40）。日本の大動脈 GL は、AMI と誤って線溶療法を行うと救命が難しくなり、抗凝固薬・抗血小板薬を使うと長期の死亡率が上がることがあると書く（p.43）。</li>
+          <li><b>カテーテル中に解離と分かれば、外科の準備と同時に再疎通を考える</b>：日本は、緊急カテーテル検査中に解離と診断されたら、外科手術の準備を始めると同時にカテーテルによる冠動脈の再疎通を考慮する（IIa/C、表35）。完全閉塞は発症から90分を過ぎて再疎通すると心筋壊死が進む（p.101）。</li>
+          <li><b>手術前の抗血小板薬2剤で出血が増える</b>：北欧の登録（1141人）では、抗血小板薬2剤を飲んでいた人で大出血が多かった（傾向スコアでそろえて 51.3% 対 39.3%）。30日死亡に差はなかった。著者は、抗血小板薬2剤を飲んでいても手術を遅らせないと結論している（Hansson 2019）。</li>
+          <li><b>欧州は低リスク群でまず STEMI を除く</b>：Figure 30 は ADD-RS 2点未満の人で、心電図で STEMI を除くことから始める。ACS や肺塞栓が鑑別に残るときのトリプルルールアウト CT には、欠点もあると書く（p.3622）。米国 2022 は、心筋虚血・梗塞を解離による冠動脈の巻き込みの徴候として挙げる（Table 22）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：A 型の冠動脈の灌流障害（日本 2020 GL 表35）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>推奨（日本 2020 GL 表35）</th><th>クラス/レベル</th></tr></thead>
+          <tbody>
+            <tr><td>術前に12誘導心電図で心筋虚血の変化を、心エコーで壁運動異常を評価する</td><td class="num">I/C</td></tr>
+            <tr><td>手術中に経食道心エコーで心筋虚血の発生を評価する</td><td class="num">I/C</td></tr>
+            <tr><td>人工血管置換術だけで改善しない冠動脈の灌流障害に、静脈グラフトで冠動脈バイパス術を行う</td><td class="num">I/C</td></tr>
+            <tr><td>緊急カテーテル検査中に解離と診断されたら、外科手術の準備を始めると同時に、カテーテル治療で冠動脈の再疎通を考慮する</td><td class="num">IIa/C</td></tr>
+            <tr><td>冠動脈の灌流障害で血行動態が破綻し、すぐに手術を始められなければ、術前にカテーテル治療で再疎通を考慮してもよい</td><td class="num">IIb/C</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の ACS GL は、A 型への ACS の合併を 3〜15%（p.83）、STEMI の合併を5% 前後（p.20）と書く。米国 2022・欧州 2024 の大動脈 GL には、解離に血栓溶解薬・抗血小板薬・抗凝固薬を使ったときの害の推奨や記述はない。北欧の登録は後ろ向きの研究で、抗血小板薬2剤はアスピリンとクロピドグレル（108人）かチカグレロル（11人）だった。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="med">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Anti-impulse therapy</span><span class="lg-secttl__jp">降圧・心拍数・鎮痛の薬</span></div><span class="fd__sum fdx">日本は禁忌がなければ β遮断薬の静注から始め、心拍数を下げても血圧が高ければニカルジピン注などを足す。ジルチアゼム注は β遮断薬が使えないときの心拍数管理に使う。日本の静注 β遮断薬には降圧の効能がなく、ヒドララジン注は解離が禁忌で、ラベタロール注は日本で販売されていない。静注オピオイドで痛みを取る。日本の静注薬の効能と量は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>解離を広げるのは、血圧の高さだけでなく、1回の拍動で圧が立ち上がる速さです。β遮断薬は心拍数と立ち上がりの速さの両方を下げます。血管拡張薬だけを先に使うと、反射で脈が速くなり、壁にかかる力がかえって強くなります。痛みは交感神経を高めて血圧と脈を上げるので、鎮痛も降圧の一部です。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>β遮断薬の静注から始める</b>：日本は禁忌がなければ早期に β遮断薬の静注で心拍数 60/分未満にするとする（p.118）。発症1日目以降は、β遮断薬の内服か貼付剤を始めて併用してよい（p.118）。欧州は、内科治療で管理でき静注で目標に達した人なら、腸が使えれば24時間後に内服の β遮断薬へ切り替える（I/B）。ER では反射性頻脈に注意して、β遮断薬か非ジヒドロピリジン系 Ca 拮抗薬を選ぶ（p.115）。米欧も β遮断薬の静注が第一である（米国 1/B-NR、欧州 I/B）。</li>
+          <li><b>日本の静注 β遮断薬には降圧の効能がない</b>：ランジオロールとエスモロールの効能は手術時などの頻脈性不整脈に限られ、ER の解離の心拍数管理は効能の文言に当たらない。プロプラノロール注は場面を限らず洞性頻脈に効能がある（電子添文）。日本 GL はこの点に触れていない。</li>
+          <li><b>心拍数を下げても血圧が高ければ、ニカルジピン注を足す</b>：日本は、心拍数を下げたあとも収縮期 120 mmHg 以下にならなければ、他の Ca 拮抗薬・ACE 阻害薬・ARB などを併用するとする（p.118）。ニカルジピン注は高血圧性緊急症の効能を持つ（電子添文）が、長く大量に使うと反応性の頻脈・静脈炎・麻痺性イレウスが出るので、早く内服を併用する（p.118）。ジルチアゼム注は、β遮断薬が使えないときに心拍数を下げる薬として使う（p.118）。β遮断薬と併用するなら徐脈と房室ブロックに注意し（JSH2025、電子添文の併用注意）、プロプラノロール注は、ベラパミル・ジルチアゼムなどとの併用で低血圧・徐脈・房室ブロック・心不全が出るおそれがあるので減量するなど注意し、ジヒドロピリジン系でも低血圧と心不全に注意する。インデラル注と Ca 拮抗薬は、どちらも他方の中止後48時間以内は静注しない（インデラル注の電子添文）。</li>
+          <li><b>灌流障害があれば、血圧を下げすぎない</b>：日本は、尿量が減るなど灌流圧が足りないときは目標血圧を上げざるをえないことがあるとする（p.119）。欧州も脊髄虚血・脳障害では平均血圧を高めに保つ（I/B）。</li>
+          <li><b>静注オピオイドで痛みを取る</b>：日本は適切な静注オピオイドで心拍数と血圧を下げやすくなるとする（p.118）。米国は静注の NSAID（ケトロラクなど）は血圧と腎臓への影響から向かないと書く（本文）。日本の電子添文では、モルヒネ注の静注量は「麻酔の補助として」だけで、フェンタニル注の静注量は術後疼痛と癌性疼痛だけに書かれている。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本の静注薬の効能と量（電子添文）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（販売名）</th><th>解離に関わる効能</th><th>用法・用量（日本の電子添文）</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>ランジオロール（オノアクト）</td><td>手術時・手術後・敗血症の洞性頻脈、心機能低下例の心房細動・粗動など。降圧の効能なし</td><td>心機能低下例：1 µg/kg/分で始め 1〜10 µg/kg/分。手術時：0.125 mg/kg/分を1分、その後 0.04 mg/kg/分（0.01〜0.04 mg/kg/分で調節）</td><td>心原性ショック・Ⅱ度以上の房室ブロックは禁忌。手術時と心機能低下例で単位の桁が違う</td></tr>
+            <tr><td>エスモロール（ブレビブロック）</td><td>手術時の上室性頻脈性不整脈だけ</td><td>1 mg/kg を30秒で静注、続けるなら 150 µg/kg/分</td><td>うっ血性心不全・心原性ショックは禁忌</td></tr>
+            <tr><td>プロプラノロール（インデラル注）</td><td>洞性頻脈など（場面の限定なし）。降圧の効能なし</td><td>1回 2〜10 mg を毎分 1 mg 以下でゆっくり静注</td><td>気管支喘息・低血圧・うっ血性心不全は禁忌。Ca 拮抗薬と、他方の中止後48時間以内は静注しない</td></tr>
+            <tr><td>ジルチアゼム（ヘルベッサー注）</td><td>高血圧性緊急症、頻脈性不整脈（上室性）</td><td>高血圧性緊急症：5〜15 µg/kg/分で点滴。上室性頻脈：1回 10 mg を約3分で静注</td><td>重篤な低血圧・Ⅱ度以上の房室ブロック・重篤なうっ血性心不全・妊婦は禁忌</td></tr>
+            <tr><td>ニカルジピン（ペルジピン注）</td><td>高血圧性緊急症</td><td>0.5 µg/kg/分で始め 0.5〜6 µg/kg/分で点滴。単回静注は手術時の効能だけ</td><td>β遮断薬の前に単独で使うと反射性頻脈が問題になる（日本 p.115、米欧）</td></tr>
+            <tr><td>ニトログリセリン（ミリスロール注）</td><td>解離に関わる効能は手術時の異常高血圧だけ（高血圧性緊急症の効能なし）</td><td>手術時：0.5〜5 µg/kg/分</td><td>頭部外傷・脳出血では慎重に</td></tr>
+            <tr><td>ニトロプルシド（ニトプロ）</td><td>高血圧性緊急症もあるが、その用量は小児だけ。成人の用量は手術時だけ</td><td>成人・手術時：0.5 µg/kg/分で始め、最高 3 µg/kg/分</td><td>観血的動脈圧で連続監視。シアン中毒に備える</td></tr>
+            <tr><td>ヒドララジン（アプレゾリン注）</td><td>高血圧性緊急症</td><td>—</td><td><b>解離性大動脈瘤のある患者は禁忌</b>（反射性の交感神経亢進）</td></tr>
+            <tr><td>モルヒネ（塩酸塩注射液）</td><td>激しい疼痛時の鎮痛・鎮静</td><td>1回 5〜10 mg を皮下注。静注は「麻酔の補助として」とだけ書かれる</td><td>重篤な呼吸抑制・気管支喘息発作中は禁忌</td></tr>
+            <tr><td>フェンタニル（注射液）</td><td>激しい疼痛（術後疼痛・癌性疼痛など）</td><td>術後疼痛：1〜2 µg/kg を緩徐に静注し、1〜2 µg/kg/時で点滴</td><td>気道確保と呼吸管理ができる場所で使う</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国 2022 が例に挙げるラベタロール・メトプロロールの注射剤とクレビジピンは、日本で販売されていない（KEGG MEDICUS の医療用医薬品、2026年12月）。欧州の推奨表は血管拡張薬の例をジヒドロピリジン系 Ca 拮抗薬・硝酸薬とし、Figure 31 はニトロプルシド・ACE 阻害薬とする。保険の審査での扱いは、このページでは確かめていない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="typea">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Type A</span><span class="lg-secttl__jp">A 型：手術と待つ間の管理</span></div><span class="fd__sum fdx">偽腔開存型の A 型は日米欧とも緊急手術（日本 I/B）。日本は脳の虚血でも超急性期の修復を考慮する（IIa/C）。日本 GL に年齢の区切りはない。心タンポナーデの心膜穿刺は日本 GL・米国に記載がなく、欧州は心停止が迫るときの手術前の一時的な救命策として考慮するとする。待つ間は動脈ラインで監視する。推奨と灌流障害の違いは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>A 型は、手術をしなければ1時間に1〜2% ずつ死亡が増え、48時間で約半数が亡くなります（日本 p.96）。死因で最も多いのは心膜の中への破裂による心タンポナーデです。ER の仕事は、診断したらすぐ心臓血管外科につなぐことです。手術室に入るまでは、破裂と臓器の虚血に目を配ります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>偽腔開存型の A 型は緊急手術</b>：日本は I/B（表34）、米国は 1/B-NR、欧州は I/B で推奨する。米欧は、安定して運べれば手術数の多い施設への転院を妥当とする（米国 2a/B-NR、欧州 IIa/B。手術を大きく遅らせないとき）。</li>
+          <li><b>脳の虚血があっても、手術を考える</b>：日本は超急性期に頸動脈の血流を戻す目的で大動脈の修復術を考慮する（IIa/C、表36）。神経症状が出てから5時間以内に手術室に入れば、改善が報告されている（p.97・p.102）。米国は出血性でない脳卒中に手術が妥当（2a/B-NR）、欧州は考慮する（IIa/B）。</li>
+          <li><b>年齢だけで手術を見送らない</b>：日本 GL に年齢の区切りはない。欧州は、80歳以上の院内死亡が手術 37.9%・内科治療 55.2% で手術のほうが低かった（症例が少なく有意差はない）と紹介したうえで、年齢そのものを手術を除く理由にしないとする（p.3623〜3624）。米国も高齢者は手術の利益を受けるとし、フレイルなど大きな禁忌があれば内科治療を選びうると書く。</li>
+          <li><b>心タンポナーデは手術室へ急ぐ</b>：日本 GL に心嚢穿刺・心膜ドレナージの記載はない。欧州は、心タンポナーデで心停止が迫るときに、手術室へ行く前の一時的な救命策として緊急の心膜穿刺を考慮するとする（本文 p.3624・Figure 34、推奨表なし）。米国 2022 には記載がない。</li>
+          <li><b>待つ間は動脈ラインで監視し、抗血栓薬を使わない</b>：米国は ICU で動脈ラインによる血圧の監視と心拍数・血圧を下げる治療を推奨する（1/B-NR）。欧州も動脈ライン・心電図・ICU を推奨する（I/B）。抗血栓薬は「ACS との見分け」の章を見る。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：A 型の推奨と、灌流障害（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（2020 GL）</th><th>米国（2022 GL 7.4.1）</th><th>欧州（2024 GL 推奨表46・48）</th></tr></thead>
+          <tbody>
+            <tr><td>偽腔開存型</td><td>緊急外科手術（I/B、表34）</td><td>すぐに外科へ相談し手術（1/B-NR）</td><td>すぐに外科へ相談し手術（I/B）</td></tr>
+            <tr><td>偽腔閉塞型</td><td>緊急手術を考慮（IIa/C）・内科治療を考慮（IIa/C）。心筋虚血・弁逆流・タンポナーデの合併は緊急手術（p.104）</td><td>速やかな手術（1/B-NR）。高リスクの画像所見がなく手術リスクが高ければ内科治療を考慮してもよい（2b/C-LD）</td><td>緊急手術（I/C）。同じ条件で待って様子を見ることを考慮してもよい（IIb/C）</td></tr>
+            <tr><td>腎・腸・下肢の灌流障害</td><td>A 型の推奨表なし（本文 p.102〜103）</td><td>すぐに上行の手術（1/B-NR）。臨床的に重大な腸の灌流障害では、上行の手術と先に腸を再灌流することのどちらも妥当（2a/C-LD、専門家が行うとき）</td><td>すぐに大動脈の手術（I/B）。腸の灌流障害では、手術の前か後に血管造影と経皮的な修復を考慮（IIa/C）</td></tr>
+            <tr><td>脳の灌流障害・脳卒中</td><td>超急性期に大動脈修復術を考慮（IIa/C、表36）</td><td>出血性でない脳卒中に手術が妥当（2a/B-NR）</td><td>手術を考慮（IIa/B）</td></tr>
+            <tr><td>冠動脈の灌流障害</td><td>表35（「ACS との見分け」の章）</td><td>推奨の行・図なし。上行の修復で冠動脈の灌流障害も直ると本文に書く（7.4.1.2）</td><td>推奨の行・図なし。冠動脈の灌流障害を術後死亡の予測因子として本文で挙げる（p.3623）</td></tr>
+            <tr><td>心タンポナーデ</td><td>記載なし</td><td>記載なし（Figure 21 で、すぐに上行・弓部の手術）</td><td>心停止が迫れば、手術室の前に緊急の心膜穿刺を考慮（本文、推奨表なし）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の急性 A 型の院内死亡は 11.3%（日本胸部外科学会 2016 年、p.59）。腸管は虚血から約4時間で壊死し、下肢は阻血が3〜4時間を超えると再灌流しても筋腎代謝症候群を起こす（p.102）。心膜穿刺で抜く量の目安は、日米欧の GL のどれにも書かれていない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="typeb">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Type B</span><span class="lg-secttl__jp">B 型：合併症と TEVAR</span></div><span class="fd__sum fdx">日本は合併症のある B 型に TEVAR（I/C）、ない B 型に内科治療（I/C）を行い、1週間以内の CT を考慮する（IIa/C）。拡大しそうな例の予防的 TEVAR は亜急性期〜慢性早期が IIa/B、急性期が IIb/B。欧州は高リスクなら14〜90日の TEVAR を考慮（IIa/B）、米国は血管内治療を考慮してもよい（2b/B-R）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>B 型は、まず合併症があるかどうかで分けます。急性期の内科治療による死亡は10% 程度と低く、急性期の手術にも危険があります（日本 p.109）。一方で、破裂や臓器の灌流障害などの合併症があると、命に関わる状態の例を除いても、内科治療の急性期死亡は23.2〜35.6% と報告されています（p.115）。合併症がなくても数日〜数週で変わることがあるので、画像をくり返します。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>合併症があれば TEVAR</b>：日本は complicated を、破裂・切迫破裂、灌流障害、続く痛みか再発する痛み、コントロールできない高血圧、大きな大動脈径や急速な拡大の5つとする（p.111）。急性・亜急性の例に TEVAR を行う（I/C、表40）。径が 50 mm を超えるときと、発症2週以内に 5 mm 以上広がったときも、切迫破裂と同じに扱う（p.112）。</li>
+          <li><b>合併症がなければ内科治療と、1週間以内の CT</b>：日本は急性期に内科治療を行い（I/C、表41）、初回の診断から1週間以内に造影 CT で経過を見ることを考慮する（IIa/C）。腹痛が出たりくり返したりすれば、造影 CT（早期相と遅延相）や血管エコーをくり返す（IIa/C）。腹部の灌流障害が疑われるときの再 CT は、第10章の表68 では I/C で、同じ GL の中で強さが違う。急性期の外科手術は推奨しない（III/C）。</li>
+          <li><b>拡大しそうな例には、亜急性期以降の TEVAR を考える</b>：日本は将来の拡大が予測される例に、亜急性期〜慢性早期（発症1年以内）の予防的 TEVAR を考慮し（IIa/B）、急性期なら考慮してもよい（IIb/B）とする。最適な時期は発症6か月以内という意見が多い（p.116）。欧州は亜急性期（14〜90日）の TEVAR を考慮（IIa/B）、米国は血管内治療を考慮してもよい（2b/B-R）とする。</li>
+          <li><b>侵襲的治療ができる施設で管理する</b>：日本は合併症のある急性例を、緊急手術（血管内治療か外科手術）ができる施設へ送る（I/C、表40）。合併症のない例も、経過中に合併症が出ることがあるので、搬送を考慮する（IIa/C、表41）。</li>
+          <li><b>最初の24時間は安静にし、その後は早く離床する</b>：日本は破裂や解離の進展が起きやすい24時間以内は安静とする（p.119）。そのあとは、心拍数・血圧を管理しながら決まった手順で離床を進めることを考慮する（IIa/C、表59）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：合併症と高リスクの特徴の定義（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2020 GL p.111・表39）</th><th>米国（2022 GL Table 27・28）</th><th>欧州（2024 GL Figure 33）</th></tr></thead>
+          <tbody>
+            <tr><td>合併症あり（complicated）</td><td>①破裂・切迫破裂 ②灌流障害 ③続く痛み・再発する痛み ④コントロールできない高血圧 ⑤大きな大動脈径・真性瘤と同じ部位の解離・急速な拡大と進展（IRAD に沿う）</td><td>破裂、分枝の閉塞と灌流障害、解離の進展（逆行性 A 型を含む）、大動脈の拡大、治まらない痛み、コントロールできない高血圧</td><td>破裂、臓器の灌流障害、解離の進展、進む拡大、3系統を超える降圧薬でも続く高血圧、12時間を超える痛み</td></tr>
+            <tr><td>合併症なし・高リスク</td><td>拡大の予測因子：60歳未満、心拍数 60/分以上、遺伝性の大動脈疾患、FDP 20 µg/mL 以上、大動脈径 40 mm 以上、偽腔径 22 mm 以上、10 mm 以上の大きな裂け目、偽腔の部分血栓化など（表39）</td><td>大動脈径 40 mm 超、偽腔径 20〜22 mm 超、裂け目 10 mm 超、小弯側の裂け目、画像の間で径が 5 mm 超増える、血性胸水、画像だけの灌流障害、3系統を超える降圧薬でも続く高血圧、12時間を超える痛み、再入院</td><td>画像：大動脈径 40 mm 超、偽腔径 20〜22 mm 超、裂け目 10 mm 超、小弯側の裂け目、径が 5 mm 超増える、血性胸水、灌流障害の所見。臨床：再入院、痛み・症状の再燃</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本 GL は、SVS/STS が①②だけを complicated とし③〜⑤を高リスクの uncomplicated に入れることを紹介したうえで、IRAD に沿って①〜⑤を complicated とする（p.111）。治療抵抗性の高血圧と続く痛みの置き場所は、米国（両方の表）と欧州（complicated 側）で違う。日本の TEVAR の時期の図（図62）は、急性〜亜急性の緊急・準緊急 TEVAR を I（C）、亜急性期〜慢性早期の予防的 TEVAR を IIa（B）、慢性期の瘤化への TEVAR を IIb（C）とする。急性期に予防的 TEVAR をためらう理由に、逆行性 A 型解離の多さがある（p.116）。表40 には、合併症のある例への、灌流障害の血管内治療（IIa/C）と急性期の外科手術（IIb/C）の行もある。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="follow">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">After discharge</span><span class="lg-secttl__jp">退院後の降圧とフォロー</span></div><span class="fd__sum fdx">日本は慢性期の血圧を 130/80 mmHg 未満とし（I/C）、β遮断薬を中心に、スタチン・抗血小板薬・禁煙指導も行う（I/C）。内科治療の後は 1・3・6・12か月に CT。欧州は収縮期 120〜129 mmHg（I/A）、米国は急性大動脈症候群の節に数値の目標を置かない。家族歴も聞く。画像の間隔と内服薬の日本の量は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>急性期を越えても、残った偽腔は何年もかけて広がり、瘤になって破れることがあります。血圧を下げると再解離が減り、拡大は CT でしか分かりません。家族に同じ病気が隠れていることもあるので、退院のときに家族歴を聞きます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は 130/80 mmHg 未満を目標にする</b>：大動脈疾患の慢性期に厳格な血圧管理を行う（I/C、表67）。良い血圧管理で再解離が約1/3に減ると報告されている（p.123）。欧州は末梢動脈・大動脈疾患の全体で収縮期 120〜129 mmHg を目指す（I/A）。米国 2022 は急性大動脈症候群の節に数値の目標を置いていない。</li>
+          <li><b>長く使う薬は β遮断薬が中心</b>：日本は合併症のない慢性 B 型に β遮断薬を長期に使う（I/C、表67）。解離のイベントと拡大を減らすエビデンスがあるのは β遮断薬だけで、目標血圧まで最大許容量を使う（p.123）。慢性期の解離では、降圧に加えてスタチン・抗血小板薬・禁煙指導も行う（I/C、表67）。抗血栓薬を控えるのは、解離を否定できていない急性期の話である。米国も長期の β遮断薬を推奨し、足りなければ ARB・ACE 阻害薬を足す（1/B-NR）。</li>
+          <li><b>内科治療の後は 1・3・6・12か月に CT</b>：日本は発症後1・3・6・12か月に CT で径と拡大の速さを見る（p.50）。慢性期は 45 mm 未満なら1年ごと、45〜55 mm なら3〜6か月ごとに評価する（PQ13）。60 mm 以上か半年で 5 mm 以上の拡大で侵襲的治療を検討する（図50）。欧州も 1・3・6・12か月（I/C）、米国は 1・6・12か月（1/B-NR）とし、その後はどちらも年1回とする。</li>
+          <li><b>家族歴を聞き、遺伝性を考える</b>：米国は家族の大動脈疾患・原因不明の突然死を何世代か聞き（1/B-NR）、60歳未満の発症などのリスク因子があれば遺伝学的検査を推奨する（1/B-NR）。欧州も少なくとも3世代の家族歴を聞く（I/B）。日本は Marfan 症候群に β遮断薬（I/B）か代わりに ARB（I/A）を使う（表50）。</li>
+          <li><b>運動は適度に続ける</b>：日本は過度に制限せず、軽〜中等度の有酸素運動を定期的に行うことが望ましいとする（PQ14）。運動中の収縮期血圧が 180 mmHg を超えない強さに決める（p.177）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：退院後の数字（日本｜米国｜欧州）と、内服薬の日本の量</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（2020 GL・JSH2025）</th><th>米国（2022 GL）</th><th>欧州（2024 GL）</th></tr></thead>
+          <tbody>
+            <tr><td>降圧目標</td><td>130/80 mmHg 未満（I/C、表67）。JSH2025 は POINT で 130/80 mmHg 以下、本文で 130/80 mmHg 未満と書く</td><td>急性大動脈症候群の節に数値なし。胸部大動脈瘤の節で 130/80 mmHg 以上なら降圧薬（1/B-NR）、130/80 mmHg 以下を目指す（本文）</td><td>収縮期 120〜129 mmHg（I/A、末梢動脈・大動脈疾患の全体）。85歳以上などは 140/90 mmHg 未満（IIa/C）</td></tr>
+            <tr><td>画像（内科治療）</td><td>1・3・6・12か月（p.50）。慢性期は 45 mm 未満で1年ごと、45〜55 mm で3〜6か月ごと（PQ13）</td><td>1・6・12か月、その後年1回（1/B-NR）</td><td>B 型・IMH は 1・3・6・12か月、その後年1回（I/C）。PAU は1か月、その後6か月ごと（I/C）</td></tr>
+            <tr><td>画像（術後）</td><td>1・6・12か月、その後12か月ごと（I/C、表43）。上行置換だけの A 型術後は 1・3・6・12か月、その後6か月ごとを考慮（IIa/C、表37）</td><td>残った病変があれば 1・6・12か月、その後年1回（1/B-NR）</td><td>TEVAR 後 1・6・12か月、その後5年目まで年1回（I/B）</td></tr>
+            <tr><td>侵襲的治療の目安</td><td>60 mm 以上か、半年で 5 mm 以上の拡大（図50）。慢性 B 型は最大短径 60 mm 以上（I/C、表42）</td><td>慢性の残存解離で径 55 mm 以上（1/B-NR）</td><td>慢性 B 型で下行の径 60 mm 以上（I/B）、55 mm 以上で考慮（IIa/C）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>内服薬（販売名）</th><th>日本の効能</th><th>高血圧の用量（日本の電子添文）</th></tr></thead>
+          <tbody>
+            <tr><td>ビソプロロール（メインテート錠）</td><td>本態性高血圧症（軽症〜中等症）など</td><td>5 mg を1日1回</td></tr>
+            <tr><td>カルベジロール（アーチスト錠）</td><td>本態性高血圧症（軽症〜中等症）など</td><td>10〜20 mg を1日1回</td></tr>
+            <tr><td>ロサルタン（ニューロタン錠）</td><td>高血圧症など。Marfan 症候群の効能はない</td><td>25〜50 mg を1日1回、100 mg まで</td></tr>
+            <tr><td>アムロジピン（ノルバスク錠）</td><td>高血圧症・狭心症</td><td>2.5〜5 mg を1日1回、10 mg まで</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本 GL は、併存疾患がなければ Ca 拮抗薬・レニン・アンジオテンシン系阻害薬・利尿薬から選ぶとし（p.50〜51）、スタチンの積極的な導入も勧める（p.123）。米国は、Marfan 症候群では必要なとき以外 Ca 拮抗薬を避けるのがよいかもしれないと書く（7.3.2）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">日本と米国・欧州で考え方を比べる3問。Q1 は下壁の ST 上昇と胸痛の人に抗血小板薬を先に飲ませるか、Q2 は B 型で血圧と脈が高い人に日本でどの静注薬から始めるか、Q3 は拡大しそうな合併症のない B 型の TEVAR の時期。答えは「日本」「米国・欧州」「教えるポイント」に分けた。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>68歳男性。突然の胸痛で救急搬送され、心電図で II・III・aVF の ST が上がっている。循環器内科から「アスピリンとプラスグレルを先に飲ませて」と言われた。その前に何を確かめるか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：A 型の 3〜15% に ACS を合併し、右冠動脈が多い（ACS GL 2018 p.83）。背部への痛み、両側の上下肢の血圧の左右差、大動脈弁逆流の雑音を確かめ、心エコーで心嚢水・弁逆流・上行のフラップを見る（図49）。疑えば造影 CT を撮る。血栓溶解は解離の疑いだけで絶対的禁忌である（ACS GL p.40）。カテーテル中に解離と分かれば、外科の準備と同時に再疎通を考慮する（IIa/C、表35）。</li>
+          <li><b>米国・欧州</b>：欧州は ADD-RS 2点未満の人で、まず心電図で STEMI を除く流れを示す（Figure 30）。北欧の登録では、手術の前に抗血小板薬2剤を飲んでいた A 型で大出血が多かった（Hansson 2019）。</li>
+          <li><b>教えるポイント</b>：ST 上昇は ACS の証拠であって、原因の証拠ではない。STEMI の再灌流を急ぐ時間の中で、数分で解離を探す手順を持っておく（9章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>B 型と診断した。血圧 186/98 mmHg、脈 104/分、痛みが強い。米国の教科書にはラベタロールの静注とある。日本ではどう始めるか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：まず静注オピオイドで痛みを取る（p.118）。禁忌がなければ β遮断薬の静注で心拍数を 60/分未満へ下げ、収縮期 100〜120 mmHg を目指す（表40 I/C・p.118）。β遮断薬が使えなければジルチアゼムで心拍数を下げる。まだ高ければニカルジピンなどを足す（p.118）。ラベタロール注は日本で販売されておらず、ヒドララジン注は解離が禁忌である。静注 β遮断薬には降圧の効能がないので、使う理由をカルテに書く。</li>
+          <li><b>米国・欧州</b>：米国は β遮断薬の静注（1/B-NR）で心拍数 60〜80/分・収縮期 120 mmHg 未満を目指し（1/C-LD）、足りなければ血管拡張薬を足す（1/C-LD）。欧州はラベタロールかエスモロールを第一にし（I/B）、目標は心拍数 60/分以下・収縮期 120 mmHg 未満（I/B）である。</li>
+          <li><b>教えるポイント</b>：「心拍数を先に、血圧はあと」という順は日米欧で同じだが、使える薬は国によって違う。血管拡張薬を先に使うと反射性頻脈で壁にかかる力が増える（10章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>合併症のない B 型。初回の CT で大動脈径 43 mm、偽腔径 24 mm、偽腔は部分的に血栓化している。3日目、痛みはない。TEVAR はいつ考えるか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：大動脈径 40 mm 以上・偽腔径 22 mm 以上・偽腔の部分血栓化は拡大の予測因子である（表39）。急性期は内科治療を行い（I/C）、1週間以内に CT を撮る（IIa/C）。予防的 TEVAR は亜急性期〜慢性早期に考慮し（IIa/B）、急性期なら考慮してもよい（IIb/B）。</li>
+          <li><b>米国・欧州</b>：欧州は高リスクの特徴があれば亜急性期（14〜90日）の TEVAR を考慮する（IIa/B）。米国は血管内治療を考慮してもよい（2b/B-R）とし、時期を決めていない。</li>
+          <li><b>教えるポイント</b>：日欧は「急性期は待ち、亜急性期に入れる」で近い。急性期に予防的 TEVAR を急がない理由の1つは、逆行性 A 型解離の多さである（日本 p.116、12章）。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会などの 2020年改訂版 大動脈瘤・大動脈解離診療ガイドライン、急性冠症候群ガイドライン、JSH2025、妊娠出産のフォーカスアップデート、PMDA の電子添文、ACC/AHA 2022 と ESC 2024 のガイドライン、ADD-RS と ADvISED、北欧の登録など、合わせて 11件。2026年12月に確認した版</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会／日本心臓血管外科学会／日本胸部外科学会／日本血管外科学会. 2020年改訂版 大動脈瘤・大動脈解離診療ガイドライン（2020年3月発行、2024年8月30日更新。表4・5・34〜36・39〜43・50・59・67・69、図49・50・62、p.16〜18・26〜29・36〜39・43・49〜51・59・93〜123・143・174〜177）</li>
+        <li>日本循環器学会. 急性冠症候群ガイドライン（2018年改訂版）（p.20・24・40・83〜84）</li>
+        <li>Japanese Society of Hypertension. The Japanese Society of Hypertension Guidelines for the Management of Elevated Blood Pressure and Hypertension 2025（JSH2025）. Hypertens Res. 2026;49:9–235（大動脈解離の項）</li>
+        <li>日本循環器学会／日本産科婦人科学会. 2026年フォーカスアップデート版 心血管疾患患者の妊娠・出産の適応、管理に関するガイドライン（p.17）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：オノアクト点滴静注用（2026年8月）、ブレビブロック注（2023年7月）、インデラル注射液（2025年8月）、ヘルベッサー注射用（2026年9月）、ペルジピン注射液（2026年10月）、ミリスロール注（2023年11月）、ニトプロ持続静注液（2021年8月）、アプレゾリン注射用（2024年7月）、モルヒネ塩酸塩注射液「第一三共」（2025年4月）、フェンタニル注射液「第一三共」（2025年4月）、メインテート錠（2026年9月）、アーチスト錠（2024年4月）、ニューロタン錠（2025年9月）、ノルバスク錠（2026年5月）</li>
+        <li>KEGG MEDICUS 医療用医薬品（ラベタロール・メトプロロールの注射剤とクレビジピンが日本で販売されていないことの確認、2026年12月）</li>
+        <li>Isselbacher EM, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146:e334–e482. doi:10.1161/CIR.0000000000001106（2.4・3.2・7.1〜7.6・9、Table 3・22〜30、Figure 6〜9・17・21・22）</li>
+        <li>Mazzolai L, et al. 2024 ESC Guidelines for the management of peripheral arterial and aortic diseases. Eur Heart J. 2024;45:3538–3700. doi:10.1093/eurheartj/ehae179（9章 急性大動脈症候群、推奨表8・44〜52、Table 16、Figure 28〜35、p.3571・3619〜3631）</li>
+        <li>Rogers AM, et al. Sensitivity of the aortic dissection detection risk score, a novel guideline-based tool for identification of acute aortic dissection at initial presentation: results from the International Registry of Acute Aortic Dissection. Circulation. 2011;123:2213–2218（PubMed 抄録）</li>
+        <li>Nazerian P, et al. Diagnostic accuracy of the aortic dissection detection risk score plus D-dimer for acute aortic syndromes: the ADvISED prospective multicenter study. Circulation. 2018;137:250–258（PubMed 抄録）</li>
+        <li>Hansson EC, et al. Preoperative dual antiplatelet therapy increases bleeding and transfusions but not mortality in acute aortic dissection type A repair. Eur J Cardiothorac Surg. 2019;56:182–188. doi:10.1093/ejcts/ezy469（PubMed 抄録）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
