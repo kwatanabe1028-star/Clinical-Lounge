@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安定冠動脈疾患（慢性冠症候群） クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 安定冠動脈疾患：模式図の部品 ---- */
+    .dgm__svg .art { fill: none; stroke: var(--lg-line); stroke-width: 1.6; }
+    .dgm__svg .plq { fill: color-mix(in srgb, var(--lg-amber) 35%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .myo { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .isc { fill: color-mix(in srgb, var(--lg-ink) 22%, #fff); }
+    .dgm__svg .mv { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.6; stroke-linecap: round; }
+    /* 地図：日米とも縦1列 */
+    #fcMap .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="安定冠動脈疾患（慢性冠症候群）">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Chronic Coronary Syndrome</span>
+      <h1 class="lg-pagehead__ttl">安定冠動脈疾患（慢性冠症候群）</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べた、安定冠動脈疾患を学ぶ・教えるための1枚です。とくに、狭窄や虚血があっても多くの人が薬の治療から始める理由と、同じ狭心症でも冠攣縮なら選ぶ薬が変わる理由を扱います。急に始まった胸痛や悪化している胸痛は<a href="../急性冠症候群_ACC-AHA-ESC-JCS/急性冠症候群_クイックリファレンス.html">急性冠症候群</a>のページで扱います。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">安定冠動脈疾患と診断したら、血行再建をするかどうかにかかわらず全員に至適薬物治療を始める。<br>血行再建を加えるのは、左主幹部病変か広い虚血があるとき、薬で抑えられない狭心症があるときに絞る。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">症状によらず</span><span class="fdx">イベントを防ぐ低用量アスピリンと目標値を目指した脂質低下療法は、症状にかかわらず行う（I/A、2022 FU 表11）。</span></li><li><span class="tag fdx">最初の検査</span><span class="fdx">日本は ESC 2019 の検査前確率の表を使い、5%未満なら必ずしも追加の検査をしない。</span></li><li><span class="tag fdx">造影の時期</span><span class="fdx">日本は、左主幹部相当の所見がない限り、至適薬物治療の前に造影を行うべきでない（III Harm/B、表7）。</span></li><li><span class="tag fdx">血行再建</span><span class="fdx">日本は左主幹部病変（I/B）と広範な虚血（I/B）に予後改善を目的に、薬でも生活が制限される狭心症（I/A）に症状改善を目的に、患者と一緒に決めて行う（2022 FU 表10）。</span></li><li><span class="tag fdx">冠攣縮</span><span class="fdx">日本の 2022 FU は、日本人の安定冠動脈疾患の約40%に冠攣縮が関わるとする（p30）。</span></li><li><span class="tag fdx">日本の薬</span><span class="fdx">ラノラジンは日本未承認で、イバブラジン（コララン）の日本の効能は慢性心不全だけである。</span></li></ul>
+
+      <figure class="dgm" id="dgmKey"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>同じ狭心症でも、虚血の起こり方で最初の薬が変わる</b><span>模式図（縮尺は実際と違う）。日本の 2022 FU は、器質的狭窄による狭心症に β遮断薬か Ca 拮抗薬を第一選択とし、日本人の安定冠動脈疾患の約40%に冠攣縮が関わるとする（p.30）。冠攣縮性狭心症では Ca 拮抗薬が第一選択で、有意狭窄のない人に β遮断薬を単独で使わない（2013 冠攣縮 GL）。微小血管の障害は、冠血流予備能（CFR）と微小循環抵抗指数（IMR）などで型を分け、型に合わせて薬を選ぶ（2023 冠攣縮 FU、欧州 ESC 2024 IIa/A）。日本の 2023 FU は、冠攣縮が否定された微小血管の障害で労作時に起きる狭心症には β遮断薬が有効とする（p.45）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="器質的狭窄の模式図。太い冠動脈のプラークで内腔が狭く、労作のときに心内膜側が虚血になる"><path class="art" d="M8 22H152M8 56H152"/><path class="plq" d="M52 56C58 36 96 36 104 56z"/><path class="go" d="M14 32H146" marker-end="url(#dgmA)"/><rect class="myo" x="8" y="70" width="144" height="62" rx="6"/><rect class="isc" x="40" y="110" width="80" height="22" rx="3"/><text x="10" y="150">労作のとき血流が足りない</text></svg><b>器質的狭窄</b><span>太い冠動脈のプラーク</span><em class="dgm__chip" data-pre="最初の薬：">β遮断薬か Ca 拮抗薬</em><small>労作で起き、安静で治まる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="冠攣縮の模式図。プラークがなくても冠動脈の一部が一時的に強く縮み、流れが止まると心筋の壁全体が虚血になる"><path class="art" d="M8 22H60C70 22 72 35 80 35C88 35 90 22 100 22H152M8 56H60C70 56 72 43 80 43C88 43 90 56 100 56H152"/><path class="thin" d="M14 39H58" marker-end="url(#dgmAs)"/><path class="blk" d="M74 33l12 12M86 33l-12 12"/><rect class="myo" x="8" y="70" width="144" height="62" rx="6"/><rect class="isc" x="40" y="70" width="80" height="62" rx="3"/><text x="10" y="150">安静時・夜間に強く縮む</text></svg><b>冠攣縮</b><span>冠動脈が一時的に強く縮む</span><em class="dgm__chip is-hot" data-pre="最初の薬：">Ca 拮抗薬</em><small>β遮断薬だけを使わない</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="微小血管の障害の模式図。太い冠動脈には狭窄がなく、心筋の中の細い血管が広がらないか縮む"><path class="art" d="M8 22H152M8 56H152"/><path class="thin" d="M14 39H146" marker-end="url(#dgmAs)"/><rect class="myo" x="8" y="70" width="144" height="62" rx="6"/><path class="mv" d="M44 70V88M44 88L32 108M44 88L56 108M116 70V88M116 88L104 108M116 88L128 108"/><text x="10" y="150">太い冠動脈は正常</text></svg><b>微小血管の障害</b><span>細い血管が広がらない・縮む</span><em class="dgm__chip" data-pre="最初の薬：">型を調べて選ぶ</em><small>CFR・IMR・誘発試験で型を分ける</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">検査前確率で検査をするかと最初の検査を決める・診断と並行して至適薬物治療を始める・血行再建は予後を変える病変と薬で抑えられない症状に使うの3ステップと、落とし穴3つ（冠攣縮を考えずに β遮断薬だけを出さない・海外の試験の薬を日本でそのまま使わない・狭窄が見えただけで PCI を決めない）</span></summary><div class="fd__body"><p class="kp1__lede">安定冠動脈疾患の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>検査前確率で、検査をするかと最初の検査を決める</b><span>日本は ESC 2019 の検査前確率の表を使い、5%未満なら必ずしも追加の検査をしない。中等度（5〜85%）なら冠動脈 CT か負荷イメージングを行う（I/A、JCS 2022 FU 表7）。欧州 2024 は危険因子の数を足した RF-CL で見積もり、閉塞性病変を除外したいとき（>5〜50%）は冠動脈 CT を優先する（I/B）</span></li>
+        <li><span class="kp1__no">2</span><b>診断と並行して、至適薬物治療を始める</b><span>日本は症状を抑えるためにβ遮断薬か Ca 拮抗薬を第一選択とし、短時間作用型の硝酸薬を発作時に使う。イベントを防ぐ低用量アスピリンと目標値を目指した脂質低下療法は、症状にかかわらず行う（I/A、2022 FU 表11）。米国は抗狭心症薬の第一選択に長時間作用型硝酸薬も含める（1/B-R）</span></li>
+        <li><span class="kp1__no">3</span><b>血行再建は、予後を変える病変と薬で抑えられない症状に使う</b><span>日本は左主幹部病変（I/B）と広範な虚血（I/B）に予後改善を目的に、薬でも生活が制限される狭心症（I/A）に症状改善を目的に、患者と一緒に決めて行う（2022 FU 表10）。ISCHEMIA 試験では、これに当たらない中等度以上の虚血の人に最初から侵襲的な戦略をとっても、死亡は減らなかった</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>冠攣縮を考えずに β遮断薬だけを出さない</b>：日本の 2022 FU は、日本人の安定冠動脈疾患の約40%に冠攣縮が関わるとする（p30）。有意狭窄のない冠攣縮性狭心症に β遮断薬を単独で使わない（JCS 2013 冠攣縮 GL クラス III）。安静時・夜間から早朝の発作なら、まず Ca 拮抗薬を使う</li>
+          <li><b>海外の試験の薬を日本でそのまま使わない</b>：ラノラジンは日本未承認で、イバブラジン（コララン）の日本の効能は慢性心不全だけである。コルヒチン 0.5 mg 1日1回と、アスピリンに足すリバーロキサバン 2.5 mg 1日2回は、日本の添付文書に冠動脈疾患の効能がない</li>
+          <li><b>狭窄が見えただけで PCI を決めない</b>：日本の診療報酬は、待機的な PCI に、機能的虚血の原因である狭窄か、90%以上の狭窄であること（それ以外は複数の医師のカンファレンスで検討）を求める（令和8年度 留意事項通知）。中等度の狭窄は FFR 0.80 以下か iFR 0.89 以下で虚血の原因と判断する（日本 I/A）</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>安定冠動脈疾患と診断したら、血行再建をするかどうかにかかわらず、全員に薬の治療を始めます。
+
+まず、検査をするかどうかを検査前確率で決めます。日本のガイドラインは、年齢・性別・症状の性状から閉塞性の冠動脈疾患がある見込みを読む、欧州2019年の表を使います。5%未満なら、必ずしも追加の検査は要りません。5から85%の中等度なら、冠動脈CTか負荷イメージングを行います。欧州の2024年版は危険因子の数も足す新しいモデルに変え、多くの人で見込みが低めに出ます。
+
+次に薬です。症状を抑える第一選択は、β遮断薬かカルシウム拮抗薬です。発作のときはニトログリセリンを舌下で使います。そのうえで、症状があってもなくても、低用量アスピリンと、目標値を目指した脂質を下げる治療を行います。日本のスタチンの承認用量は、アトルバスタチンなら20ミリグラムが上限で、欧米の高強度の量に届かないことがあります。届かなければエゼチミブなどを足します。海外のガイドラインに出てくるラノラジンは日本では使えず、コルヒチンにも冠動脈疾患の効能はありません。
+
+ここで日本で大事なのが冠攣縮です。日本の2022年のフォーカスアップデートは、安定冠動脈疾患の約40%に冠攣縮が関わるとしています。夜間から早朝の安静時に起きる発作なら、カルシウム拮抗薬を使い、β遮断薬だけを出すことはしません。
+
+では、カテーテル治療はいつ必要でしょうか。ISCHEMIA試験では、中等度以上の虚血がある約5000人を、最初からカテーテル検査と血行再建に進む群と、まず薬で治療する群に分けました。左主幹部病変や心機能の低い人は除いています。約3年で、心血管イベントにも死亡にも差はありませんでした。2026年に出た約10年の報告でも、全死亡は減っていません。
+
+ですから血行再建は、左主幹部病変や広い虚血で予後を良くしたいとき、薬で生活が制限されるほどの狭心症があるときに、患者さんと一緒に決めて行います。どの狭窄を治すかは、負荷検査の虚血と造影の狭窄が合っていればそのまま決め、負荷検査の結果がないか、合わない中等度の狭窄は、FFRで虚血の原因かを確かめます。日本の保険も、待機的なカテーテル治療には、虚血の原因である狭窄か90%以上の狭窄であることを原則として求めています。糖尿病のある多枝病変や心機能の低い人ではバイパス手術が第一になります。
+
+最後に、症状が変わらなければ、定期的な画像検査やカテーテル検査はしません。症状が増えたときや心機能が落ちたときが、もう一度評価するきっかけです。
+
+まとめると、薬の治療が土台で、血行再建はその上に、理由がはっきりしたときに加えます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国・欧州の量や使い方には、日本の承認用量・効能を超えるものがあります）。米国の GL は公式本文を出版社から取得できず、手元の誌面の写しと公式の要約で確かめました。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#test" data-short="検査"><span class="n">2</span>検査の選び方</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">3</span>早見：薬物治療と血行再建</a></li>
+      <li><a href="#dx" data-short="病型"><span class="n">4</span>病型と定義</a></li>
+      <li><a href="#ptp" data-short="検査前確率"><span class="n">5</span>検査前確率</a></li>
+      <li><a href="#risk" data-short="リスク"><span class="n">6</span>リスク層別化</a></li>
+      <li><a href="#angina" data-short="抗狭心症薬"><span class="n">7</span>抗狭心症薬</a></li>
+      <li><a href="#prev" data-short="二次予防"><span class="n">8</span>二次予防</a></li>
+      <li><a href="#revasc" data-short="血行再建"><span class="n">9</span>血行再建の適応</a></li>
+      <li><a href="#pci" data-short="PCI後"><span class="n">10</span>PCI 後の抗血栓療法</a></li>
+      <li><a href="#vsa" data-short="冠攣縮"><span class="n">11</span>冠攣縮性狭心症と INOCA</a></li>
+      <li><a href="#periop" data-short="周術期"><span class="n">12</span>非心臓手術の周術期</a></li>
+      <li><a href="#follow" data-short="フォロー"><span class="n">13</span>フォローと再評価</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">14</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日米欧とも、<b>急性冠症候群を除く → 検査前確率で検査を選ぶ → 薬物治療を始める → 高リスクか薬で抑えられない症状なら造影と血行再建</b>の順です。違うのは、見込みの見積もり方（日本は ESC 2019 の表、欧州 2024 は危険因子を足す RF-CL）と、日本では使えない薬があることです。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>検査前確率で検査を選び、薬の治療を土台に、高リスクか薬で抑えられない症状なら造影へ</b><span>日本と欧州の図を、外来で診る順に並べた。どちらも、高リスクの特徴がなければ薬の治療を続け、血行再建は理由がはっきりしたときに加える。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS 2022 FU 図4〜6・表7〜11）</p><div class="fc__box"><span class="fc__t">急性冠症候群を除く</span><span class="fc__sub">急な・悪化する胸痛は別のページ</span></div><div class="fc__arrow"><span>安定した症状</span></div><div class="fc__box"><span class="fc__t">検査前確率と臨床的尤度</span> <span class="fc__cls">I/A</span><span class="fc__sub">表4 に危険因子・心電図を足す</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">非侵襲的検査</span> <span class="fc__cls">I/A</span><span class="fc__sub">中等度なら冠動脈 CT か負荷画像</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">至適薬物治療を始める</span><span class="fc__sub">抗狭心症薬・アスピリン・スタチン</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>高リスクの特徴か、薬で抑えられない症状？</span><small>左主幹部相当・広い虚血を含む</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">冠動脈造影と FFR/iFR</span><span class="fc__sub">虚血の証明がないか合わない狭窄に</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">血行再建</span><span class="fc__sub">左主幹部・広範な虚血・症状</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">至適薬物治療を続ける</span> <span class="fc__cls">I/B</span><span class="fc__sub">症状が変われば再評価</span></div></div></div></div></div><p class="fc__foot">図4（p.19）・図6（p.29）・表7〜11（p.22〜32）から組んだ。左主幹部相当の所見がない限り、至適薬物治療の前に造影を行わない（III Harm/B、表7）。造影は、薬で抑えられない狭心症に I/B、高リスクが強く疑われるときに I/C、非侵襲的検査を受けられないか結論が出ないときに IIa/C（表8）。FFR/iFR で虚血の原因を決めるのは I/A、画像の虚血と造影の狭窄が一致すれば FFR は測らない（III No benefit/C、表9）。血行再建は、左主幹部病変と広範な虚血が I/B、生活が制限される狭心症が I/A。心不全・左室機能障害・進行した腎臓病・フレイルでは利益と危険を一人ずつ比べる（IIa/C、表10）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2024 Figure 6〜7・推奨表3/13/14）</p><div class="fc__box"><span class="fc__t">急性冠症候群を除く</span><span class="fc__sub">疑えば救急へ・トロポニン（I/B）</span></div><div class="fc__arrow"><span>安定した症状</span></div><div class="fc__box"><span class="fc__t">RF-CL で尤度を見積もる</span> <span class="fc__cls">I/B</span><span class="fc__sub">症状の点数と危険因子の数</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">最初の検査を尤度で選ぶ</span> <span class="fc__cls">I/B</span><span class="fc__sub">&gt;5% なら冠動脈 CT か機能的画像</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">生活習慣と薬の治療を始める</span><span class="fc__sub">抗狭心症薬と疾患修飾の薬</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>高リスクか、治療抵抗性の症状？</span><small>高度の虚血・高リスクの解剖</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">冠動脈造影 ± FFR/iFR</span> <span class="fc__cls">I/A</span><span class="fc__sub">高リスクなら症状を問わない</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">血行再建</span><span class="fc__sub">予後か症状を良くする</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">治療を続ける</span><span class="fc__sub">定期の画像検査はしない</span></div></div></div></div></div><p class="fc__foot">高リスクの基準は推奨表14（p.40）。原図（Figure 7、p.36）にある2つの道は、図を簡単にするため省いた。見込みがとても高い人、薬で抑えられない重い症状、低い運動量で起きる狭心症、イベントのリスクが高い人では、最初の検査として造影に進む（I/C、推奨表11）。造影で閉塞性の狭窄がなければ、冠機能検査で ANOCA/INOCA の型を調べる（検査の選び方・冠攣縮の章）。米国 2023 CCD GL も、症状が変わらなければ定期の冠動脈 CT・負荷試験を行わず（3: No Benefit/B-R）、定期の造影は 3: Harm/B-NR とする。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="test">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Choosing the first test</span><span class="lg-secttl__jp">検査の選び方</span></div>
+      <p class="lede"><b>見込みが低ければ検査を見送り、中くらいなら冠動脈 CT か負荷イメージングを選ぶ</b>のは、日本も欧州も同じです。とても高い（&gt;85%）とき、日本はそれでも冠動脈 CT か負荷イメージングを先に行い、左主幹部相当の所見があれば（CT だけ・負荷イメージングだけの施設では評価困難のときも）造影に進み、それ以外の狭窄・虚血なら至適薬物治療を始めて、抵抗性の症状が残れば造影に進みます。欧州は最初から侵襲的冠動脈造影を選びます。日本の 2022 FU は、施設で使える検査ごとに3つの流れを示します。冠動脈 CT は狭窄がないことを確かめる（除外）のが得意で、負荷イメージングは虚血の量を測ってリスクを決めるのが得意です。</p>
+      <!--FLOW:test--><figure class="fc fc--ch" id="fcTest"><figcaption class="fc__cap"><b>見込みが低ければ検査を見送り、中くらいなら冠動脈 CT か負荷イメージング</b><span>日本は施設で使える検査で流れを3つに分け、欧州は尤度の5つの区分で最初の検査を決める。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS 2022 FU 図4・表7）</p><div class="fc__box"><span class="fc__t">検査前確率と臨床的尤度</span> <span class="fc__cls">I/A</span><span class="fc__sub">表3〜5</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">施設で使える検査で選ぶ</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">冠動脈 CT だけ</span><span class="fc__sub">除外に使う（rule-out）</span></div><div class="fc__box"><span class="fc__t">負荷イメージングだけ</span><span class="fc__sub">確定に使う（rule-in）</span></div><div class="fc__box"><span class="fc__t">両方ある</span><span class="fc__sub">確率で選ぶ（PTP-guided）</span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">冠動脈 CT・負荷イメージングの結果で分ける</p><div class="fc__grid fc__grid--w"><div class="fc__box fc__box--x"><span class="fc__t">狭窄・虚血なし</span><span class="fc__sub">経過観察。INOCA の評価を考える</span></div><div class="fc__box fc__box--x"><span class="fc__t">左主幹部以外の狭窄・虚血か評価困難</span><span class="fc__sub">CT の後は負荷画像か FFR-CT（IIa/B）、そのうえで至適薬物治療</span></div><div class="fc__box fc__box--x"><span class="fc__t">左主幹部相当の所見か評価困難</span><span class="fc__sub">造影へ。左主幹部相当 IIa/B、評価困難 IIa/C</span></div></div></div><p class="fc__foot">原図は検査の結果を3つに分け、冠動脈 CT だけ・負荷イメージングだけの施設では「評価困難」を真ん中と右の両方に置く（複数の検査ができる施設では真ん中だけ）。右の箱の造影は、左主幹部相当が薬の調整の前でも IIa/B（表7）、評価困難が IIa/C（表8）。至適薬物治療で抵抗性の症状が残れば、侵襲的冠動脈造影に進む。高リスクが強く疑われるときの造影は I/C（表8）。5%未満は必ずしも検査を要さず、症状がないかほとんどない人では、除外の補助に冠動脈石灰化スコアか運動負荷心電図を選択的に考慮してもよい（IIb/B）。中等度の見込みでは冠動脈 CT か負荷イメージング（I/A）。CKD では冠動脈 CT と負荷灌流 MRI を勧めない。左室駆出率が低い人には、この流れを使わない（p.20）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2024 Figure 6・推奨表3/13）</p><div class="fc__box"><span class="fc__t">RF-CL で尤度を見積もる</span> <span class="fc__cls">I/B</span><span class="fc__sub">所見で補正（I/C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">尤度の区分で最初の検査を選ぶ</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">5%以下</span> <span class="fc__cls">IIa/B</span><span class="fc__sub">検査の見送りを考える</span></div><div class="fc__box"><span class="fc__t">&gt;5〜15%</span><span class="fc__sub">石灰化スコアでの見直しを考慮（IIa/B）か CT</span></div><div class="fc__box"><span class="fc__t">&gt;15〜50%</span> <span class="fc__cls">I/B</span><span class="fc__sub">冠動脈 CT か機能的画像</span></div><div class="fc__box"><span class="fc__t">&gt;50〜85%</span> <span class="fc__cls">I/B</span><span class="fc__sub">機能的画像（PET・SPECT・MRI・心エコー）</span></div><div class="fc__box"><span class="fc__t">&gt;85%</span> <span class="fc__cls">I/C</span><span class="fc__sub">侵襲的冠動脈造影</span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>最初の検査で決まらない？</span><small>機能的な意味が分からない狭窄など</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>決まらない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">もう一方の非侵襲的検査</span> <span class="fc__cls">I/B</span><span class="fc__sub">CT の後なら FFR-CT も（IIb/B）</span></div><div class="fc__arrow"><span>まだ決まらない</span></div><div class="fc__box fc__box--x"><span class="fc__t">侵襲的冠動脈造影と冠機能検査</span> <span class="fc__cls">I/B</span><span class="fc__sub">閉塞性 CAD か ANOCA/INOCA かを決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>決まった</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">結果で治療を決める</span><span class="fc__sub">高リスクなら造影（I/A）</span></div></div></div></div></div><p class="fc__foot">&gt;50〜85% は機能的画像が向き、&gt;85% は造影から始める（Figure 6）。CT の後に機能的画像（I/B）、機能的画像の後に CT を使うのは &gt;5〜50% の人（I/B、推奨表13）。&gt;5〜50% で冠動脈 CT は閉塞性病変の診断とリスクの推定に I/A、除外に優先するのは I/B。eGFR 30 未満では冠動脈 CT を勧めない（III/C）。米国 2021 胸痛 GL は中〜高リスクで冠動脈 CT と負荷画像をどちらも 1 とし、65歳未満は冠動脈 CT、65歳以上は負荷試験が向くとする。</p></div></div></figure><!--/FLOW:test-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>中等度の見込みでは、冠動脈 CT か負荷イメージング</b>：日本 I/A（2022 FU 表7）。どの検査にするかは心拍数・腎機能・運動耐容能など患者の特徴で選ぶ（I/C）。欧州は >5〜50% の除外に冠動脈 CT を優先し（I/B）、>15〜85% で負荷心エコー・SPECT/PET・負荷 MRI（各 I/B）。米国 2021 胸痛 GL は、中〜高リスクで冠動脈 CT と負荷画像をどちらも 1 とする。</li>
+          <li><b>見込みが低ければ、検査をしないことも選ぶ</b>：日本は 5%未満で必ずしも検査を要さず、症状がないかほとんどない人では、除外の補助に冠動脈石灰化スコアか運動負荷心電図を選択的に考慮してもよい（IIb/B、表7）。欧州は 5%以下で検査の見送りを考える（IIa/B）。米国 2021 胸痛 GL は、低リスクなら検査を先送りでき（1/B-NR）、行うなら石灰化スコア（2a/B-R）か、心電図を判読できる人の運動負荷心電図（2a/B-NR）とする。</li>
+          <li><b>冠動脈 CT で決まらなければ、機能の検査を足す</b>：日本は負荷イメージングか FFR-CT（IIa/B）。欧州は機能的画像（I/B）、40〜90%の狭窄に FFR-CT（IIb/B）。米国は 40〜90%の狭窄に FFR-CT か負荷試験（2a）。</li>
+          <li><b>侵襲的冠動脈造影を最初の検査にしない</b>：日本は、左主幹部相当の所見がない限り、至適薬物治療の前に造影を行うべきでない（III Harm/B、表7）。冠動脈 CT と最初の造影を比べた DISCHARGE 試験では、3.5年の心血管死・心筋梗塞・脳卒中は同程度で（HR 0.70、95%CI 0.46〜1.07）、重い手技の合併症は CT から始めたほうが少なかった。</li>
+          <li><b>腎機能が悪ければ、冠動脈 CT と負荷 MRI を避ける</b>：日本は CKD に冠動脈 CT と負荷灌流 MRI を勧めない（図4 注）。欧州は eGFR 30 未満を含む条件で冠動脈 CT を使わない（III/C）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：検査ごとの強さと、日本の保険の条件（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>日本（JCS 2022 FU・2018 診断 GL）</th><th>米国・欧州（ESC 2024・AHA/ACC 2021 胸痛 GL）</th></tr></thead>
+          <tbody>
+            <tr><td>運動負荷心電図</td><td>検査前確率が80%以上か19%以下のとき妥当。日本では医師の監視が要る（2022 FU p21〜22）。虚血の判定は水平型・下降型の ST 下降 0.1 mV 以上（2018 診断 表8）</td><td>欧州：画像が使えないときの代わり（IIb/B）。安静時 ST 下降 0.1 mV 以上・左脚ブロック・ジギタリス内服中は診断に使わない（III/C）。米国（2021 胸痛 GL）：低リスクの選んだ人と、中〜高リスクで運動ができ心電図を判読できる人に 2a</td></tr>
+            <tr><td>冠動脈 CT（CCTA）</td><td>中等度で CCTA か機能イメージング（I/A）。CAC スコア 1000 超・頻脈・不整脈・腎障害では不向き（p17）</td><td>欧州：>5〜50% で I/A（診断と MACE リスクの推定）。米国：中〜高リスクで 1。65歳未満で予防治療を受けていない人に向く</td></tr>
+            <tr><td>FFR-CT</td><td>CCTA で結論が出ないとき機能検査か FFR-CT（IIa/B、2022 FU 表7）<span class="sub">保険（E200-2）：施設基準あり（200床以上・経皮的冠動脈形成術など K546〜K550 を合わせて年100例以上など）。冠動脈 CT だけでは治療方針を決められない理由を書いた説明書面が要る。陰性なのに90日以内にカテーテル検査をすると、主な方だけ算定</span></td><td>欧州：近位〜中部の 40〜90% 狭窄で IIb/B。米国：40〜90% 狭窄で 2a</td></tr>
+            <tr><td>負荷心エコー・SPECT・PET・負荷 MRI</td><td>SPECT：中等度以上の典型的狭心痛などで I/B/B/I（2018 診断 表22）。負荷エコー：可能性が中等度以上で I/B/B/IVa（表20）。13N-アンモニア PET：I/B/A/IVa（表33）。負荷灌流 MRI：IIa/B/B/II（表38）</td><td>欧州：>15〜85% で負荷エコー・SPECT か（できれば）PET・負荷 CMR がいずれも I/B。米国：中〜高リスクで負荷画像 1</td></tr>
+            <tr><td>侵襲的冠動脈造影（ICA）と FFR/iFR</td><td>薬でも抑えられない狭心症に ICA（I/B、表8）。高リスク（左主幹部相当など）が強く疑われれば I/C、非侵襲的検査を受けられないか、結論が出なければ IIa/C。血行再建の対象にならない人のリスク評価だけの ICA は III Harm/B。FFR・iFR で虚血の原因狭窄を決める（I/A、表9）。画像の虚血と造影の狭窄が一致すれば FFR は測らず（III No benefit/C）、一致しなければ測定を考える（IIa/B）<span class="sub">保険：FFR は D206 注4 の加算。待機的 PCI には、機能的虚血の原因である狭窄か90%以上の狭窄であることなどの要件がある（K546・K549）</span></td><td>欧州：尤度 >85%、治療抵抗性、低い運動量で起きる狭心症、高リスクで ICA（I/C）。中等度狭窄（40〜90%）は FFR/iFR（I/A）。米国：虚血評価のない中等度狭窄は PCI の前に FFR/iFR（1/A）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の 2018 診断 GL の推奨は4列（推奨クラス／エビデンスレベル／Minds 推奨グレード／Minds エビデンス分類）で書いた。日本の保険の条件は、令和8年度（2026年度）の点数表と留意事項通知で確かめた。</p>
+      </div></details>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：薬物治療と血行再建</span></div>
+      <p class="lede">薬は<b>症状を抑える薬と、イベントを防ぐ薬の2本立て</b>です。血行再建は、予後を良くする目的と症状を良くする目的を分けて考えます。日本で使えない薬・効能のない薬は、その場に書きました。</p>
+      <div class="box">
+        <h3>薬物治療 <span class="en">JP · US/EU</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>目的</th><th>日本（JCS 2022 FU・2020 抗血栓 FU・JAS 2022）</th><th>米国・欧州（AHA/ACC 2023・ESC 2024）</th></tr></thead>
+          <tbody>
+            <tr><td>発作を止める</td><td>短時間作用型の硝酸薬（ニトロペン舌下 0.3〜0.6 mg など）</td><td>欧州 I/B、米国 1/B-NR</td></tr>
+            <tr><td>症状を抑える（第一選択）</td><td>β遮断薬か Ca 拮抗薬。冠攣縮が疑われれば Ca 拮抗薬</td><td>欧州：β遮断薬と／または Ca 拮抗薬（I/B）。米国：β遮断薬・Ca 拮抗薬・長時間作用型硝酸薬のどれか（1/B-R）</td></tr>
+            <tr><td>症状を抑える（追加）</td><td>長時間作用型硝酸薬・ニコランジル。ラノラジンは日本未承認、イバブラジンは狭心症の効能なし</td><td>欧州：長時間作用型硝酸薬かラノラジン（IIa/B）、ニコランジル（IIb/B）。米国：ラノラジン（1/B-R）</td></tr>
+            <tr><td>血栓を防ぐ</td><td>PCI をしていない人：アスピリン 81〜100 mg（I/A、2020 FU 表19）</td><td>欧州：アスピリン 75〜100 mg（I/B）、代わりにクロピドグレル（I/A、MI か PCI の既往）。米国：81 mg（1/A）</td></tr>
+            <tr><td>LDL を下げる</td><td>最大耐用量のストロングスタチン（JAS FQ18 推奨）。目標は二次予防 &lt;100 mg/dL、4つの病態のどれかを合併すれば &lt;70 mg/dL を目標に薬を使う（JAS FQ19、推奨A）。2022 FU は超高リスクか中等度以上の虚血で 50%以上の低下かつ &lt;70 mg/dL を推奨</td><td>欧州：&lt;55 mg/dL かつ 50%以上の低下（I/A）。米国 2026 脂質 GL：超高リスク &lt;55 mg/dL（1/A）、それ以外 &lt;70 mg/dL（1/A）</td></tr>
+            <tr><td>糖尿病・肥満・炎症</td><td>2型糖尿病に SGLT2 阻害薬・GLP-1 受容体作動薬を考慮してもよい（2022 FU 本文）。コルヒチンは推奨なし・効能外</td><td>2型糖尿病に SGLT2 阻害薬・GLP-1 受容体作動薬（欧州・米国とも I/1、A）。欧州：糖尿病のない BMI 27 以上にセマグルチド（IIa/B）、コルヒチン 0.5 mg（IIa/A）。米国：コルヒチン 2b/B-R</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>血行再建の適応 <span class="en">JP · US/EU</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（JCS 2022 FU 表10・2018 血行再建 GL）</th><th>米国・欧州（AHA/ACC 2023・ESC 2024）</th></tr></thead>
+          <tbody>
+            <tr><td>左主幹部病変</td><td>心血管リスク低減のため血行再建（I/B、表10）。CABG I/A、PCI は SYNTAX スコアと分岐部の2ステントの要否で I〜III（2018 表13）</td><td>欧州：血行再建（I/A）。CABG を全体として優先（I/A）、SYNTAX 22以下なら PCI も（I/A）。米国：CABG で生存改善（1/B-R）、選んだ人の PCI（2a/B-NR）</td></tr>
+            <tr><td>広い虚血・多枝病変</td><td>広範な虚血に共同意思決定で血行再建（I/B）。予後改善の適応に左室の10%以上の虚血（2018 表9）</td><td>欧州（LVEF >35%）：機能的に有意な3枝病変（I/A）、近位 LAD を含む1〜2枝（I/B）。米国：多枝病変で心血管イベントを減らす（2a/B-R）。薬だけと比べた生存の推奨はない</td></tr>
+            <tr><td>糖尿病の多枝病変</td><td>CABG が第一選択（I/A、2018 表18）</td><td>欧州：CABG を PCI より優先（I/A）。米国：LAD を含めば CABG（1/A）</td></tr>
+            <tr><td>低心機能（LVEF 35%以下）</td><td>多枝・LAD に CABG（I/B、2018 表16）。心不全 GL 2025：LVEF &lt;35% で CABG（I/B-R）、PCI は代替として考慮してもよい（IIb/B-NR）</td><td>欧州：手術できる多枝病変は CABG（I/B）、PCI は手術リスクが高いとき（IIb/B）。米国：CABG（1/B-R）</td></tr>
+            <tr><td>薬で抑えられない狭心症</td><td>生活が制限される狭心症に、共同意思決定で血行再建（I/A、表10）</td><td>欧州 I/A、米国 1/A</td></tr>
+          </tbody></table></div>
+        <p class="derived">薬の量と日本の効能は「抗狭心症薬」と「二次予防」、PCI 後の2剤の期間は「PCI 後の抗血栓療法」の表にある。</p>
+      </div>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Definitions</span><span class="lg-secttl__jp">病型と定義</span></div><span class="fd__sum fdx">日本の 2022 FU は ESC 2019 の CCS I〜VI を示す。典型的狭心症は、胸骨下の締めつけ・労作か精神的ストレスで悪化・安静か硝酸薬で5分以内に軽快の3つで決める。日本の INOCA は、数週間以上安定した症状・虚血の客観的所見・50%以上の狭窄も FFR 0.80 以下もないことの3つを満たすもの。INOCA の型は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心筋の虚血は、太い冠動脈が狭くて労作のときに血液が足りなくなるほかに、冠動脈が一時的に強く縮む（冠攣縮）ことでも、細い血管（微小血管）の広がりが悪いことでも起きます。慢性冠症候群は、急性冠症候群以外のこうした状態をまとめた呼び名で、原因によって効く薬も検査も変わります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>慢性冠症候群は6つの型に分けられる</b>：日本の 2022 FU は ESC 2019 の CCS I〜VI を示し、扱うのは I（安定した CCS）・II（新規の心不全・左室機能障害）・IV（ACS か血行再建から1年以上）・VI（無症状の冠動脈病変）と、eGFR 30 未満の人とする。III（ACS 後1年未満・最近の血行再建）と V（INOCA）はこの FU の対象外（図1）。</li>
+          <li><b>典型的狭心症は3つの特徴で決める</b>：胸骨の下の締めつけ、労作か精神的ストレスで悪くなる、安静か硝酸薬で5分以内に良くなる。3つで典型的、2つで非典型的とする（2022 FU p11）。米国 2021 胸痛 GL は「非典型的」と呼ばず、心臓性・心臓性の可能性・非心臓性で表す（1/C-LD）。</li>
+          <li><b>INOCA と ANOCA</b>：日本の INOCA は、数週間以上安定した症状、虚血の客観的な所見、50%以上の狭窄も FFR 0.80 以下もないこと、の3つを満たすもの（2023 FU p14〜15）。欧州は、造影で閉塞性病変のない狭心症を ANOCA、そのうち虚血が証明されたものを INOCA と呼ぶ。</li>
+          <li><b>冠攣縮と微小血管障害は重なる</b>：INOCA のメタ解析では、冠攣縮 40%、冠微小循環障害 41%、両方 23%（2023 FU p16）。</li>
+          <li><b>急に始まった・悪化している胸痛は別の道</b>：欧州は ACS が疑われればすぐ救急へ紹介するか、高感度トロポニンを繰り返す（I/B）。診断と治療は<a href="../急性冠症候群_ACC-AHA-ESC-JCS/急性冠症候群_クイックリファレンス.html">急性冠症候群</a>のページへ。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：狭心症の重さの分け方と、INOCA の型（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（JCS 2022 FU・2023 冠攣縮 FU）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>症状の評価</td><td>患者報告アウトカム（シアトル狭心症質問票など）を最初と、その後も定期的に評価（IIa/B、表3）。CCS 分類 III 以上、3〜4 METs で症状が出る人は死亡率が高い（p14〜15）</td><td>欧州：症状の性状を詳しく評価（I/C）。情動ストレスで起きる胸痛、労作時の息切れ・めまいなどは狭心症相当の症状と考える（IIa/B）</td></tr>
+            <tr><td>INOCA の型</td><td>EAPCI の5つの型（2023 FU 表5）。冠微小循環障害はタイプ1〜4（表7）</td><td>欧州：内皮機能障害、拡張の障害、心外膜の冠攣縮、微小血管攣縮、その組み合わせ、はっきりしない反応の6つ</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="ptp">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pre-test probability</span><span class="lg-secttl__jp">検査前確率</span></div><span class="fd__sum fdx">日本は ESC 2019 の表4 で見積もり、所見を足して臨床的尤度にする（I/A）。5%未満は必ずしも検査を要さず、15%を超えると検査が最も役立つ。欧州 2024 は危険因子の数を足す RF-CL に変え（I/B）、多くの人で表4 より低く、30代の男性と危険因子の多い人では高く出ることもある。表4 と RF-CL の症状3点の列は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>同じ検査でも、検査の前の見込みで結果の意味が変わります。見込みが低い人に検査を重ねると偽陽性が増え、要らない造影につながります。2022 FU の例では、感度85%・特異度95%の検査を検査前確率15%の人に使うと、陽性で75%、陰性で3%になります（p16）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は ESC 2019 の表で見積もる</b>：2022 FU は当面、年齢・性別・症状の性状で読む表4 の使用を推奨し、日本独自のモデルはまだない（p12）。検査前確率と臨床的尤度を系統的に評価する（I/A、表3）。</li>
+          <li><b>危険因子や心電図で見込みを上げ下げする</b>：日本は、病歴・危険因子、安静時心電図の異常 Q 波・ST-T 異常、心エコーの壁運動異常、脂質・血糖の異常を加えて臨床的尤度にする（表5）。</li>
+          <li><b>欧州 2024 は危険因子の数を足す RF-CL に変えた</b>：症状の点数（0〜3点）と危険因子の数（0〜5）で読む（I/B）。多くの人で表4 より低めに出るが、30代の男性と、危険因子の多い人（とくに女性）では高めに出ることもある。60〜69歳の男性で典型的な症状なら、表4 の44%に対して RF-CL は32〜39%になる。</li>
+          <li><b>区切りは日本と欧州で少し違う</b>：日本は5%未満で必ずしも検査を要さず、15%を超えると検査が最も役立ち、5〜15%は臨床的尤度で判断する（表4 注）。欧州は5%以下で検査の見送りを考え（IIa/B）、>5〜15%は冠動脈石灰化スコアでの見直しを考慮する（IIa/B）。</li>
+          <li><b>米国も同じデータの表を使う</b>：米国 2021 胸痛 GL の表（Figure 11）は、日本の表4 の典型的狭心症とほぼ同じ値を上限（≤）で示し（30〜39歳の男性だけ ≤4%）、15%以下では臨床判断で検査を考える。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：検査前確率の表（日本の表4）と、欧州の RF-CL（症状3点の列）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>年齢</th><th>典型的狭心症<br>男性／女性</th><th>非典型的狭心症<br>男性／女性</th><th>非狭心症性<br>男性／女性</th><th>呼吸困難<br>男性／女性</th></tr></thead>
+          <tbody>
+            <tr><td>30〜39</td><td class="num">3%／5%</td><td class="num">4%／3%</td><td class="num">1%／1%</td><td class="num">0%／3%</td></tr>
+            <tr><td>40〜49</td><td class="num">22%／10%</td><td class="num">10%／6%</td><td class="num">3%／2%</td><td class="num">12%／3%</td></tr>
+            <tr><td>50〜59</td><td class="num">32%／13%</td><td class="num">17%／6%</td><td class="num">11%／3%</td><td class="num">20%／9%</td></tr>
+            <tr><td>60〜69</td><td class="num">44%／16%</td><td class="num">26%／11%</td><td class="num">22%／6%</td><td class="num">27%／14%</td></tr>
+            <tr><td>70〜</td><td class="num">52%／27%</td><td class="num">34%／19%</td><td class="num">24%／10%</td><td class="num">32%／12%</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本：JCS 2022 FU 表4（p12）。ESC 2019（Knuuti 2020）の表の日本語訳。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>年齢</th><th>男性 症状3点<br>危険因子 0〜1／2〜3／4〜5</th><th>女性 症状3点<br>危険因子 0〜1／2〜3／4〜5</th></tr></thead>
+          <tbody>
+            <tr><td>30〜39</td><td class="num">9／14／22%</td><td class="num">2／5／10%</td></tr>
+            <tr><td>40〜49</td><td class="num">14／20／27%</td><td class="num">4／7／12%</td></tr>
+            <tr><td>50〜59</td><td class="num">21／27／33%</td><td class="num">6／10／15%</td></tr>
+            <tr><td>60〜69</td><td class="num">32／35／39%</td><td class="num">10／14／19%</td></tr>
+            <tr><td>70〜80</td><td class="num">44／44／45%</td><td class="num">16／19／23%</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州：ESC 2024 Figure 4（早期公開版 p.25）。症状3点は、胸の締めつけ・ストレスで悪化・安静か硝酸薬で5分以内に軽快の3つを満たすもの（旧来の典型的狭心症）。危険因子は、早発性冠動脈疾患の家族歴、喫煙（現在か過去）、脂質異常症、高血圧、糖尿病の5つ。症状0〜2点の値は原典の図にある。このページは入力欄を置かず、表を読むだけにした。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="risk">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Risk stratification</span><span class="lg-secttl__jp">リスク層別化</span></div><span class="fd__sum fdx">日本は年3%以上を高リスクとし、左主幹部相当の所見を表6 に示す。高リスクが強く疑われれば造影（I/C）、左主幹部相当なら薬の調整の前でも造影を考慮（IIa/B）、なければ保存的治療を続ける（I/B）。血行再建の対象にならない人に、リスク評価だけの造影はしない（III Harm/B）。欧州は高リスクなら症状を問わず造影（I/A）。所見は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>血行再建で予後が良くなるのは、イベントが起きやすい解剖や虚血の量をもつ人に限られます。検査の結果を、年間の心血管死・心筋梗塞の起きやすさに置き換えて考えると、造影に進む人を絞れます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>年間のイベント率で3段に分ける</b>：日本の 2018 診断 GL は、年3%以上を高リスク、年1〜3%を中リスクとし、負荷エコーが正常なら年1%未満とする（p125〜127）。米国も、年間の心血管死・非致死性心筋梗塞を &lt;1%・1〜3%・&gt;3% に分ける（1/B-NR）。</li>
+          <li><b>左主幹部相当の所見は検査ごとに決まっている</b>：日本は、年間の死亡・心筋梗塞が5%を超えるのに相当する所見を表6 にまとめる（下の表）。</li>
+          <li><b>高リスクなら造影に進む</b>：日本は、症状と非侵襲的検査の結果から高リスク（左主幹部相当など）が強く疑われれば造影を行い（I/C、2022 FU 表8）、非侵襲的画像で左主幹部相当の所見があれば薬の調整の前でも造影を考慮する（IIa/B、表7）。高リスクの特徴がなければ保存的治療を続ける（I/B、表11）。欧州は高リスクの所見があれば、症状にかかわらず ICA ± FFR/iFR を行う（I/A、推奨表14）。</li>
+          <li><b>リスク評価のためだけに造影しない</b>：日本は血行再建の対象にならない人のリスク評価だけの ICA を III Harm/B とする（表8）。米国も、左室機能低下・心不全・治療抵抗性の胸痛・左主幹部の疑いがない人のルーチンの造影を 3: No Benefit/A とする。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：高リスクの所見（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>日本（JCS 2022 FU 表6）</th><th>欧州（ESC 2024 推奨表14、I/B）</th></tr></thead>
+          <tbody>
+            <tr><td>冠動脈 CT</td><td>左主幹部 50%以上、LAD と優位な LCx の近位部、LAD と優位な RCA の近位部</td><td>左主幹部 50%以上、3枝 70%以上、近位 LAD を含む2枝 70%以上、近位 LAD の1枝 70%以上かつ FFR-CT 0.8 以下</td></tr>
+            <tr><td>SPECT・PET</td><td>誘発虚血 >10%、一過性の内腔拡大（TID）</td><td>虚血が左室の10%以上</td></tr>
+            <tr><td>負荷心エコー</td><td>16区域中3区域以上</td><td>16区域中3区域以上の壁運動低下</td></tr>
+            <tr><td>負荷 MRI</td><td>灌流欠損 >4/32 区域、壁運動異常 >3/16 区域</td><td>灌流欠損 2/16 区域以上、ドブタミンで3区域以上の機能障害</td></tr>
+            <tr><td>運動負荷心電図</td><td>2018 診断 GL：低い負荷で 2 mm 以上の ST 下降、負荷での ST 上昇などは年3%以上</td><td>Duke トレッドミルスコア −10 未満</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国 2021 胸痛 GL は、左主幹部 50%以上か3枝 70%以上の高リスク CAD、頻回の狭心症で ICA（1）とする。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="angina">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Antianginal drugs</span><span class="lg-secttl__jp">抗狭心症薬</span></div><span class="fd__sum fdx">日本の 2022 FU は β遮断薬か Ca 拮抗薬を第一選択、長時間作用型硝酸薬とニコランジルを第二選択とする。ラノラジンは日本未承認で、イバブラジンに狭心症の効能はない。硝酸薬・ニコランジルは PDE5 阻害薬・リオシグアトと併用禁忌。日本の製剤と承認用量、LVEF が低い人の β遮断薬は表と注に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>狭心症は、心筋の酸素の需要に供給が追いつかないときに起きます。β遮断薬は心拍数と収縮を抑えて需要を下げ、Ca 拮抗薬は冠動脈を広げて供給を増やします。硝酸薬は静脈を広げて心臓の負担を減らし、冠動脈も広げます。冠攣縮には血管を広げる Ca 拮抗薬が効き、β遮断薬だけでは攣縮を悪くすることがあります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>発作には短時間作用型の硝酸薬</b>：ニトロペン舌下錠は 0.3〜0.6 mg を舌下し、数分で効かなければ追加する。3錠まで使っても効かないか、15〜20分以上続けば、すぐ連絡するよう指導する（添付文書）。欧州 I/B、米国 1/B-NR。</li>
+          <li><b>第一選択はβ遮断薬か Ca 拮抗薬</b>：日本の 2022 FU は両方を第一選択、長時間作用型硝酸薬とニコランジルを第二選択とする（p30）。欧州は多くの人に β遮断薬と／または Ca 拮抗薬（I/B）。米国は長時間作用型硝酸薬を加えた3つのどれかで始める（1/B-R）。β遮断薬は安静時心拍数 55〜60/分を目安に調整する（欧州 p.44）。</li>
+          <li><b>日本で使えない抗狭心症薬がある</b>：ラノラジン・トリメタジジンは日本未承認、イバブラジンは狭心症の効能がない（2022 FU p30、添付文書）。米国はラノラジンを2番手に 1/B-R とする。左室機能が正常な人にイバブラジンを足すのは米国 3: Harm、欧州 III/B。</li>
+          <li><b>硝酸薬・ニコランジルは PDE5 阻害薬と一緒に使わない</b>：シルデナフィル・タダラフィル・バルデナフィルとリオシグアトは併用禁忌（各添付文書）。2013 冠攣縮 GL も勃起不全治療薬の服用後24時間以内の硝酸薬を III とする。</li>
+          <li><b>急にやめない</b>：β遮断薬・Ca 拮抗薬・長時間作用型硝酸薬は、急な中止で狭心症が悪化した報告があり、徐々に減らす（各添付文書）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本の製剤と承認用量（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本（添付文書の狭心症の用量）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>ビソプロロール（メインテート）</td><td>5 mg 1日1回<span class="sub">狭心症の効能は 2.5・5 mg 錠</span></td><td>β遮断薬は第一選択（欧州 I/B、米国 1/B-R）</td></tr>
+            <tr><td>カルベジロール（アーチスト）</td><td>20 mg 1日1回<span class="sub">狭心症の効能は 10・20 mg 錠だけ。気管支喘息は禁忌</span></td><td>同上</td></tr>
+            <tr><td>アテノロール（テノーミン）</td><td>50 mg 1日1回、最高 100 mg</td><td>同上</td></tr>
+            <tr><td>メトプロロール（セロケン・ロプレソール）</td><td>1日 60〜120 mg を2〜3回に分ける<span class="sub">徐放錠（セロケン L・ロプレソール SR）は狭心症の効能なし</span></td><td>同上</td></tr>
+            <tr><td>アムロジピン（アムロジン・ノルバスク）</td><td>5 mg 1日1回<span class="sub">効果がゆっくり出るため、緊急の治療を要する不安定狭心症には効果が期待できない</span></td><td>Ca 拮抗薬は第一選択（欧州 I/B、米国 1/B-R）。β遮断薬で足りなければジヒドロピリジン系を足す（欧州 IIa/B）</td></tr>
+            <tr><td>ニフェジピン徐放（アダラート CR）</td><td>40 mg 1日1回、最高 60 mg<span class="sub">狭心症・異型狭心症の効能。短時間作用型ニフェジピンの舌下は「用いないこと」（後発カプセルの添付文書）</span></td><td>同上</td></tr>
+            <tr><td>ベニジピン（コニール）</td><td>4 mg 1日2回</td><td>同上</td></tr>
+            <tr><td>ジルチアゼム（ヘルベッサー R）</td><td>100 mg 1日1回、200 mg まで<span class="sub">狭心症・異型狭心症の効能</span></td><td>同上。欧州：非ジヒドロピリジン系の Ca 拮抗薬とイバブラジンを併用しない（III/B）</td></tr>
+            <tr><td>一硝酸イソソルビド（アイトロール）</td><td>20 mg 1日2回、40 mg 1日2回まで<span class="sub">発作を止める目的には使わない</span></td><td>欧州：長時間作用型硝酸薬は上乗せ（IIa/B）、耐性を防ぐため硝酸薬の少ない時間帯を作る（IIa/B）。米国：第一選択の1つ（1/B-R）</td></tr>
+            <tr><td>硝酸イソソルビド貼付（フランドルテープ）</td><td>40 mg を1枚、24時間か48時間ごとに貼りかえる</td><td>同上</td></tr>
+            <tr><td>ニコランジル（シグマート）</td><td>1日 15 mg を3回に分ける<span class="sub">PDE5 阻害薬・リオシグアトと併用禁忌</span></td><td>欧州：上乗せ（IIb/B）。米国の GL に推奨の行なし</td></tr>
+            <tr><td>ラノラジン</td><td>日本未承認</td><td>欧州 IIa/B、米国 1/B-R</td></tr>
+            <tr><td>イバブラジン（コララン）</td><td>効能は慢性心不全だけ（狭心症の効能なし）</td><td>欧州：LVEF &lt;40% で症状が残るとき IIa/B、LVEF &gt;40% で心不全がなければ III/B。米国：左室機能正常で上乗せは 3: Harm</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の 2022 FU は、心筋梗塞の既往か LVEF の低下がある人で β遮断薬が MACCE を減らすとする（p30）。日本の心不全 GL 2025 は HFrEF に β遮断薬を I/A とする。米国は、LVEF 40%以下なら心筋梗塞の既往を問わず MACE を減らすために 1/A とし、心筋梗塞の既往も LVEF 50%以下もない人では、ほかの適応がなければ β遮断薬で MACE は減らないとする（3: No Benefit/B-NR）。米国は、心筋梗塞の後に始めた人でも、LVEF が 50%以下になったことがなく、狭心症・不整脈・管理できない高血圧がなければ、MACE を減らす目的で1年を過ぎて続けるかの見直しを考慮してもよいとする（2b/B-NR）。心筋梗塞の既往も LVEF の低下もない人では、β遮断薬は主に症状を抑えるための薬である。日本の 2022 FU は、β遮断薬か Ca 拮抗薬だけで症状を抑えきれなければ、2つの併用を検討するとする（p30）。米国・欧州の薬の量は、日本の承認用量と同じとは限らない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="prev">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Secondary prevention</span><span class="lg-secttl__jp">二次予防</span></div><span class="fd__sum fdx">日本は PCI をしていない人にアスピリン 81〜100 mg（I/A）と最大耐用量のストロングスタチン（アトルバスタチンの上限は 20 mg、家族性高コレステロール血症の重症例は 40 mg）。LDL の目標は JAS 2022 で &lt;100、4つの病態のどれかで &lt;70 mg/dL（推奨A）、欧州は &lt;55 mg/dL かつ 50%以上の低下（I/A）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心筋梗塞を起こすのは、狭窄の強いプラークより、まだ狭窄の軽いプラークの破綻であることが多いと考えられています。そのため、血行再建をしてもしなくても、アスピリンで血栓を防ぎ、LDL を下げてプラークを安定させる治療が、イベントを減らす中心になります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>アスピリンを続ける</b>：日本は PCI をしていない安定冠動脈疾患にアスピリン 81〜100 mg（I/A、2020 FU 表19）、出血リスクが高ければアスピリンかチエノピリジンの単剤（IIb/C）。2022 FU はアスピリン不耐ならクロピドグレル 75 mg とする（p30）。欧州は閉塞性 CAD があればアスピリン 75〜100 mg（I/B）。</li>
+          <li><b>スタチンは最大耐用量のストロングスタチン</b>：日本は治療前の LDL にかかわらず推奨（JAS 2022 FQ18、エビデンス1+・推奨A）。日本の承認の上限はアトルバスタチン 20 mg（家族性高コレステロール血症の重症例は 40 mg）、ロスバスタチン 20 mg（重症に限る）、ピタバスタチン 4 mg である。欧州・米国は高強度スタチンを使う（I/A、1/A）。</li>
+          <li><b>LDL の目標は GL ごとに違う</b>：JAS 2022 は二次予防で &lt;100 mg/dL とし、ACS・家族性高コレステロール血症・糖尿病・アテローム血栓性脳梗塞の4つのどれかを合併すれば &lt;70 mg/dL を目標に薬を使う（FQ19、エビデンス1・推奨A。表3-2 の注は「考慮」と書く）。JCS 2022 FU は、超高リスクか中等度以上の虚血がある人に 50%以上の低下かつ &lt;70 mg/dL を推奨する。欧州は &lt;55 mg/dL かつ 50%以上の低下を目標とする（I/A）。脂質の薬の選び方は<a href="../脂質異常症_ACC-AHA/脂質異常症_クイックリファレンス.html">脂質異常症</a>のページにある。</li>
+          <li><b>糖尿病があれば SGLT2 阻害薬か GLP-1 受容体作動薬</b>：日本は2型糖尿病を伴う安定冠動脈疾患に考慮してもよい（2022 FU p31、表の推奨ではない）。欧州・米国は I/A・1/A。日本の効能は糖尿病・心不全・CKD などで、心血管イベント抑制の効能はない。</li>
+          <li><b>心臓リハビリにつなぐ</b>：日本は安定狭心症に包括的心臓リハビリ（I/B/B/II、2021 リハ GL 表29）と禁煙（I/A/A/I、2018 診断 表47）を勧める。欧州は I/A、米国は 1 とする。血圧は JSH2025 が冠動脈疾患で &lt;130/80 mmHg とする。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：脂質・糖尿病・抗炎症・血圧と RAS 阻害薬・生活（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>LDL が届かないとき</td><td>2022 FU：70 mg/dL 以上ならエゼチミブか PCSK9 阻害薬の併用を検討。JAS FQ21：多剤併用でも目標に届かなければ PCSK9 阻害薬を推奨（1+、A）<span class="sub">エボロクマブ（レパーサ）・インクリシラン（レクビオ）は、心血管リスクが高く、スタチンで効果不十分かスタチンが適さない人に限る効能。最適使用推進ガイドラインの対象で、最大耐用量のスタチンを一定期間使っても目標に届かないこと（エゼチミブの併用も考慮）を求める。アリロクマブは日本で販売されていない。ベムペド酸（ネクセトール）は承認済み</span></td><td>欧州：エゼチミブ（I/B）→ PCSK9 阻害薬（I/A）。スタチンが使えなければベムペド酸（I/B）。米国 2026：超高リスクはエゼチミブと／または PCSK9 抗体（1/A、順番は問わない）<span class="sub">FOURIER（エボロクマブ、スタチン内服中の ASCVD）：主要評価項目 HR 0.85（0.79〜0.92）、中央値2.2年。ODYSSEY OUTCOMES（アリロクマブ、ACS 後1〜12か月）：HR 0.85（0.78〜0.93）。IMPROVE-IT（エゼチミブ、ACS 後）：HR 0.936（0.89〜0.99）</span></td></tr>
+            <tr><td>SGLT2 阻害薬・GLP-1 受容体作動薬</td><td>2型糖尿病を伴えば考慮してもよい（2022 FU p31）<span class="sub">エンパグリフロジン・ダパグリフロジンの効能は糖尿病・心不全・CKD。セマグルチド（ウゴービ）の効能は肥満症（BMI 27 以上で健康障害2つ以上か BMI 35 以上など）で、最適使用推進ガイドラインは投与を最大68週とする</span></td><td>欧州：2型糖尿病に両方 I/A。糖尿病のない BMI 27 以上にセマグルチド（IIa/B、訂正後の値）。米国 2023：2型糖尿病にどちらか（1/A）。SELECT 試験：セマグルチドで心血管死・心筋梗塞・脳卒中 HR 0.80（0.72〜0.90）</td></tr>
+            <tr><td>コルヒチン</td><td>2022 FU は LoDoCo2 を紹介し「さらなる研究が必要」とする（推奨なし）<span class="sub">日本の効能は痛風と家族性地中海熱だけで、冠動脈疾患には効能外</span></td><td>欧州：0.5 mg 1日1回（IIa/A）。米国：0.5 mg を考慮してもよい（2b/B-R）。LoDoCo2：心血管イベント HR 0.69（0.57〜0.83）。心筋梗塞直後から始めた CLEAR SYNERGY では差がなかった（HR 0.99）</td></tr>
+            <tr><td>血圧</td><td>JSH2025：冠動脈疾患の二次予防に &lt;130/80 mmHg。75歳以上も忍容できれば収縮期 &lt;130 mmHg（強さ1・A）<span class="sub">2022 FU は高齢者で 140/90 以下とするが、JSH2025 のほうが新しい</span></td><td>米国：&lt;130/&lt;80 mmHg（1/B-R）。欧州：忍容できれば収縮期 120〜129 mmHg（表7）</td></tr>
+            <tr><td>ACE 阻害薬・ARB と β遮断薬</td><td>JSH2025：高血圧のある陳旧性心筋梗塞では、ACE 阻害薬（使えなければ ARB）と β遮断薬の併用が標準（表9-2）。心不全 GL 2025：HFrEF に ACE 阻害薬 I/A（使えなければ ARB I/A）、β遮断薬（カルベジロール・ビソプロロール）I/A（表22）</td><td>欧州：高血圧・糖尿病・心不全があれば ACE 阻害薬（使えなければ ARB）I/A、心血管イベントのリスクがとても高ければ ACE 阻害薬を考慮（IIa/A、推奨表21）。HFrEF に β遮断薬 I/A（推奨表24）。米国：高血圧・糖尿病・LVEF 40%以下・CKD があれば ACE 阻害薬（使えなければ ARB）1/A、どれもなければ 2b/B-R。LVEF 40%以下に β遮断薬 1/A</td></tr>
+            <tr><td>運動・心臓リハビリ</td><td>1回30分、週3回以上の中等度の有酸素運動をすべての安定冠動脈疾患に推奨（2022 FU p32）。待機的 PCI 後の包括的心臓リハビリ I/A/A/I（2021 リハ GL 表29）</td><td>欧州：中等度で週150〜300分か高強度で週75〜150分（I/B）、運動中心の多職種プログラム（I/A）。米国：心臓リハビリへの紹介（1/A〜C-LD）、インフルエンザワクチン毎年（1/A）</td></tr>
+          </tbody></table></div>
+        <p class="derived">急性冠症候群の後の脂質・β遮断薬の扱いは、急性冠症候群のページの「退院までと二次予防」にある。日本の 2022 FU の LDL の推奨は本文の文章で、JAS 2022（FQ19・表3-2）とは対象と強さの書き方が違うため、混ぜずに並べた。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="revasc">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Revascularization</span><span class="lg-secttl__jp">血行再建の適応</span></div><span class="fd__sum fdx">日本は予後改善の適応を左主幹部 &gt;50%・近位 LAD &gt;50%・LVEF &lt;40% の多枝病変・10%以上の虚血・唯一の残存枝とし（虚血の証明が要る）、糖尿病の多枝病変は CABG を第一選択とする（I/A）。ISCHEMIA 試験（左主幹部 50%以上・LVEF &lt;35%・強い症状は除外）では、最初からの侵襲的戦略は心血管イベントも死亡も減らさなかった。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>血行再建は、狭窄による症状を確実に軽くします。ところが、多くの安定冠動脈疾患で心筋梗塞や死亡を減らすのは、薬で全身のプラークを安定させることのほうです。血行再建で予後まで良くなるのは、左主幹部病変や心機能の低い多枝病変のように、失う心筋が広い人に限られます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>予後を良くする目的は、左主幹部・広い虚血・低心機能の多枝病変</b>：日本の 2018 血行再建 GL は、左主幹部 >50%、近位 LAD >50%、2〜3枝病変で LVEF &lt;40%、左室の10%以上の虚血、唯一の残存枝を予後改善の適応とし、いずれも虚血の証明が要る（表9）。心不全・左室機能障害・進行した腎臓病・フレイルでは、利益と危険を一人ずつ比べる（IIa/C、2022 FU 表10）。</li>
+          <li><b>ISCHEMIA 試験：中等度以上の虚血でも、まず薬で始めてよい</b>：5179人で、最初から造影と血行再建に進む戦略は、心血管イベント（HR 0.93、0.80〜1.08、中央値3.2年）も死亡も減らさなかった。多くは割り付けの前に冠動脈 CT で左主幹部病変を確かめ、左主幹部 50%以上・LVEF &lt;35%・強い症状の人は除かれている。2022 FU は日本人にも当てはまる可能性が高いとする（p25〜26）。</li>
+          <li><b>PCI か CABG かは、解剖の複雑さと糖尿病で選ぶ</b>：日本は SYNTAX スコアで分け、糖尿病の多枝病変は CABG を第一選択とする（I/A、2018 表13・18）。複雑な例はハートチームで決める（日本 I/C、欧州 I/C）。</li>
+          <li><b>低心機能では CABG</b>：日本の心不全 GL 2025 は LVEF &lt;35% で CABG（I/B-R）。STICHES 試験は10年で全死亡を減らした（HR 0.84、0.73〜0.97）一方、REVIVED-BCIS2 試験の PCI は死亡・心不全入院を減らさなかった（HR 0.99）。</li>
+          <li><b>どの狭窄を治すかは、虚血の原因かで決める</b>：中等度の狭窄は FFR/iFR で確かめる（日本 I/A、2022 FU 表9。欧州 I/A、米国 1/A）。日本は、画像の虚血と造影の狭窄が一致していれば FFR を測らない（III No benefit/C）。FAME 2 試験では、FFR 0.80 以下の病変への PCI で減ったのは主に緊急の血行再建で、5年の死亡に差はなかった（5.1% と 5.2%）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：PCI と CABG の選び方（日本の 2018 表13）と主な試験</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>病変</th><th>日本 PCI</th><th>日本 CABG</th><th>欧州（ESC 2024）</th></tr></thead>
+          <tbody>
+            <tr><td>1枝・近位 LAD なし</td><td class="num">I/C</td><td class="num">IIb/B</td><td>症状に PCI（I/B）</td></tr>
+            <tr><td>1枝・近位 LAD あり</td><td class="num">IIa/C</td><td class="num">I/C</td><td>CABG か PCI（I/A）。PCI に向かなければ CABG（I/B）</td></tr>
+            <tr><td>糖尿病なし多枝・SYNTAX 22以下</td><td class="num">I/B</td><td class="num">I/A</td><td>3枝で複雑さが低〜中等度なら PCI（I/A）</td></tr>
+            <tr><td>糖尿病なし多枝・23〜32</td><td class="num">IIa/B</td><td class="num">I/A</td><td>同上</td></tr>
+            <tr><td>糖尿病なし多枝・33以上</td><td class="num">III/B</td><td class="num">I/A</td><td>CABG（I/A）</td></tr>
+            <tr><td>糖尿病あり多枝・22以下</td><td class="num">IIa/B</td><td class="num">I/A</td><td>CABG を PCI より優先（I/A）。手術リスクがとても高ければ PCI（IIa/B）</td></tr>
+            <tr><td>糖尿病あり多枝・23以上</td><td class="num">23〜32 IIb/B、33以上 III/B</td><td class="num">I/A</td><td>同上</td></tr>
+            <tr><td>非保護左主幹部・22以下</td><td class="num">2ステント不要 I/B、要 IIb/B</td><td class="num">I/A</td><td>PCI も CABG の代わりに（I/A）</td></tr>
+            <tr><td>非保護左主幹部・23〜32</td><td class="num">2ステント不要 IIa/B、要 IIb/B</td><td class="num">I/A</td><td>PCI を考慮（IIa/A）</td></tr>
+            <tr><td>非保護左主幹部・33以上</td><td class="num">III/B</td><td class="num">I/A</td><td>CABG（I/A）</td></tr>
+            <tr><td>LVEF &lt;35%</td><td class="num">IIb/C</td><td class="num">I/B</td><td>CABG（I/B）、PCI は手術リスクが高いとき（IIb/B）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本：JCS 2018 安定冠動脈疾患の血行再建 GL 表13（p27）。2022 FU は左主幹部・多枝病変を「アップデートなし」とし、表13 が今も使われる。LVEF 35%以下で PCI に向く解剖のとき、同じ GL の表16 は PCI を IIa/C とし、表13（IIb/C）と分かれる。米国 2023 は、生存を良くする Class 1 を左主幹部（CABG）と LVEF 35%以下の多枝病変（CABG）だけにし、それ以外の多枝病変は心血管イベントを減らす目的の 2a/B-R とした。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象と比較</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>COURAGE（2007）</td><td>安定 CAD 2287人。PCI＋至適薬物治療と至適薬物治療</td><td>死亡・非致死性心筋梗塞 19.0% と 18.5%（HR 1.05、0.87〜1.27）、中央値4.6年</td></tr>
+            <tr><td>ISCHEMIA（2020）</td><td>中等度以上の虚血 5179人。最初から侵襲的と最初は保存的</td><td>主要評価項目 HR 0.93（0.80〜1.08）、中央値3.2年。長期追跡（2026、中央値9年）の11年の推定：全死亡 HR 0.97（0.86〜1.09）、心血管死 HR 0.88（0.75〜1.02）</td></tr>
+            <tr><td>ISCHEMIA-CKD（2020）</td><td>進行した CKD 777人</td><td>死亡・心筋梗塞 HR 1.01（0.79〜1.29）。脳卒中は侵襲的な群で多い（HR 3.76）</td></tr>
+            <tr><td>REVIVED-BCIS2（2022）</td><td>LVEF 35%以下でバイアビリティあり 700人。PCI を足すか</td><td>全死亡・心不全入院 HR 0.99（0.78〜1.27）</td></tr>
+            <tr><td>STICHES（2016）</td><td>LVEF 35%以下 1212人。CABG を足すか</td><td>10年の全死亡 58.9% と 66.1%（HR 0.84、0.73〜0.97）</td></tr>
+            <tr><td>FAME 2（2018 の5年）</td><td>FFR 0.80 以下の病変。PCI を足すか</td><td>死亡・心筋梗塞・緊急血行再建 HR 0.46。差は主に緊急血行再建で、死亡は 5.1% と 5.2%</td></tr>
+            <tr><td>ORBITA-2（2023）</td><td>抗狭心症薬をすべて中止した 301人。PCI と偽手術</td><td>狭心症の点数は PCI で低い（オッズ比 2.21、1.41〜3.47）。症状を良くする PCI の役割を示した</td></tr>
+            <tr><td>FAME 3（2025 の5年）</td><td>左主幹部を含まない3枝病変 1500人。FFR で選ぶ PCI と CABG</td><td>死亡・脳卒中・心筋梗塞 HR 1.16（0.89〜1.52）。心筋梗塞（HR 1.57）と再血行再建（HR 2.02）は PCI で多い</td></tr>
+            <tr><td>FREEDOM（2012）</td><td>糖尿病の多枝病変 1900人。PCI と CABG</td><td>5年の死亡・心筋梗塞・脳卒中 26.6% と 18.7%（CABG がよい）。脳卒中は CABG で多い</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="pci">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Antithrombotic therapy after PCI</span><span class="lg-secttl__jp">PCI 後の抗血栓療法</span></div><span class="fd__sum fdx">日本は PCI 後の DAPT を1〜3か月とし（I/A）、その後はアスピリンを無期限に続ける（出血と血栓のリスクがともに高ければ P2Y12 阻害薬の単剤、IIa/A）。出血しやすい人は日本版 HBR で見分ける。日本のプラスグレルは負荷 20 mg・維持 3.75 mg。日本は抗凝固薬が要る人の3剤を2週以内に限り、1年以降は抗凝固薬だけにする。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>ステントを入れた直後は、ステントに血栓ができないよう抗血小板薬を2剤使います。ステントの改良で血栓が減った一方、出血は死亡を増やすので、日本は出血しやすい人を見分けて2剤の期間を短くします。抗凝固薬が要る人では、3剤の期間をできるだけ短くします。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は2剤（DAPT）を1〜3か月にする</b>：PCI 後のアスピリンとクロピドグレルかプラスグレルの DAPT を1〜3か月とし（I/A、2020 FU 表18）、その後はアスピリン 81〜100 mg を無期限に続ける（I/A）。出血と血栓のリスクがともに高ければ、1〜3か月の後に P2Y12 阻害薬の単剤（IIa/A）。欧州・米国は6か月を基本とする（I/A、1/A）。</li>
+          <li><b>出血しやすい人は日本版 HBR で見分ける</b>：主要項目1つか副次項目2つで当たる（2020 FU 表10）。主要項目に低体重（男性 55 kg 未満、女性 50 kg 未満）かフレイル、eGFR 30 未満・透析、Hb 11 g/dL 未満、心不全、抗凝固薬の長期服用、末梢血管疾患などがあり、75歳以上は副次項目。</li>
+          <li><b>日本のプラスグレルは欧米の約3分の1の量</b>：エフィエントは負荷 20 mg・維持 3.75 mg で、安定狭心症・陳旧性心筋梗塞の PCI にも効能がある。体重 50 kg 以下は 2.5 mg への減量を考慮する（添付文書）。欧州は安定 CAD で、血栓のリスクが高いステント留置のときだけプラスグレルかチカグレロルを考える（IIb/C）。</li>
+          <li><b>心房細動などで抗凝固薬が要れば、1年後からは抗凝固薬だけ</b>：日本は3剤を周術期（2週以内、原則入院中）に限り（I/C）、その後は抗凝固薬と P2Y12 阻害薬を12か月まで（I/A）、1年以降は抗凝固薬の単剤（I/B、2020 FU 表20）。出血リスクが高い人に3剤を1か月以上続けない（III Harm/B）。日本の AFIRE 試験が根拠になった。</li>
+          <li><b>消化管出血のリスクが高ければ PPI</b>：欧州は抗血栓薬を重ねる間 I/A。日本のタケプロン 15 mg の効能は低用量アスピリン投与時の潰瘍の再発抑制で、潰瘍の既往を確かめる（添付文書）。クロピドグレルとオメプラゾールは併用注意。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：期間の比べ方と、長く2剤目を足すとき（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（JCS 2020 抗血栓 FU・2024 不整脈 FU）</th><th>米国・欧州（AHA/ACC 2023・ESC 2024）</th></tr></thead>
+          <tbody>
+            <tr><td>抗凝固薬が要らない人の DAPT</td><td>1〜3か月（I/A）。出血リスクが高ければ1〜3か月に短縮（IIa/B）。虚血リスクが高く、12か月の DAPT 中に出血がない出血リスクの低い人は30か月までの延長（IIb/B）。図3：出血リスクが高くなく血栓リスクが高ければ3〜12か月</td><td>欧州：6か月（I/A）、出血リスクが高ければ1〜3か月（I/A）。米国：6か月（1/A）、選んだ人は1〜3か月の後 P2Y12 阻害薬単剤を12か月以上（2a/A）</td></tr>
+            <tr><td>DAPT の後の単剤</td><td>アスピリン 81〜100 mg を無期限（I/A）。アスピリン禁忌ならチエノピリジン単剤（IIa/C）</td><td>欧州：アスピリン 75〜100 mg（I/A）か、代わりにクロピドグレル 75 mg（I/A）。HOST-EXAM 試験：クロピドグレル単剤はアスピリン単剤よりイベントが少ない（HR 0.73）</td></tr>
+            <tr><td>抗凝固薬が要る人</td><td>3剤は2週以内（I/C）→ 抗凝固薬＋P2Y12 阻害薬を12か月まで（I/A）→ 抗凝固薬単剤（I/B）。ワルファリンより DOAC（I/A）。2024 FU：抗凝固療法の対象になる高齢の心房細動では、抗血小板薬を原則使わない（III Harm/B。PCI 後1年以内は併用が要り、ステント血栓症の既往・複雑病変の PCI などは例外になりうる）</td><td>欧州：アスピリンは1週以内でやめ、抗凝固薬＋クロピドグレルを6か月（虚血リスクが高ければ12か月）、その後抗凝固薬単剤（I/A）。米国：DOAC＋DAPT を1〜4週、DOAC＋クロピドグレルを6か月（1/B-R）。1年後の DOAC 単剤は 2b/B-R</td></tr>
+            <tr><td>長く2剤目を足す</td><td>チカグレロル 60 mg 1日2回の効能は陳旧性心筋梗塞だけ（65歳以上・薬物療法が要る糖尿病・心筋梗塞2回以上・多枝病変・末期でない慢性腎障害のどれかを満たし、リスクがとくに高い人。発症1年未満の有効性は確立していない）<span class="sub">リバーロキサバン 2.5 mg 錠の効能は下肢血行再建後の末梢動脈疾患などで、冠動脈疾患は効能外</span></td><td>欧州：虚血リスクが高く出血リスクが高くなければ2剤目を足す（IIa/A）。米国：アスピリン＋リバーロキサバン 2.5 mg 1日2回（2a/B-R）。COMPASS 試験の CAD 集団：心血管死・脳卒中・心筋梗塞 HR 0.74、大出血 HR 1.66</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の 2018 血行再建 GL の「DAPT 少なくとも6か月」と「1年後以降の抗凝固薬単剤 IIa/B」は、2020 FU で上のとおりに更新された。日本の STOPDAPT-2 試験では、DAPT 1か月の後のクロピドグレル単剤で、12か月の心血管・出血の複合が少なかった（HR 0.64）。急性冠症候群の後の DAPT は、急性冠症候群のページにある。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="vsa">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Vasospastic angina and INOCA</span><span class="lg-secttl__jp">冠攣縮性狭心症と INOCA</span></div><span class="fd__sum fdx">日本は発作時の心電図をとり（I）、症状から疑うのに非侵襲的検査で診断できなければ造影時に誘発試験を行う（I/B）。治療の中心は Ca 拮抗薬で、有意狭窄のない人に β遮断薬を単独で使わない（III）。攣縮だけならアスピリンを使わない（III No benefit/B）。誘発試験の適応・JCSA スコア・薬の量は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>冠攣縮は、太い冠動脈が一時的に強く縮むことで起き、夜間から早朝の安静時の発作が典型です。発作が治まると心電図も造影も正常に戻るため、発作時の記録か誘発試験でとらえないと見逃します。微小血管の障害は、太い冠動脈に狭窄がないのに虚血が起きる原因の1つで、どちらも造影で「狭窄なし」として終わりやすい病態です。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>発作時の心電図をとる</b>：日本は発作時と硝酸薬の後の心電図（I）、失神・動悸を伴えば24〜48時間のホルター（I）とする（2013 冠攣縮 GL）。欧州も発作中の12誘導心電図（I/C）。</li>
+          <li><b>非侵襲的検査で決まらなければ誘発試験</b>：日本は症状から疑うのに非侵襲的検査で診断できない人に、造影のときの冠攣縮薬物誘発試験を行う（I/B、2023 FU 表12）。陽性は、虚血の徴候を伴う一過性の完全・亜完全閉塞（>90%狭窄）か、連続する2区域以上の90%のびまん性収縮とする（図11）。アセチルコリン誘発試験は保険適用で、エルゴノビンは適用外である。</li>
+          <li><b>治療の中心は Ca 拮抗薬</b>：日本は Ca 拮抗薬が第一選択（I）、長時間作用型硝酸薬（IIa）、ニコランジル（IIa）とし、有意狭窄のない人に β遮断薬を単独で使わない（III、2013 GL）。欧州は Ca 拮抗薬（I/A）、硝酸薬で再発予防（IIa/B）。日本の JCSA の研究では、Ca 拮抗薬に硝酸薬を長く足しても予後は良くならなかった。</li>
+          <li><b>禁煙と、攣縮だけならアスピリンを使わない</b>：日本は包括的心臓リハビリと禁煙を I/A とし、有意狭窄のない冠攣縮性狭心症のアスピリンを III No benefit/B とする（2023 FU 表19・22）。</li>
+          <li><b>狭窄がなくても冠機能検査で型を決める</b>：日本はワイヤーで CFR・IMR を測る（IIa/B）、微小血管攣縮を誘発試験でみる（IIa/C、2023 FU 表6）。CFR &lt;2.0、IMR 25以上を異常とする（図7）。欧州は症状が続く ANOCA/INOCA に侵襲的冠機能検査（I/B）、米国は検査で層別した薬物治療（2a/B-R）。CorMicA 試験では、型に合わせて薬を選ぶと6か月の狭心症の点数が良くなった。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：誘発試験の適応、JCSA リスクスコア、薬の量（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（JCS 2023 冠攣縮 FU・2013 冠攣縮 GL）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>誘発試験の適応</td><td>疑うが非侵襲的検査で診断されない I/B。診断済みで薬の効果が不十分 IIa/B、薬が有効 IIb/B。症状がない III No benefit/C。急性冠症候群の造影時で、高度の心機能低下など重い合併症が予測される III Harm/C（表12）<span class="sub">Ca 拮抗薬と持続性硝酸薬は、できれば2日以上休薬して午前中に行う。合併症 0.89%（p30〜33）</span></td><td>欧州：硝酸薬か Ca 拮抗薬で治まる安静時の発作を繰り返し、ST が変わる人に侵襲的冠機能検査（I/C）。米国：冠攣縮の診断基準（COVADIS 改変）を示す</td></tr>
+            <tr><td>Ca 拮抗薬の量</td><td>ニフェジピン徐放（アダラート CR）40 mg 1日1回・最高 60 mg、ジルチアゼム徐放（ヘルベッサー R）100 mg 1日1回・200 mg まで（どちらも異型狭心症の効能）。急にやめるとリバウンドが起きる（2013 GL）<span class="sub">プロプラノロール（インデラル）は異型狭心症が禁忌</span></td><td>欧州：重い冠攣縮性狭心症では、ジルチアゼム 1日400 mg 以上（最大 960 mg）や、ジルチアゼムとアムロジピンの併用が要ることがある（本文 p.69、推奨表ではない）。日本のヘルベッサー R の承認の上限 200 mg を超える</td></tr>
+            <tr><td>難治のとき</td><td>ファスジルの冠動脈注入（IIa/B）。心室頻拍・心室細動の既往で薬が効かなければ ICD を考慮（IIa/B、表25）</td><td>欧州：病型が重なれば硝酸薬・Ca 拮抗薬・ほかの血管拡張薬を組み合わせる（IIb/B）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>JCSA リスクスコアの項目</th><th>点数</th></tr></thead>
+          <tbody>
+            <tr><td>院外心停止の既往</td><td class="num">4</td></tr>
+            <tr><td>喫煙・安静時の狭心症・器質的な有意狭窄・多枝の攣縮</td><td class="num">各2</td></tr>
+            <tr><td>発作時の ST 上昇・β遮断薬の使用</td><td class="num">各1</td></tr>
+          </tbody></table></div>
+        <p class="derived">JCSA リスクスコア（Takagi 2013、J Am Coll Cardiol 62:1144。2013 冠攣縮 GL 図11）：合計 0〜2点を低、3〜5点を中、6点以上を高リスクとし、中央値32か月の主要心血管イベントは 2.5%・7.0%・13.0%だった。このページは点数を足す入力欄を置かない。急性期の MINOCA での誘発試験は、急性冠症候群のページの「MINOCA」にある。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="periop">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Noncardiac surgery</span><span class="lg-secttl__jp">非心臓手術の周術期</span></div><span class="fd__sum fdx">日本は、手術リスクを下げる目的の予防的な血行再建をしない（III Harm/B）。術前の評価は手術のリスクと運動耐容能で絞る。ステント留置後1〜1.5か月以内の待機手術はしない（III Harm/B）。出血リスクが高くなければアスピリンを続け、長く飲んでいる β遮断薬とスタチンも続ける。米国の推奨と術前評価の段階は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>手術の前に安定した冠動脈病変を治しても、手術のときの心筋梗塞や死亡は減りません。むしろ血行再建で手術が遅れ、ステントを入れると抗血小板薬を止められなくなります。術前の評価は、手術のリスクと運動耐容能で、検査が本当に要る人を絞るために行います。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>手術のために予防的な血行再建をしない</b>：日本は安定冠動脈疾患で、手術リスクを下げる目的の予防的血行再建を III Harm/B とする（JCS 2022 非心臓手術 GL 表41）。米国は左主幹部以外のルーチンの術前血行再建を 3: No Benefit/B-R とし、左主幹部 50%以上なら手術を延ばして血行再建するのは妥当（2a/C-LD）。</li>
+          <li><b>術前の評価は手術のリスクと運動耐容能で絞る</b>：日本は緊急手術か、循環器の緊急症があるか、手術のリスク、RCRI、運動耐容能の順に見る（図4）。7 METs 以上なら追加の精査をしないことを考慮する（IIa/C）。ルーチンの負荷試験・冠動脈 CT・冠動脈造影はしない（III No benefit）。</li>
+          <li><b>ステント後の早い時期に待機手術をしない</b>：日本はステント留置後1〜1.5か月以内の待機手術を III Harm/B とし（ステントの種類・ACS か安定かを問わない）、DAPT が要る期間が終わるまで延期を考慮する（IIa/B、表42）。米国は、安定冠動脈疾患で DES を入れた人の、抗血小板薬を中断する待機手術を6か月以上延ばすのが妥当（2a/B-NR）とし、30日以内は 3: Harm、急ぐ手術は、延期のリスクが MACE のリスクを上回れば3か月以上で考慮してもよい（2b/B-NR）とする。</li>
+          <li><b>ステント後はアスピリンを続ける</b>：日本は出血リスクが高くなければアスピリンを続け、休薬が要るなら期間を短くする（I/B）。休薬中のヘパリン置換はしない（III Harm/B、表44）。米国も PCI 歴があればアスピリンを続ける（1/B-R）。</li>
+          <li><b>長く飲んでいる β遮断薬とスタチンは続ける</b>：日本は長く飲んでいる β遮断薬（I/B）とスタチン（I/C）を続け、手術前24時間以内に β遮断薬を始めない（III Harm/A、表24・25）。血管手術なら、少なくとも2週（できれば1か月）前のスタチン開始を考慮する（IIa/B、表25）。米国も当日の開始を 3: Harm とする。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：術前評価の段階と、血行再建が要る病変が見つかったとき（日本｜米国）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（JCS 2022 非心臓手術 GL）</th><th>米国（AHA/ACC 2024 周術期 GL）</th></tr></thead>
+          <tbody>
+            <tr><td>リスクの見方</td><td>RCRI：非血管手術で0〜1項目、血管手術で0項目なら低リスク。運動耐容能 4 METs 以上なら追加検査をしないことを考慮してもよい（IIb/C）。BNP &lt;92 pg/mL、NT-proBNP &lt;300 pg/mL で低リスクとする道もある（図4）</td><td>RCRI が1を超えるか MACE のリスクが1%を超えれば高リスク。運動能が低く（4 METs 未満か DASI 34以下）リスクの高い手術なら負荷試験を考慮してもよい（2b/B-NR）</td></tr>
+            <tr><td>血行再建が要る病変が見つかったとき</td><td>原則は血行再建なしで手術を考慮。クラス I の病変（左主幹部、薬でも CCS III・IV の症状など）は、先に血行再建するかを外科・内科・麻酔科のチームで話し合い、患者と一緒に決める（I/C、図9・表41）</td><td>CCD で左主幹部 50%以上なら血行再建して手術を延ばすのは妥当（2a/C-LD）</td></tr>
+            <tr><td>抗血小板薬</td><td>ステントのない冠動脈疾患の維持の抗血小板薬は、血栓と出血のリスクで続けるかを決める（I/C）。周術期のために新しく抗血小板薬を始めない（III Harm/B）</td><td>PCI 歴のない CCD では、心イベントのリスクが出血を上回る人でアスピリンを続けてよい（2b/B-R）。新しく始めても益はない（3: No Benefit）</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="follow">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Follow-up</span><span class="lg-secttl__jp">フォローと再評価</span></div><span class="fd__sum fdx">日本は PCI 後のルーチンの造影と、PCI 後2年以内のルーチンの SPECT・負荷エコーを勧めない。症状はシアトル狭心症質問票などで定期的に評価する（IIa/B）。日本は薬を調整しても狭心症が抑えられなければ造影を行い（I/B）、心機能が落ちれば欧州・米国は冠動脈を評価し直す。安静時の発作や急な悪化は急性冠症候群として扱う。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>安定冠動脈疾患の経過は人によって違い、急性冠症候群を前もって見つけられる決まった検査の間隔はありません。症状の変化を聞き取ることが、再評価のいちばんのきっかけになります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>症状が変わらなければ、定期の画像検査やカテーテル検査をしない</b>：日本は PCI 後のルーチンの冠動脈造影（III/A/D/I、2018 診断 GL 表39）、PCI 後2年以内のルーチンの SPECT（III/C/D/V、表22）、PCI 後に無症状で2年未満の負荷エコー（III、表20）を勧めない。米国は定期的な冠動脈 CT・負荷試験を 3: No Benefit/B-R、定期的な造影を 3: Harm/B-NR とする。</li>
+          <li><b>症状を定期的に聞き取る</b>：日本はシアトル狭心症質問票などの患者報告アウトカムを定期的に評価する（IIa/B、2022 FU 表3）。経過中の心筋バイオマーカーのルーチン測定は勧めない（p14〜15）。欧州は症状がなくても定期的な受診（例：年1回）を勧める（I/C）。</li>
+          <li><b>新しい症状・悪化した症状は再評価のきっかけ</b>：日本は、至適薬物治療を調整しても狭心症が抑えられなければ ICA を行う（I/B、2022 FU 表8）。非侵襲的画像で左主幹部相当の所見があるときや、診断中に症状が悪化したときは、薬の調整の前でも ICA を考慮する（IIa/B、表7）。欧州は、できれば負荷画像でリスク層別化し（I/C）、治療抵抗性か高リスクなら ICA を行う（I/C）。米国も、薬を強めても症状が変わったら負荷画像を行う（1/B-NR）。安静時の発作や急な悪化は<a href="../急性冠症候群_ACC-AHA-ESC-JCS/急性冠症候群_クイックリファレンス.html">急性冠症候群</a>として扱う。</li>
+          <li><b>心機能が落ちたら冠動脈を評価し直す</b>：欧州は原因の分からない左室収縮能の低下で再評価（I/C）、米国は新しい左室機能低下・心不全で ICA（1/A）。</li>
+          <li><b>診断がつけば薬を見直す</b>：日本は診断とリスク評価が終わったら至適薬物治療を見直し、冠動脈疾患が否定されればアスピリンなど予防の薬をやめ、長期のイベントリスクが高ければ続けることを考える（2022 FU p31・図6）。</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">日本・米国・欧州で考え方を比べる3問。Q1 は負荷 SPECT で12%の虚血がある人にすぐ造影と PCI を勧めるか、Q2 は明け方の安静時胸痛に β遮断薬だけでよいか、Q3 は PCI 後8か月の人に海外の LDL 目標・コルヒチン・リバーロキサバンを日本で使えるか。答えは日本と米国・欧州に分けた。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>65歳の男性。労作で胸が締めつけられ、休むと5分で治まる。負荷 SPECT で左室の12%に虚血があるが、薬はまだ何も飲んでいない。すぐに冠動脈造影と PCI を勧めるべきか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：まず β遮断薬か Ca 拮抗薬、低用量アスピリン、スタチンの至適薬物治療を始める。SPECT で10%を超える虚血は表6 の左主幹部相当の所見にあたり、薬の調整の前でも造影を考慮する（IIa/B、表7）。症状と合わせて高リスクが強く疑われれば造影を行う（I/C、表8）。広範な虚血は予後改善の血行再建の対象になりうる（I/B、表10）ので、左主幹部病変の有無と、薬で症状が治まるかを見て、患者と一緒に決める。造影の狭窄が画像の虚血と一致すれば FFR は測らず（III No benefit/C）、一致しない中等度の狭窄は FFR/iFR で確かめる（IIa/B、表9）。</li>
+          <li><b>米国</b>：GDMT を先に強める。左主幹部病変か LVEF 35%以下の多枝病変でなければ、薬だけと比べた血行再建の生存の利益は示されていない。薬を最大にしても生活が制限される狭心症が残れば血行再建（1/A）。</li>
+          <li><b>欧州</b>：負荷 SPECT で左室の10%以上の虚血は高リスクの所見で、症状にかかわらず冠動脈造影 ± FFR/iFR を勧める（I/A、推奨表14）。負荷画像の広い虚血で、症状を問わず造影を勧めると明記しているのは欧州だけである。</li>
+          <li><b>教えるポイント</b>：ISCHEMIA 試験は、中等度以上の虚血でも、左主幹部・低心機能・強い症状を除けば、最初から侵襲的に進む利益は示さなかった。「虚血がある＝すぐ PCI」ではない。造影を考えることと、PCI を決めることは別である（血行再建の適応）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>58歳の男性、喫煙者。明け方に安静時の胸痛で目が覚め、10分ほどで治まる。日中の運動では症状がない。β遮断薬だけを処方してよいか。</summary><div>
+        <ul class="kp"><li><b>日本</b>：冠攣縮性狭心症を考え、Ca 拮抗薬を使う（I）。有意狭窄のない冠攣縮に β遮断薬だけを使うのは III で、攣縮を悪くすることがある。発作時の心電図をとり、決まらなければ誘発試験を考える（I/B）。禁煙を勧める（I/A）。</li><li><b>米国・欧州</b>：欧州は冠攣縮性狭心症に Ca 拮抗薬（I/A）、発作中の心電図（I/C）。米国 2023 も冠攣縮の診断基準を示し、型に合わせた薬を勧める（2a/B-R）。</li><li><b>教えるポイント</b>：同じ「狭心症」でも、労作で起きるか安静時に起きるかで、効く薬が逆になりうる。日本の 2022 FU は安定冠動脈疾患の約40%に冠攣縮が関わるとする（冠攣縮性狭心症と INOCA）。</li></ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>70歳の男性。PCI から8か月がたち、アスピリンとクロピドグレルを飲んでいる。欧州の GL では「LDL 55 mg/dL 未満、コルヒチン 0.5 mg を考慮」とあり、米国の GL ではリバーロキサバン 2.5 mg の追加も挙がっている。日本で同じことができるか。</summary><div>
+        <ul class="kp"><li><b>日本</b>：DAPT は1〜3か月が基本で（I/A、2020 FU 表18）、出血リスクが高くなく血栓リスクが高ければ3〜12か月とする（図3）。8か月なら、単剤に切り替えるか続けるかを血栓と出血のリスクで見直す時期である。LDL の目標は JAS 2022 で &lt;100 mg/dL、4つの病態のどれかがあれば &lt;70 mg/dL を目標にする（FQ19、推奨A）。コルヒチンは痛風・家族性地中海熱だけの効能で、リバーロキサバン 2.5 mg も冠動脈疾患の効能がない。2022 FU はコルヒチンを推奨せず「さらなる研究が必要」とする。</li><li><b>米国・欧州</b>：米国は DAPT を6か月を基本とする（1/A）。コルヒチンは 2b/B-R、リバーロキサバン 2.5 mg 1日2回の追加は 2a/B-R。欧州はコルヒチンを IIa/A とし、LDL の目標を &lt;55 mg/dL とする（I/A）。</li><li><b>教えるポイント</b>：日本は出血しやすい人が多く、DAPT を短くする方向に GL を作った。海外の試験で効いた薬が、日本で承認・効能をもつとは限らない（二次予防、PCI 後の抗血栓療法）。</li></ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会の安定冠動脈疾患・血行再建・抗血栓療法・冠攣縮・非心臓手術・心不全のガイドライン、動脈硬化性疾患予防と高血圧のガイドライン、PMDA の電子添文、厚生労働省の通知、AHA/ACC 2023 と ESC 2024 のガイドライン、主な試験など、合わせて 28件。2026年12月に確認した版</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会ほか. 2022年 JCS ガイドライン フォーカスアップデート版 安定冠動脈疾患の診断と治療（2026年6月25日更新版、正誤表を反映。図1・図4〜6・表3〜11・p.10〜36）</li>
+        <li>日本循環器学会ほか. 慢性冠動脈疾患診断ガイドライン（2018年改訂版）（表8・表20・表22・表33・表38・表39・表47・p.14〜138）</li>
+        <li>日本循環器学会ほか. 安定冠動脈疾患の血行再建ガイドライン（2018年改訂版）（2019年5月15日更新、正誤表を反映。表9・表13・表16・表18・p.22〜36）</li>
+        <li>日本循環器学会ほか. 2020年 JCS ガイドライン フォーカスアップデート版 冠動脈疾患患者における抗血栓療法（正誤表を反映。表10・表18〜20・図3・p.17〜31）</li>
+        <li>日本循環器学会ほか. 冠攣縮性狭心症の診断と治療に関するガイドライン（2013年改訂版）（p.15〜33・図11）</li>
+        <li>日本循環器学会／日本心血管インターベンション治療学会／日本心臓病学会. 2023年 JCS/CVIT/JCC ガイドライン フォーカスアップデート版 冠攣縮性狭心症と冠微小循環障害の診断と治療（表5〜7・表12・表19〜22・表25・図7・図11・p.14〜47）</li>
+        <li>日本循環器学会ほか. 2022年改訂版 非心臓手術における合併心疾患の評価と管理に関するガイドライン（2023年9月29日更新、正誤表を反映。図4・図9・表13・表24・表25・表41・表42・表44・p.26〜53）</li>
+        <li>日本循環器学会／日本心臓リハビリテーション学会. 2021年改訂版 心血管疾患におけるリハビリテーションに関するガイドライン（2026年6月20日の正誤表を反映。表29・p.43）</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（推奨表22 p.73、推奨表31 p.86）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2024年 JCS/JHRS ガイドライン フォーカスアップデート版 不整脈治療（表22、p.50〜51）</li>
+        <li>日本動脈硬化学会. 動脈硬化性疾患予防ガイドライン 2022年版（表3-2・FQ18・FQ19・FQ21）</li>
+        <li>日本高血圧学会. 高血圧管理・治療ガイドライン 2025（英語版：Hypertens Res. 2026;49:9–235。表9-2・CQ14）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：メインテート錠（2026年9月）、アーチスト錠（2024年4月）、テノーミン錠（2025年11月）、セロケン錠（2025年11月）、ロプレソール錠（2026年1月）、インデラル錠（2025年8月）、アムロジン錠（2026年4月）、アダラート CR 錠（2023年2月）、ニフェジピンカプセル「サワイ」（2023年12月）、コニール錠（2021年4月）、ヘルベッサー R カプセル（2026年9月）、ニトロペン舌下錠（2023年8月）、ミオコールスプレー（2025年10月）、ニトロダーム TTS（2024年7月）、ニトロール R カプセル（2024年9月）、フランドルテープ（2026年10月）、アイトロール錠（2026年7月）、シグマート錠（2022年1月）、コララン錠（2026年3月）、シアリス錠（2026年10月）、アデムパス錠（2026年9月）、バイアスピリン錠（2026年10月）、バファリン配合錠 A81（2026年1月）、プラビックス錠（2023年1月）、エフィエント錠（2026年2月）、ブリリンタ錠（2026年11月）、イグザレルト錠 2.5 mg（2026年10月）、タケプロンカプセル（2026年7月）、リピトール錠（2026年5月）、クレストール錠（2026年3月）、リバロ錠（2023年7月）、ゼチーア錠（2023年7月）、レパーサ皮下注（2025年6月）、レクビオ皮下注（2026年10月）、ネクセトール錠（2026年12月）、ジャディアンス錠（2025年9月）、フォシーガ錠（2025年4月）、ウゴービ皮下注（2026年6月）、コルヒチン錠「タカタ」（2026年6月）</li>
+        <li>厚生労働省. 最適使用推進ガイドライン：エボロクマブ（2026年10月改訂）、インクリシラン、セマグルチド（肥満症、2026年6月改訂）</li>
+        <li>厚生労働省. 令和8年度 診療報酬の算定方法（医科点数表）と留意事項通知 別添1（2026年12月2日の訂正後。K546・K549・E200-2・D206）、特掲診療料の施設基準等の通知（保医発0305第8号）</li>
+        <li>Virani SS, et al. 2023 AHA/ACC/ACCP/ASPC/NLA/PCNA Guideline for the Management of Patients With Chronic Coronary Disease. Circulation. 2023;148:e9–e119</li>
+        <li>Vrints C, et al. 2024 ESC Guidelines for the management of chronic coronary syndromes. Eur Heart J. 2024;45:3415–3537（訂正：Eur Heart J. 2025;46:1565。推奨表1〜31・Figure 4〜7・12〜15）</li>
+        <li>Gulati M, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain. Circulation. 2021;144:e368–e454（本文は入手できず、ACC の公式要約 Guidelines Made Simple で確認）</li>
+        <li>Blumenthal RS, et al. 2026 ACC/AHA Guideline on the Management of Dyslipidemia. Circulation. 2026;153:e1154–e1276</li>
+        <li>Thompson A, et al. 2024 AHA/ACC Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. Circulation. 2024;150:e351–e442（本文は入手できず、AHA の公式スライドで確認）</li>
+        <li>Boden WE, et al. COURAGE. N Engl J Med. 2007;356:1503 ／ Maron DJ, et al. ISCHEMIA. N Engl J Med. 2020;382:1395–1407 ／ Bangalore S, et al. ISCHEMIA-CKD. N Engl J Med. 2020;382:1608–1618 ／ Hochman JS, et al. ISCHEMIA-EXTEND 最終報告. JAMA. 2026（PMID 42998244）</li>
+        <li>Perera D, et al. REVIVED-BCIS2. N Engl J Med. 2022;387:1351 ／ Velazquez EJ, et al. STICHES. N Engl J Med. 2016;374:1511 ／ Farkouh ME, et al. FREEDOM. N Engl J Med. 2012;367:2375</li>
+        <li>Xaplanteris P, et al. FAME 2 の5年. N Engl J Med. 2018;379:250 ／ Rajkumar CA, et al. ORBITA-2. N Engl J Med. 2023;389:2319 ／ Fearon WF, et al. FAME 3 の5年. Lancet. 2025;405:1481–1490 ／ DISCHARGE Trial Group. N Engl J Med. 2022;386:1591</li>
+        <li>Sabatine MS, et al. FOURIER. N Engl J Med. 2017;376:1713–1722 ／ Schwartz GG, et al. ODYSSEY OUTCOMES. N Engl J Med. 2018;379:2097–2107 ／ Cannon CP, et al. IMPROVE-IT. N Engl J Med. 2015;372:2387–2397</li>
+        <li>Nidorf SM, et al. LoDoCo2. N Engl J Med. 2020;383:1838–1847 ／ Jolly SS, et al. CLEAR SYNERGY. N Engl J Med. 2025;392:633–642 ／ Lincoff AM, et al. SELECT. N Engl J Med. 2023;389:2221–2232</li>
+        <li>Connolly SJ, et al. COMPASS の冠動脈疾患集団. Lancet. 2018;391:205–218 ／ Yasuda S, et al. AFIRE. N Engl J Med. 2019;381:1103–1113 ／ Watanabe H, et al. STOPDAPT-2. JAMA. 2019;321:2414–2427 ／ Koo BK, et al. HOST-EXAM. Lancet. 2021;397:2487–2496</li>
+        <li>Ford TJ, et al. CorMicA. J Am Coll Cardiol. 2018;72:2841 ／ Takagi Y, et al. JCSA リスクスコア. J Am Coll Cardiol. 2013;62:1144 ／ Takahashi J, et al. JCSA 硝酸薬. Eur Heart J. 2015;36:228</li>
+        <li>Winther S, et al. RF-CL モデル. J Am Coll Cardiol. 2020;76:2421–2432</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
