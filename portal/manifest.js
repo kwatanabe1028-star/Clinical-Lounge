@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.44.0",
-  "updated": "2026-12-13",
-  "changelogNote": "2026-12-13 循環器デスクに安定冠動脈疾患（慢性冠症候群）を追加",
+  "version": "1.45.0",
+  "updated": "2026-12-14",
+  "changelogNote": "2026-12-14 循環器デスクに慢性心不全を追加",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -501,6 +501,60 @@ window.PORTAL_MANIFEST = {
             "JHFS",
             "AHA/ACC/HFSA",
             "ESC"
+          ]
+        },
+        {
+          "href": "../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html",
+          "title": "慢性心不全",
+          "desc": "外来・退院前後の病棟で慢性心不全を診断・分類し、GDMT を始めて増やし、長く続けるまで。LVEF の区分（欧州 2026 は HFmrEF をなくした）、BNP・NT-proBNP の境目、H2FPEF と HFA-PEFF、4本柱の始め方と日本の承認用量、低血圧・腎機能・K での続け方、追加の薬、HFmrEF・HFpEF・HFimpEF、ICD・CRT、併存症、心リハ、緩和ケアを日本と米国・欧州で並べ、考えてみる問い3つ",
+          "keywords": [
+            "慢性心不全",
+            "心不全",
+            "CHF",
+            "HFrEF",
+            "HFmrEF",
+            "HFpEF",
+            "HFimpEF",
+            "GDMT",
+            "4本柱",
+            "fantastic four",
+            "ARNI",
+            "サクビトリル・バルサルタン",
+            "エンレスト",
+            "ACE 阻害薬",
+            "ARB",
+            "β遮断薬",
+            "カルベジロール",
+            "ビソプロロール",
+            "MRA",
+            "スピロノラクトン",
+            "エプレレノン",
+            "フィネレノン",
+            "SGLT2 阻害薬",
+            "ダパグリフロジン",
+            "エンパグリフロジン",
+            "イバブラジン",
+            "ベルイシグアト",
+            "ジゴキシン",
+            "静注鉄",
+            "鉄欠乏",
+            "GLP-1 受容体作動薬",
+            "H2FPEF",
+            "HFA-PEFF",
+            "BNP",
+            "NT-proBNP",
+            "NYHA",
+            "ステージD",
+            "ICD",
+            "CRT",
+            "ATTR 心アミロイドーシス",
+            "タファミジス",
+            "心臓リハビリテーション",
+            "ACP",
+            "緩和ケア",
+            "JCS/JHFS 2025",
+            "AHA/ACC/HFSA 2022",
+            "ESC 2026"
           ]
         },
         {
@@ -2266,9 +2320,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.39.0",
-  "updated": "2026-12-13",
+  "version": "1.40.0",
+  "updated": "2026-12-14",
   "news": [
+    {
+      "date": "2026-12-14",
+      "category": "新ツール",
+      "title": "慢性心不全を公開しました",
+      "body": "循環器デスクに慢性心不全のページを足しました。外来・退院前後の病棟で慢性心不全を診断・分類し、GDMT（ガイドラインに基づく薬物治療）を始めて増やし、長く続けるまでを扱います。開いた直後に、要点、全体の地図、4本柱を始めて増やす流れの図（日本と米国・欧州）、薬の量と止める目安の早見が見えます。LVEF の区切りで強く勧められる薬が日米欧で変わることと、4本柱の効く所を模式図にしました。薬は日本の承認用量（PMDA の電子添文）を先に書き、米国・欧州の目標量との違いを並べています。HFpEF の H2FPEF・HFA-PEFF は、流れ図の問いの真上に項目と点を書きました。急性心不全のページと相互にリンクしています。ほかの章は押すと開きます。",
+      "href": "../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html"
+    },
     {
       "date": "2026-12-13",
       "category": "新ツール",

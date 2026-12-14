@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慢性心不全 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 慢性心不全：模式図の部品 ---- */
+    .dgm__svg .efr { fill: color-mix(in srgb, var(--lg-green) 30%, #fff); }
+    .dgm__svg .efm { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); }
+    .dgm__svg .efp { fill: color-mix(in srgb, var(--lg-blue) 25%, #fff); }
+    .dgm__svg .on { fill: var(--lg-green); }
+    .dgm__svg .wk { fill: #fff; stroke: var(--lg-green); stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .dgm__svg .src { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .hrt { fill: color-mix(in srgb, var(--lg-amber) 22%, #fff); stroke: var(--lg-amber); stroke-width: 1.2; }
+    .dgm__svg .kid { fill: color-mix(in srgb, var(--lg-amber) 22%, #fff); stroke: var(--lg-amber); stroke-width: 1.2; }
+    /* 地図・診断：縦1列 */
+    #fcMap .fc__grid--w, #fcPef .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="慢性心不全">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Chronic Heart Failure</span>
+      <h1 class="lg-pagehead__ttl">慢性心不全</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。とくに、4本柱を順番を待たずに少量から始める理由と、LVEF の区切りで効く薬が変わる理由、日本の承認用量が米国の目標量より少ない所を扱います。入院中の治療と退院前の薬の始め方は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html">急性心不全</a>のページにあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">HFrEF と分かったら、4本柱を少量から同時期に始め、値を見ながら1〜2週ごとに増やして、良くなっても続ける。<br>LVEF が上がるほど強く勧められる薬は減り、予後を良くする薬で LVEF を問わず I なのは、日本では SGLT2 阻害薬だけ、欧州 2026 では SGLT2 阻害薬と MRA。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">日本・4本柱</span><span class="fdx">日本は同時期でも順番でもよく、次の薬の前に目標量にしなくてよいとする（p.63）。</span></li><li><span class="tag fdx">日本の量</span><span class="fdx">日本の承認の上限は、カルベジロール 1回 10 mg 1日2回、ビソプロロール 1日 5 mg、カンデサルタン 1日 8 mg（電子添文）。</span></li><li><span class="tag fdx">日本・ARNI</span><span class="fdx">電子添文は「慢性心不全の標準的な治療を受けている患者に限る」とし、ACE 阻害薬か ARB から切り替える（5.1）。</span></li><li><span class="tag fdx">日本・K</span><span class="fdx">日本は K 5.0〜5.4 mEq/L なら K 吸着薬を考えて RAAS 阻害薬を続ける（図47）。</span></li><li><span class="tag fdx">デバイス</span><span class="fdx">GDMT を3か月以上続けて LVEF 35%以下なら、ICD・CRT を考える（推奨表27・29）。</span></li><li><span class="tag fdx">日本・改善後</span><span class="fdx">日本は、LVEF が改善した HFimpEF でも HFrEF の薬を続ける（p.64）。</span></li></ul>
+
+      <figure class="dgm" id="dgmKey"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>LVEF の帯で、強く勧められる薬の範囲が変わる</b><span>模式図（帯の幅は LVEF の目盛りどおりではない）。濃い帯は推奨クラス I、薄い帯は IIa・IIb（米国は 2a・2b）。日本は JCS/JHFS 2025 GL 図24（p.64）、米国は 2022 AHA/ACC/HFSA GL（e948〜949）、欧州は 2026 ESC GL 推奨表5（p.5382）。欧州は HFpEF でも MRA が I/A</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 134" role="img" aria-label="日本の模式図。LVEF の帯は 40% と 50% で3つに分かれる。4本柱が強く勧められるのは 40% 以下だけで、SGLT2 阻害薬は全域で強く勧められる"><rect class="efr" x="12" y="14" width="62" height="20" rx="3"/><rect class="efm" x="74" y="14" width="30" height="20" rx="3"/><rect class="efp" x="104" y="14" width="44" height="20" rx="3"/><text x="68" y="48">40</text><text x="98" y="48">50</text><text x="12" y="68">4本柱</text><rect class="on" x="12" y="73" width="62" height="14" rx="3"/><rect class="wk" x="74" y="73" width="74" height="14" rx="3"/><text x="12" y="108">SGLT2</text><rect class="on" x="12" y="113" width="136" height="14" rx="3"/></svg><b>日本 2025</b><span>HFrEF ≦40%・HFmrEF 41〜49%・HFpEF ≧50%</span><em class="dgm__chip" data-pre="4本柱が I：">LVEF ≦40%</em><small>SGLT2 阻害薬は全域で I。フィネレノンは HFmrEF・HFpEF で IIa</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 134" role="img" aria-label="米国 2022 の模式図。LVEF の帯は日本と同じ3つ。4本柱も SGLT2 阻害薬も、強く勧められるのは 40% 以下だけ"><rect class="efr" x="12" y="14" width="62" height="20" rx="3"/><rect class="efm" x="74" y="14" width="30" height="20" rx="3"/><rect class="efp" x="104" y="14" width="44" height="20" rx="3"/><text x="68" y="48">40</text><text x="98" y="48">50</text><text x="12" y="68">4本柱</text><rect class="on" x="12" y="73" width="62" height="14" rx="3"/><rect class="wk" x="74" y="73" width="74" height="14" rx="3"/><text x="12" y="108">SGLT2</text><rect class="on" x="12" y="113" width="62" height="14" rx="3"/><rect class="wk" x="74" y="113" width="74" height="14" rx="3"/></svg><b>米国 2022</b><span>日本と同じ3区分</span><em class="dgm__chip" data-pre="4本柱が I：">LVEF ≦40%</em><small>SGLT2 阻害薬も HFmrEF・HFpEF では 2a。試験の結果が出る前の版</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 134" role="img" aria-label="欧州 2026 の模式図。LVEF の帯は 50% で2つに分かれる。4本柱が強く勧められるのは 50% 未満で、SGLT2 阻害薬は全域で強く勧められる"><rect class="efr" x="12" y="14" width="92" height="20" rx="3"/><rect class="efp" x="104" y="14" width="44" height="20" rx="3"/><text x="98" y="48">50</text><text x="12" y="68">4本柱</text><rect class="on" x="12" y="73" width="92" height="14" rx="3"/><rect class="wk" x="104" y="73" width="44" height="14" rx="3"/><text x="12" y="108">SGLT2</text><rect class="on" x="12" y="113" width="136" height="14" rx="3"/></svg><b>欧州 2026</b><span>HFmrEF をなくし、50% 未満を HFrEF に</span><em class="dgm__chip is-hot" data-pre="4本柱が I：">LVEF &lt;50%</em><small>SGLT2 阻害薬と MRA は LVEF を問わず I</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">「ナトリウム利尿ペプチドと心エコーで診断し、LVEF で分ける」「HFrEF は4本柱を少量で同時期に始め、増やしていく」「血圧・腎機能・K で止めすぎず、3か月後にデバイスを決める」の3ステップと、落とし穴3つ（米国の目標量をそのまま当てはめない・エンレストは日本では切り替えが効能の条件・良くなっても薬をやめない）</span></summary><div class="fd__body"><p class="kp1__lede">慢性心不全の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>ナトリウム利尿ペプチドと心エコーで診断し、LVEF で分ける</b><span>日本は外来で BNP 35 pg/mL・NT-proBNP 125 pg/mL 以上を精査の目安とし（表13）、LVEF 40%以下を HFrEF、41〜49%を HFmrEF、50%以上を HFpEF とする（表6）。米国も同じ3区分。欧州 2026 は HFmrEF をなくし、50%未満をすべて HFrEF とした（Table 4）。</span></li>
+        <li><span class="kp1__no">2</span><b>HFrEF は4本柱を少量で同時期に始め、増やしていく</b><span>4本柱は ARNI か ACE 阻害薬・ARB、β遮断薬、MRA、SGLT2 阻害薬。日本は同時期でも順番でもよく、次の薬の前に目標量にしなくてよいとする（p.63）。GDMT の早期導入と至適用量への調整は I/A（推奨表19）。欧州 2026 は少なくとも1〜2週ごとの増量を I/C とした。日本の承認用量は米国・欧州の目標量より少ない薬がある。</span></li>
+        <li><span class="kp1__no">3</span><b>血圧・腎機能・K で止めすぎず、3か月後にデバイスを決める</b><span>欧州 2026 は、症状のない低血圧では減らさず、クレアチニンの上昇が50%未満で eGFR 15 超なら許容する（p.5380・5411）。日本は K 5.0〜5.4 mEq/L なら K 吸着薬を考えて RAAS 阻害薬を続ける（図47）。GDMT を3か月以上続けて LVEF 35%以下なら、ICD・CRT を考える（推奨表27・29）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>米国の目標量をそのまま当てはめない</b>：日本の承認の上限は、カルベジロール 1回 10 mg 1日2回、ビソプロロール 1日 5 mg、カンデサルタン 1日 8 mg（電子添文）。米国の目標量はカルベジロール 25〜50 mg 1日2回、ビソプロロール 10 mg、カンデサルタン 32 mg（Table 14）。日本ではメトプロロールに心不全の効能がない</li>
+          <li><b>エンレストは日本では切り替えが効能の条件</b>：電子添文は「慢性心不全の標準的な治療を受けている患者に限る」とし、ACE 阻害薬か ARB から切り替える（5.1）。ACE 阻害薬は最後の服用から36時間あける。日本 GL は、ACE 阻害薬・ARB を飲んでいない入院例への導入も考慮するが、保険適用外と注記する（図24）。米国は外来でも最初から ARNI で始めてよいとする（e929）</li>
+          <li><b>良くなっても薬をやめない</b>：日本は、LVEF が改善した HFimpEF でも HFrEF の薬を続ける（p.64）。拡張型心筋症で LVEF が改善したあとに短期間で減量・中止することは III Harm/B-R（推奨表25）。TRED-HF では、中止した25人のうち11人（44%）が6か月以内に再発した</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>慢性心不全の外来でいちばん大事なのは、左室駆出率が40%以下の HFrEF と分かったら、予後を良くする4種類の薬を、少ない量から早くそろえることです。
+
+4種類は、ARNI か ACE 阻害薬・ARB、β遮断薬、MRA、SGLT2 阻害薬で、4本柱と呼ばれます。それぞれ別の所で心臓の負担を減らすので、足し合わせると効果が重なります。日本のガイドラインは、4つを同時期に始めても順番に始めてもよく、次の薬の前に目標の量まで上げなくてよいと書いています。
+
+増やすときは、血圧、カリウム、腎機能、心拍数を毎回見ます。たとえばエンレストは、収縮期血圧が95以上、カリウムが5.4以下、eGFR が30以上なら増量を考えます。日本の承認用量が米国より少ないことにも気をつけてください。カルベジロールは1回10ミリグラムを1日2回までで、米国の目標量の半分以下です。
+
+少し血圧が下がった、クレアチニンが上がった、という理由だけで薬をやめないことも大切です。欧州のガイドラインは、症状のない低血圧では減らさず、クレアチニンの上昇が50%未満なら受け入れるとしています。カリウムは、日本の図では5.0から5.4なら吸着薬を考えて薬を続け、5.5以上になったら減量や中止を考えます。
+
+左室駆出率で効く薬が変わる点も押さえましょう。41から49%の HFmrEF と50%以上の HFpEF では、日本で強く勧められる薬は SGLT2 阻害薬だけです。米国の2022年版では、SGLT2 阻害薬もまだ一段弱い推奨です。欧州は2026年版で HFmrEF という区分をなくし、50%未満をすべて HFrEF として4本柱を勧めるようになりました。HFpEF を疑ったら、心臓以外の原因を除いてから H2FPEF などの点数で疑いの強さを測り、アミロイドーシスのような治療できる原因を探します。日本のガイドラインは、HFpEF と診断された人の13%に ATTR 心アミロイドーシスが隠れていると書いています。手根管症候群や脊柱管狭窄症、心電図の低電位がある高齢の人では、骨シンチと M 蛋白の検査を考えます。
+
+もう一つ、日本ではエンレストを最初の薬にしにくい点に注意します。添付文書は、ACE 阻害薬か ARB から切り替えることを条件にしています。
+
+薬を3か月以上続けたら、心エコーで左室駆出率を測り直します。35%以下が続けば、ICD や心臓再同期療法の適応を考えます。
+
+最後に、良くなっても薬はやめません。改善した心不全、HFimpEF でも HFrEF の薬を続けます。拡張型心筋症で回復した人が薬をやめた試験では、半数近くが半年以内に再び悪くなりました。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国・欧州の目標量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#start" data-short="始め方"><span class="n">2</span>GDMT を始めて増やす</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">3</span>早見：薬の量と止める目安</a></li>
+      <li><a href="#class" data-short="分類"><span class="n">4</span>定義と分類</a></li>
+      <li><a href="#dx" data-short="診断"><span class="n">5</span>診断：NP・心エコー・HFpEF</a></li>
+      <li><a href="#cause" data-short="原因"><span class="n">6</span>原因を探す</a></li>
+      <li><a href="#hfref" data-short="4本柱"><span class="n">7</span>HFrEF の4本柱</a></li>
+      <li><a href="#keep" data-short="続け方"><span class="n">8</span>低血圧・腎機能・K</a></li>
+      <li><a href="#addon" data-short="追加薬"><span class="n">9</span>追加の薬と利尿薬</a></li>
+      <li><a href="#pef" data-short="HFpEF"><span class="n">10</span>HFmrEF・HFpEF・HFimpEF</a></li>
+      <li><a href="#device" data-short="デバイス"><span class="n">11</span>ICD・CRT</a></li>
+      <li><a href="#comorb" data-short="併存症"><span class="n">12</span>併存症</a></li>
+      <li><a href="#life" data-short="生活"><span class="n">13</span>生活・心リハ・退院後</a></li>
+      <li><a href="#pal" data-short="緩和"><span class="n">14</span>ステージD・緩和ケア</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">15</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日米欧とも、<b>ナトリウム利尿ペプチドと心エコーで診断する → 区分で薬を選ぶ → 3か月後にデバイスを決める</b>の順です。日本と米国は NP と心エコーを並行して行い（日本 図8、米国 Figure 4・e907）、欧州は NP で絞ってから心エコーへ進みます（NP が低くても強く疑えば心エコー）。違うのは、LVEF の区切り（欧州 2026 は 50%未満をすべて HFrEF とする）と、区分ごとの薬の推奨の強さです。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>ナトリウム利尿ペプチドと心エコーで診断し、LVEF の区分で薬を選ぶ</b><span>流れはほぼ同じで、欧州だけ NP で絞ってから心エコーへ進む。ほかに違うのは LVEF の区切り（欧州 2026 は 50% 未満をすべて HFrEF とする）と、区分ごとの薬の推奨の強さ。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS/JHFS 2025 GL 図8・図24・表6）</p><div class="fc__box"><span class="fc__t">心不全を疑う</span><span class="fc__sub">病歴・身体所見・心電図・胸部X線</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">ナトリウム利尿ペプチドと心エコーを並行して行う</span><span class="fc__sub">BNP ≧35・NT-proBNP ≧125 pg/mL。図8 は心エコーを NP の結果で絞らない</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">心エコーで LVEF と構造を見る</span> <span class="fc__cls">I</span><span class="fc__sub">全例で LVEF を評価する</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">LVEF の区分（表6）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">HFrEF</span><span class="fc__sub"><span class="addrs">LVEF ≦40%</span></span></div><div class="fc__box"><span class="fc__t">HFmrEF</span><span class="fc__sub"><span class="addrs">LVEF 41〜49%</span></span></div><div class="fc__box"><span class="fc__t">HFpEF</span><span class="fc__sub"><span class="addrs">LVEF ≧50%</span></span></div><div class="fc__box"><span class="fc__t">HFimpEF</span><span class="fc__sub"><span class="addrs">初回 ≦40% から<br>10% 以上改善し 40% 超</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>LVEF はどの区分？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">区分で薬の強さが変わる（図24）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">HFrEF</span><span class="fc__sub">4本柱すべて I</span></div><div class="fc__box"><span class="fc__t">HFmrEF</span><span class="fc__sub">SGLT2 I、ARNI・フィネレノン IIa</span></div><div class="fc__box"><span class="fc__t">HFpEF</span><span class="fc__sub">SGLT2 I、フィネレノン IIa</span></div><div class="fc__box"><span class="fc__t">HFimpEF</span><span class="fc__sub">HFrEF の薬を続ける</span></div></div></div><div class="fc__arrow"><span>並行して</span></div><div class="fc__box"><span class="fc__t">原因と併存症を探して治す</span><span class="fc__sub">虚血・弁膜症・アミロイドーシスなど</span></div><div class="fc__arrow"><span>GDMT を3か月以上</span></div><div class="fc__box"><span class="fc__t">LVEF を測り直し、ICD・CRT を決める</span><span class="fc__sub">LVEF ≦35% が目安</span></div><div class="fc__arrow"><span>それでも重い症状が続く</span></div><div class="fc__box fc__box--x"><span class="fc__t">ステージD：専門施設へ紹介し、緩和ケアも</span></div><p class="fc__foot">図8 は BNP・NT-proBNP の境目と LVEF の区分を、図24 は区分ごとの薬の推奨クラスを示す（色で I・IIa・IIb）。図24・推奨表23・24 では、HFmrEF で ARB・ACE 阻害薬・β遮断薬・スピロノラクトン・エプレレノンが IIb、HFpEF で ARNI・ARB（LVEF が正常以下）・スピロノラクトン・エプレレノンが IIb。HFpEF の推奨表23 に ACE 阻害薬・β遮断薬の行はない。入院・増悪時の境目は BNP 100・NT-proBNP 300 pg/mL（表13）。ICD・CRT は推奨表27・29、ステージD は推奨表50 から足した。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2026 Figure 4・Table 4）と米国（2022 Figure 4・Table 4）</p><div class="fc__box"><span class="fc__t">心不全を疑う</span><span class="fc__sub">心電図・ナトリウム利尿ペプチド</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>欧州：ナトリウム利尿ペプチドが境目を超える？</span><small>米国 Figure 4 は日本と同じく並行</small></div><div class="fc__side"><span class="fc__yes"><span>超えない</span></span><div class="fc__box"><span class="fc__t">それでも強く疑えば心エコーへ</span><span class="fc__sub">肥満などで低く出る。疑いが弱ければ考えにくい</span></div></div></div><div class="fc__arrow"><span>超える・測れない</span></div><div class="fc__box"><span class="fc__t">心エコーで LVEF と構造を見る</span> <span class="fc__cls">I</span><span class="fc__sub">欧州 I/C、米国 1/C-LD</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">LVEF の区分</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">米国 2022</span><span class="fc__sub"><span class="addrs">HFrEF ≦40%<br>HFmrEF 41〜49%<br>HFpEF ≧50%<br>HFimpEF（日本と同じ）</span></span></div><div class="fc__box"><span class="fc__t">欧州 2026</span><span class="fc__sub"><span class="addrs">HFrEF &lt;50%<br>HFpEF ≧50%<br>HFmrEF をなくした</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>LVEF はどの区分？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">区分で薬の強さが変わる</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">欧州 HFrEF（&lt;50%）</span><span class="fc__sub">4本柱すべて I</span></div><div class="fc__box"><span class="fc__t">欧州 HFpEF</span><span class="fc__sub">SGLT2・MRA が I</span></div><div class="fc__box"><span class="fc__t">米国 HFmrEF・HFpEF</span><span class="fc__sub">SGLT2 2a。MRA・ARNI・ARB は 2b（HFmrEF はβ遮断薬・ACE 阻害薬も 2b）</span></div></div></div><div class="fc__arrow"><span>並行して</span></div><div class="fc__box"><span class="fc__t">原因と併存症を探して治す</span></div><div class="fc__arrow"><span>最適な薬を3か月以上</span></div><div class="fc__box"><span class="fc__t">LVEF を測り直し、ICD・CRT を決める</span><span class="fc__sub">LVEF ≦35% が目安</span></div><div class="fc__arrow"><span>それでも重い症状が続く</span></div><div class="fc__box fc__box--x"><span class="fc__t">ステージD：専門施設へ紹介し、緩和ケアも</span></div><p class="fc__foot">欧州 2026 Figure 4 の NT-proBNP の境目は 50歳未満 ≧125、50〜74歳 ≧250、75歳以上 ≧500 pg/mL、BNP は ≧35 pg/mL（本文 p.5367 は 50〜75歳・75歳超と書き、図と区切りが違う）。米国は BNP ≧35・NT-proBNP ≧125 pg/mL で、高齢・心房細動・CKD では高めの値を使うと書く（Appendix 3）。欧州は、NP が境目より低くても臨床的に強く疑うときと、NP が測れないときは心エコーへ進む（Figure 4、脚注 c）。欧州は LVEF 41〜49% だけを対象にした大きな試験はないと脚注で認める（Recommendation Table 5 の脚注 e）。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">入院中に GDMT を続けるか、退院前に ARNI・SGLT2 阻害薬を始めるか、退院前のうっ血の確かめ方と STRONG-HF は、<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#gdmt">急性心不全の「入院中の内服と退院」</a>にあります。このページは、外来で始めて増やし、長く続ける所を扱います。</p>
+    </section>
+
+    <section class="sec" id="start">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Start &amp; titrate</span><span class="lg-secttl__jp">GDMT を始めて増やす</span></div>
+      <p class="why"><b>なぜ</b>4本柱はそれぞれ別の仕組みに効くので、足し合わせると効果が重なります。米国 2022 GL は、4種類を使うと使わない場合より全死亡が 73% 減ると見積もります（e937）。1剤を目標量まで上げてから次を足すと、全部そろうまでに何か月もかかります。</p>
+      <!--FLOW:start--><figure class="fc fc--ch" id="fcStart"><figcaption class="fc__cap"><b>4本柱は順番を待たずに少量で始め、値を見ながら1〜2週ごとに増やす</b><span>日本と米国・欧州の図。どれも決まった順番を置かない。増やすたびに見る値は、日本は電子添文の増量の目安、欧州は本文の許容範囲で書かれている。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS/JHFS 2025 GL p.63・p.70、電子添文）</p><div class="fc__box"><span class="fc__t">HFrEF と診断し、うっ血を取る</span><span class="fc__sub">体液量が適正になってから</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">4本柱を少量で、同時期か順番に始める</span> <span class="fc__cls">I</span><span class="fc__sub">次の薬の前に目標量にしなくてよい</span></div><div class="fc__arrow"><span>数日〜2週ごとに見直す</span></div><div class="fc__group"><p class="fc__or">増やす前に見る値</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">血圧</span><span class="fc__sub"><span class="addrs">エンレスト：SBP ≧95 mmHg<br>ベルイシグアト：SBP ≧100 mmHg</span></span></div><div class="fc__box"><span class="fc__t">K と腎機能</span><span class="fc__sub"><span class="addrs">エンレスト：K ≦5.4 mEq/L<br>　eGFR ≧30、低下率 35% 以下<br>MRA：K 5.0 以上は慎重に</span></span></div><div class="fc__box"><span class="fc__t">心拍数</span><span class="fc__sub"><span class="addrs">β遮断薬：心拍数を見て増やす<br>イバブラジン：50〜60/分を目標</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>症状・血圧・K・腎機能は保たれている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>保たれる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">1段ずつ増やし、最大量か耐えられる量まで</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>崩れる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">利尿薬を見直し、減らしてでも続ける</span><span class="fc__sub">低血圧・腎機能・K の章へ</span></div></div></div></div></div><p class="fc__foot">推奨表19（GDMT の早期導入と至適用量への調整 I/A、p.64）。β遮断薬は数日〜2週ごとに増やし、低心機能や NYHA III 度以上では入院で導入するほうが安全（p.70）。値はそれぞれの電子添文の「用法及び用量に関連する注意」から：エンレストの増量の目安（7.2）、ベルイシグアトの増量・維持・減量の表（7.）、イバブラジンの目標心拍数（7.2）。MRA の K の値は本文（p.70）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2026 p.5378〜5382）と米国（2022 e937〜939）</p><div class="fc__box"><span class="fc__t">HFrEF と診断</span><span class="fc__sub">欧州：診断したらすぐ始める</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">4本柱を順番を決めずに始める</span><span class="fc__sub">同時に始めてよい（米欧とも）</span></div><div class="fc__arrow"><span>少なくとも1〜2週ごと</span></div><div class="fc__group"><p class="fc__or">増やす前に見る値</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">血圧</span><span class="fc__sub"><span class="addrs">症状のない低血圧：減らさない<br>ACE-I・ARNI：SBP &lt;100 は慎重に</span></span></div><div class="fc__box"><span class="fc__t">K と腎機能</span><span class="fc__sub"><span class="addrs">ACE-I・ARNI：eGFR &lt;30・K &gt;5.2 は慎重に<br>米国 MRA の開始：eGFR &gt;30・K &lt;5.0</span></span></div><div class="fc__box"><span class="fc__t">心拍数</span><span class="fc__sub"><span class="addrs">β遮断薬を先に目標量へ<br>それから安静時心拍数を見る</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>目標量まで届いた？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>届く</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">目標量で続ける</span> <span class="fc__cls">I</span><span class="fc__sub">耐えられる最高量で続ける（欧州 I/C）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>届かない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">耐えられる最大量で続ける</span><span class="fc__sub">下げた理由が消えたら再び上げる</span></div></div></div></div></div><p class="fc__foot">欧州 2026 は1〜2週ごとの増量を I/C、耐えられる最高量で続けることを I/C とした（どちらも新設）。米国は1〜2週ごとの調整を 2a/C-EO、試験の目標量まで増やすことを 1/A とする。心拍数の順番は欧州本文（p.5379：β遮断薬を先に目標量にしてから、イバブラジンを足すかを心拍数で決める）。米国本文は、4種類を使うと全死亡が 73% 減ると見積もる（e937）。</p></div></div></figure><!--/FLOW:start-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>順番は決めず、少量で同時期に始めてよい</b>：日本は「同時期に併用して…あるいは順次開始することができる」とし、次の薬の前に目標用量を達成する必要はないとする（p.63）。GDMT の導入と至適用量への調整をできるだけ早く行う（I/A、推奨表19）。米国（e939）・欧州 2026（p.5378）も決まった順番を置かない。日本は、ACE 阻害薬とβ遮断薬のどちらを先にするかを推奨するデータはないとする（p.70）</li>
+          <li><b>増やす間隔は薬ごとに違う</b>：日本 GL はβ遮断薬を「数日～2週間ごとに増量」とする（p.70）。電子添文の間隔は、エンレスト 2〜4週、カルベジロール 1週間以上、ビソプロロール 1.25 mg から4週間以上、エプレレノン 4週以降、ベルイシグアト 2週、イバブラジン 2週間以上。欧州 2026 は少なくとも1〜2週ごと（I/C）、米国は1〜2週ごと（2a/C-EO）</li>
+          <li><b>β遮断薬は体液量が整ってから少量で</b>：日本は、心不全が代償化し体液量が適正なのを確かめてから少量で始め、低心機能や NYHA III 度以上では入院で始めるほうが安全とする（p.70）。欧州 2026 も、β遮断薬の前に体液量を整えることが大切とする（p.5380）</li>
+          <li><b>目標は試験の量か、耐えられる最大量</b>：米国は試験の目標量まで増やすことを 1/A、欧州 2026 は耐えられる最高量で続けることを I/C とする。日本も、忍容性に応じて目標量まで増やすとする（p.63）。β遮断薬は J-CHF（カルベジロール 2.5・5・20 mg/日で差がなかった）をふまえ、心拍数もみて量を決めることが望ましいとする（p.70）</li>
+          <li><b>中断が短ければ前の量で再開できる</b>：欧州 2026 は、中断が14日未満なら、安定した人ではたいてい前に耐えられた量から直接再開してよいとする（p.5380）。日本のアーチストの電子添文は、2週間以上休薬したら低用量から始め直すとする</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：薬の量と止める目安</span></div>
+      <p class="lede">量は日本の電子添文の承認用量で書き、米国・欧州の目標量を右の列に並べます。日本 GL の表19（p.69）の量は電子添文と違う薬があります。カンデサルタンの最大 12 mg は高血圧の用量で、心不全の承認は 8 mg までです。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>薬（販売名）</th><th>日本の効能の条件<span class="sub">電子添文</span></th><th>開始 → 目標・上限（日本）</th><th>増やす・止める目安（日本）</th><th>米国・欧州の目標量<span class="sub">米国 Table 14・欧州 Table 11</span></th></tr></thead>
+        <tbody>
+          <tr><td><b>サクビトリル・バルサルタン</b><span class="sub">エンレスト</span></td><td>標準的な治療を受けている慢性心不全に限る。ACE 阻害薬か ARB から切り替える</td><td>50 mg 1日2回 → 2〜4週ごと → 200 mg 1日2回</td><td>増量の目安：症候性低血圧がなく SBP 95 mmHg 以上、K 5.4 mEq/L 以下、eGFR 30 以上で低下率 35% 以下。ACE 阻害薬と36時間あける</td><td>97/103 mg 1日2回（日本の 200 mg 錠と同じ量）</td></tr>
+          <tr><td><b>エナラプリル</b><span class="sub">レニベース</span></td><td>軽症〜中等症で、利尿薬などの基礎治療で効果が足りないとき</td><td>5〜10 mg 1日1回（腎障害・利尿薬併用は 2.5 mg から）</td><td>CrCl 30 mL/分以下か Cr 3 mg/dL 以上は減量か間隔をあける</td><td>10〜20 mg 1日2回</td></tr>
+          <tr><td><b>リシノプリル</b><span class="sub">ロンゲス</span></td><td>エナラプリルと同じ</td><td>5〜10 mg 1日1回（腎障害・高齢者は 2.5 mg から）</td><td>エナラプリルと同じ</td><td>米国 20〜40 mg・欧州 20〜35 mg 1日1回</td></tr>
+          <tr><td><b>カンデサルタン</b><span class="sub">ブロプレス</span></td><td>ACE 阻害薬が適切でない軽症〜中等症</td><td>4 mg 1日1回（重症・腎障害などは 2 mg）→ 8 mg</td><td>2 mg は4週間を超えて続けない</td><td>32 mg 1日1回</td></tr>
+          <tr><td><b>カルベジロール</b><span class="sub">アーチスト</span></td><td>虚血性心疾患か拡張型心筋症に基づく慢性心不全</td><td>1.25 mg 1日2回 → 1週間以上の間隔 → 2.5〜10 mg 1日2回（上限 10 mg 1日2回）</td><td>重症は開始・増量を入院で。やめるときは1〜2週かけて半量ずつ</td><td>25 mg 1日2回（米国 25〜50 mg、欧州は 85 kg 超で 50 mg）</td></tr>
+          <tr><td><b>ビソプロロール</b><span class="sub">メインテート</span></td><td>カルベジロールと同じ</td><td>0.625 mg を2週間以上 → 1.25 mg → 4週間以上の間隔 → 上限 5 mg 1日1回</td><td>開始・増量は入院が望ましい</td><td>10 mg 1日1回</td></tr>
+          <tr><td><b>スピロノラクトン</b><span class="sub">アルダクトン A</span></td><td>心性浮腫（うっ血性心不全）。「慢性心不全」の効能はない</td><td>添文は 50〜100 mg/日。GL 表19 は 12.5〜25 mg で始め 25〜50 mg</td><td>高 K 血症・無尿は禁忌。エプレレノンとの併用は禁忌</td><td>米国 25〜50 mg・欧州 50 mg 1日1回</td></tr>
+          <tr><td><b>エプレレノン</b><span class="sub">セララ</span></td><td>ACE 阻害薬か ARB・β遮断薬などの基礎治療を受けている慢性心不全</td><td>25 mg 1日1回 → 4週以降 50 mg（CrCl 30〜50 は 25 mg 隔日から、上限 25 mg）</td><td>開始時 K 5.0 超・CrCl 30 未満は禁忌。K 5.5〜5.9 で減量、6.0 以上で中断</td><td>50 mg 1日1回</td></tr>
+          <tr><td><b>フィネレノン</b><span class="sub">ケレンディア</span></td><td>標準的な治療を受けている慢性心不全に限る。LVEF の保たれた・軽度低下した例（2025年12月に効能追加）</td><td>eGFR 60 以上：20 mg → 4週後 40 mg。25〜60：10 mg → 20 mg</td><td>開始時 eGFR 25 未満は禁忌。K 5.5〜6.0 未満で減量、6.0 以上で中止</td><td>欧州 20〜40 mg（eGFR 60 以下は 10〜20 mg）。米国 GL に記載なし（FDA は 2025年7月に LVEF 40%以上で承認）</td></tr>
+          <tr><td><b>ダパグリフロジン</b><span class="sub">フォシーガ</span></td><td>標準的な治療を受けている慢性心不全に限る</td><td>10 mg 1日1回</td><td>5 mg は心不全での効果が確かめられていない</td><td>10 mg 1日1回</td></tr>
+          <tr><td><b>エンパグリフロジン</b><span class="sub">ジャディアンス</span></td><td>同上（10 mg 錠だけ）</td><td>10 mg 1日1回</td><td>25 mg は心不全に使わない。eGFR 20 未満は必要性を慎重に判断</td><td>10 mg 1日1回</td></tr>
+          <tr><td><b>イバブラジン</b><span class="sub">コララン</span></td><td>洞調律で開始時の安静時心拍数 75/分以上。β遮断薬を含む標準治療を受けている（β遮断薬が使えない人にも使える）</td><td>2.5 mg 1日2回 → 2週間以上の間隔 → 5 → 7.5 mg 1日2回</td><td>心拍数 50〜60/分を目標。SBP 90 未満か DBP 50 未満は禁忌</td><td>開始 5 mg → 7.5 mg 1日2回</td></tr>
+          <tr><td><b>ベルイシグアト</b><span class="sub">ベリキューボ</span></td><td>標準的な治療を受けている慢性心不全に限る。LVEF の低下した例</td><td>2.5 mg 1日1回 → 2週ごと → 5 → 10 mg</td><td>SBP 100 以上で増量、90〜100 未満は維持、90 未満で減量か中断</td><td>10 mg 1日1回</td></tr>
+          <tr><td><b>ジゴキシン</b><span class="sub">ジゴシンほか</span></td><td>うっ血性心不全</td><td>添文の維持量 0.25〜0.5 mg/日。GL 表19 は 0.125〜0.25 mg/日</td><td>GL は血中濃度 0.9 ng/mL を超えないように（p.72）。添文に目標濃度の記載はない</td><td>米国 0.5〜0.9 ng/mL 未満、欧州 1.2 ng/mL 未満</td></tr>
+          <tr><td><b>ループ利尿薬・トルバプタン</b><span class="sub">ラシックス・サムスカほか</span></td><td>心性浮腫。トルバプタンはループ利尿薬などで効果が足りない体液貯留</td><td>フロセミド 40〜80 mg/日。トルバプタン 15 mg（Na 125 未満・高齢者は 7.5 mg から）</td><td>トルバプタンは入院で始め、Na を4〜6時間後と8〜12時間後に測る。国内で2週間を超える使用経験はなく、体液貯留が消えたらやめる</td><td>米国 フロセミド 20〜40 mg 1日1〜2回、上限 600 mg</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：日本 GL 表19 の量（1日量）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本 GL 表19：開始 → 維持（1日量、p.69）</th></tr></thead>
+          <tbody>
+            <tr><td>エナラプリル</td><td>2.5 mg → 5〜10 mg</td></tr>
+            <tr><td>カンデサルタン</td><td>維持 4〜8 mg（最大 12 mg）</td></tr>
+            <tr><td>サクビトリル・バルサルタン</td><td>100 mg/日 → 100〜400 mg/日</td></tr>
+            <tr><td>カルベジロール</td><td>2.5 mg/日（重症は 1.25 mg/日）→ 5〜20 mg/日</td></tr>
+            <tr><td>ビソプロロール</td><td>0.625 mg/日 → 1.25〜5 mg/日</td></tr>
+            <tr><td>エプレレノン</td><td>25 mg → 50 mg</td></tr>
+          </tbody></table></div>
+        <p class="derived">ダパグリフロジン 5 mg・エンパグリフロジン 25 mg は心不全で保険適用外（表19 の脚注）。日本 GL は、カルベジロール 20 mg/日・ビソプロロール 5 mg/日より多い量のデータはないとする（p.70）。</p>
+      </div></details>
+    </section>
+
+    <section class="sec sec--fold" id="class">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Definitions</span><span class="lg-secttl__jp">定義と分類</span></div><span class="fd__sum fdx">日本と米国は LVEF 40%以下を HFrEF、41〜49% を HFmrEF、50%以上を HFpEF とし、欧州 2026 は HFmrEF をなくして 50%未満を HFrEF とする。改善した LVEF（HFimpEF）の定義の日米欧の違いは表に。ステージ A〜D と、NYHA を記録すること（日本 I/B-NR）は一覧に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>治療とデバイスの適応は、LVEF の区分・ステージ・NYHA 心機能分類で決まります。同じ LVEF 45% の人でも、どのガイドラインを使うかで呼び名と勧められる薬が変わります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>区分</th><th>日本（2025 GL 表6・p.23）</th><th>米国（2022 Table 4・e905）</th><th>欧州（2026 Table 4・p.5356）</th></tr></thead>
+        <tbody>
+          <tr><td>LVEF が低下</td><td>HFrEF：40%以下</td><td>HFrEF：40%以下</td><td>HFrEF：50%未満</td></tr>
+          <tr><td>LVEF が軽度低下</td><td>HFmrEF：41〜49%</td><td>HFmrEF：41〜49%（充満圧上昇の根拠が要る）</td><td class="none">区分をなくした（HFrEF に入れる）</td></tr>
+          <tr><td>LVEF が保たれる</td><td>HFpEF：50%以上</td><td>HFpEF：50%以上（充満圧上昇の根拠が要る）</td><td>HFpEF：50%以上（構造・機能の異常とナトリウム利尿ペプチドの上昇が要る）</td></tr>
+          <tr><td>LVEF が改善</td><td>HFimpEF：初回 40%以下から 10%以上改善し 40%超</td><td>HFimpEF：前に 40%以下、のちに 40%超（HFrEF の一部とする）</td><td>改善した LVEF：絶対値で 10%以上上がり 40%超（本文 p.5361）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>ステージは A〜D の4段</b>：A は心不全リスク（高血圧・糖尿病・CKD・肥満など）、B は前心不全（症状はないが構造・機能の異常やナトリウム利尿ペプチドの上昇がある）、C は症候性心不全、D は治療抵抗性心不全（日本 表4・図3）。米欧のステージもほぼ同じ定義（欧州 2026 は米国 2022 に合わせたと明記、p.5354）</li>
+          <li><b>NYHA 心機能分類は適応を決めるので記録する</b>：日本は治療適応の根拠として評価・記録する（I/B-NR、推奨表13）。米国も 1/C-LD。多くの人が II 度か III 度に入り、客観的な指標との相関は限られる（p.49）</li>
+          <li><b>HFimpEF の判断は経時的な測定で</b>：日本は、HFimpEF 以外の変化はその時点の LVEF 区分で判断する（図5）。LVEF の測定は Teichholz 法でなくディスク法を標準とする（p.36）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：NYHA 心機能分類と METs の目安（日本 図19）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>NYHA</th><th>症状が出ずにできる身体活動の例（日本 図19・p.50）</th><th>METs</th></tr></thead>
+          <tbody>
+            <tr><td>I 度</td><td>時速 8 km のジョギング、階段を急ぎ足で昇る、11 kg ほどの荷物を持って階段を昇る</td><td>6 以上</td></tr>
+            <tr><td>II 度</td><td>時速 6 km の平地歩行、階段1階分を普通の速さで昇る</td><td>3.5〜5.9</td></tr>
+            <tr><td>III 度</td><td>時速 4 km の平地歩行、休憩をはさまないシャワー、衣服の着脱</td><td>2〜3.4</td></tr>
+            <tr><td>IV 度</td><td>どんな身体活動でも症状が出る、安静でも症状が出る</td><td>2 以下</td></tr>
+          </tbody></table></div>
+        <p class="derived">NYHA II 度の評価には、身体活動能力指数（SAS）が補いとして役に立つ（p.50）。ステージ D の日本の定義（年に2回以上の入院など）は「ステージD・緩和ケア」の章にある。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：NP・心エコー・HFpEF</span></div><span class="fd__sum fdx">日本は心不全を疑えば BNP・NT-proBNP を測り（I/A）、外来では BNP 35・NT-proBNP 125 pg/mL 以上を精査の目安とし、全例で LVEF を評価する（I/B-NR）。HFpEF は H2FPEF と HFA-PEFF の項目と点の行き先、欧州 2026 の簡易な心エコー基準を図と表で示す。日本 GL は点数表を載せない。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>ナトリウム利尿ペプチドは低ければ心不全をほぼ否定でき（陰性的中率 94〜98%、日本 p.34〜35）、心エコーで LVEF と構造を測って区分を決めます。HFpEF は LVEF だけでは決まらないので、充満圧が高い証拠を所見の積み重ねで集めます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>場面</th><th>日本（2025 GL 図12・表13）</th><th>米国・欧州</th></tr></thead>
+        <tbody>
+          <tr><td>外来で精査・紹介する目安</td><td>BNP 35 pg/mL 以上・NT-proBNP 125 pg/mL 以上</td><td>米国：BNP 35・NT-proBNP 125 pg/mL 以上（Appendix 3）<span class="sub">欧州 2026 Figure 4：NT-proBNP は 50歳未満 125、50〜74歳 250、75歳以上 500 pg/mL 以上。BNP は 35 pg/mL 以上</span></td></tr>
+          <tr><td>入院・増悪時の目安</td><td>BNP 100 pg/mL 以上・NT-proBNP 300 pg/mL 以上</td><td class="none">このページでは扱わない（急性心不全へ）</td></tr>
+          <tr><td>心不全の可能性が高い</td><td>BNP 100〜200・NT-proBNP 300〜900 pg/mL。BNP 200・NT-proBNP 900 以上は高リスク（図12）</td><td>欧州：NT-proBNP 2000 pg/mL 超は早期入院の危険が2倍で、2週以内の心エコーと専門医の評価を勧める（p.5367・Figure 4）</td></tr>
+          <tr><td>低く出る・高く出る</td><td>肥満では低く出るので、肥満の HFpEF の除外に使わない。高齢・腎疾患・心房細動などで高く出る（表13）</td><td>米国：高齢・心房細動・CKD では高めの値を使う。欧州：肥満では低めで、腎機能が悪くても値を捨てない（p.5367）</td></tr>
+        </tbody></table></div>
+      <!--FLOW:pef--><figure class="fc fc--ch" id="fcPef"><figcaption class="fc__cap"><b>LVEF が保たれた人では、所見を点に足して HFpEF らしさを測る</b><span>左は H2FPEF（6項目・0〜9点）、右は HFA-PEFF の Step 2（3領域・0〜6点）。どちらも点が中間なら負荷をかけた検査に進む。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（GL 図6・図8）と H2FPEF（Reddy 2018）</p><div class="fc__box"><span class="fc__t">LVEF ≧50% で心不全を疑う</span><span class="fc__sub">肥満では NP が低く出る</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">心臓以外の原因を除く</span><span class="fc__sub">呼吸器・腎・貧血・肝の病気</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">H2FPEF：当てはまれば点を足す（0〜9点）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">背景</span><span class="fc__sub"><span class="addrs">BMI &gt;30 kg/m<sup>2</sup>：2点<br>降圧薬 2剤以上：1点<br>年齢 &gt;60歳：1点</span></span></div><div class="fc__box"><span class="fc__t">心房細動</span><span class="fc__sub"><span class="addrs">あり：3点</span></span></div><div class="fc__box"><span class="fc__t">心エコー</span><span class="fc__sub"><span class="addrs">推定肺動脈収縮期圧<br>&gt;35 mmHg：1点<br>E/e′ &gt;9：1点</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>H2FPEF は何点？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">点数の行き先（米国 2022 e906）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">2点未満</span><span class="fc__sub">HFpEF の可能性は低い</span></div><div class="fc__box"><span class="fc__t">2〜5点</span><span class="fc__sub">負荷心エコーか右心カテ</span></div><div class="fc__box"><span class="fc__t">6点以上</span><span class="fc__sub">HFpEF の可能性が高い</span></div></div></div><div class="fc__arrow"><span>HFpEF と考えたら</span></div><div class="fc__box fc__box--x"><span class="fc__t">特定の病因を探す</span><span class="fc__sub">アミロイドーシス・肥大型心筋症など</span></div><p class="fc__foot">日本 2025 GL は H2FPEF と HFA-PEFF を「検査前確率の評価に使える」と紹介し、点数の表は載せない（p.30）。日本人向けのスコアはまだない（p.30）。点は原著（Reddy 2018）から、行き先は米国 2022 本文（e906）から書いた。安静時の評価で決められなければ運動負荷心エコー（IIa/C-LD、推奨表5）、HFpEF の診断に右心カテーテル（IIa/C-EO、推奨表10）を考慮する。</p></div><div class="fc__col fc__col--us"><p class="fc__head">HFA-PEFF の Step 2（Pieske 2019）</p><div class="fc__box"><span class="fc__t">Step 1：症状・NP・心電図・心エコー</span><span class="fc__sub">LVEF ≧50% を確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">領域ごとに major 2点・minor 1点（各領域は高いほう1つ）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">機能</span><span class="fc__sub"><span class="addrs">major：中隔 e′ &lt;7・側壁 e′ &lt;10 cm/s<br>　平均 E/e′ ≧15、TR 速度 &gt;2.8 m/s<br>　（PASP &gt;35 mmHg）<br>minor：平均 E/e′ 9〜14<br>　GLS &lt;16%</span></span></div><div class="fc__box"><span class="fc__t">形態</span><span class="fc__sub"><span class="addrs">major：LAVI &gt;34 mL/m<sup>2</sup><br>　LVMI ≧149（男）/122（女）<br>　かつ RWT &gt;0.42<br>minor：LAVI 29〜34 mL/m<sup>2</sup><br>　LVMI ≧115/95、RWT &gt;0.42<br>　壁厚 ≧12 mm</span></span></div><div class="fc__box"><span class="fc__t">NP（洞調律）</span><span class="fc__sub"><span class="addrs">major：NT-proBNP &gt;220<br>　BNP &gt;80 pg/mL<br>minor：NT-proBNP 125〜220<br>　BNP 35〜80 pg/mL</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>3領域の合計は何点？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">点数の行き先</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">5点以上</span><span class="fc__sub">HFpEF と診断</span></div><div class="fc__box"><span class="fc__t">2〜4点</span><span class="fc__sub">Step 3：負荷心エコーか右心カテ</span></div><div class="fc__box"><span class="fc__t">1点以下</span><span class="fc__sub">HFpEF は考えにくい</span></div></div></div><p class="fc__foot">e′ の値は75歳未満（75歳以上は中隔 &lt;5・側壁 &lt;7 cm/s）、LAVI と NP の値は洞調律のとき（心房細動では LAVI major &gt;40・minor 34〜40 mL/m<sup>2</sup>、NT-proBNP major &gt;660・minor 375〜660、BNP major &gt;240・minor 105〜240 pg/mL）。欧州 2026 は H2FPEF・HFA-PEFF の名前を本文で使わず、Table 10 の簡易な心エコー基準（下の表）とナトリウム利尿ペプチドで HFpEF を診断し、スコアは疑いを強める道具にとどめる（p.5370）。</p></div></div></figure><!--/FLOW:pef-->
+      <div class="box">
+        <h3>HFpEF のスコアの項目と点の行き先 <span class="en">H2FPEF · HFA-PEFF</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>H2FPEF の項目（Reddy 2018）</th><th>点</th></tr></thead>
+          <tbody>
+            <tr><td>H：肥満（BMI 30 kg/m<sup>2</sup> 超）</td><td>2</td></tr>
+            <tr><td>H：降圧薬 2剤以上</td><td>1</td></tr>
+            <tr><td>F：心房細動（発作性・持続性）</td><td>3</td></tr>
+            <tr><td>P：肺高血圧（推定肺動脈収縮期圧 35 mmHg 超）</td><td>1</td></tr>
+            <tr><td>E：高齢（60歳超）</td><td>1</td></tr>
+            <tr><td>F：充満圧（E/e′ 9 超）</td><td>1</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>点数</th><th>H2FPEF（0〜9点、行き先は米国 2022 e906。日本 GL は紹介のみ）</th><th>HFA-PEFF Step 2（0〜6点、Pieske 2019）</th></tr></thead>
+          <tbody>
+            <tr><td>低い</td><td>2点未満：HFpEF の可能性は低い</td><td>1点以下：HFpEF は考えにくい</td></tr>
+            <tr><td>中間</td><td>2〜5点：負荷心エコーか心臓カテーテルで血行動態を調べる</td><td>2〜4点：Step 3（負荷心エコーで平均 E/e′ 15 以上、か侵襲的測定）へ</td></tr>
+            <tr><td>高い</td><td>6点以上：HFpEF の可能性が高い</td><td>5点以上：HFpEF と診断</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>欧州 2026 の簡易な心エコー基準（Table 10・p.5370）</th><th>境目</th></tr></thead>
+          <tbody>
+            <tr><td>左室肥大</td><td>LVMI 95 g/m<sup>2</sup> 以上（女性）・115 g/m<sup>2</sup> 以上（男性）、または RWT 0.42 超</td></tr>
+            <tr><td>左房拡大</td><td>LAVI 34 mL/m<sup>2</sup> 超（洞調律）・40 mL/m<sup>2</sup> 超（心房細動）</td></tr>
+            <tr><td>充満圧の上昇</td><td>安静時 E/e′ 9 超（15 以上はより特異的だが感度が低い）</td></tr>
+            <tr><td>肺動脈圧</td><td>推定肺動脈収縮期圧 35 mmHg 超、または TR 速度 2.8 m/s 超</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州 2026 は、当てはまる項目が多いほど HFpEF の可能性が高いとし、スコアは診断を確定するより疑いを強めるために使うとする（p.5370）。侵襲的な基準は、安静時の肺動脈楔入圧 15 mmHg 以上か左室拡張末期圧 16 mmHg 以上、運動時の肺動脈楔入圧 25 mmHg 以上（p.5370）。HFA-PEFF の Step 3 の負荷心エコーの点は、原著の本文で文字として確かめられなかったので、このページには書かない。</p>
+      </div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>疑ったら測る</b>：日本は心不全が疑われる人の診断・除外に BNP・NT-proBNP を測る（I/A、推奨表3）。米国も 1/A、欧州 2026 は年齢・肥満などを考えて解釈する（I/C）。日本は、うっ血の早期発見や GDMT の最適化の指標として測ることも考慮する（IIa/C-LD、推奨表3・21）</li>
+          <li><b>LVEF は全員に</b>：日本は全例で LVEF を評価する（I/B-NR、推奨表4）。薬やデバイスを始める前にも心エコーで評価する（I/C-EO）</li>
+          <li><b>安静時で決められなければ負荷か右心カテ</b>：日本は運動負荷心エコー（IIa/C-LD、推奨表5）、HFpEF の診断のための右心カテーテル（IIa/C-EO、推奨表10）を考慮する</li>
+          <li><b>日本人向けのスコアはまだない</b>：日本 GL は、日本人と欧米人の HFpEF では肥満の頻度などが大きく違い、日本人に特化したスコアが必要とする（p.30）</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="cause">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Find the cause</span><span class="lg-secttl__jp">原因を探す</span></div><span class="fd__sum fdx">日本 GL は、HFpEF と診断された人の13%に ATTR 心アミロイドーシスが隠れるとし、骨シンチ（I/B-NR）と M 蛋白の検査を組み合わせる。虚血・遺伝性心筋症・頻脈・甲状腺・弁膜症の調べ方と治療を日本と米国・欧州で表に並べる。ATTR の3剤の日本の推奨と承認は「くわしく」に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>虚血・弁膜症・ATTR 心アミロイドーシス・頻脈・甲状腺の病気は、それぞれに効く治療があります。日本 GL は、HFpEF と診断された人の13%に ATTR 心アミロイドーシスが隠れ、治療抵抗性の原因になるとします（p.114）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>原因</th><th>日本（2025 GL）</th><th>米国・欧州</th></tr></thead>
+        <tbody>
+          <tr><td>虚血性心疾患</td><td>新規発症の心不全で冠動脈疾患の評価を考慮（IIa/B-NR）。冠動脈疾患があれば低用量アスピリンと目標値を目指した脂質低下療法（I/A）（推奨表64）。検査前確率が低〜中等度なら冠動脈 CT（IIa/C-LD、推奨表7）。虚血性と非虚血性の鑑別に MRI 遅延造影（I/C-LD、推奨表8）</td><td>米国：虚血の評価は 2a/B-NR。欧州：HFrEF で閉塞性冠動脈疾患の確率が高ければ冠動脈造影（IIa/C）、低〜中等度なら冠動脈 CT（IIa/C）</td></tr>
+          <tr><td>ATTR 心アミロイドーシス</td><td>手根管症候群・脊柱管狭窄症、心電図の低電位、左室肥大のある高齢者、大動脈弁狭窄症などで疑う（p.131）。骨シンチ（I/B-NR、推奨表9）と、M 蛋白の検査（遊離軽鎖・血清と尿の免疫固定法）を組み合わせる（p.131）</td><td>米国：まず遊離軽鎖と免疫固定法（1/B-NR）、M 蛋白がなければ骨シンチ（1/B-NR）。欧州：免疫固定法・遊離軽鎖・骨シンチを最初に（I/B）</td></tr>
+          <tr><td>遺伝性の心筋症</td><td>3世代の家族歴（I/B-NR、推奨表1）。有用性が示された遺伝性心筋症の診断に遺伝学的検査（I/A、推奨表14）</td><td>米国：3世代の家族歴 1/B-NR。欧州：心筋症の診断基準を満たせば遺伝学的検査（I/C）</td></tr>
+          <tr><td>頻脈・心房細動</td><td>心房細動による低心機能が強く疑われれば、カテーテルアブレーション（I/C-LD、推奨表36）</td><td>併存症の章を参照</td></tr>
+          <tr><td>甲状腺の病気</td><td>甲状腺機能亢進症の人の 2.3% に HFrEF、3.1% に HFpEF が合併する（p.113）</td><td>米国・欧州とも初回の血液検査に甲状腺機能を入れる</td></tr>
+          <tr><td>弁膜症</td><td>左室機能低下による機能性僧帽弁閉鎖不全は HFrEF の薬物治療に準じる（I/A、推奨表65）。GDMT でも症状が残れば、介入をハートチームで検討する（I/C-EO、推奨表33）</td><td class="none">このページでは扱わない</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：ATTR 心アミロイドーシスの薬（日本）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本 GL（推奨表57・p.132）</th><th>日本の承認（電子添文）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>タファミジス</td><td>NYHA I・II 度は I/A、III 度は IIa/B-R</td><td>ビンダケル 80 mg か ビンマック 61 mg を1日1回。NYHA IV 度では有効性・安全性が確立していない</td><td>米国 1/B-R、欧州 2026 I/A</td></tr>
+            <tr><td>アコラミジス</td><td>タファミジスと同じ（TTR 四量体安定化薬として）</td><td>ビヨントラ：800 mg 1日2回（2025年5月販売開始）</td><td>欧州 2026 I/A（米国 2022 は承認の前）</td></tr>
+            <tr><td>ブトリシラン</td><td>NYHA I〜III 度で IIa/B-R。GL の脚注は「2025年3月時点で保険適用外」</td><td>アムヴトラ：25 mg を3か月に1回皮下注。2025年6月に ATTR 心アミロイドーシスの効能が加わった</td><td>欧州 2026 I/A（米国 2022 は承認の前）</td></tr>
+          </tbody></table></div>
+        <p class="derived">3剤とも、診断が確定していることが前提（電子添文 5.1）。アミロイドーシスに GDMT が効くかは分かっていない（日本 p.133）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="hfref">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">HFrEF: four pillars</span><span class="lg-secttl__jp">HFrEF の4本柱</span></div><span class="fd__sum fdx">4本柱は ARNI か ACE 阻害薬・ARB、β遮断薬、MRA、SGLT2 阻害薬で、日本はどれも I（ARNI は ACE 阻害薬か ARB からの切り替えで I/B-R）。それぞれが心血管死か心不全入院を減らした試験を、日米欧の推奨と並べて表に1行ずつ書く。非ジヒドロピリジン系 Ca 拮抗薬・Ic 群など、HFrEF で使わない薬は別の表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>4本柱は、それぞれの大きな試験で心血管死か心不全入院を減らしました。どれか1つを欠くと、その分の効果を失います。</p>
+      <figure class="dgm" id="dgmPillars"><figcaption><b>4本柱は、それぞれ別の所で心臓の負担を減らす</b><span>模式図（臓器の形と大きさは実際と違う）。ARNI はネプリライシンも止めて、ナトリウム利尿ペプチドを保つ。どの薬も、試験で心血管死か心不全入院を減らした（下の表）。日本 2025 GL は4種類を「同時期に併用して…あるいは順次開始する」と書く（p.63）</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="ARNI・ACE 阻害薬・ARB の模式図。アンジオテンシン II から心臓への矢印を薬が止める"><rect class="src" x="14" y="8" width="132" height="30" rx="8"/><text x="24" y="28">アンジオテンシン II</text><path class="hrt" d="M80 132C52 114 36 98 36 82C36 70 45 62 56 62C66 62 74 68 80 76C86 68 94 62 104 62C115 62 124 70 124 82C124 98 108 114 80 132z"/><path class="go" d="M80 40V60" marker-end="url(#dgmA)"/><path class="blk" d="M74 44l12 12M86 44l-12 12"/><text x="68" y="102">心臓</text></svg><b>ARNI・ACE 阻害薬・ARB</b><span>アンジオテンシン II の働きを弱める</span><em class="dgm__chip" data-pre="減らすもの：">心血管死と入院</em><small>ARB は全死亡を減らした試験がない（欧州 p.5378）。ARNI はエナラプリルより減らした（PARADIGM-HF）</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="β遮断薬の模式図。交感神経のノルアドレナリンから心臓への矢印を薬が止める"><rect class="src" x="14" y="8" width="132" height="30" rx="8"/><text x="24" y="28">ノルアドレナリン</text><path class="hrt" d="M80 132C52 114 36 98 36 82C36 70 45 62 56 62C66 62 74 68 80 76C86 68 94 62 104 62C115 62 124 70 124 82C124 98 108 114 80 132z"/><path class="go" d="M80 40V60" marker-end="url(#dgmA)"/><path class="blk" d="M74 44l12 12M86 44l-12 12"/><text x="68" y="102">心臓</text></svg><b>β遮断薬</b><span>交感神経の刺激を弱め、脈を遅くする</span><em class="dgm__chip" data-pre="減らすもの：">死亡と入院</em><small>日本はカルベジロールかビソプロロール</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="MRA の模式図。アルドステロンから心臓への矢印を薬が止める"><rect class="src" x="14" y="8" width="132" height="30" rx="8"/><text x="24" y="28">アルドステロン</text><path class="hrt" d="M80 132C52 114 36 98 36 82C36 70 45 62 56 62C66 62 74 68 80 76C86 68 94 62 104 62C115 62 124 70 124 82C124 98 108 114 80 132z"/><path class="go" d="M80 40V60" marker-end="url(#dgmA)"/><path class="blk" d="M74 44l12 12M86 44l-12 12"/><text x="68" y="102">心臓</text></svg><b>MRA</b><span>アルドステロンの働きを止める</span><em class="dgm__chip" data-pre="減らすもの：">死亡と入院</em><small>K と腎機能を測りながら使う</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="SGLT2 阻害薬の模式図。腎臓で糖とナトリウムの再吸収を止め、尿へ出す"><path class="kid" d="M60 22C36 22 26 44 26 70C26 98 38 118 62 118C78 118 82 104 74 90C68 80 68 62 76 52C84 40 80 22 60 22z"/><rect class="src" x="96" y="56" width="50" height="26" rx="8"/><text x="102" y="73">尿へ</text><path class="go" d="M76 70H94" marker-end="url(#dgmA)"/><text x="28" y="140">糖と Na を出す</text></svg><b>SGLT2 阻害薬</b><span>腎臓で糖と Na の再吸収を止める</span><em class="dgm__chip" data-pre="減らすもの：">心血管死と入院</em><small>糖尿病がなくても効く（DAPA-HF・EMPEROR-Reduced）</small></li></ol></figure>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>薬</th><th>日本（推奨表22）</th><th>米国 2022</th><th>欧州 2026</th><th>何を示した試験か</th></tr></thead>
+        <tbody>
+          <tr><td>ARNI</td><td>ACE 阻害薬か ARB から切り替える（I/B-R）</td><td>NYHA II〜III で第一に使う（1/A）。切り替えも 1/B-R</td><td>ACE-I か ARNI（I/A）。切り替え I/B1</td><td>PARADIGM-HF：エナラプリルより心血管死＋心不全入院を減らした（HR 0.80）</td></tr>
+          <tr><td>ACE 阻害薬・ARB</td><td>ACE 阻害薬 I/A。ARB は ACE 阻害薬か ARNI が使えないとき I/A</td><td>ACE 阻害薬は ARNI が使えないとき（1/A）、ARB はさらにその代わり（1/A）</td><td>ARB は ACE-I も ARNI も使えないとき（I/A）</td><td>日本の表18 は CONSENSUS・SOLVD（ACE 阻害薬）、Val-HeFT・CHARM（ARB）を挙げる</td></tr>
+          <tr><td>β遮断薬</td><td>カルベジロールかビソプロロール（I/A）</td><td>ビソプロロール・カルベジロール・コハク酸メトプロロール（1/A）</td><td>安定した人に I/A</td><td>日本の表18 は CIBIS-II・COPERNICUS を挙げる</td></tr>
+          <tr><td>MRA</td><td>NYHA II〜IV でスピロノラクトンかエプレレノン（I/A）</td><td>eGFR 30 超・K 5.0 未満で（1/A）</td><td>LVEF を問わず I/A（HFrEF はステロイド型）</td><td>日本の表18 は RALES・EMPHASIS-HF を挙げる</td></tr>
+          <tr><td>SGLT2 阻害薬</td><td>糖尿病の有無を問わず（I/A）。フレイルがあっても始めることを弱く推奨（CQ2）</td><td>1/A</td><td>LVEF を問わず I/A</td><td>DAPA-HF（HR 0.74）・EMPEROR-Reduced（HR 0.75）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <h3>HFrEF で使わない薬 <span class="en">JP · US · EU</span></h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>非ジヒドロピリジン系 Ca 拮抗薬（ベラパミル・ジルチアゼム）</td><td>III Harm/A（推奨表22）</td><td>米国 3:Harm/A。欧州は本文で禁忌</td></tr>
+            <tr><td>Ic 群抗不整脈薬</td><td>III Harm/A（推奨表22）</td><td>米国 3:Harm/A（ドロネダロンも）</td></tr>
+            <tr><td>チアゾリジン薬（ピオグリタゾン）</td><td>症候性心不全に III Harm/A（推奨表72）</td><td>米国 3:Harm/A。欧州は本文で禁忌</td></tr>
+            <tr><td>NSAIDs</td><td class="none">推奨表に行はない</td><td>米国 3:Harm/B-NR、欧州 III/B2</td></tr>
+            <tr><td>ジヒドロピリジン系 Ca 拮抗薬</td><td>狭心症・高血圧がなければ III No benefit/A（長時間型は安全に使える、p.153）</td><td>米国 3:No Benefit/A</td></tr>
+          </tbody></table></div>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="keep">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Keep going</span><span class="lg-secttl__jp">低血圧・腎機能・K で続ける</span></div><span class="fd__sum fdx">日本は K を図47 で 5.0〜5.4・5.5〜6.5・6.5 超の3段に分け、5.0〜5.4 では K 吸着薬を考えて RAAS 阻害薬を続け、5.5 から減量・中止を考える。日本の eGFR の下限は SGLT2 阻害薬 20、MRA・ARNI 30（推奨表69）。欧州 2026 は症状のない低血圧では減らさず、クレアチニンの上昇 50%未満・eGFR 15 超なら許容する。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>4本柱を始めたあとの血圧の低下や eGFR の一時的な低下、K の上昇は、多くが予想の範囲に収まります。欧州 2026 は、腎機能の変化の読み違いが、量が足りないことや不適切な中止の主な原因だと書きます（p.5378）。</p>
+      <!--FLOW:keep--><figure class="fc fc--ch" id="fcKeep"><figcaption class="fc__cap"><b>K・腎機能・血圧が動いても、段を確かめて減らすところまでにとどめる</b><span>日本は K を3段に分けて対応を決める（図47）。欧州は、腎機能の低下と低血圧をどこまで許すかを数字で書く。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（GL 図47・推奨表69・p.70・p.115）</p><div class="fc__box"><span class="fc__t">GDMT を続けながら、血圧・腎機能・K を測る</span> <span class="fc__cls">I</span><span class="fc__sub">CKD では定期的に（推奨表69）</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">見る値</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">K（図47）</span><span class="fc__sub"><span class="addrs">5.0〜5.4／5.5〜6.5／<br>6.5 超 mEq/L の3段</span></span></div><div class="fc__box"><span class="fc__t">eGFR（推奨表69）</span><span class="fc__sub"><span class="addrs">SGLT2 阻害薬：20 以上<br>MRA・ARNI：30 以上</span></span></div><div class="fc__box"><span class="fc__t">クレアチニン（p.115）</span><span class="fc__sub"><span class="addrs">利尿で 0.3 mg/dL までの上昇は<br>うっ血がなければ予後と関係しない</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>血清 K はどの段？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">K の段ごとの対応（図47）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">5.0〜5.4</span><span class="fc__sub">K 吸着薬を考える（特に RAAS 阻害薬を増やすとき）。減量・中止は 5.5 からの段</span></div><div class="fc__box"><span class="fc__t">5.5〜6.5</span><span class="fc__sub">吸着薬に加え、RAAS 阻害薬の減量・中止を考える</span></div><div class="fc__box fc__box--x"><span class="fc__t">6.5 超</span><span class="fc__sub">緊急治療と、RAAS 阻害薬の減量・中止</span></div></div></div><div class="fc__arrow"><span>原因を除き、K・腎機能を測り直して</span></div><div class="fc__box"><span class="fc__t">RAAS 阻害薬を再開・増量する</span><span class="fc__sub">再発予防に K 吸着薬を続けるか足す（MRA の最適化に IIa）</span></div><p class="fc__foot">RAAS 阻害薬は ACE 阻害薬・ARB・ARNI・MRA。K 吸着薬（パチロマー・ジルコニウムシクロケイ酸ナトリウム）は IIa/B-R（推奨表71）。日本 GL の慢性期の章には、低血圧でいくつになったら減らすかの数字はない。入院中は、血行動態の不安定化・症候性低血圧・高度の腎機能障害があれば減量や中止を考える（p.114〜115）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2026 p.5378・5380・5411）と米国（2022 e931・e934）</p><div class="fc__box"><span class="fc__t">症状・血圧・腎機能・K を見る</span><span class="fc__sub">まず利尿薬の量を見直す</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">見る値</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">血圧（欧州）</span><span class="fc__sub"><span class="addrs">症状のない低血圧：減らさない</span></span></div><div class="fc__box"><span class="fc__t">腎機能（欧州）</span><span class="fc__sub"><span class="addrs">Cr の上昇 &lt;50%・eGFR &gt;15：許容<br>AKI で eGFR &lt;15：一時中止</span></span></div><div class="fc__box"><span class="fc__t">K</span><span class="fc__sub"><span class="addrs">欧州：&gt;5.5（か &gt;6）で一時減量<br>米国：&lt;5.5 を保てなければ MRA 中止</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>症状があるか、境目を超えた？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>超えない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">同じ量で続ける</span><span class="fc__sub">一時的な eGFR の低下で止めない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>超える</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">一時的に減らすか止め、戻ったら再開</span><span class="fc__sub">14日未満の中断なら前の量で</span></div></div></div></div></div><p class="fc__foot">欧州は、症状のない低血圧は目標量を保つために受け入れるとし（p.5409）、ACE-I・ARNI を急にやめると悪化しうるので避けるとする（p.5378）。K 吸着薬は臨床転帰を良くする根拠が足りないとして推奨を置かない（p.5378）。米国は、MRA を飲んでいて K &lt;5.5 mEq/L を保てなければ中止（3:Harm/B-NR）、K 吸着薬は 2b/B-R。</p></div></div></figure><!--/FLOW:keep-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>K は段で判断する</b>：日本は K 4〜5 mEq/L で死亡が最も少ないとし（p.159）、図47 で 5.0〜5.4・5.5〜6.5・6.5 超の3段に分ける。K 吸着薬は RAAS 阻害薬（特に MRA）を続けるために考慮する（IIa/B-R、推奨表71）。米国は 2b/B-R、欧州 2026 は根拠が足りないとして推奨を置かない（REALIZE-K で心不全悪化の兆候、p.5378）</li>
+          <li><b>MRA は K 5.0 以上・eGFR 30 未満では慎重に始める</b>：日本は RALES のサブ解析から、K 5.5 mEq/L まではスピロノラクトンの効果が保たれるとする（p.70）。米国は eGFR 30 以下か K 5.0 以上を開始の禁忌とする（e931）</li>
+          <li><b>eGFR の下限は薬ごとに違う</b>：日本は SGLT2 阻害薬を eGFR 20 以上で（I/A）、MRA・ARNI を eGFR 30 以上で（I/A）使う（推奨表69）。eGFR 30 未満の SGLT2 阻害薬は「eGFR 20 以上に限って条件付きで推奨」（CQ1、弱い推奨）</li>
+          <li><b>症状のない低血圧では減らさない</b>：欧州 2026 は、症状のない、または耐えられる低血圧では FMT を減らさず、利尿薬を見直すとする（p.5380）。日本 GL の慢性期の章に、血圧でいくつになったら減らすかの数字はない</li>
+          <li><b>急に全部やめない</b>：欧州 2026 は、AKI で eGFR 15 未満なら MRA・ARNI・ACE-I・ARB・SGLT2 阻害薬の一時中止を、強い血行動態の不安定ではβ遮断薬と ARNI・ACE-I・ARB の一時中止を勧める（p.5380）。日本は、中止・減量したら早く再開して最適な量に戻す（I/B-NR、推奨表49）</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="addon">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Add-on drugs &amp; diuretics</span><span class="lg-secttl__jp">追加の薬と利尿薬</span></div><span class="fd__sum fdx">4本柱のあとに足す薬として、イバブラジン・ベルイシグアト（日本はどちらも IIa/B-R）、ジギタリス、ヒドララジン＋硝酸薬（日本は効能なし）を日米欧と試験で表に並べる。鉄欠乏は貧血がなくても探し（日本 I/C-EO）、静注鉄は日本 GL で IIa/B-R だが、保険は鉄欠乏性貧血にだけ使える。利尿薬はうっ血に合わせて量を動かす。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>4本柱をそろえてもなお症状や入院が続く人に、条件が合えば足す薬があります。利尿薬は症状とうっ血を取る薬で、体液量に合わせて量を動かします。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>薬</th><th>日本（推奨表22）</th><th>米国 2022</th><th>欧州 2026</th><th>試験</th></tr></thead>
+        <tbody>
+          <tr><td>イバブラジン</td><td>最大耐用量のβ遮断薬を含む治療でも NYHA II〜IV、LVEF 35%以下、洞調律で心拍数 75/分超（IIa/B-R）<span class="sub">保険の条件は開始時 75/分以上</span></td><td>LVEF 35%以下、洞調律で 70/分以上（2a/B-R）</td><td>LVEF 35%以下、洞調律で 70/分超（IIa/B1）。β遮断薬が使えない人にも IIa/C</td><td>SHIFT：心血管死＋心不全入院 HR 0.82</td></tr>
+          <tr><td>ベルイシグアト</td><td>十分な治療でも心不全が悪化した NYHA II〜IV、LVEF 45%未満（IIa/B-R）</td><td>最近悪化した高リスクの人（2b/B-R）</td><td>LVEF 45%未満で最適な FMT にもかかわらず（IIb/B1）</td><td>VICTORIA：HR 0.90。悪化のない外来の VICTOR は主要評価項目で差がなかった</td></tr>
+          <tr><td>ジギタリス</td><td>洞調律で低用量のジゴキシン（IIb/B-R）。心房細動（IIb/C-EO）</td><td>ジゴキシン（2b/B-R）</td><td>LVEF 40%以下でジゴキシンかジギトキシン（IIa/B1、2026 で上がった）</td><td>DIG：死亡は差なし（0.99）、心不全悪化の入院は 0.72。DIGIT-HF（ジギトキシン）HR 0.82</td></tr>
+          <tr><td>ヒドララジン＋硝酸イソソルビド</td><td class="none">推奨表に行はない。日本ではどちらも心不全の効能がなく、ヒドララジンは虚血性心疾患で禁忌</td><td>アフリカ系米国人の NYHA III〜IV（1/A）。ACE 阻害薬・ARB・ARNI が使えないとき（2b/C-LD）</td><td>黒人の LVEF 40%以下（IIa/B2）。RAS 阻害薬が使えないとき（IIb/C）</td><td>A-HeFT（黒人の NYHA III〜IV）</td></tr>
+          <tr><td>経口強心薬（ピモベンダン）</td><td>QOL 改善・静注強心薬からの離脱・β遮断薬導入の補助に短期（IIa/B-R）。無症状の人の長期投与は III No benefit</td><td class="none">推奨なし</td><td class="none">推奨なし</td><td>—</td></tr>
+          <tr><td>オメカムティブ・メカルビル</td><td class="none">GL に記載なし</td><td class="none">推奨なし</td><td>推奨なし。本文で、心不全イベントを少し減らしたが死亡は減らさず、未承認とする</td><td>GALACTIC-HF：HR 0.92、心血管死は差なし</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>イバブラジンはβ遮断薬を上げきってから</b>：欧州 2026 は、β遮断薬を先に目標量まで増やし、そのあと安静時心拍数を見て足すかを決めるとする（p.5379）。日本の目標心拍数は 50〜60/分（p.71、電子添文）</li>
+          <li><b>ベルイシグアトは NT-proBNP がとても高い人では効きにくい</b>：日本 GL は、NT-proBNP 5,314 pg/mL 超では効果が乏しいので慎重に使うとする（p.71〜72）</li>
+          <li><b>ジゴキシンは低い濃度で</b>：日本は低用量で始め、血中濃度 0.9 ng/mL を超えない範囲で使う（p.72）。DIG の解析で 0.5〜0.9 ng/mL なら全死亡が減り、1.6〜2.0 では増えた（p.72）</li>
+          <li><b>鉄欠乏は貧血がなくても探す</b>：日本は血球数・フェリチン・TSAT で調べる（I/C-EO、推奨表70）。鉄欠乏の定義はフェリチン 100 ng/mL 未満か、100〜300 ng/mL で TSAT 20% 未満（p.157）。静注鉄（カルボキシマルトース第二鉄・デルイソマルトース第二鉄）は HFrEF・HFmrEF で IIa/B-R だが、日本では鉄欠乏性貧血にだけ保険が使える（推奨表70 の脚注）。米国は 2a/B-R、欧州 2026 は HFrEF で症状のために I/B1・入院を減らすために IIa/B1 とし、TSAT 20% 未満という新しい定義を支持する（p.5412）</li>
+          <li><b>利尿薬はうっ血に合わせて動かす</b>：日本はループ利尿薬（I/C-LD）、ループ利尿薬に抵抗性ならサイアザイドかトルバプタン（どちらも IIa/B-R）（推奨表20）。欧州 2026 は体液量に合わせた量の調整を I/A とし、できるだけ少ない量で、安定した人にサイアザイドを長く使うのは避けるとする（p.5377）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：静注鉄の試験と ESA</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>IRONMAN（Lancet 2022）</td><td>LVEF 45%以下、TSAT 20%未満かフェリチン 100 未満</td><td>デルイソマルトース第二鉄：心不全再入院＋心血管死 RR 0.82（0.66〜1.02）、有意差なし</td></tr>
+            <tr><td>HEART-FID（NEJM 2023）</td><td>外来、LVEF 40%以下、鉄欠乏</td><td>カルボキシマルトース第二鉄：死亡・入院・歩行距離の階層的評価で win ratio 1.10（99% CI 0.99〜1.23）、差なし</td></tr>
+            <tr><td>AFFIRM-AHF（Lancet 2020）</td><td>急性心不全で入院、LVEF 50%未満</td><td>RR 0.79（0.62〜1.01）。心不全入院だけなら RR 0.74</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本 GL は、3つの試験はどれも主要評価項目に届かず、メタ解析で TSAT の低い人に効果が大きいと紹介する（p.157〜158）。経口鉄は IRONOUT-HF で効かなかった（p.157）。貧血に ESA を使うことは日本 III No benefit/B-R（推奨表70）、米国 3:Harm/B-R。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="pef">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">HFmrEF · HFpEF · HFimpEF</span><span class="lg-secttl__jp">HFmrEF・HFpEF・HFimpEF</span></div><span class="fd__sum fdx">日本は HFmrEF・HFpEF とも SGLT2 阻害薬が I/A、フィネレノンが IIa/B-R（2025年12月に効能追加）で、HFmrEF の ARNI は IIa。米国 2022 は SGLT2 阻害薬 2a、欧州 2026 は SGLT2 阻害薬と MRA を LVEF を問わず I/A とする。HFimpEF は薬を続ける（拡張型心筋症での短期の中止は III Harm/B-R）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>LVEF が高いほど、RAAS を抑える薬とβ遮断薬の効果ははっきりしなくなります。SGLT2 阻害薬は LVEF を問わず心不全入院を減らし、日本 GL は HFpEF では LVEF 55〜60%までなら ARNI・ARB・MRA を考慮してもよいとします（p.63）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>薬</th><th>日本 HFmrEF（推奨表24）</th><th>日本 HFpEF（推奨表23）</th><th>米国 2022（HFmrEF・HFpEF）</th><th>欧州 2026</th></tr></thead>
+        <tbody>
+          <tr><td>SGLT2 阻害薬</td><td>I/A</td><td>I/A</td><td>2a/B-R</td><td>LVEF を問わず I/A</td></tr>
+          <tr><td>MRA</td><td>フィネレノン IIa/B-R、スピロノラクトン・エプレレノン IIb/B-NR</td><td>フィネレノン IIa/B-R、スピロノラクトン・エプレレノン IIb/B-R</td><td>2b（HFpEF は B-R）</td><td>LVEF を問わず I/A（HFpEF はスピロノラクトンかフィネレノン）</td></tr>
+          <tr><td>ARNI</td><td>IIa/B-NR</td><td>LVEF が正常以下で IIb/B-R</td><td>2b</td><td>LVEF 50%未満は I/A。HFpEF は ACE-I・ARB と並べて IIb/C</td></tr>
+          <tr><td>ARB・ACE 阻害薬</td><td>ARB IIb/B-NR、ACE 阻害薬 IIb/C-LD</td><td>ARB は ARNI の代わりに IIb/B-R</td><td>HFmrEF：ARB・ACE 阻害薬 2b/B-NR。HFpEF：ARB 2b/B-R（ACE 阻害薬の推奨なし）</td><td>LVEF 50%未満は I/A。HFpEF は IIb/C</td></tr>
+          <tr><td>β遮断薬</td><td>IIb/B-NR</td><td class="none">推奨表に行はない（変時不全に注意、p.76）</td><td>HFmrEF で 2b</td><td>LVEF 50%未満は I/A</td></tr>
+          <tr><td>GLP-1 受容体作動薬</td><td colspan="2">肥満症の心不全で、セマグルチドは LVEF 45%以上、チルゼパチドは LVEF 50%以上で IIa/B-R（推奨表73）</td><td class="none">推奨なし（試験の前の版）。FDA にも心不全の効能はない</td><td>LVEF 45%以上・BMI 30 以上でセマグルチドかチルゼパチド（IIa/B1）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>フィネレノンは 2025年12月に慢性心不全の効能が加わった</b>：日本 GL は「2025年3月時点では保険適用外」と注記する（図24）。電子添文は、標準的な治療を受けている慢性心不全のうち LVEF の保たれた・軽度低下した例に限る（5.5）。FINEARTS-HF（LVEF 40%以上）で心不全イベント総数＋心血管死が RR 0.84</li>
+          <li><b>GLP-1 受容体作動薬は日本の肥満症の条件で使う</b>：日本 GL の脚注は、元のエビデンスが BMI 30 以上であり、肥満症の保険の条件（高血圧・脂質異常症・2型糖尿病のどれかがあり、食事療法・運動療法で効果が足りず、BMI 27 以上で肥満に関連する健康障害が2つ以上か BMI 35 以上）を満たすときに考慮するとする（推奨表73）。電子添文に心不全の効能はない。STEP-HFpEF で KCCQ が 7.8 点、SUMMIT で心血管死＋心不全悪化が HR 0.62</li>
+          <li><b>HFpEF の血圧は 130 mmHg 未満を目標に</b>：日本は心不全入院を減らすために収縮期血圧 130 mmHg 未満を目標にする（I/C-LD、推奨表68）。PARAGON-HF のサブ解析で 120 mmHg 未満では全死亡が増えたので、下げすぎに注意する（p.153）</li>
+          <li><b>HFimpEF は薬を続ける</b>：日本は基本的に HFrEF の治療薬を続け（p.64）、拡張型心筋症で短期間に減量・中止するのは III Harm/B-R（推奨表25）。米国も続ける（1/B-R）。欧州 2026 は続けることを I/C とし、完全に正常化して可逆的な原因を治したごく一部の人に限って、頻回に見ながらの段階的中止を IIb/C とした</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：HFmrEF・HFpEF の試験（何を示したか）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象と薬</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>EMPEROR-Preserved（NEJM 2021）</td><td>LVEF 40%超、エンパグリフロジン</td><td>心血管死＋心不全入院 HR 0.79。主に心不全入院が減った</td></tr>
+            <tr><td>DELIVER（NEJM 2022）</td><td>LVEF 40%超、ダパグリフロジン</td><td>心不全悪化＋心血管死 HR 0.82</td></tr>
+            <tr><td>FINEARTS-HF（NEJM 2024）</td><td>LVEF 40%以上、フィネレノン</td><td>心不全イベント総数＋心血管死 RR 0.84</td></tr>
+            <tr><td>PARAGON-HF（NEJM 2019）</td><td>LVEF 45%以上、ARNI とバルサルタン</td><td>RR 0.87（0.75〜1.01）、有意差なし。日本 GL は LVEF 57%以下と女性で効果が見込まれるとする（p.75）</td></tr>
+            <tr><td>TOPCAT（NEJM 2014）</td><td>LVEF 45%以上、スピロノラクトン</td><td>HR 0.89（0.77〜1.04）、有意差なし。心不全入院だけなら HR 0.83</td></tr>
+            <tr><td>STEP-HFpEF（NEJM 2023）</td><td>HFpEF・BMI 30 以上、セマグルチド 2.4 mg</td><td>KCCQ の差 7.8 点、体重 −10.7 ポイント</td></tr>
+            <tr><td>SUMMIT（NEJM 2025）</td><td>LVEF 50%以上・BMI 30 以上、チルゼパチド</td><td>心血管死＋心不全悪化 HR 0.62</td></tr>
+            <tr><td>TRED-HF（Lancet 2019）</td><td>回復した拡張型心筋症で GDMT を段階的に中止</td><td>中止した25人のうち11人（44%）が6か月以内に再発、続けた人は0人</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本 GL は、HFpEF に硝酸薬・PDE5 阻害薬・ベルイシグアトを勧めない（p.76）。米国も硝酸薬・PDE5 阻害薬のルーチン使用は 3:No Benefit。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="device">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">ICD &amp; CRT</span><span class="lg-secttl__jp">ICD・CRT</span></div><span class="fd__sum fdx">GDMT を3か月以上続けてから LVEF と QRS を測り直し、LVEF 35%以下で ICD・CRT を決める。日本は非虚血性の ICD を NSVT があれば I/A・なければ IIa/A、女性の LBBB・QRS 120〜149 ms の CRT を I/A とする。欧州 2026 は LBBB・QRS 150 ms 以上なら CRT を薬と同時に計画してよい（IIb/C）とし、QRS の下限は 130 ms。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>GDMT で LVEF が上がる人がいるので、植え込みは薬を3か月以上続けてから決めます。CRT は左脚ブロックで QRS が広いほど効きます。</p>
+      <!--FLOW:dev--><figure class="fc fc--ch" id="fcDev"><figcaption class="fc__cap"><b>GDMT を3か月続けてから LVEF と QRS を測り直し、ICD・CRT を決める</b><span>日本と米国・欧州の図。LVEF ≦35% が共通の入口。違うのは、非虚血性の ICD の強さと、CRT の QRS 幅の下限（日本と米国 120 ms、欧州 130 ms）、日本の女性の扱い。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（GL 推奨表27・29、図25）</p><div class="fc__box"><span class="fc__t">GDMT を3か月以上きちんと続ける</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">LVEF・QRS 幅・波形を測り直す</span><span class="fc__sub">余命と身体機能も確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">ICD・CRT の条件（LVEF ≦35%）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">ICD 一次予防</span><span class="fc__sub"><span class="addrs">NYHA II 度以上、余命1年以上<br>虚血性：I/A<br>非虚血性・NSVT あり：I/A<br>非虚血性・NSVT なし：IIa/A</span></span></div><div class="fc__box"><span class="fc__t">CRT・LBBB（洞調律）</span><span class="fc__sub"><span class="addrs">QRS ≧150 ms：I/A<br>QRS 120〜149 ms：IIa<br>　女性は I/A</span></span></div><div class="fc__box"><span class="fc__t">CRT・非 LBBB（洞調律）</span><span class="fc__sub"><span class="addrs">QRS ≧150 ms：IIa<br>QRS 120〜149 ms：IIb<br>　NYHA II 度は LVEF ≦30%</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>どれかの条件を満たす？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>満たす</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ICD か CRT を植え込む</span><span class="fc__sub">両方なら CRT-D を考える</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>満たさない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">GDMT を続け、6〜12か月で再評価</span> <span class="fc__cls">IIa</span><span class="fc__sub">心エコー（推奨表4）</span></div></div></div></div></div><p class="fc__foot">余命1年未満や、末期の心不全・慢性疾患で身体機能が限られる人には、ICD・CRT は勧めない（III No benefit）。CRT の NYHA II 度・LBBB・QRS ≧150 ms の LVEF は、推奨表29 と図25 が ≦35%、表21 が ≦30% で食い違う（正誤表 2026-11-16 版でも直っていない）。NYHA II 度の非 LBBB・QRS ≧150 ms も表21 は ≦30%・推奨表29 は ≦35%、NYHA III〜IV 度の LBBB は表21 が QRS ≧120 で I、推奨表29 は 120〜149 ms を IIa（女性は I）とする。この図は推奨表29 に合わせた。心房細動の CRT は推奨表29 の別の行（IIa/B-NR）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（2022 e941〜942）と欧州（ESC 2026 p.5384・5386）</p><div class="fc__box"><span class="fc__t">ICD：最適な薬を3か月以上続ける</span><span class="fc__sub">CRT（LBBB・QRS ≧150）は薬と同時に計画してよい（欧州 IIb/C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">LVEF・QRS 幅・波形を測り直す</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">ICD・CRT の条件（LVEF ≦35%）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">ICD 一次予防</span><span class="fc__sub"><span class="addrs">NYHA II〜III、余命1年超<br>米国：虚血性・非虚血性とも 1/A<br>欧州：虚血性 I/B1、非虚血性 IIa/B1</span></span></div><div class="fc__box"><span class="fc__t">CRT・LBBB（洞調律）</span><span class="fc__sub"><span class="addrs">QRS ≧150 ms：米 1・欧 I<br>米国 120〜149 ms：2a<br>欧州 130〜149 ms：IIa</span></span></div><div class="fc__box"><span class="fc__t">CRT・非 LBBB（洞調律）</span><span class="fc__sub"><span class="addrs">QRS ≧150 ms：米 2a・欧 IIa<br>欧州 130〜149 ms：IIb<br>米国 120〜149 ms：2b（NYHA III〜IV）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>どれかの条件を満たす？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>満たす</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ICD か CRT を植え込む</span><span class="fc__sub">共同意思決定で決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>満たさない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">薬を続けて再評価する</span><span class="fc__sub">CRT は QRS が短いと勧めない</span></div></div></div></div></div><p class="fc__foot">CRT を勧めない QRS 幅は、米国が 120 ms 未満（3:No Benefit）、欧州が 130 ms 未満（III/A、高度房室ブロックでペーシングが要る人を除く）。米国は心筋梗塞後40日以降・NYHA I 度・LVEF ≦30% の ICD も 1/B-R とする。欧州は、併存症が多い高齢者では ICD の利益が小さくなりうるので共同意思決定が欠かせないと書く（p.5383）。</p></div></div></figure><!--/FLOW:dev-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>二次予防は先に考える</b>：可逆的な原因のない、血行動態が破綻する持続性心室頻拍か心室細動から蘇生した人には ICD を植え込む（I/A、推奨表26。急性心筋梗塞後48時間以内は除く）</li>
+          <li><b>非虚血性の ICD は国で強さが違う</b>：日本は NSVT があれば I/A、なければ IIa/A（推奨表27）。米国は虚血性と同じ 1/A、欧州 2026 は IIa/B1。非虚血性では DANISH で全死亡が減らなかった（HR 0.87、有意差なし）</li>
+          <li><b>欧州 2026 は CRT を薬と同時に計画してよいとした</b>：LBBB・QRS 150 ms 以上・LVEF 35%以下なら、FMT を始めるのと同時に CRT を計画することを考慮してよい（IIb/C、新設。植え込みの前に LVEF を測り直す、p.5386）。ICD の「3か月以上」は欧州でも ICD の推奨だけにある</li>
+          <li><b>日本は体格の小さい女性で CRT の QRS 幅を広げる</b>：日本は女性の LBBB・QRS 120〜149 ms を I/A とする。アジアの心不全患者、特に女性は体格が小さく、中くらいの QRS 幅でも効果が期待できると判断した（p.83）</li>
+          <li><b>3か月を待つ間は着用型も選択肢</b>：日本は、LVEF 35%以下で、NYHA II〜III 度の急性心筋梗塞後40日以内や血行再建後90日以内の人、非虚血性の急性心不全後90日以内で突然死の危険が高い人に、着用型除細動器（WCD）を考慮してもよいとする（IIb、推奨表28）</li>
+          <li><b>測り直しは 6〜12か月後も</b>：日本は CRT やリバースリモデリングを期待する薬物治療のあと、6〜12か月を目安に心エコーで再評価する（IIa/C-EO、推奨表4）</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="comorb">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Comorbidities</span><span class="lg-secttl__jp">併存症</span></div><span class="fd__sum fdx">日本は心房細動で DOAC を優先し（I/A）、低心機能の心不全は CHADS2 で1点とする。CKD では SGLT2 阻害薬を eGFR 20 以上、MRA・ARNI を 30 以上で使い、糖尿病ではチアゾリジン薬を避ける（III Harm）。LVEF 45%以下で中枢性の睡眠時無呼吸がある人では、改善・安定したあとも漫然と ASV を続けない（III Harm/B-R）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心房細動・CKD・糖尿病・睡眠時無呼吸は、心不全を悪くするうえに、使える薬と量を変えます。併存症の治療が心不全の薬を兼ねることも多くあります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>併存症</th><th>日本（2025 GL）</th><th>米国・欧州</th></tr></thead>
+        <tbody>
+          <tr><td>心房細動</td><td>DOAC をワルファリンより優先する（I/A、推奨表35）。リスク評価は CHADS<sub>2</sub> スコア（I/C-EO）で、低心機能の心不全はそれだけで1点とし、抗凝固を勧める（p.91）。HFrEF でレートコントロールにβ遮断薬を少量から（IIa/B-R）、GDMT 下の HFrEF でカテーテルアブレーション（IIa/A、推奨表36）</td><td>米国：CHA<sub>2</sub>DS<sub>2</sub>-VASc 男性2点以上・女性3点以上で抗凝固（1/A）、DOAC 優先（1/A）。欧州：CHA<sub>2</sub>DS<sub>2</sub>-VA で評価（I/A）、選ばれた人にアブレーション（IIa/C）</td></tr>
+          <tr><td>CKD</td><td>SGLT2 阻害薬は eGFR 20 以上で、MRA・ARNI は eGFR 30 以上で、β遮断薬とともに使う（I/A、推奨表69）</td><td>欧州：CKD でも4本柱を始めて増やして続ける。重い CKD のデータは足りない（p.5411）</td></tr>
+          <tr><td>糖尿病</td><td>SGLT2 阻害薬（I/A）。チアゾリジン薬は III Harm/A（推奨表72）。メトホルミンは非代償性心不全と eGFR 30 未満で禁忌（p.161）。サキサグリプチンに注意（p.161）</td><td>米国：SGLT2 阻害薬 1/A、サキサグリプチン・アログリプチンは 3:Harm/B-R。欧州：HFpEF と2型糖尿病でセマグルチドかチルゼパチドを足す（本文）</td></tr>
+          <tr><td>睡眠時無呼吸</td><td>中等度以上の OSA を伴う HFrEF に CPAP（心機能の改善に IIa/A）。保険は AHI 20 以上（推奨表76 の脚注）。HFrEF（LVEF 45%以下）の中枢性で CPAP が効かない・続けられないときの ASV は IIb。LVEF 45%以下の中枢性で、改善・安定したあとも漫然と ASV を続けない（III Harm/B-R）</td><td>米国：OSA に CPAP（2a/B-R）、中枢性の HFrEF に ASV は 3:Harm/B-R。欧州：中枢性が主の HFrEF に ASV は III/A</td></tr>
+          <tr><td>COPD</td><td>COPD を合併した HFrEF にもβ遮断薬（I/A、推奨表75）。喘息ではβ1 選択性の高い薬を慎重に（IIa/B-NR）</td><td>欧州：心臓選択性のβ遮断薬を選ぶ（本文 p.5412）</td></tr>
+          <tr><td>貧血・鉄欠乏</td><td colspan="2">「追加の薬と利尿薬」の章にある</td></tr>
+        </tbody></table></div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="life">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Self-care &amp; follow-up</span><span class="lg-secttl__jp">生活・心リハ・退院後</span></div><span class="fd__sum fdx">日本は多職種のセルフケア教育と心臓リハビリをどちらも I/A とし、塩分は g の数字を置かず過剰を避ける（IIa/C-EO）。代償期の1日 1〜1.5 L の水分制限は弱い推奨（CQ3）で、退院後14日以内の外来を考慮する（IIa/B-NR）。米国は7日以内、欧州 2026 は退院後6週の頻回の受診で増量を続ける（I/B2）。入院中の流れは急性心不全のページに。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>多職種でのセルフケアの教育と心臓リハビリは、日本 GL で薬と同じ I/A の推奨です。体重の増え方と症状を本人と家族が見ていれば、悪化に早く気づけます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>項目</th><th>日本（2025 GL）</th><th>米国・欧州</th></tr></thead>
+        <tbody>
+          <tr><td>セルフケア教育</td><td>患者・家族・介護者に多職種で包括的に（I/A、推奨表78）</td><td>米国：多職種チーム 1/A。欧州：教育と自己管理 I/A</td></tr>
+          <tr><td>心臓リハビリ</td><td>LVEF によらず、回復期の運動療法（I/A）と多職種の包括的心臓リハビリ（I/A）（推奨表81）。和温療法は日本発で保険が使える補助の手段（p.181）</td><td>米国：運動 1/A、心リハ 2a/B-NR。欧州：心リハの中で個別の運動 I/B1</td></tr>
+          <tr><td>ワクチン</td><td>インフルエンザ I/B-R。肺炎球菌・COVID-19 は IIa/B-NR（推奨表78）</td><td>米国：呼吸器感染のワクチン 2a/B-NR。欧州：インフルエンザ・肺炎球菌 IIa/C</td></tr>
+          <tr><td>塩分</td><td>過剰な塩分を避け、個別に管理する（IIa/C-EO、推奨表79）。適切な量のエビデンスはなく、g の数字は置かない（p.176）</td><td>米国：過剰を避ける（2a/C-LD）。欧州 2026 本文に数字はない（2021 年版は 1日 5 g 超を避ける）</td></tr>
+          <tr><td>水分</td><td>代償期に 1日 1〜1.5 L を目標にした制限を弱く推奨（CQ3）。トルバプタンを飲んでいる人は制限しすぎない</td><td>欧州：慢性心不全で水分制限を支持する根拠はない（p.5414）。米国：進行した心不全と低ナトリウム血症での効果は不確か（2b/C-LD）</td></tr>
+          <tr><td>体重と受診</td><td>3日間で 2 kg 以上の体重増加や息切れがあれば受診するよう説明する（表53）</td><td class="none">このページでは扱わない</td></tr>
+          <tr><td>退院後の受診</td><td>退院後14日以内の外来を考慮（IIa/B-NR、推奨表49）</td><td>米国：7日以内（2a/B-NR）。欧州 2026：退院前から FMT を始めて素早く増やし、退院後6週は頻回の受診で増量を続ける（I/B2）。受診の日数は決めていない</td></tr>
+        </tbody></table></div>
+      <p class="derived">入院中から退院までの流れ（うっ血の確かめ方・STRONG-HF・入院中の薬）は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#gdmt">急性心不全のページ</a>にある。たんぱく質は少なくとも 1.1 g/kg/日、高齢者では 1.2〜1.5 g/kg/日（日本 p.176）。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="pal">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Stage D &amp; palliative care</span><span class="lg-secttl__jp">ステージD・緩和ケア</span></div><span class="fd__sum fdx">日本はステージD を、おおむね年2回以上の入院をくり返し、有効な治療を考えても NYHA III 度から良くならない状態とする。専門施設への紹介を検討し（I/C-LD）、緩和ケアは全員に提供する（I/C-LD）。ACP はくり返し（IIa/C-LD）、治療抵抗性の呼吸困難にはオピオイドを考慮する（IIa/C-LD）。欧州 2026 は進行期の ACP を I/B1 とする。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心不全は増悪と回復をくり返しながら進むので、終末期がいつ来るかを予測しにくい病気です。日本 GL は、ステージ C の早い時期から ACP と緩和ケアの導入を考えるとします（p.63）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>ステージD の目安</b>：日本は、おおむね年に2回以上の心不全入院をくり返し、有効な治療をすべて行うか考えたのに NYHA III 度から良くならない状態とする（p.117）。紹介の目安 I-NEED-HELP には、BNP 740 pg/mL 超が続く、収縮期血圧 90 mmHg 以下、Cr 1.8 mg/dL 超か BUN 43 mg/dL 超、またはそのために心保護薬を減らす、などがある（表32）</li>
+          <li><b>早めに専門施設へ</b>：日本は治療の見直しと心臓移植・補助人工心臓の適応を評価するために紹介を検討する（I/C-LD、推奨表50）。欧州 2026 は進行した心不全か、そうなりそうな人に早めの相談を I/A とする</li>
+          <li><b>緩和ケアは全員に</b>：日本は、予後の伝達・ケアの目標の明確化・症状緩和・介護者の支援を全員に提供する（I/C-LD、推奨表83）。治療抵抗性なら緩和ケアチームに相談する（IIa/B-R、推奨表50）。米国 1/C-LD、欧州 2026 は進行期に緩和ケアチーム I/B2</li>
+          <li><b>ACP はくり返す</b>：日本は、患者の準備状態に合わせて ACP で価値観を共有し、病状や環境が変われば内容を見直す（どれも IIa/C-LD、推奨表84）。欧州 2026 は進行期の ACP を I/B1 とし、ICD などの機能の停止も話し合う内容に含める（p.5418）</li>
+          <li><b>呼吸困難にはオピオイドも</b>：治療抵抗性の呼吸困難に、心不全の治療と並行してオピオイドを考慮する（IIa/C-LD、推奨表54）。腎機能・嘔気・低換気に注意して量を調節する</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">架空の症例で3問。LVEF 45% の人で日米欧の勧める薬がどう違うか、ふらつきのない収縮期血圧 92・K 5.3・eGFR 38 の HFrEF でどの薬を減らすか、ACE 阻害薬も ARB も飲んでいない外来の人に最初から ARNI で始めてよいかを考える。答えは日本、米国・欧州、教えるポイントの順に並び、押して開くと読める。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>72歳女性、NYHA II 度、LVEF 45%、NT-proBNP 680 pg/mL。日本・米国・欧州で、勧められる薬はどう違うか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：HFmrEF。SGLT2 阻害薬 I/A、ARNI とフィネレノン IIa、ARB・ACE 阻害薬・スピロノラクトン・エプレレノン・β遮断薬は IIb（推奨表24）。フィネレノンは 2025年12月に効能が加わった</li>
+          <li><b>米国・欧州</b>：米国 2022 は HFmrEF で SGLT2 阻害薬 2a、ほかは 2b。欧州 2026 は LVEF 50%未満を HFrEF とするので、4本柱すべて I/A。ただし 41〜49% だけの大きな試験はないと脚注で認める</li>
+          <li><b>教えるポイント</b>：同じ人でも区切りの決め方で推奨が変わる。根拠はサブ解析とメタ解析で、日本と欧州は SGLT2 阻害薬を強く勧める（米国 2022 は 2a）（定義と分類、HFpEF の章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>HFrEF で4本柱を飲んでいる人。収縮期血圧 92 mmHg でふらつきはない。K 5.3 mEq/L、eGFR 38。どれを減らすか？</summary><div>
+        <ul class="kp"><li><b>日本</b>：K 5.0〜5.4 は K 吸着薬を考え、RAAS 阻害薬は続ける段（図47）。eGFR 38 は MRA・ARNI・SGLT2 阻害薬の下限より上（推奨表69）。エンレストを増やす目安（SBP 95 以上）には届かないので、今の量で続ける</li><li><b>米国・欧州</b>：欧州は症状のない低血圧では減らさず、利尿薬を見直す（p.5380）。K 5.5 を超えれば MRA・RAS 阻害薬を一時減量。米国は K 5.5 未満を保てなければ MRA を中止する</li><li><b>教えるポイント</b>：減らすのは症状か境目を超えたときで、MRA は製剤ごとに K の基準が違う（スピロノラクトンは高 K 血症で禁忌、エプレレノンは 5.5〜5.9 で減量）。まず利尿薬とほかの原因（脱水・NSAIDs など）を見る（低血圧・腎機能・K の章）</li></ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>新しく HFrEF と分かった外来の人。ACE 阻害薬も ARB も飲んでいない。最初から ARNI で始めてよいか？</summary><div>
+        <ul class="kp"><li><b>日本</b>：エンレストの効能は、標準的な治療を受けている慢性心不全に限り、ACE 阻害薬か ARB から切り替える（電子添文 5.1）。GL の推奨も切り替え（I/B-R）で、未使用の入院例への導入も考慮するが保険適用外と注記する（図24）</li><li><b>米国・欧州</b>：米国は外来でも、データは限られるが管理を簡単にするために最初から ARNI で始めてよいとする（e929）。欧州も最初から使うと効くかもしれないとし、ACE-I と ARNI を同列に I/A とする</li><li><b>教えるポイント</b>：推奨の強さと保険の条件は別。日本では ACE 阻害薬か ARB で始めて、切り替える（4本柱、早見の章）</li></ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">JCS/JHFS 2025 心不全診療ガイドライン、PMDA 電子添文、2022 AHA/ACC/HFSA、2026 ESC、H2FPEF・HFA-PEFF の原著、主要試験など、合わせて8件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（2025年3月発行、2026年11月更新・正誤表反映。推奨表1・3〜5・7〜9・13・14・19〜29・33・35・36・49・50・54・57・64・65・68〜73・75・76・78・79・81・83〜84、CQ1〜3、表6・13・19・21・32・53、図5・6・8・12・19・24・25・47、p.19〜194）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：エンレスト錠（2026年10月）、レニベース錠、ロンゲス錠、ブロプレス錠、アーチスト錠（2024年4月）、メインテート錠（2026年9月）、アルダクトン A（2025年3月）、セララ錠（2026年10月）、ケレンディア錠、フォシーガ錠（2025年4月）、ジャディアンス錠（2025年9月）、コララン錠（2026年3月）、ベリキューボ錠、ジゴシン錠・散（2026年3月）、アプレゾリン錠、ニトロール R カプセル、フランドルテープ（2026年10月）、アイトロール錠（2026年7月）、フェインジェクト静注、モノヴァー静注、ラシックス錠、サムスカ OD 錠（2025年12月）、ウゴービ皮下注、ゼップバウンド皮下注、ビンダケルカプセル（2025年5月）、ビンマックカプセル（2025年5月）、アムヴトラ皮下注（2025年6月）、ビヨントラ錠（2026年6月）</li>
+        <li>Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145:e895–e1032（Table 3・4・14、Appendix 3、7.3〜7.9・8・10・11、e904〜e981）</li>
+        <li>Køber L, Adamo M, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026;47:5346–5457. doi:10.1093/eurheartj/ehag100（Table 4・10・11、Figure 4、Recommendation Table 5、6・9・10・11 章、p.5354〜5419）</li>
+        <li>McDonagh TA, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J. 2021;42:3599–3726（塩分の数字の比較にだけ使った）</li>
+        <li>Reddy YNV, et al. A simple, evidence-based approach to help guide diagnosis of heart failure with preserved ejection fraction（H2FPEF）. Circulation. 2018;138:861–870</li>
+        <li>Pieske B, et al. How to diagnose heart failure with preserved ejection fraction: the HFA–PEFF diagnostic algorithm. Eur Heart J. 2019;40:3297–3317</li>
+        <li>主要試験（PubMed の抄録で確認）：PARADIGM-HF（NEJM 2014）、DAPA-HF（NEJM 2019）、EMPEROR-Reduced（NEJM 2020）、EMPEROR-Preserved（NEJM 2021）、DELIVER（NEJM 2022）、FINEARTS-HF（NEJM 2024）、PARAGON-HF（NEJM 2019）、TOPCAT（NEJM 2014）、SHIFT（Lancet 2010）、VICTORIA（NEJM 2020）、DIG（NEJM 1997）、A-HeFT（NEJM 2004）、IRONMAN（Lancet 2022）、HEART-FID（NEJM 2023）、AFFIRM-AHF（Lancet 2020）、STEP-HFpEF（NEJM 2023）、SUMMIT（NEJM 2025）、GALACTIC-HF（NEJM 2021）、DANISH（NEJM 2016）、TRED-HF（Lancet 2019）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
