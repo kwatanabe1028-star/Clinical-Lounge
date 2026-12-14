@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心筋症 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 心筋症：模式図の部品 ---- */
+    .dgm__svg .wall { fill: color-mix(in srgb, var(--lg-amber) 26%, #fff); stroke: var(--lg-amber); stroke-width: 1.2; }
+    .dgm__svg .cav { fill: #fff; stroke: none; }
+    .dgm__svg .atr { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .scar { fill: none; stroke: var(--lg-ink); stroke-width: 2; stroke-linecap: round; }
+    .dgm__svg .ao { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .mv { fill: none; stroke: var(--lg-ink); stroke-width: 2.4; stroke-linecap: round; }
+    /* 地図・突然死・アミロイド：区分を縦1列 */
+    #fcMap .fc__grid--w, #fcScd .fc__grid--w, #fcAmy .fc__grid--w, #fcDcm .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="心筋症">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Cardiomyopathies</span>
+      <h1 class="lg-pagehead__ttl">心筋症</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。とくに、心エコーの形から病型を見分ける手順と、肥大型心筋症で血管拡張薬や強心薬が危ない理由、突然死の数え方が日本・米国・欧州で違う理由を扱います。心不全の薬の始め方と増やし方は<a href="../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html">慢性心不全</a>のページにあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">心エコーで壁が厚い・内腔が広い・心房だけが大きいと気づいたら、まず治せる二次性の心筋症（とくにアミロイドーシスとファブリー病）を除いてから病型を決める。<br>病型が決まったら、肥大型では閉塞の有無を測り、どの病型でも突然死のリスクと家族への説明を考える。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">日本・分類</span><span class="fdx">日本の心筋症 GL 2018 は、原発性の心筋症を肥大型・拡張型・不整脈原性右室・拘束型の4つに分け、二次性を除いて確定する（図3）。</span></li><li><span class="tag fdx">日本・閉塞</span><span class="fdx">左室流出路（LVOT）の圧較差が安静時か誘発時に 30 mmHg 以上なら閉塞性とし、50 mmHg 以上を治療の境目にする。</span></li><li><span class="tag fdx">日本・薬</span><span class="fdx">β遮断薬・ベラパミル・シベンゾリン・ジソピラミドの電子添文には、どれも肥大型心筋症の効能がない（GL では I）。</span></li><li><span class="tag fdx">日本・突然死</span><span class="fdx">日本は、6か月以内の原因不明の失神・最大壁厚 30 mm 以上・欧州の計算式で5年リスク 6% 超のどれか1つで ICD を IIa とする（図20）。突然死の家族歴だけでは ICD を勧めない。</span></li><li><span class="tag fdx">アミロイド</span><span class="fdx">骨シンチの陽性でも M 蛋白があれば AL アミロイドーシスがありうる。</span></li><li><span class="tag fdx">日本・家族</span><span class="fdx">第1度近親者の臨床的スクリーニングは I で、原因の変異をもつ未発症の血縁者は 20歳までは1〜1.5年ごと、20歳以降も少なくとも5年に1回診る。</span></li></ul>
+
+      <figure class="dgm" id="dgmTypes"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>心エコーで目立つ形で、心筋症の病型が分かれる</b><span>模式図（大きさと厚さは実際の比率ではない）。日本の心筋症 GL 2018 は、原発性の心筋症を肥大型・拡張型・不整脈原性右室・拘束型の4つに分け、二次性の心筋症を除いて診断を確定する（図3、p.12）。欧州 2023 はこれに、拡大のない左室の瘢痕・脂肪置換か壁運動の低下を「非拡張型左室心筋症（NDLVC）」として加え、5つにした。NDLVC は形では見分けにくく、心臓 MRI で見つかる。日本の GL にこの病型はない</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="肥大型心筋症の模式図。左室の壁が厚く、内腔は小さい"><circle class="atr" cx="52" cy="30" r="16"/><circle class="atr" cx="108" cy="30" r="16"/><ellipse class="wall" cx="50" cy="94" rx="20" ry="40"/><ellipse class="cav" cx="50" cy="94" rx="16" ry="36"/><ellipse class="wall" cx="106" cy="96" rx="32" ry="46"/><ellipse class="cav" cx="106" cy="96" rx="11" ry="26"/><text x="88" y="168">壁が厚い</text></svg><b>肥大型（HCM）</b><span>左室の壁が厚く、内腔は狭い</span><em class="dgm__chip" data-pre="目立つ所：">壁厚 ≧15 mm</em><small>家族歴があれば ≧13 mm（図4）</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="拡張型心筋症の模式図。左室が大きく広がり、壁は薄い"><circle class="atr" cx="52" cy="30" r="16"/><circle class="atr" cx="108" cy="30" r="16"/><ellipse class="wall" cx="50" cy="94" rx="20" ry="40"/><ellipse class="cav" cx="50" cy="94" rx="16" ry="36"/><ellipse class="wall" cx="106" cy="96" rx="40" ry="52"/><ellipse class="cav" cx="106" cy="96" rx="35" ry="47"/><text x="84" y="168">内腔が広い</text></svg><b>拡張型（DCM）</b><span>左室が広がり、全体に動きが弱い</span><em class="dgm__chip" data-pre="目立つ所：">拡大＋収縮低下</em><small>虚血・弁膜症などの二次性を除く</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="不整脈原性右室心筋症の模式図。右室が広がり、壁に脂肪と線維が入る"><circle class="atr" cx="52" cy="30" r="16"/><circle class="atr" cx="108" cy="30" r="16"/><ellipse class="wall" cx="50" cy="94" rx="30" ry="48"/><ellipse class="cav" cx="50" cy="94" rx="26" ry="44"/><path class="scar" d="M24 82q6-6 12 0t12 0"/><path class="scar" d="M22 108q6-6 12 0t12 0"/><ellipse class="wall" cx="106" cy="96" rx="26" ry="40"/><ellipse class="cav" cx="106" cy="96" rx="20" ry="34"/><text x="18" y="168">右室が大きい</text></svg><b>不整脈原性右室（ARVC）</b><span>右室が広がり、心室性不整脈が出る</span><em class="dgm__chip" data-pre="目立つ所：">右室の拡大・瘤</em><small>若年の失神・突然死で見つかる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="拘束型心筋症の模式図。心室の大きさと壁の厚さは保たれ、両方の心房が大きい"><circle class="atr" cx="52" cy="30" r="24"/><circle class="atr" cx="108" cy="30" r="24"/><ellipse class="wall" cx="50" cy="94" rx="18" ry="34"/><ellipse class="cav" cx="50" cy="94" rx="14" ry="30"/><ellipse class="wall" cx="106" cy="96" rx="24" ry="36"/><ellipse class="cav" cx="106" cy="96" rx="18" ry="30"/><text x="76" y="168">心房が大きい</text></svg><b>拘束型（RCM）</b><span>心室は広がらず厚くもないが、硬い</span><em class="dgm__chip is-hot" data-pre="目立つ所：">両心房の拡大</em><small>アミロイドーシスなどを先に除く</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">「形で病型に分け、二次性の心筋症を除く」「肥大型は閉塞を測り、症状があれば薬を段に足す」「突然死のリスクを1〜2年ごとに評価し、家族を診る」の3ステップと、落とし穴3つ（日本で肥大型心筋症の効能をもつ薬はマバカムテンだけ・骨シンチだけで ATTR と決めない・突然死の家族歴の扱いは日本と米国で違う）</span></summary><div class="fd__body"><p class="kp1__lede">心筋症の診かたは、この3ステップに沿って考えると整理できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>形で病型に分け、二次性の心筋症を除く</b><span>日本の心筋症 GL 2018 は、原発性の心筋症を肥大型・拡張型・不整脈原性右室・拘束型の4つに分け、二次性を除いて確定する（図3）。肥大型は最大壁厚 15 mm 以上（家族歴があれば 13 mm 以上）。肥大型の形を見たら、M 蛋白の検査（AL アミロイドーシス）と、男性では α-ガラクトシダーゼ活性（ファブリー病）を調べる（いずれも I/B-NR、2025 心不全 GL 推奨表55）。</span></li>
+        <li><span class="kp1__no">2</span><b>肥大型は閉塞を測り、症状があれば薬を段に足す</b><span>左室流出路（LVOT）の圧較差が安静時か誘発時に 30 mmHg 以上なら閉塞性とし、50 mmHg 以上を治療の境目にする。β遮断薬から始め、使えなければベラパミル、症状が残ればシベンゾリン・ジソピラミドかマバカムテン、それでも残り NYHA III〜IV なら中隔縮小術を考える（日本ではすべて I）。閉塞のある人に血管拡張薬と陽性変力薬は III Harm。</span></li>
+        <li><span class="kp1__no">3</span><b>突然死のリスクを1〜2年ごとに評価し、家族を診る</b><span>日本は、6か月以内の原因不明の失神・最大壁厚 30 mm 以上・欧州の計算式で5年リスク 6% 超のどれか1つで ICD を IIa とする（図20）。突然死の家族歴だけでは ICD を勧めない。第1度近親者の臨床的スクリーニングは I で、原因の変異をもつ未発症の血縁者は 20歳までは1〜1.5年ごと、20歳以降も少なくとも5年に1回診る。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>日本で肥大型心筋症の効能をもつ薬はマバカムテンだけ</b>：β遮断薬・ベラパミル・シベンゾリン・ジソピラミドの電子添文には、どれも肥大型心筋症の効能がない（GL では I）。マバカムテンは日本では 2.5 mg から始め（米国は 5 mg）、LVEF 55% 未満では始めない</li>
+          <li><b>骨シンチだけで ATTR と決めない</b>：骨シンチの陽性でも M 蛋白があれば AL アミロイドーシスがありうる。日本は血清の遊離軽鎖（FLC）と血清・尿の免疫固定を組み合わせ（図32）、AL が疑われる人にピロリン酸シンチは勧めない（表36）</li>
+          <li><b>突然死の家族歴の扱いは日本と米国で違う</b>：日本は突然死の家族歴を単独では ICD の適応としない（図20 註）。米国 2024 は、50歳以下で HCM による突然死をした家族がいれば、それだけで ICD を 2a とする</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>心筋症を疑ったら、まず治せる二次性の心筋症を探し、それから病型を決めます。
+
+日本のガイドラインは、原発性の心筋症を、肥大型、拡張型、不整脈原性右室、拘束型の4つに分けます。壁が厚いのが肥大型で、目安は最大壁厚15ミリ以上、家族に肥大型心筋症がいれば13ミリ以上です。ただし、高齢者で壁が厚く心房が大きいときは、アミロイドーシスを先に考えます。両側の手根管症候群や脊柱管狭窄症、心電図の低電位が手がかりです。骨シンチで心臓に強く集まり、遊離軽鎖と血清・尿の免疫固定で M 蛋白がなければ、生検なしで ATTR と診断できます。M 蛋白があれば AL を疑い、組織で確かめます。男性の肥大型ではファブリー病も調べます。
+
+肥大型と分かったら、左室流出路の圧較差を安静、バルサルバ、立位で測ります。30以上で閉塞性、50以上が治療を考える境目です。脱水や硝酸薬で心室が小さくなると、出口がさらに狭くなって圧較差が上がります。強心薬も同じ理由で危なく、ガイドラインは III Harm としています。薬はβ遮断薬から始め、使えなければベラパミルを使います。それでも症状が残れば、シベンゾリンかジソピラミド、あるいは心筋ミオシン阻害薬のマバカムテンを足します。マバカムテンは日本では2.5ミリグラムから始め、心エコーで LVEF を見ながら量を決めます。
+
+突然死の予防は、日本と米国、欧州で数え方が違います。欧州は年齢や壁厚、左房径など7項目から5年のリスクを計算し、6%以上で ICD を勧めます。米国は、大きな危険因子が1つでもあれば ICD を勧めます。日本はその間で、失神と壁厚30ミリ以上、計算式の高リスクのどれか1つで ICD を勧めますが、突然死の家族歴だけでは勧めません。リスクは1年から2年ごとに見直します。
+
+拡張型心筋症では、虚血や弁膜症、頻脈、アルコールなどの二次性を除きます。心不全の薬を3か月以上続けても LVEF が35%以下で NYHA II 以上なら ICD を考えます。ラミン A/C の変異があれば、LVEF が45%未満や心室頻拍などで、一般の基準より早く考えます。LVEF が良くなっても、短い期間で薬を減らしたりやめたりしてはいけません。
+
+最後に家族です。心筋症の多くは遺伝します。3世代の家族歴をとって、遺伝カウンセリングを受けられるようにします。第1度近親者には心電図と心エコーを勧めます。変異をもつ未発症の血縁者は、20歳までは1年から1年半ごとに診ます。同じ変異をもたないと分かった血縁者は、通院を終えることを考えられます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います。米国・欧州の推奨は学会の公式スライドセットで確かめました（本文の頁番号は付けていません）。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">2</span>早見：病型と最初にすること</a></li>
+      <li><a href="#class" data-short="分類"><span class="n">3</span>分類と疑うきっかけ</a></li>
+      <li><a href="#hcm" data-short="肥大型"><span class="n">4</span>肥大型：閉塞と薬</a></li>
+      <li><a href="#myosin" data-short="阻害薬"><span class="n">5</span>心筋ミオシン阻害薬</a></li>
+      <li><a href="#scd" data-short="突然死"><span class="n">6</span>突然死のリスクと ICD</a></li>
+      <li><a href="#dcm" data-short="拡張型"><span class="n">7</span>拡張型心筋症</a></li>
+      <li><a href="#amy" data-short="アミロ"><span class="n">8</span>心アミロイドーシス</a></li>
+      <li><a href="#treat" data-short="治せる"><span class="n">9</span>治せる原因を拾う</a></li>
+      <li><a href="#mri" data-short="MRI"><span class="n">10</span>心臓 MRI の役割</a></li>
+      <li><a href="#family" data-short="家族"><span class="n">11</span>遺伝と家族のスクリーニング</a></li>
+      <li><a href="#other" data-short="ARVC"><span class="n">12</span>ARVC・RCM・NDLVC</a></li>
+      <li><a href="#life" data-short="相談"><span class="n">13</span>運動と妊娠の相談</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">14</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Map</span><span class="lg-secttl__jp">全体の地図：疑ってから病型を見分ける</span></div>
+      <p class="why"><b>なぜ</b>心筋症の病型は、治療より先に「どこが厚いか・広いか」という形で決まります。同じ厚い壁でも、高血圧やアミロイドーシスなら治し方がまったく違うので、日本も欧州も二次性の原因を除いてから心筋症と呼びます。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>心エコーの形で病型に分け、二次性を除いてから診断する</b><span>流れは日米欧とも同じで、違うのは分け方の数。日本は原発性の4病型と二次性に分け、欧州は表現型の5つ（NDLVC を含む）に分けてから病因を探す。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（心筋症 GL 2018 図3・図4・図18）</p><div class="fc__box"><span class="fc__t">心筋症を疑う</span><span class="fc__sub">心電図異常・失神・心不全・家族歴</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">心エコーで壁厚・内腔・LVEF を測る</span> <span class="fc__cls">I</span><span class="fc__sub">必要なら心臓 MRI を足す</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">形で分ける（原発性の4病型）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">肥大型（HCM）</span><span class="fc__sub"><span class="addrs">最大壁厚 ≧15 mm<br>HCM の家族歴があれば ≧13 mm</span></span></div><div class="fc__box"><span class="fc__t">拡張型（DCM）</span><span class="fc__sub"><span class="addrs">左室の拡大と<br>びまん性の収縮低下</span></span></div><div class="fc__box"><span class="fc__t">不整脈原性右室（ARVC）</span><span class="fc__sub"><span class="addrs">右室の拡大・瘤・壁運動異常<br>2010 Task Force 基準</span></span></div><div class="fc__box"><span class="fc__t">拘束型（RCM）</span><span class="fc__sub"><span class="addrs">拡大も肥大もない硬い左室<br>両心房の拡大</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>二次性の心筋症を否定できた？</span><small>血液検査・MRI・シンチ・生検</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>否定できる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">原発性の心筋症と診断</span><span class="fc__sub">病型ごとの評価へ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>疑いが残る</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">二次性の原因を探して治す</span><span class="fc__sub">アミロイド・ファブリー・サルコ</span></div></div></div></div></div><p class="fc__foot">図3 は原発性の心筋症を4つに分け、どれにも当てはまらないものを分類不能心筋症とする。原発性の診断は、虚血・高血圧・弁膜症・心アミロイドーシス・ファブリー病・心サルコイドーシスなどの二次性心筋症を除いて確定する（p.12）。HCM の壁厚は図4、ARVC の基準は 2026 遺伝性不整脈 GL 表22、RCM の形は指定難病 059 の診断基準（左室拡張末期径 ≦55 mm、壁厚 ≦12 mm、左房径 &gt;50 mm、LVEF ≧50%）から書いた。2018 GL は ARVC と RCM の推奨を作っていない（p.8）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2023 Fig 2）と米国（2024 HCM GL）</p><div class="fc__box"><span class="fc__t">心筋症を疑う</span><span class="fc__sub">心電図・画像・家族歴・red flags</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">初診時に造影心臓 MRI を行う</span> <span class="fc__cls">I</span><span class="fc__sub">欧州 I/B。家系図は3〜4世代</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">表現型で5つに分ける（ESC 2023）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">HCM</span><span class="fc__sub"><span class="addrs">壁厚 ≧15 mm<br>第1度近親は ≧13 mm</span></span></div><div class="fc__box"><span class="fc__t">DCM</span><span class="fc__sub"><span class="addrs">左室の拡大と収縮低下</span></span></div><div class="fc__box"><span class="fc__t">NDLVC（日本の GL にない）</span><span class="fc__sub"><span class="addrs">拡大のない左室の瘢痕・脂肪<br>か、拡大のない壁運動低下</span></span></div><div class="fc__box"><span class="fc__t">ARVC</span><span class="fc__sub"><span class="addrs">右室優位の拡大と不整脈</span></span></div><div class="fc__box"><span class="fc__t">RCM</span><span class="fc__sub"><span class="addrs">拡大のない拘束性の充満</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>負荷・虚血で説明できる？</span><small>高血圧・弁膜症・冠動脈疾患</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>できない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">心筋症として病因を探す</span><span class="fc__sub">遺伝子検査は I/B</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>できる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">その病気として治す</span><span class="fc__sub">心筋症とは呼ばない</span></div></div></div></div></div><p class="fc__foot">欧州は、形と働きの表現型で病型を決め、そのあとに遺伝性か後天性か（アミロイド・サルコイドなど）の病因を探す。全例に行う第1段の血液検査は I/C（CK・腎機能・NT-proBNP・トロポニンなど）。米国には心筋症全体の GL はなく、HCM だけの GL がある。HCM の壁厚は米欧とも成人 ≧15 mm。「負荷・虚血で説明できる？」の問いは、心筋症の定義（負荷や冠動脈疾患だけで説明できない異常）を図にするために足した。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">病型ごとの特徴と最初にすることは、すぐ下の早見表にまとめました。</p>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：病型ごとの特徴と最初にすること</span></div>
+      <p class="lede">どの病型でも、3世代の家族歴（I/B-NR、2025 心不全 GL p.33）と心電図・心エコーから始めます。紹介が要る場面は、日本の承認・保険の条件で専門施設に限られる治療と、遺伝カウンセリングです。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>病型</th><th>見分ける所見</th><th>最初にすること（日本）</th><th>専門施設へ送る場面</th><th>突然死と家族</th></tr></thead>
+        <tbody>
+          <tr><td><b>肥大型（HCM）</b></td><td>最大壁厚 ≧15 mm（家族歴があれば ≧13 mm）。日本は心尖部肥大型が約15%（米国 3%）</td><td>安静・バルサルバ・立位の心エコーで LVOT 圧較差を測る。M 蛋白と、男性は α-ガラクトシダーゼ活性</td><td>マバカムテンの開始（学会の施設要件）。中隔縮小術（術者10例・施設20例以上）。ICD の判断</td><td>図20 の因子を1〜2年ごとに評価。第1度近親者に心電図と心エコー（I）</td></tr>
+          <tr><td><b>拡張型（DCM）</b></td><td>左室の拡大とびまん性の収縮低下</td><td>冠動脈の評価、アルコール・薬剤・頻脈・甲状腺など二次性を除く。房室ブロックがあればラミン A/C を考える</td><td>薬を3か月続けても LVEF ≦35%・NYHA II 以上のとき（ICD・CRT）。ラミン A/C 変異</td><td>NSVT・失神を聞く。約20〜30% が家族性</td></tr>
+          <tr><td><b>心アミロイドーシス</b></td><td>壁肥厚・心房の拡大・apical sparing・低電位。両側の手根管症候群</td><td>FLC と血清・尿の免疫固定、骨シンチ（PYP）</td><td>M 蛋白があるとき（血液内科、生検）。ATTR の治療薬（学会の認定施設・認定医）</td><td>変異型（ATTRv）なら遺伝カウンセリング</td></tr>
+          <tr><td><b>不整脈原性右室（ARVC）</b></td><td>右室の拡大・瘤。心電図は V1〜V3 の陰性 T 波と終末伝導の遅れ（欧州）</td><td>Holter（欧州は年1回 I/C）と心臓 MRI。強度の高い運動を避ける（I）</td><td>診断が 2010 Task Force 基準に合うか迷うとき。ICD の判断</td><td>発症は 20〜40歳代。病的バリアントをもつ血縁者も激しい運動を避ける</td></tr>
+          <tr><td><b>拘束型（RCM）</b></td><td>拡大も肥大もない硬い左室と、両心房の拡大</td><td>アミロイドーシス・サルコイドーシス・収縮性心膜炎を除く</td><td>右心カテーテル（IIa/C-EO、2025 心不全 GL 推奨表10）・心筋生検</td><td>拘束型を名指しした日本の推奨は右心カテーテル（推奨表10）。診断基準は指定難病 059</td></tr>
+          <tr><td><b>非拡張型左室心筋症（NDLVC）</b></td><td>欧州 2023 の新しい病型。拡大のない左室の瘢痕・脂肪置換</td><td class="none">日本の GL にこの病型はない</td><td>欧州は DCM と同じ形で ICD を判断</td><td>欧州は遺伝子検査 I</td></tr>
+        </tbody></table></div>
+      <p class="derived">肥大型の家族歴の基準・心尖部肥大型の割合は心筋症 GL 2018（p.13・14）、中隔縮小術の施設は表32（p.48）、DCM の家族性の割合は p.79、ARVC の年齢は 2026 遺伝性不整脈 GL（p.77）。</p>
+    </section>
+
+    <section class="sec sec--fold" id="class">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Classification</span><span class="lg-secttl__jp">分類と疑うきっかけ</span></div><span class="fd__sum fdx">日本は原発性の心筋症を4病型に分けて二次性を除き、欧州 2023 は表現型で5つ（日本の GL にない NDLVC を含む）に分ける。疑うきっかけ（心電図・心エコー・BNP とトロポニン・3世代の家族歴）と日米欧の推奨を一覧に。拡張相 HCM と指定難病の番号は表に、058 の画像の基準と助成の対象は表の下に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心筋症は多くが無症状のうちに、健診の心電図や別の理由の心エコーで見つかります。最初に気づくのは総合内科のことが多いので、どの所見から何を疑うかを知っておくと、二次性の原因を見落とさずに済みます。</p>
+      <div class="box">
+        <h3>疑うきっかけ <span class="en">JP · US · EU</span></h3>
+        <ul class="kp">
+          <li><b>心電図</b>：肥大型では高電位だけでなく、再分極の異常・伝導障害・異常 Q 波が多い（日本 2018 GL p.51〜52）。肢誘導の低電位と偽梗塞はアミロイドーシス、PR の短縮はファブリー病、中高年の完全房室ブロックは心サルコイドーシスを疑う</li>
+          <li><b>心エコー</b>：日本は HCM が疑われる人の形態・LVOT 閉塞の評価に経胸壁心エコーを I/B とする（表14）。欧州は心筋症の初診時に全例で造影心臓 MRI を I/B とし、米国 2024 は心エコーで決まらないときに MRI を 1/B-NR とする</li>
+          <li><b>BNP・トロポニン</b>：HCM では BNP・NT-proBNP を予後と治療の見守りに使う（IIa/B-NR、推奨表55）。心不全の重さのわりに NT-proBNP が高い、トロポニンが持続して高いときはアミロイドーシスを疑う（欧州 2023・2026）。日本では高感度トロポニンの心アミロイドーシス診断に保険適用がない（アミロイド GL 2020 表12）</li>
+          <li><b>家族歴</b>：心筋症の人には3世代の家族歴を聞く（日本 I/B-NR、米国 1/B-NR、欧州は3〜4世代の家系図 I/C）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：分類の違いと指定難病（日本｜欧州・米国）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>欧州・米国</th></tr></thead>
+          <tbody>
+            <tr><td>分け方</td><td>原発性（特発性）の4病型＋分類不能心筋症。二次性心筋症を除いて確定（2018 GL 図3）</td><td>欧州 2023：表現型で HCM・DCM・NDLVC・ARVC・RCM の5つ。「不整脈原性心筋症」という総称は使わないよう勧める。米国は HCM だけの GL</td></tr>
+            <tr><td>NDLVC</td><td class="none">日本の GL に用語として出てこない（2018 心筋症・2025 心不全・2026 遺伝性不整脈・2024 遺伝学的検査の各 GL）</td><td>欧州 2023 が新設。DCM と同じ考え方で ICD と遺伝子検査を判断</td></tr>
+            <tr><td>拡張相 HCM</td><td>壁が薄くなり LVEF 50% 未満になった HCM。日本の心臓移植の約10%</td><td>米国：LVEF &lt;50% は HFrEF の薬を使い（1/C-LD）、ミオシン阻害薬は中止（1/B-R）</td></tr>
+            <tr><td>指定難病</td><td>057 特発性拡張型心筋症、058 肥大型心筋症、059 拘束型心筋症、028 全身性アミロイドーシス。ARVC は指定難病ではない</td><td class="none">このページでは扱わない</td></tr>
+          </tbody></table></div>
+        <p class="derived">指定難病 058 の画像の基準は「心室中隔厚と後壁厚の比 ≧1.3」などで、15 mm という値はない。医療費助成の対象は中等症以上。NYHA II で不整脈・入院歴・突然死リスクのどれかがある人、NYHA III 以上・持続性 VT か VF・過去1年の入院2回以上のどれかがある人、補助人工心臓や心臓移植後の人（令和9年4月適用の重症度分類）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="hcm">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Hypertrophic cardiomyopathy</span><span class="lg-secttl__jp">肥大型心筋症：閉塞と薬</span></div><span class="fd__sum fdx">日本は安静・バルサルバ・立位で LVOT 圧較差を測り（I）、50 mmHg 以上で症状があればβ遮断薬、使えなければベラパミル、残ればシベンゾリン・ジソピラミドかマバカムテン、NYHA III〜IV で中隔縮小術（すべて I）。閉塞のある人に血管拡張薬・陽性変力薬は III Harm。米欧との違いは図に、添文で禁忌・慎重投与の薬は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>閉塞性 HCM では、厚い中隔と前へ引かれた僧帽弁のすき間が、心室の小ささと収縮の強さで狭くなります。だから、閉塞のある人には血管拡張薬と強心薬を使わず、収縮を弱める薬で症状を和らげます。</p>
+      <figure class="dgm" id="dgmLvot"><figcaption><b>閉塞性 HCM の圧較差は、心室が小さく強く縮むほど上がる</b><span>模式図（形は単純にしてある）。出口の狭さは、厚い中隔と、収縮のときに前へ引かれる僧帽弁（SAM）で決まる。脱水や血管拡張で心室が小さくなるときと、強心薬で強く縮むときに狭くなる。日本 2025 心不全 GL は、閉塞のある人に血管拡張薬・陽性変力薬（ジギタリスなど）を III Harm とする（推奨表56）。心筋症 GL 2018 は、利尿薬は前負荷を減らして圧較差を上げるので閉塞性では一般的に使わないとし、β遮断薬は安静時より運動時の圧較差を下げると書く（p.42・45）</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 172" role="img" aria-label="閉塞性肥大型心筋症の模式図。厚い中隔と、前へ引かれた僧帽弁のすき間を血液が抜けて大動脈へ出る。狭い"><path class="wall" d="M40 36 C30 70 34 118 80 146 C126 118 132 70 120 36 L108 36 C114 70 110 110 80 132 C50 110 52 76 56 36 Z"/><path class="wall" d="M56 36 C64 46 66 58 62 70 L54 70 Z"/><rect class="ao" x="58" y="8" width="44" height="26" rx="6"/><text x="66" y="26">大動脈</text><path class="mv" d="M108 40 L66 62"/><path class="go" d="M84 118 C84 90 71 74 71 36" marker-end="url(#dgmA)"/><path class="blk" d="M63 55l10 10M73 55l-10 10"/><text x="70" y="166">狭い</text></svg><b>脱水・血管拡張薬</b><span>前負荷と後負荷が減り、内腔が小さくなる</span><em class="dgm__chip is-hot" data-pre="圧較差：">上がる</em><small>硝酸薬・PDE5 阻害薬・利尿薬の出しすぎ</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 172" role="img" aria-label="閉塞性肥大型心筋症の模式図。厚い中隔と、前へ引かれた僧帽弁のすき間を血液が抜けて大動脈へ出る。狭い"><path class="wall" d="M40 36 C30 70 34 118 80 146 C126 118 132 70 120 36 L108 36 C114 70 110 110 80 132 C50 110 52 76 56 36 Z"/><path class="wall" d="M56 36 C64 46 66 58 62 70 L54 70 Z"/><rect class="ao" x="58" y="8" width="44" height="26" rx="6"/><text x="66" y="26">大動脈</text><path class="mv" d="M108 40 L66 62"/><path class="go" d="M84 118 C84 90 71 74 71 36" marker-end="url(#dgmA)"/><path class="blk" d="M63 55l10 10M73 55l-10 10"/><text x="70" y="166">狭い</text></svg><b>強心薬・頻脈</b><span>強く速く縮み、出口が早く閉じる</span><em class="dgm__chip is-hot" data-pre="圧較差：">上がる</em><small>ドブタミン・ジゴキシンは添文で禁忌</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 172" role="img" aria-label="閉塞性肥大型心筋症の模式図。厚い中隔と、前へ引かれた僧帽弁のすき間を血液が抜けて大動脈へ出る。広がる"><path class="wall" d="M40 36 C30 70 34 118 80 146 C126 118 132 70 120 36 L108 36 C114 70 110 110 80 132 C50 110 52 76 56 36 Z"/><path class="wall" d="M56 36 C64 46 66 58 62 70 L54 70 Z"/><rect class="ao" x="58" y="8" width="44" height="26" rx="6"/><text x="66" y="26">大動脈</text><path class="mv" d="M108 40 L78 62"/><path class="go" d="M84 118 C84 90 77 74 77 36" marker-end="url(#dgmA)"/><text x="70" y="166">広がる</text></svg><b>β遮断薬・ベラパミル</b><span>収縮を弱め、拡張する時間を延ばす</span><em class="dgm__chip" data-pre="圧較差：">下がる</em><small>運動時の圧較差によく効く</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 172" role="img" aria-label="閉塞性肥大型心筋症の模式図。厚い中隔と、前へ引かれた僧帽弁のすき間を血液が抜けて大動脈へ出る。広がる"><path class="wall" d="M40 36 C30 70 34 118 80 146 C126 118 132 70 120 36 L108 36 C114 70 110 110 80 132 C50 110 52 76 56 36 Z"/><path class="wall" d="M56 36 C64 46 66 58 62 70 L54 70 Z"/><rect class="ao" x="58" y="8" width="44" height="26" rx="6"/><text x="66" y="26">大動脈</text><path class="mv" d="M108 40 L78 62"/><path class="go" d="M84 118 C84 90 77 74 77 36" marker-end="url(#dgmA)"/><text x="70" y="166">広がる</text></svg><b>マバカムテン</b><span>ミオシンの結合を減らし、収縮を弱める</span><em class="dgm__chip" data-pre="圧較差：">下がる</em><small>下げすぎると LVEF が落ちる</small></li></ol></figure>
+      <!--FLOW:hcm--><figure class="fc fc--ch" id="fcHcm"><figcaption class="fc__cap"><b>圧較差 50 mmHg と症状で、β遮断薬から順に治療を足す</b><span>日本と米国・欧州の図。順番はほぼ同じで、違うのはミオシン阻害薬の強さ（日本 I・米国 1、欧州 IIa）と、日本ではシベンゾリンが使われ、β遮断薬を含めどれも HCM の効能がないこと。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（2018 GL 図10、2025 心不全 GL 図41・推奨表56）</p><div class="fc__box"><span class="fc__t">安静・バルサルバ・立位で心エコー</span> <span class="fc__cls">I</span><span class="fc__sub">LVOT 圧較差を測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">LVOT 圧較差の境目（表8・表39・図10）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">閉塞性</span><span class="fc__sub"><span class="addrs">安静時 ≧30 mmHg</span></span></div><div class="fc__box"><span class="fc__t">誘発で閉塞</span><span class="fc__sub"><span class="addrs">安静 &lt;30 で、誘発すると ≧30</span></span></div><div class="fc__box"><span class="fc__t">治療の境目</span><span class="fc__sub"><span class="addrs">安静か誘発で ≧50 mmHg</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>安静か誘発で 50 mmHg 以上？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box"><span class="fc__t">症状があれば運動負荷エコー</span><span class="fc__sub">症状がなければ1年ごとに見直す</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__qrow"><div class="fc__q"><span>症状がある？</span></div><div class="fc__side"><span class="fc__yes"><span>ない</span></span><div class="fc__box"><span class="fc__t">β遮断薬かベラパミルを考慮</span> <span class="fc__cls">IIb</span><span class="fc__sub">無症状への中隔縮小術は III</span></div></div></div><div class="fc__arrow"><span>ある</span></div><div class="fc__box"><span class="fc__t">非血管拡張性β遮断薬</span> <span class="fc__cls">I</span><span class="fc__sub">忍容範囲で増やす</span></div><div class="fc__arrow"><span>使えない</span></div><div class="fc__box"><span class="fc__t">ベラパミル</span> <span class="fc__cls">I</span><span class="fc__sub">使えなければジルチアゼムも考慮</span></div><div class="fc__arrow"><span>症状が残る</span></div><div class="fc__alt"><p class="fc__or">どれか</p><div class="fc__box"><span class="fc__t">シベンゾリン・ジソピラミド</span> <span class="fc__cls">I</span><span class="fc__sub">日本では HCM の効能なし</span></div><div class="fc__box"><span class="fc__t">マバカムテン</span> <span class="fc__cls">I</span><span class="fc__sub">2.5 mg から。LVEF ≧55%</span></div></div><div class="fc__arrow"><span>それでも残る</span></div><div class="fc__box"><span class="fc__t">中隔縮小術</span> <span class="fc__cls">I</span><span class="fc__sub">NYHA III〜IV かつ ≧50 mmHg</span></div><p class="fc__foot">推奨表56 のクラスとエビデンスは、β遮断薬・ベラパミル・シベンゾリン/ジソピラミドが I/B-NR、マバカムテンが I/B-R。閉塞のある人に血管拡張薬・陽性変力薬（ジギタリスなど）は III Harm。ジルチアゼムは脚注で「考慮してもよい」（クラスなし）。無症状の閉塞（図10 では 50 mmHg 以上で治療の段に入る）へのβ遮断薬かベラパミルは IIb/C-EO（推奨表56）、無症状の人への中隔縮小術は III（2018 GL 表32）。マバカムテンとシベンゾリン・ジソピラミドの併用は、承認の根拠になった試験で認めておらず、有効性・安全性は検討されていない（JCS ステートメント 2026）。図41 は NYHA II〜IV の人の流れで、マバカムテンは NYHA IV 度では有効性・安全性が確立していない。中隔縮小術の推奨は 2018 GL 表32（外科的切除を先に考え IIa、手術が危ない人に PTSMA IIa。外科非適応を除く20歳未満への PTSMA と、40歳未満への積極的な PTSMA は III）。2025 心不全 GL は中隔縮小術の適応を 2021 年のカテーテル治療 GL に従うとしている。日本ではβ遮断薬・ベラパミルにも HCM の効能はない（各電子添文）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2023 Fig 12・14）と米国（2024 Fig 4）</p><div class="fc__box"><span class="fc__t">安静・Valsalva・立位で心エコー</span> <span class="fc__cls">I</span><span class="fc__sub">米 1/B-NR・欧 I/B</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">治療に進む圧較差</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">欧州 Fig 12</span><span class="fc__sub"><span class="addrs">最大誘発で ≧50 mmHg</span></span></div><div class="fc__box"><span class="fc__t">米国 2024</span><span class="fc__sub"><span class="addrs">安静 &lt;50 なら誘発つき TTE<br>症状があれば運動 TTE</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>50 mmHg 以上で症状がある？</span></div><div class="fc__side"><span class="fc__yes"><span>無症状</span></span><div class="fc__box"><span class="fc__t">欧州：β遮断薬かベラパミル</span> <span class="fc__cls">IIb</span><span class="fc__sub">米国：無症状で運動耐容能が正常なら中隔縮小術は 3:Harm</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">非血管拡張性β遮断薬</span><span class="fc__sub">米 1/B-NR・欧 I/B</span></div><div class="fc__arrow"><span>効かない・使えない</span></div><div class="fc__box"><span class="fc__t">ベラパミルかジルチアゼム</span><span class="fc__sub">米 1（ジルチアゼム 1/C-LD）・欧 I/B</span></div><div class="fc__arrow"><span>症状が残る</span></div><div class="fc__alt"><p class="fc__or">どれか</p><div class="fc__box"><span class="fc__t">ジソピラミド</span><span class="fc__sub">米 1/B-R・欧 I/B</span></div><div class="fc__box"><span class="fc__t">心筋ミオシン阻害薬</span><span class="fc__sub">米 1/B-R・欧 IIa/A（上乗せ）</span></div></div><div class="fc__arrow"><span>それでも残る</span></div><div class="fc__box"><span class="fc__t">中隔縮小術</span><span class="fc__sub">経験のある施設で（米 1・欧 I）</span></div><p class="fc__foot">米国はβ遮断薬が効かないか使えないとき Ca 拮抗薬に置き換え、欧州は症状が残るときもβ遮断薬が使えないときも次の段へ進める。米国 Fig 4 は、症状が残るときミオシン阻害薬・ジソピラミド・中隔縮小術の3つを同じ 1/B-R で並べる。欧州はジソピラミドの上乗せが I/B、マバカムテンの上乗せが IIa/A、ほかの薬がどれも使えないときのマバカムテン単剤が IIa/B。避ける薬は、欧州がジゴキシンと動静脈拡張薬（硝酸薬・PDE 阻害薬を含む）を IIa/C、米国が閉塞性での血管拡張薬（ACE 阻害薬・ARB・ジヒドロピリジン系）とジゴキシンの中止を 2b/C-EO とする。米国は、重い安静時呼吸困難・低血圧・安静時圧較差 &gt;100 mmHg ではベラパミルを 3:Harm とする。</p></div></div></figure><!--/FLOW:hcm-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>圧較差は誘発して測る</b>：安静時 50 mmHg 未満なら、バルサルバか立位で測る（日本 I/C、表14）。症状があり安静時 50 mmHg 未満なら運動負荷エコー（IIa/B）。無症状なら1年ごとに見直す（図10）</li>
+          <li><b>避ける薬</b>：閉塞のある人に血管拡張薬・陽性変力薬（ジギタリスなど）は III Harm（推奨表56）。ニフェジピンなどのジヒドロピリジン系は使うべきでない（2018 GL p.45）。閉塞性では、利尿薬は前負荷を減らして圧較差を上げるので、ふだんは使わない（2018 GL p.42）。症状のある閉塞性で労作時の息切れが強いときは、低用量のループ利尿薬かサイアザイドを考慮してもよい（IIb/C-EO、推奨表56）</li>
+          <li><b>シベンゾリン・ジソピラミド</b>：安静時の圧較差もよく下げる。抗コリン作用と QT 延長があるため、始める前に QTc を確かめ、血中濃度を測っておく（p.46）。シベンゾリンは日本でよく使われ、低血糖に注意する。どちらも電子添文の効能は不整脈だけで、「うっ血性心不全」が禁忌</li>
+          <li><b>中隔縮小術</b>：最大耐用量の薬でも NYHA III〜IV で、安静時か誘発時に 50 mmHg 以上なら行う（I、表32）。まず外科的心筋切除を考え（IIa）、高齢・併存症で開心術が危ない人には経皮的中隔心筋焼灼術（PTSMA）を考える（IIa）。外科の適応がない人を除き、20歳未満には PTSMA を行わない（III）</li>
+          <li><b>心房細動は CHA<sub>2</sub>DS<sub>2</sub>-VASc を問わず抗凝固</b>：点数が低くても抗凝固療法を行う。日本 I/B（表34）、米国 1/B-NR（DOAC が第一）、欧州 I/B で勧めている</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：添付文書で注意が書かれた薬（日本）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>添付文書の欄</th><th>薬（販売名）</th><th>理由（添文の言葉を短く）</th></tr></thead>
+          <tbody>
+            <tr><td><b>禁忌</b></td><td>ドブタミン（ドブトレックス）、ミルリノン（ミルリーラ）、オルプリノン（コアテック）、イソプレナリン（プロタノール L）、ジゴキシン（ジゴシンほか）</td><td>収縮力を強め、流出路の閉塞を悪くする</td></tr>
+            <tr><td><b>9.1（慎重に）</b></td><td>ニトログリセリン舌下・貼付、硝酸イソソルビド、一硝酸イソソルビド、ニコランジル注、デノパミン、ドカルパミン、ピモベンダン</td><td>心室内の圧較差を強める</td></tr>
+            <tr><td><b>9.1（慎重に）</b></td><td>シルデナフィル（レバチオ）、タダラフィル（アドシルカ）</td><td>重度の左室流出路閉塞では血管拡張で悪化する</td></tr>
+          </tbody></table></div>
+        <p class="derived">候補の添文を1つずつ開いて確かめた範囲（2026年12月）。ほかの血管拡張薬・昇圧薬・利尿薬の添文は見ていない。添文に書かれていなくても、GL は閉塞のある人の血管拡張薬を III Harm とする。急な低血圧には、輸液に反応しなければ強心作用のない血管収縮薬とβ遮断薬を使う（日本 IIa/C-LD、米国 1/C-LD）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="myosin">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Cardiac myosin inhibitors</span><span class="lg-secttl__jp">心筋ミオシン阻害薬（日本の承認と使い方）</span></div><span class="fd__sum fdx">マバカムテンは日本では 2025年3月承認、2.5 mg で始め（米国は 5 mg）、LVEF 55% 未満では始めず、50% 未満で休薬する（電子添文）。施設と医師の要件、CYP2C19・CYP3A4 の併用、JCS ステートメントの条件は一覧と表に。アフィカムテンは日本未承認。主要試験は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>マバカムテンは、ミオシンとアクチンの結合を減らして、強すぎる収縮を弱めます。圧較差を下げる一方で LVEF も下げます。そのため日本の添文は、心エコーの値を見て量を1段ずつ動かし、LVEF 50% 未満では休薬すると決めています。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は 2025年3月承認、効能は「閉塞性肥大型心筋症」</b>：症候性の人に使う。NYHA IV 度では有効性・安全性が確立していない。2025 心不全 GL はβ遮断薬かベラパミルへの上乗せとして I/B-R（推奨表56）</li>
+          <li><b>開始量は日本 2.5 mg、米国 5 mg</b>：日本人は CYP2C19 の代謝が遅い人（PM）が多く、PM では AUC が約3.4倍、半減期が約23日になる。審査で、曝露が増えるほど LVEF が下がりやすいことから日本の開始量を下げた</li>
+          <li><b>使える施設が決まっている</b>：最適使用推進ガイドラインはない。保険では、開始時の LVEF の計測日と値をレセプトに書く。日本循環器学会のステートメントは、年20例以上の HCM を診て4週おきに心エコーができる研修施設で、E-Learning を受けた循環器専門医が始めるとする</li>
+          <li><b>併用</b>：強い CYP3A4 阻害薬（イトラコナゾール・クラリスロマイシンなど）は併用禁忌。中程度以上の CYP2C19 阻害薬（フルコナゾール・フルボキサミンなど）と、中程度か弱い CYP3A4 阻害薬（ベラパミル・ジルチアゼムなど）を始めるか増やすときは、マバカムテンを1段減らし（1 mg なら休薬）、4週後に LVEF を確かめる（添文 7.6）。CYP2C19 か CYP3A4 の誘導薬（リファンピシンなど）をやめるか減らすときも同じ（7.7）。妊婦は禁忌で、最後の服用から4か月は避妊する</li>
+          <li><b>アフィカムテンは日本未承認</b>：米国では承認され、5 mg で始めて最大 20 mg、REMS がある（FDA ラベル）。SEQUOIA-HCM で運動耐容能を、MAPLE-HCM ではメトプロロール単剤より運動耐容能を改善した</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>時期</th><th>日本（カムザイオス電子添文 7.1〜7.5）</th><th>米国（Camzyos ラベル）</th></tr></thead>
+        <tbody>
+          <tr><td>始める前</td><td>LVEF &lt;55% なら始めない。2.5 mg 1日1回。段は 1 → 2.5 → 5 → 10 → 15 mg（最大）</td><td>LVEF &lt;55% なら始めない。5 mg 1日1回（最大 15 mg）。REMS に登録した処方医・薬局だけ</td></tr>
+          <tr><td>4週後</td><td>バルサルバ LVOT 圧較差 &lt;20 mmHg かつ LVEF ≧50% なら1段減らす。≧20 mmHg かつ LVEF ≧50% なら同じ量</td><td>4週と8週に Valsalva 圧較差 &lt;20 mmHg なら減量か休薬。12週に見直す</td></tr>
+          <tr><td>12週以降</td><td>少なくとも12週ごとに測る。圧較差 ≧30 mmHg かつ LVEF ≧55% なら1段増やす（間隔は12週以上、増やしたら4週後に測る）</td><td>12週で LVEF と圧較差を見直し、その後も心エコーで調整</td></tr>
+          <tr><td>LVEF が下がったら</td><td>LVEF &lt;50% で少なくとも4週休薬し、50% 以上に戻れば1段下げて再開。1 mg で再び &lt;50% なら中止</td><td>LVEF &lt;50% か心不全の症状で中断</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本循環器学会の適正使用ステートメント第2版（2026年6月）は、添文より一段厳しい条件を「強く勧告」する。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>項目</th><th>日本（添文＋JCS ステートメント）</th><th>米国</th></tr></thead>
+        <tbody>
+          <tr><td>開始時の LVEF</td><td>60% 以上が望ましい（添文は 55% 未満で開始しない）</td><td class="none">このページで扱わない</td></tr>
+          <tr><td>心エコーの時期</td><td>添文の時期に加えて、開始8週目にも行う</td><td class="none">このページで扱わない</td></tr>
+          <tr><td>中止</td><td>開始8週目の心エコーで LVEF &lt;50% なら中止（それ以外の時期は添文 7.5 の休薬と減量再開）</td><td>LVEF &lt;50% になったら中止（1/B-R）</td></tr>
+          <tr><td>対象</td><td>NYHA II〜III の症候性 HOCM。左室中部閉塞だけの人には勧めない</td><td class="none">このページで扱わない</td></tr>
+        </tbody>
+      </table></div>
+      <details class="more"><summary>くわしく：主要試験（何を示したか）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象と薬</th><th>何を示したか</th></tr></thead>
+          <tbody>
+            <tr><td>EXPLORER-HCM（2020）</td><td>症状のある閉塞性 HCM 251人、マバカムテン</td><td>運動耐容能と NYHA の複合項目を満たした人が 37% 対 17% に増えた</td></tr>
+            <tr><td>VALOR-HCM（2022）</td><td>中隔縮小術の適応がある112人、マバカムテン</td><td>16週で手術の基準を満たすか手術を受けた人が 17.9% 対 76.8% に減った</td></tr>
+            <tr><td>HORIZON-HCM（日本）</td><td>症候性 HOCM 36人、マバカムテン 30週</td><td>単群の試験で、運動後の圧較差が平均 61 mmHg 下がった</td></tr>
+            <tr><td>SEQUOIA-HCM（2024）</td><td>閉塞性 HCM 282人、アフィカムテン</td><td>最大酸素摂取量が 1.7 mL/kg/分 増え、副次項目10個すべてで改善した</td></tr>
+            <tr><td>MAPLE-HCM（2025）</td><td>閉塞性 HCM 175人、アフィカムテン単剤とメトプロロール単剤</td><td>アフィカムテンのほうが最大酸素摂取量が 2.3 mL/kg/分 多く増えた</td></tr>
+            <tr><td>ODYSSEY-HCM（2025）</td><td>非閉塞性 HCM 580人、マバカムテン</td><td>運動耐容能も症状の点数も有意に改善しなかった</td></tr>
+            <tr><td>ACACIA-HCM（2026）</td><td>非閉塞性 HCM 517人、アフィカムテン</td><td>症状の点数（KCCQ）と運動耐容能が改善したが、KCCQ の差は 3.0 点と小さく、可逆的な LVEF &lt;50% がアフィカムテン群 10.5%・プラセボ群 0.8% に起きた。日本では非閉塞性に使える薬はない</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="scd">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Sudden cardiac death</span><span class="lg-secttl__jp">突然死のリスクと ICD</span></div><span class="fd__sum fdx">日本は図20 で、6か月以内の原因不明の失神・壁厚 ≧30 mm・Risk-SCD 5年 &gt;6% のどれか1つで ICD を IIa とし、家族歴だけでは勧めない。欧州は5年リスク ≧6% で IIa・4〜6% で IIb、米国は大きな危険因子1つで 2a。項目の日米欧の違いは表に。評価は1〜2年ごと（日本 I/B）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>HCM の突然死は若い人に多く、ICD で防げます。一方で ICD には不適切な作動や合併症もあります。日本の 2025 心不全 GL は、米国は米国外の約2倍 ICD を使うが作動しない ICD が多いと書き、どの GL が最もよいかはまだ分からないとします（p.129）。日本の図20 は、欧州の計算式を因子の1つとして取り込んでいます。</p>
+      <!--FLOW:scd--><figure class="fc fc--ch" id="fcScd"><figcaption class="fc__cap"><b>突然死の予防は、日本は因子を数え、欧州は5年リスクを計算する</b><span>左は日本の図20、右は欧州の Fig 16 と米国の Fig 3。日本は欧州の計算式を因子の1つに取り込み、米国は大きな危険因子が1つあれば ICD を勧める。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（2018 GL 表29・図20、2025 心不全 GL 図40）</p><div class="fc__qrow"><div class="fc__q"><span>VF・VT による心停止か、持続性 VT の既往？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box"><span class="fc__t">ICD（二次予防）</span> <span class="fc__cls">I</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">主要リスク因子と修飾因子（表29）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">A：1つで IIa</span><span class="fc__sub"><span class="addrs">6か月以内の原因不明の失神<br>最大壁厚 ≧30 mm<br>HCM Risk-SCD 5年 &gt;6%</span></span></div><div class="fc__box"><span class="fc__t">B：数で決まる</span><span class="fc__sub"><span class="addrs">突然死の家族歴<br>NSVT<br>運動時の血圧反応の異常</span></span></div><div class="fc__box"><span class="fc__t">修飾因子</span><span class="fc__sub"><span class="addrs">LVOT 閉塞（≧30 mmHg）<br>MRI の広範な LGE<br>拡張相・心室瘤</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>A が1つ以上、または B が2つ以上？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ICD（一次予防）</span> <span class="fc__cls">IIa</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">B が1つ：修飾因子で決める</span><span class="fc__sub">あり IIa・なし IIb</span></div><div class="fc__box"><span class="fc__t">B が0</span><span class="fc__sub">修飾因子だけ IIb・何もなし III</span></div></div></div></div></div><p class="fc__foot">図20 で、B が1つもなく修飾因子だけなら IIb、主要リスク因子も修飾因子もなければ III。第1度近親者の突然死の家族歴は、単独では ICD の適応としなかった（日本人の報告で結果が一致しないため、図20 註）。家族歴は、第1度・第2度近親者の40歳未満の突然死か、HCM と診断された近親者の突然死（年齢を問わない）。突然死リスクは初診時と1〜2年ごと、症状が変わったときに評価する（I、表30）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2023 Fig 16）と米国（2024 表7・Fig 3）</p><div class="fc__qrow"><div class="fc__q"><span>心停止・VF・持続性 VT の既往？</span><small>欧州は失神か血行動態の崩れを伴う VT</small></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box"><span class="fc__t">ICD（二次予防）</span><span class="fc__sub">米 1・欧 I（余命1年以上）</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">数えるもの</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">欧州 HCM Risk-SCD（7項目）</span><span class="fc__sub"><span class="addrs">年齢・最大壁厚・左房径<br>最大 LVOT 圧較差<br>突然死の家族歴・NSVT<br>原因不明の失神</span></span></div><div class="fc__box"><span class="fc__t">米国の大きな危険因子</span><span class="fc__sub"><span class="addrs">50歳以下の HCM による突然死の家族歴<br>最大壁厚 ≧30 mm<br>原因不明の失神<br>心尖部瘤・EF &lt;50%</span></span></div><div class="fc__box"><span class="fc__t">加えて見るもの</span><span class="fc__sub"><span class="addrs">広範な LGE（左室の ≧15%）<br>欧州：EF &lt;50%<br>米国：NSVT</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>5年リスクは何%？ 大きな危険因子はある？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">行き先（国ごとに高い順）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">欧州 ≧6%</span> <span class="fc__cls">IIa</span><span class="fc__sub">共同意思決定で</span></div><div class="fc__box"><span class="fc__t">欧州 4〜6%</span> <span class="fc__cls">IIb</span></div><div class="fc__box"><span class="fc__t">欧州 &lt;4%</span><span class="fc__sub">LGE ≧15%・EF &lt;50% で IIb</span></div><div class="fc__box"><span class="fc__t">米国 1つ以上</span> <span class="fc__cls">2a</span><span class="fc__sub">なく LGE・NSVT だけなら成人で 2b、何もなければ 3:Harm</span></div></div></div><p class="fc__foot">欧州は 16歳以上で HCM Risk-SCD を計算し（I/B）、心尖部瘤はそれだけで決めずに計算で判断する（IIa/B）。米国は大きな危険因子が1つでもあれば ICD を 2a とし、5年リスクは話し合いの材料（2a）に使う。米国は危険因子が1つもない人への ICD を 3:Harm、競技に出るためだけの ICD も 3:Harm とする。家族歴の年齢は、欧州が第1度近親の40歳未満の突然死（HCM と診断されていれば年齢を問わない）、米国が50歳以下。</p></div></div></figure><!--/FLOW:scd-->
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>見る項目</th><th>日本（2018 GL 表29・図20）</th><th>欧州（ESC 2023）</th><th>米国（AHA/ACC 2024 表7）</th></tr></thead>
+        <tbody>
+          <tr><td><b>原因不明の失神</b></td><td>6か月以内で主要リスク因子 A（1つで IIa）</td><td>計算式に入る。6か月以内ほど重い</td><td>大きな危険因子（1つで 2a）。5年より前は数えない</td></tr>
+          <tr><td><b>最大壁厚</b></td><td>≧30 mm で A</td><td>計算式に入る（2乗の項があり、厚いほど上がり続けるわけではない）</td><td>≧30 mm で大きな危険因子</td></tr>
+          <tr><td><b>突然死の家族歴</b></td><td>B（単独では ICD の適応としない）。第1度・第2度近親の40歳未満、HCM なら年齢を問わない</td><td>計算式に入る。第1度近親の40歳未満、HCM なら年齢を問わない</td><td>50歳以下で HCM による突然死が1人以上なら大きな危険因子</td></tr>
+          <tr><td><b>NSVT</b></td><td>B</td><td>計算式に入る（回数や長さは関係しないとする）</td><td>成人で大きな危険因子が決まらないとき 2b（小児では NSVT も大きな危険因子で 2a）。回数が多い・長い・速いほど重く見る</td></tr>
+          <tr><td><b>計算式の5年リスク</b></td><td>&gt;6% で A</td><td>≧6% IIa、4〜6% IIb、&lt;4% は原則入れない</td><td>大きな危険因子がある人と話し合う材料（2a）</td></tr>
+          <tr><td><b>LVEF &lt;50%（拡張相）</b></td><td>修飾因子</td><td>&lt;4% でも IIb</td><td>大きな危険因子</td></tr>
+          <tr><td><b>心尖部瘤</b></td><td>修飾因子（心室瘤）</td><td>瘤だけで決めず、計算式で判断（IIa/B）</td><td>大きな危険因子</td></tr>
+          <tr><td><b>MRI の広範な LGE</b></td><td>修飾因子</td><td>左室の ≧15% なら &lt;4% でも IIb</td><td>左室の ≧15% で 2b</td></tr>
+          <tr><td><b>運動時の血圧反応の異常</b></td><td>B</td><td class="none">計算式に入らない</td><td class="none">表7 にない</td></tr>
+          <tr><td><b>LVOT 閉塞</b></td><td>修飾因子（≧30 mmHg）</td><td>計算式に入る（最大圧較差）</td><td>5年リスクの計算に使う</td></tr>
+        </tbody></table></div>
+      <p class="derived">計算式（HCM Risk-SCD）の7項目は、年齢・最大壁厚・左房径・最大 LVOT 圧較差・突然死の家族歴・NSVT・原因不明の失神である。欧州は16歳以上に使い（I/B）、16歳未満には HCM Risk-Kids を使う（I/B）。日本の2018 GL は、日本人206人を含む検証で高リスク群の予測に役立つ一方、低〜中リスク群からも突然死が出たと書く（p.44）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>1〜2年ごとに評価し直す</b>：日本 I/B（表30）、欧州 I/B、米国 1/B-NR。症状が変わったときも評価する</li>
+          <li><b>ICD の利益と負担を両方話す</b>：日本の HCM 334人（92% が一次予防）では、適切作動 8%（年2.3%）に対し、不適切作動 16%（年4.6%）、合併症 18%（年5.1%）だった（2018 GL p.44）</li>
+          <li><b>β遮断薬では突然死を防げない</b>：致死的不整脈の予防のためのβ遮断薬はエビデンスがない（2018 GL p.45）。アミオダロンにも限界がある</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="dcm">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Dilated cardiomyopathy</span><span class="lg-secttl__jp">拡張型心筋症：二次性の除外・遺伝子・ICD</span></div><span class="fd__sum fdx">日本は冠動脈の評価などで二次性を除いて DCM と診断し、薬を3か月以上続けて LVEF ≦35%・NYHA II 以上なら ICD を NSVT ありで I/A・なしで IIa/A とする。ラミン A/C 変異は別の基準で IIa/C。LVEF 改善後に薬を短期間で減らすのは III Harm。欧州は遺伝子型を入れて判断し、二次性の原因の例は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>左室が広がって動きが悪い心臓の多くは、虚血・弁膜症・頻脈・アルコールなど原因のある二次性です。原因を治せば戻ることがあるので、日本は二次性を除いてから DCM と診断します。薬の始め方は慢性心不全と同じで、ここでは DCM に固有の判断だけを扱います。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>冠動脈を評価する</b>：指定難病 057 の新規申請では、冠動脈造影か冠動脈 CT が原則必須（令和9年4月適用の診断基準）。二次性は虚血・頻脈誘発性・アルコール・抗がん剤・甲状腺・サルコイドーシスなどを表40（2018 GL p.61）で確かめる</li>
+          <li><b>房室ブロックを伴う DCM ではラミン A/C 遺伝子を調べる</b>：ラミン A/C 変異の検出を日本は I/B とし（2024 遺伝学的検査 GL 表23）、タイチンなどの遺伝子は IIa/B とする。欧州は心筋症全体で遺伝子検査を I/B とする</li>
+          <li><b>LVEF が良くなっても薬を減らさない</b>：DCM で LVEF が改善したあとに短期間で心不全の薬を減らす・やめるのは III Harm/B-R（2025 心不全 GL 推奨表25）</li>
+          <li><b>運動療法は勧める</b>：左室収縮が落ちた人の症状と運動耐容能の改善に勧める（I/A、2018 GL 表72）。欧州は、症状がある人・LVEF ≦40% の人・LMNA や TMEM43 の人、運動で不整脈が出る人には高強度の運動を禁止する（III/C）</li>
+        </ul>
+      </div>
+      <!--FLOW:dcm--><figure class="fc fc--ch" id="fcDcm"><figcaption class="fc__cap"><b>DCM の ICD は、薬を3か月続けてからの LVEF と遺伝子型で決める</b><span>日本と欧州の図。LVEF ≦35% が共通の入口で、欧州は LVEF が保たれていても高リスクの遺伝子型なら ICD を考える。日本はラミン A/C 変異を別に扱う。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（2018 GL 図34、2025 心不全 GL 推奨表27）</p><div class="fc__qrow"><div class="fc__q"><span>持続性 VT・VF の既往？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box"><span class="fc__t">ICD・CRT-D（二次予防）</span> <span class="fc__cls">I</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__box"><span class="fc__t">十分な薬物治療を3か月以上続ける</span><span class="fc__sub">ラミン A/C は一般の基準より早く考える</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">ICD 一次予防の条件</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">推奨表27（非虚血性）</span><span class="fc__sub"><span class="addrs">GDMT 3か月以上<br>NYHA II 以上・LVEF ≦35%<br>NSVT あり I/A、なし IIa/A</span></span></div><div class="fc__box"><span class="fc__t">ラミン A/C 変異（推奨表23）</span><span class="fc__sub"><span class="addrs">血行動態の保たれた持続性 VT か NSVT<br>LVEF &lt;45%<br>心原性失神・高度房室ブロック<br>どれか1つで IIa/C</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>条件を満たす？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>満たす</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">推奨表27：ICD（CRT-D）</span> <span class="fc__cls">I</span><span class="fc__sub">NSVT がなければ IIa</span></div><div class="fc__box"><span class="fc__t">ラミン A/C：ICD/CRT-D を考慮</span> <span class="fc__cls">IIa</span><span class="fc__sub">推奨表23</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>満たさない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">薬を続けて再評価する</span><span class="fc__sub">90日未満は着用型除細動器</span></div></div></div></div></div><p class="fc__foot">図34 は、十分な心不全治療を90日以上続けてから LVEF と症状で判断し、90日未満なら着用型除細動器（WCD）を考えるとする（WCD は表68 で IIa）。原因不明の失神と LVEF ≦35% は IIa（表68）。ラミン A/C 変異は図34 によらず判断し、2026 遺伝性不整脈 GL 推奨表23 は上の4つのどれか1つで ICD/CRT-D を考慮する（IIa/C）。ペースメーカの適応がある人で、1度房室ブロック・MRI の遅延造影・男性・非ミスセンス変異のどれか1つがあるときも IIa/C。ラミン A/C 変異のある人の心房細動・心房粗動には、危険因子を問わず抗凝固を考慮する（IIa/C）。末期心不全・余命1年未満は III No benefit（推奨表27）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2023 Fig 17）</p><div class="fc__qrow"><div class="fc__q"><span>心停止か、血行動態の崩れる VT の既往？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box"><span class="fc__t">ICD（二次予防）</span> <span class="fc__cls">I</span><span class="fc__sub">欧州 I/B</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">ICD 一次予防で見るもの</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">LVEF</span><span class="fc__sub"><span class="addrs">最適な薬物治療 3か月超で<br>LVEF ≦35%・症状あり</span></span></div><div class="fc__box"><span class="fc__t">高リスクの遺伝子型</span><span class="fc__sub"><span class="addrs">LMNA・FLNC（短縮型）・TMEM43<br>PLN・DSP・RBM20</span></span></div><div class="fc__box"><span class="fc__t">遺伝子ごとの危険因子</span><span class="fc__sub"><span class="addrs">LGE・LVEF &lt;45%・NSVT など</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>当てはまるのはどれ？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">行き先</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">LVEF ≦35%</span> <span class="fc__cls">IIa</span><span class="fc__sub">IIa/A</span></div><div class="fc__box"><span class="fc__t">高リスク遺伝子＋危険因子</span> <span class="fc__cls">IIa</span><span class="fc__sub">LVEF &gt;35% でも</span></div><div class="fc__box"><span class="fc__t">高リスク遺伝子だけ</span> <span class="fc__cls">IIb</span><span class="fc__sub">LVEF &gt;35%</span></div><div class="fc__box"><span class="fc__t">それ以外＋危険因子</span> <span class="fc__cls">IIb</span><span class="fc__sub">LVEF &gt;35%</span></div></div></div><p class="fc__foot">欧州は、非拡張型左室心筋症（NDLVC）にも同じ形の流れを使う。図の枝は「LVEF &lt;35%」と書かれ、推奨文は「≦35%」。米国の ICD の推奨は、心筋症の種類を問わず 2022 心不全 GL（LVEF ≦35%・NYHA II〜III で 1/A）にあり、慢性心不全のページで扱う。</p></div></div></figure><!--/FLOW:dcm-->
+      <details class="more"><summary>くわしく：二次性の原因の例（日本 2018 GL 表40｜欧州 2023）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>群</th><th>日本（表40 から抜粋）</th><th>欧州（非遺伝性の原因の表）</th></tr></thead>
+          <tbody>
+            <tr><td>虚血・負荷</td><td>虚血性心疾患・高血圧・弁膜症・高心拍出（貧血・脚気など）</td><td>（心筋症の定義で除く）</td></tr>
+            <tr><td>中毒・薬剤</td><td>アルコール・重金属・抗がん剤など</td><td>アルコール・コカイン・アンフェタミン・蛋白同化ステロイド・アントラサイクリン・クロザピン・リチウムなど</td></tr>
+            <tr><td>炎症・自己免疫</td><td>心筋炎・サルコイドーシス・自己免疫疾患・好酸球増多</td><td>巨細胞性心筋炎・EGPA・SLE・サルコイドーシスなど</td></tr>
+            <tr><td>内分泌・代謝</td><td>甲状腺・クッシング症候群・褐色細胞腫・糖尿病・肥満</td><td>甲状腺・クッシング・アジソン・褐色細胞腫・先端巨大症・糖尿病、栄養（セレン・チアミンなど）</td></tr>
+            <tr><td>不整脈</td><td>頻脈・徐脈による心筋症</td><td class="none">このページでは扱わない</td></tr>
+            <tr><td>その他</td><td>周産期・たこつぼ・アミロイドーシス・ヘモクロマトーシス・ファブリー病・筋ジストロフィー</td><td>周産期・鉄過剰・感染（ウイルス・シャーガス）</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="amy">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Cardiac amyloidosis</span><span class="lg-secttl__jp">心アミロイドーシス</span></div><span class="fd__sum fdx">日本は疑う所見から、M 蛋白の検査（血清 FLC・血清と尿の免疫固定）と骨シンチを組み合わせ、M 蛋白がなく Grade 2〜3 なら生検なしで ATTR の Probable 診断ができる。AL が疑われる人にピロリン酸シンチは勧めない。日本の ATTR 治療薬3剤の推奨・承認用量・保険の条件と、米欧の違い・主要試験は表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>アミロイドが心筋の間にたまると、壁は厚く見えても電気は弱くなるので、心電図の電圧が低くなります。トランスサイレチン（ATTR）型には病気の進行を抑える薬がありますが、軽鎖（AL）型は抗がん剤による治療を急ぐ病気なので、最初に2つを分けることが診断の要です。</p>
+      <!--FLOW:amy--><figure class="fc fc--ch" id="fcAmy"><figcaption class="fc__cap"><b>M 蛋白の検査と骨シンチを組み合わせて、ATTR と AL を分ける</b><span>日本と米国・欧州の図。M 蛋白がなく Grade 2〜3 なら、生検なしで ATTR と診断できる点は同じ。M 蛋白があれば AL を疑い、組織で確かめる。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（アミロイド GL 2020 表8・表21・図32、2025 心不全 GL p.131）</p><div class="fc__box"><span class="fc__t">念頭に置く人</span><span class="fc__sub">原因不明の心不全・心肥大・AS・伝導障害</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">疑う所見（表8・図32）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">心臓</span><span class="fc__sub"><span class="addrs">肢誘導の低電位・偽梗塞<br>壁肥厚・apical sparing<br>トロポニンの持続高値</span></span></div><div class="fc__box"><span class="fc__t">心臓の外</span><span class="fc__sub"><span class="addrs">両側の手根管症候群<br>脊柱管狭窄症<br>神経障害・巨舌・蛋白尿</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">2つとも行う</p><div class="fc__box"><span class="fc__t">M 蛋白を調べる</span> <span class="fc__cls">I</span><span class="fc__sub">血清 FLC・血清と尿の免疫固定</span></div><div class="fc__box"><span class="fc__t">骨シンチ（PYP）</span> <span class="fc__cls">I</span><span class="fc__sub">3時間後の像で Grade を読む</span></div></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">Grade の読み方（表21）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">Grade 3</span><span class="fc__sub"><span class="addrs">肋骨より強い集積</span></span></div><div class="fc__box"><span class="fc__t">Grade 2</span><span class="fc__sub"><span class="addrs">肋骨と同じくらい</span></span></div><div class="fc__box"><span class="fc__t">Grade 1</span><span class="fc__sub"><span class="addrs">肋骨より弱い</span></span></div><div class="fc__box"><span class="fc__t">Grade 0</span><span class="fc__sub"><span class="addrs">心筋に集積なし</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>M 蛋白と Grade の組み合わせは？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">行き先（図32）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">Grade 2〜3・M 蛋白なし</span><span class="fc__sub">ATTR の Probable 診断ができる</span></div><div class="fc__box"><span class="fc__t">M 蛋白あり</span><span class="fc__sub">生検で病型を決める</span></div><div class="fc__box"><span class="fc__t">Grade 1・M 蛋白なし</span><span class="fc__sub">MRI などで再評価</span></div><div class="fc__box"><span class="fc__t">Grade 0・M 蛋白なし</span><span class="fc__sub">心アミロイドーシスは否定的</span></div></div></div><div class="fc__arrow"><span>ATTR なら</span></div><div class="fc__box"><span class="fc__t">TTR 遺伝子検査</span> <span class="fc__cls">I</span><span class="fc__sub">野生型か変異型か</span></div><p class="fc__foot">シンチは 3時間後のプラナー像で読み、Grade 2・3 を陽性とする（1時間後は血液の集積が残るので同じ基準を使わない）。Grade 1〜2 では SPECT を足す（表21）。AL アミロイドーシスが疑われる人にピロリン酸シンチは勧めない（表36）。Grade 2〜3 でも確定が要るときは生検へ進む。生検は腹壁脂肪など負担の少ない所から（図32）。保険で治療薬を使うには、心室中隔厚 &gt;12 mm、Perugini ≧2 を SPECT で確かめることなど学会の患者要件がある（くわしく）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2023 Fig 21・22、2026 HF Fig 23）と米国（ACC 2025）</p><div class="fc__group"><p class="fc__or">疑う所見（ESC 2023 Fig 21）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">入口</span><span class="fc__sub"><span class="addrs">左室壁厚 ≧12 mm に加えて</span></span></div><div class="fc__box"><span class="fc__t">1つ以上（抜粋）</span><span class="fc__sub"><span class="addrs">65歳以上の心不全か AS<br>両側手根管症候群・上腕二頭筋腱断裂<br>神経障害・蛋白尿・低血圧</span></span></div><div class="fc__box"><span class="fc__t">画像・心電図</span><span class="fc__sub"><span class="addrs">apical sparing・LGE・ECV 上昇<br>QRS 電圧と心筋量の比が低い・偽 Q 波</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">2つとも行う（ESC 2026 I/B）</p><div class="fc__box"><span class="fc__t">血清・尿の免疫固定と FLC</span> <span class="fc__cls">I</span><span class="fc__sub">米国：毎回シンチより先に</span></div><div class="fc__box"><span class="fc__t">SPECT つき骨シンチ</span> <span class="fc__cls">I</span><span class="fc__sub">DPD・PYP・HMDP</span></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>血液検査と Grade の組み合わせは？</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">行き先（ESC 2023 Fig 22）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">Grade 2〜3・血液検査で異常なし</span><span class="fc__sub">生検なしで ATTR と診断</span></div><div class="fc__box"><span class="fc__t">血液検査で異常あり</span><span class="fc__sub">AL を疑い、組織で確かめる</span></div><div class="fc__box"><span class="fc__t">Grade 1・異常なし</span><span class="fc__sub">組織で確かめる</span></div><div class="fc__box"><span class="fc__t">Grade 0・異常なし</span><span class="fc__sub">可能性は低い（疑えば MRI）</span></div></div></div><div class="fc__arrow"><span>ATTR なら</span></div><div class="fc__box"><span class="fc__t">TTR 遺伝子検査</span><span class="fc__sub">野生型か変異型か</span></div><p class="fc__foot">欧州 2021 の立場表明は、生検なしで ATTR と診断する条件を、典型的なエコー・MRI、Grade 2〜3、血清 FLC・血清と尿の免疫固定のすべてでクローン性がないこと、とする。FLC 比の正常範囲は eGFR で変わる（eGFR ≦45 なら上限 2.0、透析なら 3.1）。ESC 2026 Fig 23 は血液検査を先に置いて正常なら骨シンチへ進め、Grade 1 は MRI・遺伝子・生検・6〜12か月後の再検から個別に選ぶ。この図は 2023 Fig 22 の、血液検査で異常があるときの枝（Grade と MRI で分かれる）を1つの箱にまとめた。米国 ACC 2025 は、M 蛋白を調べずに骨シンチだけで判断すると AL を ATTR と取り違え、命に関わる治療が遅れると強調する。</p></div></div></figure><!--/FLOW:amy-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>HFpEF に隠れている</b>：日本の 2025 心不全 GL は、HFpEF と診断された人の約13% に ATTR が隠れていると書く（p.114）。60歳以上で左室肥大を伴う原因不明の心不全、60歳以上で心肥大を伴う房室ブロック・脚ブロック・心房細動、70歳以上で高感度トロポニン T が持続して少し高い人では、ピロリン酸シンチを考慮する（表36）</li>
+          <li><b>骨シンチ</b>：ATTR が疑われる心不全に I/B-NR（推奨表57）。2025 心不全 GL は、骨シンチが保険で使えるようになったと書く（p.131）</li>
+          <li><b>心房細動はスコアを問わず抗凝固</b>：日本は I/C（アミロイド GL 2020 表29）、欧州は I/B で勧める。頻脈性心房細動にジギタリスは使わない（III）。非ジヒドロピリジン系 Ca 拮抗薬も、AL と収縮の落ちた ATTR では使わない（III）</li>
+          <li><b>心不全の薬はそのまま効くとは限らない</b>：体液貯留には利尿薬を使う（I/C、表29）。ACE 阻害薬・β遮断薬・MRA は忍容できる範囲で IIb（表29）。SGLT2 阻害薬・ARNI を含む GDMT の予後改善は定かでない（2025 心不全 GL p.133）</li>
+          <li><b>ICD は限られた人だけ</b>：日本のアミロイド GL 2020 はクラス I に当たる人はいないとし、予後が12か月未満と予想される人には III とする（p.54〜55）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：ATTR の治療薬（日本の承認と保険の条件｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（販売名）</th><th>日本 GL（推奨表57）</th><th>日本の承認（電子添文）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>タファミジス</b><span class="sub">ビンダケル・ビンマック</span></td><td>NYHA I〜II 度 I/A、III 度 IIa/B-R</td><td>ビンダケル 80 mg（20 mg×4）か、ビンマック 61 mg を1日1回。NYHA IV 度は確立していない</td><td>米国 FDA：同じ量。欧州 2026：NYHA I〜III で I/A</td></tr>
+            <tr><td><b>アコラミジス</b><span class="sub">ビヨントラ</span></td><td>タファミジスと同じ</td><td>800 mg 1日2回（2025年3月承認）。始めてすぐ eGFR が下がることがある</td><td>米国 FDA：712 mg 1日2回（アコラミジスとしての量。日本の 800 mg は塩酸塩としての量で、同じ量）。欧州 2026：I/A</td></tr>
+            <tr><td><b>ブトリシラン</b><span class="sub">アムヴトラ</span></td><td>NYHA I〜III 度 IIa/B-R（GL の時点では保険適用外）</td><td>25 mg を3か月に1回皮下注。ATTR 心アミロイドーシスの効能は 2025年6月に追加。ビタミン A を1日 約2500 IU 補う</td><td>米国 FDA：同じ量。欧州 2026：I/A</td></tr>
+          </tbody></table></div>
+        <p class="derived">3剤とも最適使用推進ガイドラインはなく、保険の留意事項通知で始める条件が決まっている。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>保険の条件（日本）</th><th>中身</th></tr></thead>
+          <tbody>
+            <tr><td>3つすべてを満たす</td><td>① 心不全入院歴か、利尿薬が要る症状<br>② 心エコーの拡張末期の心室中隔厚 &gt;12 mm<br>③ 病理かシンチの学会要件</td></tr>
+            <tr><td>レセプトに書く</td><td>上の3つと TTR 遺伝子検査の結果</td></tr>
+            <tr><td>重症度</td><td>初回は NYHA I〜III 度に限る</td></tr>
+            <tr><td>処方する医師</td><td>日本循環器学会の認定施設・認定医が始める。維持の処方は連携先でもできる</td></tr>
+          </tbody>
+        </table></div>
+        <p class="derived">米国 ACC 2025 は、安定化薬（タファミジス・アコラミジス）と抑制薬（ブトリシラン）を日常的に併用しないとする。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>主要試験</th><th>薬・人数</th><th>示したこと</th></tr></thead>
+          <tbody>
+            <tr><td>ATTR-ACT</td><td>タファミジス・441人</td><td>全死亡が 29.5% 対 42.9%</td></tr>
+            <tr><td>ATTRibute-CM</td><td>アコラミジス・632人</td><td>死亡・入院などを合わせた評価が改善</td></tr>
+            <tr><td>HELIOS-B</td><td>ブトリシラン・655人</td><td>全死亡と心血管イベントの合計が減った（HR 0.72）</td></tr>
+          </tbody>
+        </table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="treat">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Treatable causes</span><span class="lg-secttl__jp">治せる原因を拾う：ファブリー病・心サルコイドーシスほか</span></div><span class="fd__sum fdx">ファブリー病は男性の HCM で α-ガラクトシダーゼ活性を測り（日本 I/B-NR）、心サルコイドーシスは FDG-PET と遅延造影 MRI で診断してステロイドで治療する（日本 I/B-NR）。手がかり・検査・日本の治療と心サルコイドーシスの ICD（推奨表60）は表に。診断指針は表の下に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>肥大型や拡張型に見える心臓の中に、酵素補充療法やステロイドで進行を止められる病気がまぎれています。どれも心臓の外に手がかりがあるので、問診と診察で心臓以外を確かめるのが近道です。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>病気</th><th>手がかり</th><th>確かめる検査（日本｜欧州）</th><th>治療（日本）</th></tr></thead>
+        <tbody>
+          <tr><td><b>ファブリー病</b></td><td>手足の痛み・被角血管腫・渦巻き状の角膜混濁・蛋白尿・難聴・若い脳卒中。X 連鎖の家族歴（父から息子へは伝わらない）。心電図の PR 短縮、MRI の native T1 低値と下側壁基部の LGE</td><td>日本：HCM の男性に α-ガラクトシダーゼ活性（I/B-NR、推奨表55）。欧州：男性は酵素活性、女性は GLA 遺伝子検査</td><td>アガルシダーゼ アルファ・ベータ（隔週点滴）、反応性のある変異にミガーラスタット（12歳以上、隔日内服）</td></tr>
+          <tr><td><b>心サルコイドーシス</b></td><td>中高年女性の完全房室ブロックや2枝ブロック、心室中隔基部の菲薄化、局所の心室瘤、両側肺門リンパ節腫脹・ぶどう膜炎</td><td>日本：FDG-PET（診断 I/B-NR）、遅延造影 MRI（I/B-NR）、心臓外の病変を他科と探す（I/C-EO）。欧州：FDG-PET IIa/C</td><td>診断したらステロイド（I/B-NR、推奨表59）。効かなければ少量のメトトレキサート（IIa/C-EO）。ICD は、心停止か持続性 VT の既往があるとき、または LVEF ≦35% のときに I/B-R。35%&lt;LVEF&lt;50% で、高度房室ブロックでペースメーカ適応があるとき（CRT-D）、または MRI で広範な遅延造影があるときは、ICD を考慮する（IIa/B-NR、推奨表60）</td></tr>
+          <tr><td><b>ヘモクロマトーシス・鉄過剰</b></td><td>輸血歴・肝疾患・糖尿病・皮膚の色素沈着、フェリチン高値</td><td>欧州：鉄の指標、MRI の T2*、HFE などの遺伝子検査</td><td class="none">このページでは扱わない</td></tr>
+          <tr><td><b>Danon 病・PRKAG2・Pompe 病</b></td><td>著明な左室肥大（≧30 mm）、PR 短縮、CK 高値</td><td>日本：遺伝性心筋症の診断に遺伝学的検査（I/A、推奨表14）</td><td>Pompe 病は酵素補充療法</td></tr>
+        </tbody></table></div>
+      <p class="derived">心サルコイドーシスの診断は、日本の 2016 GL の診断指針（主徴候5つ・副徴候3つ）による。主徴候2つ以上、または主徴候1つと副徴候2つ以上で心臓病変を強く示唆する。心臓だけに病変がある「心臓限局性」は、FDG-PET か Ga シンチの異常集積を含む主徴候4つ以上で考える。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="mri">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Cardiac MRI</span><span class="lg-secttl__jp">心臓 MRI の役割</span></div><span class="fd__sum fdx">遅延造影（LGE）の模様で、肥大型・拡張型・アミロイドーシス・ファブリー病・心サルコイドーシスを見分け、広い LGE は突然死のリスクに入れる。病気ごとの LGE と T1 の特徴と、日本の推奨（HCM の鑑別 I/B など）と米国・欧州の扱いは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>遅延造影（LGE）は線維化や沈着物がたまった所を白く映し、その「場所の模様」で病気が分かれます。心エコーで同じように厚く見える心臓を見分けられ、線維化の広さは突然死のリスクにもつながります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>病気</th><th>LGE・T1 の特徴</th><th>日本の推奨</th><th>米国・欧州</th></tr></thead>
+        <tbody>
+          <tr><td><b>肥大型</b></td><td>肥大した所の壁の中層と、中隔と右室のつなぎ目に斑状</td><td>鑑別 I/B、予後 I/A（2018 GL 表16）</td><td>欧州：全心筋症の初診時に I/B。米国：突然死リスクが決まらないとき 1/B-NR、左室の ≧15% で ICD 2b</td></tr>
+          <tr><td><b>拡張型</b></td><td>壁の中層に線状</td><td>鑑別 IIa/B、不整脈・予後の予測 IIa/C（表46）</td><td>欧州：遺伝子型と合わせて ICD を判断</td></tr>
+          <tr><td><b>アミロイドーシス</b></td><td>びまん性の心内膜下の LGE、native T1 延長、細胞外容積（ECV）上昇</td><td>LGE・T1 マッピングによる鑑別 I/C（アミロイド GL 2020 表16）</td><td>欧州：疑う所見に入れる（Fig 21）</td></tr>
+          <tr><td><b>ファブリー病</b></td><td>native T1 低値、下側壁基部の LGE</td><td>2025 心不全 GL 表17 で手がかりに挙げる</td><td>欧州：同じ</td></tr>
+          <tr><td><b>心サルコイドーシス</b></td><td>LGE は診断指針の主徴候の1つ。広い LGE は突然死のリスク</td><td>診断とリスク層別 I/B-NR（推奨表58）。35%&lt;LVEF&lt;50% で広範な LGE なら ICD IIa（推奨表60）</td><td>欧州：疑う所見の1つ</td></tr>
+        </tbody></table></div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="family">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Genetics and family screening</span><span class="lg-secttl__jp">遺伝カウンセリングと家族のスクリーニング</span></div><span class="fd__sum fdx">日本は遺伝カウンセリングを HCM・DCM の人と遺伝子診断を受ける人に I/B とし、同じ変異をもつ未発症の血縁者を20歳までは1〜1.5年ごと、20歳以降は少なくとも5年に1回診る（I/B）。変異のない血縁者は継続評価を終えることを考慮する（IIa/B）。発端者・近親者の検査の日米欧の違いと、間隔の日米の違いは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>HCM・DCM・ARVC の多くは遺伝性で、家族は症状が出る前に見つけられます。発端者で原因の変異が分かれば、血縁者は遺伝子検査で通院の要否を決められます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>論点</th><th>日本</th><th>米国（2024 HCM）</th><th>欧州（2023）</th></tr></thead>
+        <tbody>
+          <tr><td><b>遺伝カウンセリング</b></td><td>HCM・DCM の人と、遺伝子診断を受ける人に I/B</td><td>1/B-NR</td><td>検査の前後に I/B</td></tr>
+          <tr><td><b>発端者の遺伝子検査</b></td><td>家族内調査ができる HCM で I/B（2024 GL で IIa から上げた）。2022年に保険収載</td><td>家族のためにする遺伝子検査 1/B-NR。病原性の再評価も 1</td><td>診断・予後・家族に役立つなら I/B</td></tr>
+          <tr><td><b>第1度近親者</b></td><td>臨床的スクリーニング I/B。変異が分かれば遺伝子診断も I/B</td><td>心電図と心エコー（1）</td><td>成人の近親者のカスケード検査 I/B、小児 IIa/B</td></tr>
+          <tr><td><b>間隔</b></td><td>同じ変異をもつ未発症の血縁者は、20歳までは1〜1.5年ごと、20歳以降は少なくとも5年に1回（I/B）</td><td>小児（変異のある家系・早発例の家系）1〜2年、その他の小児 2〜3年、成人 3〜5年</td><td class="none">間隔の表は公式スライドにないため、このページでは扱わない</td></tr>
+          <tr><td><b>変異のない血縁者</b></td><td>継続評価を終えることを考慮（IIa/B）</td><td>それ以上の検査は不要（3:No Benefit）</td><td>フォローを終える（I/C）</td></tr>
+          <tr><td><b>発端者に変異が見つからないとき</b></td><td>血縁者の遺伝子診断はしない（III Harm/B）</td><td>良性のバリアントだけなら家族の遺伝子検査は 3:No Benefit</td><td>表現型のない近親者に診断目的の遺伝子検査はしない（III/C）</td></tr>
+        </tbody></table></div>
+      <p class="derived">何歳から始めるかは、日本の GL には書かれていない（間隔だけ）。米国は、変異のある家系や早発例の家系の小児では家族の診断のときから、そのほかの小児も思春期までに始めるとする。日本の数字は 2018 心筋症 GL 表25〜27 と 2024 遺伝学的検査 GL 表19〜21。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="other">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">ARVC, RCM, NDLVC</span><span class="lg-secttl__jp">ARVC・RCM・NDLVC</span></div><span class="fd__sum fdx">ARVC は日本では 2026 遺伝性不整脈 GL が扱い、強度の高い運動を避け（I/C）、ICD は既往と高リスク因子で決める（推奨表21）。RCM はアミロイドーシスを先に除き、診断基準は指定難病 059。NDLVC は欧州だけの病型で、日本の GL にはない。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>この3つは数が少なく、日本の心筋症 GL 2018 には推奨の章がありません。ARVC は 2026 年の遺伝性不整脈 GL に移り、RCM は日本では右心カテーテルの推奨（推奨表10）があるだけで、NDLVC は日本の GL にない病型です。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>ARVC は若い人の失神と心室頻拍で疑う</b>：有病率は約2,000〜5,000人に1人、発症は20〜40歳代。診断は 2010 Task Force 基準を基本にする（2026 遺伝性不整脈 GL 表22）。日本人は DSG2 の潜性遺伝が多く、家系に発症者がいないこともある</li>
+          <li><b>ARVC の運動</b>：強度の高い運動を避ける（日本 I/C、推奨表22）。欧州は中等度以上の運動と競技を禁止（III/B）</li>
+          <li><b>ARVC の ICD</b>：心停止・血行動態の崩れる VT・VF の既往があれば I/B とする。血行動態の安定した持続性 VT の既往は IIa/C、薬物治療後も LVEF ≦35% で NYHA II 以上なら IIa/B とする。不整脈による失神・NSVT・RVEF &lt;40%・LVEF &lt;45%・電気生理検査で持続性単形性 VT 誘発のどれかがあれば IIa/C とする（推奨表21）。日本は欧州が使う ARVC risk calculator を採用していない</li>
+          <li><b>RCM は先にアミロイドーシスを除く</b>：指定難病 059 は、左室拡張末期径 ≦55 mm、壁厚 ≦12 mm、LVEF ≧50% で、左房径 &gt;50 mm か左房容積 &gt;140 mL とする。欧州は鑑別のための心内膜心筋生検を IIa/C とする</li>
+          <li><b>NDLVC は欧州だけの病型</b>：拡大のない左室の瘢痕・脂肪置換か壁運動の低下。欧州は DCM と同じ形で遺伝子型を見て ICD を判断する</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="life">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Exercise and pregnancy</span><span class="lg-secttl__jp">運動と妊娠の相談</span></div><span class="fd__sum fdx">HCM の競技スポーツは、日本は避ける（I/C）、米国は一律には禁じず共有意思決定で 2b、欧州は高リスク・LVOT 閉塞・運動で出る複雑な心室性不整脈があれば禁止（III/C）。ARVC は日本でも強度の高い運動を避ける。妊娠を避けたい状態（日本 2026 妊娠 FU 表13）と、妊娠中の薬（マバカムテンは禁忌）の日米欧の違いは表に。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>運動と妊娠は、本人が一番知りたいことです。HCM の運動では、日本が競技を避けるとするのに対して米国は一律には禁じず、答えが国で分かれます。日本の 2018 GL も中等度の運動の試験で重い心事故がなかったことを紹介していますが、そのうえで競技は避けるべきとしています。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>相談</th><th>日本</th><th>米国（2024 HCM）</th><th>欧州（2023）</th></tr></thead>
+        <tbody>
+          <tr><td><b>HCM の競技スポーツ</b></td><td>避ける（I/C、表30）。「現時点では…競技的運動は避けるべき」（p.58）</td><td>年1回の評価と共有意思決定で 2b。一律の制限は不要（3:No Benefit）</td><td>高リスク・LVOT 閉塞・運動で出る複雑な心室性不整脈があれば禁止（III/C）。無症状・低リスク・形態が軽い・閉塞なし・運動で出る複雑な心室性不整脈なしなら IIb/B</td></tr>
+          <tr><td><b>HCM の軽〜中等度の運動</b></td><td>運動療法は IIb（表39）。重い LVOT 狭窄は積極的な運動療法の絶対的禁忌（リハビリ GL 2021 表24）</td><td>勧める（1/B-R）。激しいレクリエーションも 2a</td><td>低〜中強度の定期的な運動 I/C</td></tr>
+          <tr><td><b>ARVC・ラミン</b></td><td>ARVC は強度の高い運動を避ける（I/C）。ラミンは競技を勧めない</td><td class="none">このページでは扱わない</td><td>ARVC は中等度以上を禁止（III/B）</td></tr>
+          <tr><td><b>妊娠を避けたい状態</b></td><td>重症の閉塞性 HCM、LVEF &lt;30% や NYHA III〜IV、周産期心筋症で左室機能の低下が残る（2026 妊娠 FU 表13）。心不全のある女性には妊娠前カウンセリング（I/C-EO、2025 心不全 GL 推奨表62）</td><td>妊婦にマバカムテンは 3:Harm</td><td>妊娠前に mWHO 分類で評価（I/C）、経腟分娩が原則（I/C）</td></tr>
+          <tr><td><b>妊娠中の薬</b></td><td>β遮断薬は続けるか始める。マバカムテンは禁忌（電子添文）</td><td>β遮断薬 1/C-LD。心房細動の抗凝固は LMWH かワルファリン（5 mg/日未満）1/B-NR</td><td>β遮断薬を続ける IIa/C</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の HCM の妊娠は多くが耐えられるが、約2〜4割に心不全や不整脈が起こる（妊娠 GL 2018）。中等度の運動の試験は、HCM 136人に16週の運動をして最大酸素摂取量が改善し、重い心事故はなかった（2018 心筋症 GL p.58）。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">家族歴だけがある HCM の ICD が日本・米国・欧州でどう違うか、閉塞性 HCM で脱水とニトログリセリンのあとにふらつく理由、骨シンチ Grade 3 の高齢者で次に何を確かめるか、の3問。答えは「日本」「米国・欧州」「教えるポイント」に分けて開く。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>42歳男性の HCM。最大壁厚 22 mm、失神も NSVT もない。父が45歳で HCM による突然死をした。ICD の扱いは日本・米国・欧州でどう違うか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：突然死の家族歴は B の因子で、単独では ICD の適応としない（図20 註）。修飾因子（LVOT 閉塞・広範な LGE・拡張相・心室瘤）があれば IIa、なければ IIb。欧州の計算式で 6% を超えれば A の因子になる</li>
+          <li><b>米国・欧州</b>：米国は50歳以下の HCM による突然死の家族歴を大きな危険因子とし、それだけで ICD を 2a とする。欧州は家族歴を計算式の1項目に入れ、5年リスクが 6% 以上なら IIa、4〜6% なら IIb</li>
+          <li><b>教えるポイント</b>：日本は、日本人の報告で家族歴の予測力が一致しなかったことを理由に、家族歴だけでは勧めない。同じ人でも、因子を数えるか5年リスクを計算するかで答えが変わる（突然死の章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>閉塞性 HCM の人が、暑い日に脱水ぎみのところで胸痛にニトログリセリンを使い、ふらついた。なぜか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：脱水と硝酸薬で前負荷と後負荷が減ったため心室が小さくなり、出口がさらに狭まって圧較差が上がった。ニトログリセリン舌下錠の添文は、閉塞性 HCM を「心室内圧較差の増強をもたらし」とし慎重に投与する欄に書く。GL は閉塞のある人に血管拡張薬を III Harm とする（推奨表56）</li>
+          <li><b>米国・欧州</b>：欧州は硝酸薬を含む動静脈拡張薬を避ける（IIa/C）。急な低血圧には輸液と、強心作用のない昇圧薬（フェニレフリンなど）を使う（米国 1/C-LD）</li>
+          <li><b>教えるポイント</b>：同じ胸痛でも、狭心症と閉塞性 HCM では効く薬が逆になる。強心薬が禁忌になる理由も同じしくみで説明できる（肥大型の章の模式図）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>78歳男性、HFpEF で入院。両側の手根管症候群の手術歴がある。骨シンチで Grade 3。次に何を確かめ、なぜか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：血清 FLC と血清・尿の免疫固定で M 蛋白がないことを確かめる。M 蛋白がなければ生検なしで ATTR の Probable 診断ができ、TTR 遺伝子検査で野生型か変異型かを決める（図32）。M 蛋白があれば生検で病型を決める</li>
+          <li><b>米国・欧州</b>：米国 ACC 2025 は、M 蛋白の検査を毎回シンチより先に行うよう強調する。欧州は、Grade 2〜3 で血液検査に異常がなければ生検なしで ATTR と診断する（Fig 22）</li>
+          <li><b>教えるポイント</b>：骨シンチの偽陽性の多くは AL で、高齢者では MGUS もよくある。AL を ATTR と取り違えると、急ぐ治療が遅れる（心アミロイドーシスの章）</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会の心筋症診療 GL 2018・2025 心不全診療 GL・心アミロイドーシス GL 2020、PMDA 電子添文、2024 AHA/ACC HCM GL、2023 ESC 心筋症 GL、主要試験など、合わせて21件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会／日本心不全学会. 心筋症診療ガイドライン（2018年改訂版）（2019年3月発行、2021年6月更新・正誤表反映。図3・4・10・18〜20・34、表8・13〜19・23・25〜34・36〜40・45〜53・56・57・67〜72、p.8〜98）</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（2025年3月発行、2026年11月更新。第9章「心筋症」、推奨表14・25・27・28・55〜60・62、表6・17・39・40、図22・39〜41・43、p.23〜145）</li>
+        <li>日本循環器学会. 2020年版 心アミロイドーシス診療ガイドライン（2020年3月発行、8月更新・正誤表反映。表8〜10・12・14・16・20〜22・24〜26・28・29・32・35・36、図32、p.17〜63）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 2026年改訂版 遺伝性不整脈の診療に関するガイドライン（第11章 ARVC、推奨表20〜23、表22、p.77〜88）</li>
+        <li>日本循環器学会ほか. 2024年改訂版 心臓血管疾患における遺伝学的検査と遺伝カウンセリングに関するガイドライン（第8章、表19〜27、p.53〜58）</li>
+        <li>日本循環器学会. 心臓サルコイドーシスの診療ガイドライン（2016年版）（表10・11、図39・40、p.42〜45）</li>
+        <li>日本循環器学会／日本不整脈心電学会. 不整脈非薬物治療ガイドライン（2018年改訂版）（表14・16・18〜20、p.27〜35）</li>
+        <li>日本循環器学会／日本産科婦人科学会. 心疾患患者の妊娠・出産の適応、管理に関するガイドライン（2018年改訂版）、2026年 JCS/JSOG フォーカスアップデート版 心血管疾患患者の妊娠・出産の適応と診療（表13、p.25）</li>
+        <li>日本循環器学会／日本心臓リハビリテーション学会. 2021年改訂版 心血管疾患におけるリハビリテーションに関するガイドライン（表23・24、p.36〜37）</li>
+        <li>日本循環器学会. マバカムテンの適正使用に関するステートメント 第2版（2026年6月）。トランスサイレチン型心アミロイドーシスに対する疾患修飾薬の患者要件（2025年6月）</li>
+        <li>厚生労働省. 指定難病 057 特発性拡張型心筋症・058 肥大型心筋症・059 拘束型心筋症（2027年〔令和9年〕4月適用の概要・診断基準等）、028 全身性アミロイドーシス。保険適用上の留意事項通知（保医発0520第1号 令和7年5月20日、保医発0624第5号 令和7年6月24日）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：カムザイオスカプセル（2026年6月）、ビンダケルカプセル（2025年5月）、ビンマックカプセル（2025年5月）、ビヨントラ錠（2026年6月）、アムヴトラ皮下注（2025年6月）、シベノール錠（2025年10月）、リスモダンカプセル（2026年3月）・R錠（2024年10月）、インデラル錠、セロケン錠、メインテート錠、アーチスト錠、ワソラン錠、ヘルベッサー錠、リプレガル点滴静注用、ファブラザイム点滴静注用、ガラフォルドカプセル、ドブトレックス注射液、ミルリーラ注射液、コアテック注、プロタノール L 注、ジゴシン錠、ニトロペン舌下錠、ニトロール錠、アイトロール錠、フランドルテープ、ニトロダーム TTS、シグマート注、カルグート錠、タナドーパ顆粒、ピモベンダン錠、レバチオ錠、アドシルカ錠。カムザイオスカプセル 審査報告書（2025年2月）・インタビューフォーム</li>
+        <li>Ommen SR, et al. 2024 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy. Circulation. 2024;149:e1239–e1311（学会公式スライドセット：表4・6・7、Figure 1・3・4、推奨表）</li>
+        <li>Kirk JA, et al. 2025 ACC Concise Clinical Guidance: Transthyretin Amyloid Cardiomyopathy. J Am Coll Cardiol. 2026;87:549–565（Key Takeaways）</li>
+        <li>Hershberger RE, et al. Genetic Evaluation of Cardiomyopathy—A Heart Failure Society of America Practice Guideline. J Card Fail. 2018;24:281–302</li>
+        <li>FDA 承認ラベル（DailyMed）：Camzyos（2026年9月）、Myqorzo（2026年11月）、Vyndaqel/Vyndamax（2026年5月）、Attruby（2026年6月）、Amvuttra（2025年11月）</li>
+        <li>Arbelo E, et al. 2023 ESC Guidelines for the management of cardiomyopathies. Eur Heart J. 2023;44:3503–3626（学会公式スライドセット・Essential Messages：Figure 2・11・12・14・16・17・20〜22、推奨表）</li>
+        <li>2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026. doi:10.1093/eurheartj/ehag100（学会公式スライド：心アミロイドーシスの推奨、Figure 23）</li>
+        <li>Garcia-Pavia P, et al. Diagnosis and treatment of cardiac amyloidosis: a position statement of the ESC Working Group on Myocardial and Pericardial Diseases. Eur Heart J. 2021;42:1554–1568</li>
+        <li>主要試験：EXPLORER-HCM（Lancet 2020;396:759）、HORIZON-HCM（Circ J 2024;89:130、doi:10.1253/circj.CJ-24-0501）、VALOR-HCM（J Am Coll Cardiol 2022;80:95）、SEQUOIA-HCM（N Engl J Med 2024;390:1849）、MAPLE-HCM（N Engl J Med 2025;393:949）、ODYSSEY-HCM（N Engl J Med 2025;393:961）、ACACIA-HCM（N Engl J Med 2026）、ATTR-ACT（N Engl J Med 2018;379:1007）、ATTRibute-CM（N Engl J Med 2024;390:132）、HELIOS-B（N Engl J Med 2025;392:33）。HORIZON-HCM は 2025 心不全 GL p.129〜130 の記載による</li>
+        <li>HCM Risk-SCD の式：O'Mahony C, et al. Eur Heart J. 2014;35:2010–2020（項目と区切りは ESC 2023 による）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。米国 2024 HCM GL と欧州 2023 心筋症 GL は、本文ではなく学会の公式スライドセットで推奨を確かめました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
