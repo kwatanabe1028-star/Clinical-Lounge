@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心膜炎・心筋炎 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 心膜炎・心筋炎：模式図の部品 ---- */
+    .dgm__svg .sac { fill: none; stroke: var(--lg-line); stroke-width: 1.6; }
+    .dgm__svg .sac.inf { stroke: var(--lg-amber); stroke-width: 4; }
+    .dgm__svg .myo { fill: color-mix(in srgb, var(--lg-green) 14%, #fff); stroke: var(--lg-green); stroke-width: 1.2; }
+    .dgm__svg .cav { fill: #fff; stroke: none; }
+    .dgm__svg circle.inf { fill: var(--lg-amber); stroke: none; }
+    .dgm__svg .fl { fill: color-mix(in srgb, var(--lg-amber) 18%, #fff); stroke: none; }
+    .dgm__svg .ek { fill: none; stroke: var(--lg-ink); stroke-width: 2; stroke-linejoin: round; }
+    .dgm__svg .bl { fill: none; stroke: var(--lg-text-faint); stroke-width: 1; stroke-dasharray: 3 3; }
+    /* 地図・劇症型：区分を縦1列 */
+    #fcMap .fc__grid--w, #fcFulm .fc__grid--w, #fcTamp .fc__grid--w, #fcMyo .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="心膜炎・心筋炎">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Pericarditis, Cardiac Tamponade and Myocarditis</span>
+      <h1 class="lg-pagehead__ttl">心膜炎・心筋炎</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。とくに、胸痛と ST 上昇を見たときに急性冠症候群を先に除く理由、心膜炎でステロイドを最初に使わない理由、劇症型心筋炎を早く送る理由を扱います。心筋梗塞の診断と治療は<a href="../急性冠症候群_ACC-AHA-ESC-JCS/急性冠症候群_クイックリファレンス.html">急性冠症候群</a>、心原性ショックの強心薬と SCAI 分類は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#shock">急性心不全</a>、心サルコイドーシスと拘束型心筋症は<a href="../心筋症_AHA-ACC-ESC-JCS/心筋症_クイックリファレンス.html">心筋症</a>のページにあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">胸痛と ST 上昇・トロポニン上昇を見たら、まず急性冠症候群を除き、炎症が心膜だけか心筋にも及ぶかを分ける。<br>重さは病型ごとの物差しで測る。なかでも劇症化しそうな心筋炎は、ショックになる前に補助循環のできる施設へ相談する。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">ACS を除く</span><span class="fdx">心電図・トロポニン・心エコーを最初にそろえ、冠動脈の病気が否定できなければ冠動脈造影か冠動脈 CT で確かめる。</span></li><li><span class="tag fdx">日本・診断</span><span class="fdx">心膜炎は胸痛・心膜摩擦音・広い誘導の ST 上昇か PR 低下・心膜液の4つのうち2つで診断する（日本の超音波 GL 2021）。</span></li><li><span class="tag fdx">日本・入院</span><span class="fdx">38℃を超える発熱・亜急性の発症・20 mm を超える心膜液・タンポナーデ所見・抗炎症薬が1週間で効かないの、どれか1つで入院・安静にする。</span></li><li><span class="tag fdx">薬</span><span class="fdx">欧州はアスピリンか NSAIDs にコルヒチンを足す（I/A）が、日本ではコルヒチンも含め、ウイルス性・特発性の心膜炎に効能をもつ薬はない。</span></li><li><span class="tag fdx">タンポナーデ</span><span class="fdx">タンポナーデで不安定なら、心エコーのガイドで心嚢穿刺をすぐ行い、待つ間は陽圧換気と利尿薬を避ける（欧州）。</span></li><li><span class="tag fdx">劇症型</span><span class="fdx">心筋炎で心原性ショックになれば、補助循環を管理できる ICU/CCU へ転院搬送する（日本 I/C-EO）。</span></li></ul>
+
+      <figure class="dgm" id="dgmSites"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>炎症がどこにあるかで、まず見るものが分かれる</b><span>模式図（大きさは実際の比率ではない）。心膜炎は心臓を包む膜の炎症で、胸痛の性状と心電図で気づく。心筋炎は心臓の筋肉の炎症で、トロポニンの上昇と心エコーの壁運動・心不全・不整脈で重さが決まる。心膜液がたまって心臓が押されると心タンポナーデになり、壁の薄い右房・右室から潰れることが多い。左房が潰れることもあり、欧州の点数表にも入っている（超音波 GL 2021 p.74〜76、心筋炎 GL 2023 p.22〜30、ESC 2025 Fig 12）。心膜炎に心筋炎が重なることもあり、欧州 2025 はこの2つを炎症性心筋心膜症候群（IMPS）として1つの GL で扱う</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 150" role="img" aria-label="心膜炎の模式図。心臓を包む心膜に炎症がある"><ellipse class="sac inf" cx="80" cy="86" rx="50" ry="56"/><ellipse class="myo" cx="80" cy="88" rx="42" ry="48"/><ellipse class="cav" cx="96" cy="92" rx="15" ry="27"/><ellipse class="cav" cx="62" cy="92" rx="13" ry="22"/><text x="118" y="30">心膜</text></svg><b>心膜炎</b><span>心臓を包む膜の炎症</span><em class="dgm__chip" data-pre="まず見る：">胸痛と心電図</em><small>座ると楽な痛み・PR 低下</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 150" role="img" aria-label="心筋炎の模式図。心臓の筋肉そのものに炎症が散らばる"><ellipse class="sac" cx="80" cy="86" rx="50" ry="56"/><ellipse class="myo" cx="80" cy="88" rx="42" ry="48"/><ellipse class="cav" cx="96" cy="92" rx="15" ry="27"/><ellipse class="cav" cx="62" cy="92" rx="13" ry="22"/><circle class="inf" cx="48" cy="70" r="3"/><circle class="inf" cx="112" cy="74" r="3"/><circle class="inf" cx="80" cy="52" r="3"/><circle class="inf" cx="78" cy="124" r="3"/><circle class="inf" cx="116" cy="112" r="3"/><text x="118" y="30">心筋</text></svg><b>心筋炎</b><span>心臓の筋肉の炎症</span><em class="dgm__chip" data-pre="まず見る：">トロポニンと心エコー</em><small>壁運動・心不全・不整脈</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 150" role="img" aria-label="心タンポナーデの模式図。心膜の中に液がたまり、壁の薄い右室が押されて潰れる"><ellipse class="fl" cx="80" cy="86" rx="58" ry="64"/><ellipse class="sac" cx="80" cy="86" rx="58" ry="64"/><ellipse class="myo" cx="80" cy="88" rx="42" ry="48"/><ellipse class="cav" cx="96" cy="92" rx="15" ry="27"/><ellipse class="cav" cx="62" cy="92" rx="5" ry="22"/><text x="4" y="20">心膜液</text><path class="go" d="M24 134L58 104" marker-end="url(#dgmA)"/><text x="4" y="146">右室</text></svg><b>心タンポナーデ</b><span>心膜液が心臓を押す</span><em class="dgm__chip is-hot" data-pre="まず見る：">血圧と心エコー</em><small>右房・右室の虚脱・張った下大静脈</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">「ACS を除いてから、心膜炎か心筋炎かを分ける」「心膜炎は高リスク所見で入院を決め、ステロイドから始めない」「心膜液で血圧が下がれば待たずに穿刺し、劇症化しそうな心筋炎は早めに搬送を相談する」の3ステップと、落とし穴3つ（心電図だけで ACS を除かない・日本の承認用量で書き直す・タンポナーデで挿管を急がない）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">心膜炎・心筋炎の診かたは、この3ステップに沿って考えると整理できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>ACS を除いてから、心膜炎か心筋炎かを分ける</b><span>心電図・トロポニン・心エコーを最初にそろえ、冠動脈の病気が否定できなければ冠動脈造影か冠動脈 CT で確かめる。心膜炎は胸痛・心膜摩擦音・広い誘導の ST 上昇か PR 低下・心膜液の4つのうち2つで診断する（日本の超音波 GL 2021）。トロポニン上昇や壁運動の低下があれば、心筋炎として評価する。</span></li>
+        <li><span class="kp1__no">2</span><b>心膜炎は高リスク所見で入院を決め、ステロイドから始めない</b><span>38℃を超える発熱・亜急性の発症・20 mm を超える心膜液・タンポナーデ所見・抗炎症薬が1週間で効かないの、どれか1つで入院・安静にする。欧州はアスピリンか NSAIDs にコルヒチンを足す（I/A）が、日本ではコルヒチンも含め、ウイルス性・特発性の心膜炎に効能をもつ薬はない。</span></li>
+        <li><span class="kp1__no">3</span><b>心膜液で血圧が下がれば待たずに穿刺し、劇症化しそうな心筋炎は早めに搬送を相談する</b><span>タンポナーデで不安定なら、心エコーのガイドで心嚢穿刺をすぐ行い、待つ間は陽圧換気と利尿薬を避ける（欧州）。解離や心破裂による血性の心膜液は手術を先に考える。心筋炎で心原性ショックになれば、補助循環を管理できる ICU/CCU へ転院搬送する（日本 I/C-EO）。ショックの前でも、トロポニンが上がり続けるか壁が厚くなるか不整脈が出るなら、重症化に備えて血管確保を準備し（心筋炎 GL p.47・50）、補助循環のできる施設に早めに相談する。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>心電図だけで ACS を除かない</b>：心膜炎の ST 上昇は広い誘導で凹型のことが多く、鏡面像を伴わないことが多い（典型的な心筋炎について心筋炎 GL 2023 p.25、心膜炎の形は図4D）。PR 低下（aVR は PR 上昇）も手がかりになる（p.25）。ただし心筋炎では前胸部だけの限局した ST 上昇もある（心筋炎 GL 2023 図4C）。冠動脈の病気が否定できなければ、造影か冠動脈 CT で確かめる</li>
+          <li><b>日本の承認用量で書き直す</b>：欧州のイブプロフェン 600〜800 mg 1日3回は、日本の標準量（1日 600 mg）の3〜4倍になる。コルヒチンの 0.5 mg 1日1〜2回は日本の上限（1日 1.5 mg）の内側だが効能が違い、日本の ACS GL 2018 は保険適用外と書く。NSAIDs はどれも「重篤な心機能不全」に禁忌</li>
+          <li><b>タンポナーデで挿管を急がない</b>：陽圧換気は静脈還流を減らし、ぎりぎりで保っている拍出を崩す。欧州 2025 は陽圧換気と利尿薬を避け、穿刺までは一時的な輸液でつなぐとする（本文 11.8.3）</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>胸痛があって、心電図で ST が上がり、トロポニンが高い。この組み合わせを見たら、まず急性冠症候群を除きます。心膜炎も心筋炎も ST を上げますが、冠動脈が詰まっていれば、急ぐべきは再灌流だからです。
+
+心膜炎は、胸痛、心膜摩擦音、広い誘導の ST 上昇か PR 低下、心膜液の4つのうち2つで診断します。痛みは息を吸うと強くなり、座って前かがみになると楽になります。ST 上昇は広い誘導で凹型のことが多く、鏡面像を伴わないことが多いのですが、それだけで ACS は除けません。aVR で PR が上がるのも手がかりです。
+
+心膜炎と決めたら、入院させるかを高リスク所見で決めます。38度を超える熱、亜急性の経過、20ミリを超える心膜液、タンポナーデ、抗炎症薬が1週間効かないこと。どれか1つでもあれば入院です。
+
+薬は、欧州ではアスピリンか NSAIDs にコルヒチンを足すのが第一選択で、コルヒチンは3か月から6か月続けます。試験で再発が半分以下に減ったからです。ただし日本では、ふつうの心膜炎に効能をもつ薬はなく、コルヒチンも適応外です。腎機能と飲み合わせを確かめ、適応外であることを説明してから使います。ステロイドは最初には使いません。早く使うと再発しやすくなるからです。
+
+心膜液がたまって血圧が下がり、頸静脈が張っていたら、タンポナーデを考えます。心エコーで右房と右室の虚脱、張って揺れない下大静脈を見ます。不安定なら、待たずに心嚢穿刺です。穿刺までのあいだ、挿管して陽圧換気をすると、心臓に戻る血液が減って一気に崩れることがあります。大動脈解離や心破裂による血性の心膜液は、手術を先に考えます。
+
+心筋炎は、トロポニン上昇や壁運動の低下があるときに疑います。冠動脈の病気を除いたら、日本は心筋生検で組織型を決めることを提案し、状態が安定していれば心臓 MRI も撮ります。巨細胞性や好酸球性では、免疫抑制で予後が変わるからです。
+
+いちばん怖いのは劇症型です。最初は軽く見えても、急にショックや致死的な不整脈に進みます。トロポニンが上がり続ける、左室の壁が厚くなる、ブロックや心室不整脈が出る。こうしたサインを見たら、補助循環を管理できる施設に早めに相談し、ショックになれば転院搬送します。日本のガイドラインは、心原性ショックの転院搬送と、ショックや致死性不整脈への VA-ECMO をクラス I としています。
+
+最後に運動です。炎症が残っているうちの激しい運動は、不整脈と突然死につながります。日本は心筋炎のあと6か月は激しい運動を避けることを考えてよいとし、欧州は寛解まで少なくとも1か月、運動を控えるよう勧めます。どちらも、症状と検査が落ち着いたのを確かめてから戻します。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います。ウイルス性・特発性の心膜炎と心筋炎に効能をもつ薬は日本にないため、このページの薬のほとんどは適応外の使い方です。欧州 2025 GL と米国 ACC の2文書は出版社の本文で確かめ、頁番号の代わりに節・表・図の番号を書きました。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">2</span>早見：最初の治療と入院の目安</a></li>
+      <li><a href="#peri" data-short="診断"><span class="n">3</span>心膜炎の診断と心電図</a></li>
+      <li><a href="#ptx" data-short="薬"><span class="n">4</span>心膜炎の薬</a></li>
+      <li><a href="#recur" data-short="再発"><span class="n">5</span>再発性心膜炎・心筋心膜炎</a></li>
+      <li><a href="#tamp" data-short="タンポ"><span class="n">6</span>心膜液と心タンポナーデ</a></li>
+      <li><a href="#constr" data-short="収縮性"><span class="n">7</span>収縮性心膜炎</a></li>
+      <li><a href="#myo" data-short="心筋炎"><span class="n">8</span>心筋炎の診断</a></li>
+      <li><a href="#fulm" data-short="劇症型"><span class="n">9</span>劇症型と補助循環</a></li>
+      <li><a href="#special" data-short="病型"><span class="n">10</span>病型と原因</a></li>
+      <li><a href="#life" data-short="運動"><span class="n">11</span>運動制限と経過観察</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">12</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Map</span><span class="lg-secttl__jp">全体の地図：胸痛から見分けて重さで分ける</span></div>
+      <p class="why"><b>なぜ</b>心膜炎・心筋炎・急性冠症候群は、どれも胸痛・ST 上昇・トロポニン上昇で始まりえます。冠動脈が詰まっていれば、治療は再灌流です。炎症が心膜だけなら多くは外来で治りますが、心筋に及んでいれば、不整脈と心不全を見張るための入院が要ります。だから日本も欧州も、冠動脈を先に見てから炎症の場所と重さで分けます。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>ACS を先に除き、心膜炎の項目を数えて診断し、高リスク所見で入院を決める</b><span>日本と欧州・米国の流れを並べた。どちらも冠動脈の病気を先に除き、トロポニンや壁運動の異常があれば心筋炎として扱う。違うのは、心膜炎の数え方（日本は4項目のうち2つ、欧州 2025 は CRP と MRI も数える）と、低リスクの人の外来治療をはっきり書くかどうか。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（超音波 GL 2021 第14章・心筋炎 GL 2023 図21）</p><div class="fc__box"><span class="fc__t">胸痛・心電図の異常・トロポニン上昇</span><span class="fc__sub">感冒様の症状のあとに多い</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">12誘導心電図・トロポニン・心エコー</span> <span class="fc__cls">I</span><span class="fc__sub">心エコーは来院から24時間以内</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>ACS を否定できない？</span><small>冠動脈の責任病変</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">冠動脈造影か冠動脈 CT</span><span class="fc__sub">責任病変があれば ACS</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>トロポニン上昇か壁運動の低下？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">心筋炎として評価</span><span class="fc__sub">心臓 MRI I/A・心筋生検（8章）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">急性心膜炎の診断：4項目のうち2つで確定（超音波 GL p.74）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状と診察</span><span class="fc__sub"><span class="addrs">① 心膜炎に特徴的な胸痛<br>② 心膜摩擦音</span></span></div><div class="fc__box"><span class="fc__t">検査</span><span class="fc__sub"><span class="addrs">③ 広い誘導の ST 上昇か PR 低下<br>④ 心膜液</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>2つ以上そろう？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">ほかの原因を探す</span><span class="fc__sub">肺塞栓・解離・胸膜炎など</span></div></div></div><div class="fc__arrow"><span>はい：急性心膜炎</span></div><div class="fc__group"><p class="fc__or">高リスク：1つでもあれば入院・安静（超音波 GL p.75）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">経過</span><span class="fc__sub"><span class="addrs">① 38℃を超える発熱<br>② 亜急性の発症<br>⑤ 抗炎症薬が1週間で効かない</span></span></div><div class="fc__box"><span class="fc__t">心エコー</span><span class="fc__sub"><span class="addrs">③ 心膜液 &gt;20 mm<br>④ タンポナーデ所見</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>高リスク所見が1つでもある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">入院・安静で治療</span><span class="fc__sub">心エコーが正常化してから運動を許す</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">入院の条件に当たらない</span><span class="fc__sub">日本の GL は外来の条件を書いていない</span></div></div></div></div></div><p class="fc__foot">心筋炎 GL 図21 は、心筋炎を疑ったら冠動脈造影か冠動脈 CT で ACS を除いてから生検・臨床診断へ進む。心膜炎の診断の4項目と高リスクの5項目は、超音波 GL 2021 が ESC 2015 を引いて載せたもので、心膜炎の治療の推奨表は日本の GL にない。心エコーの推奨は表54（急性心膜炎を疑えば I/C）。少量の心膜液で合併症のないウイルス性・特発性の心膜炎では、心エコーで追いかけない（III No benefit/C）。図の問いの順（トロポニンで心筋炎を先に分ける）はこのページで並べた。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2025 Fig 7・9）と米国（ACC 2025）</p><div class="fc__box"><span class="fc__t">第一段の評価</span> <span class="fc__cls">I/C</span><span class="fc__sub">心電図・心エコー・X線・CRP・トロポニン</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>冠動脈疾患の可能性は中〜高い？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">冠動脈 CT（中）か造影（高）</span> <span class="fc__cls">I/C</span><span class="fc__sub">閉塞があれば ACS として治療</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>心筋炎の赤旗？</span><small>トロポニン上昇・壁運動の異常</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">心筋炎の流れへ</span><span class="fc__sub">中・高リスクは入院 I/C</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">心膜炎：胸痛などの臨床像に、追加所見を数える（ESC 2025）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">追加所見</span><span class="fc__sub"><span class="addrs">心膜摩擦音<br>PR 低下・広い ST 上昇<br>CRP の上昇<br>新しい・増える心膜液<br>MRI の心膜の浮腫・造影</span></span></div><div class="fc__box"><span class="fc__t">数 → 確からしさ</span><span class="fc__sub"><span class="addrs">2つ以上 → 確定（definite）<br>1つ → 疑い（possible）<br>0 → 考えにくい</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>追加所見が1つ以上？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">ほかの原因を探す</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__group"><p class="fc__or">心膜炎のリスク（ESC 2025）：高リスクは入院 I/B</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">臨床</span><span class="fc__sub"><span class="addrs">タンポナーデの徴候<br>38℃を超える発熱<br>滲出性収縮性心膜炎<br>NSAIDs が効かない<br>続いて治らない（incessant）</span></span></div><div class="fc__box"><span class="fc__t">画像</span><span class="fc__sub"><span class="addrs">心膜液 &gt;20 mm（拡張末期）<br>タンポナーデ<br>MRI で広い心膜の造影</span></span></div><div class="fc__box"><span class="fc__t">中リスク（入院か密な外来）</span><span class="fc__sub"><span class="addrs">右心不全の徴候<br>心膜液 10〜20 mm<br>収縮性の血行動態（心膜液の量によらない）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>高リスク？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">入院して原因を探し治療</span> <span class="fc__cls">I/B</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>中リスク？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>中</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">入院か密な外来で原因を探す</span><span class="fc__sub">Fig 7。推奨クラスはない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>低</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">外来で治療</span><span class="fc__sub">1〜2週で効かなければリスクを見直す</span></div></div></div></div></div><p class="fc__foot">欧州 2025 は心膜炎の診断を「臨床像に追加所見を数える」形に変え、CRP と MRI を所見に入れた（2015 は日本と同じ4項目のうち2つ）。米国 ACC 2025 は胸痛を必須とし、追加所見が1つで疑い、2つ以上で確定とする（欧州と同じ2段）。リスクの区分は ESC 2025 のリスク表（臨床と画像）で、主要な高リスク所見は日本の5項目と同じ研究に基づく。入院の I/B は高リスクの心膜炎の行。ESC 2025 Fig 7 は「高リスク所見がなければ外来で1〜2週の反応をみて、効かなければリスクを見直す」流れで、初診で中リスクを分ける並べ方はこのページで作った。「心筋炎の赤旗」の枝は Fig 9（急性胸痛）の流れで、心筋炎の基準と流れは8章にある。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">病型ごとの最初の治療と入院の目安は、すぐ下の早見表にまとめました。</p>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：病型ごとの最初の治療と入院の目安</span></div>
+      <p class="lede">どの病型でも、12誘導心電図・トロポニン・心エコーから始めます（日本の心筋炎 GL 2023 で I）。薬の欄は日本で手に入るものを書き、量は4章の表にあります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>病型</th><th>入院の目安（日本）</th><th>最初の治療（日本）</th><th>専門施設へ送る場面</th><th>欧州・米国</th></tr></thead>
+        <tbody>
+          <tr><td><b>劇症型心筋炎</b></td><td>ICU</td><td>強心薬、ショック・致死性不整脈には VA-ECMO（I）</td><td>心原性ショックなら補助循環を管理できる ICU/CCU へ転院搬送（I/C-EO、2025 心不全 GL 推奨表39）</td><td>欧州：Shock Team で話し合う（I/C）。米国：強心薬が要れば高度 HF センターへ送る</td></tr>
+          <tr><td><b>心タンポナーデ</b></td><td>全員入院</td><td>心エコーガイド下の心膜穿刺（ドレナージ）</td><td>経皮的に届かない・化膿性・解離や心破裂（外科）</td><td>欧州：心嚢穿刺 I/C。不安定なら待たない。米国：タンポナーデに心嚢穿刺 Recommended</td></tr>
+          <tr><td><b>心筋炎（血行動態が安定）</b></td><td>48時間以上の入院で心電図と心エコーを繰り返す（IIa、表29）</td><td>冠動脈を除き心臓 MRI（I/A）。LVEF &lt;50% なら HFrEF に準じた心保護薬（IIa）</td><td>生検が要る（重症・急性心不全・心室不整脈・高度房室ブロックは I/C）。LVEF の低下</td><td>欧州：中・高リスクは入院（I/C）。米国：ステージ C、左室機能が高度に落ちていれば高度 HF センターへ</td></tr>
+          <tr><td><b>心膜炎（高リスク）</b></td><td>5項目のどれか1つで入院・安静（超音波 GL p.75）</td><td>入院して原因を探す。日本の GL の薬の推奨は、低リスクと同じく梗塞後の心膜炎だけ</td><td>心膜液 &gt;20 mm・タンポナーデ所見。細菌性・癌性を疑う</td><td>欧州：高リスクは入院（I/B）。中リスクは入院か密な外来で原因を探す（Fig 7）。薬はアスピリンか NSAIDs＋コルヒチンで、特別な理由がなければステロイドを第一にしない</td></tr>
+          <tr><td><b>心膜炎（高リスク所見なし）</b></td><td>入院の条件に当たらない。日本の GL は外来の条件を書いていない</td><td>日本の GL に推奨があるのは梗塞後だけ（アスピリンが第一選択、ステロイドは原則使わない。ACS GL 2018 p.73）。ほかの心膜炎で使うときは承認の量（4章の表）で、適応外（コルヒチンは保険適用外）と説明する</td><td>1週間で効かない（高リスクに変わる）、原因の病気が疑われる</td><td>欧州：アスピリンか NSAIDs＋コルヒチンで外来治療し、1〜2週で反応を見る。特別な理由がなければステロイドを第一にしない。米国：合併症のある高リスク例は入院が要ることがある</td></tr>
+        </tbody></table></div>
+      <p class="derived">高リスク5項目は超音波 GL 2021 p.75、心筋炎の入院と心保護薬は心筋炎 GL 2023 表29、MRI は表21。米国は ACC 2025 心膜炎 CCG（4.2.3）と ACC 2024 心筋炎 ECDP（4.6.1）の本文による。</p>
+    </section>
+
+    <section class="sec sec--fold" id="peri">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pericarditis: diagnosis</span><span class="lg-secttl__jp">心膜炎の診断：基準・心電図・ACS との違い・原因の検索</span></div><span class="fd__sum fdx">日本（超音波 GL 2021）は胸痛・心膜摩擦音・広い誘導の ST 上昇か PR 低下・心膜液の4項目のうち2つで診断する。欧州 2025 は CRP と MRI も数え、米国 ACC 2025 は胸痛を必須とする。STEMI との違いは「ことが多い」の差で、心電図だけで ACS は除けない。原因の検索の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>壁側の心膜は電気的に働かないので、心電図の変化は心外膜、つまり心筋の表面の炎症を表します（ESC 2015）。炎症が心臓を包むように広がるため、変化は1本の冠動脈の領域に限られず、鏡面像も出にくくなります。欧州 2025 は、心電図の変化を「心筋への炎症の波及」と位置づけ直し、心筋炎の合併を調べる理由にしています（3.3.2）。</p>
+      <figure class="dgm" id="dgmEcg"><figcaption><b>心膜炎の ST 上昇は広い誘導で凹型のことが多く、STEMI は限られた誘導で凸型のことが多い</b><span>模式図（実際の記録ではない。人が確かめた急性心膜炎の公開記録がないため）。心膜炎（と典型的な心筋炎）は、冠動脈の支配に一致しない広い誘導で ST が凹型に上がることが多く、鏡面像を伴わないことが多い。肢誘導で PR が下がる（aVR は PR が上がる）。PR 低下は心膜炎でよく見られ、急性冠症候群ではまれである。STEMI は凸型の ST 上昇が多い（心筋炎 GL 2023 p.25・図4D）。STEMI は反対側の誘導に ST 下降（対側性変化）を伴うことがある（ACS GL 2018 p.22〜23）。ただし心筋炎でも限られた誘導だけの ST 上昇と陰性 T 波があり（図4C）、心電図だけでは見分けきれない。心膜炎の心電図の変わり方は人によって大きく違い、治療でも変わる（ESC 2015）</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 110" role="img" aria-label="心膜炎の II 誘導の模式図。PR 部分が基線より下がり、ST が下に凹んだ形で上がる"><path class="bl" d="M6 70H154"/><path class="ek" d="M8 70h8q6-9 12 0l2 3h8l3-4l5-36l5 46l3-17C62 66 70 60 78 48S90 54 96 70H152"/></svg><b>心膜炎（II 誘導）</b><span>広い誘導で同じ変化</span><em class="dgm__chip" data-pre="見分け所：">PR 低下と凹型の ST 上昇</em><small>冠動脈の支配に合わない</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 110" role="img" aria-label="心膜炎の aVR 誘導の模式図。PR 部分が基線より上がり、ST は下がる"><path class="bl" d="M6 70H154"/><path class="ek" d="M8 70h8q6 9 12 0l2-3h8l3 4l5 30l5-38l3 14C62 74 70 80 78 88S90 84 96 70H152"/></svg><b>心膜炎（aVR）</b><span>ほかの誘導と向きが逆</span><em class="dgm__chip" data-pre="見分け所：">PR 上昇と ST 低下</em><small>ほかの誘導の PR 低下と対になる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 110" role="img" aria-label="STEMI の梗塞部位の誘導の模式図。ST が上に凸の形で大きく上がる"><path class="bl" d="M6 70H154"/><path class="ek" d="M8 70h8q6-9 12 0h10l3-4l5-36l5 46l3-26C60 26 84 30 96 70H152"/></svg><b>STEMI（梗塞の誘導）</b><span>冠動脈の支配に一致</span><em class="dgm__chip is-hot" data-pre="見分け所：">凸型の ST 上昇が多い</em><small>PR 低下はまれ</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 110" role="img" aria-label="STEMI の反対側の誘導の模式図。ST が下がる対側性変化（鏡面像）"><path class="bl" d="M6 70H154"/><path class="ek" d="M8 70h8q6-9 12 0h10l3-4l5-26l5 34l3 10C62 92 84 92 96 70H152"/></svg><b>STEMI（反対側の誘導）</b><span>梗塞の反対側</span><em class="dgm__chip" data-pre="見分け所：">対側性の ST 低下</em><small>心膜炎では少ない</small></li></ol></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>胸痛の性質</b>：息を吸う・咳で強くなり、座って前かがみで軽くなる（心筋炎 GL 2023 p.22）。頻度は胸痛が 85〜90% 超、摩擦音は 1/3 以下、心電図の変化と心膜液は最大 60%（ESC 2015）</li>
+          <li><b>ACS との違い</b>：見分け所は下の表にまとめた。どれも「ことが多い」の違いなので、心電図だけで ACS は除けない。ACS GL 2018 は「局所壁運動異常のない心膜液」を心エコーでの見分けに挙げる（p.26）</li>
+          <li><b>心電図の経過は人ごとに違う</b>：ST 上昇から T 陰転へ決まった順に進むとは限らず、治療でも変わる（ESC 2015）。1枚の心電図で決めず、症状・トロポニン・心エコーと合わせる</li>
+          <li><b>心エコーは全例に</b>：心膜疾患を疑えば第一選択の画像検査で、来院から24時間以内に行う（超音波 GL 2021 p.74、表54 I/C）。少量の心膜液で合併症のないウイルス性・特発性の心膜炎は、心エコーで追いかけない（III No benefit/C）。入院した人の治療効果の判定に心エコー I/C、運動制限を解く判断に IIa/C（表54）。臨床基準で決まらなければ、欧州 2025 は心臓 MRI を I/B とする</li>
+          <li><b>トロポニンが上がれば心筋心膜炎</b>：心膜炎の基準を満たしてトロポニンが上がっても、左室の動きが保たれていれば心筋心膜炎（myopericarditis）と呼ぶ。動きが落ちていれば、心筋炎が主の perimyocarditis とする（ESC 2015）。扱いは5章</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>見るもの</th><th>心膜炎（と典型的な心筋炎）</th><th>STEMI</th></tr></thead>
+        <tbody>
+          <tr><td><b>ST 上昇の形</b></td><td>凹型のことが多い</td><td>凸型のことが多い</td></tr>
+          <tr><td><b>誘導</b></td><td>冠動脈の支配に合わない広い誘導</td><td>冠動脈の支配に一致する</td></tr>
+          <tr><td><b>反対側の誘導</b></td><td>鏡面像を伴わないことが多い</td><td>ST 下降（対側性変化）を伴うことがある（ACS GL 2018 p.22〜23）</td></tr>
+          <tr><td><b>PR 部分</b></td><td>低下が多い（aVR は上昇）</td><td>低下はまれ</td></tr>
+        </tbody></table></div>
+      <p class="derived">心膜炎・STEMI の形と PR は心筋炎 GL 2023 p.25・図4D。心筋炎では前胸部だけの限局した ST 上昇もある（図4C）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>論点</th><th>日本（超音波 GL 2021 p.74〜75）</th><th>欧州（ESC 2025）</th><th>米国（ACC 2025 CCG 4.2.1）</th></tr></thead>
+        <tbody>
+          <tr><td><b>診断の形</b></td><td>4項目のうち2つで確定（ESC 2015 を引用）</td><td>臨床像に追加所見を数える。2つ以上で確定、1つで疑い、0で考えにくい</td><td>胸痛は必須。追加所見2つ以上で確定、1つで疑い</td></tr>
+          <tr><td><b>数える所見</b></td><td>胸痛・心膜摩擦音・広い ST 上昇か PR 低下・心膜液</td><td>摩擦音・PR 低下か広い ST 上昇・CRP 上昇・新しいか増える心膜液・MRI の心膜の浮腫か造影</td><td>摩擦音・心電図・炎症マーカー（CRP・赤沈）・心膜液・画像の心膜炎症</td></tr>
+          <tr><td><b>病期</b></td><td>急性・亜急性・頻発性・再発性・慢性に分ける（p.74）</td><td>急性 ≦4週、亜急性 4週超〜3か月、慢性 &gt;3か月</td><td>急性は4週以内に治る。incessant は 4〜6週超で3か月未満、慢性は3か月超</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：原因の検索をどこまでするか</summary><div>
+        <p>先進国ではウイルス性か原因不明が多く、経過も良いので、全員に原因を深追いしなくてよい（ESC 2015 3.1.1）。高リスク所見があるとき、原因の病気を思わせる手がかりがあるときに調べる。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>原因の群</th><th>例</th><th>調べるきっかけ</th></tr></thead>
+          <tbody>
+            <tr><td>感染</td><td>ウイルス（多い）、結核（世界で最多）、細菌（化膿性）</td><td>高い熱、結核の流行地の出身・HIV、膿性の心膜液</td></tr>
+            <tr><td>自己免疫</td><td>SLE・シェーグレン症候群・関節リウマチ・強皮症。急性・再発性心膜炎の 5〜15% に背景がある（ESC 2015 5.4）</td><td>関節・皮膚・腎の症状、再発を繰り返す</td></tr>
+            <tr><td>心臓の傷害のあと</td><td>心筋梗塞後（数日以内の早期と、数週後の Dressler 症候群）、開心術後、カテーテル治療後、外傷</td><td>数週の潜伏期のあとに出る。梗塞後に心膜液が増えれば oozing rupture を考える（ACS GL 2018 p.73）</td></tr>
+            <tr><td>腎不全</td><td>尿毒症性（透析前か開始8週以内）、透析性（開始8週以降）</td><td>胸痛が少なく、最大 30% は無症状。心電図の変化はふつうない（ESC 2015 5.3）</td></tr>
+            <tr><td>腫瘍・その他</td><td>悪性腫瘍、放射線治療後、薬（ICI など）</td><td>体重減少、腫瘍の既往、血性の心膜液</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州 2025 の第一段の評価は、病歴・診察・心電図・心エコー・胸部 X 線と、CRP・トロポニンを含む血液検査（I/C、Fig 7）。日本の心筋炎 GL 2023 は、心膜炎の胸痛と心電図を心筋炎との見分けとして書く。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="ptx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pericarditis: treatment</span><span class="lg-secttl__jp">心膜炎の薬：NSAIDs・アスピリンとコルヒチン、ステロイドを避ける理由</span></div><span class="fd__sum fdx">日本ではウイルス性・特発性の心膜炎に効能をもつ薬はなく、GL の記載は梗塞後の心膜炎だけ（アスピリンが第一選択、再発例のコルヒチンは保険適用外）。欧州 2025 はアスピリンか NSAIDs にコルヒチンを足し（I/A、3〜6か月）、特定の理由のないステロイドの第一選択は III/C。承認量と欧米の量の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>急性心膜炎の多くは自然に治りますが、初回のあと 15〜30% が再発し、コルヒチンを使わないと初回の再発のあと 50% まで増えます（ESC 2015）。薬の目的は痛みを取ることに加えて、再発を減らすことです。ステロイドは痛みをよく抑えますが、早く使うと再発が増え、病気が長引きます。</p>
+      <!--FLOW:ptx--><figure class="fc fc--ch" id="fcPeriTx"><figcaption class="fc__cap"><b>欧州は NSAIDs＋コルヒチンから始め、効かなければステロイド、次に IL-1 阻害薬へ進む</b><span>欧州の段を、日本の承認・保険の状況と並べた。日本の GL には心膜炎の薬の段がなく、コルヒチンも IL-1 阻害薬も心膜炎の効能がない。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（心膜炎の薬の推奨表はない）</p><div class="fc__box fc__box--info"><span class="fc__t">日本の GL に推奨表はない</span><span class="fc__sub">ACS GL 2018 は梗塞後の心膜炎だけ</span></div><div class="fc__box"><span class="fc__t">アスピリン</span><span class="fc__sub">梗塞後の第一選択。1日 1.0〜4.5 g は承認内</span></div><div class="fc__box fc__box--x"><span class="fc__t">コルヒチン</span><span class="fc__sub">効能なし（適応外）。保険適用外と記載</span></div><div class="fc__box"><span class="fc__t">ほかの NSAIDs</span><span class="fc__sub">長く使わない。重い心不全は禁忌</span></div><div class="fc__box fc__box--x"><span class="fc__t">ステロイド</span><span class="fc__sub">原則として使わない（A18）</span></div><div class="fc__box fc__box--x"><span class="fc__t">IL-1 阻害薬</span><span class="fc__sub">リロナセプト未承認・アナキンラ効能外</span></div><p class="fc__foot">日本の確定版に心膜炎の薬の順番を示した図・推奨表はないため、矢印をつけずに並べた。記載は ACS GL 2018 p.73（梗塞後の心膜炎：アスピリンが第一選択、NSAIDs は長期に使わず、イブプロフェンは用いず、ステロイドは原則使わない。再発例のコルヒチンは「本邦では保険適用外」）と電子添文による。量と承認は4章の表にある。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2025 Fig 16）</p><div class="fc__box"><span class="fc__t">運動を控え、アスピリンか NSAIDs＋コルヒチン</span> <span class="fc__cls">I/B・I/A</span><span class="fc__sub">NSAIDs は PPI と。コルヒチン3〜6か月</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>効いて、使える？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">NSAIDs を減らして終える</span><span class="fc__sub">コルヒチンは3〜6か月続ける</span></div></div></div><div class="fc__arrow"><span>いいえ・再発・使えない</span></div><div class="fc__box"><span class="fc__t">低〜中用量ステロイド＋コルヒチン</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">NSAIDs との3剤でもよい</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>効いて、使える？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">6か月以上かけて減らす</span><span class="fc__sub">急に減らすと再発する</span></div></div></div><div class="fc__arrow"><span>いいえ・再発・使えない</span></div><div class="fc__box"><span class="fc__t">IL-1 阻害薬（アナキンラ・リロナセプト）</span> <span class="fc__cls">I/A</span><span class="fc__sub">CRP の上がった再発例</span></div><p class="fc__foot">ESC 2025 Fig 16 をもとに、このページで描き直した。特定の理由のないステロイドを第一選択にしない（III/C）。CRP が正常でも MRI で心膜の炎症があれば IL-1 阻害薬は IIa/C。米国 ACC 2025 も、第一選択はコルヒチン＋NSAIDs（かアスピリン）で、効かなければ炎症型に IL-1 阻害薬、炎症のない型と全身性自己免疫疾患にステロイドを選ぶ。米国の量はコルヒチン 0.6 mg 1日2回（70 kg 未満などは1日1回）で、急性は3か月、再発は6〜12か月。米国で心膜炎の効能をもつ薬はリロナセプトだけ。</p></div></div></figure><!--/FLOW:ptx-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本で、ウイルス性・特発性の心膜炎に効能をもつ薬はない</b>：コルヒチン・NSAIDs・IL-1 阻害薬に心膜炎の効能はなく、プレドニゾロンの心臓の効能は結核性心のう炎とリウマチ性心炎だけ（膠原病そのものの効能はある。電子添文、2026年12月）。欧州 2015 も、心膜疾患の治療はすべて適応外と書く</li>
+          <li><b>日本の GL の記載は梗塞後の心膜炎だけ</b>：アスピリンが第一選択で、NSAIDs は長く使わず、イブプロフェンは用いない。ステロイドは原則として使わない。再発例のコルヒチンは「本邦では保険適用外」（ACS GL 2018 p.73）。欧州 2025 も、梗塞後の心膜炎の第一選択は高用量アスピリン（I/C）</li>
+          <li><b>欧州の第一段</b>：運動を控え、アスピリンか NSAIDs（PPI と一緒に、I/B）にコルヒチンを足す（I/A）。コルヒチンは初回で少なくとも3か月、再発では少なくとも6か月で、最後にやめる薬にする（Fig 16）。漸減は要らない</li>
+          <li><b>ステロイドを第一にしない</b>：特定の理由のないステロイドの第一選択は III/C。NSAIDs・コルヒチンが使えないか効かないときに、低〜中用量（プレドニゾン 0.2〜0.5 mg/kg/日）を IIa/C。減らすのは症状がなく CRP が正常なときだけ（ESC 2025 Table 14）</li>
+          <li><b>コルヒチンで確かめること</b>：日本の添文は、肝か腎の障害があって強い CYP3A4 阻害薬（クラリスロマイシンなど）か P 糖蛋白阻害薬（シクロスポリンなど）を飲む人を禁忌とし、重度の腎障害は「臨床上やむを得ない場合を除き」避ける。ベラパミル・ジルチアゼムは併用注意</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>薬</th><th>日本の電子添文（承認の量）</th><th>日本での位置づけ</th><th>欧州 2025（Table 13）</th><th>米国 ACC 2025（Table 6）</th></tr></thead>
+        <tbody>
+          <tr><td><b>アスピリン</b></td><td>原末の消炎鎮痛で 1日 1.0〜4.5 g。バイアスピリン（100 mg）の効能は抗血小板と川崎病</td><td>梗塞後の心膜炎で第一選択（ACS GL 2018）。心膜炎の効能はない</td><td>750〜1000 mg 1日3回を1〜2週、1〜2週ごとに 250 mg ずつ減らす</td><td>500〜1000 mg 1日3回、急性は数週・再発は数か月、毎週減らす</td></tr>
+          <tr><td><b>イブプロフェン</b></td><td>標準は 1日 600 mg（欧州・米国の量は3〜4倍）</td><td>梗塞後の心膜炎では用いない（ACS GL 2018）</td><td>600〜800 mg 1日3回を1〜2週、200 mg ずつ減らす</td><td>600〜800 mg 1日3回</td></tr>
+          <tr><td><b>インドメタシン</b></td><td>坐剤は1回 25〜50 mg、1日1〜2回</td><td>—</td><td>25〜50 mg 1日3回を1〜2週</td><td>25〜50 mg 1日3回</td></tr>
+          <tr><td><b>コルヒチン</b></td><td>効能は痛風と家族性地中海熱。1日の上限 1.5 mg</td><td>適応外。保険適用外（ACS GL 2018）</td><td>0.5 mg 1日2回（70 kg 未満か高度の腎機能低下は1日1回）、3〜6か月、漸減不要（I/A）</td><td>0.6 mg 1日2回（70 kg 未満か高度の腎・肝障害は1日1回）、急性3か月・再発6〜12か月</td></tr>
+          <tr><td><b>プレドニゾロン</b></td><td>1日 5〜60 mg。心臓の効能は「リウマチ性心炎」と「結核性心のう炎」。全身性エリテマトーデスなど膠原病そのものの効能もある</td><td>原則として使わない</td><td>0.2〜0.5 mg/kg/日を2〜4週、数か月かけて減らす。第一選択は III/C</td><td>0.2〜0.5 mg/kg/日。初回で使うと再発が増える</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の NSAIDs（アスピリンの消炎鎮痛量・イブプロフェン・ナプロキセン・ロキソプロフェン・インドメタシン）は、どれも「重篤な心機能不全のある患者」が禁忌。低用量アスピリンを飲む人にイブプロフェンかナプロキセンを足すと、抗血小板作用が弱まりうる（両方の添文 10.2）。米国のコルヒチンは 0.6 mg 錠で、欧州の 0.5 mg と錠剤の量が違う。</p>
+      <details class="more"><summary>くわしく：コルヒチンの主要試験（何を示したか）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象</th><th>何を示したか</th></tr></thead>
+          <tbody>
+            <tr><td>COPE（2005）</td><td>初回の急性心膜炎 120人、アスピリンにコルヒチンを足すか（非盲検）</td><td>18か月の再発が 10.7% 対 32.3% に減った。ステロイドを使った人は再発しやすかった</td></tr>
+            <tr><td>ICAP（2013）</td><td>急性心膜炎 240人、二重盲検</td><td>長引くか再発した人が 16.7% 対 37.5% に減った。欧州の I/A の根拠</td></tr>
+            <tr><td>CORE（2005）</td><td>初回の再発 84人（非盲検）</td><td>18か月の再発が 24.0% 対 50.6% に減った</td></tr>
+            <tr><td>CORP（2011）</td><td>初回の再発 120人、二重盲検</td><td>18か月の再発が 24% 対 55% に減った</td></tr>
+            <tr><td>CORP-2（2014）</td><td>2回以上再発した 240人、二重盲検</td><td>再発が 21.6% 対 42.5% に減り、有害事象に差はなかった</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="recur">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Recurrent pericarditis and myopericarditis</span><span class="lg-secttl__jp">再発性心膜炎と IL-1 阻害薬・心筋心膜炎</span></div><span class="fd__sum fdx">日本ではアナキンラの効能は全身型若年性特発性関節炎と成人スチル病だけで、リロナセプトは未承認。欧州は、第一段とステロイドが効かず CRP が高い再発性心膜炎に IL-1 阻害薬を I/A とする。心筋心膜炎は入院して ACS を除き、欧州は NSAIDs を IIa/C、再発予防のコルヒチンを IIa/B とする。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>原因不明の再発性心膜炎は、何度再発しても収縮性心膜炎になった報告がなく、重い合併症はまれです（ESC 2015 3.3.2）。だから治療は、毒性の強い薬を避けながら再発を減らす段を踏みます。再発の多くは初回の治療不足と免疫の反応によるとされ、炎症が強い型（CRP 上昇）には IL-1 を抑える薬がよく効きます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>再発の定義</b>：初回の発作のあと、4〜6週以上症状がない期間を経て再び起こる（ESC 2015、ACC 2025）。欧州 2025 は「臨床的寛解のあとの新しい症状」とする</li>
+          <li><b>ステロイドで減らしているときに再発したら</b>：ステロイドを増やさず、コルヒチンを続けて NSAIDs を足す（ESC 2025 本文）</li>
+          <li><b>IL-1 阻害薬</b>：欧州は、第一段とステロイドが効かず CRP が高い再発に、アナキンラかリロナセプトを I/A。CRP が正常でも MRI で心膜の炎症があれば IIa/C。米国 ACC 2025 は、炎症型（発熱・CRP &gt;1 mg/dL・MRI の心膜炎症のどれか）にはステロイドより IL-1 阻害薬を選ぶ</li>
+          <li><b>日本の承認</b>：アナキンラ（キネレット）は 2026年6月に承認されたが、効能は全身型若年性特発性関節炎と成人スチル病だけ。リロナセプトは日本未承認。カナキヌマブにも心膜炎の効能はない。米国ではリロナセプトに再発性心膜炎の効能がある（320 mg のあと 160 mg 週1回）</li>
+          <li><b>やめると再発しやすい</b>：IL-1 阻害薬は 12か月を超えて続ける（ACC 2025 Table 6）。始める前に肝炎・HIV・結核を確かめる</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>試験</th><th>対象</th><th>何を示したか</th></tr></thead>
+        <tbody>
+          <tr><td>AIRTRIP（2016）</td><td>コルヒチンが効かずステロイドをやめられない再発性心膜炎 21人。アナキンラを続けるか偽薬に替えるか</td><td>再発は偽薬 90% 対 アナキンラ 18.2%。小規模だが IL-1 阻害の効果を示した</td></tr>
+          <tr><td>RHAPSODY（2021）</td><td>痛みと CRP 上昇のある再発性心膜炎 86人、効いた 61人を無作為化</td><td>リロナセプトを続けると再発 7%、偽薬では 74%（HR 0.04）。FDA 承認の根拠</td></tr>
+          <tr><td>RHAPSODY 長期延長（2024）</td><td>74人、中央値 22か月</td><td>18か月の時点でやめた 8人のうち 75% が再発した。長く続ける根拠</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <h3>心筋心膜炎 <span class="en">Myopericarditis</span></h3>
+        <ul class="kp">
+          <li><b>入院して ACS を除く</b>：心筋の傷害があれば、診断と監視のために入院させる。冠動脈造影は臨床像と危険因子に応じて行い、MRI で心筋の炎症を確かめる（ESC 2015 3.4）</li>
+          <li><b>生検は要らないことが多い</b>：心膜炎が主で、左室の動きが保たれ心不全がなければ、経過は良く心筋生検は要らない（ESC 2015）</li>
+          <li><b>心筋心膜炎の胸痛は NSAIDs で抑え、再発予防にコルヒチンを足す</b>：欧州 2025 は、心膜炎の症状がある心筋炎に NSAIDs（PPI と一緒に）を IIa/C、心筋心膜炎の再発を減らすコルヒチンを IIa/B とした（2015 GL はデータ不足としていた）。米国 ECDP も、LVEF が保たれていれば NSAIDs と体重で量を変えたコルヒチンを使えるとし、症状のある心不全かショックでは NSAIDs を避ける。日本では、心機能が落ちていれば NSAIDs の「重篤な心機能不全」の禁忌に当たりうる</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="tamp">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pericardial effusion and tamponade</span><span class="lg-secttl__jp">心膜液と心タンポナーデ</span></div><span class="fd__sum fdx">日本は穿刺の適応を決める心エコーを I/C とする。タンポナーデで不安定なら待たずに心嚢穿刺し（欧州 I/C）、待つ間は陽圧換気と利尿薬を避けて一時的な輸液でつなぐ（ESC 2025 本文）。解離・心破裂・穿通性外傷の出血は外科を先に考える（このページで足した問い）。欧州のトリアージの点（2つ以上の群から6点を超える）の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心膜は急には伸びないので、たまる速さで危なさが変わります。急にたまれば 200〜300 mL でも限界になり、ゆっくりなら 1〜2 L まで耐えます（ESC 2025）。圧は最後の少しで急に上がる（last-drop 現象）ので、抜くときは最初の少しで大きく楽になります。不安定な人で穿刺を待たない理由がここにあります。</p>
+      <figure class="dgm" id="dgmTamp"><figcaption><b>心膜液は量より速さで心臓を潰し、限界の近くでは少し抜くだけで大きく戻る</b><span>模式図。心膜の伸び方には限りがあり、圧と量の関係は初めゆっくり上がったあと、ほぼ垂直に立ち上がる。そのため、最後に増えた少しの液で心臓が強く押され、抜き始めの少しで最も大きく楽になる（ESC 2015 3.6、last-drop phenomenon）。外傷やカテーテルの穿孔のように急にたまると、少しの血液でも数分でタンポナーデになり、ゆっくりたまると大量の液でも耐える（ESC 2015 3.5）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="ゆっくりたまった心膜液の模式図。液は多いが、心膜が伸びて心臓は押されにくい"><ellipse class="fl" cx="80" cy="86" rx="66" ry="72"/><ellipse class="sac" cx="80" cy="86" rx="66" ry="72"/><ellipse class="myo" cx="80" cy="88" rx="42" ry="48"/><ellipse class="cav" cx="96" cy="92" rx="15" ry="27"/><ellipse class="cav" cx="62" cy="92" rx="13" ry="22"/><text x="4" y="20">多い液</text></svg><b>ゆっくりたまる</b><span>数日以上かけてたまる</span><em class="dgm__chip" data-pre="心臓は：">大量まで耐える</em><small>最後の少しで急に崩れる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 150" role="img" aria-label="急にたまった心膜液の模式図。液は少ないが、心膜が伸びる間がなく右室が潰れる"><ellipse class="fl" cx="80" cy="86" rx="51" ry="57"/><ellipse class="sac" cx="80" cy="86" rx="51" ry="57"/><ellipse class="myo" cx="80" cy="88" rx="42" ry="48"/><ellipse class="cav" cx="96" cy="92" rx="15" ry="27"/><ellipse class="cav" cx="62" cy="92" rx="4" ry="22"/><text x="4" y="20">少しの血液</text><path class="go" d="M24 134L58 104" marker-end="url(#dgmA)"/><text x="4" y="146">右室</text></svg><b>急にたまる</b><span>外傷・穿孔・梗塞・解離</span><em class="dgm__chip is-hot" data-pre="心臓は：">少量でも潰れる</em><small>数分で血圧が下がる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="心膜穿刺の模式図。少し抜くだけで心膜の中の圧が大きく下がり、心臓が広がる"><ellipse class="fl" cx="80" cy="86" rx="54" ry="60"/><ellipse class="sac" cx="80" cy="86" rx="54" ry="60"/><ellipse class="myo" cx="80" cy="88" rx="42" ry="48"/><ellipse class="cav" cx="96" cy="92" rx="15" ry="27"/><ellipse class="cav" cx="62" cy="92" rx="13" ry="22"/><path class="go" d="M14 140L34 120" marker-end="url(#dgmA)"/><text x="40" y="150">穿刺</text></svg><b>穿刺で抜く</b><span>エコーか透視で針を進める</span><em class="dgm__chip" data-pre="心臓は：">少し抜くと戻る</em><small>最初の少しで最も楽になる</small></li></ol></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>身体所見</b>：頻脈、低血圧、奇脈（ふつうの呼吸で吸気時に収縮期血圧が 10 mmHg を超えて下がる）、頸静脈の怒張、心音の減弱。心電図は低電位と電気的交互脈（ESC 2015 3.6）</li>
+          <li><b>ショックのとき</b>：陽圧換気と利尿薬を避け、緊急の穿刺を待つ間は一時的な輸液でつなぐ（ESC 2025 本文 11.8.3。推奨表の行ではない）。日本の GL と米国 ACC 2025 にはこの記載がない</li>
+          <li><b>穿刺の要点</b>：心エコーか透視のガイドで、ふつうは剣状突起下から 16〜20 G の針で入る。心膜減圧症候群を防ぐため、1回に抜く量はできれば 500 mL 未満にする。ドレーンは1日の排液が 30 mL 未満で抜く（ESC 2025 本文 6.3.2.1）。日本は、ドレナージのあとは心エコーで連日追う（表55 I/C）</li>
+          <li><b>外科を選ぶ場面</b>：経皮的に届かない、化膿性、心膜腔への出血を伴う緊急時（ESC 2025 本文）。大動脈解離によるタンポナーデの扱いは<a href="../急性大動脈解離_ACC-AHA-ESC-JCS/急性大動脈解離_クイックリファレンス.html#typea">急性大動脈解離</a>のページにある</li>
+          <li><b>原因</b>：多いのは悪性腫瘍、医原性・外傷、心膜炎、結核。少ないのは膠原病、心臓の傷害のあとの症候群、急性心筋梗塞（心破裂）、大動脈解離、尿毒症、細菌、気心膜（ESC 2025）。腎不全の心膜液は血性のことが多く、透析を始める人の抗凝固は慎重にする（ESC 2015 5.3）</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>見るもの</th><th>日本（超音波 GL 2021 p.75〜76）</th><th>欧州（ESC 2025）</th><th>米国（ACC 2025 CCG 4.3）</th></tr></thead>
+        <tbody>
+          <tr><td><b>心膜液の量</b>（拡張末期）</td><td>&lt;10 mm 少量、10〜20 mm 中等量、&gt;20 mm 多量</td><td>&lt;10 mm 少量、10〜20 mm 中等量、&gt;20 mm 大量</td><td>&lt;1.0 cm、1.0〜1.9 cm、2.0〜2.5 cm、&gt;2.5 cm（very large）</td></tr>
+          <tr><td><b>下大静脈</b></td><td>&gt;21 mm に拡大し、呼吸性変動 &lt;50%</td><td>&gt;20 mm で呼吸性変動 &lt;50%（感度 97%、特異度 40%）</td><td>&gt;2.1 cm で呼吸性変動がほぼない。感度は高いが確定はしない</td></tr>
+          <tr><td><b>右房・右室の虚脱</b></td><td>拡張末期〜収縮早期の右房虚脱、拡張早期〜中期の右室虚脱</td><td>右房虚脱が心周期の 0.34 を超えれば特異度 100%</td><td>右室の拡張期虚脱が最も特異的</td></tr>
+          <tr><td><b>流入血流の呼吸性変動</b></td><td>左室流入が呼気で 25〜30% 以上増え、右室流入が吸気で 50〜60% 以上増える。自然呼吸で見る</td><td>僧帽弁 &gt;25〜30%、三尖弁 &gt;40〜60%</td><td>僧帽弁 &gt;30%、三尖弁 &gt;60%</td></tr>
+          <tr><td><b>穿刺の推奨</b></td><td>穿刺の適応を決める心エコー I/C、ガイドとしての心エコー I/B。細菌性・癌性・全身炎症性を疑えば穿刺して調べる</td><td>心嚢穿刺 I/C（タンポナーデ、細菌性・腫瘍性の疑い、治療しても症状が続く中等量以上の心膜液）。外科的ドレナージ I/C（穿刺できない・化膿性）、再発する心膜液に胸膜心膜開窓 I/C</td><td>タンポナーデに Recommended。タンポナーデのない心膜液へのルーチンの穿刺は Not recommended だが、細菌性・結核性・悪性を疑えば診断のために行う</td></tr>
+        </tbody></table></div>
+      <!--FLOW:tamp--><figure class="fc fc--ch" id="fcTamp"><figcaption class="fc__cap"><b>不安定なら待たずに穿刺し、安定していれば原因と点数で穿刺の時期を決める</b><span>日本は心エコーの使い方の推奨で、欧州は穿刺の時期を決める点数を図に入れた。解離や心破裂の血性の心膜液は、穿刺より手術を先に考える。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（超音波 GL 2021 第14章）</p><div class="fc__box"><span class="fc__t">心膜液を疑う</span><span class="fc__sub">低血圧・胸痛・心陰影の拡大</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">経胸壁心エコー</span> <span class="fc__cls">I/C</span><span class="fc__sub">量は拡張末期に測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>上行大動脈解離・心破裂を疑う？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">緊急手術の相談</span><span class="fc__sub">大動脈解離のページ（A 型）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>タンポナーデの所見がある？</span><small>右房・右室の虚脱、張った下大静脈</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">心エコーガイド下の心膜穿刺</span><span class="fc__sub">ガイドとしての心エコー I/B</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">原因を探し量を追う</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">中等量は6か月・多量は3〜6か月ごと</span></div></div></div></div></div><p class="fc__foot">超音波 GL は、急な心膜液の原因に急性心膜炎・心筋梗塞・上行大動脈解離・外傷・開心術後・カテーテルによる医原性を挙げる。タンポナーデを呈するとき、または細菌性・癌性・全身炎症性を疑い心膜液を調べる必要があるときは、心エコーガイド下（と透視下）で心膜穿刺によるドレナージを行う。穿刺の適応を決めるための心エコーは I/C（表55）。穿刺のあとは心エコーで連日追う（表55 I/C）。多量の慢性の心膜液は、30〜35% がのちにタンポナーデになるので心膜穿刺も考慮する（p.75）。「上行大動脈解離・心破裂を疑う？」の問いはこのページで足した。解離・心破裂のときの穿刺の扱いは超音波 GL に記載がない。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2025 Fig 12・ESC 2015）</p><div class="fc__qrow"><div class="fc__q"><span>大動脈解離・心破裂・胸部の穿通性外傷による出血を疑う？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">外科を先に</span><span class="fc__sub">解離では、ごく少量の制御した排液で一時的に安定させ、血圧を 90 mmHg 前後に保つことを試みてよい（ESC 2015 5.6）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>血行動態が不安定？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">待たずに心嚢穿刺</span> <span class="fc__cls">I/C</span><span class="fc__sub">エコーか透視のガイドで</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">トリアージの点（ESC 2025 Fig 12）：3つの群の点をすべて足す</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">病因</span><span class="fc__sub"><span class="addrs">悪性腫瘍 2・結核 2<br>最近の放射線治療 1<br>最近のウイルス感染 1<br>再発する心膜液 1<br>末期腎不全 1・免疫抑制 1<br>甲状腺機能異常 −1<br>全身性自己免疫疾患 −1</span></span></div><div class="fc__box"><span class="fc__t">臨床</span><span class="fc__sub"><span class="addrs">起坐呼吸 3<br>奇脈（&gt;10 mmHg）2・急な悪化 2<br>息切れ・頻呼吸 1<br>進む洞頻脈 1・乏尿 1<br>低血圧（収縮期 &lt;95）0.5<br>心膜炎の胸痛 0.5・摩擦音 0.5<br>ゆっくりした経過 −1</span></span></div><div class="fc__box"><span class="fc__t">画像</span><span class="fc__sub"><span class="addrs">全周性の大量の心膜液 3・中等量 1・少量 −1<br>左房の虚脱 2<br>張って潰れない IVC 1.5・右室の虚脱 1.5<br>右房の虚脱 1・弁の呼吸性変動 1<br>X 線の心拡大 1・低電位 1<br>swinging heart 1・電気的交互脈 0.5</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>6点を超え、2つ以上の群から点がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>当てはまる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ドレナージつきの心嚢穿刺</span> <span class="fc__cls">I/C</span><span class="fc__sub">改善しなければ心膜開窓</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>当てはまらない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">穿刺を延ばして抗炎症治療</span><span class="fc__sub">悪くなれば点を数え直す</span></div></div></div></div></div><p class="fc__foot">「不安定なら待たない」は ESC 2015 と ESC 2025 の本文（11.8.3）で、ESC 2025 Fig 12 は確定したタンポナーデから始まる。先頭の「大動脈解離・心破裂・胸部の穿通性外傷」の問いは、ESC 2025 本文の「心膜腔への出血を伴う緊急時は外科的ドレナージ」と ESC 2015 5.6（穿通性外傷は穿刺でつながず緊急開胸、解離はごく少量の制御した排液で血圧 90 mmHg 前後を一時的に保つことを試みてよい）をもとにこのページで足した。カテーテル治療で起きた穿孔は、この問いに含めていない。点の境目は、本文と図の説明が「2つ以上の群から 6点を超える」、原図の箱が「合計 6点以上」で、表記がずれている。穿刺を待つ間は陽圧換気と利尿薬を避け、一時的な輸液でつなぐ（ESC 2025 本文 11.8.3、推奨表の行ではない）。点の表は ESC 2014 の position statement の原案で、2015 GL は「臨床で使うにはさらに検証が要る」とした。穿刺ができないときと化膿性の心膜液は外科的ドレナージ（I/C）、内科治療でも繰り返す心膜液は外科的な胸膜心膜開窓（I/C）。化膿性を疑えば、診断のために緊急の穿刺か外科的開窓（I/C）。</p></div></div></figure><!--/FLOW:tamp-->
+      <p class="lede">欧州 2025 のトリアージの点（Fig 12）は、タンポナーデと分かった人で穿刺をすぐ行うか延ばすかを決めるためのものです。血行動態が不安定な人には点数を数えず、待たずに穿刺します。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>群</th><th>項目と点</th></tr></thead>
+        <tbody>
+          <tr><td><b>病因</b></td><td>悪性腫瘍 2、結核 2、最近の放射線治療 1、最近のウイルス感染 1、再発する心膜液 1、末期腎不全 1、免疫抑制 1、甲状腺機能異常 −1、全身性自己免疫疾患 −1</td></tr>
+          <tr><td><b>臨床</b></td><td>起坐呼吸 3、奇脈（&gt;10 mmHg）2、症状の急な悪化 2、息切れ・頻呼吸 1、進む洞頻脈 1、乏尿 1、低血圧（収縮期 &lt;95 mmHg）0.5、心膜炎の胸痛 0.5、心膜摩擦音 0.5、ゆっくりした経過 −1</td></tr>
+          <tr><td><b>画像</b></td><td>全周性の大量の心膜液 3、中等量 1、少量 −1、左房の虚脱 2、張って潰れない下大静脈 1.5、右室の虚脱 1.5、右房の虚脱 1、弁の流入の呼吸性変動 1、胸部 X 線の心拡大 1、低電位 1、swinging heart 1、電気的交互脈 0.5</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>点数</th><th>行き先（ESC 2025 Fig 12）</th></tr></thead>
+        <tbody>
+          <tr><td><b>6点を超え、2つ以上の群から点がある</b></td><td>ドレナージつきの心嚢穿刺をすぐ考える。改善しなければ心膜開窓</td></tr>
+          <tr><td><b>それ以外</b></td><td>穿刺を延ばし、経験的な抗炎症治療をしながら見守る</td></tr>
+        </tbody></table></div>
+      <p class="derived">点の表は ESC の作業部会の 2014 年の提案で、2015 GL は「臨床で勧めるにはさらに検証が要る」とした。2025 GL は図に入れた。日本の GL と米国 ACC 2025 に点数の表はない。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="constr">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Constrictive pericarditis</span><span class="lg-secttl__jp">収縮性心膜炎</span></div><span class="fd__sum fdx">日本（超音波 GL 2021）は、一過性の収縮性心膜炎は抗炎症薬で2〜3か月で軽くなることが多く、慢性の第一選択は心膜切除とする。欧州は血行動態が安定し炎症のある一過性型に抗炎症治療 I/C、炎症がないか3〜6か月の抗炎症治療が効かなければ心膜切除 I/C。画像で決まらなければ右心カテーテル（日本 IIa/C-EO）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>硬くなった心膜が心臓を囲むと、心室は拡張の途中で急に広がれなくなり、左右の心室が互いに押し合います。炎症が残っている時期なら抗炎症薬で戻ることがあり、線維化や石灰化が完成していれば心膜切除しかありません。だから型を見分けてから治療を選びます。拘束型心筋症との見分けは<a href="../心筋症_AHA-ACC-ESC-JCS/心筋症_クイックリファレンス.html#other">心筋症</a>のページにあります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>型</th><th>日本（超音波 GL 2021 p.75）</th><th>欧州（ESC 2025 推奨表24）</th><th>米国（ACC 2025 Table 11）</th></tr></thead>
+        <tbody>
+          <tr><td><b>一過性</b></td><td>急性心膜炎のあとに起こり、抗炎症薬で2〜3か月で軽くなることが多い。CT・MRI の炎症が効果の予測に役立つ</td><td>血行動態が安定し、炎症（CRP 上昇か MRI の心膜造影）があれば抗炎症治療 I/C（Fig 13 の箱は IIa）。3〜6か月続ける</td><td>炎症型は抗炎症治療が第一（Recommended）</td></tr>
+          <tr><td><b>滲出性収縮性</b></td><td>心膜穿刺のあとも右房圧が 50% 下がらないか、10 mmHg 未満にならない。第一選択は心膜切除</td><td>穿刺と内科治療。続けば手術</td><td>心膜液を抜いても収縮の血行動態が残る</td></tr>
+          <tr><td><b>慢性</b></td><td>第一選択は心膜切除。心係数 &lt;1.2 L/分/m²・低アルブミン血症・肝障害のある終末期は、手術のリスクが高く効果も乏しい</td><td>炎症がないか、3〜6か月の抗炎症治療が効かなければ心膜切除 I/C</td><td>非炎症型と抗炎症治療が効かない炎症型に根治的心膜切除（Recommended）。部分切除は Not recommended</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>心エコーの所見</b>：両心房の拡大と心室の狭小化、下大静脈の拡大と呼吸性変動の低下、拡張早期の中隔の dip、吸気直後に左室流入が 25〜40% 減り右室流入が 50〜60% 増える。中隔側 e′ &gt;8 cm/秒で、中隔側が側壁側より高い。肝静脈の呼気の逆行／前進の比 ≧0.8 なら「ほぼ確実」（超音波 GL 2021 p.76）。収縮性を疑えば心エコー、滲出性収縮性のドレナージ後と治療の経過観察にも心エコー（いずれも I/C、表56）</li>
+          <li><b>右心カテーテル</b>：画像で決まらないときに行う（日本 IIa/C-EO、2025 心不全 GL 推奨表10。欧州 IIa/C。米国 ACC 2025 は Recommended）</li>
+          <li><b>原因</b>：先進国では特発性・ウイルス性、開心術後、放射線治療後が多く、アジアでは結核性もまれでない（超音波 GL）。急性心膜炎から収縮性に進む割合は、ウイルス性・特発性で 1% 未満、免疫性と腫瘍性で 2〜5%、細菌性（とくに化膿性）で 20〜30%（ESC 2015 3.7）</li>
+          <li><b>公費</b>：小児慢性特定疾病に収縮性心膜炎（告示番号25）と慢性心膜炎（94）がある。指定難病には心膜炎の病名がない</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="myo">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Myocarditis: diagnosis</span><span class="lg-secttl__jp">心筋炎の疑いと診断：心臓 MRI と心筋生検</span></div><span class="fd__sum fdx">日本（心筋炎 GL 2023）は冠動脈の病気を除き、生検で組織型を決めることを提案し（2C）、重症・急性心不全・心室不整脈・高度房室ブロックで行える環境があれば I/C、安定していれば心臓 MRI を I/A とする。欧州 2025 は MRI か生検で確定し、生検は高リスクと、治療に反応しない中リスクに I/C。改訂 Lake Louise 基準の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心筋炎では心筋細胞そのものが壊れるので、トロポニンが上がり、収縮の低下や不整脈が出ます。多くは自然に良くなりますが、一部は劇症化し、組織型によって効く治療が違います。日本が生検で組織型を決めることを提案する（2C）のは、巨細胞性や好酸球性のように免疫抑制で予後が変わる病型を見逃さないためです。</p>
+      <!--FLOW:myo--><figure class="fc fc--ch" id="fcMyo"><figcaption class="fc__cap"><b>冠動脈の病気を除いてから、日本は生検、欧州は MRI を中心に診断する</b><span>どちらも先に冠動脈を見る。日本は生検で組織型を決めることを提案し（2C）、できなければ臨床で診断する。欧州 2025 は MRI で確定できるとし、生検は高リスクの人に絞った。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（心筋炎 GL 2023 図21）</p><div class="fc__box"><span class="fc__t">心筋炎を疑う（発症から30日未満）</span><span class="fc__sub">感冒様症状のあとの胸痛・心不全・不整脈</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">心電図・トロポニン・心エコー</span> <span class="fc__cls">I</span><span class="fc__sub">安定していれば心臓 MRI I/A</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>冠動脈に責任病変？</span><small>造影か冠動脈 CT</small></div><div class="fc__side"><span class="fc__yes"><span>あり</span></span><div class="fc__box fc__box--x"><span class="fc__t">ACS として治療</span><span class="fc__sub">たこつぼ・MINOCA も除く</span></div></div></div><div class="fc__arrow"><span>なし</span></div><div class="fc__q"><span>心筋生検ができる？</span><small>重症・不整脈なら行える施設へ</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>できる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">生検で組織型を決める</span> <span class="fc__cls">2C</span><span class="fc__sub">重症・不整脈で行える環境なら I/C</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>できない・陰性</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">臨床で急性心筋炎と診断</span><span class="fc__sub">症状・経過＋トロポニン上昇か MRI 浮腫</span></div></div></div></div></div><p class="fc__foot">図21 の流れをもとに描き直した。生検は CQ1 で「施行を提案する」（GRADE 2C）。重症心不全・ショック、急性心不全・心室不整脈・高度房室ブロックで、行える環境があれば I/C（表24）。末梢血の好酸球増多・免疫チェックポイント阻害薬による心筋炎・慢性活動性心筋炎を疑うときは IIa/C、それ以外は IIb/C。行える環境がなければ、行える施設への転送を考慮する（表24 脚注）。表8 は生検ができないとき、症状・経過に加えて高感度トロポニンの上昇か MRI の浮腫のどちらかがあれば臨床で診断できるとし、図21 は MRI の T1・T2 の両方の陽性を示す。日本の GL も改訂 Lake Louise 基準（2018）を使う（表20）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ESC 2025 Fig 4・5・9）</p><div class="fc__box"><span class="fc__t">第一段の評価</span> <span class="fc__cls">I/C</span><span class="fc__sub">心電図・心エコー・トロポニン・CRP</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>冠動脈疾患の可能性が中〜高い？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">冠動脈 CT か造影で除く</span> <span class="fc__cls">I/C</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>高リスクの臨床所見？</span><small>ショック・心停止・VT・高度ブロック</small></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">心筋生検</span> <span class="fc__cls">I/C</span><span class="fc__sub">ICU か病棟に入院</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">改訂 Lake Louise 基準（2018）：T2 と T1 の2つとも満たせば MRI で確定</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">T2 基準（むくみ）</span><span class="fc__sub"><span class="addrs">T2 マッピングの上昇<br>T2 強調像の高信号</span></span></div><div class="fc__box"><span class="fc__t">T1 基準（傷害）</span><span class="fc__sub"><span class="addrs">T1 マッピング・ECV の上昇<br>虚血の形でない遅延造影（LGE）</span></span></div><div class="fc__box"><span class="fc__t">支持する所見</span><span class="fc__sub"><span class="addrs">心膜液・心膜の信号<br>左室の収縮低下</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>T2 と T1 の両方が陽性？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>両方</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">MRI で心筋炎と確定</span> <span class="fc__cls">I/B</span><span class="fc__sub">リスクで入院か外来を決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>片方・なし</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">確定できない</span><span class="fc__sub">臨床像と合わせて追う</span></div></div></div></div></div><p class="fc__foot">欧州 2025 は、MRI か生検で証明すれば確定（definite）、臨床像と追加所見だけなら疑い（possible）とする。生検は高リスク、または中リスクで治療に反応しないときに I/C。外来ではトロポニンが上がっていれば病院へ送る（Fig 6）。米国 ACC 2024 は心筋炎をステージ A〜D に分け、左室機能の低下・血行動態の破綻か症状のある心不全・電気的な不安定のある人に、病因に応じた治療が要る原因（巨細胞性など）を探す生検を行うとする。</p></div></div></figure><!--/FLOW:myo-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>疑う所見</b>：感冒様の症状から1〜4週以内の胸痛（32〜95%）、心不全、不整脈、失神（心筋炎 GL 2023 p.22）。心電図の感度は 47〜85% で、心電図・心エコー・トロポニンが正常でも否定できない（米国 ECDP）</li>
+          <li><b>トロポニン</b>：hsTnT 0.05 ng/mL で感度 83%・特異度 80%。症状が出てから 13日以降は感度が大きく下がる（p.27）</li>
+          <li><b>心臓 MRI</b>：血行動態が安定していれば I/A（表21）。改訂 Lake Louise 基準で T2 と T1 の両方が陽性なら感度 87.5%・特異度 96.2%（表20）。発症から2〜3週以内が望ましく、3か月を過ぎると診断能が下がる</li>
+          <li><b>心筋生検</b>：日本は「施行を提案する」（CQ1、GRADE 2C）。重症心不全・ショック、または急性心不全・心室不整脈・高度房室ブロックで、行える環境があれば I/C、なければ行える施設への転送を考える。好酸球増多・ICI による心筋炎・慢性活動性心筋炎を疑えば IIa/C、それ以外は IIb/C（表24）。診断に役立つのは発症から2〜4週以内で、穿孔・タンポナーデは 0〜6.9%（p.36〜38）</li>
+          <li><b>ルーチンのウイルス血清検査はしない</b>：日本 III No benefit。欧州も III/C（C 型肝炎・HIV・ライム病は除く）。FDG-PET は心筋炎に保険適用がない（2023年2月時点）</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>改訂 Lake Louise 基準（2018）</th><th>中身</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td><b>T2 基準</b>（むくみ）</td><td>T2 マッピングの上昇か、T2 強調像の高信号</td><td rowspan="2">両方そろえば MRI で心筋炎と確定。片方だけなら、臨床像が合えば疑い（特異度は下がる）</td></tr>
+          <tr><td><b>T1 基準</b>（傷害）</td><td>T1 マッピングか ECV の上昇、虚血の形でない遅延造影（LGE）</td></tr>
+          <tr><td><b>支持する所見</b></td><td>心膜液・心膜の信号の異常、左室の収縮低下</td><td>単独では診断しない</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>論点</th><th>日本（心筋炎 GL 2023）</th><th>欧州（ESC 2025）</th><th>米国（ACC 2024 ECDP）</th></tr></thead>
+        <tbody>
+          <tr><td><b>急性と慢性</b></td><td>30日で分ける（従来は3か月、p.16）。慢性活動性心筋炎は日本独自の定義</td><td>急性 ≦4週。合併症のある心筋炎（LVEF &lt;50%・持続性心室不整脈・高度房室ブロック・心不全・ショック）を分ける</td><td>ステージ A（危険因子）、B（症状なし）、C（症状あり）、D（強心薬・補助循環・処置の要る不整脈）</td></tr>
+          <tr><td><b>確定のしかた</b></td><td>生検。できなければ症状・経過に hsTn 上昇か MRI の浮腫を合わせて臨床で診断（表8）</td><td>MRI か生検で証明すれば確定、追加所見だけなら疑い</td><td>MRI の T1 と T2 の両方の異常、hsTn 上昇と支持所見、または生検</td></tr>
+          <tr><td><b>生検の場面</b></td><td>提案（2C）。重症・急性心不全・不整脈で環境があれば I/C、好酸球増多・ICI・慢性活動性は IIa/C、その他は IIb/C</td><td>高リスク、中リスクで治療に反応しないとき I/C。少なくとも3検体</td><td>ICI 関連のステージ B、LV 機能低下・不整脈・好酸球増多のあるステージ C、ステージ D</td></tr>
+        </tbody></table></div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="fulm">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Fulminant myocarditis</span><span class="lg-secttl__jp">劇症型心筋炎：見分け方・補助循環・転送の時期</span></div><span class="fd__sum fdx">劇症化のサイン（トロポニンが上がり続ける・壁が厚くなる・リズムの異常）で、補助循環のできる施設に早めに相談する（このページの勧め）。日本は心原性ショックなら転院搬送（I/C-EO）、ショック・致死性不整脈に VA-ECMO を I、致死性不整脈・右心不全・強い呼吸不全に IABP・Impella の単独は III。欧州は Shock Team（I/C）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>劇症型は「血行動態の破綻を急激にきたし，致死的経過をとる急性心筋炎」で、NYHA I の人でも急に進みます（心筋炎 GL 2023 p.47）。補助循環で心筋の回復を待てれば助かる人がいるため、悪くなってから送るのでなく、使える施設へ早く送ることが治療の中心になります。</p>
+      <!--FLOW:fulm--><figure class="fc fc--ch" id="fcFulm"><figcaption class="fc__cap"><b>劇症化のサインを見たら補助循環のできる施設に早く相談し、ショックなら転院搬送する</b><span>日本は図23 の2つの適応（致死性不整脈と低心拍出）と補助循環の種類ごとの推奨、欧州はリスクの区分と Shock Team を示す。どちらも、補助循環のできる施設での管理を早く始めることを求める。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（心筋炎 GL 2023 表26・図23、2025 心不全 GL）</p><div class="fc__group"><p class="fc__or">劇症化を疑うサイン（心筋炎 GL p.47・50）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">経過</span><span class="fc__sub"><span class="addrs">NYHA I でも急に悪くなる<br>トロポニンが上がり続ける</span></span></div><div class="fc__box"><span class="fc__t">心エコー・心電図</span><span class="fc__sub"><span class="addrs">左室の壁が厚くなる<br>リズムの異常（ブロック・心室不整脈）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>心原性ショックか致死性不整脈？</span></div><div class="fc__side"><span class="fc__yes"><span>まだない</span></span><div class="fc__box fc__box--x"><span class="fc__t">重症化に備える</span><span class="fc__sub">血管確保を準備し（p.47・50）、補助循環のできる施設に早めに相談する。血行動態が安定していても48時間以上の入院観察 IIa（表29）</span></div></div></div><div class="fc__arrow"><span>ある</span></div><div class="fc__q"><span>どちらの形？</span><small>図23 の2つの適応</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>致死性不整脈</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">心肺蘇生</span><span class="fc__sub">戻れば低心拍出の流れへ</span></div><div class="fc__arrow"><span>戻らない・繰り返す</span></div><div class="fc__box fc__box--x"><span class="fc__t">VA-ECMO</span> <span class="fc__cls">I</span><span class="fc__sub">IABP・Impella の単独は III</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>低心拍出（ショック）</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">補助循環を管理できる ICU/CCU へ</span> <span class="fc__cls">I/C-EO</span><span class="fc__sub">心原性ショックは転院搬送（心不全 GL 推奨表39）。意識混濁・乏尿などの多臓器不全があれば、ためらわず VA-ECMO（p.50）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">ドブタミン・ノルアドレナリン・PDE III 阻害薬</span> <span class="fc__cls">IIa</span><span class="fc__sub">脈が触れるうちに大腿動静脈にシースを入れておく（p.53）</span></div><div class="fc__arrow"><span>改善しない</span></div><div class="fc__box"><span class="fc__t">IABP・Impella</span> <span class="fc__cls">IIa</span><span class="fc__sub">右心不全が強く左心補助で足りなければ VA-ECMO へ（図23）。重症化が予測されれば VA-ECMO を優先することも考える（p.50）</span></div><div class="fc__arrow"><span>改善しない</span></div><div class="fc__box fc__box--x"><span class="fc__t">VA-ECMO（±IABP・Impella）</span> <span class="fc__cls">I</span><span class="fc__sub">併用は IIa</span></div></div></div></div></div><p class="fc__foot">図23（劇症型心筋炎の VA-ECMO の運用）の2つの適応をもとに描き直した。劇症型は「血行動態の破綻を急激にきたし，致死的経過をとる急性心筋炎」で、補助循環を使った例に限らない（p.47）。トロポニンが上がり続けるときは重症化に備え、病勢の進行が予想されれば血行動態が破綻する前に血管を確保する（p.47・50。推奨表の行ではない）。施設への相談は、このページが勧めるものである。転院搬送の I/C-EO は、心原性ショックの表（推奨表39）の行である。致死性不整脈・右心不全・強い呼吸不全に IABP・Impella を単独で使わない（表26 III）。ノルアドレナリンも IIa（表25）。血行動態が安定していても48時間以上の入院観察を考える（IIa、表29）。VA-ECMO は自分の拍出と補助の合計 2.5 L/分/m² 以上を目安に管理し、30日以上改善しなければ移植・植込型補助人工心臓を考える（図23）。小児の劇症型は体外補助循環ができる施設へ早急に搬送する（p.80〜82）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2025）と米国（AHA 2020）</p><div class="fc__group"><p class="fc__or">心筋炎のリスク（ESC 2025）：1つでも当てはまる一番高い区分</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">高リスク</span><span class="fc__sub"><span class="addrs">急性心不全・心原性ショック<br>治療で治まらない NYHA III〜IV<br>心停止・失神<br>VF・持続性 VT・高度房室ブロック<br>新しい LVEF &lt;40%・MRI の広い LGE</span></span></div><div class="fc__box"><span class="fc__t">中リスク</span><span class="fc__sub"><span class="addrs">新しい・進む息切れ<br>非持続性の心室不整脈<br>トロポニンが続く・再上昇<br>新しい LVEF 41〜49% か壁運動異常<br>LVEF ≧50% で LGE 2区域以上</span></span></div><div class="fc__box"><span class="fc__t">低リスク</span><span class="fc__sub"><span class="addrs">症状が安定・軽い<br>LVEF ≧50%<br>LGE なしか2区域未満</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>血行動態が破綻している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>している</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">Shock Team で早く話し合う</span> <span class="fc__cls">I/C</span><span class="fc__sub">補助循環への移行と長い方針</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">一時的な補助循環</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">劇症型の非感染性にステロイド IIa/C</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>していない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">中・高リスクは入院、低も入院を考える</span> <span class="fc__cls">I/C・IIa/C</span><span class="fc__sub">6か月以内に MRI で見直す</span></div></div></div></div></div><p class="fc__foot">欧州 2025 は、高リスクと血行動態の不安定な心筋炎に心筋生検 I/C。劇症型は「急に発症し、強心薬か補助循環を要する血行動態の不安定」と定義する。米国 AHA 2020 は、劇症型は定義上全員が強心薬か補助循環を要し、体外循環・補助人工心臓・移植ができる施設へ早く送ることを要点とする。</p></div></div></figure><!--/FLOW:fulm-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>劇症化を予測するサイン</b>：左室の壁が厚くなる、トロポニンが上がり続ける、リズムの異常（p.50）。米国の 443人のレジストリでは、補助循環が要った人は全員、入院時に LVEF &lt;50%・持続性心室不整脈・血行動態の不安定のどれかがあった（ECDP 4.6.4）</li>
+          <li><b>補助循環の推奨（日本 表26・27・30）</b>：ショック・致死性不整脈に VA-ECMO I/C、electrical storm に VA-ECMO I/B。血行動態が不安定な徐脈性不整脈に一時ペーシング I/C。Impella・IABP、VA-ECMO との併用は IIa。致死性不整脈・右心不全・強い呼吸不全に IABP か Impella を単独で使うのは III No benefit。開胸の central ECMO・体外設置型 VAD は IIa</li>
+          <li><b>VA-ECMO の運用</b>：自分の拍出と補助の合計を 2.5 L/分/m² 以上に保ち、補助流量 1.5 L/分未満でオフテストをする。30日以上改善しなければ移植・植込型 LVAD を考える（図23）</li>
+          <li><b>強心薬</b>：ドブタミン・PDE III 阻害薬・ノルアドレナリンは IIa（表25）。ジギタリスは心筋炎の急性心不全に勧めない（2025 心不全 GL p.110）。SCAI 分類と強心薬の選び方は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#shock">急性心不全</a>のページにある</li>
+          <li><b>予後</b>：院内死亡は急性心筋炎全体で 2.7%、補助循環を要する劇症型で 20〜50%（p.62）。米国 ECDP は、強心薬か補助循環を要した人の 27〜35% が6か月で死亡か移植に至ると書く</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：免疫抑制とステロイド・IVIG の試験（何を示したか）</summary><div>
+        <p>日本はステロイドパルス（CQ2）と IVIG（CQ3）のルーチン使用を支持する根拠は乏しいとし、IVIG は IIb（表35）。欧州は劇症型の非感染性心筋炎にステロイドを IIa/C とする。どちらも適応外の使い方になる。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>対象</th><th>何を示したか</th></tr></thead>
+          <tbody>
+            <tr><td>Myocarditis Treatment Trial（1995）</td><td>組織で診断した心筋炎、LVEF &lt;0.45 の 111人</td><td>免疫抑制を足しても LVEF の改善と生存に差はなかった。ルーチンの免疫抑制を勧めない根拠</td></tr>
+            <tr><td>TIMIC（2009）</td><td>心筋にウイルスがない炎症性心筋症 85人</td><td>プレドニゾンとアザチオプリンで LVEF が改善した。ウイルス陰性に限れば免疫抑制が効く根拠（欧州 IIa/B）</td></tr>
+            <tr><td>IMAC（2001）</td><td>発症6か月以内の拡張型心筋症（LVEF ≦0.40）62人。生検で炎症があったのは 16%</td><td>IVIG でも偽薬でも LVEF は同じだけ改善し、上乗せの効果はなかった</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="special">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Specific forms</span><span class="lg-secttl__jp">病型と原因：巨細胞性・好酸球性・ICI・ワクチン関連と免疫抑制</span></div><span class="fd__sum fdx">リンパ球性の心筋炎にルーチンの免疫抑制は使わない（日本 III No benefit）。巨細胞性（日本は早期の多剤併用 I）・好酸球性・免疫チェックポイント阻害薬による心筋炎は、免疫抑制で予後が変わる。ICI 心筋炎は ICI を止めて高用量ステロイド（日本 mPSL 1 g/日を3〜5日、欧州 I/C）。病型ごとの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>リンパ球性の心筋炎に免疫抑制をルーチンで使っても良くなりません（日本 III No benefit）。一方で、巨細胞性・好酸球性・免疫チェックポイント阻害薬（ICI）による心筋炎は、免疫抑制を早く始めるかどうかで予後が変わります。生検や病歴で病型を分ける理由はここにあります。心サルコイドーシスは<a href="../心筋症_AHA-ACC-ESC-JCS/心筋症_クイックリファレンス.html#treat">心筋症</a>のページで扱います。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>病型</th><th>日本（心筋炎 GL 2023）</th><th>欧州（ESC 2025・2022）</th><th>米国（ECDP 2024・SITC 2021）</th></tr></thead>
+        <tbody>
+          <tr><td><b>リンパ球性</b></td><td>ルーチンの免疫抑制は III No benefit（表34）</td><td>LV 機能が保たれた急性心筋炎へのルーチン使用は III/C。生検でウイルス陰性の炎症性心筋症には IIa/B</td><td>一部の施設が、ウイルス PCR 陰性を確かめてから慢性のリンパ球性に使う</td></tr>
+          <tr><td><b>好酸球性</b></td><td>末梢の好酸球 ≧500/mm³ で積極的に疑う（表36）。原因薬を止める I、不安定な例に高用量ステロイド I、壁在血栓の予防に抗凝固 IIa（表37）。タンポナーデが約 6%</td><td>リンパ球性と同じ免疫抑制に、背景の病気の治療を足す</td><td>免疫抑制を使う病型。疑えば高度 HF センターへ</td></tr>
+          <tr><td><b>巨細胞性</b></td><td>早期から多剤併用 I（表34）。例：mPSL 1 g×3日のあと PSL 0.5〜1 mg/kg にシクロスポリンなどを足す。どの薬も保険適用外（表33）。治療抵抗・再燃に ATG IIa（表39）。突然死・致死性不整脈は1年で 41%</td><td>ステロイドに免疫抑制薬を足し、二次に ATG など</td><td>mPSL 7〜14 mg/kg/日を3日、プレドニゾン 1 mg/kg/日から減らし、カルシニューリン阻害薬を足す</td></tr>
+          <tr><td><b>ICI 関連</b></td><td>頻度 0.27〜1.14%、致死率 30〜50%、多くは3か月以内。開始後3か月はサイクルごとに心電図とトロポニン。ICI を止め mPSL 1 g/日を3〜5日。不安定なら確定を待たずに mPSL 0.5〜1 g の静注を考慮する（p.75〜76）</td><td>疑えば24時間以内に診断のトリアージ I/C。ICI の中止と高用量ステロイド I/C（2022：mPSL 500〜1000 mg を少なくとも3日）。効かなければ二次の免疫抑制 IIa/C、劇症・重症なら IIb/C</td><td>12週以内に ICI を受けた人の新しい症状・不整脈・トロポニン上昇で疑う。mPSL 1000 mg を3〜5日、24時間で反応がなければ二次の薬を考える</td></tr>
+          <tr><td><b>mRNA ワクチン後</b></td><td>2回目の数日以内に多い。副反応疑いの報告頻度（ブライトン分類1〜5、12歳以上）は 100万回あたり心筋炎がファイザー 1.2・モデルナ 2.4、心膜炎が 0.4・0.6（厚労省 第104回 部会、2024年8月時点）</td><td>本文は短い記述だけで推奨表の行はない。中期の経過は良い</td><td>2回目の2〜3日後の胸痛が多い。12〜29歳男性で 100万回あたり 40.6件。後で心筋炎・心膜炎を起こした人には追加接種をしない（2022年時点の CDC、ACC 2022 による）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>ICI 心筋炎は筋炎・重症筋無力症と重なる</b>：複視・眼瞼下垂・筋力低下も症状に含める（ESC 2022 の診断基準）。日本の ICI 心筋炎の二次治療の薬（インフリキシマブ・MMF・アバタセプト・ATG）はどれも心筋炎の効能がなく、インフリキシマブは「うっ血性心不全」に禁忌</li>
+          <li><b>ワクチン後の入院</b>：米国 ACC 2022 は、胸痛・トロポニン上昇・心電図か画像の異常・気になる不整脈・血行動態の不安定のどれかがあれば入院して監視する。日本の厚労省の部会は、心筋炎・心膜炎を副反応疑い報告基準の事象に定めている。第104回の資料は「新たな懸念は認められない」と考えてよいかを論点に挙げた（資料1-8 p.18）</li>
+          <li><b>薬で起こる心筋炎</b>：日本の心筋炎 GL 2023 表42 は、ICI やアントラサイクリンに加えて、コルヒチン・アロプリノールなどの痛風の薬も挙げる</li>
+          <li><b>公費</b>：心筋炎は指定難病に入っていない（巨細胞性・好酸球性も対象外。ただし背景が好酸球性多発血管炎性肉芽腫症なら、その病名で指定難病になりうる）。小児慢性特定疾病には慢性心筋炎（告示番号93）がある</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="life">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Exercise and follow-up</span><span class="lg-secttl__jp">運動制限と経過観察</span></div><span class="fd__sum fdx">日本は成人の心筋炎で発症から6か月の激しい運動を避けることを考慮してよい（IIb）、欧州 2025 は寛解まで少なくとも1か月、個別に控える（I/C）、米国 ECDP はステージ C・D で激しい運動・競技を3〜6か月控えるとする。発症早期に LVEF &lt;50% なら心保護薬を考慮（日本 IIa）、ICD の判断は3〜6か月以降。資料ごとの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心筋に炎症が残っているうちの激しい運動は、不整脈と突然死につながります。どれだけ休めばよいかを示すデータは少なく、欧州 2025 は以前の 3〜6か月という期間を「恣意的」とし、寛解を確かめて個別に決める形に変えました（12.5）。日本は、心筋炎のあと6か月という期間を残しています。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>資料</th><th>心筋炎</th><th>心膜炎</th></tr></thead>
+        <tbody>
+          <tr><td><b>日本</b></td><td>成人は発症から6か月は激しい運動を避けることを考慮してよい（IIb、表29）。小児の競技は最低でも数か月以上たってから。急性・活動性の心筋炎は運動負荷試験と運動療法の絶対禁忌（リハビリ GL 2021 表23・24）</td><td>高リスクの急性心膜炎は、心エコーが正常化してから運動制限を解く（超音波 GL p.75、解く判断の心エコー IIa/C）。急性・活動性の心膜炎も運動負荷試験と運動療法の絶対禁忌（リハビリ GL 2021 表23・24）。月数を書いた日本の GL はない</td></tr>
+          <tr><td><b>欧州 2025</b></td><td colspan="2">アスリートも非アスリートも、寛解まで少なくとも1か月、個別に運動を控える（I/C、推奨表26）。寛解は症状が消え、CRP・トロポニン・心電図・心膜液・MRI の炎症が正常化すること。心筋炎では運動負荷と Holter も確かめる。MRI は6か月以内に見直し、仕事への復帰の判断に使う</td></tr>
+          <tr><td><b>米国</b></td><td>ステージ C・D は激しい運動・競技を3〜6か月控え、復帰の前に MRI か心エコー・24時間心電図・運動負荷試験を確かめる（ECDP）。競技アスリートで LV 機能が保たれていれば、症状が消えて4〜6週で復帰を考えうる。ただし MRI か血液検査で炎症が消え、Holter と運動負荷試験で問題になる不整脈がないことが条件。LV 機能が落ちていた人は、症状のない期間が3か月以上あり、LV 機能が正常に戻り、炎症が消え、問題になる不整脈がないことがすべて要る（AHA/ACC 2025 競技参加 表7）</td><td>診断か再燃から少なくとも1か月、寛解まで、どんな活動でも心拍 100/分未満に抑える（ACC 2025 CCG、Recommended）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>心機能が落ちた心筋炎の薬</b>：日本は、発症早期に LVEF &lt;50% なら HFrEF に準じた心保護薬を考慮し（IIa、表29）、LVEF が 50% 以上に戻っても少なくとも6か月は続けることを考える（p.53）。≧50% の人に始めるのは「考慮してもよい」（IIb）。欧州 2025 は、LV 機能が戻ってから少なくとも6か月は心不全の治療を続けることと、急性心筋炎（とくにトロポニン上昇例）にβ遮断薬を少なくとも6か月使うことを IIa/C とする。症状が消えても、心電図と心エコーを含む定期診察を長く続ける（日本 IIa、表29）</li>
+          <li><b>ICD は急がない</b>：ICD・CRT-D の判断は3〜6か月以降に行い、その間は着用型除細動器を考える（日本 IIa、表30）。欧州も3〜6か月待ってリスクを見直す（Fig 17）</li>
+          <li><b>フォローの時期</b>：米国 ECDP は、低リスクのステージ C は2〜4週と6か月に心エコー、ステージ D と中・高リスクは2〜4週で診察と検査、6か月で MRI とする。2〜4週の心エコーは、巨細胞性を示す LV 機能の悪化を拾うため</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">ワクチン後の胸痛と ST 上昇で STEMI・心膜炎・心筋炎を見分けて入院を決める問い、欧州で I/A のコルヒチンを日本で使うときの説明と量の問い、タンポナーデで陽圧換気をすると何が起きるかと、解離のときに先に考えることの問い。Q1・Q2 の答えは日本、米国・欧州、教えるポイントの順に開く。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>22歳男性、mRNA ワクチン2回目の3日後に胸痛。下壁と前胸部に ST 上昇、hsTnT 上昇。STEMI・心膜炎・心筋炎をどう見分け、何で入院を決めるか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：ST 上昇が広い誘導で凹型のことが多く、鏡面像を伴わず PR 低下があれば心膜炎を考えるが、心筋炎では限局した ST 上昇もある（心筋炎 GL 2023 p.25）。トロポニンが上がっているので冠動脈造影か冠動脈 CT で ACS を除き、安定していれば MRI（I/A）。心筋炎なら 48時間以上の入院観察（IIa）</li>
+          <li><b>米国・欧州</b>：米国 ACC 2022 は、胸痛・トロポニン上昇・心電図か画像の異常・気になる不整脈・血行動態の不安定のどれかがあれば入院して監視する。欧州 2025 はリスクの区分（LVEF・不整脈・LGE）で入院の場所を決める</li>
+          <li><b>教えるポイント</b>：トロポニンが上がった時点で、心膜炎だけの話ではなくなる。若い男性のワクチン後でも、冠動脈を見る手順は省かない（全体の地図）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>急性心膜炎に、欧州は NSAIDs＋コルヒチンを I/A で勧める。日本でコルヒチンを使うとき、何を説明し、量をどう決めるか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：心膜炎の効能がなく適応外で、ACS GL 2018 は保険適用外と書く。量は欧州の 0.5 mg 1日1〜2回なら日本の上限（1日 1.5 mg）の内側。肝・腎の障害があって強い CYP3A4 阻害薬（クラリスロマイシンなど）か P 糖蛋白阻害薬を飲んでいれば禁忌、重度の腎障害は原則避ける。肝・腎の障害がなくても、強い CYP3A4 阻害薬やベラパミル・ジルチアゼムと併用するときは減量か低用量から始める（添文 10.2）</li>
+          <li><b>米国・欧州</b>：欧州は 70 kg 未満か高度の腎機能低下で 0.5 mg 1日1回、3〜6か月。米国は 0.6 mg 錠で、強い阻害薬と併用なら 0.3〜0.6 mg/日へ減らすことを考える（ACC 2025 Table 6）。米国でもコルヒチンに心膜炎の効能はない</li>
+          <li><b>教えるポイント</b>：同じ I/A の薬でも、日本では効能・保険・添文の禁忌で考える順番が変わる。NSAIDs の量も日本の標準量の3〜4倍になる（心膜炎の薬の章の表）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>心タンポナーデで血圧 80 mmHg、呼吸が苦しそう。穿刺の準備中に挿管して陽圧換気をすると何が起きるか？ 原因が大動脈解離だったら、何を先に考えるか？</summary><div>
+        <ul class="kp">
+          <li><b>しくみ</b>：タンポナーデの心臓は、高い静脈圧で心膜の圧に逆らって血液を受け入れている。陽圧換気で胸腔内圧が上がると静脈還流が減り、拍出がさらに落ちる。欧州 2025 は陽圧換気と利尿薬を避け、輸液でつなぐとする（本文 11.8.3）</li>
+          <li><b>解離・心破裂</b>：血性の心膜液の元を止めるのは手術なので、外科への連絡を先に考える。欧州は、心膜腔への出血を伴う緊急時に外科的なドレナージを挙げる（ESC 2015・2025 本文）。解離では、ごく少量の制御した排液で一時的に安定させ、血圧を 90 mmHg 前後に保つことを試みてよいとする（ESC 2015 5.6）。日本と米国の解離の扱いは<a href="../急性大動脈解離_ACC-AHA-ESC-JCS/急性大動脈解離_クイックリファレンス.html#typea">急性大動脈解離</a>のページにある</li>
+          <li><b>教えるポイント</b>：last-drop 現象のため、少し抜くだけで大きく楽になる一方、少したまるだけで崩れる（心タンポナーデの章の模式図）</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会の心筋炎 GL 2023・循環器超音波検査 GL 2021・ACS GL 2018・心不全 GL 2025、2025 ESC GL、ACC の心膜炎 CCG 2025 と心筋炎 ECDP 2024、PMDA の電子添文、主要試験など、合わせて21件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会. 2023年改訂版 心筋炎の診断・治療に関するガイドライン（2023年3月発行、3月17日更新・正誤表反映。表8・13〜15・17・20・21・24〜27・29・30・33〜36・42・44・45、図4・21・23、CQ1〜3、p.16〜86）</li>
+        <li>日本循環器学会. 2021年改訂版 循環器超音波検査の適応と判読ガイドライン（2021年3月発行、8月更新。第14章「心膜疾患」、表54〜56、p.74〜76）</li>
+        <li>日本循環器学会. 急性冠症候群ガイドライン（2018年改訂版）（p.18・23・26・73「11.2 急性心膜炎」、2022年12月正誤表反映）</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（2025年3月発行、2026年11月更新。推奨表10・39・47、p.101・110・112）</li>
+        <li>日本循環器学会ほか. 2023年 JCS/JSCVS/JCC/CVIT フォーカスアップデート版 PCPS/ECMO/循環補助用心内留置型ポンプカテーテルの適応・操作（図2・3、p.6〜16、2024年7月正誤表反映）</li>
+        <li>日本循環器学会／日本心臓リハビリテーション学会. 2021年改訂版 心血管疾患におけるリハビリテーションに関するガイドライン（表23・24、p.36〜37）</li>
+        <li>日本臨床腫瘍学会／日本腫瘍循環器学会. Onco-cardiology ガイドライン（2023年3月、FRQ 6-1・BQ 6-2）</li>
+        <li>厚生労働省. 第104回 厚生科学審議会予防接種・ワクチン分科会副反応検討部会（合同）資料1-8「副反応疑い報告の状況について」（2024年10月25日、p.17）。小児慢性特定疾病情報センター 慢性心筋炎・慢性心膜炎・収縮性心膜炎。指定難病一覧（令和8年4月時点）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：コルヒチン錠0.5mg「タカタ」（2026年6月）、アスピリン「ヨシダ」（2026年1月）、バイアスピリン錠（2026年10月）、ブルフェン錠（2024年10月）、ナイキサン錠（2025年4月）、ロキソニン錠（2025年3月）、インテバン坐剤（2024年10月）、プレドニン錠（2026年3月）、ソル・メドロール静注用（2026年3月）、献血ヴェノグロブリン IH（2026年7月）、イラリス皮下注射液（2026年10月）、キネレット皮下注（2026年8月）、セルセプトカプセル（2026年3月）、オレンシア点滴静注用（2026年5月）、サイモグロブリン点滴静注用（2026年7月）、レミケード点滴静注用（2026年4月）</li>
+        <li>Schulz-Menger J, et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Eur Heart J. 2025;46:3952–4041. doi:10.1093/eurheartj/ehaf192（本文 3.3・6.1・6.3.2.1・9.6.2・11.8・12.2・12.5、Table 14、Figure 7・9・12・13・16・17、推奨表24・26、学会公式スライドセット）</li>
+        <li>Adler Y, et al. 2015 ESC Guidelines for the diagnosis and management of pericardial diseases. Eur Heart J. 2015;36:2921–2964（3.1・3.3・3.4・3.6・3.7・5.3・5.4）</li>
+        <li>Lyon AR, et al. 2022 ESC Guidelines on cardio-oncology. Eur Heart J. 2022;43:4229–4361（ICI 心筋炎の定義と推奨、Figure 28、学会公式スライドセット）</li>
+        <li>Wang TKM, et al. 2025 Concise Clinical Guidance: ACC Expert Consensus Statement on the Diagnosis and Management of Pericarditis. J Am Coll Cardiol. 2025;86:2691–2719（4.2・4.3、Table 5・6・9・11・12、Figure 5・8）</li>
+        <li>Drazner MH, et al. 2024 ACC Expert Consensus Decision Pathway on Strategies and Criteria for the Diagnosis and Management of Myocarditis. J Am Coll Cardiol. 2025;85:391–431（4.1・4.2・4.4・4.6・4.7、Table 3、Figure 5・6・9・11）</li>
+        <li>Gluckman TJ, et al. 2022 ACC Expert Consensus Decision Pathway on Cardiovascular Sequelae of COVID-19 in Adults. J Am Coll Cardiol. 2022;79:1717–1756</li>
+        <li>Kim JH, et al. Competitive Sports Participation in Athletes With Cardiovascular Abnormalities: A Scientific Statement From the AHA and ACC. J Am Coll Cardiol. 2025;85:1059–1108（表7）</li>
+        <li>Kociol RD, et al. Recognition and Initial Management of Fulminant Myocarditis: A Scientific Statement From the AHA. Circulation. 2020;141:e69–e92</li>
+        <li>Brahmer JR, et al. Society for Immunotherapy of Cancer (SITC) clinical practice guideline on immune checkpoint inhibitor-related adverse events. J Immunother Cancer. 2021;9:e002435</li>
+        <li>Ferreira VM, et al. Cardiovascular Magnetic Resonance in Nonischemic Myocardial Inflammation: Expert Recommendations. J Am Coll Cardiol. 2018;72:3158–3176（改訂 Lake Louise 基準）</li>
+        <li>FDA 承認ラベル（DailyMed）：Arcalyst（2026年11月）、Kineret（2026年4月）、Colcrys・Mitigare・Lodoco（コルヒチン）</li>
+        <li>主要試験：COPE（Circulation 2005;112:2012）、CORE（Arch Intern Med 2005;165:1987）、CORP（Ann Intern Med 2011;155:409）、ICAP（N Engl J Med 2013;369:1522）、CORP-2（Lancet 2014;383:2232）、AIRTRIP（JAMA 2016;316:1906）、RHAPSODY（N Engl J Med 2021;384:31）、RHAPSODY 長期延長（J Am Heart Assoc 2024;13:e032516）、Myocarditis Treatment Trial（N Engl J Med 1995;333:269）、TIMIC（Eur Heart J 2009;30:1995）、IMAC（Circulation 2001;103:2254）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。欧州 2025 GL と米国 ACC の2文書は出版社のページの本文で確かめ、頁番号の代わりに節・表・図の番号を書きました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
