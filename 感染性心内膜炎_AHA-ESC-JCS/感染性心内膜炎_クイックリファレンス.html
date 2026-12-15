@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>感染性心内膜炎 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 感染性心内膜炎：模式図の部品 ---- */
+    .dgm__svg .la { fill: color-mix(in srgb, var(--lg-green) 8%, #fff); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .lv { fill: color-mix(in srgb, var(--lg-green) 14%, #fff); stroke: var(--lg-green); stroke-width: 1.2; }
+    .dgm__svg .ao { fill: none; stroke: var(--lg-line); stroke-width: 10; stroke-linecap: round; }
+    .dgm__svg .lf { fill: none; stroke: var(--lg-ink); stroke-width: 4; stroke-linecap: round; }
+    .dgm__svg .veg { fill: var(--lg-amber); stroke: color-mix(in srgb, var(--lg-amber) 70%, #000); stroke-width: 1; }
+    .dgm__svg .jet { fill: none; stroke: var(--lg-amber); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 5; opacity: .9; }
+    .dgm__svg .abs { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1.6; stroke-dasharray: 3 2; }
+    .dgm__svg .emb { fill: var(--lg-amber); stroke: none; }
+    .dgm__svg .tl { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.2; }
+    .dgm__svg .bar { fill: color-mix(in srgb, var(--lg-green) 14%, #fff); stroke: var(--lg-green); stroke-width: 1; }
+    .dgm__svg .cnt { fill: none; stroke: var(--lg-green); stroke-width: 5; stroke-linecap: round; }
+    .dgm__svg .mk { fill: none; stroke: var(--lg-ink); stroke-width: 1.4; stroke-dasharray: 3 2; }
+    .dgm__svg .op { fill: none; stroke: var(--lg-amber); stroke-width: 2; }
+    .dgm__svg .bc { fill: var(--lg-amber); stroke: none; }
+    .dgm__svg .bcn { fill: #fff; stroke: var(--lg-green); stroke-width: 1.6; }
+    .dgm__svg text.m { text-anchor: middle; }
+    /* 流れ図・表 */
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    .tbl td.num, .tbl th.num { text-align: center; white-space: nowrap; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="感染性心内膜炎">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Infective Endocarditis</span>
+      <h1 class="lg-pagehead__ttl">感染性心内膜炎</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べた、学ぶ・教えるためのページです。抗菌薬の前に血液培養を3セット採る理由、治療期間を血液培養が陰性になった日から数える理由、抗菌薬の途中でも手術に進む3つの理由、日本が予防投与を中等度リスクまで広げている理由を中心に扱います。弁ごとの病気の重さと手術の時期は<a href="../僧帽弁閉鎖不全症_ACC-AHA-ESC-JCS/僧帽弁閉鎖不全症_クイックリファレンス.html#acute">僧帽弁閉鎖不全症</a>・<a href="../大動脈弁閉鎖不全症_ACC-AHA-ESC-JCS/大動脈弁閉鎖不全症_クイックリファレンス.html#acute">大動脈弁閉鎖不全症</a>・<a href="../僧帽弁狭窄症_ACC-AHA-ESC-JCS/僧帽弁狭窄症_クイックリファレンス.html">僧帽弁狭窄症</a>・<a href="../内科Overview/CV-20_大動脈弁狭窄症.html">大動脈弁狭窄症</a>、心不全の初期治療は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#cause">急性心不全</a>、発熱と胸痛のほかの原因は<a href="../心膜炎・心筋炎_ACC-ESC-JCS/心膜炎・心筋炎_クイックリファレンス.html">心膜炎・心筋炎</a>のページにあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">感染性心内膜炎を疑ったら、抗菌薬の前に血液培養を3セット採り、心エコーで疣腫を探す。<br>心不全・制御できない感染・塞栓の危険のどれかがあれば、抗菌薬の途中でも早く手術を考える。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">血液培養</span><span class="fdx">好気ボトルと嫌気ボトルの2本で1セットとし、少なくとも3セット採る（日本 p.22〜23）。</span></li><li><span class="tag fdx">心エコー</span><span class="fdx">疑えば全員に経胸壁心エコー（TTE）を行い（I/B）、画像が悪い・人工弁やデバイスがある・TTE が陰性なら経食道心エコー（TEE）を行う（I/B）。</span></li><li><span class="tag fdx">診断</span><span class="fdx">診断は 2023 Duke-ISCVID 基準で、大基準2つ、大基準1つと小基準3つ、または小基準5つで確診とする（表7）。</span></li><li><span class="tag fdx">期間</span><span class="fdx">期間は血液培養が陰性になった日から数える（p.41〜42）。</span></li><li><span class="tag fdx">手術</span><span class="fdx">心不全・制御できない感染・塞栓の危険のどれかがあれば、抗菌薬の途中でも早期手術を考える（推奨表14）。</span></li><li><span class="tag fdx">予防</span><span class="fdx">日本は高度リスク群に加えて、弁膜症や大動脈二尖弁などの中等度リスク群にも歯科処置前の予防投与を考える（IIa/C・IIb/C）。</span></li></ul>
+
+      <figure class="dgm" id="dgmMech"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>疣腫が起こす3つのことが、そのまま早期手術の3つの理由になる</b><span>模式図（大きさは実際の比率ではない）。疣腫は、弁や心内膜についた細菌と血小板・フィブリンの塊。日本の GL は、早期の外科治療を考える病態を、進行するうっ血性心不全・治療抵抗性の感染・塞栓症の危険の3つとし、1つでもあれば内科治療を続けず速やかに手術を考えるとする（日本 IE GL 2026 p.59・推奨表14）。米国と欧州も同じ3つで手術の適応を分ける</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="弁が壊れる模式図。僧帽弁の弁尖についた疣腫が弁を壊し、左室から左房へ血液が逆流する"><ellipse class="la" cx="62" cy="36" rx="38" ry="22"/><path class="ao" d="M100 82C104 56 112 34 132 24"/><path class="lv" d="M30 70C30 112 48 146 80 146C112 146 130 112 130 70Z"/><path class="lf" d="M44 70C50 76 56 82 60 92"/><path class="lf" d="M86 70C80 76 74 82 70 92"/><ellipse class="veg" cx="62" cy="94" rx="7" ry="5.6"/><path class="jet" d="M66 76C66 60 72 46 80 34"/><text x="4" y="156">左室</text><text x="4" y="14">左房</text><text x="156" y="14" class="e">大動脈</text></svg><b>弁が壊れる</b><span>弁の穿孔や腱索の断裂で急に逆流する</span><em class="dgm__chip" data-pre="手術の理由：">心不全</em><small>大動脈弁の IE に多い</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="感染が弁の外へ広がる模式図。大動脈弁の根元の弁輪に膿瘍ができ、抗菌薬が届きにくくなる"><ellipse class="la" cx="62" cy="36" rx="38" ry="22"/><path class="ao" d="M100 82C104 56 112 34 132 24"/><path class="lv" d="M30 70C30 112 48 146 80 146C112 146 130 112 130 70Z"/><path class="lf" d="M44 70C50 76 56 82 60 92"/><path class="lf" d="M86 70C80 76 74 82 70 92"/><ellipse class="veg" cx="98" cy="74" rx="6" ry="4.8"/><circle class="abs" cx="112" cy="58" r="11"/><text x="4" y="156">左室</text><text x="4" y="14">左房</text><text x="156" y="14" class="e">弁輪の膿瘍</text></svg><b>感染が弁の外へ広がる</b><span>弁輪の膿瘍・仮性瘤・瘻孔</span><em class="dgm__chip" data-pre="手術の理由：">制御できない感染</em><small>新しい房室ブロックが合図になる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="疣腫が飛ぶ模式図。疣腫のかけらが血流に乗り、脳や脾臓、腎臓の動脈を詰まらせる"><ellipse class="la" cx="62" cy="36" rx="38" ry="22"/><path class="ao" d="M100 82C104 56 112 34 132 24"/><path class="lv" d="M30 70C30 112 48 146 80 146C112 146 130 112 130 70Z"/><path class="lf" d="M44 70C50 76 56 82 60 92"/><path class="lf" d="M86 70C80 76 74 82 70 92"/><ellipse class="veg" cx="62" cy="94" rx="7" ry="5.6"/><path class="go" d="M70 96C96 100 120 70 140 40" marker-end="url(#dgmA)"/><circle class="emb" cx="146" cy="32" r="4"/><text x="4" y="156">左室</text><text x="4" y="14">左房</text><text x="156" y="14" class="e">脳・脾臓へ</text></svg><b>疣腫が飛ぶ</b><span>脳・脾臓・腎臓・四肢の動脈を詰まらせる</span><em class="dgm__chip is-hot" data-pre="手術の理由：">塞栓症の予防</em><small>治療開始から2週間に多い</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">「抗菌薬の前に血液培養を3セット」「心エコーで疣腫を探し、診断基準に当てる」「菌に合わせた抗菌薬と、手術の3つの理由」の3ステップと、落とし穴3つ（熱だけで抗菌薬を始めない・MSSA にセフトリアキソンを使わない・予防投与の範囲は日本と米欧で違う）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">感染性心内膜炎（IE）の診かたは、この3ステップに沿って考えると整理できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>抗菌薬の前に血液培養を3セット</b><span>好気ボトルと嫌気ボトルの2本で1セットとし、少なくとも3セット採る（日本 p.22〜23）。敗血症や急性心不全では抗菌薬を遅らせず、3セット（最低2セット）を採ってすぐ始める。日本で培養が陰性になるいちばんの理由は、先に入った抗菌薬である（p.45）。</span></li>
+        <li><span class="kp1__no">2</span><b>心エコーで疣腫を探し、診断基準に当てる</b><span>疑えば全員に経胸壁心エコー（TTE）を行い（I/B）、画像が悪い・人工弁やデバイスがある・TTE が陰性なら経食道心エコー（TEE）を行う（I/B）。診断は 2023 Duke-ISCVID 基準で、大基準2つ、大基準1つと小基準3つ、または小基準5つで確診とする（表7）。</span></li>
+        <li><span class="kp1__no">3</span><b>菌に合わせた抗菌薬と、手術の3つの理由</b><span>菌が分かるまでは経験的治療で始め（IIb/C）、菌が分かれば菌ごとの薬に変える。期間は血液培養が陰性になった日から数える（p.41〜42）。心不全・制御できない感染・塞栓の危険のどれかがあれば、抗菌薬の途中でも早期手術を考える（推奨表14）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>熱だけで抗菌薬を始めない</b>：弁膜症や人工弁のある人の説明のつかない発熱では、血液培養の前に抗菌薬を使わない（米国 3: Harm）。経口の抗菌薬を数日飲んだだけでも培養が陰性になり、診断が遅れる。日本の GL も、発熱時の安易な抗菌薬の服用を避けるよう本人とかかりつけ医に伝えるとする（p.66）</li>
+          <li><b>MSSA にセフトリアキソンを使わない</b>：黄色ブドウ球菌への力が弱く、治療に失敗しやすい（日本 III）。MSSA の第一選択はセファゾリンで、米欧の第一選択のナフシリン・オキサシリンは日本では使えない。ダプトマイシンの電子添文は、MRSA で成人の右心系 IE に限り 6 mg/kg と書く。GL の 8〜10 mg/kg や左心系への使用は保険適用外になる</li>
+          <li><b>予防投与の範囲は日本と米欧で違う</b>：日本は高度リスク群に加えて、弁膜症や大動脈二尖弁などの中等度リスク群にも歯科処置前の予防投与を考える（IIa/C・IIb/C）。米国と欧州は高リスクに限る。ただし日本で予防投与は保険診療上は正式に認められておらず（p.73）、予防を効能に持つ薬もない</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>感染性心内膜炎は、弁や心臓の内側に、菌と血小板とフィブリンの塊ができる病気です。この塊を疣腫と呼びます。日本では院内死亡がおよそ15%と、いまも重い病気です。
+
+まず、疑えるかどうかが勝負です。人工弁やペースメーカがある人、IE にかかったことがある人、弁膜症や先天性心疾患のある人、透析の人に、説明のつかない熱が続いたら疑います。新しい心雑音、脳梗塞、脾梗塞、黄色ブドウ球菌の菌血症もきっかけです。
+
+疑ったら、抗菌薬の前に血液培養を採ります。好気と嫌気のボトルで1セット、これを少なくとも3セットです。菌は弁から絶えず血液に流れているので、熱が上がるのを待つ必要はありません。ただ、ショックや心不全があれば、3セットを手早く採って、抗菌薬をすぐ始めます。先に抗菌薬を飲んでいると、培養は陰性になりやすくなります。
+
+次に心エコーです。全員に経胸壁で見て、画像が悪いとき、人工弁やデバイスがあるとき、陰性でも疑いが残るときは経食道で見ます。陰性でも、3日から7日後にもう一度見ます。診断は Duke-ISCVID 基準で、血液培養と画像の大基準を軸に判定します。
+
+黄色ブドウ球菌の菌血症は、とくに IE を探す相手です。米国と欧州の合意では全員に経胸壁で見て、塞栓や心内デバイスがある、48時間たっても培養が陽性、といった所見があれば経食道まで進みます。VIRSTA というスコアで3点以上なら、経食道を急ぐ目安です。日本の指針はスコアの名前を挙げていないので、ここは欧米の考え方として覚えます。
+
+抗菌薬は、菌が分かるまでは経験的に始めます。自己弁なら、日本ではアンピシリン・スルバクタムとセフトリアキソンが一案です。菌が分かったら、菌に合わせて変えます。黄色ブドウ球菌なら、MSSA はセファゾリン、MRSA はバンコマイシンかダプトマイシンです。期間は、抗菌薬を始めた日ではなく、血液培養が陰性になった日から数えます。だから、治療を始めたら、陰性になるまで血液培養を繰り返します。
+
+そして毎日、手術の3つの理由を見直します。弁が壊れて起きる心不全、弁の外へ広がる制御できない感染、それに疣腫が飛ぶ塞栓の危険です。塞栓は治療の最初の2週間に多いので、手術で防ぐなら早いほど意味があります。どれかがあれば、抗菌薬の途中でも、心臓外科のある施設に早く相談します。脳梗塞があっても小さければ手術を遅らせず、脳出血があるときは出血が広がっているかで時期を決めます。
+
+最後に予防です。日本は高度リスクだけでなく、中等度リスクの人にも歯科処置の前の予防投与を考えます。米国と欧州は高リスクだけです。量は、アモキシシリン2グラムを処置の前に1回です。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従い、GL の量が添付文書と違う所はそう書きました。日本は 2026 年改訂版の感染性心内膜炎診療 GL（12月11日の更新版・正誤表を反映）を正本とし、MRSA は 2024 年の MRSA 感染症の診療 GL を並べました。JAID/JSC 感染症治療ガイド 2023 は本文を確かめていません。米国の AHA の声明（2015 年版・2021 年の予防・2026 年の新版）は本文を確かめられなかったので、米国の列は ACC/AHA 2020 弁膜症 GL の第12章、2023 Duke-ISCVID 基準、2026 年の IDSA/ESCMID の黄色ブドウ球菌菌血症の合意声明で書き、米国の薬の量は載せていません。欧州 2023 GL は公式のスライドで推奨を確かめ、頁の代わりにスライドの番号（s）を書きました。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="診断基準"><span class="n">2</span>早見：診断基準（Duke-ISCVID）</a></li>
+      <li><a href="#suspect" data-short="疑う"><span class="n">3</span>疑う・血液培養</a></li>
+      <li><a href="#sab" data-short="SAB"><span class="n">4</span>黄色ブドウ球菌菌血症で IE を探す</a></li>
+      <li><a href="#image" data-short="画像"><span class="n">5</span>心エコーとほかの画像</a></li>
+      <li><a href="#abx" data-short="抗菌薬"><span class="n">6</span>抗菌薬：経験的治療・菌ごと・期間</a></li>
+      <li><a href="#oral" data-short="経口"><span class="n">7</span>経口への切り替え（POET）</a></li>
+      <li><a href="#surg" data-short="手術"><span class="n">8</span>手術の適応と時期</a></li>
+      <li><a href="#neuro" data-short="脳"><span class="n">9</span>脳の合併症と手術・抗血栓薬</a></li>
+      <li><a href="#device" data-short="デバイス"><span class="n">10</span>デバイス・右心系・TAVI</a></li>
+      <li><a href="#prev" data-short="予防"><span class="n">11</span>予防：歯科処置の前の抗菌薬</a></li>
+      <li><a href="#fu" data-short="退院後"><span class="n">12</span>治療の終わりと退院後</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">13</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Map</span><span class="lg-secttl__jp">全体の地図：血液培養と心エコーで診断し、手術の理由を毎日見直す</span></div>
+      <p class="why"><b>なぜ</b>IE の診断は、血液培養と心エコーの2本の柱でできています。どちらも抗菌薬の前に始めないと、あとから取り戻せません。日本も米国・欧州も流れは同じで、違うのは使う診断基準と、TTE が陽性でも TEE を全員に行うかどうかです。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>全体の地図：血液培養と心エコーで診断し、手術の理由を毎日見直す</b><span>日本は IE GL 2026 の図2・表7・推奨表1、米国は ACC/AHA 2020 の 12.2、欧州は ESC 2023 のスライド s52〜61 から、このページで並べた。診断基準の項目は問いの真上の枠にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（IE GL 2026）</p><div class="fc__box"><span class="fc__t">リスクの高い人の熱・新しい雑音・塞栓</span><span class="fc__sub">人工弁・デバイス・IE の既往など（3章）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">抗菌薬の前に血液培養3セット</span><span class="fc__sub">重症なら採ってすぐ抗菌薬（3章）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">TTE、必要なら TEE</span> <span class="fc__cls">I/B</span><span class="fc__sub">画像が悪い・人工物・TTE 陰性で TEE</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">Duke-ISCVID の大基準と小基準（表7。2章）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">大基準 A 微生物</span><span class="fc__sub"><span class="addrs">典型菌が2セット以上<br>非典型菌は3セット以上</span></span></div><div class="fc__box"><span class="fc__t">大基準 B 画像</span><span class="fc__sub"><span class="addrs">疣腫・膿瘍・穿孔など<br>新しい逆流・人工弁の離開<br>PET/CT の集積</span></span></div><div class="fc__box"><span class="fc__t">大基準 C 手術</span><span class="fc__sub"><span class="addrs">術中に IE の所見</span></span></div><div class="fc__box"><span class="fc__t">小基準 A〜D</span><span class="fc__sub"><span class="addrs">素因・38.0℃以上の熱<br>血管現象・免疫学的現象</span></span></div><div class="fc__box"><span class="fc__t">小基準 E〜G</span><span class="fc__sub"><span class="addrs">大基準に届かない微生物<br>植込み3か月以内の PET<br>新しい雑音（エコーがないとき）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>大基準2つ、大1＋小3、または小5？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>満たす</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">確診：菌に合わせた抗菌薬</span><span class="fc__sub">期間は陰性化の日から（6章）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>満たさない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">可能性は再検し、疑わしければ治療を考える</span><span class="fc__sub">否定的でも疑いが残れば再検（心エコーは3〜7日後）</span></div></div></div></div></div><div class="fc__box fc__box--info"><span class="fc__t">毎日見直す：手術の3つの理由</span><span class="fc__sub">心不全・制御できない感染・塞栓（8章）</span></div><p class="fc__foot">図2（診断アルゴリズム）と表7 から、このページで並べた。再検の日数は推奨表1（I/C）。可能性は大1＋小1、または小3。臨床的に疑わしければ、可能性の段でも IE として治療を考える（図2）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（ACC/AHA 2020）と欧州（ESC 2023）</p><div class="fc__box"><span class="fc__t">説明のつかない熱・新しい左心系の逆流</span> <span class="fc__cls">米 1/B-NR</span><span class="fc__sub">新しい逆流なら血液培養2セット以上</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">TTE、決まらなければ TEE</span> <span class="fc__cls">米 1・欧 I</span><span class="fc__sub">欧州は TTE 陽性でも TOE（I/C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">診断基準の大項目（米国＝修正 Duke、欧州＝2023 ESC 修正 Duke）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">微生物</span><span class="fc__sub"><span class="addrs">典型菌が2セット<br>欧州：12時間超あけた2セット以上の<br>持続陽性も</span></span></div><div class="fc__box"><span class="fc__t">画像</span><span class="fc__sub"><span class="addrs">米国：心エコー<br>欧州：心エコー・心臓 CT・<br>PET/CT・WBC SPECT/CT</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>大基準2つ、大1＋小3、または小5？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>満たす</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">確診：菌に合わせた抗菌薬</span><span class="fc__sub">米国は薬と量を AHA の声明に譲る</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>満たさない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">可能性なら画像を足す</span><span class="fc__sub">米：PET/CT 2a。欧：心臓 CTA I/B</span></div></div></div></div></div><div class="fc__box fc__box--info"><span class="fc__t">毎日見直す：手術の理由</span><span class="fc__sub">米 Heart Valve Team・欧 Endocarditis Team</span></div><p class="fc__foot">米国 2020 は修正 Duke 基準を使う（1/B-NR）。欧州の可能性は大1＋小1〜2、または小3〜4。欧州は入院時に確診・可能性に当てはまらなければ否定とする（s61）。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">診断基準の項目と判定の全部は、すぐ下の早見にあります。</p>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：診断基準（2023 Duke-ISCVID）</span></div>
+      <p class="lede">日本の GL は 2023 Duke-ISCVID 基準を、脚注を日本の診療に合わせて直して採用しました（表7、p.17）。病理の結果を待つと手遅れになりうるので、臨床的基準で確診なら IE として治療を始めます。基準に当てはまらなくても IE は否定しきれず、疑わしければ検査を繰り返します（p.17〜18）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>判定（日本 表7）</caption>
+        <thead><tr><th>判定</th><th>条件</th></tr></thead>
+        <tbody>
+          <tr><td><b>確診</b></td><td>病理学的基準（疣腫・心臓組織・摘出した人工弁やデバイス・動脈塞栓から菌を同定するか、組織で活動性の心内膜炎を確かめる）、または臨床的基準：<b>大基準2つ</b>、<b>大基準1つと小基準3つ</b>、<b>小基準5つ</b>のどれか</td></tr>
+          <tr><td><b>可能性</b></td><td>大基準1つと小基準1つ、または小基準3つ。臨床的に疑わしければ IE として治療を考え、検査を繰り返す（図2）</td></tr>
+          <tr><td><b>否定的</b></td><td>症状を説明できる確かな別の診断がある、抗菌薬4日未満で再発しない、抗菌薬4日未満のあとの手術・剖検で IE の所見がない、「可能性」に当てはまらない、のどれか</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>大基準（日本 表7。どれか1つで大基準1つ）</caption>
+        <thead><tr><th>大基準</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td><b>A 微生物：血液培養</b></td><td>IE を起こしやすい菌（典型菌）が独立した2セット以上から出る。まれにしか IE を起こさない菌なら3セット以上。採る間隔の条件はなくなった</td></tr>
+          <tr><td><b>A 微生物：ほかの検査</b></td><td>血液の PCR などで <i>Coxiella burnetii</i>・<i>Bartonella</i>・<i>Tropheryma whipplei</i> が陽性、<i>C. burnetii</i> の抗 phase I IgG 抗体価 &gt;1:800、<i>Bartonella</i> の IgG 抗体価 ≧1:800</td></tr>
+          <tr><td><b>B 画像：心エコー・心臓 CT</b></td><td>疣腫・弁の穿孔・弁瘤・膿瘍・仮性瘤・心内瘻孔のどれか、前の画像と比べて新しく出た有意な逆流、人工弁の新しい部分的な離開</td></tr>
+          <tr><td><b>B 画像：FDG PET/CT</b></td><td>自己弁・人工弁・リード・人工物の異常な集積。人工物は植込みから3か月以降に評価する。日本では IE に保険適用がない</td></tr>
+          <tr><td><b>C 手術</b></td><td>画像や病理の大基準を満たさないとき、手術中に肉眼で IE の所見を見る</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>小基準（日本 表7。7つ）</caption>
+        <thead><tr><th>小基準</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td><b>A 素因</b></td><td>IE の既往、人工弁（外科・カテーテル）、弁形成術後、先天性心疾患、中等度以上の弁逆流・狭窄、心臓植込み型電子デバイス（CIED）、閉塞性肥大型心筋症、注射薬の使用</td></tr>
+          <tr><td><b>B 発熱</b></td><td>38.0℃以上</td></tr>
+          <tr><td><b>C 血管現象</b></td><td>主要動脈の塞栓、敗血症性肺梗塞、脳膿瘍・脾膿瘍、感染性動脈瘤、頭蓋内出血、結膜出血、Janeway 病変、化膿性紫斑</td></tr>
+          <tr><td><b>D 免疫学的現象</b></td><td>免疫複合体型の糸球体腎炎、Osler 結節、Roth 斑、リウマチ因子</td></tr>
+          <tr><td><b>E 大基準に届かない微生物の所見</b></td><td>IE に合う血液培養陽性だが大基準を満たさない、心臓以外の無菌部位から IE に合う菌が出る</td></tr>
+          <tr><td><b>F 画像</b></td><td>人工物の植込みから3か月以内の FDG PET/CT の異常な集積</td></tr>
+          <tr><td><b>G 身体所見</b></td><td>心エコーが使えないときに限り、新しい逆流の心雑音（もとの雑音の変化は入らない）</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の表7 の脚注は、典型菌を黄色ブドウ球菌・<i>S. lugdunensis</i>・<i>E. faecalis</i>・<i>Granulicatella</i>・<i>Abiotrophia</i>・<i>Gemella</i>・HACEK・緑色レンサ球菌・栄養要求性レンサ球菌とし、人工弁では CoNS・<i>Corynebacterium</i> なども入れる（p.19）。原典の Duke-ISCVID はもっと広く、肺炎球菌と <i>S. pyogenes</i> を除くレンサ球菌を入れ、心内に人工物があれば <i>Cutibacterium acnes</i>・<i>Candida</i> なども入れる（Table 2）。修正 Duke 基準の感度はおよそ 80% で、欧州の多施設研究では修正 Duke 基準の 70% が Duke-ISCVID 基準で 84% に上がった（日本 p.17）。日本の GL は、欧州が陽性所見に入れた弁尖の肥厚を、偽陽性が増えるので入れていない（p.24）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>3つの基準の違い（どの基準を使っているか）</caption>
+        <thead><tr><th>項目</th><th>日本 2026（2023 Duke-ISCVID）</th><th>米国（ACC/AHA 2020）</th><th>欧州（2023 ESC 修正 Duke）</th></tr></thead>
+        <tbody>
+          <tr><td><b>使う基準</b></td><td>2023 Duke-ISCVID（脚注を日本向けに直した）</td><td>修正 Duke 基準（1/B-NR、e156）</td><td>2023 ESC 修正 Duke 基準（s57〜61）</td></tr>
+          <tr><td><b>血液培養の大基準</b></td><td>典型菌2セット以上。採る間隔の条件なし</td><td>修正 Duke のまま</td><td>典型菌2セット、または12時間超あけた2セット以上の持続陽性など。典型菌のリストは狭い</td></tr>
+          <tr><td><b>画像の大基準</b></td><td>心エコー・心臓 CT・FDG PET/CT</td><td>修正 Duke は心エコーだけ。possible IE で PET/CT を補助に（2a）</td><td>心エコー・心臓 CT・FDG PET/CT・白血球 SPECT/CT</td></tr>
+          <tr><td><b>手術の所見</b></td><td>大基準に入る</td><td class="none">入らない</td><td class="none">入らない</td></tr>
+          <tr><td><b>可能性の条件</b></td><td>大1＋小1、または小3</td><td>修正 Duke のまま</td><td>大1＋小1〜2、または小3〜4</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="sec sec--fold" id="suspect">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Suspect</span><span class="lg-secttl__jp">疑う・血液培養：熱の続くリスクの高い人で、抗菌薬の前に3セット</span></div><span class="fd__sum fdx">日本の表8 のリスクの高い人（IE の既往・弁膜症・人工弁・デバイス、血液透析・中心静脈カテーテルなど）の原因の分からない熱・新しい心雑音・塞栓で IE を疑う。抗菌薬の前に2本1セットを少なくとも3セット採り、敗血症や急性心不全では3セット（最低2セット）を採ってすぐ始める。専門施設に相談する目安、血液培養の表、培養陰性のとき。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>IE の症状は熱と倦怠感が中心で、ほかの感染症と見分けがつきません。だから、リスクの高い人の熱で IE を思いつけるかが最初の分かれ目になります。日本の GL は、非専門病院では「まず IE を疑うこと」が大事だと書きます（p.15）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>リスクの高い人（日本 表8）</b>：心臓では IE の既往・弁膜症・先天性心疾患・人工弁・植込み型デバイス、心臓以外では高齢者・口腔衛生不良や観血的な歯科治療の後・血液透析・中心静脈カテーテル。注射薬の使用は表8 にはなく、診断基準の小基準の素因に入る</li>
+          <li><b>疑うきっかけ</b>：原因の分からない敗血症、リスクのある人の発熱、新しい心雑音、脳卒中や脾梗塞などの塞栓、化膿性脊椎炎（p.21〜22・p.40）。脳卒中が最初の症状のこともある</li>
+          <li><b>血液培養</b>：好気・嫌気の2本で1セット、少なくとも3セット。熱が上がるのを待たなくてよい。採る間隔に一定の見解はない。7日間培養する（p.22〜23）</li>
+          <li><b>急ぐとき</b>：敗血症や急性心不全では抗菌薬を遅らせず、3セット（最低2セット）を採ってすぐ始める（p.23）</li>
+          <li><b>早く専門施設へ</b>：循環不全・呼吸不全、重症の弁逆流、人工弁や CIED、脳卒中・塞栓症、7日以上の抗菌薬でも血液培養が陽性なら、手術のできる施設に相談するか転院する（p.15）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：血液培養の取り方・汚染と見分ける・培養が陰性のとき</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>血液培養の取り方（日本 p.22〜23）</caption>
+          <thead><tr><th>項目</th><th>日本の記載</th></tr></thead>
+          <tbody>
+            <tr><td><b>本数</b></td><td>好気・嫌気の2本で1セット、少なくとも3セット。適切に3セット以上採れば陽性率は 96〜98%</td></tr>
+            <tr><td><b>採る場所</b></td><td>上肢の静脈が一般的。皮膚の常在菌の汚染と見分けやすいよう、できれば別々の場所から。カテーテルからの採血は汚染が多いので、できるだけ避ける</td></tr>
+            <tr><td><b>採る時期</b></td><td>菌血症は持続するので、熱や悪寒のときでなくてよい。セットの間隔に一定の見解はない</td></tr>
+            <tr><td><b>すでに抗菌薬が入っている</b></td><td>亜急性で敗血症や急性心不全がなければ、いったん休薬して採ることもある。休薬の期間は決まっていない</td></tr>
+            <tr><td><b>1セットだけ陽性</b></td><td>汚染である確率は、黄色ブドウ球菌 1%、腸球菌 10%、緑色レンサ球菌 50% 程度。IE を疑う人で典型菌が出たら、汚染と決めつけずに培養を追加する</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>米国・欧州の記載</caption>
+          <thead><tr><th>資料</th><th>記載</th></tr></thead>
+          <tbody>
+            <tr><td><b>米国 2020</b>（e156・e160）</td><td>IE のリスクのある人の説明のつかない発熱で血液培養（1/B-NR）。新しく左心系の逆流が出たら、少なくとも2セット（1/B-NR）。弁膜症で説明のつかない発熱に、血液培養の前に抗菌薬を使わない（3: Harm）</td></tr>
+            <tr><td><b>欧州 2023</b>（s112）</td><td>デバイス関連 IE では、経験的治療の前に3セット以上の血液培養（I/C）。血液培養の取り方そのものの推奨の行はスライドにない</td></tr>
+          </tbody></table></div>
+        <p class="derived">IE の 90% 以上で血液培養は陽性になる。日本で培養が陰性になるいちばんの理由は、先に入った抗菌薬である（p.45）。<i>Coxiella burnetii</i>・<i>Bartonella</i>・真菌などは、抗体検査や手術で取った弁の PCR・シークエンスで調べる。これらは保険適用外で、専門機関に頼むことが多い（p.23、Appendix p.120〜122）。弁の検体は固定液に入れずに出す（p.121）。培養陰性で状態が悪ければ経験的治療を始め、ドキシサイクリンを足すことを考える（p.45）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="sab">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">S. aureus bacteremia</span><span class="lg-secttl__jp">黄色ブドウ球菌菌血症で IE を探す：TTE は全員、TEE はリスクで選ぶ</span></div><span class="fd__sum fdx">日本の IE GL はスコアを載せず、黄色ブドウ球菌などの菌血症に心エコーを考える（IIa/B）とし、MRSA GL 2024 は TTE（A-III）、TTE で疑わしければ TEE（A-II）。IDSA/ESCMID 2026 は成人の全員に TTE、所見で TEE を選び、VIRSTA（≥3 で TEE を急ぐ）は判断の助けにとどめる。スコアの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>黄色ブドウ球菌は正常な弁にも IE を起こし、弁を速く壊します。菌血症の 10〜20% が IE を合併すると報告されています（van der Vaart 2022）。日本の GL はスコアを載せず、心エコーを積極的に考えるとだけ書きます。米国と欧州の感染症学会の合意声明（IDSA/ESCMID 2026）は、所見の一覧で TEE の要る人を選び、VIRSTA などのスコアは判断の助けにとどめます。米国と欧州の GL 自体は、スコアを推奨の行に入れていません。</p>
+      <!--FLOW:sab--><figure class="fc fc--ch" id="fcSab"><figcaption class="fc__cap"><b>黄色ブドウ球菌菌血症：TTE は全員、TEE は所見とスコアで選ぶ</b><span>日本は IE GL 2026 の推奨表1 と MRSA GL 2024、米国・欧州は IDSA/ESCMID 2026 の合意声明と VIRSTA スコア。TEE の所見とスコアの項目・点は問いの真上の枠にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（IE GL 2026・MRSA GL 2024）</p><div class="fc__box"><span class="fc__t">ブドウ球菌・腸球菌・レンサ球菌の菌血症</span> <span class="fc__cls">IIa/B</span><span class="fc__sub">TTE か TEE を考える（推奨表1）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">MRSA の菌血症</span> <span class="fc__cls">A-III</span><span class="fc__sub">TTE を行う（MRSA GL 2024）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>TTE で疑わしい、または強く疑うのに所見が足りない？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">TEE</span> <span class="fc__cls">A-II</span><span class="fc__sub">MRSA GL 2024</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">追跡の血液培養と経過で見直す</span><span class="fc__sub">陰性化まで繰り返す（6章）</span></div></div></div></div></div><p class="fc__foot">日本の IE GL は、黄色ブドウ球菌・E. faecalis・緑色レンサ球菌の菌血症では心エコーをより積極的に考えるとし、欧米のリスクスコアがあることだけを書く（p.25）。スコアの名前と、TEE を省ける条件は載せていない。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（IDSA/ESCMID 2026、VIRSTA）</p><div class="fc__box"><span class="fc__t">成人の黄色ブドウ球菌菌血症</span><span class="fc__sub">全員に TTE（IDSA/ESCMID CS3）</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">TEE を行う所見（IDSA/ESCMID CS4。TTE が陰性でも）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">心臓</span><span class="fc__sub"><span class="addrs">心内デバイス（人工弁・PM・ICD・LVAD）<br>素因となる弁の病気・IE の既往</span></span></div><div class="fc__box"><span class="fc__t">経過</span><span class="fc__sub"><span class="addrs">最初の陽性から48時間以降も陽性<br>塞栓<br>離れた2か所以上の感染巣</span></span></div></div></div><div class="fc__qrow"><div class="fc__q"><span>どれかある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">TEE</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__qrow"><div class="fc__q"><span>市中発症か、注射薬の使用？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">TEE を考える</span><span class="fc__sub">IDSA/ESCMID CS4</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">VIRSTA スコア（点を足す）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">5点</span><span class="fc__sub"><span class="addrs">脳か脳以外の塞栓<br>髄膜炎</span></span></div><div class="fc__box"><span class="fc__t">4点</span><span class="fc__sub"><span class="addrs">心内デバイスか IE の既往<br>静注薬物の使用</span></span></div><div class="fc__box"><span class="fc__t">3点</span><span class="fc__sub"><span class="addrs">もともとの自己弁の病気<br>48時間後の血液培養も陽性</span></span></div><div class="fc__box"><span class="fc__t">2点</span><span class="fc__sub"><span class="addrs">市中か医療関連の発症</span></span></div><div class="fc__box"><span class="fc__t">1点</span><span class="fc__sub"><span class="addrs">重い敗血症かショック<br>CRP &gt;190 mg/L</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>合計が3点以上？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>3点以上</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">心エコー（TEE）を急ぐ</span><span class="fc__sub">作成研究で IE 17.4%</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>2点以下</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">IE は少ない</span><span class="fc__sub">IE 1.1%。スコアは判断の助け</span></div></div></div></div></div><p class="fc__foot">TEE の所見は IDSA/ESCMID 2026 の合意声明（強さの段階なし）。VIRSTA はフランスの 2008 人で作られたスコアで、点は van der Vaart 2022（PREDICT・POSITIVE と比べた研究）の Table 1 で確かめた（原著の抄録が挙げる椎体骨髄炎の点は確かめられず、図に入れていない）。オランダの検証では陰性的中率 99.3% だったが、70.9% が3点以上になった。米国 2020 は、感染源の分からない菌血症で TEE（2a/B-NR）とする。欧州は心エコーを考える（IIa/B）。</p></div></div></figure><!--/FLOW:sab-->
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>VIRSTA スコア（Tubiana 2016。点は van der Vaart 2022 の Table 1 で確認）：合計 ≥3 で心エコー（TEE）を急ぐ</caption>
+        <thead><tr><th>項目</th><th class="num">点</th></tr></thead>
+        <tbody>
+          <tr><td>脳か脳以外の塞栓</td><td class="num">5</td></tr>
+          <tr><td>髄膜炎</td><td class="num">5</td></tr>
+          <tr><td>心内に永久のデバイスがある、または IE の既往</td><td class="num">4</td></tr>
+          <tr><td>静注薬物の使用</td><td class="num">4</td></tr>
+          <tr><td>もともとの自己弁の病気</td><td class="num">3</td></tr>
+          <tr><td>48時間後の血液培養も陽性</td><td class="num">3</td></tr>
+          <tr><td>市中か医療関連の菌血症（院内発症でない）</td><td class="num">2</td></tr>
+          <tr><td>重い敗血症か敗血症性ショック</td><td class="num">1</td></tr>
+          <tr><td>CRP &gt;190 mg/L</td><td class="num">1</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>スコアの成績（試験の抄録と本文）</caption>
+        <thead><tr><th>研究</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td><b>VIRSTA の作成</b>（Tubiana 2016、仏 2008 人）</td><td>確定 IE は 11.0%。合計 ≤2 の人（39.4%）は IE 1.1%、陰性的中率 98.8%。≥3 は 17.4%</td></tr>
+          <tr><td><b>van der Vaart 2022</b>（蘭 477 人、3つのスコアを比べた）</td><td>確定 IE は 18.2%。陰性的中率は POSITIVE 92.5%・PREDICT（第5病日のスコア）94.5%・VIRSTA 99.3% で、決めた基準の 98% に届いたのは VIRSTA だけ。ただし VIRSTA は 70.9% を高リスク（TEE が要る）に分けた</td></tr>
+        </tbody></table></div>
+      <p class="derived">VIRSTA の原著の抄録は、椎体骨髄炎を含む10項目を挙げる。椎体骨髄炎の点は比べた論文の表に載っておらず、このページでは確かめられていない。スコアは判断の助けで、臨床判断の代わりにはならない（IDSA/ESCMID 2026 CS4 の注）。</p>
+      <details class="more"><summary>くわしく：黄色ブドウ球菌菌血症の心エコーの推奨（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>心エコーの推奨</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本 IE GL 2026</b>（推奨表1、p.25）</td><td>ブドウ球菌・腸球菌・レンサ球菌の菌血症で TTE/TEE を考慮（IIa/B）。黄色ブドウ球菌・<i>E. faecalis</i>・緑色レンサ球菌の菌血症では TTE か TEE をより積極的に考える。欧米のリスクスコアがあるとだけ書き、スコアの名前と TEE を省ける条件は載せない</td></tr>
+            <tr><td><b>日本 MRSA GL 2024</b>（V-3、p.347）</td><td>MRSA が血液培養から出たら TTE（A-III）。TTE で疑わしいか、強く疑うのに所見が足りなければ TEE（A-II）。MRSA 菌血症の数%〜20% 程度が IE によるとする</td></tr>
+            <tr><td><b>米国 2020</b>（e156）</td><td>感染源の分からない黄色ブドウ球菌菌血症で TEE（2a/B-NR）。心臓の外に入口が分かっている院内発症の菌血症では TEE を考えてもよい（2b/B-NR）。素因も IE の所見もなく、入口を除いて72時間以内に熱と菌血症が消え、4日を超える菌血症・永続的な心内デバイス・血液透析・脊椎の感染や脊椎以外の骨髄炎のどれもなければ、TEE はいらないかもしれない（本文）</td></tr>
+            <tr><td><b>IDSA/ESCMID 2026</b>（合意声明 CS1〜CS7）</td><td>成人の黄色ブドウ球菌菌血症は全員 TTE。TTE が陰性でも、心内デバイス・素因となる弁の病気・最初の陽性から48時間以降の陽性・塞栓・離れた2か所以上の感染巣のどれかがあれば TEE。市中発症と注射薬の使用では TEE を考える。追跡の血液培養は、最初の陽性から48時間後に2セット以上、陰性になるまで24〜48時間ごと。推奨はすべて合意で、強さの段階はない</td></tr>
+            <tr><td><b>欧州 2023</b>（s52）</td><td>黄色ブドウ球菌・<i>E. faecalis</i>・一部のレンサ球菌の菌血症で心エコーを考える（IIa/B）</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="image">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Imaging</span><span class="lg-secttl__jp">心エコーとほかの画像：TTE で始め、足りなければ TEE と CT</span></div><span class="fd__sum fdx">日本は疑えば全員に TTE（I/B）、画像が悪い・人工弁やデバイス・TTE 陰性なら TEE（I/B）、陰性でも疑わしければ3〜7日後に繰り返す（I/C）。症状のある人の全身 CT と、神経症状がなくても脳 MRI が I/B。PET/CT は人工弁やデバイスでほかに決め手がないとき IIa だが、日本では IE に保険適用がない。日米欧の画像の推奨の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>疣腫を見つける力は、TTE が自己弁でおよそ 70%、人工弁で 50% なのに対し、TEE はどちらも 90% 以上あります（日本 p.24〜25）。弁輪の膿瘍は TTE でおよそ半分しか見つからず、TEE でも見落とすことがあります。だから、TTE が陰性でも疑いが残れば TEE を行い、それでも足りなければ CT と PET/CT を足します。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>TTE と TEE</b>：疑えば全員に TTE（I/B）。画像が悪い・人工弁やデバイス・TTE が陰性なら TEE（I/B）。TTE が陽性でも、右心系だけの IE を除いて TEE を考える（IIa/C）</li>
+          <li><b>繰り返す</b>：陰性でも疑わしければ3〜7日後にもう一度（I/C）。黄色ブドウ球菌ならさらに短い間隔で見る。新しい合併症が出たらすぐ（I/B）、治療の終わりにも TTE（I/C）</li>
+          <li><b>CT</b>：症状のある自己弁・人工弁の IE で、塞栓や小基準を探す全身 CT（I/B）。心臓 CT は膿瘍・仮性瘤・瘻孔に強く、10 mm 未満の疣腫と弁の穿孔は TEE が強い（p.25〜26）</li>
+          <li><b>脳 MRI</b>：局所の神経症状があればすぐ（I/B）、なくても行う（I/B）。脳出血やくも膜下出血があれば、脳血管の画像で感染性脳動脈瘤を探す（I/C）。9章につながる</li>
+          <li><b>PET/CT</b>：人工弁やデバイスでほかに決め手がないとき（IIa。人工弁とデバイスは A、自己弁は C）。日本では IE に保険適用がない。日本で IE に保険が使える核医学は 67Ga シンチだけ（表10）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：画像の推奨を並べる（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（推奨表1〜3）</th><th>米国 2020（e156）</th><th>欧州 2023（s52〜56）</th></tr></thead>
+          <tbody>
+            <tr><td><b>TTE</b></td><td>疑えば全員 I/B</td><td>1/B-NR</td><td>第一の画像検査 I/B</td></tr>
+            <tr><td><b>TEE</b></td><td>画像が悪い・人工弁やデバイス・TTE 陰性で I/B。TTE 陽性でも IIa/C（右心系だけの IE を除く）</td><td>TTE で決まらない・合併症・デバイスのリードで 1/B-NR。人工弁で菌血症のない発熱や新しい雑音なら 2a</td><td>TTE 陰性・判定不能、人工弁・デバイスで I/B。TTE 陽性でも I/C（右心系だけの自己弁で画像が良い人を除く）</td></tr>
+            <tr><td><b>繰り返し</b></td><td>3〜7日後 I/C、新しい合併症 I/B、効果判定 I/C、治療の終わりの TTE I/C、症状のない合併症を探す TTE IIa/B</td><td>臨床像が変わったとき、合併症のリスクが高いとき 1/B-NR</td><td>5〜7日以内に再検 I/C、新しい合併症ですぐ I/B、手術をしなかった人は抗菌薬の終わりに I/C</td></tr>
+            <tr><td><b>CT</b></td><td>全身 CT I/B（症状のある人）。術前の冠動脈 CT IIb/C</td><td>弁周囲の感染で解剖が見えなければ CT 2a/B-NR</td><td>自己弁 IE の疑い（possible）で心臓 CTA I/B、症状のある人の脳・全身の画像 I/B</td></tr>
+            <tr><td><b>核医学</b></td><td>PET/CT IIa（人工弁・デバイス A、自己弁 C）、白血球シンチ IIa/C、67Ga シンチ IIb/C</td><td>possible IE で PET/CT 2a/B-NR</td><td>人工弁 IE の疑いで PET/CT と心臓 CTA I/B、デバイスで PET/CT IIb/B</td></tr>
+            <tr><td><b>脳</b></td><td>MRI：神経症状あり I/B、なしでも I/B。脳出血で脳血管の画像 I/C。MRI が撮れなければ頭部 CT IIb/C</td><td class="none">画像の推奨の行はない</td><td>感染性脳動脈瘤を疑えば CT か MRA I/B</td></tr>
+          </tbody></table></div>
+        <p class="derived">脳 MRI で見つかる病変のおよそ 80% は症状がない。微小出血は小基準に入れず、微小出血だけで手術を延ばさない（日本 p.26・p.35）。手術前の冠動脈の評価は、大動脈弁に大きな疣腫があればカテーテルでなく CT を選ぶ（日本 p.28〜29、欧州 s103）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="abx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Antibiotics</span><span class="lg-secttl__jp">抗菌薬：経験的治療で始め、菌ごとに変え、陰性化の日から数える</span></div><span class="fd__sum fdx">日本の経験的治療は推奨表5（すべて IIb/C）で、自己弁で MRSA の可能性が低ければアンピシリン・スルバクタム＋セフトリアキソン。MSSA はセファゾリン（セフトリアキソンは III）、MRSA はダプトマイシンかバンコマイシン（I/B）。期間は血液培養の陰性化を確かめた日から、弁の培養が陽性なら手術の日から数える。菌ごとの表、欧州の表、電子添文の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>疣腫の中の菌は数が多く、白血球が届きにくいので、殺菌的な薬を高い量で長く使います（日本 p.45）。量は日本の添付文書と GL で違うことがあり、GL の推奨量の多くは保険適用の外にあります。期間は、菌が血液から消えた日から数えます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>経験的治療（推奨表5、すべて IIb/C）</b>：自己弁で MRSA の可能性が低ければアンピシリン・スルバクタム 3 g 1日3〜4回＋セフトリアキソン 2 g 1日1回。MRSA を考えるか人工弁なら、バンコマイシンかダプトマイシンに、セフトリアキソン・セフェピム・アンピシリン・スルバクタムのどれかを組む</li>
+          <li><b>レンサ球菌</b>（推奨表6）：ペニシリン感性（MIC ≦0.12 μg/mL）ならペニシリン G かアンピシリンを自己弁で4週（I/B）。条件がそろえばゲンタマイシンを足して2週（I/B）</li>
+          <li><b>ブドウ球菌</b>（推奨表8）：MSSA はセファゾリン 2 g 1日3回を4〜6週（I/B）。セフトリアキソンは III。MRSA はダプトマイシン 8〜10 mg/kg かバンコマイシン（どちらも I/B）。バンコマイシンは AUC 400〜600 をねらい、MIC &gt;1 μg/mL なら原則避ける</li>
+          <li><b>腸球菌</b>（推奨表10）：アンピシリン＋ゲンタマイシンか、アンピシリン＋セフトリアキソン（どちらも I/B）。高齢者・腎機能低下・ゲンタマイシン高度耐性ならアンピシリン＋セフトリアキソンを選ぶ。<i>E. faecium</i> には効かない</li>
+          <li><b>期間の数え方</b>：起点は血液培養の陰性化を確かめた日。陰性化を確かめるため、24〜48時間ごとに2セット採る。手術で取った検体の培養が陽性なら、手術の日を起点にする（p.41〜42・p.65）</li>
+        </ul>
+      </div>
+      <figure class="dgm" id="dgmCount"><figcaption><b>治療期間は、抗菌薬を始めた日ではなく、血液培養が陰性になった日から数える</b><span>模式図（帯の長さは実際の比率ではない）。日本の GL は、自己弁か人工弁かにかかわらず、血液培養の陰性化を確かめた日を起点とする。治療中に弁置換をした自己弁 IE の期間は自己弁 IE に準じ、手術で取った検体の培養が陽性なら手術日を起点とする。弁のグラム染色が陽性でも培養が陰性なら死菌とみなし、起点は陰性化の日のまま（日本 IE GL 2026 p.41〜42・p.65）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="手術をしない人の数え方の模式図。抗菌薬を始めたあとも血液培養をくり返し、陰性になった日から必要な週数を数える"><path class="tl" d="M10 112H152"/><rect class="bar" x="14" y="92" width="136" height="14" rx="3"/><path class="cnt" d="M46 86H150"/><path class="mk" d="M46 70V118"/><text x="46" y="64" class="m">陰性化</text><circle class="bc" cx="22" cy="132" r="4"/><circle class="bc" cx="34" cy="132" r="4"/><circle class="bcn" cx="46" cy="132" r="4"/><text x="4" y="154">血液培養</text><text x="4" y="26">抗菌薬の開始</text><text x="156" y="46" class="e">ここから数える</text></svg><b>手術をしない</b><span>24〜48時間ごとに血液培養2セット</span><em class="dgm__chip" data-pre="起点：">陰性化の日</em><small>その日から4〜6週など</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="手術で取った弁の培養が陰性の人の模式図。手術の前に投与した日数も含めて、血液培養が陰性になった日から数える"><path class="tl" d="M10 112H152"/><rect class="bar" x="14" y="92" width="136" height="14" rx="3"/><path class="cnt" d="M46 86H150"/><path class="mk" d="M46 70V118"/><text x="46" y="64" class="m">陰性化</text><path class="op" d="M96 80V118"/><text x="98" y="132">手術</text><text x="4" y="26">弁の培養が陰性</text><text x="156" y="46" class="e">陰性化の日から</text></svg><b>手術・弁の培養が陰性</b><span>術前の日数も含める</span><em class="dgm__chip" data-pre="起点：">陰性化の日</em><small>自己弁なら自己弁の期間</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="手術で取った弁の培養が陽性の人の模式図。手術の日を起点にして、そこから必要な週数を数え直す"><path class="tl" d="M10 112H152"/><rect class="bar" x="14" y="92" width="136" height="14" rx="3"/><path class="mk" d="M46 70V118"/><text x="46" y="64" class="m">陰性化</text><path class="op" d="M96 80V118"/><path class="cnt" d="M96 86H150"/><text x="98" y="132">手術</text><text x="4" y="26">弁の培養が陽性</text><text x="156" y="46" class="e">手術の日から</text></svg><b>手術・弁の培養が陽性</b><span>弁の中で菌が生きていた</span><em class="dgm__chip is-hot" data-pre="起点：">手術の日</em><small>術後から1コースを数え直す</small></li></ol></figure>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>菌ごとの期間（日本 推奨表6〜12 と本文。血液培養の陰性化の日から）</caption>
+        <thead><tr><th>菌</th><th>自己弁</th><th>人工弁</th></tr></thead>
+        <tbody>
+          <tr><td><b>緑色レンサ球菌・<i>S. gallolyticus</i></b></td><td>4週（条件がそろえばゲンタマイシン併用で2週）</td><td>6週</td></tr>
+          <tr><td><b>β溶血性レンサ球菌・<i>Abiotrophia</i>・<i>Granulicatella</i></b></td><td>6週</td><td>6週</td></tr>
+          <tr><td><b>肺炎球菌</b></td><td>4週</td><td>6週</td></tr>
+          <tr><td><b>黄色ブドウ球菌・CoNS（MSSA・MRSA とも）</b></td><td>4〜6週</td><td>6〜8週</td></tr>
+          <tr><td><b>腸球菌</b></td><td>4〜6週</td><td>6週</td></tr>
+          <tr><td><b>HACEK</b></td><td>4週</td><td>6週（IIb/C）</td></tr>
+          <tr><td><b>HACEK 以外のグラム陰性菌</b></td><td>6週が目安</td><td>6週が目安</td></tr>
+        </tbody></table></div>
+      <p class="derived">治療中に弁置換をした自己弁 IE の期間は、人工弁ではなく自己弁に準じる（p.41〜42）。真菌の IE は、アムホテリシン B リポソーム製剤かエキノキャンディンで始め、早めの手術を考え、そのあとアゾールの内服を長く続ける（p.57〜58。量は GL に書かれていない）。</p>
+      <details class="more"><summary>くわしく：経験的治療の表（日本 推奨表5｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>日本 推奨表5（すべて IIb/C。†は保険適用外）</caption>
+          <thead><tr><th>弁</th><th>薬と量</th><th>使う場面</th></tr></thead>
+          <tbody>
+            <tr><td><b>自己弁</b></td><td>アンピシリン・スルバクタム 1回3 g 1日3〜4回＋セフトリアキソン 1回2 g 1日1回</td><td>MRSA の可能性が低い</td></tr>
+            <tr><td><b>自己弁</b></td><td>バンコマイシン†かダプトマイシン†＋セフトリアキソン 1回2 g 1日1回</td><td>MRSA を考える、またはペニシリンアレルギー</td></tr>
+            <tr><td><b>自己弁</b></td><td>バンコマイシン†かダプトマイシン†＋セフェピム 1回2 g 1日2回</td><td>MRSA を考える</td></tr>
+            <tr><td><b>自己弁</b></td><td>バンコマイシン†かダプトマイシン†＋ゲンタマイシン† 1回2〜3 mg/kg 1日1回</td><td>β-ラクタムにアレルギー</td></tr>
+            <tr><td><b>人工弁</b></td><td>バンコマイシン†かダプトマイシン†＋セフトリアキソンかアンピシリン・スルバクタム</td><td>ゲンタマイシンを足してもよい</td></tr>
+            <tr><td><b>人工弁</b></td><td>バンコマイシン†かダプトマイシン†＋セフェピム</td><td>医療関連感染で HACEK 以外のグラム陰性桿菌をカバーするとき。ゲンタマイシンを足してもよい</td></tr>
+            <tr><td><b>人工弁</b></td><td>バンコマイシン†かダプトマイシン†＋ゲンタマイシン†</td><td>β-ラクタムにアレルギー</td></tr>
+          </tbody></table></div>
+        <p class="derived">バンコマイシンは初回 25〜30 mg/kg、そのあと 15〜20 mg/kg を1日2回、ダプトマイシンは 8〜10 mg/kg を1日1回（推奨表5）。髄膜炎か脳膿瘍があれば、セフトリアキソンを 2 g 1日2回に増やすことを考え、セファゾリンは中枢に移りにくいので使わない（表20）。人工弁や医療関連の IE は CoNS を考える。日本の CoNS のおよそ 80% はメチシリン耐性なので、抗 MRSA 薬で始める（p.45）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>欧州 2023 の経験的治療（s91〜93。成人の1日量）</caption>
+          <thead><tr><th>場面</th><th>薬</th><th>推奨</th></tr></thead>
+          <tbody>
+            <tr><td><b>市中の自己弁、術後12か月以上の人工弁</b></td><td>アンピシリン 12 g/日＋セフトリアキソン 4 g/日、またはアンピシリン＋(フル)クロキサシリン 12 g/日＋ゲンタマイシン 3 mg/kg/日</td><td>IIa/C</td></tr>
+            <tr><td><b>術後12か月未満の人工弁、院内・医療関連</b></td><td>バンコマイシン 30 mg/kg/日かダプトマイシン 10 mg/kg/日＋ゲンタマイシン＋リファンピシン 900〜1200 mg/日</td><td>IIb/C</td></tr>
+            <tr><td><b>β-ラクタムアレルギー（市中の自己弁・晩期の人工弁）</b></td><td>セファゾリン 6 g/日かバンコマイシン＋ゲンタマイシン</td><td>IIb/C</td></tr>
+          </tbody></table></div>
+        <p class="derived">(フル)クロキサシリンの単剤とリファンピシンの注射剤は、日本では販売されていない（PMDA の検索）。米国の経験的治療と菌ごとの量（AHA の声明の表）は本文を確かめられず、載せていない。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：菌ごとの治療（日本 推奨表6〜12｜欧州）と電子添文</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>日本の代表の行（自己弁。†は保険適用外）</caption>
+          <thead><tr><th>菌</th><th>薬と量</th><th>期間</th><th>推奨</th></tr></thead>
+          <tbody>
+            <tr><td><b>ペニシリン感性のレンサ球菌</b>（MIC ≦0.12 μg/mL）</td><td>ペニシリン G 1回200〜400万単位 1日6回（または持続）、かアンピシリン 1回2 g 1日6回</td><td>4週</td><td>I/B</td></tr>
+            <tr><td></td><td>上に、ゲンタマイシン† 1回3 mg/kg 1日1回を足す</td><td>計2週（両剤とも2週。下の5条件がそろうときだけ）</td><td>I/B</td></tr>
+            <tr><td></td><td>セフトリアキソン 1回2 g 1日1回かセファゾリン 1回2 g 1日3回（重くないペニシリンアレルギー）</td><td>4週</td><td>I/B</td></tr>
+            <tr><td></td><td>バンコマイシン†かテイコプラニン†（重いアレルギー）</td><td>4週</td><td>I/C</td></tr>
+            <tr><td><b>ペニシリン非感性のレンサ球菌</b>（中間 0.25〜2 μg/mL・耐性 ≧4 μg/mL）</td><td>ペニシリン G かアンピシリン＋ゲンタマイシン† 1回2〜3 mg/kg 1日1回（最初の2週）</td><td>4週</td><td>I/B</td></tr>
+            <tr><td><b>MSSA</b></td><td>セファゾリン 1回2 g 1日3回（アミノグリコシドは足さない：III Harm）</td><td>4〜6週</td><td>I/B</td></tr>
+            <tr><td></td><td>ダプトマイシン† 1回8〜10 mg/kg 1日1回（β-ラクタムアレルギー）</td><td>4〜6週</td><td>IIa/C</td></tr>
+            <tr><td></td><td>セフトリアキソン</td><td>—</td><td>III No benefit</td></tr>
+            <tr><td><b>MRSA</b></td><td>ダプトマイシン† 1回8〜10 mg/kg 1日1回（±β-ラクタムなど）</td><td>4〜6週</td><td>I/B</td></tr>
+            <tr><td></td><td>バンコマイシン† 初回 25〜30 mg/kg、そのあと 15〜20 mg/kg 1日2回（MIC &gt;1 μg/mL は原則避ける）</td><td>4〜6週</td><td>I/B</td></tr>
+            <tr><td></td><td>バンコマイシン＋β-ラクタム</td><td>—</td><td>III No benefit</td></tr>
+            <tr><td></td><td>テイコプラニン†（腎機能が低い人の代わり）</td><td>4〜6週</td><td>IIa/C</td></tr>
+            <tr><td><b>ペニシリン感性の腸球菌</b></td><td>アンピシリン 1回2 g 1日4〜6回＋ゲンタマイシン† 1回2〜3 mg/kg 1日1回</td><td>4〜6週（ゲンタマイシンは4〜6週、条件がそろえば2週）</td><td>I/B</td></tr>
+            <tr><td></td><td>アンピシリン＋セフトリアキソン 1回2 g 1日1〜2回</td><td>4〜6週</td><td>I/B</td></tr>
+            <tr><td><b>HACEK</b></td><td>セフトリアキソン 1回2 g 1日1〜2回、かアンピシリン・スルバクタム 1回3 g 1日4回</td><td>4週</td><td>I/B</td></tr>
+          </tbody></table></div>
+        <p class="derived">レンサ球菌でゲンタマイシンを足して2週で終えてよいのは、疣腫が 10 mm 以下・塞栓や遠くの感染巣がない・手術の適応がない・伝導障害がない・肝腎障害がない、の5つがそろうときだけ（日本 p.49）。腸球菌でゲンタマイシンを2週で終えるのは、人工弁・10 mm 以上の疣腫・免疫抑制では避ける（p.55）。ゲンタマイシン高度耐性（MIC &gt;500 μg/mL）なら併用薬に選ばない。クレアチニンクリアランス 50 mL/分未満ならアンピシリン＋セフトリアキソンを選ぶ（p.54〜55）。人工弁の MSSA はセファゾリンに最初の2週ゲンタマイシンを足してよく（I/B）、6〜8週（推奨表9）。MRSA の人工弁 IE にリファンピシンを足すことは、日本の GL は勧めていない（p.54）。ダプトマイシンは緑色レンサ球菌には使わない（p.49）。MRSA GL 2024 も、IE のダプトマイシンは 8〜10 mg/kg の高用量で始める（B-II）とし、自己弁でバンコマイシンにゲンタマイシンを足すことは勧めない（D-II）。ただし MRSA GL 2024 は、ダプトマイシンかバンコマイシンにβ-ラクタムを足すことを症例に応じて認め（C-II）、人工弁 IE では VCM＋GM、さらにリファンピシンを加えた併用が行われることがあるとし（C-III）、人工弁は8週とする。IE GL 2026 は、バンコマイシン＋β-ラクタムを III No benefit/B とし、人工弁は6〜8週で、リファンピシンを勧めない。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>日本の電子添文の記載（GL の量とのずれ）</caption>
+          <thead><tr><th>薬</th><th>IE の効能</th><th>添文の量</th></tr></thead>
+          <tbody>
+            <tr><td><b>ペニシリン G</b></td><td>あり</td><td>IE は1回400万単位 1日6回点滴。上限は1回500万単位・1日3000万単位。100万単位に 1.53 mEq のカリウムを含む</td></tr>
+            <tr><td><b>アンピシリン</b></td><td>あり</td><td>IE は「通常用量より大量を使用する」とだけあり、数字はない</td></tr>
+            <tr><td><b>セファゾリン</b></td><td>あり（腸球菌は適応菌種にない）</td><td>重い感染は1日5 g まで。GL の 1回2 g 1日3回（6 g/日）はこの上限を超える</td></tr>
+            <tr><td><b>アンピシリン・スルバクタム</b></td><td>なし（適応症は肺炎・肺膿瘍・膀胱炎・腹膜炎）</td><td>重い感染は1回3 g 1日4回（1日12 g）まで</td></tr>
+            <tr><td><b>バンコマイシン</b></td><td>MRSA・MRCNS だけ</td><td>1日2 g。腸球菌・レンサ球菌の IE は適応外。AUC を指標にした投与設計を書くが、目標の数字はない</td></tr>
+            <tr><td><b>ダプトマイシン</b></td><td>MRSA で成人の右心系だけ</td><td>6 mg/kg 1日1回。クレアチニンクリアランス 30 未満は48時間ごと</td></tr>
+            <tr><td><b>セフトリアキソン</b></td><td>なし</td><td>重い感染は1日4 g まで（2回に分ける）</td></tr>
+            <tr><td><b>ゲンタマイシン</b></td><td>なし（レンサ球菌・腸球菌は適応菌種にない）</td><td>1日3 mg/kg を3回に分ける。上限は1日5 mg/kg</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>欧州 2023 の菌ごとの治療（s66〜88。成人の1日量。日本との違い）</caption>
+          <thead><tr><th>菌</th><th>欧州の記載</th></tr></thead>
+          <tbody>
+            <tr><td><b>口腔レンサ球菌（感性）</b></td><td>ペニシリン G 12〜18百万単位/日・アモキシシリン 12 g/日・セフトリアキソン 2 g/日を自己弁4週・人工弁6週（I/B）。自己弁で合併症がなく腎機能が正常なら、ゲンタマイシン 3 mg/kg/日を足して2週（I/B）</td></tr>
+            <tr><td><b>MS ブドウ球菌</b></td><td>(フル)クロキサシリン 12 g/日かセファゾリン 6 g/日を4〜6週（I/B）。人工弁はリファンピシン 900 mg/日を6週以上とゲンタマイシンを2週足す（I/B）</td></tr>
+            <tr><td><b>MR ブドウ球菌</b></td><td>バンコマイシン 30〜60 mg/kg/日を4〜6週（I/B）。ダプトマイシン 10 mg/kg/日＋クロキサシリン・セフタロリン・ホスホマイシンは IIb/C</td></tr>
+            <tr><td><b>腸球菌</b></td><td>アンピシリン 12 g/日＋セフトリアキソン 4 g/日を6週、またはゲンタマイシンを2週（I/B）。ゲンタマイシン高度耐性はアンピシリン＋セフトリアキソン（I/B）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の GL は、MSSA の第一選択をセファゾリンとする。ペニシリン G とアンピシリンは、ペニシリナーゼを作らない株なら使えるが、どの施設でも調べられるわけではないので勧めない（p.51〜52）。欧州が MS ブドウ球菌の人工弁に足すリファンピシンは、日本では内服しかない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="oral">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Oral step-down</span><span class="lg-secttl__jp">経口への切り替え（POET）：欧州は IIa、日本は推奨の行がない</span></div><span class="fd__sum fdx">日本は推奨の行がなく（HACEK のフルオロキノロンを除く）、内服薬はどれも IE の効能を持たない。欧州は安定した左心系 IE（レンサ球菌・E. faecalis・黄色ブドウ球菌・CoNS）で点滴10日以上、TEE で手術の要る異常がなければ内服を考える（IIa/A）。米国は 2b/B-R。POET は内服が劣らなかった。欧州の図9 の条件の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>IE の治療は長く、入院が続くこと自体が害になります。POET 試験は、状態の安定した左心系 IE で、点滴を10日以上続けたあとに飲み薬へ切り替えても成績が劣らないことを示しました。日本の GL はこの試験を取り上げておらず、経口への切り替えに推奨の行を置いていません。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>POET 試験</b>（Iversen 2019、デンマーク 400 人）：レンサ球菌・<i>E. faecalis</i>・黄色ブドウ球菌・CoNS の左心系 IE で、点滴を10日以上のあと、点滴を続ける群と2剤の内服に替える群を比べた。死亡・予定外の心臓手術・塞栓・菌血症の再燃の合計は、点滴 12.1% 対 内服 9.0% で、内服は劣らなかった</li>
+          <li><b>欧州 2023</b>：上の4つの菌の左心系 IE で、適切な点滴を10日以上（心臓手術後は7日以上）受け、安定し、TEE で膿瘍や手術の要る弁の異常がなければ、外来の点滴か内服を考える（IIa/A）。切り替える前に TEE（I/B）</li>
+          <li><b>米国 2020</b>：同じ4つの菌の左心系 IE で、安定し、切り替え前の TEE で弁周囲の感染がなく、頻回に追えて、治療を終える1〜3日前に TEE ができるなら、内服に替えてもよい（2b/B-R）</li>
+          <li><b>日本</b>：推奨の行はない。内服にスイッチしてよいと書くのは HACEK のフルオロキノロンだけ（p.57）。外来での点滴治療（OPAT）は国内では実施が限られる（p.43）。内服の抗菌薬は、どれも電子添文に IE の効能がない</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：欧州の「安定」の条件（図9）と、ほかの研究</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>欧州 2023 図9（POET に基づく。s94）：次のすべてを満たせば2剤の内服に替えられる</caption>
+          <thead><tr><th>確かめること</th><th>条件</th></tr></thead>
+          <tbody>
+            <tr><td><b>菌</b></td><td>黄色ブドウ球菌・レンサ球菌・CoNS・<i>E. faecalis</i> のどれか</td></tr>
+            <tr><td><b>感染の制御</b></td><td>2日を超えて熱がない、CRP が最高値の 25% 未満か &lt;20 mg/L、白血球 &lt;15×10⁹/L、適切な点滴を10日以上かつ弁の手術から7日以上</td></tr>
+            <tr><td><b>点滴を続けるほかの理由がない</b></td><td>BMI &gt;40 や消化管の吸収の問題がない</td></tr>
+            <tr><td><b>TEE</b></td><td>新しい手術の適応がない</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州は、治療しにくい菌・肝硬変（Child-Pugh B・C）・重い脳の塞栓・未治療の大きな心外の膿瘍・手術の要る弁の合併症・術後の重い合併症・注射薬の使用による IE には、外来の点滴を勧めない（III/C）。POET の内服の組み合わせと量の表は、欧州のスライドになく確かめられていない。デンマークで実際に使った観察研究 POETry（2023、562 人）では、43% が内服に替わり、6か月の主な合併は内服 13% 対 点滴 18% だった（観察研究で、選ばれ方の偏りがある）。フランスの RODEO 1・2 試験は、結果の論文を 2026年12月時点で PubMed に見つけられなかった。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="surg">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Surgery</span><span class="lg-secttl__jp">手術の適応と時期：心不全・制御できない感染・塞栓の3つ</span></div><span class="fd__sum fdx">日本の推奨表14 は、心不全・制御できない感染（多剤耐性菌、3〜5日をめどに続く感染を含む）・塞栓の危険（塞栓後も残る &gt;10 mm の疣腫など）で緊急・準緊急・待機的の手術を分ける。米国は5日を超える菌血症、欧州は1週を超える陽性と、続く菌血症の目安が違う。時期の言葉の表、EARLY と EURO-ENDO、日米欧の推奨の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>抗菌薬では、壊れた弁は治らず、弁の外の膿瘍にも薬が届きません。塞栓は抗菌薬を始めて1〜2週に集中し、そのあと急に減ります（日本 p.61〜62）。だから手術で塞栓を防ぐなら、治療の早い時期ほど意味があります。日本の GL は、3つの理由のどれかがあれば内科治療を続けず、速やかに手術を考えるとします（p.59）。</p>
+      <!--FLOW:surg--><figure class="fc fc--ch" id="fcSurg"><figcaption class="fc__cap"><b>手術の適応：心不全・制御できない感染・塞栓の危険の順に見る</b><span>日本は推奨表14、米国は ACC/AHA 2020 の 12.4、欧州は ESC 2023 のスライド s97〜99。それぞれの理由に当たる所見は問いの真上の枠にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（IE GL 2026 推奨表14）</p><div class="fc__box"><span class="fc__t">抗菌薬で治療中の IE</span><span class="fc__sub">3つの理由を毎日見直す</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">心不全</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">緊急 I/B</span><span class="fc__sub"><span class="addrs">心原性ショック・高度の肺水腫<br>新しい重い心不全</span></span></div><div class="fc__box"><span class="fc__t">準緊急 I/B</span><span class="fc__sub"><span class="addrs">治療に反応しない心不全<br>重い逆流で血行動態が悪化<br>中等度以上の肺高血圧</span></span></div></div></div><div class="fc__qrow"><div class="fc__q"><span>どれかある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">緊急・準緊急の手術</span> <span class="fc__cls">I/B</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">制御できない感染</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">緊急・準緊急 I/B</span><span class="fc__sub"><span class="addrs">疣腫の増大・膿瘍・仮性瘤・シャント<br>房室ブロック・左脚ブロック</span></span></div><div class="fc__box"><span class="fc__t">緊急・準緊急 I/B </span><span class="fc__sub"><span class="addrs">抗菌薬でも治まらない<br>血行動態に響く敗血症</span></span></div><div class="fc__box"><span class="fc__t">準緊急・待機的 I/C</span><span class="fc__sub"><span class="addrs">真菌<br>多剤耐性菌（MRSA・VRE など）</span></span></div><div class="fc__box"><span class="fc__t">準緊急 IIa/B</span><span class="fc__sub"><span class="addrs">3〜5日をめどに続く感染<br>ほかに感染巣がない</span></span></div></div></div><div class="fc__qrow"><div class="fc__q"><span>どれかある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">早期手術</span> <span class="fc__cls">I・IIa</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">塞栓の危険（疣腫）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">準緊急 I/B</span><span class="fc__sub"><span class="addrs">塞栓後に &gt;10 mm が残る・増大<br>&gt;10 mm の可動性で弁が悪化</span></span></div><div class="fc__box"><span class="fc__t">準緊急 IIb/C</span><span class="fc__sub"><span class="addrs">&gt;10 mm の可動性だけ<br>ほかに適応がなく手術リスクが低い</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>どれかある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">準緊急の手術</span> <span class="fc__cls">I/B・IIb/C</span><span class="fc__sub">脳の合併症があれば9章</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">抗菌薬を続ける</span><span class="fc__sub">あとは通常の弁膜症の適応で</span></div></div></div></div></div><p class="fc__foot">推奨表14 から、このページで3つの理由の順に並べた。緊急は抗菌薬の開始から24時間以内、準緊急は数日以内、待機的は1〜2週後（p.59）。人工弁 IE の再燃と、抗菌薬が効かないブドウ球菌・HACEK 以外のグラム陰性菌の人工弁 IE も、早期手術を考える（IIa/C）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（ACC/AHA 2020）と欧州（ESC 2023）</p><div class="fc__box"><span class="fc__t">抗菌薬で治療中の IE</span><span class="fc__sub">米 Heart Valve Team・欧 Endocarditis Team</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">心不全</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">米 1/B-NR</span><span class="fc__sub"><span class="addrs">弁の機能障害による心不全症状</span></span></div><div class="fc__box"><span class="fc__t">欧 I/B</span><span class="fc__sub"><span class="addrs">肺水腫・ショック → 緊急<br>心不全症状 → 準緊急</span></span></div></div></div><div class="fc__qrow"><div class="fc__q"><span>どれかある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">早期手術</span> <span class="fc__cls">米 1・欧 I</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">制御できない感染</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">米 1/B-NR</span><span class="fc__sub"><span class="addrs">左心系の黄色ブドウ球菌・真菌・高度耐性菌<br>房室ブロック・膿瘍<br>5日を超える菌血症か熱</span></span></div><div class="fc__box"><span class="fc__t">欧 I/B</span><span class="fc__sub"><span class="addrs">膿瘍・仮性瘤・瘻・新しい房室ブロック<br>疣腫の増大・人工弁の離開</span></span></div><div class="fc__box"><span class="fc__t">欧 IIa/B</span><span class="fc__sub"><span class="addrs">1週を超える血液培養陽性<br>抗菌薬と転移巣の制御でも続く敗血症</span></span></div><div class="fc__box"><span class="fc__t">欧 I/C</span><span class="fc__sub"><span class="addrs">真菌・多剤耐性菌</span></span></div></div></div><div class="fc__qrow"><div class="fc__q"><span>どれかある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">早期手術</span> <span class="fc__cls">米 1・欧 I〜IIa</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">塞栓の危険（疣腫）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">米</span><span class="fc__sub"><span class="addrs">塞栓が繰り返し疣腫が残る 2a<br>自己弁 &gt;10 mm の可動性 2b</span></span></div><div class="fc__box"><span class="fc__t">欧</span><span class="fc__sub"><span class="addrs">塞栓後に ≥10 mm が残る I/B<br>≥10 mm だけ・低リスク IIb/B</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>どれかある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">早期手術</span> <span class="fc__cls">米 2a〜2b・欧 I〜IIb</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">抗菌薬を続ける</span></div></div></div></div></div><p class="fc__foot">米国の早期手術は「初回入院中、抗菌薬を終える前」。欧州の時期の言葉の定義（時間）はスライドになく、確かめていない。続く菌血症の目安は、日本3〜5日、米国5日を超える、欧州1週を超える、と違う。</p></div></div></figure><!--/FLOW:surg-->
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>手術の時期の言葉（日本 p.59、推奨表14 の脚注）</caption>
+        <thead><tr><th>言葉</th><th>時期</th></tr></thead>
+        <tbody>
+          <tr><td><b>緊急</b></td><td>抗菌薬の開始から24時間以内</td></tr>
+          <tr><td><b>準緊急</b></td><td>抗菌薬の開始から数日以内（心不全の項は3〜5日以内と書く。p.61）</td></tr>
+          <tr><td><b>待機的</b></td><td>抗菌薬の開始から1〜2週後</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>EARLY 試験</b>（Kang 2012、韓国 76 人）：左心系 IE で重い弁膜症と大きな疣腫のある人を、48時間以内の早期手術と従来の治療に分けた。院内死亡と6週以内の塞栓の合計は 3% 対 23% で早期手術が少なかった。6か月の死亡は 3% 対 5% で差がなかった</li>
+          <li><b>手術をしないことも危ない</b>：欧州心臓病学会の国際登録研究 EURO-ENDO（3116 人）の院内死亡は 17.1% で、10 mm を超える疣腫と、適応があるのに手術をしないことが死亡の予測因子だった。日本でも、適応があっても 16% で手術が行われなかった（日本 p.58〜59）</li>
+          <li><b>判断はチームで</b>：手術の適応を含めた治療方針は、循環器内科・感染症内科・神経内科と心臓血管外科・脳神経外科の IE チームで決める（I/C）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：手術の推奨を並べる（日本 推奨表14｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>理由</th><th>日本（推奨表14）</th><th>米国 2020（e162）</th><th>欧州 2023（s97〜99）</th></tr></thead>
+          <tbody>
+            <tr><td><b>心不全</b></td><td>心原性ショック・高度の肺水腫・新しい重い心不全で緊急 I/B。治療に反応しない心不全・重い逆流と血行動態の悪化・中等度以上の肺高血圧で準緊急 I/B</td><td>弁の機能障害による心不全症状で早期手術（初回入院中、抗菌薬を終える前）1/B-NR</td><td>治療に反応しない肺水腫かショックで緊急 I/B。心不全症状か血行動態の耐えられなさで準緊急 I/B</td></tr>
+            <tr><td><b>制御できない感染</b></td><td>疣腫の増大・膿瘍・仮性瘤・心内シャント・新しい房室ブロックや左脚ブロックで緊急か準緊急 I/B。適切な抗菌薬のあとも続き、血行動態に響く敗血症も緊急か準緊急 I/B。真菌・多剤耐性菌（MRSA・VRE など）で準緊急か待機的 I/C。3〜5日をめどに続く感染で準緊急 IIa/B。抗菌薬が効かないブドウ球菌・HACEK 以外のグラム陰性菌の人工弁 IE で IIa/C</td><td>黄色ブドウ球菌・真菌・高度耐性菌の左心系 IE 1/B-NR。房室ブロック・膿瘍・破壊性の病変 1/B-NR。抗菌薬を始めて5日を超えて続く菌血症か熱 1/B-NR。人工弁 IE で、適切な抗菌薬を終えて陰性になったあとの菌血症の再燃（ほかに感染源がない）1/C-LD</td><td>膿瘍・仮性瘤・瘻・増大する疣腫・新しい房室ブロックで準緊急 I/B。真菌・多剤耐性菌 I/C。1週を超えて続く血液培養陽性、または適切な抗菌薬と転移巣の制御のあとも続く敗血症 IIa/B。黄色ブドウ球菌か HACEK 以外のグラム陰性菌の人工弁 IE IIa/C</td></tr>
+            <tr><td><b>塞栓の予防</b></td><td>適切な抗菌薬のあとも塞栓が起き、&gt;10 mm の疣腫が残るか大きくなる：準緊急 I/B。&gt;10 mm の可動性の疣腫と進む弁機能不全：準緊急 I/B。ほかに適応がなく手術リスクが低い &gt;10 mm の可動性の疣腫：IIb/C</td><td>塞栓が繰り返し疣腫が残る 2a/B-NR。自己弁の左心系 IE で可動性の疣腫 &gt;10 mm（塞栓の有無を問わない）2b/B-NR</td><td>塞栓のあとも疣腫 ≥10 mm が残る I/B。≥10 mm にほかの適応もある I/C。≥10 mm で重い弁機能障害も塞栓もなく、手術リスクが低い IIb/B</td></tr>
+          </tbody></table></div>
+        <p class="derived">続く菌血症の手術の目安は、日本が3〜5日、米国が5日を超える、欧州が1週を超える、とそれぞれ違う。日本の GL は、抗菌薬を始めて48〜72時間たっても血液培養が陽性なら、早く手術したほうが予後がよいとも書く（p.29〜30）。疣腫の境目は、日本と米国が「&gt;10 mm」、欧州が「≥10 mm」と書く。30 mm を超える疣腫は、脳の合併症のリスクが高い（日本 p.61〜62）。心臓の外の膿瘍（脾臓・腎臓・脊椎・腸腰筋）とカテーテル感染を除いてから、続く菌血症を手術の理由にする（p.61）。米国の GL は、手術の時期の言葉を「早期（初回入院中、抗菌薬を終える前）」の1つで書く。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="neuro">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Brain</span><span class="lg-secttl__jp">脳の合併症と手術・抗血栓薬：梗塞か出血か、その大きさと広がりで手術の時期を決める</span></div><span class="fd__sum fdx">適応があれば日本は小さな梗塞・TIA で遅らせずに手術（I/B）、広い梗塞は神経症状が落ち着いてから（IIa/C）、脳出血は昏睡がなく広がらなければ2週以内を考え（IIa/C）、循環が安定し広がれば4週以上の抗菌薬を先に（IIa/B）。米国は大きな梗塞と出血で4週以上遅らせてよい（2b）、欧州は出血でできれば1か月超（IIa/C）。抗血栓薬の扱い、推奨の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心臓の手術では人工心肺のためにヘパリンを使うので、脳の梗塞が出血に変わったり、出血が広がったりするおそれがあります。一方で、手術を待つあいだに心不全や塞栓で状態が悪くなることもあります。小さな梗塞なら早く手術しても神経症状はあまり悪くならず、脳出血では待つ時間が以前より短くてよいと分かってきました（日本 p.62〜63）。</p>
+      <!--FLOW:neuro--><figure class="fc fc--ch" id="fcNeuro"><figcaption class="fc__cap"><b>脳の合併症があるときの手術：梗塞か出血か、その大きさと広がりで手術の時期を決める</b><span>日本は図7・推奨表15、米国は ACC/AHA 2020 の 12.4、欧州は ESC 2023 のスライド s106。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（IE GL 2026 図7・推奨表15）</p><div class="fc__box"><span class="fc__t">脳の合併症がある IE</span> <span class="fc__cls">I/B</span><span class="fc__sub">手術の時期は IE チームで決める</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>命の見通しの悪い重い脳障害？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">最善の支持療法</span><span class="fc__sub">IE チームで議論</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__qrow"><div class="fc__q"><span>心不全・抵抗性の感染・膿瘍・塞栓のリスク？</span></div><div class="fc__side"><span class="fc__yes"><span>ない</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗菌薬を先に</span> <span class="fc__cls">I/B</span><span class="fc__sub">必要になれば手術を検討</span></div></div></div><div class="fc__arrow"><span>ある</span></div><div class="fc__alt"><p class="fc__or">どれか</p><div class="fc__box"><span class="fc__t">小さな梗塞・TIA・症状のない塞栓</span> <span class="fc__cls">I/B</span><span class="fc__sub">遅らせずに準緊急の手術</span></div><div class="fc__box"><span class="fc__t">広い梗塞</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">神経症状が落ち着いてから手術</span></div><div class="fc__brin"><p class="fc__or">脳出血</p><div class="fc__q"><span>出血が広がっている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>広がる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">4週以上の抗菌薬を先に</span> <span class="fc__cls">IIa/B</span><span class="fc__sub">循環が安定していれば</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>広がらない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">2週以内に手術を考える</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">昏睡・脳ヘルニアがなければ</span></div></div></div></div></div></div></div><div class="fc__box fc__box--info"><span class="fc__t">感染性脳動脈瘤があれば</span><span class="fc__sub">心臓の手術が急ぎでなければ先に治療</span></div><p class="fc__foot">図7 をもとに描き直した。図7 は脳出血の枝で先に脳動脈瘤の有無を見る。このページではその箱を、図の下の「感染性脳動脈瘤があれば」にまとめた。CQ2 は、脳出血があっても適応があれば4週以内に手術してよいとする（弱い推奨、確実性 C）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（ACC/AHA 2020）と欧州（ESC 2023）</p><div class="fc__box"><span class="fc__t">脳卒中を起こした IE で、手術の適応がある</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>どちらの考え方で見る？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>米国</span></p><div class="fc__brin"><div class="fc__q"><span>頭蓋内出血か、広い神経障害を伴う大きな梗塞？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">遅らせずに手術を考える</span> <span class="fc__cls">米 2b</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">4週以上遅らせてもよい</span> <span class="fc__cls">米 2b</span><span class="fc__sub">血行動態が安定していれば</span></div></div></div></div></div></div></div><div class="fc__br"><p class="fc__brlab"><span>欧州</span></p><div class="fc__brin"><div class="fc__q"><span>脳出血がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">遅らせずに手術</span> <span class="fc__cls">欧 I/B</span><span class="fc__sub">昏睡がなければ。梗塞の大きさは問わない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">できれば1か月を超えて遅らせることを考える</span> <span class="fc__cls">欧 IIa/C</span><span class="fc__sub">不安定なら回復の見込みを考えて急ぎ IIa/C</span></div></div></div></div></div></div></div></div></div><p class="fc__foot">米国の「4週以上遅らせる」は、大きな梗塞と頭蓋内出血の両方に当たる。欧州は梗塞の大きさを分けず、延期は頭蓋内出血のあとだけで、図11 では「できれば4週」とし、出血でも像が良好なら急ぎの手術とする。意識が強く落ちているか、意味のある回復が見込めなければ、図11 は保存的治療か緩和に進む。TIA は遅らせない（欧 I/B）。</p></div></div></figure><!--/FLOW:neuro-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>抗血栓薬</b>：頭蓋内出血（微小出血を除く）があれば、抗血小板薬と抗凝固薬をすぐ止める（日本 I/B）。塞栓を防ぐために新しく抗血小板薬（III No benefit/B）や抗凝固薬（III No benefit/C）を始めない</li>
+          <li><b>もとから抗凝固薬を飲んでいる人</b>：頭蓋内出血などの禁忌がなければ続ける。頭蓋内出血を起こした時点では、まず止める（上の I/B）。ワルファリンは抗菌薬で PT-INR が乱れやすいので、必要に応じてヘパリンへの切り替えを考え、頭蓋内出血のある人と手術を控えた人では経口抗凝固薬からヘパリンに替えるのが適切とする（日本 p.37）。欧州も、脳卒中がなく手術になりそうなら（黄色ブドウ球菌の IE など）、経口抗凝固薬を未分画ヘパリンに替えることを考える（IIa/C）。機械弁で頭蓋内出血があれば、チームで話し合ったうえで未分画ヘパリンをなるべく早く再開することを考える（IIa/C）。米国は、脳塞栓・脳卒中があれば抗凝固を一時止めるのが妥当とする（2a/B-NR）</li>
+          <li><b>急性期の再灌流</b>：IE の脳梗塞に血栓溶解療法は使わない（日本 III No benefit/B、欧州 III/C）。主幹動脈の閉塞には血栓回収を考えてもよい（日本 IIb/C、欧州 IIb/C）</li>
+          <li><b>感染性脳動脈瘤</b>：破裂した・大きい・抗菌薬の下で大きくなる動脈瘤は、開頭手術か血管内治療（I/C）。小さく大きくならなければ保存的に（I/C）。心臓の手術に急ぎでなければ、脳動脈瘤の治療を先にする（p.63）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：脳の合併症があるときの手術の推奨（日本 推奨表15・CQ2｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（推奨表15・図7）</th><th>米国 2020（e162）</th><th>欧州 2023（s106）</th></tr></thead>
+          <tbody>
+            <tr><td><b>TIA・症状のない塞栓・小さな梗塞</b></td><td>心不全・治らない感染・膿瘍・塞栓のリスクで早期手術が要れば、遅らせずに手術 I/B</td><td>頭蓋内出血や広い神経障害がなければ、遅らせずに手術を考えてもよい 2b/B-NR</td><td>TIA は遅らせない I/B。脳梗塞でも昏睡がなく脳出血がなければ遅らせない I/B</td></tr>
+            <tr><td><b>広い梗塞</b></td><td>命の見通しが悪いとまでは言えなければ、抗菌薬を先にし、神経症状が落ち着いてから手術を考える IIa/C</td><td>広い神経障害を伴う大きな梗塞で血行動態が安定なら、4週以上遅らせることを考えてもよい 2b/B-NR</td><td>大きさを分けない。昏睡がなく脳出血がなければ遅らせずに手術 I/B（図11 も虚血なら急ぎの手術 Class I）</td></tr>
+            <tr><td><b>脳出血</b></td><td>昏睡や脳ヘルニアがなく、出血の広がりがなければ、2週以内の手術を考える IIa/C。循環が安定し、出血が広がっていれば、原則として4週以上の抗菌薬を先にする IIa/B</td><td>頭蓋内出血で血行動態が安定なら、4週以上遅らせることを考えてもよい 2b/B-NR</td><td>できれば1か月を超えて遅らせることを考える IIa/C。不安定なら、回復の見込みを考えて急ぎの手術 IIa/C</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の CQ2 は、脳出血があっても適応があれば4週以内に手術してよいとする（弱い推奨、確実性 C）。7つの観察研究のまとめでは、院内死亡は待機 15% 対 早期 16.4% で差がなかった。再出血と神経の悪化は早期に多い傾向があり、1人ずつ慎重に見極める（p.102〜106）。欧州の図11 は「できれば4週」、推奨の文は「1か月を超えて」と書く。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="device">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Devices, right-sided, TAVI</span><span class="lg-secttl__jp">デバイス・右心系・TAVI：デバイスは全部抜き、右心系はまず抗菌薬</span></div><span class="fd__sum fdx">デバイス関連 IE はリードを含む全システムを速やかに抜き（日本 I/B）、入れ直しは疣腫がなければ血液培養が72時間以上陰性になってから（I/C）。右心系の IE はまず抗菌薬（I/B）で、手術は重い三尖弁逆流などのとき。注射薬の使用では依存症の治療につなぐ（米国・欧州）。TAVI のあとの IE は IE チームで決める（I/C）。推奨の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>リードについた菌は抗菌薬だけでは取りきれず、システムを残すと予後が悪くなります（日本 p.87）。右心系の IE は 90% 近くが薬で治り、疣腫が大きいだけでは手術の理由になりません（p.89）。TAVI のあとの IE は早く起き、開胸の手術は負担が大きいので、IE チームで決めます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>デバイス関連 IE</b>：TTE と TEE で疣腫を探す（I/B）。3セット以上の血液培養のあと、メチシリン耐性ブドウ球菌とグラム陰性菌に効く薬で始める（I/C）。抗菌薬とともに、リードを含む全システムを速やかに抜く（I/B）</li>
+          <li><b>入れ直す時期</b>：もとの場所から離して入れる。疣腫がなければ血液培養が72時間以上陰性になってから、疣腫があれば2週の抗菌薬のあとに入れる（推奨表21 I/C。本文は「2週間、血液培養の陰性を確かめたのち」と書く）</li>
+          <li><b>右心系の IE</b>：まず適切な抗菌薬で経過を見る（I/B）。繰り返す肺塞栓で人工呼吸が要る、左心系の IE を合併する、利尿薬に反応しない重い三尖弁逆流で右室が弱る、なら手術（I）。&gt;20 mm の疣腫が肺塞栓のあとも残る、1週以上の抗菌薬でも菌血症が続く、なら手術を考える（IIa/C）</li>
+          <li><b>注射薬の使用</b>：日本では少ないが、右心系の IE では問診で確かめる（p.88）。米国と欧州は、注射薬の使用による IE のあと依存症の治療につなぐ（米国 1/B-R、欧州 I/C）</li>
+          <li><b>TAVI のあとの IE</b>：再手術のリスクと適応は IE チームで決める（I/C）。TAVI の前に中等度〜高リスクだった人の再弁置換は、考えてもよい（IIb/C）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：デバイスと右心系の推奨（日本 推奨表21・22｜欧州）と、人工弁の IE</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（推奨表21・22）</th><th>欧州 2023（s112〜116）</th></tr></thead>
+          <tbody>
+            <tr><td><b>デバイスの抜去</b></td><td>デバイス関連 IE で全システムを抜く I/B。弁の感染でリードに広がっていなくても、菌と弁の手術の適応を見て抜去を考える IIa/C。治りにくい・再発するグラム陽性球菌か真菌の菌血症で IIa/C、グラム陰性菌で IIb/C</td><td>確定例で遅らせずに全抜去 I/B。弁の IE ではリードの病変が確かでなくても考える IIa/C。血液培養が1回陽性なだけでは抜かない III</td></tr>
+            <tr><td><b>抜いたあとの期間</b></td><td>敗血症性の肺塞栓か人工弁があれば4〜6週 IIa/C。本文は、局所だけか疣腫のない菌血症で2週以上（黄色ブドウ球菌は4週）、リードの疣腫で2〜4週以上、弁の疣腫で4〜6週以上とする（p.87）</td><td>敗血症性の塞栓か人工弁で（4〜）6週 IIa/C。黄色ブドウ球菌でなく、弁やリードの疣腫も塞栓もなく、追跡の培養が陰性なら2週 IIb/C</td></tr>
+            <tr><td><b>右心系の手術</b></td><td>繰り返す肺塞栓で人工呼吸 I/B、左心系の合併 I/C、重い三尖弁逆流と右室不全 I/B、&gt;20 mm の疣腫が残る IIa/C、1週以上続く菌血症 IIa/C、置換より形成 IIa/B、心外膜リード IIb/C</td><td>急性の重い TR で右室不全 I/B、人工呼吸の要る呼吸不全 I/B、&gt;20 mm の三尖弁の疣腫が残る I/C、左心系の合併 I/C、1週以上続く菌血症 IIa/C、置換より形成 IIa/B、吸引で疣腫を減らす IIb/C</td></tr>
+          </tbody></table></div>
+        <p class="derived">右心系の IE の多くはカテーテルとデバイスが原因で、先天性心疾患・デバイス・注射薬の使用・左心系の弁膜症のどれもない「three noes IE」には、透析や糖尿病・がんの人が多い（日本 p.88）。経験的治療では黄色ブドウ球菌を必ずカバーする（p.89）。大きな疣腫を吸引する器具は日本では使えない（p.87）。人工弁の IE では、急に進む人工弁周囲の逆流・瘻孔・人工弁の機能障害による心不全が、早期手術の絶対的な適応になる（p.84）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="prev">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Prevention</span><span class="lg-secttl__jp">予防：歯科処置の前の抗菌薬は、日本は中等度リスクまで、米欧は高リスクだけ</span></div><span class="fd__sum fdx">日本は人工弁・IE の既往などの高度リスクで出血を伴う歯科処置の前の予防投与を行い（I/B）、弁膜症・二尖弁などの中等度リスクでも考える（IIa/C・IIb/C）。米国と欧州は高リスクだけを対象にする。薬はアモキシシリン 2 g を処置の1時間前（日本 表24）。日本で予防投与は保険診療上は正式に認められていない。処置とリスク群の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>IE を起こす口腔のレンサ球菌は、抜歯などの出血を伴う処置で血液に入ります。欧米は、予防投与の対象を高リスクの人だけに絞りました。日本は、高度リスクで予防投与が IE を減らす研究と、英国で予防をやめたあと中等度リスクでも IE が増えたという報告を踏まえ、中等度リスクにも予防投与を勧め続けています（p.67・p.73、CQ1）。</p>
+      <!--FLOW:prev--><figure class="fc fc--ch" id="fcPrev"><figcaption class="fc__cap"><b>歯科処置の前の予防投与：日本は中等度リスクまで、米欧は高リスクだけ</b><span>日本は推奨表16・17 と CQ1、米国は ACC/AHA 2020 の 2.4.2、欧州は ESC 2023 のスライド s36〜40。リスク群に入る病気は問いの真上の枠にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（IE GL 2026 推奨表16・17、CQ1）</p><div class="fc__box"><span class="fc__t">出血を伴う歯科処置</span> <span class="fc__cls">I/B</span><span class="fc__sub">抜歯・スケーリング・感染根管処置など</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">高度リスク群</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">I/B</span><span class="fc__sub"><span class="addrs">人工弁（TAVI を含む）・弁輪リング<br>IE の既往<br>未修復のチアノーゼ性など</span></span></div><div class="fc__box"><span class="fc__t">I/C</span><span class="fc__sub"><span class="addrs">左室補助人工心臓</span></span></div></div></div><div class="fc__qrow"><div class="fc__q"><span>高度リスク？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">予防投与を行う</span> <span class="fc__cls">I/B</span><span class="fc__sub">CQ1：強い推奨</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">中等度リスク群</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">IIa/C</span><span class="fc__sub"><span class="addrs">ほとんどの先天性心疾患・二尖弁<br>後天性弁膜症・閉塞性 HCM<br>逆流のある僧帽弁逸脱</span></span></div><div class="fc__box"><span class="fc__t">IIb/C</span><span class="fc__sub"><span class="addrs">ペースメーカ・ICD<br>弁が変性した心移植後</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>中等度リスク？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">予防投与を考える</span> <span class="fc__cls">IIa/C・IIb/C</span><span class="fc__sub">CQ1：弱い推奨</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">予防投与はしない</span> <span class="fc__cls">III/C</span><span class="fc__sub">低リスク群</span></div></div></div></div></div><div class="fc__box fc__box--info"><span class="fc__t">薬と量（表24）</span><span class="fc__sub">アモキシシリン 2 g を処置の1時間前</span></div><p class="fc__foot">リードレスペースメーカと皮下植込み型除細動器は中等度リスクから除く。単独の二次孔型心房中隔欠損と逆流のない僧帽弁逸脱は低リスク群。日本では予防投与は保険診療上は正式に認められていない（p.73）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（ACC/AHA 2020）と欧州（ESC 2023）</p><div class="fc__box"><span class="fc__t">歯肉・根尖を操作する歯科処置</span> <span class="fc__cls">欧 I/B</span><span class="fc__sub">抜歯・口腔外科の手術など</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">予防投与の対象</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">米 2a/C-LD</span><span class="fc__sub"><span class="addrs">人工弁・弁修復の人工物<br>IE の既往・チアノーゼ性など<br>弁の逆流がある心移植</span></span></div><div class="fc__box"><span class="fc__t">欧 I</span><span class="fc__sub"><span class="addrs">IE の既往（B）・人工弁（C）<br>VAD・未治療のチアノーゼ性（C）</span></span></div><div class="fc__box"><span class="fc__t">欧 IIa・IIb</span><span class="fc__sub"><span class="addrs">経カテーテルの僧帽弁・三尖弁修復 IIa<br>心移植 IIb</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>対象に当たる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>当たる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">予防投与</span><span class="fc__sub">欧州はアモキシシリン 2 g を30〜60分前</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>当たらない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">予防投与の対象に挙げていない</span><span class="fc__sub">欧 III/C は「そのほかの低リスク」</span></div></div></div></div></div><p class="fc__foot">米国 2020 の予防の推奨は ACC/AHA 2020 弁膜症 GL のもの。AHA 2021 の予防の声明は本文を確かめられず、抄録では 2007 年の指針（最も高いリスクの人だけ）を変えないとする。</p></div></div></figure><!--/FLOW:prev-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>薬と量（日本 表24）</b>：アモキシシリン 2 g（または 30 mg/kg）を処置の1時間前に1回。小児は 50 mg/kg（最大 2 g）。2 g から減らすときは、5〜6時間後に 500 mg を足すことを考える</li>
+          <li><b>β-ラクタムにアレルギー</b>：クリンダマイシン 600 mg、アジスロマイシン 500 mg、クラリスロマイシン 400 mg のどれかを1時間前に1回。ただし口腔のレンサ球菌には効きにくい株があり、予防薬として完全ではない（p.76）</li>
+          <li><b>飲めないとき</b>：アンピシリン 1〜2 g、セファゾリン 1 g、セフトリアキソン 1 g のどれかを処置の30分前に静注。β-ラクタムにアレルギーがあれば、クリンダマイシン 600 mg を処置の30分前に点滴静注</li>
+          <li><b>保険と添文</b>：日本では予防の抗菌薬の投与は保険診療上は正式に認められておらず、GL の推奨は臨床の立場からのもの（p.73）。予防を効能に持つ薬はない（PMDA の検索）</li>
+          <li><b>予防投与より大事なこと</b>：口の中と皮膚を清潔に保ち、定期的に歯科を受診する。原因の分からない熱が続いたら、自分で抗菌薬を飲まずに受診する（日本 p.78〜79、欧州 s35。米国 e82 は口の衛生）</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>どの処置で予防投与をするか（日本 推奨表17。中等度・高度リスクの人）</caption>
+        <thead><tr><th>推奨</th><th>処置</th></tr></thead>
+        <tbody>
+          <tr><td><b>行う（I/B）</b></td><td>出血を伴い菌血症を起こすすべての歯科処置（抜歯などの口腔外科手術・歯周外科・インプラント・スケーリング・感染根管処置）、扁桃とアデノイドの摘出、人工弁や心血管内の人工物の植込み・カテーテルでの人工弁植込み・ペースメーカと ICD の植込み</td></tr>
+          <tr><td><b>考える（IIa/C）</b></td><td>膿瘍のドレナージや感染巣への内視鏡の処置（胆道閉塞を含む）、経尿道的前立腺切除（特に人工弁の人）</td></tr>
+          <tr><td><b>考えてもよい。高度リスクには行う（IIb/C）</b></td><td>上部消化管内視鏡（生検を含む）・下部消化管内視鏡の生検とポリープ切除・胆道の手術、尿道拡張・経腟分娩・子宮内容除去などの泌尿器と生殖器の処置、心臓カテーテル、手術の皮膚切開（特にアトピー性皮膚炎）、気管支鏡、骨髄穿刺</td></tr>
+          <tr><td><b>勧めない（III/B）</b></td><td>感染のない場所の局所麻酔・歯科矯正・抜髄、喉頭鏡・気管挿管、TEE、尿道カテーテル・膀胱尿道鏡、中心静脈カテーテルの挿入</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：予防の推奨を並べる（日本 CQ1｜米国｜欧州）と、心臓の手技の前の予防</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>対象</th><th>日本（推奨表16・CQ1）</th><th>米国 2020（e82）</th><th>欧州 2023（s36〜40）</th></tr></thead>
+          <tbody>
+            <tr><td><b>人工弁・IE の既往</b></td><td>高度リスク I/B（外科・カテーテルの人工弁、弁輪リングを使った弁形成も）</td><td>歯科処置の前の予防が妥当 2a/C-LD（経カテーテル弁・弁修復の人工物も）</td><td>IE の既往 I/B、外科の人工弁と弁修復の人工物 I/C、経カテーテルの大動脈弁・肺動脈弁 I/C</td></tr>
+            <tr><td><b>先天性心疾患</b></td><td>未修復のチアノーゼ性、遺残病変のある修復後、短絡造設術後は高度リスク I/B。ほとんどの先天性心疾患は中等度 IIa/C</td><td>未修復のチアノーゼ性、修復部の近くに遺残シャントか逆流 2a/C-LD</td><td>未治療のチアノーゼ性、姑息的シャントや人工物 I/C。遺残病変のない修復後は6か月だけ</td></tr>
+            <tr><td><b>補助人工心臓</b></td><td>高度リスク I/C</td><td class="none">記載なし</td><td>I/C</td></tr>
+            <tr><td><b>弁膜症・二尖弁・閉塞性肥大型心筋症・逆流のある僧帽弁逸脱</b></td><td>中等度リスク IIa/C</td><td class="none">対象にしない</td><td>対象に挙げていない（スライドの III/C の文言は「そのほかの低リスク」）</td></tr>
+            <tr><td><b>ペースメーカ・ICD、弁が変性した心移植後</b></td><td>中等度リスク IIb/C</td><td>心移植は、構造の異常な弁による逆流があるときだけ 2a</td><td>心移植は IIb/C。CIED は対象に挙げていない（スライドの III/C の文言は「そのほかの低リスク」）</td></tr>
+            <tr><td><b>経カテーテルの僧帽弁・三尖弁修復</b></td><td>データが足りず、個別に判断（推奨表16 の脚注）</td><td class="none">記載なし</td><td>IIa/C</td></tr>
+            <tr><td><b>歯科以外の処置</b></td><td>推奨表17 の IIa・IIb（上の表）</td><td>TEE・内視鏡・膀胱鏡に予防は勧めない 3: No Benefit</td><td>高リスクの人の呼吸器・消化管・泌尿生殖器・皮膚・筋骨格の侵襲的な処置で考えてもよい IIb/C</td></tr>
+            <tr><td><b>歯科の薬</b></td><td>アモキシシリン 2 g を1時間前</td><td class="none">薬と量の表は確かめられていない（AHA 2021 の本文が取れなかった）</td><td>アモキシシリン 2 g を30〜60分前。アレルギーはセファレキシン 2 g・アジスロマイシンかクラリスロマイシン 500 mg・ドキシサイクリン 100 mg。クリンダマイシンは挙げない</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の CQ1 は、高度リスクの人の侵襲的な歯科治療の前の予防投与を強く推奨し（確実性 B）、中等度リスクには提案する（弱い推奨、確実性 D）。3つの研究のまとめで、高度リスクでは予防投与のあと IE が少なく、中等度リスクでは差がなかった。英国で予防をやめたあと、高度・中等度リスクとも IE が増えたという時系列の研究がある（p.94〜98）。日本の GL は、長く入れた中心静脈カテーテルを予防投与の対象に含めず、左心耳閉鎖デバイスと経皮的な心房中隔欠損の閉鎖のあとは6か月以内だけ予防投与を勧める（p.68〜69）。米国の AHA 2021 の予防の声明は、抄録では 2007 年の指針を変えないとし、最も高いリスクの人だけに予防を勧める。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>心臓の手技の前の予防（日本 推奨表18・表26、欧州 s42〜43）</caption>
+          <thead><tr><th>場面</th><th>日本</th><th>欧州 2023</th></tr></thead>
+          <tbody>
+            <tr><td><b>鼻の MRSA</b></td><td>予定の心臓手術・カテーテルでの人工弁の前にスクリーニング I/A</td><td>黄色ブドウ球菌の保菌を調べて治療 I/A</td></tr>
+            <tr><td><b>感染源の治療</b></td><td>人工弁やデバイスの2週間前までに、歯科を含む菌血症の原因を治しておく IIa/C</td><td>2週以上前に感染源を除く IIa/C</td></tr>
+            <tr><td><b>手技の前の抗菌薬</b></td><td>セファゾリン 0.5〜1 g かアンピシリン・スルバクタム 3 g。アレルギーはバンコマイシン 15 mg/kg かテイコプラニン 9〜12 mg/kg（表26）</td><td>CIED の植込みで予防投与 I/A。TAVI などで腸球菌と黄色ブドウ球菌を含めてカバー IIa/C</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="fu">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Follow-up</span><span class="lg-secttl__jp">治療の終わりと退院後：終わりの心エコーを基準にして、再発を見張る</span></div><span class="fd__sum fdx">抗菌薬を終えるときに心エコーを行い（日本 I/C）、そのあとの経過観察の基準にする。再発は 2〜9% で、再発の因子は表22（不十分な初回治療・培養陰性・耐性菌・人工弁など）。本人には、熱が出ても自分で抗菌薬を飲まないこと、歯科などの処置の前に予防投与が要ることを伝える。欧州の教育と心臓リハビリ（IIa/C）の記載。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>IE を治したあとも、同じ年齢の人より予後が悪く、出来事の多くは治療後の数年に起きます。再発は 2〜9% で、同じ菌の再燃と別の菌の再感染があり、再感染のほうが予後が悪いとされます（日本 p.65〜66）。だから、治療の終わりの心エコーを基準のデータにし、特に1年以内は丁寧に追います。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>治療の終わり</b>：抗菌薬を終えるときに心エコーを行い（I/C）、そのあとの経過観察の基準にする。心エコーと採血の間隔に決まった基準はない（p.65〜66）</li>
+          <li><b>再発の因子（表22）</b>：不十分な初回治療（期間や薬）、培養陰性、耐性菌、人工弁や弁輪に及ぶ感染、ほかの臓器に残る感染巣、慢性透析、免疫が落ちている人、薬物中毒</li>
+          <li><b>本人に伝えること</b>：再発しうること、熱が出たときに自分で抗菌薬を飲まないこと、IE の既往は高度リスクなので歯科などの処置の前に予防投与が要ること、口と皮膚を清潔に保つこと（p.66・p.78〜79）</li>
+          <li><b>米国・欧州</b>：欧州は、個々のリスクに合わせた教育（I/C）、注射薬の使用のあとの依存症の治療（I/C）、心臓リハビリ（IIa/C）を書く</li>
+        </ul>
+      </div>
+      <p class="derived"><i>S. gallolyticus</i> の IE は大腸がんを高い割合で伴う（日本 Appendix p.123）。80歳以上の IE では腸球菌が最も多く、腸と尿路を積極的に調べる（p.91）。慢性期の弁の手術は、弁機能不全の進み方で通常の弁膜症の適応に沿って決める（p.66）。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">人工弁の人が経口の抗菌薬のあとも熱が続くとき（血液培養と TEE、米国の 3: Harm）、MSSA の左心系の自己弁 IE で経口に替えてよいか（日本は推奨の行がない、欧州 IIa/A、米国 2b/B-R）、大動脈二尖弁の人の抜歯の前の予防（日本は中等度リスク、米欧は対象外）の3問。日本・米国と欧州・教えるポイントの答えつき。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>72歳男性、5年前に生体弁で大動脈弁置換。2週間前から 38℃台の熱が続き、近くの医院で経口の抗菌薬を5日飲んだが下がらない。血圧と呼吸は安定している。今日、何をするか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：人工弁の人の続く熱なので、IE を疑う（表8）。状態が安定し、敗血症も心不全もないので、抗菌薬をいったん止めて血液培養を3セット採ることもある（休薬の期間は決まっていない。p.23）。TTE に加えて、人工弁なので TEE を行う（I/B）。人工弁の IE は、手術のできる施設に早く相談する目安にあたる（p.15）</li>
+          <li><b>米国・欧州</b>：米国は、弁膜症の人の説明のつかない熱に、血液培養の前に抗菌薬を使わないとする（3: Harm）。欧州は人工弁の IE の疑いで TEE（I/B）、決め手がなければ PET/CT と心臓 CTA（I/B）とする</li>
+          <li><b>教えるポイント</b>：先に入った経口の抗菌薬は、日本で培養が陰性になるいちばんの理由である（p.45）。かかりつけ医にも「熱だけで抗菌薬を出さない」を伝えることが、IE の診断を早める（3章・12章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>58歳女性、MSSA の左心系の自己弁 IE。セファゾリンで治療して10日目、熱は下がり、CRP は最高値の 20% まで下がった。TEE で膿瘍はない。本人は早く家に帰りたいと言う。内服に替えてよいか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：経口への切り替えに推奨の行はなく、内服の抗菌薬はどれも IE の効能を持たない。OPAT も国内では限られる（p.43）。切り替えるなら、感染症の専門医を含めた IE チームで決め、保険適用の外になることも説明する</li>
+          <li><b>米国・欧州</b>：欧州は、黄色ブドウ球菌の左心系 IE で点滴を10日以上受け、安定し、TEE で手術の要る異常がなければ内服を考える（IIa/A）。CRP は図9 の条件（最高値の 25% 未満）を満たす。熱のない日数（2日を超える）・白血球・BMI と、飲み薬の吸収の問題も確かめる。米国は 2b/B-R で、治療を終える1〜3日前にも TEE を求める</li>
+          <li><b>教えるポイント</b>：日米欧で強さがいちばん違う論点の1つ。POET は2剤の内服を使い、日本の GL はこの試験を取り上げていない。同じ患者でも、欧州なら選択肢、日本なら例外的な判断になる（7章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>45歳男性、大動脈二尖弁があり、軽い大動脈弁逆流を指摘されている。歯科で抜歯を予定している。予防の抗菌薬は要るか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：大動脈二尖弁は中等度リスク群で、抜歯の前に予防投与を考える（推奨表16 IIa/C、推奨表17 I/B の処置）。アモキシシリン 2 g を処置の1時間前に1回。中等度リスクの予防は CQ1 で弱い推奨（確実性 D）で、保険診療上は正式に認められていない（p.73）</li>
+          <li><b>米国・欧州</b>：人工弁・IE の既往などの高リスクに当たらないので、予防投与の対象にしない。欧州は弁膜症・二尖弁を予防の対象に挙げていない（III/C の文言は「そのほかの低リスク」）</li>
+          <li><b>教えるポイント</b>：日本は、大動脈二尖弁を中等度リスクの中でも IE の発症率が高い病気として「特に注意」とする（p.69）。同じ人が、日本では予防の対象、米欧では対象外になる。どちらでも、口の中を清潔に保ち定期的に歯科へ通うことが基本になる（11章）</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会ほか9学会合同の 2026年改訂版 感染性心内膜炎診療ガイドライン、MRSA 感染症の診療ガイドライン 2024、PMDA の電子添文、ACC/AHA 2020、2023 Duke-ISCVID、ESC 2023、IDSA/ESCMID 2026 など、合わせて 16件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会ほか9学会合同. 2026年改訂版 感染性心内膜炎診療ガイドライン（2026年3月20日発行、12月11日更新版・正誤表反映。表7〜26・推奨表1〜22・図2・図7、CQ1・CQ2、Appendix、p.11〜126）</li>
+        <li>日本化学療法学会・日本感染症学会. MRSA 感染症の診療ガイドライン 2024（Executive summary。感染症学雑誌 2024;98:313–379。V-3 感染性心内膜炎、VII TDM）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：注射用ペニシリンGカリウム（2023年6月 第1版）、ビクシリン注射用（2023年5月 第2版）、ユナシン-S キット静注用（2025年9月 第4版）、セファメジンα注射用（2026年9月 第3版）、ロセフィン静注用（2026年6月 第2版）、塩酸バンコマイシン点滴静注用（2026年4月 第2版）、キュビシン静注用（2024年2月 第4版）、ゲンタシン注（2026年4月 第2版）、ザイボックス注射液（2026年6月 第7版）、ダラシンS注射液（2026年2月 第2版）、サワシリン（2026年11月 第6版）、リファジンカプセル（2026年6月 第6版）。効能検索「心内膜炎」「心内膜炎の予防」（2026年12月）</li>
+        <li>Otto CM, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143:e72–e227（2.4.2 と 12章、e82・e154〜e163）</li>
+        <li>Fowler VG Jr, et al. The 2023 Duke-International Society for Cardiovascular Infectious Diseases Criteria for Infective Endocarditis: Updating the Modified Duke Criteria. Clin Infect Dis. 2023;77:518–526（Table 1〜3。PMC10681650）</li>
+        <li>Delgado V, et al. 2023 ESC Guidelines for the management of endocarditis. Eur Heart J. 2023;44:3948–4042（推奨と量は ESC 公式スライドセット 2025年3月版で確認。s はスライドの番号）</li>
+        <li>Baddour LM, et al. Infective Endocarditis in Adults: Diagnosis, Antimicrobial Therapy, and Management of Complications. Circulation. 2015;132:1435–1486（本文は確かめられず、抄録だけ）</li>
+        <li>DeSimone DC, et al. Infective Endocarditis: Diagnosis, Antibiotic Therapy, and Management: A Scientific Statement From the American Heart Association. Circulation. 2026;154:e593–e619（AHA 2015 の後継。本文は確かめられず、抄録だけ）</li>
+        <li>Wilson WR, et al. Prevention of Viridans Group Streptococcal Infective Endocarditis: A Scientific Statement From the American Heart Association. Circulation. 2021;143:e963–e978（本文は確かめられず、抄録だけ）</li>
+        <li>IDSA/ESCMID. Consensus Statements on Staphylococcus aureus Bacteremia, Part 1（IDSA のウェブページ、2026年9月9日版。CS1〜CS7）</li>
+        <li>Iversen K, et al. Partial Oral versus Intravenous Antibiotic Treatment of Endocarditis（POET）. N Engl J Med. 2019;380:415–424</li>
+        <li>Pries-Heje MM, et al. Clinical implementation of partial oral treatment in infective endocarditis: the Danish POETry study. Eur Heart J. 2023;44:5095–5106</li>
+        <li>Kang DH, et al. Early surgery versus conventional treatment for infective endocarditis（EARLY）. N Engl J Med. 2012;366:2466–2473</li>
+        <li>Habib G, et al. Clinical presentation, aetiology and outcome of infective endocarditis. Results of the ESC-EORP EURO-ENDO (European infective endocarditis) registry: a prospective cohort study. Eur Heart J. 2019;40:3222–3232</li>
+        <li>Tubiana S, et al. The VIRSTA score, a prediction score to estimate risk of infective endocarditis and determine priority for echocardiography in patients with Staphylococcus aureus bacteremia. J Infect. 2016;72:544–553</li>
+        <li>van der Vaart TW, et al. Prediction Rules for Ruling Out Endocarditis in Patients With Staphylococcus aureus Bacteremia. Clin Infect Dis. 2022;74:1442–1449（Table 1・Table 3。PMC9049276）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。欧州 2023 GL は本文が取れなかったので、公式のスライド（2025年3月版、訂正を反映）で推奨と量を確かめ、頁の代わりにスライドの番号（s）を書きました。米国の AHA の声明（2015 年・2021 年・2026 年）は本文が取れず、抄録だけを確かめました。2023 Duke-ISCVID 基準は PMC の本文で、試験は PubMed の抄録と PMC の本文で確かめました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
