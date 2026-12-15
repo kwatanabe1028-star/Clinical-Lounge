@@ -521,6 +521,18 @@
     #fcMap .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
     .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
     .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    .dgm__svg .hole { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1.6; }
+    .dgm__svg .pisa { fill: none; stroke: var(--lg-amber); stroke-width: 1; stroke-dasharray: 2 2; }
+    .dgm__svg .pool { fill: color-mix(in srgb, var(--lg-amber) 26%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .ao { fill: color-mix(in srgb, var(--lg-green) 8%, #fff); stroke: var(--lg-green); stroke-width: 1.2; }
+    .dgm__svg .ms { fill: none; stroke: var(--lg-ink); stroke-width: 1.6; }
+    /* 早見：日本 表10 の物差し（右へ行くほど重い。重症の列だけ反転） */
+    .tbl--sev th.sev, .tbl--sev td.sev { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; }
+    .tbl--sev td.mid { background: color-mix(in srgb, var(--lg-green-lt) 14%, var(--lg-white)); }
+    .tbl--sev td.num, .tbl--sev th { text-align: center; }
+    .tbl--sev td:first-child, .tbl--sev th:first-child { text-align: left; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+    .dgm__svg .lead { fill: none; stroke: var(--lg-amber); stroke-width: .9; stroke-dasharray: 3 2; }
   </style>
 
   <style>
@@ -671,16 +683,30 @@
     <section class="sec" id="glance">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：重症の境目と経過観察の間隔</span></div>
       <p class="lede">重症度は1つの所見で決めず、いくつかを合わせて判断します（日本 表10、米国 Table 17・18 の注）。日本の表10 は軽症・中等症・重症の3段で、一次性と二次性に同じ境目を使います。</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>所見</th><th>日本 表10（軽症／中等症／重症）</th><th>米国 2020（重症＝ステージ C・D）</th><th>欧州 2025（重症、Fig 10）</th></tr></thead>
+      <figure class="dgm" id="dgmSev"><figcaption><b>重症の4つの物差し：いくつかを合わせて重症と判断する</b><span>模式図（大きさは実際の比率ではない）。どれも心エコーで測る。1つの値だけで決めず、いくつかを合わせて判断する（日本 弁膜症 GL 2020 表10、米国 2020 Table 17・18、欧州 2025 Fig 10。一次性 MR の4つの境目は日米欧で同じ。欧州は二次性・低流量では低い値、biplane では別の値を使い、米国の二次性 MR の表は重症の境目に縮流部幅を挙げない）。EROA と縮流部幅は二次性 MR では測り方の弱点がある（下の注）</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="EROA の模式図。閉じきらない2枚の弁尖のすきま（逆流の穴）の面積を測る。左室側に集まる半球状の流れ（PISA）から求める"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M34 70C34 121.8 57 144 80 144C103 144 126 121.8 126 70Z"/><path class="lf" d="M52 70L76 92"/><path class="lf" d="M108 70L84 92"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L76 92"/><path class="cd" d="M100 128L84 92"/><ellipse class="hole" cx="80" cy="92" rx="9" ry="4"/><path class="pisa" d="M66 96A14 14 0 0 0 94 96"/><path class="pisa" d="M60 96A20 20 0 0 0 100 96"/><path class="lead" d="M122 112L90 94"/><text x="4" y="14">左房</text><text x="4" y="150">左室</text><text x="156" y="120" class="e">弁の穴</text></svg><b>EROA</b><span>逆流の穴の面積</span><em class="dgm__chip" data-pre="重症：">≧0.40 cm²</em><small>PISA 法で求める</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="逆流量の模式図。1回の収縮で左室から左房へ戻る血液の量（mL）"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M34 70C34 121.8 57 144 80 144C103 144 126 121.8 126 70Z"/><path class="lf" d="M52 70L76 92"/><path class="lf" d="M108 70L84 92"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L76 92"/><path class="cd" d="M100 128L84 92"/><ellipse class="pool" cx="80" cy="36" rx="22" ry="14"/><path class="jet" d="M80 90C80 76 80 62 80 50"/><text x="4" y="14">左房</text><text x="4" y="150">左室</text><text x="156" y="14" class="e">戻る血液</text></svg><b>逆流量</b><span>1拍で左房へ戻る量</span><em class="dgm__chip" data-pre="重症：">≧60 mL</em><small></small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="逆流率の模式図。左室が1回に送り出す血液のうち、大動脈へ出ずに左房へ戻る割合"><ellipse class="la" cx="58" cy="38" rx="30" ry="22"/><path class="lv" d="M34 70C34 121.8 57 144 80 144C103 144 126 121.8 126 70Z"/><path class="lf" d="M36 70L56 92"/><path class="lf" d="M84 70L64 92"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L56 92"/><path class="cd" d="M100 128L64 92"/><path class="ao" d="M100 70V8h22v62"/><path class="go" d="M111 104V18" marker-end="url(#dgmA)"/><path class="jet" d="M60 90C60 74 58 60 56 48"/><text x="4" y="14">左房</text><text x="4" y="150">左室</text><text x="156" y="150" class="e">大動脈</text></svg><b>逆流率</b><span>左室が出す全量のうち戻る割合</span><em class="dgm__chip" data-pre="重症：">≧50%</em><small></small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="縮流部幅の模式図。弁の穴を出てすぐ、逆流のジェットがいちばん細くなる所（首）の幅を測る。その先でジェットは広がる"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M34 70C34 121.8 57 144 80 144C103 144 126 121.8 126 70Z"/><path class="lf" d="M52 70L76 92"/><path class="lf" d="M108 70L84 92"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L76 92"/><path class="cd" d="M100 128L84 92"/><path class="pool" d="M77 90L76 80C70 66 58 50 56 34Q80 22 104 34C102 50 90 66 84 80L83 90Z"/><path class="ms" d="M75 80H85M75 75v10M85 75v10"/><text x="4" y="14">左房</text><text x="4" y="150">左室</text><text x="156" y="14" class="e">首の幅</text></svg><b>縮流部幅（VC）</b><span>ジェットのいちばん細い首の幅</span><em class="dgm__chip" data-pre="重症：">≧0.7 cm</em><small></small></li></ol></figure>
+      <div class="tbl-wrap"><table class="tbl tbl--sev">
+        <caption>日本 表10：右へ行くほど重い（いちばん右が重症）</caption>
+        <thead><tr><th>所見</th><th>軽症</th><th>中等症</th><th class="sev">重症</th></tr></thead>
         <tbody>
-          <tr><td><b>EROA</b>（逆流の穴の面積、PISA 法）</td><td class="num">&lt;0.20／0.20〜0.39／≧0.40 cm²</td><td class="num">≥0.40 cm²</td><td>≥0.40 cm²。二次性で弁口が楕円形なら ≥0.30 cm²</td></tr>
-          <tr><td><b>逆流量</b>（1拍）</td><td class="num">&lt;30／30〜59／≧60 mL</td><td class="num">≥60 mL</td><td>≥60 mL。低流量なら ≥45 mL</td></tr>
-          <tr><td><b>逆流率</b></td><td class="num">&lt;30／30〜49／≧50%</td><td class="num">≥50%</td><td class="num">≥50%</td></tr>
-          <tr><td><b>縮流部幅（VC）</b></td><td class="num">&lt;0.3／0.3〜0.69／≧0.7 cm</td><td class="num">≥0.7 cm</td><td>≥0.7 cm（biplane は ≥0.8 cm）</td></tr>
-          <tr><td><b>カラージェット</b></td><td>重症：大きな中心性ジェット（&gt;左房面積の50%）</td><td>重症：&gt;左房の40%、または全収縮期の偏心性ジェット</td><td>重症：大きな中心性ジェット</td></tr>
-          <tr><td><b>流れの所見</b></td><td>重症：肺静脈の収縮期波が消えるか逆流波、E 波 &gt;1.2 m/秒</td><td class="none">このページで扱わない</td><td>重症：肺静脈の収縮期逆流、E 波優位（&gt;1.2 m/秒）</td></tr>
-          <tr><td><b>左房・左室</b></td><td>重症：拡大（急性では拡大しないことが多い）</td><td>C：中等度〜高度の左房拡大、左室拡大</td><td class="none">このページで扱わない</td></tr>
+          <tr><td><b>EROA</b>（逆流の穴の面積、PISA 法）</td><td class="num">&lt;0.20 cm²</td><td class="num mid">0.20〜0.39 cm²</td><td class="num sev">≧0.40 cm²</td></tr>
+          <tr><td><b>逆流量</b>（1拍）</td><td class="num">&lt;30 mL</td><td class="num mid">30〜59 mL</td><td class="num sev">≧60 mL</td></tr>
+          <tr><td><b>逆流率</b></td><td class="num">&lt;30%</td><td class="num mid">30〜49%</td><td class="num sev">≧50%</td></tr>
+          <tr><td><b>縮流部幅（VC）</b></td><td class="num">&lt;0.3 cm</td><td class="num mid">0.3〜0.69 cm</td><td class="num sev">≧0.7 cm</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <p><b>数字以外の重症の所見（日本 表10）</b></p>
+        <ul class="kp">
+          <li><b>カラージェット</b>：大きな中心性ジェット（&gt;左房面積の50%）</li>
+          <li><b>流れの所見</b>：肺静脈の収縮期波が消えるか逆流波、E 波 &gt;1.2 m/秒</li>
+          <li><b>左房・左室</b>：拡大（急性では拡大しないことが多い）</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>米国・欧州の記載（日本との違いと補足）：一次性 MR の4つの重症の境目は日米欧で同じ。欧州は二次性・低流量では低い値、biplane では別の値を使う</caption>
+        <thead><tr><th>資料</th><th>日本との違いと補足</th></tr></thead>
+        <tbody>
+          <tr><td><b>米国 2020</b>（重症＝ステージ C・D）</td><td>カラージェットは &gt;左房の40%、または全収縮期の偏心性ジェット。左房・左室は C：中等度〜高度の左房拡大、左室拡大。流れの所見はこのページで扱わない</td></tr>
+          <tr><td><b>欧州 2025</b>（重症、Fig 10）</td><td>二次性で弁口が楕円形なら EROA ≥0.30 cm²。低流量なら逆流量 ≥45 mL。縮流部幅は biplane なら ≥0.8 cm。カラージェットは大きな中心性ジェット（割合の数字は書かない）。流れの所見は肺静脈の収縮期逆流と E 波優位（&gt;1.2 m/秒）で、日本と違い収縮期波の消失は挙げない。左房・左室はこのページで扱わない</td></tr>
         </tbody></table></div>
       <p class="derived">日本の表10 は、PISA 法の EROA と縮流部幅は二次性 MR の評価に向かず、偏ったジェットは面積から過小評価しやすいと注記する。米国 2020 は二次性の重症も一次性と同じ ERO ≥0.40 cm² にそろえ（7.3.1。Table 18 の注は、低流量では逆流量が低めに出ることがあるとする）、欧州 2025 は二次性に低い値を認める（9.2.2）。</p>
 
