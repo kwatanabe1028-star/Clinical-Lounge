@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.47.0",
+  "version": "1.48.0",
   "updated": "2026-12-15",
-  "changelogNote": "2026-12-15 循環器デスクに心膜炎・心筋炎を追加",
+  "changelogNote": "2026-12-15 循環器デスクに僧帽弁閉鎖不全症を追加",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -31,7 +31,10 @@ window.PORTAL_MANIFEST = {
         "急性冠症候群",
         "ACS",
         "心筋梗塞",
-        "STEMI"
+        "STEMI",
+        "僧帽弁閉鎖不全症",
+        "MR",
+        "TEER"
       ],
       "tools": [
         {
@@ -265,6 +268,48 @@ window.PORTAL_MANIFEST = {
             "ニトログリセリン",
             "ニカルジピン",
             "非心臓手術"
+          ]
+        },
+        {
+          "href": "../僧帽弁閉鎖不全症_ACC-AHA-ESC-JCS/僧帽弁閉鎖不全症_クイックリファレンス.html",
+          "title": "僧帽弁閉鎖不全症",
+          "desc": "心雑音・心エコーから MR を見つけ、一次性と二次性（心室性・心房性）を分け、重症度の境目（日米欧）、経過観察の間隔、無症状の一次性で手術を考える所見、二次性は GDMT・CRT のあとに TEER を考える条件、COAPT と MITRA-FR の違い、急性 MR の見つけ方と対応、三尖弁閉鎖不全症の要点と、考えてみる問い3つ",
+          "keywords": [
+            "僧帽弁閉鎖不全症",
+            "僧帽弁閉鎖不全",
+            "僧帽弁逆流",
+            "MR",
+            "一次性MR",
+            "器質性MR",
+            "二次性MR",
+            "機能性MR",
+            "心房性機能性MR",
+            "僧帽弁逸脱",
+            "腱索断裂",
+            "乳頭筋断裂",
+            "急性MR",
+            "EROA",
+            "逆流量",
+            "縮流部幅",
+            "Carpentier",
+            "僧帽弁形成術",
+            "僧帽弁置換術",
+            "TEER",
+            "経皮的僧帽弁接合不全修復",
+            "MitraClip",
+            "マイトラクリップ",
+            "PASCAL",
+            "COAPT",
+            "MITRA-FR",
+            "RESHAPE-HF2",
+            "EVEREST II",
+            "三尖弁閉鎖不全症",
+            "TR",
+            "TriClip",
+            "弁膜症",
+            "弁膜症治療のガイドライン",
+            "ACC/AHA",
+            "ESC/EACTS"
           ]
         },
         {
@@ -2429,9 +2474,15 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.42.0",
+  "version": "1.43.0",
   "updated": "2026-12-15",
   "news": [
+    {
+      "date": "2026-12-15",
+      "category": "新ツール",
+      "title": "僧帽弁閉鎖不全症を公開しました",
+      "body": "循環器デスクに僧帽弁閉鎖不全症のページを足しました。心雑音や心エコーから MR を見つけ、一次性と二次性を分け、重症度を決め、経過観察の間隔と手術・TEER への紹介の時期を判断するまでを扱います。開いた直後に、要点、心エコーから一次性・二次性へ分かれる全体の地図（日本と米国・欧州）、重症の境目と経過観察の間隔の早見が見えます。どこが壊れているかで治療が分かれるしくみ、急性 MR、COAPT と MITRA-FR の違いを模式図にしました。日本の弁膜症 GL 2020 と心不全 GL 2025、ACC/AHA 2020、ESC/EACTS 2025 を並べています。"
+    },
     {
       "date": "2026-12-15",
       "category": "新ツール",

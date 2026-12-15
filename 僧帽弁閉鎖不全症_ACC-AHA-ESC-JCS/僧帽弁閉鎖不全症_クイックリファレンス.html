@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>僧帽弁閉鎖不全症 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 僧帽弁閉鎖不全症：模式図の部品 ---- */
+    .dgm__svg .la { fill: color-mix(in srgb, var(--lg-green) 8%, #fff); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .lv { fill: color-mix(in srgb, var(--lg-green) 14%, #fff); stroke: var(--lg-green); stroke-width: 1.2; }
+    .dgm__svg .lf { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    .dgm__svg .pm { fill: var(--lg-green); stroke: none; }
+    .dgm__svg .cd { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.1; }
+    .dgm__svg .jet { fill: none; stroke: var(--lg-amber); stroke-width: 4; stroke-linecap: round; opacity: .85; }
+    /* 地図：区分を縦1列 */
+    #fcMap .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="循環器" data-lg-page="僧帽弁閉鎖不全症">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Mitral Regurgitation</span>
+      <h1 class="lg-pagehead__ttl">僧帽弁閉鎖不全症</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。とくに、一次性と二次性で治療の順番が逆になる理由を中心に、症状のない人の手術と、よく似た2つの試験（COAPT と MITRA-FR）で結果が分かれた理由も扱います。心不全の薬の量と CRT の条件は<a href="../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html">慢性心不全</a>、急性心不全の血管拡張薬は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#vaso">急性心不全</a>、拡張型心筋症は<a href="../心筋症_AHA-ACC-ESC-JCS/心筋症_クイックリファレンス.html#dcm">心筋症</a>、心房細動の抗凝固は<a href="../心房細動_ACC-AHA-JCS/心房細動_クイックリファレンス.html#anticoag">心房細動</a>、大動脈弁の病気は<a href="../内科Overview/CV-20_大動脈弁狭窄症.html">大動脈弁狭窄症</a>のページにあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">重症の MR を見つけたら、まず弁そのものの病気（一次性）か、左室や左房が広がった結果（二次性）かを分ける。<br>一次性は左室が傷む前に弁を形成し、二次性は心不全と心房細動の治療を尽くしてから弁への介入を考える。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">重症の境目</span><span class="fdx">EROA 0.40 cm² 以上・逆流量 60 mL 以上・逆流率 50% 以上・縮流部幅 0.7 cm 以上のうち、いくつかが重なれば重症で、この境目は日米欧でほぼ同じ（日本 表10）。</span></li><li><span class="tag fdx">一次性</span><span class="fdx">症状がなくても、LVEF 60% 以下か LVESD 40 mm 以上なら手術を勧める（日本 I/B）。</span></li><li><span class="tag fdx">二次性は薬が先</span><span class="fdx">左室機能低下による機能性 MR は HFrEF に準じて薬で治療する（日本 心不全 GL 2025 推奨表65 I/A、米国 1/A）。</span></li><li><span class="tag fdx">ハートチーム</span><span class="fdx">薬でも症状が残る重症の心室性 MR は、介入と方法をハートチームで決める（日本 I/C-EO）。</span></li><li><span class="tag fdx">二次性の TEER</span><span class="fdx">TEER に適した形で効果が見込めれば TEER（日本 IIa/B-R、米国 2a/B-R、欧州 I/A）。</span></li><li><span class="tag fdx">急性 MR</span><span class="fdx">急性の重症 MR では、雑音も心エコーのカラージェットも目立たないことがある（米国 2020 7.1.1）。</span></li></ul>
+
+      <figure class="dgm" id="dgmMech"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>どこが壊れているかで、最初に考える治療が分かれる</b><span>模式図（大きさは実際の比率ではない）。一次性 MR は弁尖・腱索そのものの病気（逸脱・腱索断裂・リウマチ性・感染性心内膜炎など）で、弁を直せば治る。二次性 MR は弁は正常で、左室が大きくなって弁尖が引かれる心室性と、心房細動などで左房と弁輪が広がる心房性がある（日本 弁膜症 GL 2020 表9・p.23〜24、ESC 2025 の二次性 MR の章）。二次性は心臓の病気の結果なので、まず心不全と心房細動を治す</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="一次性 MR の模式図。後ろの弁尖を支える腱索が切れ、弁尖が左房側へ反り返って逆流する"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M34 70C34 121.8 57 144 80 144C103 144 126 121.8 126 70Z"/><path class="lf" d="M52 70L76 94"/><path class="lf" d="M108 70L96 46"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L76 94"/><path class="cd" d="M100 128l6 -10"/><path class="jet" d="M84 76C82 60 72 48 62 40"/><text x="4" y="14">左房</text><text x="4" y="150">左室</text></svg><b>一次性（器質性）</b><span>弁尖・腱索の病気</span><em class="dgm__chip" data-pre="まず：">弁の手術（できれば形成）</em><small>手術が難しければ TEER</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 172" role="img" aria-label="心室性の二次性 MR の模式図。左室が大きくなって乳頭筋が外へ離れ、弁尖が下へ引かれて閉じきらない"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M18 70C18 127.4 49 152 80 152C111 152 142 127.4 142 70Z"/><path class="lf" d="M46 70L70 104"/><path class="lf" d="M114 70L90 104"/><path class="pm" d="M40 140l-5 14h10z"/><path class="pm" d="M120 140l-5 14h10z"/><path class="cd" d="M40 140L70 104"/><path class="cd" d="M120 140L90 104"/><path class="jet" d="M80 96C80 76 80 56 80 34"/><text x="4" y="14">左房</text><text x="4" y="168">大きな左室</text></svg><b>二次性（心室性）</b><span>左室の拡大で弁尖が引かれる</span><em class="dgm__chip is-hot" data-pre="まず：">GDMT・CRT を最大に</em><small>残れば TEER か手術</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="心房性の二次性 MR の模式図。左房と弁輪が広がり、左室は大きくないのに弁尖が届かない"><ellipse class="la" cx="80" cy="40" rx="52" ry="26"/><path class="lv" d="M34 70C34 121.8 57 144 80 144C103 144 126 121.8 126 70Z"/><path class="lf" d="M38 70L72 86"/><path class="lf" d="M122 70L88 86"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L72 86"/><path class="cd" d="M100 128L88 86"/><path class="jet" d="M80 80C80 64 80 48 80 24"/><text x="4" y="10">大きな左房</text><text x="4" y="150">左室</text></svg><b>二次性（心房性）</b><span>左房と弁輪の拡大</span><em class="dgm__chip" data-pre="まず：">心房細動と心不全の治療</em><small>洞調律にすると減ることがある</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">「重症かどうかは心エコーの所見を組み合わせて決める」「一次性は、症状が出たときか、左室が傷み始めたときに手術する」「二次性は、薬と CRT を最大にしても残る人だけに TEER を考える」の3ステップと、落とし穴3つ（急性 MR を雑音で除かない・二次性の重症度は、薬を整えてから測る・日本の TEER の条件を古い表で読まない）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">僧帽弁閉鎖不全症の診かたは、この3ステップに沿って考えると整理できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>重症かどうかは心エコーの所見を組み合わせて決める</b><span>EROA 0.40 cm² 以上・逆流量 60 mL 以上・逆流率 50% 以上・縮流部幅 0.7 cm 以上のうち、いくつかが重なれば重症で、この境目は日米欧でほぼ同じ（日本 表10）。急に肺水腫やショックになったら、左房・左室が大きくなくても急性の重症 MR を疑う。</span></li>
+        <li><span class="kp1__no">2</span><b>一次性は、症状が出たときか、左室が傷み始めたときに手術する</b><span>症状がなくても、LVEF 60% 以下か LVESD 40 mm 以上なら手術を勧める（日本 I/B）。新しい心房細動や安静時の肺動脈収縮期圧 50 mmHg 超も手術を考える理由になる（IIa/B）。方法は、できる限り弁形成術を選ぶ。</span></li>
+        <li><span class="kp1__no">3</span><b>二次性は、薬と CRT を最大にしても残る人だけに TEER を考える</b><span>心室性の二次性 MR は左室の病気の結果なので、HFrEF の薬（日本 I/A）と、適応があれば CRT を先に行う。それでも重症 MR と症状が残り、LVEF 20〜50%・LVESD 70 mm 以下などの条件を満たせば TEER（経カテーテル的な弁の縫い合わせ）を考える（日本 IIa、米国 2a、欧州 I）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>急性 MR を雑音で除かない</b>：急性の重症 MR では、雑音も心エコーのカラージェットも目立たないことがある（米国 2020 7.1.1）。左房・左室もまだ大きくない（日本 表10 の備考）。急な肺水腫やショックで雑音が小さくても、TTE か TEE で弁を確かめる</li>
+          <li><b>二次性の重症度は、薬を整えてから測る</b>：二次性 MR は負荷の状態で大きく変わる。欧州 2025 は、心室性 MR の約40% が GDMT を最適にして1〜3か月で軽くなるとし、体液量と血圧を整えた状態で測るとする（9.2.2・9.2.4.1）</li>
+          <li><b>日本の TEER の条件を古い表で読まない</b>：弁膜症 GL 2020 の表17 は LVEF 30% 以上と書くが、2020年5月から LVEF 20% 以上に広がった（構造的心疾患 GL 2021 p.92、MitraClip の添付文書）。もう1つの器具 PASCAL の使用目的は一次性 MR だけで、二次性には使えない</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>僧帽弁閉鎖不全症で最初に決めるのは、弁そのものが壊れているのか、心臓が広がった結果なのかです。どちらかで、治療の順番が逆になるからです。
+
+まず重症かどうかを決めます。心エコーで、逆流の穴の面積が 0.4 平方センチ以上、1回の逆流量が 60 ミリリットル以上、逆流率が 50% 以上という所見のうち、いくつかが重なれば重症です。この境目は、日本も米国も欧州もほぼ同じです。ただし所見は1つで決めず、いくつかを合わせて判断します。
+
+一次性は、逸脱や腱索断裂のように弁そのものの病気です。弁を直せば治るので、症状が出たら手術です。症状がなくても、左室の駆出率が 60% 以下になるか、収縮末期径が 40 ミリ以上になったら手術を勧めます。逆流が続くと、左室は症状のないまま傷んでいき、遅れると手術のあとも戻らないからです。新しい心房細動や肺高血圧も手術を考える理由になります。方法はできる限り弁形成術です。症状も左室の変化もない人でも、確実に形成できる施設なら早めの手術を考えます。症状が出てからの手術は、症状が出る前の手術より成績が悪いという報告があるからです。
+
+二次性は、左室が広がって弁が引っぱられるか、左房が広がって弁の輪が伸びた結果です。弁は正常なので、まず心臓の病気を治します。HFrEF の薬を最大にし、適応があれば CRT を入れます。薬を整えるだけで、逆流が軽くなる人も少なくありません。欧州のガイドラインは、およそ4割の人が1〜3か月で軽くなるとしています。だから重症度は、薬と体液量を整えてから測り直します。
+
+それでも重症の逆流と症状が残る人に、TEER、つまりカテーテルで弁の前後をクリップで留める治療を考えます。COAPT 試験では心不全の入院と死亡が減りましたが、同じ時期の MITRA-FR 試験では差が出ませんでした。MITRA-FR の患者は左室がより大きく、逆流がその大きさに見合った程度だったと考えられています。左室の大きさの割に逆流が大きい人ほど、弁を直す益が大きいということです。
+
+日本では、心不全のガイドライン 2025 で心室性の二次性 MR への TEER が IIa、米国は 2a、欧州 2025 は I まで上げました。日本の保険では、駆出率 20% 以上で、外科手術が難しい人が対象です。
+
+最後に急性の MR です。腱索断裂や心筋梗塞の乳頭筋断裂で急に起きると、小さく硬い左房に血液が逆流して、肺水腫やショックになります。雑音が目立たないこともあるので、急な肺水腫ではまず心エコーで弁を見て、血圧を保ちながら手術につなぎます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います。日本の弁膜症 GL は 2020 年版が最新で、心不全を伴う MR の推奨は 2025 年の心不全 GL で新しくなりました（両方を並べています）。欧州 2025 GL は再掲版の本文で確かめ、頁番号の代わりに節・表・図の番号を書きました。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">2</span>早見：重症の境目と経過観察の間隔</a></li>
+      <li><a href="#find" data-short="見つける"><span class="n">3</span>見つける・原因を分ける</a></li>
+      <li><a href="#prim" data-short="一次性"><span class="n">4</span>一次性 MR：手術の時期と方法</a></li>
+      <li><a href="#sec" data-short="二次性"><span class="n">5</span>心室性の二次性 MR：GDMT から TEER へ</a></li>
+      <li><a href="#trials" data-short="試験"><span class="n">6</span>COAPT・MITRA-FR・RESHAPE-HF2</a></li>
+      <li><a href="#atrial" data-short="心房性"><span class="n">7</span>心房性の二次性 MR</a></li>
+      <li><a href="#acute" data-short="急性"><span class="n">8</span>急性 MR</a></li>
+      <li><a href="#tr" data-short="TR"><span class="n">9</span>三尖弁閉鎖不全症（短く）</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">10</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Map</span><span class="lg-secttl__jp">全体の地図：重症度を決めて、一次性か二次性かで分ける</span></div>
+      <p class="why"><b>なぜ</b>日本も米国・欧州も、心エコーで重症度と病因を同時に見てから道を分けます。一次性 MR は弁の病気なので、弁を直せば治ります。二次性 MR は左室か左房の病気の結果で、弁を直しても元の病気は残ります。急性 MR は慢性と経過がまったく違うので、最初に分けます。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>重症かを所見の組み合わせで決め、一次性か二次性かで道が分かれる</b><span>日本と米国・欧州の流れを並べた。どちらも経胸壁心エコーで重症度と病因を見て、急性なら別の道へ進む。重症の境目は日米欧でほぼ同じで、違うのは欧州 2025 が二次性に低い境目を残した点。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（弁膜症 GL 2020）</p><div class="fc__box"><span class="fc__t">心雑音・息切れ・心不全</span><span class="fc__sub">心尖部の全収縮期雑音と III 音</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">経胸壁心エコー（TTE）</span> <span class="fc__cls">I/B</span><span class="fc__sub">病因・重症度・左室・肺高血圧</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急な肺水腫・ショック？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">急性 MR として扱う</span><span class="fc__sub">原則は手術（8章）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">重症の所見（日本 表10）：一次性・二次性とも同じ境目</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">定量</span><span class="fc__sub"><span class="addrs">EROA ≧0.40 cm²<br>逆流量 ≧60 mL<br>逆流率 ≧50%</span></span></div><div class="fc__box"><span class="fc__t">半定量</span><span class="fc__sub"><span class="addrs">縮流部幅（VC）≧0.7 cm<br>肺静脈の収縮期逆流波<br>E 波 &gt;1.2 m/秒</span></span></div><div class="fc__box"><span class="fc__t">定性・大きさ</span><span class="fc__sub"><span class="addrs">ジェット面積 &gt;左房の50%<br>左房・左室の拡大（急性では拡大しないことが多い）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>重症の所見が重なる？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">軽症 3〜5年・中等症 1〜2年ごと</span><span class="fc__sub">無症状なら TTE で追う（表5）</span></div></div></div><div class="fc__arrow"><span>はい：重症</span></div><div class="fc__q"><span>弁そのものの病気？</span><small>逸脱・腱索断裂・リウマチ性・IE</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>一次性</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">症状と左室で手術の時期を決める</span><span class="fc__sub">4章。重症は6〜12か月ごとに TTE</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>二次性</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">心室性か心房性かを分けて薬から</span><span class="fc__sub">5章・7章</span></div></div></div></div></div><p class="fc__foot">所見は1つで決めず、いくつかを合わせて判断する（表10 は Zoghbi 2017 を参考に作られた）。二次性 MR では PISA 法の EROA は過小評価しやすく、volumetric 法がよいとされる（p.24）。日本の表10 は二次性にも同じ境目を使い、二次性だけ低い境目は置いていない。経過観察の間隔は表5（無症状の弁膜症）。図の問いの並びは、このページで本文と表からまとめた。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（ACC/AHA 2020）と欧州（ESC 2025）</p><div class="fc__box"><span class="fc__t">TTE で病因・重症度・左室・右室・肺動脈圧</span> <span class="fc__cls">1/B-NR</span><span class="fc__sub">欧州も最初は TTE</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急性の重症 MR？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">緊急の手術か経カテーテル治療</span><span class="fc__sub">8章</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">重症の所見（米国 ステージ C・D／欧州 Fig 10）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">米欧で同じ</span><span class="fc__sub"><span class="addrs">EROA ≥0.40 cm²<br>逆流量 ≥60 mL<br>逆流率 ≥50%<br>VC ≥0.7 cm</span></span></div><div class="fc__box"><span class="fc__t">欧州が足す</span><span class="fc__sub"><span class="addrs">二次性で弁口が楕円形なら EROA ≥0.30 cm²<br>低流量なら逆流量 ≥45 mL<br>VC は biplane で ≥0.8 cm</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>重症（ステージ C・D）？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">軽度 3〜5年・中等度 1〜2年ごと</span><span class="fc__sub">米国 Table 5</span></div></div></div><div class="fc__arrow"><span>はい：重症</span></div><div class="fc__q"><span>一次性か二次性か？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>一次性</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">症状と左室で時期を決める</span><span class="fc__sub">欧州は心房細動・肺高血圧・左房も。4章</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>二次性</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">GDMT・CRT のあと TEER を考える</span><span class="fc__sub">欧州は心房性を別に扱う</span></div></div></div></div></div><p class="fc__foot">米国は MR をステージ A〜D に分け、重症は C（無症状）と D（症状あり）。C はさらに C1（LVEF &gt;60% かつ LVESD &lt;40 mm）と C2（LVEF ≤60% か LVESD ≥40 mm）に分ける（Table 17）。米国 2020 は二次性の重症も一次性と同じ ERO ≥0.40 cm² にそろえた（7.3.1。Table 18 の注は、低流量では逆流量が低めに出ることがあるとする）。欧州 2025 は同じ境目に、二次性の楕円形の弁口と低流量の場合の低い値を加えた（9.2.2）。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">重症の所見の全部の境目と、経過観察の間隔は、すぐ下の早見表にあります。</p>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：重症の境目と経過観察の間隔</span></div>
+      <p class="lede">重症度は1つの所見で決めず、いくつかを合わせて判断します（日本 表10、米国 Table 17・18 の注）。日本の表10 は軽症・中等症・重症の3段で、一次性と二次性に同じ境目を使います。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>所見</th><th>日本 表10（軽症／中等症／重症）</th><th>米国 2020（重症＝ステージ C・D）</th><th>欧州 2025（重症、Fig 10）</th></tr></thead>
+        <tbody>
+          <tr><td><b>EROA</b>（逆流の穴の面積、PISA 法）</td><td class="num">&lt;0.20／0.20〜0.39／≧0.40 cm²</td><td class="num">≥0.40 cm²</td><td>≥0.40 cm²。二次性で弁口が楕円形なら ≥0.30 cm²</td></tr>
+          <tr><td><b>逆流量</b>（1拍）</td><td class="num">&lt;30／30〜59／≧60 mL</td><td class="num">≥60 mL</td><td>≥60 mL。低流量なら ≥45 mL</td></tr>
+          <tr><td><b>逆流率</b></td><td class="num">&lt;30／30〜49／≧50%</td><td class="num">≥50%</td><td class="num">≥50%</td></tr>
+          <tr><td><b>縮流部幅（VC）</b></td><td class="num">&lt;0.3／0.3〜0.69／≧0.7 cm</td><td class="num">≥0.7 cm</td><td>≥0.7 cm（biplane は ≥0.8 cm）</td></tr>
+          <tr><td><b>カラージェット</b></td><td>重症：大きな中心性ジェット（&gt;左房面積の50%）</td><td>重症：&gt;左房の40%、または全収縮期の偏心性ジェット</td><td>重症：大きな中心性ジェット</td></tr>
+          <tr><td><b>流れの所見</b></td><td>重症：肺静脈の収縮期波が消えるか逆流波、E 波 &gt;1.2 m/秒</td><td class="none">このページで扱わない</td><td>重症：肺静脈の収縮期逆流、E 波優位（&gt;1.2 m/秒）</td></tr>
+          <tr><td><b>左房・左室</b></td><td>重症：拡大（急性では拡大しないことが多い）</td><td>C：中等度〜高度の左房拡大、左室拡大</td><td class="none">このページで扱わない</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の表10 は、PISA 法の EROA と縮流部幅は二次性 MR の評価に向かず、偏ったジェットは面積から過小評価しやすいと注記する。米国 2020 は二次性の重症も一次性と同じ ERO ≥0.40 cm² にそろえ（7.3.1。Table 18 の注は、低流量では逆流量が低めに出ることがあるとする）、欧州 2025 は二次性に低い値を認める（9.2.2）。</p>
+
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>無症状の人の心エコー</th><th>日本（表5・p.32・p.38）</th><th>米国 2020（Table 5）</th><th>欧州 2025（9.1.5・9.2.4.3・9.2.5.3）</th></tr></thead>
+        <tbody>
+          <tr><td><b>軽症</b></td><td>3〜5年ごと</td><td>3〜5年ごと</td><td class="none">このページで扱わない</td></tr>
+          <tr><td><b>中等症</b></td><td>1〜2年ごと</td><td>1〜2年ごと</td><td>年1回の受診、心エコーは1〜2年ごと</td></tr>
+          <tr><td><b>重症（手術の条件に当たらない一次性）</b></td><td>6〜12か月ごと。左室が大きければより頻回</td><td>6〜12か月ごと（ステージ C1）。左室が大きくなってきたら3〜6か月ごと</td><td>年2回の受診と心エコー</td></tr>
+          <tr><td><b>二次性</b></td><td>重症は悪化がなくても6〜12か月ごと（p.38）</td><td class="none">このページで扱わない</td><td>介入しない心室性（中等度・負荷で変わる）は年2回以上、心房性の重症は年1回以上</td></tr>
+        </tbody></table></div>
+
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>日本の分け方（表10・表12）</th><th>米国のステージ（一次性 MR、Table 17）</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td><b>重症・症状あり</b></td><td>D</td><td>重症の所見があり、労作時の息切れなどの症状がある</td></tr>
+          <tr><td><b>重症・無症状・左室機能低下</b></td><td>C2</td><td>LVEF ≦60% か LVESD ≧40 mm</td></tr>
+          <tr><td><b>重症・無症状・左室の所見なし</b></td><td>C1</td><td>LVEF &gt;60% かつ LVESD &lt;40 mm</td></tr>
+          <tr><td><b>軽症・中等症</b></td><td>B</td><td>EROA &lt;0.40 cm²、逆流量 &lt;60 mL</td></tr>
+          <tr><td class="none">日本に区分なし</td><td>A</td><td>逸脱などがあるが、逆流はごく軽い（VC &lt;0.3 cm）</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の GL はステージという言葉を使わず、重症度（表10）と症状・左室の所見（表12）で同じことを分ける。米国の「正常な LVEF」は MR では約70%で、60% に近づけば左室の機能が落ち始めていると読む（7.2.2.1）。</p>
+    </section>
+
+    <section class="sec sec--fold" id="find">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Find and classify</span><span class="lg-secttl__jp">見つける・原因を分ける：雑音・心エコー・一次性と二次性</span></div><span class="fd__sum fdx">MR を疑えば経胸壁心エコーで重症度・病因・左室・左房・肺高血圧を見て（日本 I/B、米国 1/B-NR）、中等症以上で足りなければ TEE を加える（日本 I/B）。心尖部の全収縮期雑音と III 音が特徴。弁尖・腱索の病気なら一次性、弁は正常で左室か左房の拡大が原因なら二次性（心室性・心房性）。分け方の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>症状が出る前に雑音で気づき、心エコーで弁のどこが壊れているかを見ることが、手術の時期を逃さない第一歩です。慢性の MR は、左房と左室が広がって逆流を受け止めるので、かなり重くなるまで症状が出ません（日本 弁膜症 GL 2020 p.26）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>雑音</b>：心尖部の全収縮期雑音と III 音が特徴で、重症では拡張中期ランブル（Carey Coombs 雑音）が出る。逸脱では収縮期クリックと、収縮後期に強くなる雑音を聞く。後尖の逸脱では心尖部から胸骨左縁にかけて聞こえる（日本 p.26〜27）</li>
+          <li><b>雑音で鑑別する病気</b>：TR は吸気で強くなる（Rivero-Carvallo 徴候）。心室中隔欠損は心エコーで分ける。AS と閉塞性肥大型心筋症は頸動脈の拍動の形が違う（日本 p.26）</li>
+          <li><b>まず経胸壁心エコー</b>：MR を疑えば TTE で重症度・病因・左室の大きさと機能・左房・肺高血圧を見る（日本 I/B、米国 1/B-NR）。中等症以上で TTE で足りなければ TEE を加える（日本 I/B）。逸脱の場所を正確に見るには 3D の TEE が役に立つ（IIa/C）</li>
+          <li><b>症状がはっきりしないとき</b>：無症状の重症 MR か症状のある中等症 MR では、症状を確かめる運動負荷試験（日本 IIa/C）と、負荷時の血行動態を見る運動負荷心エコー（IIa/B）を考える</li>
+          <li><b>一次性か二次性か</b>：弁尖・腱索そのものに病気があれば一次性、弁は正常で左室か左房の拡大が原因なら二次性（下の表）。年をとると両方が重なることもある（日本 p.23）</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>分類</th><th>原因（日本 表9）</th><th>欧州 2025・米国 2020 の呼び方</th></tr></thead>
+        <tbody>
+          <tr><td><b>一次性（器質性）</b></td><td>僧帽弁逸脱（特発性・マルファン症候群など）、リウマチ性、弁尖・弁輪の硬化と石灰化、感染性心内膜炎、心筋梗塞の乳頭筋断裂、先天性、自己免疫疾患、薬剤性</td><td>primary MR（PMR）。変性による逸脱が多い</td></tr>
+          <tr><td><b>二次性：心室性</b></td><td>左室の機能不全（心筋梗塞・拡張型心筋症など）。左室が広がって乳頭筋が外へ離れ、弁尖が引かれる（テザリング）</td><td>ventricular SMR。欧州 2025 は心房性と分けて扱う</td></tr>
+          <tr><td><b>二次性：心房性</b></td><td>心房細動。左房と弁輪が広がり、左室は大きくない（日本は心房性機能性 MR と呼ぶ）</td><td>atrial SMR。米国 2020 は二次性の中の1つとして扱う</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：Carpentier 分類と MR の検査の推奨（日本）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Carpentier 分類</th><th>弁尖の動き</th><th>例</th></tr></thead>
+          <tbody>
+            <tr><td><b>I 型</b></td><td>正常</td><td>感染性心内膜炎の弁の穴、心房細動の弁輪拡大</td></tr>
+            <tr><td><b>II 型</b></td><td>大きすぎる</td><td>逸脱・腱索断裂</td></tr>
+            <tr><td><b>IIIa 型</b></td><td>収縮期も拡張期も制限される</td><td>加齢性・リウマチ性</td></tr>
+            <tr><td><b>IIIb 型</b></td><td>収縮期だけ制限される</td><td>テザリング（心室性の二次性）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本 弁膜症 GL 2020 p.23・表8。ほかに、TTE で評価が難しいか症状と所見が合わないときの心臓カテーテル検査（IIa/C）、TTE で足りないときの左室の評価に心臓 MRI（IIb/C）がある（表11）。米国も TTE で左室・右室・左房・肺動脈圧を見ることを 1/B-NR、TTE が不十分なら TEE を 1/C-EO、左室と右室の容積を測る心臓 MRI を 1/B-NR とする（7.2.2.1）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="prim">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Primary MR</span><span class="lg-secttl__jp">一次性 MR：手術の時期と方法</span></div><span class="fd__sum fdx">症状があれば手術（日本は LVEF &gt;30% で I/B）。無症状でも LVEF ≦60% か LVESD ≧40 mm なら手術（日米欧とも I。体格で割った値は日本 24、欧州 20 mm/m²）。日本は新しい心房細動・安静時 PASP &gt;50 mmHg で IIa/B。形成術を選び、高リスクで形が合えば TEER（日本 IIa/B-R）。所見の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>一次性 MR は、症状を待たずに左室の数字で手術を決めます（日本 p.29）。左室が逆流の分まで余分に送り出すので LVEF は見かけ上高く、米国 2020 は MR の「正常な LVEF」を約70%とし、60% に近づけば左室はすでに傷み始めていると読みます（7.2.2.1）。傷みは症状のないまま進み、遅れると術後も戻りません。</p>
+      <!--FLOW:prim--><figure class="fc fc--ch" id="fcPrim"><figcaption class="fc__cap"><b>一次性は症状があれば手術、なくても左室の所見のどれかがあれば手術、どれもなければ形成の確実さで決める</b><span>日本と米国・欧州の手術の時期の決め方を並べた。左室の境目（LVEF ≦60%・LVESD ≧40 mm）は日米欧で同じ。違うのは、心房細動・肺高血圧・左房の扱いと、体格で割った LVESD の値（日本 24、欧州 20 mm/m²）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（弁膜症 GL 2020 表12・図6、心不全 GL 2025）</p><div class="fc__box"><span class="fc__t">重症一次性 MR</span><span class="fc__sub">EROA ≧0.40・逆流量 ≧60 mL など</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>症状がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">僧帽弁手術</span> <span class="fc__cls">I/B</span><span class="fc__sub">LVEF ≦30% はチームで判断 IIa/C（効果が見込めなければ内科治療）。高リスクで形が合えば TEER IIa/B-R</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">症状がなくても手術を考える所見（表12・図6）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">左室機能の低下 → I/B</span><span class="fc__sub"><span class="addrs">LVEF ≦60%<br>LVESD ≧40 mm<br>（LVESDI ≧24 mm/m²）</span></span></div><div class="fc__box"><span class="fc__t">心房細動・肺高血圧 → IIa/B</span><span class="fc__sub"><span class="addrs">新しく出た心房細動<br>安静時 PASP &gt;50 mmHg</span></span></div><div class="fc__box"><span class="fc__t">参考の所見 → 形成術 IIb/C</span><span class="fc__sub"><span class="addrs">左室機能が経時的に低下<br>運動時 PASP &gt;60 mmHg<br>左房容量係数 ≧60 mL/m²</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>どれかに当てはまる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>当てはまる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">僧帽弁手術（形成術を選ぶ）</span><span class="fc__sub">クラスは上の枠のとおり</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">耐久性のある形成が安全にできれば早期形成術</span> <span class="fc__cls">IIa/C</span><span class="fc__sub">できなければ半年〜1年ごとに経過観察</span></div></div></div></div></div><p class="fc__foot">表12 と図6 をもとに描き直した。形成が可能なら形成術を選ぶ（I/B）。症状があって LVEF &gt;30% なら手術（I/B）、LVEF ≦30% で手術による改善が見込めるとチームが判断すれば IIa/C。手術が高リスクか手術できない人で、TEER に適した形なら TEER を考慮する（心不全 GL 2025 推奨表33、IIa/B-R）。LVESDI ≧24 mm/m² は体表面積 1.7 m² 以下の人の参考値。早期手術は CQ1 でも「弱く推奨（2C）」。ほかの開心術をするときの重症 MR は同時に手術する（I/C）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（ACC/AHA 2020）と欧州（ESC 2025）</p><div class="fc__box"><span class="fc__t">重症一次性 MR（ステージ C・D）</span><span class="fc__sub">EROA ≥0.40・逆流量 ≥60 mL など</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>症状がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">僧帽弁手術（できれば形成）</span> <span class="fc__cls">米 1・欧 I</span><span class="fc__sub">高リスクで形が合えば TEER 2a・IIa</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">症状がなくても手術を考える所見（米国 7.2.4／欧州 推奨表6）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">左室機能の低下 → 米 1・欧 I</span><span class="fc__sub"><span class="addrs">LVEF ≤60%<br>LVESD ≥40 mm<br>LVESDi ≥20 mm/m²（欧州）</span></span></div><div class="fc__box"><span class="fc__t">欧州：4つのうち3つ以上 → 低リスクで耐久性のある形成なら I/B</span><span class="fc__sub"><span class="addrs">心房細動<br>安静時 SPAP &gt;50 mmHg<br>LAVI ≥60 mL/m² か左房径 ≥55 mm<br>二次性 TR が中等度以上</span></span></div><div class="fc__box"><span class="fc__t">欧州：1つでも → IIa/B</span><span class="fc__sub"><span class="addrs">MR による心房細動か SPAP &gt;50 → 手術<br>左房の拡大 → 形成（形成が見込めるとき）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>どれかに当てはまる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>当てはまる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">手術（できれば形成）</span><span class="fc__sub">クラスは上の枠のとおり</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">形成成功 &gt;95%・死亡 &lt;1% の施設で形成</span> <span class="fc__cls">米 2a</span><span class="fc__sub">欧州は年2回の受診と心エコー</span></div></div></div></div></div><p class="fc__foot">米国 Figure 8 と欧州 Fig 11 をもとに描き直した。米国は症状があれば左室機能によらず介入（1/B-NR）とし、AF と肺高血圧を条件にした推奨の行はない。左室の大きさか EF が3回以上の検査で悪くなれば手術を考えてよい（2b）。TEER は米国が NYHA III/IV・手術高リスク・余命1年以上で 2a、欧州 2025 は 2021 の IIb から IIa に上げた。欧州の「4つのうち3つ以上」の行は 2025 の新しい推奨（I/B）。</p></div></div></figure><!--/FLOW:prim-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>症状があれば手術</b>：日本は LVEF &gt;30% で I/B、LVEF ≦30% で手術による改善が見込めるとチームが判断すれば IIa/C。米国は左室機能によらず介入を 1/B-NR、欧州は手術できると判断されれば I/B</li>
+          <li><b>無症状でも左室の数字で手術</b>：LVEF ≦60% か LVESD ≧40 mm なら手術（日本 I/B、米国 1/B-NR、欧州 I/B）。体格で割った値は、日本が LVESDI ≧24 mm/m²（体表面積 1.7 m² 以下の人の参考値）、欧州 2025 が LVESDi ≥20 mm/m² で、日本の値のほうが高い</li>
+          <li><b>形成術を選ぶ</b>：形成ができそうなら形成術を選ぶ（日本 I/B、米国 1/B-NR、欧州 I/B）。病変が後尖の半分未満なのに、形成を試みずに置換するのは米国で 3: Harm。置換は、形成が難しい例や硬化の強いリウマチ性、弁輪の石灰化が強い透析の人が主な対象で、腱索を残す方法で行う（日本 p.29）</li>
+          <li><b>早期手術は施設の形成の確実さで決める</b>：左室機能・心房細動・肺高血圧のどれもない無症状の重症 MR は、耐久性のある形成が安全にできると弁膜症チームが判断したときに限り形成術を考える（日本 IIa/C、CQ1 は弱い推奨 2C）。米国は形成の成功が 95% を超え、死亡が 1% 未満と見込める施設で 2a とする</li>
+          <li><b>手術が高リスクなら TEER</b>：手術が高リスクか手術ができず、TEER に適した形なら TEER を考える（日本 心不全 GL 2025 推奨表33 IIa/B-R）。米国は NYHA III/IV で余命1年以上なら 2a、欧州 2025 は 2021 の IIb から IIa に上げた。一次性を多く含み二次性も含む EVEREST II（手術との比較）では、TEER は安全だが逆流を減らす力が弱く、12か月の有効性の複合は 55% 対 73% で手術がまさった</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：無症状の一次性 MR で手術を考える所見（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>所見</th><th>日本（表12）</th><th>米国 2020</th><th>欧州 2025（推奨表6）</th></tr></thead>
+          <tbody>
+            <tr><td><b>LVEF ≦60% か LVESD ≧40 mm</b></td><td>I/B（LVESDI ≧24 mm/m² を参考値に）</td><td>1/B-NR（ステージ C2）</td><td>I/B（LVESDi ≥20 mm/m² も）</td></tr>
+            <tr><td><b>新しい心房細動</b></td><td>IIa/B</td><td class="none">推奨の行なし（新しい AF は TTE を繰り返す理由）</td><td>IIa/B（MR による AF）。AF は下の「3つ以上」の項目の1つでもある</td></tr>
+            <tr><td><b>安静時の肺動脈収縮期圧 &gt;50 mmHg</b></td><td>IIa/B</td><td class="none">推奨の行なし（ステージ C・D の所見）</td><td>IIa/B。下の3つ以上の1つ</td></tr>
+            <tr><td><b>左房の拡大</b></td><td>左房容量係数 ≧60 mL/m² で形成術 IIb/C</td><td class="none">推奨の行なし</td><td>LAVI ≥60 mL/m² か左房径 ≥55 mm で形成術 IIa/B（Heart Valve Centre で耐久性のある形成が見込めるとき）</td></tr>
+            <tr><td><b>AF・肺高血圧・左房拡大・中等度以上の二次性 TR のうち3つ以上</b></td><td class="none">推奨の行なし</td><td class="none">推奨の行なし</td><td>形成術 I/B（2025 の新しい推奨。手術リスクが低く耐久性のある形成が見込めるとき）</td></tr>
+            <tr><td><b>運動時の肺動脈収縮期圧 &gt;60 mmHg</b></td><td>形成術 IIb/C</td><td class="none">推奨の行なし</td><td class="none">推奨の行なし</td></tr>
+            <tr><td><b>左室の大きさか EF が悪くなっていく</b></td><td>形成術 IIb/C（経時的な低下）</td><td>3回以上の検査で進めば手術 2b/C-LD</td><td class="none">推奨の行なし</td></tr>
+            <tr><td><b>どれもない</b></td><td>耐久性のある形成が安全にできれば形成術 IIa/C。できなければ半年〜1年ごとに経過観察</td><td>形成の成功 &gt;95%・死亡 &lt;1% の施設で形成 2a/B-NR</td><td>年2回の受診と心エコーで経過観察</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の表12 の IIb の行は、LVEF &gt;60%・LVESD &lt;40 mm・心房細動なし・安静時 PASP ≦50 mmHg の人で、形成が可能と考えられるときの形成術。ほかの開心術をするときの重症 MR は同時に手術する（日本 I/C）。中等症 MR は形成が可能なら同時に手術する（IIa、本文）。心不全を伴う中等症の一次性 MR は、現時点では基本的に弁への介入の適応がなく、心不全の薬を強める。あわせて、ほかの心不全の原因、重症度の過小評価、負荷での重症化を確かめる（日本 心不全 GL 2025 p.150・表47）。米国は、症状の有無にかかわらず、手術ができないか待つ人で左室機能が落ちていれば（ステージ C2・D）、HFrEF の薬を使うのが妥当（2a/B-NR）とし、左室機能が正常で血圧も正常なら血管拡張薬は勧めない（3: No Benefit）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="sec">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Ventricular secondary MR</span><span class="lg-secttl__jp">心室性の二次性 MR：GDMT と CRT から TEER へ</span></div><span class="fd__sum fdx">心室性の二次性 MR は HFrEF に準じた薬（日本 I/A）と、適応があれば CRT が先。重症 MR と症状が残ればハートチームで決め（日本 I/C-EO）、LVEF 20〜50%・LVESD ≦70 mm・収縮期肺動脈圧 ≦70 mmHg などで形が合えば TEER（日本 IIa/B-R、米国 2a、欧州 I/A）。日本で TEER を使う条件の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>心室性の二次性 MR では、弁は正常で、広がった左室が乳頭筋を外へ引き、弁尖が閉じきらなくなります。病気の本体は左室なので、MR を止めても元の病気は治りません（日本 弁膜症 GL 2020 p.36）。だから日米欧とも、左室を小さくする薬と CRT を先に行い、それでも残る逆流だけを弁への介入の対象にします。</p>
+      <!--FLOW:sec--><figure class="fc fc--ch" id="fcSec"><figcaption class="fc__cap"><b>心室性の二次性 MR は、薬と CRT を最大にしてから、残った人を TEER の基準で選ぶ</b><span>日本と米国・欧州の順番は同じで、どれも薬と CRT が先。TEER の推奨の強さは、日本 IIa、米国 2a、欧州 I と違う。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（心不全 GL 2025 図24・図26・推奨表33）</p><div class="fc__box"><span class="fc__t">心不全症状のある重症の心室性 MR</span><span class="fc__sub">左室の拡大と収縮の低下による</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">HFrEF に準じた薬（GDMT）</span> <span class="fc__cls">I/A</span><span class="fc__sub">推奨表65。薬の量は慢性心不全のページ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">適応があれば CRT・心房細動のアブレーション</span><span class="fc__sub">図24 の順。CRT は弁膜症 GL 表14 で I/A</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>それでも重症 MR と症状が残る？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">薬を続けて経過をみる</span><span class="fc__sub">重症は6〜12か月ごとに心エコー</span></div></div></div><div class="fc__arrow"><span>残る</span></div><div class="fc__box"><span class="fc__t">ハートチームで介入と方法を決める</span> <span class="fc__cls">I/C-EO</span><span class="fc__sub">推奨表33</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>血行再建が要る冠動脈病変？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">CABG と同時に僧帽弁手術</span> <span class="fc__cls">IIa/B-NR</span><span class="fc__sub">CABG に向かなければ PCI のあと、重症 MR が残れば TEER の適否へ（IIa/C-EO）</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">TEER に合うか（心不全 GL 2025 図26 の注）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">心臓の大きさと圧</span><span class="fc__sub"><span class="addrs">LVEF 20〜50%<br>LVESD ≦70 mm<br>収縮期肺動脈圧 ≦70 mmHg</span></span></div><div class="fc__box"><span class="fc__t">弁の形</span><span class="fc__sub"><span class="addrs">TEER に適した形<br>MR の残り・再発のリスクが低い</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>TEER に合い、効果が見込める？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>合う</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">TEER</span> <span class="fc__cls">IIa/B-R</span><span class="fc__sub">保険の対象は LVEF ≧20%</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>合わない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">手術リスクが高くなければ僧帽弁手術</span> <span class="fc__cls">IIb</span><span class="fc__sub">高ければ補助人工心臓・移植・緩和ケア IIb</span></div></div></div></div></div><p class="fc__foot">図26（心室性機能性 MR に対する介入の適応）をもとに描き直した。CABG が適さなければ PCI をしたうえで、心不全を伴う重症 MR が残れば TEER の適否を見る（IIa/C-EO）。残らなければ内科治療で注意深く経過をみる。CABG と同時の僧帽弁手術は、弁膜症 GL 2020 の表14 では LVEF >30% で I/C、≦30% で IIb/C。図26 の注は「LVESD ≦70 mm」、本文は欧米の基準を「70 mm 未満」と紹介している。TEER の器具の使用目的は、LVEF 20% 以上で症状のある高度 MR のうち外科手術が困難な人で、薬物治療が足りない二次性 MR・急性増悪・強心薬への依存・補助循環中は除く（MitraClip の添付文書）。弁膜症 GL 2020 の表17 にある LVEF ≧30% は、2020年5月に 20% へ広がる前の値。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（ACC/AHA 2020 Figure 9）と欧州（ESC 2025 Fig 13）</p><div class="fc__box"><span class="fc__t">HF の専門医のもとで GDMT</span> <span class="fc__cls">1/A</span><span class="fc__sub">欧州は6週以内に最大量まで上げる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">適応があれば CRT</span> <span class="fc__cls">1/A</span><span class="fc__sub">欧州：LVEF ≦35% で QRS が広い</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>それでも重症 MR と症状が残る？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">薬を続けて経過をみる</span><span class="fc__sub">欧州：年2回以上</span></div></div></div><div class="fc__arrow"><span>残る</span></div><div class="fc__group"><p class="fc__or">TEER の基準（米国 COAPT の基準・欧州 Table 7）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">米欧で同じ</span><span class="fc__sub"><span class="addrs">最適な GDMT 後も NYHA II〜IV<br>LVEF 20〜50%<br>LVESD ≤70 mm<br>SPAP ≤70 mmHg<br>TEER に適した弁の形</span></span></div><div class="fc__box"><span class="fc__t">欧州が足す条件</span><span class="fc__sub"><span class="addrs">1年以内の HF 入院か BNP ≥300・NT-proBNP ≥1000 pg/mL<br>高度な右室機能障害がない<br>進行した心不全（ステージ D）でない<br>血行再建が要る冠動脈疾患がない<br>高度の大動脈弁・三尖弁疾患がない<br>肥大型・拘束型・浸潤性の心筋症でない</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>基準を満たす？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>満たす</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">TEER</span> <span class="fc__cls">米 2a/B-R・欧 I/A</span><span class="fc__sub">HF 入院を減らし QOL を上げる</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>満たさない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">症状が重ければ僧帽弁手術</span> <span class="fc__cls">米 2b</span><span class="fc__sub">欧州：進行した心不全なら LVAD・心移植、そうでなければ TEER IIb、TEER に向かなければ手術 IIb</span></div></div></div></div></div><p class="fc__foot">米国は COAPT の組み入れ基準をそのまま TEER の条件にした（7.3.4、2a/B-R）。欧州 2025 は3試験のメタ解析で HF 入院が減ることを根拠に、2021 の IIa/B から I/A に上げ、Table 7 の基準で選ぶ。CABG をするなら僧帽弁手術も（米 2a/B-NR、欧 I/B）。冠動脈疾患があって PCI のあとに TEER を考えるのは欧州 2025 で IIb/C（2021 の IIa から下げた）。</p></div></div></figure><!--/FLOW:sec-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>薬が先</b>：左室機能低下による機能性 MR は HFrEF に準じて薬で治療する（日本 心不全 GL 2025 推奨表65 I/A、米国 1/A）。薬の種類と量は<a href="../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html#hfref">慢性心不全の4本柱</a>にある。欧州 2025 は6週以内に最大量まで上げるとする（9.2.4.1）</li>
+          <li><b>CRT も先</b>：適応があれば CRT を行う（日本 弁膜症 GL 2020 表14 I/A、米国 1/A）。CRT で左室が小さくなれば MR が減ることがある。欧州は LVEF ≦35% で QRS が広い人に、弁への介入の前に考える。条件は<a href="../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html#device">慢性心不全の ICD・CRT</a></li>
+          <li><b>残ればハートチームで TEER を考える</b>：薬でも症状が残る重症の心室性 MR は、介入と方法をハートチームで決める（日本 I/C-EO）。TEER に適した形で効果が見込めれば TEER（日本 IIa/B-R、米国 2a/B-R、欧州 I/A）。日本の弁膜症 GL 2020 では、LVEF >30% で心不全症状が続く人の、CABG をしない重症 MR への介入は IIb/B だったが、2025 で上がった</li>
+          <li><b>冠動脈の病気があれば血行再建と合わせて考える</b>：CABG をする人の重症 MR は同時に僧帽弁手術を考える（日本 心不全 GL 2025 IIa/B-NR。弁膜症 GL 2020 表14 は LVEF >30% で I/C、≦30% で IIb/C。米国 2a/B-NR、欧州 I/B）。CABG に向かなければ PCI をしたうえで、心不全を伴う重症 MR が残れば TEER を考え（日本 IIa/C-EO）、残らなければ内科治療で注意深く経過をみる。欧州 2025 は、MR を見直したうえでの PCI 後の TEER を IIb/C に下げた</li>
+          <li><b>介入のあとも薬を続ける</b>：TEER や手術のあとも、左室機能が低いままか新たに下がれば、HFrEF に準じた薬を続けるか始める（日本 心不全 GL 2025 推奨表65 I/C-EO）。中等度〜重度の MR を対象にした RESHAPE-HF2 は6章</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本で TEER を使う条件（添付文書・保険・施設）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>MitraClip の使用目的</b></td><td>LVEF 20% 以上で症状のある高度 MR（3+・4+）のうち、外科的開心術が困難な人。一次性・二次性とも。薬物治療が足りない二次性 MR、心不全の急性増悪、強心薬への依存、補助循環の使用中は除く（強心薬の一時的な使用は依存とみなさない）。警告は「僧帽弁形成術の施行ができず、本品による治療が最善と判断された患者に」使うこと。抗血小板療法か抗凝固療法が禁忌の人、僧帽弁の活動性心内膜炎は禁忌</td><td>米国：NYHA III/IV の一次性で手術高リスク・余命1年以上（2a）、二次性は COAPT の基準（2a/B-R）。欧州：一次性は高リスクで IIa、心室性は Table 7 で I/A</td></tr>
+            <tr><td><b>PASCAL の使用目的</b></td><td>一次性（器質性）MR だけ。条件は MitraClip とほぼ同じ。リウマチ性 MR は禁忌</td><td class="none">このページで扱わない</td></tr>
+            <tr><td><b>形の目安</b></td><td>二次性：接合部の長さ ≧2 mm、接合の深さ &lt;11 mm。一次性：flail gap &lt;10 mm、flail width &lt;15 mm。後尖 &lt;7 mm、僧帽弁口面積 &lt;3.0 cm² は不適（構造的心疾患 GL 2021 p.92〜94）</td><td>欧州：解剖の適性は補足資料（このページで扱わない）</td></tr>
+            <tr><td><b>保険と施設</b></td><td>K559-3 経皮的僧帽弁クリップ術 34,930点。施設基準の届出が要る（循環器内科と心臓血管外科、PCI と TEE がそれぞれ年100例以上、学会の認定など）</td><td class="none">このページで扱わない</td></tr>
+          </tbody></table></div>
+        <p class="derived">添付文書は MitraClip G5（2026年8月）・G4（2026年3月）、PASCAL（2024年5月）。点数と施設基準は令和8年度の告示と施設基準の通知による。弁膜症 GL 2020 の表17（LVEF ≧30%）は 2020年5月に 20% に広がる前の値。日本の弁膜症 GL 2020 は、COAPT の結果を受けて LVEF の下限が下がる可能性に触れていた（p.42）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="trials">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Key trials</span><span class="lg-secttl__jp">COAPT・MITRA-FR・RESHAPE-HF2：結果が分かれた理由</span></div><span class="fd__sum fdx">COAPT は心不全入院と死亡を減らし、MITRA-FR は差がなかった。MITRA-FR の患者は左室がより大きく、逆流が左室に見合った程度だった（Grayburn の仮説）。日本の弁膜症 GL 2020 は重症度と左室機能の違い、薬物治療の不十分を挙げる。欧州 2025 はメタ解析で心不全再入院が減り（死亡は有意差なし）I/A にした。3試験の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>TEER の益は、左室の大きさに比べて逆流が大きい人に出やすいと考えられています。同じ年に出た COAPT と MITRA-FR は、どちらも心室性の二次性 MR に TEER を足すかを比べましたが、益を示したのは COAPT だけでした。2つの違いが分かると、TEER を勧める人を選べます。</p>
+      <figure class="dgm" id="dgmProp"><figcaption><b>左室の大きさに比べて逆流が大きいほど、TEER の益が出やすいと考えられている</b><span>模式図。逆流の大きさ（EROA）は左室の大きさにも左右される。左室がとても大きければ、逆流が中くらいに見えても、それは左室の病気に見合った量（proportionate）で、弁を直しても経過は変わりにくい。左室の大きさの割に逆流が大きい（disproportionate）ときは、弁を直す益が大きいと考えられている（Grayburn 2019 の仮説。COAPT は MITRA-FR より EROA が約30%大きく、左室の容積は約30%小さかった）。平均の EROA は COAPT 0.41 cm²、MITRA-FR 0.31 cm²（ACC/AHA 2020 7.3.4）</span></figcaption><ol class="dgm__l" style="--dgm-n:2"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 174" role="img" aria-label="左室に見合った MR の模式図。左室がとても大きく、逆流は左室の大きさから予想される程度"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M14 70C14 128.8 47 154 80 154C113 154 146 128.8 146 70Z"/><path class="lf" d="M44 70L72 104"/><path class="lf" d="M116 70L88 104"/><path class="pm" d="M38 142l-5 14h10z"/><path class="pm" d="M122 142l-5 14h10z"/><path class="cd" d="M38 142L72 104"/><path class="cd" d="M122 142L88 104"/><path class="jet" d="M80 96C80 80 80 66 80 52"/><text x="4" y="14">左房</text><text x="4" y="170">とても大きな左室</text></svg><b>見合った MR</b><span>MITRA-FR の患者に多い</span><em class="dgm__chip" data-pre="TEER の益：">益が出にくい</em><small>左室の病気そのものを治す</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 166" role="img" aria-label="左室に見合わない MR の模式図。左室の拡大はそれほどでもないのに、逆流が大きい"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M30 70C30 123.2 55 146 80 146C105 146 130 123.2 130 70Z"/><path class="lf" d="M50 70L74 98"/><path class="lf" d="M110 70L86 98"/><path class="pm" d="M52 134l-5 14h10z"/><path class="pm" d="M108 134l-5 14h10z"/><path class="cd" d="M52 134L74 98"/><path class="cd" d="M108 134L86 98"/><path class="jet" d="M80 90C80 66 76 44 64 24"/><path class="jet" d="M80 90C80 66 84 44 96 24"/><text x="4" y="14">左房</text><text x="4" y="162">やや大きな左室</text></svg><b>見合わない MR</b><span>COAPT の患者に多い</span><em class="dgm__chip is-hot" data-pre="TEER の益：">益が出やすい</em><small>COAPT では HF 入院と死亡が減った</small></li></ol></figure>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>試験</th><th>対象</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td><b>COAPT</b>（NEJM 2018、614例）</td><td>最大用量の GDMT でも症状が続く中等度〜重度か重度の二次性 MR。平均 EROA 0.41 cm²</td><td>2年の心不全入院 年35.8% 対 67.9%（HR 0.53）、死亡 29.1% 対 46.1%（HR 0.62）。5年でも死亡 HR 0.72</td></tr>
+          <tr><td><b>MITRA-FR</b>（NEJM 2018、304例）</td><td>LVEF 15〜40%、EROA &gt;0.20 cm² か逆流量 &gt;30 mL。左室がより大きい。平均 EROA 0.31 cm²</td><td>12か月の死亡か心不全入院 54.6% 対 51.3%（OR 1.16）で差なし。2年でも差なし</td></tr>
+          <tr><td><b>RESHAPE-HF2</b>（NEJM 2024、505例）</td><td>中等度〜重度の機能性 MR、LVEF 20〜50%。平均 EROA 0.25 cm²</td><td>2年の心不全入院か心血管死 率比 0.64、心不全入院 率比 0.59、12か月の KCCQ が 10.9点よい。心血管死だけでは有意差なし（欧州 2025 9.2.4.2）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>左室に見合った MR かどうか</b>：MITRA-FR の患者は左室がより大きく、逆流は左室の大きさに見合った程度だった。COAPT の患者は EROA が約30%大きく、左室の容積は約30%小さかった（Grayburn 2019 の仮説）。左室の大きさの割に逆流が大きい人ほど、弁を直す益が大きいと考えられている</li>
+          <li><b>薬の整え方の違い</b>：COAPT は最大用量の GDMT でも症状が残る人を入れた。日本の弁膜症 GL 2020 も、相反する結果は MR の重症度と左室機能の違いと、MITRA-FR の薬物治療が不十分だったことによると考えられるとする（p.41）。欧州 2025 は、試験の設計・患者の選び方・重症度の測り方・GDMT の使い方・手技の質を挙げる（9.2.4.2）</li>
+          <li><b>何が減ったか</b>：欧州 2025 は3試験のメタ解析で、2年の心不全の再入院（HR 0.63）と、死亡か全入院の複合（HR 0.72）が減った（24か月の全死亡と心血管死は有意差なし）ことをもとに、TEER を「心不全入院を減らし QOL を上げる」目的で I/A にした</li>
+          <li><b>日本の位置づけ</b>：日本の心不全 GL 2025 は、COAPT と同じ条件（LVEF 20〜50%、LVESD ≦70 mm、収縮期肺動脈圧 ≦70 mmHg、MR が残る・再発するリスクが低い）を図26 の注に置いて IIa/B-R とした</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="atrial">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Atrial secondary MR</span><span class="lg-secttl__jp">心房性の二次性 MR：心房細動の治療から</span></div><span class="fd__sum fdx">症状のある心房性機能性 MR は、まず心房細動と心不全の薬で治療する（日本 I/C-EO）。洞調律が保てそうならアブレーションを考え（日本 IIa/B-NR）、十分な薬でも心不全を繰り返す重症例は僧帽弁手術（日本 IIa/B-NR）。手術が高リスクで形が合えば TEER（日本 IIb/C-EO、欧州 IIb/B）。欧州の定義（LVEF ≥50% など）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>長く続く心房細動や HFpEF で左房と弁輪が広がると、左室は大きくなくても弁尖が届かなくなります。原因が左房にあるので、洞調律に戻して左房が縮めば MR も減ることがあります（日本 心不全 GL 2025 p.89）。日本はこの病型を独立した節と推奨表で扱い、概念づくりに日本の研究が寄与したと書きます（弁膜症 GL 2020 p.38）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>まず薬</b>：症状のある心房性機能性 MR は、まず心房細動と心不全の薬で治療する（日本 心不全 GL 2025 推奨表65 I/C-EO）。欧州 2025 は SGLT2 阻害薬と、心拍数とリズムの管理を挙げる</li>
+          <li><b>洞調律に戻せるならアブレーション</b>：洞調律が保てそうならカテーテルアブレーションを考える（日本 IIa/B-NR）。心房細動の続いた期間と左房の大きさから、洞調律が保てる見込みも考える（弁膜症 GL 2020 表16 の注）</li>
+          <li><b>それでも繰り返せば手術</b>：十分な薬でも心不全を繰り返す重症の心房性 MR は、僧帽弁手術（必要なら三尖弁や心房細動への同時手術）を考える（日本 IIa/B-NR）。欧州 2025 は手術に外科的アブレーションと左心耳閉鎖を合わせて IIa/B、米国 2020 は LVEF ≥50% で心不全と AF の治療後も NYHA III/IV なら手術を 2b/B-NR とする</li>
+          <li><b>手術が高リスクなら TEER も</b>：形が合えば TEER を考えてもよい（日本 IIb/C-EO、欧州 IIb/B）。米国 2020 には心房性への TEER の推奨の行はない</li>
+          <li><b>欧州の定義</b>：LVEF ≥50% で壁運動異常やテザリングがない、左室が拡大していないか軽い（拡張末期径 女性 &lt;56 mm・男性 &lt;63 mm）、弁輪の前後径 &gt;35 mm、左房容量係数 &gt;34 mL/m²（9.2.3）</li>
+        </ul>
+      </div>
+      <p class="derived">日本の弁膜症 GL 2020 表16 は、安静時に中等症でも心不全の悪化時や運動時に重症になる例を手術の対象に含め、TR があれば三尖弁の同時手術を積極的に考えるとする。心房細動の抗凝固とリズムの治療は<a href="../心房細動_ACC-AHA-JCS/心房細動_クイックリファレンス.html#rhythm">心房細動のページ</a>にある。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="acute">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Acute MR</span><span class="lg-secttl__jp">急性 MR：乳頭筋断裂・腱索断裂を見逃さない</span></div><span class="fd__sum fdx">急性の重症 MR は、内科で抑えにくければ原則として手術の適応（日本 p.31）。原因は腱索断裂・乳頭筋断裂など。雑音もカラージェットも目立たないことがあり（米国）、左房・左室が大きくないことが手がかり。血圧が保たれれば血管拡張薬と利尿薬で負荷を下げ、不安定なら強心薬・IABP・PCPS で支えて手術へ。注射薬の日本の承認の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>急性の重症 MR は、内科で抑えにくければ原則として手術の適応です（日本 p.31）。小さく硬い左房に血液が急に戻るので、左房の圧が急に上がって肺水腫になり、前へ出る血液が減ってショックになります（日本 p.24）。慢性のような代償の時間がないため、同じ重症度でも内科で抑えにくくなります。</p>
+      <figure class="dgm" id="dgmAcute"><figcaption><b>同じ逆流でも、急に起きると左房が受け止めきれず、肺水腫とショックになる</b><span>模式図。急性の重症 MR では、小さく硬い左房に急に血液が戻るため、左房の圧が急に上がって肺水腫になり、前へ出る血液が減って低心拍出・ショックになる。左房・左室はまだ大きくなっていないことが多い。慢性では左房と左室が広がって受け止めるため、長く無症状のまま進む（日本 弁膜症 GL 2020 p.24、表10 の備考、p.31）</span></figcaption><ol class="dgm__l" style="--dgm-n:2"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="急性 MR の模式図。左房が小さく硬いので、逆流した血液で左房の圧が一気に上がる"><ellipse class="la" cx="80" cy="38" rx="34" ry="24"/><path class="lv" d="M34 70C34 121.8 57 144 80 144C103 144 126 121.8 126 70Z"/><path class="lf" d="M52 70L76 94"/><path class="lf" d="M108 70L84 94"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L76 94"/><path class="cd" d="M100 128L84 94"/><path class="jet" d="M80 92C80 74 80 56 80 26"/><text x="4" y="14">小さい左房</text><text x="4" y="150">左室</text></svg><b>急性（腱索断裂・乳頭筋断裂）</b><span>小さく硬い左房に急に逆流する</span><em class="dgm__chip is-hot" data-pre="起きること：">肺水腫・ショック</em><small>左房・左室はまだ大きくない</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 170" role="img" aria-label="慢性 MR の模式図。左房と左室が広がって逆流を受け止め、圧の上がり方がゆるやかになる"><ellipse class="la" cx="80" cy="40" rx="50" ry="26"/><path class="lv" d="M22 70C22 126 51 150 80 150C109 150 138 126 138 70Z"/><path class="lf" d="M48 70L76 94"/><path class="lf" d="M112 70L84 94"/><path class="pm" d="M60 128l-5 14h10z"/><path class="pm" d="M100 128l-5 14h10z"/><path class="cd" d="M60 128L76 94"/><path class="cd" d="M100 128L84 94"/><path class="jet" d="M80 92C80 74 80 56 80 24"/><text x="4" y="10">大きな左房</text><text x="4" y="166">大きな左室</text></svg><b>慢性（代償期）</b><span>左房・左室が広がって受け止める</span><em class="dgm__chip" data-pre="起きること：">長く無症状</em><small>そのあいだに左室が傷む</small></li></ol></figure>
+      <!--FLOW:acute--><figure class="fc fc--ch" id="fcAcute"><figcaption class="fc__cap"><b>急性の重症 MR は、血圧を見て負荷を下げるか支えるかを決め、手術につなぐ</b><span>日本と米国・欧州の本文の記載を並べた。推奨クラスのついた行はない。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（弁膜症 GL 2020 p.24・p.31〜32、心不全 GL 2025 p.87）</p><div class="fc__box"><span class="fc__t">急な肺水腫・低血圧・新しい収縮期雑音</span><span class="fc__sub">腱索断裂・乳頭筋断裂・IE</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">すぐに心エコーで原因と重症度</span><span class="fc__sub">急性では左房・左室が大きくない</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>血行動態は保たれている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>保たれる</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">血管拡張薬と利尿薬で前負荷・後負荷を下げる</span><span class="fc__sub">ニトログリセリン 0.05〜0.1 µg/kg/分から、ニカルジピン 1 µg/kg/分（0.5〜2）。ニトロプルシドは成人の急性心不全の量なし。ニカルジピンの禁忌（収縮期血圧 90 mmHg 未満・心原性ショック・高度 AS／MS・HOCM・発症直後の不安定な重篤 AMI）は下の表</span></div><div class="fc__arrow"><span>内科で抑えにくければ</span></div><div class="fc__box fc__box--x"><span class="fc__t">手術</span><span class="fc__sub">急性の重症 MR は原則として手術適応（p.31）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>不安定</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">強心薬・IABP・PCPS で支える</span><span class="fc__sub">救命と集中治療</span></div><div class="fc__arrow"><span>安定したら</span></div><div class="fc__box fc__box--x"><span class="fc__t">外科手術</span><span class="fc__sub">早急に適応を検討</span></div></div></div></div></div><p class="fc__foot">推奨表の行はなく、本文の記載を並べた。「血行動態は保たれている？」の分かれ道は、このページで本文からまとめた。急性の重症 MR は、同じ重症度の慢性 MR より心不全を内科で抑えにくく、その場合は原則として手術の適応になる（p.31）。乳頭筋断裂は急性心筋梗塞の機械的合併症で、急性冠症候群のページも見る。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（ACC/AHA 2020 7.1）と欧州（ESC 2025）</p><div class="fc__box"><span class="fc__t">急性の重症 MR を疑う</span><span class="fc__sub">雑音も TTE のジェットも目立たないことがある</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">TTE、乳頭筋断裂などは TEE</span><span class="fc__sub">米国 7.1.1</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>低血圧がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ニトロプルシドかニカルジピンで後負荷を下げる</span><span class="fc__sub">手術までのつなぎ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">緊急手術（できれば形成）</span><span class="fc__sub">米国：命を救う</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">強心薬・IABP・補助循環</span><span class="fc__sub">手術まで支える</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">緊急の手術か経カテーテル治療</span><span class="fc__sub">欧州 9.1.4</span></div></div></div></div></div><p class="fc__foot">米欧とも推奨表の行はなく本文の記載。欧州は、乳頭筋断裂と IE は多くが弁置換、急性の変性による腱索断裂は形成か、高リスクなら TEER とし、急性心筋梗塞後の心室性の急性 MR に TEER を使う報告が増えているとする（9.1.4・6.5）。強心薬で支えることは欧州 9.1.3 と日本 p.32 にあり、米国 7.1.2 は IABP と経皮的補助循環を挙げる。</p></div></div></figure><!--/FLOW:acute-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>原因</b>：腱索断裂（特発性・感染性心内膜炎・外傷）、急性心筋梗塞の乳頭筋断裂、急性の機能性 MR（日本 p.24）。米国は、乳頭筋断裂は多くが下壁の STEMI で起きるとする（7.1）。乳頭筋断裂の頻度と手術の成績は<a href="../急性冠症候群_ACC-AHA-ESC-JCS/急性冠症候群_クイックリファレンス.html#shock">急性冠症候群の心原性ショック</a>にある</li>
+          <li><b>見つけ方</b>：急性の重症例の雑音はダイヤモンド型を呈する（日本 p.26）一方、短く目立たないことも、TTE のカラージェットが小さく見えることもある（米国 7.1.1）。左房・左室が大きくないことも手がかりで、発症後すぐに心エコーで原因と重症度を診断する（日本 p.31）</li>
+          <li><b>血圧が保たれていれば負荷を下げる</b>：血管拡張薬と利尿薬で前負荷・後負荷を下げる（日本 p.32）。米国はニトロプルシドかニカルジピンを挙げ、低血圧があると使いにくいとする。日本の急性心不全 GL でも、中等度以上の MR は血管拡張薬を考える場面の1つ（<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#vaso">急性心不全の血管拡張薬</a>）</li>
+          <li><b>不安定なら支えて手術へ</b>：強心薬・IABP・PCPS で支え、血行動態が改善したら手術につなぐ（日本 p.32）。米国は IABP が役立つことがあるとし、症状のある急性の重症一次性 MR では速やかな手術（できれば形成）が命を救うとする（7.1.3）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：後負荷を下げる注射薬の日本の承認（電子添文）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本の効能と急性心不全の量</th><th>主な注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>ニトログリセリン注</b>（ミリスロール）</td><td>急性心不全に効能あり。0.05〜0.1 µg/kg/分で始め、5〜15分ごとに 0.1〜0.2 µg/kg/分ずつ増やす</td><td>PDE5 阻害薬との併用は禁忌。急性心不全では Swan-Ganz カテーテルなどで血行動態を見る</td></tr>
+            <tr><td><b>ニカルジピン注</b>（ペルジピン）</td><td>急性心不全に効能あり。1 µg/kg/分で始め、0.5〜2 µg/kg/分で調節する</td><td>急性心不全では、収縮期血圧 90 mmHg 未満・心原性ショック・高度の大動脈弁狭窄や僧帽弁狭窄・肥大型閉塞性心筋症、発症直後で病態が安定していない重篤な急性心筋梗塞は禁忌</td></tr>
+            <tr><td><b>ニトロプルシド</b>（ニトプロ）</td><td>急性心不全の効能はあるが、その量は小児についてだけ書かれ、成人の急性心不全の量は書かれていない（成人の量は手術時の効能、最高 3 µg/kg/分）</td><td>観血的動脈圧などで血圧を連続して見る。シアン中毒に注意。PDE5 阻害薬との併用は禁忌</td></tr>
+          </tbody></table></div>
+        <p class="derived">電子添文：ミリスロール注（2023年11月）、ペルジピン注射液（2026年10月）、ニトプロ持続静注液（2021年8月）。米国 2020 と欧州 2025 が挙げるニトロプルシドは、日本では成人の急性心不全の量が添付文書にない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="tr">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Tricuspid regurgitation</span><span class="lg-secttl__jp">三尖弁閉鎖不全症（短く）</span></div><span class="fd__sum fdx">TR の多くは二次性。左心系の手術のときに重症 TR は同時に形成し（日本 一次性 I/B・二次性 I/C）、中等症も IIa/C。雑音は吸気で強くなるが、重症では小さくなる。経カテーテル治療は日本の GL に推奨がなく、TriClip は2025年7月承認。欧州 2025 は条件を満たす高リスクの重症 TR に IIa/A。重症の境目と手術の推奨の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>TR の多くは二次性で、左心系の弁膜症による肺高血圧か、心房細動による弁輪拡大で起きます。左心系の手術のあとに TR が進むと、三尖弁だけの再手術は成績が悪いため、左心系の手術のときに同時に直すかを決めておくことが大切です（日本 弁膜症 GL 2020 p.79〜80）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>見つけ方</b>：頸静脈の怒張と下腿浮腫、前胸部の全収縮期雑音が吸気で強くなる（Rivero-Carvallo 徴候）。ただし重症になると雑音が小さくなり、聞こえないこともある（日本 p.73〜74）</li>
+          <li><b>左心系の手術のときに同時に直す</b>：重症 TR は同時に形成術をする（日本 一次性 I/B・二次性 I/C、米国 1/B-NR、欧州 I/B）。中等症も同時に形成するのがよい（日本 IIa/C）。軽症でも弁輪径 &gt;40 mm か &gt;21 mm/m²、または持続性心房細動があれば同時形成を考えてもよい（日本 IIb/C）</li>
+          <li><b>単独の TR</b>：薬でも右心不全を繰り返す重症 TR は手術を考える（日本 IIa、高度な右室機能低下などがあれば除く）。右心不全症状に利尿薬を考える（日本 心不全 GL 2025 推奨表65 IIa/C-EO）</li>
+          <li><b>経カテーテル治療</b>：日本の GL に推奨クラスはない。TriClip は 2025年7月に承認され、保険は K559-4（34,930点）。欧州 2025 は、最適な薬物治療でも症状があり、高度の右室機能障害や前毛細血管性肺高血圧がない高リスクの重症 TR に IIa/A（2021 の IIb/C から上げた）、米国 2020 には推奨の行がない</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：TR の重症の境目と手術の推奨（日本｜米国｜欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>米国 2020</th><th>欧州 2025</th></tr></thead>
+          <tbody>
+            <tr><td><b>重症の境目</b></td><td>EROA ≧0.4 cm²、逆流量 ≧45 mL、VC ≧0.7 cm、PISA 半径 &gt;0.9 cm、肝静脈の収縮期逆行波（表34）</td><td>ERO ≥0.40 cm²、逆流量 ≥45 mL、VC ≥0.7 cm、ジェット ≥右房の50%（Table 20）</td><td>EROA ≥0.40 cm²、逆流量 ≥45 mL、逆流率 ≥50%、VC ≥0.7 cm（Fig 15）。massive・torrential の段階は紹介だけ</td></tr>
+            <tr><td><b>症状のある重症一次性 TR</b></td><td>右心不全を繰り返せば手術：弁膜症 GL 2020 表37 I/C（高度な右室機能低下は除く）、心不全 GL 2025 推奨表34 IIa/C-LD（クラスが違う）</td><td>単独の手術 2a/B-NR</td><td>手術 I/C（高度な右室機能障害・高度の肺高血圧がない）</td></tr>
+            <tr><td><b>無症状で右室が悪くなる重症 TR</b></td><td>一次性 IIa/C（表37）。二次性は形成術 IIb/C（表39）</td><td>一次性 2b/C-LD</td><td>一次性 IIa/C。二次性で症状か右室の悪化があれば IIa/B</td></tr>
+            <tr><td><b>心房細動による単独の二次性 TR</b></td><td>薬でも右心不全を繰り返せば手術 IIa（弁膜症 GL 2020 表39 IIa/C、心不全 GL 2025 IIa/C-LD）</td><td>薬が効かない弁輪拡大の孤立性 TR に手術 2a/B-NR</td><td>上の二次性の行</td></tr>
+            <tr><td><b>左心系手術時の軽症＋弁輪拡大</b></td><td>同時形成 IIb/C</td><td>進行性 TR で弁輪 &gt;4.0 cm か右心不全の既往があれば 2a/B-NR</td><td>IIb/B（2021 の IIa から下げた）</td></tr>
+            <tr><td><b>経過観察</b></td><td>無症状の重症は年1回ほど。軽症は基本的に不要（p.83）</td><td class="none">このページで扱わない</td><td>中等度・重症は6か月ごと以上</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の表37・38・39 は弁膜症 GL 2020 p.78〜80、推奨表34 は心不全 GL 2025 p.90。心臓手術後の単独二次性 TR は、高度な右心機能低下・不可逆の高度肺高血圧・肝機能障害がなければ手術を考える（IIa）。TriClip の使用目的は、薬でも改善しない症状のある高度 TR のうち、左心系の病気が十分に治療され、三尖弁の外科手術が最適でなく、edge-to-edge の修復に適するとハートチームが判断した人（添付文書）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">無症状で LVEF 64% の一次性 MR は手術が早いか、拡張型心筋症の重症二次性 MR で TEER の相談の前に何を確かめるか、下壁梗塞3日後の低血圧で小さな雑音しかないとき MR を否定してよいかと、日本でニトロプルシドを使う注意の問い。答えは日本と米国・欧州（Q3 はしくみと日本の承認）、教えるポイントの順に開く。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>52歳男性、健診で心雑音。後尖の逸脱で重症 MR、LVEF 64%、LVESD 38 mm、洞調律、安静時の肺動脈収縮期圧 35 mmHg、症状なし。手術はまだ早いのか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：左室・心房細動・肺高血圧の手術の条件にはまだ当たらない。耐久性のある形成が安全にできると弁膜症チームが判断すれば、早期の形成術を考える（IIa/C、CQ1 は弱い推奨）。後尖の1つの区域に限った病変はよい適応とされる（p.32）。見送るなら半年〜1年ごとに症状と心エコーを見る</li>
+          <li><b>米国・欧州</b>：米国は形成の成功が 95% を超え死亡が 1% 未満の施設なら形成 2a。欧州 2025 は、AF・肺高血圧・左房拡大・中等度以上の TR のうち3つ以上で、低リスクで耐久性のある形成が見込めれば形成 I。MR による AF か安静時 SPAP &gt;50 mmHg があれば手術 IIa、左房拡大（LAVI ≥60 mL/m² か径 ≥55 mm）があれば、耐久性のある形成が見込める施設で形成 IIa。どれもなければ年2回の経過観察とする</li>
+          <li><b>教えるポイント</b>：LVEF 64% は MR では「正常」とは言い切れない（米国は約70%を正常とみる）。早期手術を決めるのは患者の数字だけでなく、その施設で確実に形成できるかである</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>68歳女性、拡張型心筋症。LVEF 28%、重症の二次性 MR、NYHA III。紹介状に「TEER の相談」とある。何を先に確かめるか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：HFrEF に準じた薬が十分か（推奨表65 I/A）、CRT の適応がないか（表14 I/A）を先に見る。そのうえで重症 MR と症状が残れば、ハートチームで介入を決める（I/C-EO）。LVEF 20〜50%・LVESD ≦70 mm・収縮期肺動脈圧 ≦70 mmHg で形が合えば TEER を考える（IIa/B-R）。保険で使えるのは LVEF 20% 以上で外科手術が困難な人に限られる</li>
+          <li><b>米国・欧州</b>：米国は最適な GDMT 後も NYHA II〜IV で COAPT の基準を満たせば 2a/B-R。欧州は GDMT を6週以内に最大にし、Table 7（1年以内の心不全入院か BNP の上昇、高度な右室障害がないなど）を満たせば I/A</li>
+          <li><b>教えるポイント</b>：薬を整えると MR が軽くなる人がいる（欧州 約40%）。重症度は体液量と血圧を整えた状態で測り直す。左室に見合った MR では TEER の益が出にくい（6章の模式図）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>下壁梗塞の3日後、急に呼吸が苦しくなり血圧 82/50 mmHg。聴診では小さな収縮期雑音しか聞こえない。MR を否定してよいか？ 日本でニトロプルシドを使うときの注意は？</summary><div>
+        <ul class="kp">
+          <li><b>しくみ</b>：乳頭筋断裂による急性 MR では、小さな左房に急に逆流するため、雑音もカラージェットも目立たないことがある（米国 7.1.1）。否定せず、TTE で足りなければ TEE で乳頭筋と弁を見る。低血圧があれば血管拡張薬は使いにくく、強心薬・IABP・補助循環で支えて緊急手術につなぐ（日本 p.32、欧州 9.1.3、IABP と補助循環は米国 7.1.2）</li>
+          <li><b>日本の承認</b>：ニトプロは急性心不全の効能があるが、その用法・用量は小児についてだけ書かれ、成人の急性心不全に使うのは用法・用量の範囲外になる。使うなら観血的動脈圧で連続して見て、シアン中毒に注意する。ペルジピン注は、収縮期血圧 90 mmHg 未満・心原性ショックに加え、発症直後で安定していない重篤な急性心筋梗塞でも禁忌で、この症例には使えない</li>
+          <li><b>教えるポイント</b>：急性 MR は「左房が小さいから重い」。慢性 MR の物差し（左房・左室の拡大、大きな雑音）で軽く見ない（8章の模式図）</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本循環器学会ほかの弁膜症 GL 2020・心不全 GL 2025・構造的心疾患カテーテル治療 GL 2021、PMDA の添付文書と電子添文、令和8年度の点数表、ACC/AHA 2020、ESC/EACTS 2025、主要試験など、合わせて13件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本循環器学会／日本胸部外科学会／日本血管外科学会／日本心臓血管外科学会. 2020年改訂版 弁膜症治療のガイドライン（2020年3月発行、10月16日更新・正誤表反映。第1章 表5、第2章 表8〜17・図6・図10・CQ1、第6章 表34・37〜39、p.13・22〜42・72〜83）</li>
+        <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（2025年3月発行、2026年11月更新・正誤表反映。図24・図26、推奨表33・34・65、p.64・87〜90・150〜151）</li>
+        <li>日本循環器学会ほか. 2021年改訂版 先天性心疾患，心臓大血管の構造的疾患（structural heart disease）に対するカテーテル治療のガイドライン（2021年3月発行。4.3 僧帽弁閉鎖不全・4.6 三尖弁閉鎖不全、p.89〜98）</li>
+        <li>PMDA 医療機器添付文書：MitraClip G5 システム（2026年8月 第1版）、MitraClip G4 システム（2026年3月 第4版）、PASCAL Precision システム（2024年5月 第3版）、TriClip G5・G4 システム（使用目的）</li>
+        <li>PMDA 医療用医薬品 電子添文：ミリスロール注（2023年11月 第2版）、ペルジピン注射液（2026年10月 第3版）、ニトプロ持続静注液（2021年8月 第1版）</li>
+        <li>厚生労働省. 令和8年度（2026年）診療報酬点数表（告示 K559-3 経皮的僧帽弁クリップ術・K559-4 経皮的三尖弁クリップ術、p.322）、特掲診療料の施設基準等の通知（第63の4、p.273〜274）</li>
+        <li>Otto CM, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143:e72–e227（Table 5・17〜20、7.1〜7.3・8.2、Figure 8・9、e81・e119〜e133）</li>
+        <li>Praz F, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2025;46:4635–4736（6.5・9.1〜9.2・11、Table 3・4・7、Figure 10・11・13・15、推奨表6・7・9。PMC13778721 の再掲版で確認）</li>
+        <li>Stone GW, et al. Transcatheter Mitral-Valve Repair in Patients with Heart Failure（COAPT）. N Engl J Med. 2018;379:2307–2318。5年の結果：N Engl J Med. 2023;388:2037–2048</li>
+        <li>Obadia JF, et al. Percutaneous Repair or Medical Treatment for Secondary Mitral Regurgitation（MITRA-FR）. N Engl J Med. 2018;379:2297–2306。2年の結果：Iung B, et al. Eur J Heart Fail. 2019;21:1619–1627</li>
+        <li>Anker SD, et al. Transcatheter Valve Repair in Heart Failure with Moderate to Severe Mitral Regurgitation（RESHAPE-HF2）. N Engl J Med. 2024;391:1799–1809。患者背景：Eur J Heart Fail. 2024;26:1608–1615</li>
+        <li>Grayburn PA, Sannino A, Packer M. Proportionate and Disproportionate Functional Mitral Regurgitation: A New Conceptual Framework That Reconciles the Results of the MITRA-FR and COAPT Trials. JACC Cardiovasc Imaging. 2019;12:353–362</li>
+        <li>Feldman T, et al. Percutaneous Repair or Surgery for Mitral Regurgitation（EVEREST II）. N Engl J Med. 2011;364:1395–1406</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。欧州 2025 GL は PMC の再掲版の本文と図で確かめ、頁番号の代わりに節・表・図の番号を書きました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
