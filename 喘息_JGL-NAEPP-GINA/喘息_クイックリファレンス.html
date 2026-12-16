@@ -526,6 +526,45 @@
     .tbl--sev td.num, .tbl--sev th { text-align: center; }
     .tbl--sev td:first-child, .tbl--sev th:first-child { text-align: left; }
     .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+
+    /* ---- 長期管理の治療ステップ：階段 ---- */
+    .stair { margin: 18px 0 8px; }
+    .stair figcaption { font-size: .8125rem; font-weight: 700; color: var(--lg-ink); margin-bottom: 10px; }
+    .stair__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
+    .stair__st { background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); overflow: hidden; }
+    .stair__st--1 { margin-top: 84px; } .stair__st--2 { margin-top: 56px; } .stair__st--3 { margin-top: 28px; }
+    .stair__hd { padding: 10px 12px; line-height: 1.45; }
+    .stair__st--1 .stair__hd { background: color-mix(in srgb, var(--lg-green-lt) 12%, var(--lg-white)); }
+    .stair__st--2 .stair__hd { background: color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .stair__st--3 .stair__hd { background: color-mix(in srgb, var(--lg-green-lt) 48%, var(--lg-white)); }
+    .stair__st--4 .stair__hd { background: var(--lg-ink); color: var(--lg-white); }
+    .stair__no { display: block; font-size: .75rem; letter-spacing: .06em; opacity: .8; }
+    .stair__hd b { display: block; font-size: 1rem; }
+    .stair__corr { display: block; font-size: .6875rem; opacity: .75; }
+    .stair__jp { padding: 10px 12px 4px; background: color-mix(in srgb, var(--lg-beige) 40%, var(--lg-white)); }
+    .stair__ics, .stair__add { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 6px; font-size: .8125rem; }
+    .stair__k { font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); min-width: 2.6em; }
+    .stair__m { display: inline-flex; gap: 2px; }
+    .stair__m i { width: 14px; height: 10px; border-radius: 2px; background: var(--lg-line-soft); }
+    .stair__m i.on { background: var(--lg-green); }
+    .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: .75rem; background: var(--lg-white); border: 1px solid var(--lg-line); }
+    .chip--hot { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .stair__n { margin: -2px 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .stair__tx { margin: 0; padding: 8px 12px; font-size: .8125rem; line-height: 1.7; }
+    .stair__tx--o { border-top: 1px solid var(--lg-line-soft); color: var(--lg-text); }
+    .stair__src { display: block; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); }
+    .stair__rel { margin-top: 10px; display: grid; grid-template-columns: 7em repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); overflow: hidden; }
+    .stair__rel > * { margin: 0; padding: 8px 12px; font-size: .8125rem; line-height: 1.7; }
+    .stair__rel p + p, .stair__relk + p { border-left: 1px solid var(--lg-line-soft); }
+    .stair__relk { background: var(--lg-paper2); font-weight: 700; display: flex; align-items: center; }
+    @media (max-width: 760px) {
+      .stair__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .stair__st--1, .stair__st--2, .stair__st--3 { margin-top: 0; }
+      .stair__st--1 { margin-left: 0; } .stair__st--2 { margin-left: 4%; } .stair__st--3 { margin-left: 8%; } .stair__st--4 { margin-left: 12%; }
+      .stair__rel { grid-template-columns: minmax(0, 1fr); }
+      .stair__rel p + p, .stair__relk + p { border-left: 0; border-top: 1px solid var(--lg-line-soft); }
+    }
+    .stair__jp .stair__tx { padding: 4px 0 8px; }
   </style>
 
   <style>
@@ -790,16 +829,16 @@
     <section class="sec sec--fold" id="step">
       <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Stepwise treatment</span><span class="lg-secttl__jp">長期管理の治療ステップ</span></div><span class="fd__sum fdx">日本の治療ステップは4段で、どの段も ICS が基本（症状がまれ、月1回未満なら SABA だけも可）。発作時は SABA で、維持と頓用に使えるのはシムビコートの SMART だけ。GINA は SABA 単独を勧めず ICS を含む頓用を好み、米国 NAEPP は Step 1 だけ SABA 単独を残す。ICS の用量と長期管理薬の量の表。</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>喘息の症状は平滑筋の収縮で出ますが、増悪と喘息死を減らすのは炎症を抑える ICS です（1分でわかるの模式図）。だから日本も GINA も、どの段にも ICS を入れます。国ごとに分かれるのは、発作時に吸う薬に ICS を含めるかどうかです。</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <caption>軽い段から重い段へ。段の対応は目安で、このページで並べた</caption>
-        <thead><tr><th>段</th><th>日本（JGL2024、4段）</th><th>米国（NAEPP 2020、12歳以上）</th><th>国際（GINA 2026）</th></tr></thead>
-        <tbody>
-          <tr><td><b>いちばん軽い</b>（日本1・米国1・GINA 1）</td><td>低用量 ICS。使えなければ LTRA かテオフィリン徐放製剤。症状がまれなら長期管理薬なしで SABA だけも可（月1回未満の目安は JGL2021）</td><td>頓用 SABA だけ</td><td>Track 1：頓用の低用量 ICS-ホルモテロールだけ（AIR）<br>Track 2：頓用で ICS と SABA を一緒に吸う</td></tr>
-          <tr><td><b>2段目</b>（日本2・米国2・GINA 2）</td><td>低〜中用量 ICS。不十分なら LABA・LAMA・LTRA・テオフィリン徐放製剤のどれか1剤を足す</td><td>毎日の低用量 ICS＋頓用 SABA、または頓用で ICS と SABA を続けて吸う</td><td>Track 1：1段目と同じ<br>Track 2：毎日の低用量 ICS</td></tr>
-          <tr><td><b>3段目</b>（日本3・米国3〜4・GINA 3〜4）</td><td>中〜高用量 ICS に、LABA・LAMA・LTRA・テオフィリン徐放製剤の1剤か複数。コントロール不良なら抗IL-4Rα抗体・抗TSLP抗体も</td><td>SMART：低用量（Step 3）・中用量（Step 4）の ICS-ホルモテロールを維持と頓用に</td><td>Track 1：MART（低用量・中用量）<br>Track 2：毎日の ICS-LABA（低用量・中用量）</td></tr>
-          <tr><td><b>いちばん重い</b>（日本4・米国5〜6・GINA 5）</td><td>高用量 ICS に複数を足す。抗IgE・抗IL-5・抗IL-5Rα・抗IL-4Rα・抗TSLP 抗体、経口ステロイド（短期の間欠投与が原則）</td><td>中〜高用量 ICS-LABA＋LAMA（Step 5）。Step 6 は経口ステロイドを足す。Step 5・6 で生物学的製剤を考えるとするが、個別の推奨はない</td><td>LAMA を足す、表現型の評価に紹介、生物学的製剤を考える</td></tr>
-          <tr><td><b>発作時の薬</b></td><td>SABA。シムビコートで長期管理中なら同じ薬（SMART）</td><td>SABA（Step 3・4 は ICS-ホルモテロール）</td><td>Track 1：ICS-ホルモテロール<br>Track 2：ICS-SABA か SABA</td></tr>
-        </tbody></table></div>
+      <figure class="stair" aria-labelledby="stairCap">
+        <figcaption id="stairCap">軽い段から重い段へ。段の対応は目安で、このページで並べた。上の段ほど ICS が多く、足す薬が増える</figcaption>
+        <ol class="stair__row">
+          <li class="stair__st stair__st--1"><div class="stair__hd"><span class="stair__no">ステップ1</span><b>いちばん軽い</b><span class="stair__corr">（日本1・米国1・GINA 1）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">ICS</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><b>低用量</b></div><div class="stair__add"><span class="stair__k">代わり</span><span class="chip">LTRA</span><span class="chip">テオフィリン</span></div><p class="stair__tx"><span class="stair__src">日本 JGL2024</span>低用量 ICS。使えなければ LTRA かテオフィリン徐放製剤。症状がまれなら長期管理薬なしで SABA だけも可（月1回未満の目安は JGL2021）</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">米国 NAEPP 2020（12歳以上）</span>頓用 SABA だけ</p><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GINA 2026</span>Track 1：頓用の低用量 ICS-ホルモテロールだけ（AIR）<br>Track 2：頓用で ICS と SABA を一緒に吸う</p></li>
+          <li class="stair__st stair__st--2"><div class="stair__hd"><span class="stair__no">ステップ2</span><b>2段目</b><span class="stair__corr">（日本2・米国2・GINA 2）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">ICS</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><b>低〜中用量</b></div><div class="stair__add"><span class="stair__k">足す</span><span class="chip">LABA</span><span class="chip">LAMA</span><span class="chip">LTRA</span><span class="chip">テオフィリン</span></div><p class="stair__n">どれか1剤</p><p class="stair__tx"><span class="stair__src">日本 JGL2024</span>低〜中用量 ICS。不十分なら LABA・LAMA・LTRA・テオフィリン徐放製剤のどれか1剤を足す</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">米国 NAEPP 2020（12歳以上）</span>毎日の低用量 ICS＋頓用 SABA、または頓用で ICS と SABA を続けて吸う</p><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GINA 2026</span>Track 1：1段目と同じ<br>Track 2：毎日の低用量 ICS</p></li>
+          <li class="stair__st stair__st--3"><div class="stair__hd"><span class="stair__no">ステップ3</span><b>3段目</b><span class="stair__corr">（日本3・米国3〜4・GINA 3〜4）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">ICS</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>中〜高用量</b></div><div class="stair__add"><span class="stair__k">足す</span><span class="chip">LABA</span><span class="chip">LAMA</span><span class="chip">LTRA</span><span class="chip">テオフィリン</span><span class="chip chip--hot">抗IL-4Rα</span><span class="chip chip--hot">抗TSLP</span></div><p class="stair__n">1剤か複数。生物学的製剤は不良なら</p><p class="stair__tx"><span class="stair__src">日本 JGL2024</span>中〜高用量 ICS に、LABA・LAMA・LTRA・テオフィリン徐放製剤の1剤か複数。コントロール不良なら抗IL-4Rα抗体・抗TSLP抗体も</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">米国 NAEPP 2020（12歳以上）</span>SMART：低用量（Step 3）・中用量（Step 4）の ICS-ホルモテロールを維持と頓用に</p><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GINA 2026</span>Track 1：MART（低用量・中用量）<br>Track 2：毎日の ICS-LABA（低用量・中用量）</p></li>
+          <li class="stair__st stair__st--4"><div class="stair__hd"><span class="stair__no">ステップ4</span><b>いちばん重い</b><span class="stair__corr">（日本4・米国5〜6・GINA 5）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">ICS</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>高用量</b></div><div class="stair__add"><span class="stair__k">足す</span><span class="chip">複数</span><span class="chip chip--hot">生物学的製剤</span><span class="chip chip--hot">経口ステロイド</span></div><p class="stair__tx"><span class="stair__src">日本 JGL2024</span>高用量 ICS に複数を足す。抗IgE・抗IL-5・抗IL-5Rα・抗IL-4Rα・抗TSLP 抗体、経口ステロイド（短期の間欠投与が原則）</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">米国 NAEPP 2020（12歳以上）</span>中〜高用量 ICS-LABA＋LAMA（Step 5）。Step 6 は経口ステロイドを足す。Step 5・6 で生物学的製剤を考えるとするが、個別の推奨はない</p><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GINA 2026</span>LAMA を足す、表現型の評価に紹介、生物学的製剤を考える</p></li>
+        </ol>
+        <div class="stair__rel"><span class="stair__relk">発作時の薬</span><p><span class="stair__src">日本</span>SABA。シムビコートで長期管理中なら同じ薬（SMART）</p><p><span class="stair__src">米国</span>SABA（Step 3・4 は ICS-ホルモテロール）</p><p><span class="stair__src">GINA</span>Track 1：ICS-ホルモテロール<br>Track 2：ICS-SABA か SABA</p></div>
+      </figure>
       <p class="derived">日本はどの段でも、ダニアレルギー（特にアレルギー性鼻炎の合併）で安定期の %FEV<sub>1</sub> が 70% 以上ならアレルゲン免疫療法を考える（JGL2024 図1 の注*2）。</p>
       <div class="box">
         <ul class="kp">
