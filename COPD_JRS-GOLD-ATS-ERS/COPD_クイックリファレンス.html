@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPD クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- COPD：模式図の部品（末梢気道と肺胞の断面） ---- */
+    .dgm__svg .aw { fill: color-mix(in srgb, var(--lg-amber) 14%, #fff); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .lm { fill: #fff; stroke: var(--lg-ink); stroke-width: 1.2; }
+    .dgm__svg .av { fill: color-mix(in srgb, var(--lg-green-lt) 22%, #fff); stroke: var(--lg-green); stroke-width: 1.2; }
+    .dgm__svg .tt { stroke: var(--lg-green); stroke-width: 1.6; }
+    .dgm__svg .bu { fill: color-mix(in srgb, var(--lg-amber) 8%, #fff); stroke: var(--lg-text-sub); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    /* 図の中の項目 */
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    #fcMap .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    /* 早見：日本の表（右へ行くほど重い。いちばん重い列だけ反転） */
+    .tbl--sev th.sev, .tbl--sev td.sev { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; }
+    .tbl--sev td.mid { background: color-mix(in srgb, var(--lg-green-lt) 14%, var(--lg-white)); }
+    .tbl--sev td.num, .tbl--sev th { text-align: center; }
+    .tbl--sev td:first-child, .tbl--sev th:first-child { text-align: left; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+
+    /* ---- 長期管理の治療ステップ：階段 ---- */
+    .stair { margin: 18px 0 8px; }
+    .stair figcaption { font-size: .8125rem; font-weight: 700; color: var(--lg-ink); margin-bottom: 10px; }
+    .stair__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
+    .stair__st { background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); overflow: hidden; }
+    .stair__st--1 { margin-top: 84px; } .stair__st--2 { margin-top: 56px; } .stair__st--3 { margin-top: 28px; }
+    .stair__hd { padding: 10px 12px; line-height: 1.45; }
+    .stair__st--1 .stair__hd { background: color-mix(in srgb, var(--lg-green-lt) 12%, var(--lg-white)); }
+    .stair__st--2 .stair__hd { background: color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .stair__st--3 .stair__hd { background: color-mix(in srgb, var(--lg-green-lt) 48%, var(--lg-white)); }
+    .stair__st--4 .stair__hd { background: var(--lg-ink); color: var(--lg-white); }
+    .stair__no { display: block; font-size: .75rem; letter-spacing: .06em; opacity: .8; }
+    .stair__hd b { display: block; font-size: 1rem; }
+    .stair__corr { display: block; font-size: .6875rem; opacity: .75; }
+    .stair__jp { padding: 10px 12px 4px; background: color-mix(in srgb, var(--lg-beige) 40%, var(--lg-white)); }
+    .stair__ics, .stair__add { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 6px; font-size: .8125rem; }
+    .stair__k { font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); min-width: 2.6em; }
+    .stair__m { display: inline-flex; gap: 2px; }
+    .stair__m i { width: 14px; height: 10px; border-radius: 2px; background: var(--lg-line-soft); }
+    .stair__m i.on { background: var(--lg-green); }
+    .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: .75rem; background: var(--lg-white); border: 1px solid var(--lg-line); }
+    .chip--hot { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .stair__n { margin: -2px 0 6px; font-size: .6875rem; color: var(--lg-text-sub); }
+    .stair__tx { margin: 0; padding: 8px 12px; font-size: .8125rem; line-height: 1.7; }
+    .stair__tx--o { border-top: 1px solid var(--lg-line-soft); color: var(--lg-text); }
+    .stair__src { display: block; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); }
+    .stair__rel { margin-top: 10px; display: grid; grid-template-columns: 7em repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); overflow: hidden; }
+    .stair__rel > * { margin: 0; padding: 8px 12px; font-size: .8125rem; line-height: 1.7; }
+    .stair__rel p + p, .stair__relk + p { border-left: 1px solid var(--lg-line-soft); }
+    .stair__relk { background: var(--lg-paper2); font-weight: 700; display: flex; align-items: center; }
+    @media (max-width: 760px) {
+      .stair__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .stair__st--1, .stair__st--2, .stair__st--3 { margin-top: 0; }
+      .stair__st--1 { margin-left: 0; } .stair__st--2 { margin-left: 4%; } .stair__st--3 { margin-left: 8%; } .stair__st--4 { margin-left: 12%; }
+      .stair__rel { grid-template-columns: minmax(0, 1fr); }
+      .stair__rel p + p, .stair__relk + p { border-left: 0; border-top: 1px solid var(--lg-line-soft); }
+    }
+    .stair__jp .stair__tx { padding: 4px 0 8px; }
+    .stair__rel + .stair__rel { margin-top: 6px; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="呼吸器" data-lg-page="COPD">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">COPD</span>
+      <h1 class="lg-pagehead__ttl">COPD</h1>
+      <p class="lg-pagehead__sub">
+        日本と国際（GOLD）・米国の考え方を並べて、学ぶ・教えるための1枚です。なぜ吸入後のスパイロメトリーで診断するのか、なぜ吸入ステロイドを足す相手を選ぶのか、なぜ増悪では酸素を控えめにするのかを中心に、救急での増悪の治療と帰宅の判断も扱います。喘息本体と ACO の治療は<a href="../喘息_JGL-NAEPP-GINA/喘息_クイックリファレンス.html">喘息</a>のページ、息切れの見分けは<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全</a>と<a href="../急性肺塞栓症_AHA-ACC-ESC-JCS/急性肺塞栓症_クイックリファレンス.html#prob">急性肺塞栓症</a>のページにもあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">息切れの続く喫煙者は、気管支拡張薬を吸ったあとの FEV<sub>1</sub>/FVC 70% 未満で COPD と診断し、禁煙と長時間作用性の気管支拡張薬を治療の土台にする。<br>救急の増悪では SABA と短い全身ステロイドで始め、CO<sub>2</sub> がたまる人は SpO<sub>2</sub> 88〜92% に保ち、呼吸性アシドーシスなら NPPV を考える。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">診断</span><span class="fdx">日本の COPD ガイドライン 第6版は、長期の喫煙などの曝露、気管支拡張薬を吸ったあとの FEV1/FVC 70% 未満、ほかの病気の除外の3つで診断する。</span></li><li><span class="tag fdx">初めの薬（日本）</span><span class="fdx">日本は初めに LAMA を選び、息切れが強いか（mMRC 2 以上か CAT 20 点以上）身体活動が落ちていれば、初めから LAMA/LABA でもよいとする。</span></li><li><span class="tag fdx">初めの薬（GOLD）</span><span class="fdx">GOLD 2027 は A 群が LAMA、B 群と E 群が LABA+LAMA（E 群で好酸球 ≥300/µL なら初めから3剤も）。</span></li><li><span class="tag fdx">ICS</span><span class="fdx">ICS は喘息の病態が混じる人に使い、混じらない人では、日本は頻回の増悪かつ好酸球 300/µL 以上（参考値）、GOLD は増悪があり好酸球 100/µL 以上から足すことを考える。</span></li><li><span class="tag fdx">増悪の薬</span><span class="fdx">SABA をくり返し、全身ステロイドは日本がプレドニゾロン換算 30〜40 mg/日を通常5〜7日、GOLD が 40 mg/日を5日とする。</span></li><li><span class="tag fdx">酸素（日本）</span><span class="fdx">CO2 がたまる人（PaCO2 &gt;45 Torr）は SpO2 88〜92% を目標にし、30分以内に血液ガスを測る。</span></li></ul>
+
+      <figure class="dgm" id="dgmAirway"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>COPD の息切れは吐き切れずに肺がふくらむことで強まり、治療の土台は気管支拡張薬</b><span>模式図（大きさは実際の比率ではない）。COPD では末梢気道の病変と肺胞の破壊（気腫）が重なり、吐くときに気道がつぶれて空気が残る。動くと呼吸が速くなり、残る空気が増えて息切れが強まる（動的肺過膨張。日本 COPD GL 第6版 第Ⅰ章 F-1、GOLD 2027 第1章）。気管支拡張薬は気道を広げて肺の過膨張を改善する（第6版 第Ⅲ章）。壊れた肺胞は治療で戻らないので、進行を止めるいちばんの手段は禁煙</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="正常な末梢気道と肺胞の断面の模式図。まわりの肺胞の壁が気道を外から引っ張り、吐くときも内腔が開いている"><line class="tt" x1="100.3" y1="74.4" x2="112.3" y2="79.4"/><circle class="av" cx="122.5" cy="83.6" r="11"/><line class="tt" x1="88.4" y1="86.3" x2="93.4" y2="98.3"/><circle class="av" cx="97.6" cy="108.5" r="11"/><line class="tt" x1="71.6" y1="86.3" x2="66.6" y2="98.3"/><circle class="av" cx="62.4" cy="108.5" r="11"/><line class="tt" x1="59.7" y1="74.4" x2="47.7" y2="79.4"/><circle class="av" cx="37.5" cy="83.6" r="11"/><line class="tt" x1="59.7" y1="57.6" x2="47.7" y2="52.6"/><circle class="av" cx="37.5" cy="48.4" r="11"/><line class="tt" x1="71.6" y1="45.7" x2="66.6" y2="33.7"/><circle class="av" cx="62.4" cy="23.5" r="11"/><line class="tt" x1="88.4" y1="45.7" x2="93.4" y2="33.7"/><circle class="av" cx="97.6" cy="23.5" r="11"/><line class="tt" x1="100.3" y1="57.6" x2="112.3" y2="52.6"/><circle class="av" cx="122.5" cy="48.4" r="11"/><circle class="aw" cx="80" cy="66" r="22"/><circle class="lm" cx="80" cy="66" r="15"/><text x="4" y="150">肺胞が引っ張る</text><text x="156" y="150" class="e">内腔が開く</text></svg><b>正常</b><span>肺胞の壁が気道を外から支える</span><em class="dgm__chip" data-pre="吐き残す空気：">少ない</em><small>吐くときも気道は開いている</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="COPD の末梢気道と肺胞の断面の模式図。肺胞の壁が壊れて大きな袋になり、気道を引っ張る力がなく、気道の壁は厚く内腔が狭い"><circle class="bu" cx="36" cy="40" r="22"/><circle class="bu" cx="126" cy="94" r="22"/><circle class="av" cx="130" cy="34" r="10"/><circle class="av" cx="32" cy="98" r="10"/><circle class="aw" cx="80" cy="66" r="25"/><circle class="lm" cx="80" cy="66" r="6"/><text x="4" y="150">肺胞が壊れる</text><text x="156" y="150" class="e">内腔が狭い</text></svg><b>COPD</b><span>支えを失い、吐くと気道がつぶれる</span><em class="dgm__chip is-hot" data-pre="吐き残す空気：">たまる</em><small>動くと増え、息切れが強まる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="気管支拡張薬を使った COPD の気道の模式図。平滑筋がゆるんで内腔は広がるが、壊れた肺胞は元に戻らない"><circle class="bu" cx="36" cy="40" r="22"/><circle class="bu" cx="126" cy="94" r="22"/><circle class="av" cx="130" cy="34" r="10"/><circle class="av" cx="32" cy="98" r="10"/><circle class="aw" cx="80" cy="66" r="25"/><circle class="lm" cx="80" cy="66" r="12"/><text x="4" y="150">肺胞は戻らない</text><text x="156" y="150" class="e">内腔が広がる</text></svg><b>気管支拡張薬</b><span>平滑筋がゆるみ、吐ける量が増える</span><em class="dgm__chip" data-pre="吐き残す空気：">減る</em><small>息切れと増悪を減らす土台</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">3ステップ（吸入後のスパイロで確かめて似た病気を除く・LAMA から始めて ICS は増悪と好酸球で足す相手を選ぶ・増悪は ABC で治療して酸素は控えめに合わせる）と、落とし穴3つ（CO2 がたまる人に酸素を多く入れない・喘息の合併を見落として ICS なしで治療しない・ICS を安易に足さない）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">COPD の診かたは、この3ステップに沿って考えると整理できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>吸入後のスパイロで確かめ、似た病気を除く</b><span>日本の COPD ガイドライン 第6版は、長期の喫煙などの曝露、気管支拡張薬を吸ったあとの FEV<sub>1</sub>/FVC 70% 未満、ほかの病気の除外の3つで診断する。GOLD 2027 も同じ 0.7 を使う。病期は %FEV<sub>1</sub> の 80・50・30% で4段に分け、境目は日本と GOLD で同じ。高齢者では 70% の線で過剰に診断しやすい。</span></li>
+        <li><span class="kp1__no">2</span><b>LAMA から始め、ICS は増悪と好酸球で足す相手を選ぶ</b><span>日本は初めに LAMA を選び、息切れが強いか（mMRC 2 以上か CAT 20 点以上）身体活動が落ちていれば、初めから LAMA/LABA でもよいとする。GOLD 2027 は A 群が LAMA、B 群と E 群が LABA+LAMA（E 群で好酸球 ≥300/µL なら初めから3剤も）。ICS は喘息の病態が混じる人に使い、混じらない人では、日本は頻回の増悪かつ好酸球 300/µL 以上（参考値）、GOLD は増悪があり好酸球 100/µL 以上から足すことを考える。</span></li>
+        <li><span class="kp1__no">3</span><b>増悪は ABC で治療し、酸素は控えめに合わせる</b><span>SABA をくり返し、全身ステロイドは日本がプレドニゾロン換算 30〜40 mg/日を通常5〜7日、GOLD が 40 mg/日を5日とする。抗菌薬は日本が膿性痰か CRP の上昇で使う。CO<sub>2</sub> がたまる人（PaCO<sub>2</sub> &gt;45 Torr）は SpO<sub>2</sub> 88〜92% を目標にし、30分以内に血液ガスを測る。pH &lt;7.35 かつ PaCO<sub>2</sub> &gt;45 Torr なら NPPV を考える。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>CO<sub>2</sub> がたまる人に酸素を多く入れない</b>：Ⅱ型呼吸不全では低い濃度から始め、SpO<sub>2</sub> 88〜92% と pH ≥7.35 を保つ（日本 第6版）。パルスオキシメータでは CO<sub>2</sub> もアシドーシスも分からないので、血液ガスで見る。呼吸性アシドーシスがある人のネブライザーは、酸素でなく圧縮空気で動かすほうが安全</li>
+          <li><b>喘息の合併を見落として、ICS なしで治療しない</b>：日本は喘息の病態が混じる人には、軽い段階から長時間作用性の気管支拡張薬に ICS を足して続けるとする。GOLD も喘息の合併があれば ICS を必ず使う。喘息に LABA だけを使うと危ない（<a href="../喘息_JGL-NAEPP-GINA/喘息_クイックリファレンス.html#step">喘息の治療ステップ</a>）</li>
+          <li><b>ICS を安易に足さない</b>：ICS 単剤は COPD に勧められず、日本では保険適用もない。高齢でやせた人が多い日本の COPD では、ICS は肺炎のリスクになる（第6版）。足したら効いたかを判定し、効かないか肺炎をくり返すならやめるか減らす</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>COPD で最初に決めるのは、その息切れが本当に COPD によるものかどうかです。長く喫煙してきた人の息切れは、心不全でも肺がんでも喘息でも起こります。
+
+診断は、気管支拡張薬を吸ったあとのスパイロメトリーで、1秒率が 70% 未満であることを確かめて決めます。この境目は日本も GOLD も同じです。日本のガイドラインは、ほかの病気を除くことまで診断の条件に入れています。高齢者では 70% の線で引くと多めに診断しやすいことも覚えておきます。
+
+外来の治療は、禁煙と長時間作用性の気管支拡張薬が土台です。COPD の息切れは、吐き切れない空気が肺にたまることで強まります。気管支拡張薬はこのたまる空気を減らしますが、壊れた肺胞は戻らないので、進行を止める一番の手段は禁煙です。日本は LAMA から始め、息切れが強いか身体活動が落ちていれば、最初から LAMA と LABA の配合薬も認めます。GOLD 2027 は、増悪がなく症状の軽い A 群だけを LAMA 単剤とし、ほかは2剤から始めます。増悪のある E 群で好酸球が 300 以上なら、初めから3剤も考えます。
+
+吸入ステロイドは、足す相手を選ぶ薬です。喘息の病態が混じる人には使い、混じらない人では、増悪をくり返して血中好酸球が多いときに足します。日本は好酸球 300 を参考値とし、GOLD は 100 から足す相手に入れます。肺炎をくり返す人や好酸球が少ない人では、効き目より害のほうが大きくなりえます。反対に、喘息が混じっている人から吸入ステロイドを抜くのは危険です。40歳より前の喘息の既往や、日によって変わる症状があれば、喘息の合併を考えます。
+
+薬と同じくらい大事なのが、禁煙、インフルエンザと肺炎球菌のワクチン、呼吸リハビリテーションです。日本のガイドラインは禁煙と呼吸リハビリテーションを強く推奨しています。安静時の PaO2 が 55 以下か、60 以下で睡眠中や運動中に下がる人は、在宅酸素の適応です。
+
+救急の増悪では、SABA をくり返し吸わせ、プレドニゾロン 30〜40 ミリグラムを通常5〜7日使います。痰が膿のようになったか、CRP が上がっていれば抗菌薬を足します。いちばん気をつけるのは酸素です。二酸化炭素がたまる人に酸素を多く吸わせると、呼吸が弱まって CO2 ナルコーシスになります。日本の目標は SpO2 88〜92% で、30分以内に血液ガスを測ります。pH が 7.35 未満で PaCO2 が 45 を超えていれば、NPPV を考えます。
+
+帰すときは、吸入薬と吸入の手技を見直し、早めの受診と呼吸リハビリテーションにつなぎます。GOLD は退院から1か月以内の受診を勧めています。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量や用法と違うものがあります）。日本の COPD 診断と治療のためのガイドラインは 2026 年の第7版が最新ですが、本体は会員向けで数字を確かめられませんでした。そのため数字はすべて無料で公開されている第6版（2022）で確かめ、「第6版」と書いています。第7版ではデュピルマブの追加、増悪時の治療の CQ の追加、安定期の管理の図の改訂などがあります（目次と案内で確認）。頁は第6版の本文の頁です。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">2</span>早見：病期・増悪の重さと治療の目標</a></li>
+      <li><a href="#dx" data-short="診断"><span class="n">3</span>診断：吸入後のスパイロと似た病気</a></li>
+      <li><a href="#eval" data-short="評価"><span class="n">4</span>症状と増悪の評価</a></li>
+      <li><a href="#step" data-short="段階"><span class="n">5</span>安定期の薬の段階と ICS</a></li>
+      <li><a href="#inhaler" data-short="吸入器"><span class="n">6</span>吸入器の選び方</a></li>
+      <li><a href="#nonpharm" data-short="非薬物"><span class="n">7</span>禁煙・ワクチン・リハビリ・在宅酸素</a></li>
+      <li><a href="#exac" data-short="増悪"><span class="n">8</span>増悪の治療と酸素・NPPV</a></li>
+      <li><a href="#dc" data-short="帰宅"><span class="n">9</span>入院・帰宅と退院後</a></li>
+      <li><a href="#comorb" data-short="併存"><span class="n">10</span>併存症と終末期</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">11</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図：増悪か外来かで入口を分ける</span></div>
+      <p class="why"><b>なぜ</b>COPD は、たばこの煙を主とする有害物質を長く吸ったことで起こる肺の病気で、呼吸機能検査で気流閉塞を示します。気流閉塞には末梢気道の病変と気腫の病変がさまざまな割合で関わります（日本 第6版の定義）。増悪している人は呼吸不全に進むおそれがあるので、治療と酸素を先にします。落ち着いている人は、吸入後のスパイロメトリーで確かめてから、症状と増悪の危険に合わせて薬を選びます。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>増悪していれば治療を先に、落ち着いていればスパイロで確かめて段階で治療する</b><span>日本と GOLD の流れを並べた。どちらも、診断は気管支拡張薬吸入後のスパイロメトリーで決め、増悪は短時間作用性の気管支拡張薬と全身ステロイドで始める。違うのは、外来で群（A・B・E）を使うか（GOLD）、重症度を合わせて判断するか（日本）と、増悪中の酸素の目標を数字で書くか（日本は書く）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JRS COPD GL 第6版 2022）</p><div class="fc__box"><span class="fc__t">息切れ・咳・痰、喫煙歴</span><span class="fc__sub">40歳以上、10〜20 pack-years 以上</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>いま増悪している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい：救急</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">SABA の反復と全身ステロイド</span><span class="fc__sub">膿性痰・CRP 上昇なら抗菌薬</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">酸素と血液ガス</span><span class="fc__sub">Ⅱ型なら SpO<sub>2</sub> 88〜92%</span></div><div class="fc__arrow"><span>pH &lt;7.35 かつ PaCO<sub>2</sub> &gt;45</span></div><div class="fc__box fc__box--x"><span class="fc__t">NPPV・挿管を考える</span><span class="fc__sub">入院・ICU の目安は早見表</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ：外来</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">吸入後のスパイロで確かめる</span><span class="fc__sub">FEV<sub>1</sub>/FVC &lt;70%、他疾患を除く</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">病期・息切れ・増悪で重症度</span><span class="fc__sub">合わせて判断する</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">LAMA から始め、段階で強める</span><span class="fc__sub">禁煙・ワクチン・リハビリも</span></div></div></div></div></div><p class="fc__foot">このページで、第6版の診断の3条件、安定期の管理（図1・図2）、増悪期の管理（ABC アプローチと図1 の呼吸管理）をつないだ。第7版（2026）で変わった所は、本体が会員向けのため確かめていない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GOLD 2027）</p><div class="fc__box"><span class="fc__t">息切れ・咳・痰、曝露歴</span><span class="fc__sub">症状や危険因子があれば測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>いま増悪している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい：救急</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">重症度と治療の場を決める</span><span class="fc__sub">ROME の5項目と血液ガス</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">SABA±抗コリン薬、ステロイド</span><span class="fc__sub">条件に合えば抗菌薬</span></div><div class="fc__arrow"><span>低酸素・高 CO2</span></div><div class="fc__box fc__box--x"><span class="fc__t">調節した酸素、HFNT・NIV</span><span class="fc__sub">高 CO2 なら NIV</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ：外来</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">吸入後のスパイロで確かめる</span><span class="fc__sub">FEV<sub>1</sub>/FVC &lt;0.7</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">ABE で群を決める</span><span class="fc__sub">増悪歴・mMRC・CAAT</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">A は LAMA、B・E は LABA+LAMA</span><span class="fc__sub">E で好酸球 ≥300 なら3剤も</span></div></div></div></div></div><p class="fc__foot">このページで、GOLD 2027 の図2.14（ABE）、図3.8・3.9（初期治療とフォローアップ）、第4章（増悪）をつないだ。GOLD は増悪中の酸素の目標を数字で書かず、「調節した酸素」とする。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">病期と増悪の重さの境目、酸素と換気補助の目標は、すぐ下の早見表にあります。</p>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：病期・増悪の重さと治療の目標</span></div>
+      <p class="lede">病期は気流閉塞の程度だけを表し、病期だけで治療を決めません。日本は病期に息切れ・QOL・増悪などを加えて重症度を判断し（第6版 図1 の注、p.96）、GOLD は治療を決めるのに A・B・E の群を使います。</p>
+      <div class="tbl-wrap"><table class="tbl tbl--sev">
+        <caption>日本 第6版 表1 COPD の病期分類（p.53）：右へ行くほど重い（いちばん右がきわめて高度）</caption>
+        <thead><tr><th>項目</th><th>Ⅰ期</th><th>Ⅱ期</th><th>Ⅲ期</th><th class="sev">Ⅳ期</th></tr></thead>
+        <tbody>
+          <tr><td><b>気流閉塞</b></td><td>軽度</td><td>中等度</td><td class="mid">高度</td><td class="sev">きわめて高度</td></tr>
+          <tr><td><b>%FEV<sub>1</sub></b>（予測値に対して）</td><td class="num">≧80%</td><td class="num">50〜&lt;80%</td><td class="num mid">30〜&lt;50%</td><td class="num sev">&lt;30%</td></tr>
+          <tr><td><b>増悪で入院を考えるか</b>（表4）</td><td colspan="2">ほかの所見で決める</td><td class="mid" colspan="2">Ⅲ期以上は入院の適応に入る</td></tr>
+        </tbody></table></div>
+      <p class="derived">どの病期も、気管支拡張薬を吸ったあとの FEV<sub>1</sub>/FVC 70% 未満が前提になる（第6版 表1 の注）。GOLD 2027 の GOLD 1〜4 も同じ境目を使う（図2.11）。</p>
+      <div class="tbl-wrap"><table class="tbl tbl--sev">
+        <caption>日本 第6版 表2 増悪の重症度（p.151）：治療に何を要したかで決める（いちばん右が重度）</caption>
+        <thead><tr><th>項目</th><th>軽度</th><th>中等度</th><th class="sev">重度</th></tr></thead>
+        <tbody>
+          <tr><td><b>定義</b></td><td>短時間作用性の気管支拡張薬だけで対応できる</td><td class="mid">短時間作用性の気管支拡張薬に加えて、抗菌薬か全身ステロイドが要る</td><td class="sev">救急外来の受診か入院が要る</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <p><b>数字以外の所見：入院と ICU の目安（日本 第6版 表4、p.151）</b></p>
+        <ul class="kp">
+          <li><b>入院を考える</b>：安静時の呼吸困難の増加・頻呼吸・低酸素血症の悪化・錯乱・傾眠などの著明な症状、急性呼吸不全、チアノーゼや浮腫の新しい出現、初期治療に反応しない、重い併存症（心不全・肺塞栓症・肺炎・気胸・胸水・治療を要する不整脈など）、在宅のサポートが足りない、高齢者、安定期の病期がⅢ期以上</li>
+          <li><b>ICU を考える</b>：初期治療に反応しない重い呼吸困難、錯乱・傾眠・昏睡などの不安定な精神状態、酸素・HFNC・NPPV でも低酸素血症が改善しない（PaO<sub>2</sub> &lt;40 Torr）か、Ⅱ型呼吸不全・呼吸性アシドーシスの悪化（pH &lt;7.25）、挿管して人工呼吸が要る、昇圧薬が要る循環の不安定</li>
+        </ul>
+        <p class="derived">増悪の 80% 以上は外来の薬物治療で治療できる（第6版 p.151）。重症度表2 は治療を終えてから決まる分け方なので、救急の入口では入院と ICU の所見で場を決める。</p>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>国際・米国の記載（日本との違いだけ）</caption>
+        <thead><tr><th>資料</th><th>日本との違い</th></tr></thead>
+        <tbody>
+          <tr><td><b>国際 GOLD 2027</b></td><td>増悪の重さを、来院時の数字で分ける ROME の目安を使う（図4.2）：呼吸困難の VAS ≥5・呼吸数 ≥24/分・心拍数 ≥95/分・安静時 SaO<sub>2</sub> &lt;92%（かふだんより 3% 超の低下）・CRP ≥10 mg/L の5つのうち3つ以上で中等症、そこに PaCO<sub>2</sub> &gt;45 mmHg と pH &lt;7.35 が加われば重症。使った治療で後から分ける従来の分け方は、臨床試験には足りても診療の場では役に立たないとして、来院時の所見で分ける。外来の群は A・B・E（増悪が年1回以上で E）</td></tr>
+          <tr><td><b>米国 ATS 2020</b>（薬物治療）</td><td>病期や群の表を持たず、息切れ・運動耐容能の低下と、過去1年の増悪の有無で薬を選ぶ</td></tr>
+        </tbody></table></div>
+
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>増悪の治療の目標</th><th>日本（第6版 第Ⅲ章 D）</th><th>国際（GOLD 2027 第4章）</th><th>米国・欧州（ERS/ATS 2017）</th></tr></thead>
+        <tbody>
+          <tr><td><b>酸素の目標</b></td><td>PaO<sub>2</sub> &lt;60 Torr か SpO<sub>2</sub> &lt;90% で酸素を始める（p.153）。Ⅱ型呼吸不全（PaCO<sub>2</sub> &gt;45 Torr）は SpO<sub>2</sub> 88〜92%、そうでなければ 94〜98%。30分以内に血液ガス</td><td>調節した酸素で低酸素を直す。目標の数字は書かない</td><td class="none">このページで確かめた抄録に数字はない</td></tr>
+          <tr><td><b>換気補助を考える</b></td><td>pH &lt;7.35 かつ PaCO<sub>2</sub> &gt;45 Torr か、患者の疲労（図1）。第一選択は NPPV</td><td>PaCO<sub>2</sub> ≥45 mmHg かつ pH ≤7.35 などで NIV（図4.9）</td><td>急性か慢性の急性増悪の呼吸不全に NIV（強い推奨）</td></tr>
+          <tr><td><b>全身ステロイド</b></td><td>プレドニゾロン換算 30〜40 mg/日（エビデンス D）を通常5〜7日（A）。14日を超えない</td><td>プレドニゾン 40 mg/日を5日</td><td>外来の増悪に経口ステロイド（条件付き）</td></tr>
+          <tr><td><b>抗菌薬</b></td><td>膿性痰か CRP の上昇で（B）、人工呼吸ではより強く（A）</td><td>症状2つ以上（膿性痰を含む）、前の増悪で痰の培養が陽性、人工呼吸のどれかで。期間は5日</td><td>使うことを条件付きで推奨</td></tr>
+        </tbody></table></div>
+      <p class="derived">ERS/ATS 2017 の増悪ガイドラインは、本文の取得が許されなかったため抄録の範囲だけで書いた。GOLD の ROME の5項目は、点数を足すのでなく境目を超えた項目の数で分ける。</p>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：吸入後のスパイロと似た病気</span></div><span class="fd__sum fdx">日本の第6版は曝露・吸入後の FEV1/FVC 70% 未満・ほかの病気の除外の3つで診断し、40歳以上で曝露と息切れ・咳・痰がある人で疑う。GOLD 2027 も吸入後 0.7 未満を必須とし、0.6〜0.8 は別の日に測り直す。日本は高齢者で 70% の線は多めに診断しやすいとする。似た病気の見分けの表と、GOLD の Pre-COPD・PRISm。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>喫煙者の息切れの原因は COPD だけではありません。COPD の気流閉塞は気管支拡張薬を吸っても戻りきらないので、吸入後の値で確かめれば、戻る閉塞（喘息など）と分けやすくなります。日本はほかの病気の除外まで診断の条件に入れています。</p>
+      <!--FLOW:dx--><figure class="fc fc--ch" id="fcDx"><figcaption class="fc__cap"><b>息切れの続く喫煙者は、吸入後の FEV1/FVC で確かめ、似た病気を除く</b><span>日本の第6版の診断の3条件と疑う目安、GOLD 2027 の診断の流れ。どちらも気管支拡張薬吸入後の FEV<sub>1</sub>/FVC 70%（0.7）未満を必須にする。日本は他疾患の除外を診断の条件に入れ、除外する病気と検査を表にしている（くわしくの表）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（第6版 第Ⅱ章 A）</p><div class="fc__group"><p class="fc__or">第6版 第Ⅱ章 A-4：COPD を疑う目安</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">曝露</span><span class="fc__sub"><span class="addrs">喫煙 10〜20 pack-years 以上<br>（境目は人によって違う）<br>受動喫煙・粉塵・大気汚染</span></span></div><div class="fc__box"><span class="fc__t">年齢</span><span class="fc__sub"><span class="addrs">40歳以上で疑う<br>50歳以上で特に可能性が高い</span></span></div><div class="fc__box"><span class="fc__t">症状</span><span class="fc__sub"><span class="addrs">労作時の息切れ・倦怠感<br>喘鳴、湿性の咳<br>風邪をくり返す・治りにくい</span></span></div></div></div><div class="fc__arrow"><span>疑ったら</span></div><div class="fc__box"><span class="fc__t">スパイロメトリー</span><span class="fc__sub">気管支拡張薬の吸入後に測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">第6版：診断は3つとも満たす</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">a 曝露因子</span><span class="fc__sub"><span class="addrs">長期の喫煙歴など</span></span></div><div class="fc__box"><span class="fc__t">b 気流閉塞</span><span class="fc__sub"><span class="addrs">気管支拡張薬の吸入後<br>FEV<sub>1</sub>/FVC &lt;70%</span></span></div><div class="fc__box"><span class="fc__t">c 他疾患の除外</span><span class="fc__sub"><span class="addrs">喘息・気管支拡張症・結核<br>心不全・肺がんなど（表2-1〜2-3）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>3つとも満たす？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">COPD と診断</span><span class="fc__sub">%FEV<sub>1</sub> で病期Ⅰ〜Ⅳを決める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">他の病気を探す・経過を見る</span><span class="fc__sub">GOLD は Pre-COPD・PRISm と呼ぶ</span></div></div></div></div></div><p class="fc__foot">第6版は、日常診療で症状が COPD に合えば、気管支拡張薬を吸わない測定でも足りることが多いとする（第Ⅱ章 A-4）。ただし診断の条件は吸入後の値。高齢者では FEV<sub>1</sub>/FVC 70% 未満で過剰診断になりやすく、年齢ごとの正常下限（LLN）を使う考え方もある（同 A-6）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GOLD 2027 第2章・図2.6・2.8）</p><div class="fc__box"><span class="fc__t">症状・危険因子・増悪歴</span><span class="fc__sub">息切れ、慢性の咳・痰、喫煙</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">スパイロメトリー</span><span class="fc__sub">気管支拡張薬の吸入後に測る</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>FEV<sub>1</sub>/FVC &lt;0.7？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">COPD と診断</span><span class="fc__sub">0.6〜0.8 は別の日に測り直して確かめる</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">ほかの原因を探す</span><span class="fc__sub">症状が続けば測り直す</span></div></div></div></div></div><p class="fc__foot">GOLD も喘息との区別は難しいことがあるとし、ほかの鑑別は区別しやすいとする（第2章 Differential diagnosis）。日本と GOLD の境目（70%＝0.7）は同じ。</p></div></div></figure><!--/FLOW:dx-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>疑う目安は、年齢と曝露と症状</b>：日本は 40歳以上で長期の喫煙歴（10〜20 pack-years 以上）や職業性の粉塵の曝露があり、労作時の息切れ・慢性の咳・痰がある人で疑い、50歳以上は特に可能性が高いとする（第6版 第Ⅱ章 A、p.51）</li>
+          <li><b>診断は吸入後の値で決める</b>：日常診療では、症状が COPD に合えば吸入しない値でも足りることが多いが、診断の条件は吸入後の FEV<sub>1</sub>/FVC &lt;70%（第6版）。GOLD 2027 も吸入後 &lt;0.7 を必須とする</li>
+          <li><b>高齢者は 70% の線で多めに診断しやすい</b>：年齢ごとの正常下限（LLN）を使う考え方もある（第6版 p.52）。逆に若い人では 70% の線で見逃しうる</li>
+          <li><b>喘息と心不全を先に分ける</b>：日本は除外する病気を表にし、喘息・気管支拡張症・びまん性汎細気管支炎・閉塞性細気管支炎・肺結核・じん肺、心不全・肺高血圧症・肺塞栓症、肺がんなどを挙げる（第6版 表2-1〜2-3、p.51）。息切れの急な悪化は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全</a>（BNP・心エコー）と<a href="../急性肺塞栓症_AHA-ACC-ESC-JCS/急性肺塞栓症_クイックリファレンス.html#prob">急性肺塞栓症</a>（検査前確率）を考える</li>
+          <li><b>ACO は喘息のページで扱う</b>：日本では COPD の約 25% が喘息を合併する（第6版 p.43）。喘息の特徴の基準（第6版 表1）は5章の流れ図にあり、喘息の治療は<a href="../喘息_JGL-NAEPP-GINA/喘息_クイックリファレンス.html#special">喘息のページ</a>にある</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：似た病気の見分け方（日本 第6版 表2-1〜2-3）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>似た病気</th><th>COPD と違う手がかり</th><th>このページでの扱い</th></tr></thead>
+          <tbody>
+            <tr><td><b>喘息</b></td><td>症状が変動・発作性、40歳より前の発症、アレルギー、可逆性が大きい、FeNO・好酸球が高い。COPD と合併しうる</td><td><a href="../喘息_JGL-NAEPP-GINA/喘息_クイックリファレンス.html#dx">喘息の診断</a>の章。合併（ACO）は5章で ICS を使う相手として扱う</td></tr>
+            <tr><td><b>気管支拡張症・びまん性汎細気管支炎・副鼻腔気管支症候群</b></td><td>多量の膿性痰、副鼻腔炎、CT で気管支の拡張や小葉中心の粒状影</td><td>気管支拡張症の合併では、ICS を使うなら痰の検査も含めて利害を考え、低用量にする（第6版 p.125）</td></tr>
+            <tr><td><b>肺結核の後遺症・じん肺</b></td><td>結核の既往、粉塵の職歴、画像の陳旧性病変</td><td>このページで扱わない</td></tr>
+            <tr><td><b>心不全</b></td><td>起坐呼吸・浮腫、BNP・NT-proBNP の上昇、心エコーで心機能低下</td><td><a href="../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html#comorb">慢性心不全の併存症</a>の章、急性は<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全の診断</a></td></tr>
+            <tr><td><b>肺塞栓症</b></td><td>急な息切れと低酸素のわりに胸部X線がきれい。危険因子と検査前確率で D ダイマー・造影 CT</td><td><a href="../急性肺塞栓症_AHA-ACC-ESC-JCS/急性肺塞栓症_クイックリファレンス.html#prob">急性肺塞栓症の検査前確率</a></td></tr>
+            <tr><td><b>肺がん</b></td><td>体重減少・血痰、画像の結節や腫瘤。COPD は肺がんの危険因子でもある</td><td>10章</td></tr>
+          </tbody></table></div>
+        <p class="derived">GOLD 2027 は、FEV<sub>1</sub>/FVC ≥0.7 でも気腫や FEV<sub>1</sub> の低下などがある人を Pre-COPD、FEV<sub>1</sub>/FVC は保たれ FEV<sub>1</sub> が低い人を PRISm と呼び、経過を見る対象とする（第1章）。日本の第6版はこの呼び名を診断の条件に入れていない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="eval">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Assessment</span><span class="lg-secttl__jp">症状と増悪の評価</span></div><span class="fd__sum fdx">日本は病期に息切れ・QOL・増悪などを加えて重症度を総合的に判断し、mMRC 2 以上か CAT 20 点以上で初めから LAMA/LABA を許容する。GOLD 2027 は過去1年に中等度か重度の増悪が1回以上で E 群、なければ mMRC ≥2 か CAAT ≥10 で B 群とする。好酸球の扱いと、mMRC と CAT の項目の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>FEV<sub>1</sub> が同じでも、息切れの強さと増悪のしやすさは人ごとに違います。薬の効果が大きいのは、症状を楽にすることと増悪を減らすことなので、この2つを測ってから薬を選びます。COPD の人は症状を小さく言い、増悪を報告しないことも多いので、質問票で具体的に聞きます（第6版 図2 の注）。</p>
+      <!--FLOW:eval--><figure class="fc fc--ch" id="fcEval"><figcaption class="fc__cap"><b>症状と増悪歴で重さを測り、気流閉塞の程度だけで決めない</b><span>日本の第6版と GOLD 2027。日本は病期・息切れ・QOL・増悪などを合わせて重症度を判断し、GOLD は増悪歴と症状（mMRC・CAAT）で A・B・E の3群に分ける。項目と点のくわしい表はこの章の下にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（第6版 図1）</p><div class="fc__group"><p class="fc__or">第6版 図1 の注：重症度は1つで決めず、合わせて判断する</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">気流閉塞</span><span class="fc__sub"><span class="addrs">病期 Ⅰ〜Ⅳ（%FEV<sub>1</sub>）</span></span></div><div class="fc__box"><span class="fc__t">症状と QOL</span><span class="fc__sub"><span class="addrs">息切れ（mMRC）<br>CAT</span></span></div><div class="fc__box"><span class="fc__t">からだと増悪</span><span class="fc__sub"><span class="addrs">運動耐容能・身体活動性<br>増悪の頻度と重さ</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">総合的に重症度を判断する</span><span class="fc__sub">初診時だけでなく、くり返し評価する</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">重症度に応じて薬と非薬物療法を選ぶ</span><span class="fc__sub">初めの薬の選び方は5章</span></div><p class="fc__foot">日本の GL は、A・B・E のような群分けの表を持たない。息切れが強い（mMRC 2 以上か CAT 20 点以上）ときに初めから LAMA/LABA を許容する境目は、治療の章（図2 の本文）にある。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GOLD 2027 図2.14）</p><div class="fc__group"><p class="fc__or">GOLD 2027 図2.14：増悪を先に数え、なければ症状で分ける</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">増悪（過去1年）</span><span class="fc__sub"><span class="addrs">中等度か重度が1回以上 → E 群<br>（2025 年版までは中等度2回以上か入院1回以上）</span></span></div><div class="fc__box"><span class="fc__t">mMRC</span><span class="fc__sub"><span class="addrs">0〜1 → A<br>2 以上 → B</span></span></div><div class="fc__box"><span class="fc__t">CAAT（旧 CAT）</span><span class="fc__sub"><span class="addrs">10 未満 → A<br>10 以上 → B</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>増悪が年1回以上？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">E 群</span><span class="fc__sub">初期は LABA+LAMA（好酸球 ≥300 なら3剤も）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">A 群 か B 群</span><span class="fc__sub">mMRC ≥2 か CAAT ≥10 なら B</span></div></div></div></div></div><p class="fc__foot">GOLD は2026 年版から、中等度の増悪が1回でも E 群とした（図2.14）。CAT は 2026 年版から CAAT（Chronic Airways Assessment Test）と呼び名が変わったが、境目は 10 点のまま。初期治療は A が LAMA、B と E が LABA+LAMA で、E 群で好酸球 ≥300/µL なら初めから3剤も考える（図3.8）。米国 ATS 2020 は群を使わず、息切れと過去1年の増悪で薬を選ぶ。</p></div></div></figure><!--/FLOW:eval-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>息切れは mMRC で測る</b>：0〜4 の5段で、2 以上（息切れで同年代より歩くのが遅い、か自分のペースでも息継ぎで止まる）を強いとする。日本はこの境目で初めから LAMA/LABA を許容し、GOLD は B 群に分ける</li>
+          <li><b>CAT は 8 項目の 0〜40 点</b>：日本は 20 点以上を強い症状として扱い（第6版 p.97）、GOLD は 10 点以上で B 群とする。GOLD 2026 から呼び名が CAAT になった</li>
+          <li><b>増悪の数え方が GOLD 2026 で変わった</b>：過去1年に中等度か重度の増悪が1回以上あれば E 群とする（2025 年版までは中等度2回以上か入院1回以上）。日本の ICS を足す目安は、今も「中等度が年2回以上、かつ／または重度が年1回以上」を使う</li>
+          <li><b>血中好酸球は ICS を足すかの手がかり</b>：日本は 300/µL 以上を参考値とし、100/µL 未満では ICS の効果が乏しいとする（第6版 p.104）。GOLD は連続値として扱い、100 と 300 をおおよその境目にする</li>
+          <li><b>併存症も同時に評価する</b>：心血管疾患・骨粗鬆症・サルコペニア・うつ・肺がんなどが症状と予後を左右する（10章）</li>
+        </ul>
+      </div>
+      <details class="more" open><summary>くわしく：mMRC と CAT の項目</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>mMRC 息切れスケール（GOLD 2027 図2.12、日本 第6版も同じ尺度）</caption>
+          <thead><tr><th>グレード</th><th>どんなときに息切れするか</th><th>日本・GOLD での扱い</th></tr></thead>
+          <tbody>
+            <tr><td class="num"><b>0</b></td><td>激しい運動のときだけ</td><td rowspan="2">GOLD は A 群側（増悪がなければ）</td></tr>
+            <tr><td class="num"><b>1</b></td><td>平地を急いで歩くか、ゆるい坂を上るとき</td></tr>
+            <tr><td class="num"><b>2</b></td><td>息切れで同年代より平地を歩くのが遅い、か自分のペースでも息継ぎで止まる</td><td rowspan="3">日本は初めから LAMA/LABA を許容、GOLD は B 群（増悪がなければ）</td></tr>
+            <tr><td class="num"><b>3</b></td><td>平地を約 100 m か数分歩くと息継ぎで止まる</td></tr>
+            <tr><td class="num"><b>4</b></td><td>息切れがひどく家から出られない、着替えでも息切れする</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>CAT（COPD Assessment Test）の8項目：それぞれ 0〜5 点、合計 0〜40 点</caption>
+          <thead><tr><th>項目</th><th>0 点の側</th><th>5 点の側</th></tr></thead>
+          <tbody>
+            <tr><td>咳</td><td>まったく出ない</td><td>いつも出ている</td></tr>
+            <tr><td>痰</td><td>まったくない</td><td>胸が痰でいっぱい</td></tr>
+            <tr><td>胸の苦しさ</td><td>まったくない</td><td>とても苦しい</td></tr>
+            <tr><td>坂や階段</td><td>上っても息切れしない</td><td>とても息切れする</td></tr>
+            <tr><td>家での活動</td><td>制限されない</td><td>とても制限される</td></tr>
+            <tr><td>外出への自信</td><td>自信がある</td><td>まったく自信がない</td></tr>
+            <tr><td>睡眠</td><td>よく眠れる</td><td>肺の状態でよく眠れない</td></tr>
+            <tr><td>元気</td><td>とても元気</td><td>まったく元気がない</td></tr>
+          </tbody></table></div>
+        <p class="derived">CAT の文言は、このページで要約した（質問票の正式な日本語版は使用の許諾が要る）。境目は日本が 20 点（初めから2剤を許容）、GOLD が 10 点（B 群）で、同じ点数でも意味が違う。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="step">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Stable COPD</span><span class="lg-secttl__jp">安定期の薬の段階と ICS</span></div><span class="fd__sum fdx">日本は LAMA から始め、ICS は喘息の病態か、頻回の増悪かつ好酸球 300/µL 以上（参考値）で足すことを考える。GOLD 2027 は増悪と好酸球 100・300 を目安にし、ATS 2020 は好酸球が多く過去1年に増悪がある人に条件付きで勧める。階段の図と、日本の吸入薬の COPD の量、デュピルマブの最適使用推進ガイドラインの条件の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>COPD の薬の中心は気管支拡張薬で、たまった空気を減らして息切れと増悪を減らします（1分でわかるの模式図）。ICS は、喘息のような好酸球の炎症がある人では増悪を減らしますが、そうでない人では効き目が小さく、肺炎を増やします。だから日本も GOLD も、ICS を足す相手を増悪と好酸球で選びます。</p>
+      <figure class="stair" aria-labelledby="stairCap">
+        <figcaption id="stairCap">軽い段から重い段へ。段の対応は目安で、このページで並べた。上の段ほど吸入薬が増える</figcaption>
+        <ol class="stair__row">
+          <li class="stair__st stair__st--1"><div class="stair__hd"><span class="stair__no">段1</span><b>1剤から</b><span class="stair__corr">（日本 図2・GOLD A 群）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">吸入薬</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><b>1剤</b></div><div class="stair__add"><span class="stair__k">薬</span><span class="chip">LAMA</span><span class="chip">LABA</span></div><p class="stair__tx"><span class="stair__src">日本 第6版</span>LAMA から始める。LAMA が使えない（前立腺肥大の排尿障害・閉塞隅角緑内障）か不十分なら LABA。吸入が難しければ LABA の貼付薬</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GOLD 2027</span>A 群（増悪なし・症状が軽い）は LAMA（2027 年版で「気管支拡張薬」から LAMA に）</p><p class="stair__tx stair__tx--o"><span class="stair__src">米国 ATS 2020</span>息切れか運動耐容能の低下があれば、単剤より LABA/LAMA を強く推奨</p></li>
+          <li class="stair__st stair__st--2"><div class="stair__hd"><span class="stair__no">段2</span><b>2剤</b><span class="stair__corr">（日本 図2・GOLD B・E 群）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">吸入薬</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><b>2剤</b></div><div class="stair__add"><span class="stair__k">薬</span><span class="chip">LAMA+LABA</span><span class="chip">テオフィリン</span><span class="chip">喀痰調整薬</span></div><p class="stair__tx"><span class="stair__src">日本 第6版</span>単剤で不十分なら LAMA/LABA。息切れが強い（mMRC 2 以上か CAT 20 点以上）か身体活動が落ちていれば、初めからでもよい。テオフィリン・喀痰調整薬を足せる</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GOLD 2027</span>B 群と E 群は LABA+LAMA から始める。E 群で好酸球 ≥300/µL なら初めから3剤も考える（図3.8）</p><p class="stair__tx stair__tx--o"><span class="stair__src">米国 ATS 2020</span>LABA/LAMA を単剤より強く推奨（確実性 moderate）</p></li>
+          <li class="stair__st stair__st--3"><div class="stair__hd"><span class="stair__no">段3</span><b>3剤か抗炎症薬</b><span class="stair__corr">（日本 図2・GOLD フォローアップ）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">吸入薬</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3剤</b></div><div class="stair__add"><span class="stair__k">足す</span><span class="chip">ICS</span><span class="chip">マクロライド</span></div><p class="stair__n">ICS は足す相手を選ぶ（下の比較）</p><p class="stair__tx"><span class="stair__src">日本 第6版</span>頻回の増悪かつ好酸球が多ければ LAMA+LABA+ICS。好酸球が多くなければマクロライド（COPD に保険適用なし）</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GOLD 2027</span>LABA+LAMA でも増悪し、好酸球 ≥100/µL なら3剤。&lt;100 ならロフルミラストかアジスロマイシン</p><p class="stair__tx stair__tx--o"><span class="stair__src">米国 ATS 2020</span>LABA/LAMA でも増悪があれば3剤を条件付きで推奨</p></li>
+          <li class="stair__st stair__st--4"><div class="stair__hd"><span class="stair__no">段4</span><b>3剤でも増悪</b><span class="stair__corr">（GOLD 図3.9・日本の承認）</span></div><div class="stair__jp"><div class="stair__ics"><span class="stair__k">吸入薬</span><span class="stair__m" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>3剤＋</b></div><div class="stair__add"><span class="stair__k">足す</span><span class="chip chip--hot">デュピルマブ</span><span class="chip">マクロライド</span></div><p class="stair__tx"><span class="stair__src">日本</span>第6版は生物学的製剤を行わないことを強く推奨していた（CQ09、確実性 C）が、2025年3月にデュピルマブが COPD で承認された。厚労省の最適使用推進ガイドラインの条件を満たす人に限る（くわしく）</p></div><p class="stair__tx stair__tx--o"><span class="stair__src">国際 GOLD 2027</span>3剤でも中等度2回か重度1回の増悪があり、好酸球 ≥300/µL なら生物学的製剤（デュピルマブは慢性気管支炎があるとき、メポリズマブ）</p><p class="stair__tx stair__tx--o"><span class="stair__src">米国 FDA</span>デュピルマブとメポリズマブが、好酸球性の表現型の COPD の追加治療として承認</p></li>
+        </ol>
+        <div class="stair__rel"><span class="stair__relk">ICS を足す目安</span><p><span class="stair__src">日本 第6版</span>喘息の病態の合併。または頻回の増悪（中等度が年2回以上、かつ／または重度が年1回以上）かつ好酸球 300/µL 以上（参考値）</p><p><span class="stair__src">GOLD 2027</span>強く勧める：増悪で入院、中等度が年2回以上、好酸球 ≥300、喘息の合併。勧める：中等度が年1回、好酸球 100〜&lt;300</p><p><span class="stair__src">ATS 2020</span>好酸球 ≥2% か ≥150/µL で、過去1年に増悪（抗菌薬・経口ステロイド・入院を要した）がある人に条件付きで勧める。増悪がなければ推奨も反対もしない</p></div>
+        <div class="stair__rel"><span class="stair__relk">ICS をやめる目安</span><p><span class="stair__src">日本 第6版</span>効かないか、肺炎などの副作用が出たら中止を考える。呼吸器感染症をくり返せばやめるか減らす。好酸球 300/µL 以上の人はやめると悪化しうる</p><p><span class="stair__src">GOLD 2027</span>始めたこと自体が適切でない、効かない、肺炎などの副作用があるとき。好酸球 ≥300/µL の人はやめると増悪しやすい</p><p><span class="stair__src">ATS 2020</span>3剤を使っていて過去1年に増悪がなければ、ICS をやめてよい（条件付き）</p></div>
+      </figure>
+      <!--FLOW:ics--><figure class="fc fc--ch" id="fcIcs"><figcaption class="fc__cap"><b>ICS は、喘息の病態か、増悪をくり返して好酸球が多い人に足す</b><span>日本の第6版と GOLD 2027。どちらも、喘息を合併する人には ICS を使い、合併しない人では増悪の頻度と血中好酸球で足すかを決める。境目は日本が「頻回の増悪かつ好酸球 300/µL 以上（参考値）」、GOLD が「増悪があり好酸球 100/µL 以上から」。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（第6版 図1・図2・表1）</p><div class="fc__group"><p class="fc__or">第6版 表1：喘息の特徴（1〜3 の2つ、か 1〜3 の1つと 4 の2つ以上）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">1〜3</span><span class="fc__sub"><span class="addrs">1 変動する・発作性の咳・痰・息切れ<br>2 40歳より前の喘息の既往<br>3 FeNO &gt;35 ppb</span></span></div><div class="fc__box"><span class="fc__t">4（2つ以上）</span><span class="fc__sub"><span class="addrs">通年性アレルギー性鼻炎<br>可逆性 FEV<sub>1</sub> ≥12% かつ ≥200 mL<br>好酸球 &gt;5% か &gt;300/µL<br>IgE 高値</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>喘息の病態がある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">軽症から ICS を足して続ける</span><span class="fc__sub">ICS+LABA。LAMA も使える</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__group"><p class="fc__or">第6版 図1 の注：2つとも当てはまれば ICS を足すことを考える</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">頻回の増悪</span><span class="fc__sub"><span class="addrs">中等度が年2回以上<br>かつ／または 重度が年1回以上</span></span></div><div class="fc__box"><span class="fc__t">末梢血好酸球</span><span class="fc__sub"><span class="addrs">参考値 300/µL 以上<br>（100/µL 未満では ICS の効果が乏しい）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>2つとも当てはまる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">LAMA+LABA に ICS を足すことを考える</span><span class="fc__sub">効果を判定し、無効・副作用なら中止</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">LAMA+LABA を続ける</span><span class="fc__sub">頻回の増悪ならマクロライド（保険適用なし）</span></div></div></div></div></div><p class="fc__foot">ICS 単剤は COPD に保険適用がない。好酸球 300/µL 以上の人は、ICS を中止すると FEV<sub>1</sub> の低下や増悪が増える（第6版 本文 p.104）。マクロライドは長期管理薬を2剤以上使っても増悪が頻回なら足すが、COPD に保険適用はない（図2 の注）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GOLD 2027 図3.9・図3.10）</p><div class="fc__group"><p class="fc__or">GOLD 2027 図3.10：ICS を足すときの目安（好酸球は連続値で、数字はおおよその境目）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">強く勧める</span><span class="fc__sub"><span class="addrs">増悪で入院した<br>中等度の増悪が年2回以上<br>好酸球 ≥300/µL<br>喘息の既往・合併</span></span></div><div class="fc__box"><span class="fc__t">勧める</span><span class="fc__sub"><span class="addrs">中等度の増悪が年1回<br>好酸球 100〜&lt;300/µL</span></span></div><div class="fc__box"><span class="fc__t">勧めない</span><span class="fc__sub"><span class="addrs">肺炎をくり返す<br>好酸球 &lt;100/µL<br>抗酸菌感染の既往</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>LABA+LAMA でも増悪する？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">好酸球 ≥100/µL なら3剤</span><span class="fc__sub">&lt;100 ならロフルミラストかアジスロマイシン</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">今の治療を続ける</span><span class="fc__sub">息切れが残れば吸入器・リハビリを見直す</span></div></div></div></div></div><p class="fc__foot">喘息を合併していれば ICS は必須（GOLD 2027 第3章）。3剤でも中等度2回か重度1回の増悪があり好酸球 ≥300/µL なら、生物学的製剤（デュピルマブは慢性気管支炎があるとき、メポリズマブ）を考える（図3.9）。ICS をやめてよいのは、始めたこと自体が適切でない・効かない・肺炎など重い副作用のとき。単剤で増悪した人は、好酸球 ≥300/µL なら直接3剤、&lt;300 なら LABA+LAMA に進む（図3.9。この図では LABA+LAMA からの枝だけを描いた）。米国 ATS 2020 は、好酸球 ≥2% か ≥150/µL で過去1年に増悪がある人に ICS を足すことを条件付きで勧め、増悪がなければ推奨も反対もしない。</p></div></div></figure><!--/FLOW:ics-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>3剤の配合剤は、日本で COPD に使える規格が限られる</b>：テリルジーは 100 エリプタだけ、ビレーズトリは 7.2 エアロスフィアとビレーズトリ エアロスフィアで（14.4 は喘息だけ）、エナジアに COPD の効能はない（各添付文書）。ICS/LABA の配合剤も、COPD に使えるのはシムビコート、アドエア 250 ディスカスと 125 エアゾール、レルベア 100 だけで、フルティフォームに COPD の効能はない</li>
+          <li><b>3剤は増悪を減らす試験がある</b>：IMPACT（2018）と ETHOS（2020）は、症状があり増悪の既往がある人で、3剤が2剤より中等度・重度の増悪を減らした（日本 第6版 p.104 も同じ2試験を引く）</li>
+          <li><b>マクロライドは日米で位置づけが違う</b>：日本は、長期管理薬を2剤以上使っても増悪が頻回なら足すとするが、COPD に保険適用はない（クラリスロマイシンが好中球性炎症性気道疾患に保険収載。第6版 図1 の注）。GOLD はアジスロマイシン 250 mg/日か 500 mg を週3回、1年を、とくに喫煙をやめた人で勧める。聴力低下と耐性菌に注意する</li>
+          <li><b>ロフルミラストは日本で発売されていない</b>：GOLD は FEV<sub>1</sub> &lt;50% で慢性気管支炎があり、重い増悪の既往がある人に勧める。日本では未発売で（第6版 p.158）、PMDA でも承認された品目は見つからなかった。米国で 2024 年に承認されたエンシフェントリン（吸入）も日本にない</li>
+          <li><b>喀痰調整薬とテオフィリンは日本で選択肢に残る</b>：第6版は喀痰調整薬（カルボシステインなど）が増悪を減らしうるとし（エビデンス C）、テオフィリンは血中濃度を見ながら長時間作用性の気管支拡張薬に足す（第6版 p.98）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本の吸入薬の COPD の量と、デュピルマブの条件</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>種類</th><th>一般名（主な商品名）</th><th>COPD の量（日本の添付文書）</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="5"><b>LAMA</b></td><td>チオトロピウム（スピリーバ 吸入用カプセル）</td><td>18 µg を1日1回（このカプセルは COPD だけ）</td></tr>
+            <tr><td>チオトロピウム（スピリーバ 2.5 µg レスピマット）</td><td>1回2吸入を1日1回（1.25 µg 製剤は喘息だけ）</td></tr>
+            <tr><td>グリコピロニウム（シーブリ）</td><td>50 µg を1日1回</td></tr>
+            <tr><td>ウメクリジニウム（エンクラッセ）</td><td>62.5 µg を1日1回</td></tr>
+            <tr><td>アクリジニウム（エクリラ）</td><td>400 µg を1日2回</td></tr>
+            <tr><td rowspan="4"><b>LABA</b></td><td>インダカテロール（オンブレス）</td><td>150 µg を1日1回</td></tr>
+            <tr><td>サルメテロール（セレベント）</td><td>50 µg を1日2回</td></tr>
+            <tr><td>ホルモテロール（オーキシス）</td><td>9 µg を1回1吸入、1日2回</td></tr>
+            <tr><td>ツロブテロール（ホクナリンテープ）</td><td>2 mg を1日1回貼る</td></tr>
+            <tr><td rowspan="4"><b>LAMA/LABA</b></td><td>グリコピロニウム/インダカテロール（ウルティブロ）</td><td>1カプセルを1日1回</td></tr>
+            <tr><td>ウメクリジニウム/ビランテロール（アノーロ）</td><td>1吸入を1日1回</td></tr>
+            <tr><td>チオトロピウム/オロダテロール（スピオルト）</td><td>1回2吸入を1日1回</td></tr>
+            <tr><td>グリコピロニウム/ホルモテロール（ビベスピ）</td><td>1回2吸入を1日2回</td></tr>
+            <tr><td rowspan="3"><b>ICS/LABA</b></td><td>ブデソニド/ホルモテロール（シムビコート）</td><td>1回2吸入を1日2回（COPD では発作時の頓用はない）</td></tr>
+            <tr><td>フルチカゾン/サルメテロール（アドエア 250 ディスカス・125 エアゾール）</td><td>ディスカスは1回1吸入、エアゾールは1回2吸入、1日2回</td></tr>
+            <tr><td>フルチカゾンフランカルボン酸/ビランテロール（レルベア 100）</td><td>1吸入を1日1回</td></tr>
+            <tr><td rowspan="2"><b>3剤</b></td><td>フルチカゾンフランカルボン酸/ウメクリジニウム/ビランテロール（テリルジー 100）</td><td>1吸入を1日1回</td></tr>
+            <tr><td>ブデソニド/グリコピロニウム/ホルモテロール（ビレーズトリ 7.2）</td><td>1回2吸入を1日2回</td></tr>
+            <tr><td rowspan="2"><b>経口</b></td><td>テオフィリン徐放（テオドール・ユニコン）</td><td>テオドールは 200 mg を1日2回、ユニコンは 400 mg を1日1回夕食後。血中濃度を見る</td></tr>
+            <tr><td>カルボシステイン（ムコダイン）・フドステイン（クリアナール）</td><td>ムコダインは 500 mg を1日3回、クリアナールは 400 mg を1日3回（どちらも去痰の効能に慢性気管支炎を含み、肺気腫を含むのはクリアナールだけ）</td></tr>
+          </tbody></table></div>
+        <p class="derived">LAMA を含む薬は、閉塞隅角緑内障と前立腺肥大などによる排尿障害で禁忌（各添付文書）。同じ種類の長時間作用性の薬を2つ重ねない。COPD の吸入薬はどれも増悪時の急性期治療に使う薬ではなく、発作時は SABA（か SAMA）を使う。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>生物学的製剤</th><th>日本</th><th>国際（GOLD 2027）・米国</th></tr></thead>
+          <tbody>
+            <tr><td><b>デュピルマブ</b>（デュピクセント）</td><td>2025年3月に COPD で承認。300 mg を2週ごと（初回の倍量はない）。最適使用推進ガイドラインの対象は、FEV<sub>1</sub> 30% 超 70% 以下、3剤を3か月以上使っても中等度の増悪が年2回以上（1回は全身ステロイドを要した）か重度が年1回以上で少なくとも1回は3剤中、好酸球 ≥300/µL、非薬物療法の管理計画がある人。12週と52週で効果を判定</td><td>GOLD：3剤でも増悪し、好酸球 ≥300/µL で慢性気管支炎がある人に（BOREAS・NOTUS で増悪が約3割減）。FDA も追加治療として承認</td></tr>
+            <tr><td><b>メポリズマブ</b>（ヌーカラ）</td><td>日本では COPD の効能がない（喘息などだけ）</td><td>GOLD：3剤でも増悪し好酸球 ≥300/µL の人に（MATINEE）。FDA は 2025 年に COPD の追加治療として承認</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="inhaler">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Inhalers</span><span class="lg-secttl__jp">吸入器の選び方</span></div><span class="fd__sum fdx">同じ薬でも吸入器が合わなければ肺に届かない。日本の第6版は、吸う力と、押すことと吸うことを合わせる力で pMDI・SMI・DPI を選び、実演して教えるとする。GOLD は薬を変える前に手技を確かめ、吸入器の種類をそろえることを勧める。吸入器の種類と日本の主な製剤の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>COPD の人は高齢で、吸う力が弱く、手の力や理解にも差があります。同じ薬でも、吸入器が合わなければ肺に届きません。だから日本の第6版は、吸う力と、押すことと吸うことを合わせる力で吸入器を選び、実演して教えることがいちばん役に立つとします（p.105〜106）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>吸入器</th><th>向く人・気をつけること（日本 第6版）</th><th>日本の主な COPD の製剤</th></tr></thead>
+        <tbody>
+          <tr><td><b>pMDI</b>（加圧式定量噴霧吸入器）</td><td>吸う力が弱くても使える。押すことと吸うことを合わせる必要があり、合わせにくければスペーサーを使う</td><td>ビベスピ・ビレーズトリ（エアロスフィア）、アドエア エアゾール、サルタノール・メプチンエアー（発作時）</td></tr>
+          <tr><td><b>SMI</b>（ソフトミスト吸入器）</td><td>ゆっくり出る霧を吸うので、吸う力が弱くても使え、合わせる必要もない</td><td>スピリーバ・スピオルト（レスピマット）</td></tr>
+          <tr><td><b>DPI</b>（ドライパウダー吸入器）</td><td>自分で勢いよく吸って粉を出すので、大きな吸気の流速が要る。合わせる手間はない</td><td>スピリーバ（ハンディヘラー）、シーブリ・オンブレス・ウルティブロ（ブリーズヘラー）、エンクラッセ・アノーロ・レルベア・テリルジー（エリプタ）、エクリラ（ジェヌエア）、シムビコート・オーキシス（タービュヘイラー）、セレベント・アドエア（ディスカス）</td></tr>
+          <tr><td><b>貼付薬</b></td><td>吸入がどうしてもできない人の LABA</td><td>ホクナリンテープ</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>薬を強める前に、吸入の手技を見せてもらう</b>：GOLD はフォローアップのたびに手技とアドヒアランスを確かめ、効かないときは薬を変える前に吸入器を見直すとする（図3.9）</li>
+          <li><b>吸入器の種類はなるべくそろえる</b>：GOLD は、吸入薬が複数なら吸い方の似た吸入器を選ぶことと配合剤にまとめることを、アドヒアランスを上げる工夫に挙げる。平均して3分の2を超える人が、吸入器の使い方を1つ以上誤る（GOLD 2027 第3章）</li>
+          <li><b>ICS を含む薬のあとはうがいをする</b>：口腔カンジダと声がれを防ぐ（各添付文書）</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="nonpharm">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Non-drug care</span><span class="lg-secttl__jp">禁煙・ワクチン・リハビリ・在宅酸素</span></div><span class="fd__sum fdx">日本は禁煙と呼吸リハビリテーションを強く推奨し、肺炎球菌ワクチンも強く推奨する（CQ11）。日本の保険の基準では、在宅酸素は安静時 PaO2 55 Torr 以下か、60 Torr 以下で睡眠時・運動時に著しい低酸素血症をきたす人で、安定期に血液ガスで決める。在宅 NPPV の導入基準、栄養、手術の目安。日本・GOLD・ATS の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>壊れた肺胞は薬で戻らず、病気の進行を止める確かな手段は禁煙です。呼吸リハビリテーションは息切れと運動耐容能を薬より大きく変えることがあり、在宅酸素は低酸素が続く人の命を延ばします。どれも重症度にかかわらず、早くから始めます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>項目</th><th>日本</th><th>国際（GOLD 2027）</th><th>米国（ATS）</th></tr></thead>
+        <tbody>
+          <tr><td><b>禁煙</b></td><td>電子タバコ・加熱式タバコも含めて禁煙を強く推奨（第6版 CQ10）。バレニクリンかニコチンパッチ。保険の禁煙治療は TDS で依存症と診断し、35歳以上は1日の本数×喫煙年数が 200 以上、12週で計5回</td><td>すべての喫煙者に勧める。薬と行動の支援を組み合わせる</td><td class="none">このページで確かめていない</td></tr>
+          <tr><td><b>ワクチン</b></td><td>肺炎球菌ワクチンを強く推奨（第6版 CQ11、確実性 B）。インフルエンザも勧め、新型コロナの流行期は接種を考える（p.98）。高齢者の肺炎球菌の定期接種は、令和8年度から PCV20 を使う予定とされた（厚労省 予防接種・ワクチン分科会の資料、2026年2月）。RS ウイルスワクチンは 60歳以上（アレックスビーは 18歳以上の重症化リスクの高い人にも。慢性肺疾患を含む）</td><td>インフルエンザ・肺炎球菌・COVID-19・百日咳（Tdap）、RSV は 50歳以上で危険因子がある人と 75歳以上の全員</td><td class="none">このページで確かめていない</td></tr>
+          <tr><td><b>呼吸リハビリテーション</b></td><td>運動療法を含むプログラムを強く推奨（第6版 CQ12、強い推奨・エビデンス A）。症状がある人に積極的に導入する</td><td>息切れが強い人と増悪で入院した人に勧める。退院後4週以内に始めるのがよい</td><td>ATS 2023：安定期と、増悪で入院したあとに強く推奨（確実性 moderate）</td></tr>
+          <tr><td><b>栄養</b></td><td>安定期の COPD に栄養補給療法を提案する（第6版 CQ13、弱い推奨・確実性 D）。栄養療法は運動療法とともに早期から導入する（p.98）</td><td class="none">このページで確かめていない</td><td class="none">このページで確かめていない</td></tr>
+          <tr><td><b>在宅酸素（LTOT/HOT）</b></td><td>保険の基準：十分な治療と呼吸リハビリテーションのあと1か月以上安定し、安静時 PaO<sub>2</sub> 55 Torr 以下、か 60 Torr 以下で睡眠時か運動時に著しい低酸素血症をきたす人。肺高血圧症があれば PaO<sub>2</sub> によらず適応（SpO<sub>2</sub> から推定した PaO<sub>2</sub> で判定してよい）。導入時は3週以上あけて2回以上、動脈血ガスを測る（エビデンス A）。PaO<sub>2</sub> &gt;60 Torr（SpO<sub>2</sub> &gt;90%）を目標に1日15時間以上。運動時だけ・夜間だけの低酸素や、安静時に重い低酸素がない人の息切れには使わない（第6版 p.114〜115）</td><td>安静時 PaO<sub>2</sub> ≤55 mmHg か SaO<sub>2</sub> ≤88%（3週間で2回確かめる）。55〜60 mmHg でも肺高血圧・浮腫・ヘマトクリット &gt;55% なら。60〜90日後に見直す</td><td>ATS 2020：重い安静時低酸素（SpO<sub>2</sub> ≤88% か PaO<sub>2</sub> ≤55）で1日15時間以上（強い推奨）。中等度の低酸素（SpO<sub>2</sub> 89〜93%）には処方しない（条件付き）</td></tr>
+          <tr><td><b>在宅 NPPV</b></td><td>Ⅱ型呼吸不全か CO<sub>2</sub> ナルコーシスの既往・予防に導入する（第6版 p.98）。NPPV GL 2015 は、息切れ・起床時の頭痛・強い眠気か肺性心の徴候があり、PaCO<sub>2</sub> ≥55 mmHg、夜間の低換気、高 CO<sub>2</sub> の増悪入院のくり返しのどれかがある人を導入の対象とする（表1）。長期 NPPV は、適応のある人に「試みてよい」とする（CQ17、エビデンスレベルⅠ・推奨度 C1）</td><td>高 CO<sub>2</sub> が続く人に考える。退院後2〜4週で PaCO<sub>2</sub> &gt;53 mmHg なら</td><td>ATS 2020：安定期で PaCO<sub>2</sub> &gt;45 mmHg が続く人に夜間の NIV（条件付き）。増悪の入院中には長期の NIV を始めない（条件付き）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>退院時に始めた在宅酸素は、あとで見直す</b>：増悪の退院時に導入した人の 38% で、2か月後に在宅酸素の適応がなくなったという報告がある。ただし一方的にやめず、本人の理解を得てから決める（第6版 p.116）</li>
+          <li><b>在宅酸素の人に火の危険を教える</b>：禁煙の徹底を確かめ、酸素による火傷と火災の危険を伝える（第6版 p.116）</li>
+          <li><b>手術の紹介は目安だけ知っておく</b>：肺容量減少術・気管支鏡的肺容量減少術は、気腫が上葉に偏り過膨張が強い人で考える。肺移植は BODE index ≥7 などで登録を考える（第6版 p.120、GOLD 第3章）。くわしい適応はこのページで扱わない</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="exac">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Exacerbation</span><span class="lg-secttl__jp">増悪の治療と酸素・NPPV</span></div><span class="fd__sum fdx">日本は ABC アプローチで、SABA、プレドニゾロン換算 30〜40 mg/日を通常5〜7日、膿性痰か CRP 上昇で抗菌薬を使う。Ⅱ型呼吸不全は SpO2 88〜92%、pH &lt;7.35 かつ PaCO2 &gt;45 Torr などで換気補助を考え、第一選択は NPPV。GOLD は低酸素だけなら HFNT を最初の手段にする。薬の量と挿管を考える所見の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>増悪では気道の炎症が強まってたまる空気が増え、息切れと低酸素が悪くなります（GOLD 2027 第1章）。気管支拡張薬で空気を出しやすくし、全身ステロイドで炎症を抑えます。細菌の関わりが強い人には抗菌薬を足します。CO<sub>2</sub> がたまる人に酸素を多く入れると換気がさらに落ちるので、酸素は目標の幅に合わせます。</p>
+      <!--FLOW:exac--><figure class="fc fc--ch" id="fcExac"><figcaption class="fc__cap"><b>増悪は気管支拡張薬とステロイドで始め、抗菌薬は痰と炎症で決める</b><span>日本の第6版の ABC アプローチと GOLD 2027。全身ステロイドの量（日本 30〜40 mg/日を5〜7日、GOLD 40 mg/日を5日）と、抗菌薬を使う所見（日本は膿性痰か CRP、GOLD は症状の数）が違う。薬の量は下の表にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（第6版 第Ⅲ章 D）</p><div class="fc__box"><span class="fc__t">増悪を確かめ、ほかの病気を除く</span><span class="fc__sub">肺炎・心不全・気胸・肺塞栓</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">B：SABA をくり返す</span><span class="fc__sub">足りなければ SAMA を併用</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">C：全身ステロイド</span><span class="fc__sub">PSL 換算 30〜40 mg/日、5〜7日</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">第6版：抗菌薬を使う所見</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">推奨（エビデンス B）</span><span class="fc__sub"><span class="addrs">喀痰の膿性化<br>CRP の上昇</span></span></div><div class="fc__box"><span class="fc__t">より強く推奨（A）</span><span class="fc__sub"><span class="addrs">人工呼吸（NPPV か挿管）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>膿性痰・CRP 上昇・人工呼吸？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">A：抗菌薬を使う</span><span class="fc__sub">CRP 陰性なら控えられる可能性</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">抗菌薬なしで経過を見る</span></div></div></div></div></div><p class="fc__foot">第6版は、増悪の薬物療法の基本を ABC アプローチ（抗菌薬・気管支拡張薬・ステロイド）とする。全身ステロイドは高度の気流閉塞か入院を要する増悪で推奨（エビデンス A）、軽い外来の増悪でも推奨（B）。量は電子添文でなく GL の記載（プレドニン錠の効能に COPD の記載はない）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GOLD 2027 第4章）</p><div class="fc__group"><p class="fc__or">GOLD 2027 図4.2（ROME）：5項目のうち3つ以上で中等症</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状と脈</span><span class="fc__sub"><span class="addrs">呼吸困難 VAS ≥5（0〜10）<br>呼吸数 ≥24/分<br>心拍数 ≥95/分</span></span></div><div class="fc__box"><span class="fc__t">酸素と炎症</span><span class="fc__sub"><span class="addrs">安静時 SaO<sub>2</sub> &lt;92%<br>かつ／または ふだんより 3% 超低い<br>CRP ≥10 mg/L</span></span></div><div class="fc__box"><span class="fc__t">重症</span><span class="fc__sub"><span class="addrs">中等症に加え<br>PaCO<sub>2</sub> &gt;45 mmHg と pH &lt;7.35<br>（か PaO<sub>2</sub> ≤60 mmHg）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">治療の場を決める</span><span class="fc__sub">外来・入院・ICU（早見表）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">SABA±短時間作用性抗コリン薬</span><span class="fc__sub">テオフィリン静注は勧めない</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">プレドニゾン 40 mg/日を5日</span><span class="fc__sub">5日はエビデンス A。経口と静注は同等</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">GOLD 2027：抗菌薬を使う相手（どれか1つ）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状</span><span class="fc__sub"><span class="addrs">呼吸困難の増加・発熱・痰の量・痰の膿性のうち2つ以上<br>（膿性を含むこと）</span></span></div><div class="fc__box"><span class="fc__t">ほか</span><span class="fc__sub"><span class="addrs">前の増悪で痰の培養が陽性<br>人工呼吸が必要</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>1つでも当てはまる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">抗菌薬を5日</span><span class="fc__sub">本文には 5〜7日の記載もある</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">抗菌薬なしで経過を見る</span><span class="fc__sub">プロカルシトニンでは決めない</span></div></div></div></div></div><p class="fc__foot">ROME の項目は GOLD 2023 年版から採った重症度の目安で、点数ではなく境目を超えた数で決める。抗菌薬の期間は KEY POINTS と図4.7 が5日、本文は 5〜7日と「外来は5日以内」の両方を書く。米国・欧州の ERS/ATS 2017 は、外来の増悪に経口ステロイドを、また抗菌薬を、条件付きで推奨する（抄録で確認）。</p></div></div></figure><!--/FLOW:exac-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>まず増悪とほかの病気を分ける</b>：肺炎・心不全・気胸・肺塞栓・不整脈が増悪に似るか重なる。日本は原則として全員にパルスオキシメトリーと動脈血ガス分析、胸部X線、心電図、血液検査を行い、必要なら心エコー・BNP・D ダイマーを測る（第6版 表3）。GOLD 2027 はトロポニンと BNP の測定も提案する</li>
+          <li><b>SABA は1〜数時間ごとにくり返す</b>：日本の第一選択は SABA の吸入（エビデンス A）で、足りなければ SAMA を併用する。安定期の長時間作用性の薬はできるだけ続ける（第6版 p.152）。アミノフィリンは有用性が確立しておらず、GOLD はテオフィリンの静注を勧めない</li>
+          <li><b>ステロイドは5日ほどで十分</b>：5日の投与は 14日と効果が変わらない（REDUCE 試験）。日本は経口と静注で効果に差がないとし、好酸球が多い人ほど効きやすい（第6版 p.153）</li>
+          <li><b>抗菌薬は膿性痰と CRP で決める</b>：日本は CRP 陰性の人に使わないことで、使いすぎを避けられる可能性があるとする（エビデンス B）。原因菌はインフルエンザ菌・肺炎球菌・モラクセラが多い。GOLD はプロカルシトニンで使うかを決めない</li>
+          <li><b>入院した人は血栓を予防する</b>：日本も GOLD も、深部静脈血栓と肺塞栓の予防を勧める。呼吸中枢刺激薬（ドキサプラム）は勧めない（第6版 p.153）</li>
+        </ul>
+      </div>
+      <!--FLOW:resp--><figure class="fc fc--ch" id="fcResp"><figcaption class="fc__cap"><b>CO2 がたまる人は SpO2 88〜92% に抑え、アシドーシスなら NPPV</b><span>日本の第6版 図1（増悪期における呼吸管理）と GOLD 2027。日本は PaCO<sub>2</sub> &gt;45 Torr で目標を分け、30分以内に血液ガスを測る。GOLD は酸素の目標を数字で書かず、NIV の適応（図4.9）は日本の表7 とほぼ同じ。人工呼吸の設定は、このページでは扱わない。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（第6版 第Ⅲ章 D 図1・表7・表8）</p><div class="fc__qrow"><div class="fc__q"><span>Ⅱ型呼吸不全？</span><small>PaCO<sub>2</sub> &gt;45 Torr</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box"><span class="fc__t">目標 SpO<sub>2</sub> 94〜98%</span><span class="fc__sub">達するように酸素を始める</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">目標 SpO<sub>2</sub> 88〜92%</span><span class="fc__sub">経鼻 0.5〜2 L/分かベンチュリ 24・28%</span></div><div class="fc__arrow"><span>30分以内に血液ガス</span></div><div class="fc__group"><p class="fc__or">第6版 表7：NPPV の適応（1つ以上）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">呼吸性アシドーシス</span><span class="fc__sub"><span class="addrs">pH ≤7.35 かつ PaCO<sub>2</sub> ≥45 Torr</span></span></div><div class="fc__box"><span class="fc__t">呼吸筋の疲労</span><span class="fc__sub"><span class="addrs">呼吸補助筋・腹部の奇異運動<br>肋間の陥没を伴う重い呼吸困難</span></span></div><div class="fc__box"><span class="fc__t">低酸素</span><span class="fc__sub"><span class="addrs">酸素で改善しない<br>持続する低酸素血症</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>1つでも当てはまる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">NPPV・挿管を考える</span><span class="fc__sub">NPPV が無理で挿管しないなら HFNC</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">PaCO<sub>2</sub> &gt;45 なら SpO<sub>2</sub> 88〜92% を保つ</span><span class="fc__sub">PaCO<sub>2</sub> ≤45 なら目標を 94% 以上に</span></div></div></div></div></div><p class="fc__foot">原図の「Ⅱ型でない」側は、酸素を吸って SpO<sub>2</sub> 94% 以下なら血液ガスを測り、PaCO<sub>2</sub> &gt;45 Torr か呼吸状態の悪化で NPPV・挿管を考える。表7 は原図の分かれ目（pH &lt;7.35 かつ PaCO<sub>2</sub> &gt;45 Torr、または患者の疲労）を3項目に分けた表で、このページで図の中に置いた。換気補助の第一選択は NPPV（第6版）。NPPV GL 2015 は COPD 増悪の急性呼吸不全に NPPV を推奨度 A（エビデンスレベル Ⅰ）とする。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GOLD 2027 図4.7・4.9・4.10）</p><div class="fc__box"><span class="fc__t">低酸素なら調節した酸素</span><span class="fc__sub">目標の数字は書かない</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">GOLD 2027 図4.9：NIV の適応のうち高 CO2 と疲労の2つ</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">呼吸性アシドーシス</span><span class="fc__sub"><span class="addrs">PaCO<sub>2</sub> ≥45 mmHg かつ pH ≤7.35</span></span></div><div class="fc__box"><span class="fc__t">呼吸筋の疲労</span><span class="fc__sub"><span class="addrs">補助筋・腹部の奇異運動<br>肋間の陥没を伴う重い呼吸困難</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>1つでも当てはまる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">NIV を使う</span><span class="fc__sub">絶対的な禁忌がなければ。高 CO2 では HFNT より先</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">酸素で低酸素が続けば HFNT</span><span class="fc__sub">反応しなければ NIV（図4.7・4.8）</span></div></div></div></div></div><p class="fc__foot">GOLD 2027 は、低酸素性呼吸不全の最初の手段を HFNT、高 CO<sub>2</sub> か HFNT に反応しなければ NIV とする（図4.7、エビデンス A）。図4.9 は「酸素を使っても続く低酸素」も NIV の適応に挙げるが、このページでは図4.7・4.8 に合わせて HFNT の側に置いた。挿管の目安は、HFNT・NIV でも命に関わる低酸素、NIV に耐えられない、意識の低下、大量の誤嚥、痰を出せない、昇圧薬に反応しない循環の不安定、重い不整脈（図4.10）。ERS/ATS 2017 の増悪ガイドラインは、急性か慢性の急性増悪の呼吸不全に NIV を強く推奨する（抄録で確認）。</p></div></div></figure><!--/FLOW:resp-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>CO<sub>2</sub> ナルコーシスを見逃さない</b>：主な症状は意識障害、自発呼吸の減弱、高度の呼吸性アシドーシス。初めは頻呼吸・頻脈・発汗・頭痛・羽ばたき振戦が出ることがある（第6版 p.154）</li>
+          <li><b>pH を PaCO<sub>2</sub> より重く見る</b>：慢性のⅡ型呼吸不全では、pH ≥7.35 なら PaCO<sub>2</sub> が高くても代償された状態と考える（第6版 p.154）</li>
+          <li><b>NPPV は早めに、だめなら遅れずに挿管する</b>：NPPV の成功率は 80〜85%（GOLD、NPPV GL 2015）。pH &lt;7.25 では成功率が下がる（NPPV GL 2015）。NPPV が失敗してから挿管した人は入院が長く死亡が多いので、どこまでの治療を望むかを前もって本人・家族と話す（第6版 p.156、GOLD）</li>
+          <li><b>HFNC は NPPV に耐えられないときの選択肢</b>：日本は、NPPV に耐えられず挿管の適応もないときに HFNC を考える（第6版 図1）。GOLD は低酸素だけなら HFNT を最初の手段にする</li>
+        </ul>
+        <p class="derived">NPPV・人工呼吸器の設定は、このページでは扱わない（急性呼吸不全のページを作る予定）。</p>
+      </div>
+      <details class="more"><summary>くわしく：増悪の薬の量と、挿管を考える所見</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本（第6版・添付文書）</th><th>国際（GOLD 2027）</th></tr></thead>
+          <tbody>
+            <tr><td><b>SABA</b></td><td>サルブタモール（サルタノール）1回2吸入、プロカテロール（メプチンエアー）1回2吸入。ネブライザーはベネトリン吸入液 1回 0.3〜0.5 mL（サルブタモール 1.5〜2.5 mg）。高 CO<sub>2</sub> の人のネブライザーは圧縮空気で動かす</td><td>SABA に短時間作用性抗コリン薬を足してよい。ネブライザーは空気で動かす</td></tr>
+            <tr><td><b>SAMA</b></td><td>イプラトロピウム（アトロベント）1回1〜2噴射を1日3〜4回</td><td>同上</td></tr>
+            <tr><td><b>全身ステロイド</b></td><td>プレドニゾロン換算 30〜40 mg/日を通常5〜7日、経口でも静注でもよい。プレドニン錠の添付文書の量は1日 5〜60 mg で、COPD の効能の記載はない</td><td>プレドニゾン 40 mg/日を5日（エビデンス A）。経口と静注は同じくらい効く</td></tr>
+            <tr><td><b>抗菌薬</b></td><td>添付文書の効能は「慢性呼吸器病変の二次感染」。例：アモキシシリン/クラブラン酸（オーグメンチン配合錠 250RS 1回1錠を1日3〜4回）、レボフロキサシン（クラビット 500 mg を1日1回）、セフトリアキソン（ロセフィン 1日1〜2 g）。地域の耐性菌の状況で選ぶ</td><td>アミノペニシリン/クラブラン酸、マクロライド、テトラサイクリン、一部の人にキノロン。期間は5日</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>挿管を考える所見</th><th>日本（第6版 表8・図1）</th><th>国際（GOLD 2027 図4.10）</th></tr></thead>
+          <tbody>
+            <tr><td><b>主な所見</b></td><td>表8 の8項目（本文は、呼吸が微弱で生命の危機が迫るときや気道確保が必要なときも IPPV とする）：NPPV に耐えられないか失敗した、呼吸停止・心停止、意識の低下か鎮静で抑えられない不穏、大量の誤嚥か続く嘔吐、痰を除けない状態が続く、輸液と血管作動薬に反応しない循環の不安定、重い不整脈、NPPV に耐えられない人の命に関わる低酸素（第6版 p.156）。ICU の目安は早見表の表4</td><td>日本の表8 とほぼ同じ。違いは、HFNT か NIV でも続く命に関わる低酸素と、HFNT・NIV に耐えられないことを挙げる点。本文は、初めに試した NIV の失敗も挙げる</td></tr>
+          </tbody></table></div>
+        <p class="derived">挿管の判断は、増悪の原因が治りうるか、本人の希望、ICU が使えるかで変わる。GOLD は、予後を悲観しすぎて ICU に入れないことを戒める（第4章）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="dc">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Disposition</span><span class="lg-secttl__jp">入院・帰宅と退院後</span></div><span class="fd__sum fdx">帰宅か入院かは日本の表4 の所見で決め、帰すときは SABA だけにせず、長時間作用性の気管支拡張薬と吸入手技を見直す。日本は行動計画を含む自己管理の教育を勧め、GOLD は好酸球が多い人を3剤で帰し、1か月以内の受診と4週以内のリハビリを勧める。日本と GOLD の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>増悪で入院した人の 30〜50% が30日以内に再入院し、再入院は死亡の増加と結びつきます（GOLD 2027）。帰すときの吸入薬、早めの受診、呼吸リハビリテーションは、次の増悪を防ぐためにあります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>帰宅・退院の前に確かめること</th><th>日本（第6版）</th><th>国際（GOLD 2027）</th></tr></thead>
+        <tbody>
+          <tr><td><b>帰宅してよいか</b></td><td>入院の目安（早見表の表4）に当てはまらない。在宅のサポートがある</td><td>重症度（ROME）に加えて、COPD の重さ・併存症・意識・在宅の支援で治療の場を決める（図4.4）</td></tr>
+          <tr><td><b>退院時の吸入薬</b></td><td>安定期の治療に戻し、ICS を足す目安（5章）を見直す。吸入の手技を確かめ直す</td><td>長時間作用性の気管支拡張薬で帰す。好酸球が多い人は3剤で帰す（図4.11）（退院後早く3剤を始めた人で増悪と再入院が減った観察研究）</td></tr>
+          <tr><td><b>呼吸リハビリテーション</b></td><td>増悪後の回復期に導入し、在宅へ移る。急性期病院・かかりつけ医・訪問看護で情報を共有する（p.128）</td><td>退院後4週以内に始める</td></tr>
+          <tr><td><b>受診の時期</b></td><td>専門医の評価は6〜12か月ごと（病診連携の図、p.169）</td><td>1か月以内に受診して状態と治療を見直す。3か月でスパイロメトリーと在宅酸素の要否を確かめる</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>帰すときは SABA だけにしない</b>：GOLD が引く大きな観察研究では、増悪で入院した人の4分の1以上が SABA だけか吸入薬なしで帰されていた</li>
+          <li><b>増悪時の行動計画を渡す</b>：日本は、行動計画（アクションプラン）を含む自己管理の教育で予定外の受診と入院が減るとする（エビデンス A、第6版 p.127）</li>
+          <li><b>在宅酸素は退院後に測り直す</b>：退院直後より、しばらくしてからの血液ガスのほうが在宅酸素の要否を正しく決められる（GOLD）</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="comorb">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Comorbidities</span><span class="lg-secttl__jp">併存症と終末期</span></div><span class="fd__sum fdx">COPD があっても心不全の治療はガイドラインどおりに行い、選択的β1遮断薬は大多数で安全に使える（日本 エビデンス A。在宅酸素中の最重症では安全性が未確立）。肺がん・肺高血圧症・骨粗鬆症の扱い、終末期の話し合いを安定期に始めること、標準治療で残る呼吸困難へのオピオイドと扇風機。日本と GOLD の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>COPD の人の多くは心臓や血管の病気、肺がん、骨粗鬆症を併せ持ち、それが症状と予後を左右します。COPD があるからといって、併存症の治療を控える理由はほとんどありません。終末期は呼吸困難を和らげることが治療の中心になるので、早くから本人と話し合います。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>併存症</th><th>日本（第6版 第Ⅲ章 C-5）</th><th>国際（GOLD 2027）</th></tr></thead>
+        <tbody>
+          <tr><td><b>心不全</b></td><td>BNP・NT-proBNP が診断を助ける。心不全の治療は COPD があってもガイドラインどおり。選択的β<sub>1</sub>遮断薬は大多数で安全に使える（エビデンス A）が、在宅酸素中の最重症では安全性が十分に示されていない。少量から始めてゆっくり増やす。吸入薬の治療は並行して行う</td><td>HFrEF には心選択性のβ遮断薬を使い、COPD を理由に控えない</td></tr>
+          <tr><td><b>肺がん</b></td><td>禁煙が予防として大切。COPD は肺がんの術後の予後不良と術後肺炎・呼吸不全の危険因子。手術が難しい人には定位放射線治療（SBRT）が使える</td><td>COPD は肺がんの危険因子。低線量 CT の検診は各国の基準に従う（米国は USPSTF）</td></tr>
+          <tr><td><b>肺高血圧症</b></td><td>在宅酸素が肺高血圧と肺性心の進行を抑えると期待される。肺血管拡張薬は換気血流比を悪くしうるので慎重に選ぶ（エビデンス B）。右心不全は心不全の治療に準じる</td><td>平均肺動脈圧 &gt;20 mmHg を肺高血圧とする。肺高血圧があれば、呼吸器疾患に慣れた肺高血圧の専門施設へ紹介する。肺血管抵抗 &gt;5 WU は重い肺高血圧</td></tr>
+          <tr><td><b>骨粗鬆症・糖尿病</b></td><td>ICS の長期使用は骨折と糖尿病の悪化のリスクをわずかに上げる。全身ステロイドは高血糖を起こす</td><td>全身ステロイドは骨粗鬆症のリスクを大きく上げるので、増悪でのくり返しはできるだけ避ける</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>心不全を合わせ持つ人は、心不全のページも見る</b>：β遮断薬の使い方は<a href="../慢性心不全_AHA-ACC-ESC-JCS/慢性心不全_クイックリファレンス.html#comorb">慢性心不全の併存症</a>、増悪との見分けは<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全の診断</a>の章にある。LAMA・LABA とその配合薬は、心血管の有害事象をはっきり増やさない（第6版 p.123）</li>
+          <li><b>話し合い（ACP）は安定期に始める</b>：日本は、診断時、増悪の入院から回復したとき、在宅酸素・NPPV を始めるとき、増悪をくり返すときなどに話し合うとする（第6版 p.129）。緩和ケアは終末期に限らず、症状と苦痛が出たときから行う</li>
+          <li><b>標準治療で残る呼吸困難にはオピオイドを考える</b>：日本は経口モルヒネの開始量を 10 mg/日以下が妥当とし、日本人の試験ではモルヒネ 1回 3 mg を1日4回で呼吸困難が下がった（第6版 p.130）。保険適用はモルヒネの「激しい咳嗽」だけ。ベンゾジアゼピンは用量に応じて死亡を増やすので注意する。ATS 2020 も、ほかの治療で残る重い呼吸困難にオピオイドを条件付きで勧める</li>
+          <li><b>扇風機で顔に風を当てる</b>：GOLD は手持ちの扇風機が息切れを和らげうるとする。日本の第6版も、標準治療で残る呼吸困難には非薬物療法を上乗せすると書いている</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">架空の症例で考える問い3つ。CO2 がたまりうる人の酸素の始め方、増悪1回で好酸球 180/µL の人に ICS を足すか（日本と GOLD・ATS で分かれる）、増悪の退院時に SABA だけで帰さないこと。答えは日本・米国と国際・教えるポイントの順。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>72歳男性。50 pack-years の元喫煙者。救急に息切れの悪化で来た。SpO<sub>2</sub> 84%（室内気）。研修医が「苦しそうなのでリザーバーマスクで 10 L」と言う。何を説明するか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：COPD の増悪で CO<sub>2</sub> がたまっている可能性があるので、高い濃度から始めない。経鼻 0.5〜2 L/分かベンチュリマスク 24・28% で始め、30分以内に血液ガスを測る。PaCO<sub>2</sub> &gt;45 Torr なら SpO<sub>2</sub> 88〜92% を目標にし、pH &lt;7.35 かつ PaCO<sub>2</sub> &gt;45 Torr なら NPPV を考える（第6版 図1）</li>
+          <li><b>米国・国際</b>：GOLD も調節した酸素で低酸素を直すとし、高 CO<sub>2</sub> とアシドーシスがあれば NIV を使う（図4.9）。目標の数字は書かない</li>
+          <li><b>教えるポイント</b>：パルスオキシメータでは CO<sub>2</sub> もアシドーシスも分からない。酸素の量は SpO<sub>2</sub> の目標の幅で決め、血液ガスで換気を見る（8章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>68歳女性。COPD でウメクリジニウム/ビランテロールを使っている。過去1年に、抗菌薬とステロイドを要した増悪が1回あった。血中好酸球 180/µL。喘息の既往はない。ICS を足すか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：第6版の目安（頻回の増悪かつ好酸球 300/µL 以上の参考値）には届かないので、ICS はまだ足さない。増悪をくり返すなら、喀痰調整薬・テオフィリン、それでも頻回ならマクロライド（保険適用なし）を考える（第6版 図2）</li>
+          <li><b>米国・国際</b>：GOLD 2027 は「中等度の増悪が年1回」「好酸球 100〜&lt;300」を「勧める」側の項目に挙げ、LABA+LAMA でも増悪し好酸球 ≥100 なら3剤を考える（図3.9・3.10）。ATS 2020 も、好酸球 ≥2% か ≥150/µL で過去1年に増悪があれば、ICS を足すことを条件付きで推奨する</li>
+          <li><b>教えるポイント</b>：同じ人でも、日本と GOLD・ATS で ICS を足すかが分かれる。足すなら効いたかを判定し、肺炎をくり返せばやめる（5章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>75歳男性。増悪で入院し、プレドニゾロンと抗菌薬で軽快した。退院時の処方は「サルタノールだけでよい」と言われた。どう直すか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：安定期の長時間作用性の気管支拡張薬（LAMA か LAMA/LABA）を処方し、吸入手技を確かめる。増悪後の回復期に呼吸リハビリテーションを導入し、行動計画を渡す。低酸素が続けば在宅酸素の適応を見て、あとで見直す（第6版）</li>
+          <li><b>米国・国際</b>：GOLD は長時間作用性の気管支拡張薬で帰し、好酸球が多い人は3剤で帰す（図4.11）。4週以内にリハビリを始め、1か月以内に受診、3か月でスパイロと在宅酸素の要否を確かめる（第4章）</li>
+          <li><b>教えるポイント</b>：SABA だけで帰すと、次の増悪を防ぐ薬がない。退院は次の増悪を防ぐ治療を始める機会になる（9章）</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本呼吸器学会の COPD ガイドライン第6版（第7版は目次と案内だけ）、NPPV ガイドライン 2015、厚労省の通知と最適使用推進ガイドライン、PMDA の電子添文、GOLD 2027、ATS 2020・2023、ERS/ATS 2017（抄録）、主な試験など、合わせて 14件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本呼吸器学会 COPD ガイドライン第6版作成委員会. COPD（慢性閉塞性肺疾患）診断と治療のためのガイドライン 2022［第6版］. メディカルレビュー社 2022（日本呼吸器学会の無料公開版。定義・表1 病期分類 p.2/53、第Ⅱ章 A 診断と表2-1〜2-3 p.51〜52、図1・図2 安定期の管理 p.96〜97、表1 ACO の喘息の特徴 p.98、気管支拡張薬・ICS p.100〜106、在宅酸素 p.114〜116、併存症 p.123〜125、終末期 p.128〜130、第Ⅲ章 D 増悪期の管理 表2〜4・図1・表7・表8 p.150〜156、第Ⅳ章 CQ）。頁は本文の頁</li>
+        <li>日本呼吸器学会. COPD（慢性閉塞性肺疾患）診断と治療のためのガイドライン 2026［第7版］. 2026（本体は会員向けのため、目次と案内だけ確認。数字は使っていない）</li>
+        <li>日本呼吸器学会 NPPV ガイドライン作成委員会. NPPV（非侵襲的陽圧換気療法）ガイドライン 改訂第2版. 南江堂 2015（COPD 増悪の CQ1、慢性期 CQ17）</li>
+        <li>日本呼吸器学会・日本呼吸ケア・リハビリテーション学会. 非がん性呼吸器疾患緩和ケア指針 2021</li>
+        <li>厚生労働省. 診療報酬の算定方法の一部改正に伴う実施上の留意事項について2026年（令和8年。在宅酸素療法指導管理料、ニコチン依存症管理料）</li>
+        <li>厚生労働省. 第64回 厚生科学審議会 予防接種・ワクチン分科会 資料1-5 令和8年度からの予防接種法関係政省令について 2026年（2026年2月12日）</li>
+        <li>厚生労働省. 最適使用推進ガイドライン デュピルマブ（遺伝子組換え）〜慢性閉塞性肺疾患〜 2025年（令和7年3月、同年12月改訂）</li>
+        <li>PMDA 医療用医薬品 電子添文：スピリーバ 吸入用カプセル・レスピマット（2026年10月）、シーブリ（2024年1月）、エンクラッセ（2024年7月）、エクリラ（2024年6月）、オンブレス（2024年1月）、セレベント（2025年12月）、オーキシス（2024年1月）、ホクナリンテープ（2024年7月）、ウルティブロ（2024年1月）、アノーロ（2025年10月）、スピオルト（2026年10月）、ビベスピ（2025年8月）、シムビコート（2024年1月）、アドエア（2025年12月）、レルベア（2024年6月）、フルティフォーム（2025年9月）、テリルジー（2025年8月）、ビレーズトリ 7.2（2026年11月）・ビレーズトリ（2024年1月）、エナジア（2025年5月）、サルタノール（2025年12月）、メプチン（2019年10月）、ベネトリン（2025年8月）、アトロベント（2020年9月）、テオドール（2026年6月）、ユニコン（2026年4月）、ムコダイン（2024年5月）、クリアナール（2025年12月）、クラリス（2026年3月）、ジスロマック（2022年6月）、デュピクセント（2026年3月）、ヌーカラ（2024年10月）、プレドニン錠（2026年3月）、オーグメンチン（2026年6月）、クラビット錠（2023年3月）、ロセフィン（2026年6月）、チャンピックス（2020年10月）、ニコチネル TTS（2026年4月）、アレックスビー（2026年7月）、アブリスボ（2026年7月）</li>
+        <li>Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of COPD, 2027 Report（v1.1、2026年11月20日。図2.11〜2.14、図3.8〜3.11、図4.2〜4.11、第1・3・5章）。図番号が1つ前の 2026 Report（v1.3）の図4.6・図4.9 の画像で増悪の要点と挿管の目安を確かめた。図は GOLD の許可を得ていないので写さず、このページで作り直した</li>
+        <li>Nici L, et al. Pharmacologic Management of Chronic Obstructive Pulmonary Disease. An Official American Thoracic Society Clinical Practice Guideline. Am J Respir Crit Care Med 2020;201:e56-e69</li>
+        <li>Jacobs SS, et al. Home Oxygen Therapy for Adults with Chronic Lung Disease. An Official ATS Clinical Practice Guideline. Am J Respir Crit Care Med 2020;202:e121-e141／Macrea M, et al. Long-Term Noninvasive Ventilation in Chronic Stable Hypercapnic COPD. An Official ATS Clinical Practice Guideline. Am J Respir Crit Care Med 2020;202:e74-e87／Rochester CL, et al. Pulmonary Rehabilitation for Adults with Chronic Respiratory Disease. An Official ATS Clinical Practice Guideline. Am J Respir Crit Care Med 2023;208:e7-e26（抄録で確認）</li>
+        <li>Wedzicha JA, et al. Management of COPD exacerbations: a European Respiratory Society/American Thoracic Society guideline. Eur Respir J 2017;49:1600791（抄録で確認）</li>
+        <li>主な試験：Lipson DA, et al. IMPACT. N Engl J Med 2018;378:1671-1680／Rabe KF, et al. ETHOS. N Engl J Med 2020;383:35-48／Leuppi JD, et al. REDUCE. JAMA 2013;309:2223-2231／Albert RK, et al. Azithromycin. N Engl J Med 2011;365:689-698／Bhatt SP, et al. BOREAS. N Engl J Med 2023;389:205-214／Bhatt SP, et al. NOTUS. N Engl J Med 2024;390:2274-2283／Sciurba FC, et al. MATINEE. N Engl J Med 2025;392:1710-1720（いずれも抄録で確認）</li>
+        <li>FDA 添付文書：Dupixent（SPL v60、2026）、Nucala（SPL v25、2026。COPD は 2025年5月）、Ohtuvayre（SPL v7、2026）、Daliresp（SPL v15、2025）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
