@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>喘息 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* ---- 喘息：模式図の部品（気道の断面） ---- */
+    .dgm__svg .aw { fill: color-mix(in srgb, var(--lg-amber) 14%, #fff); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .sm { fill: none; stroke: var(--lg-green); stroke-width: 2; stroke-dasharray: 5 3; }
+    .dgm__svg .sm.is-tight { stroke-width: 4; stroke-dasharray: none; }
+    .dgm__svg .lm { fill: #fff; stroke: var(--lg-ink); stroke-width: 1.2; }
+    .dgm__svg .ef { fill: var(--lg-amber); stroke: none; }
+    /* 図の中の項目 */
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    #fcMap .fc__grid--w { grid-template-columns: minmax(0, 1fr); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    /* 早見：日本の表（右へ行くほど重い。いちばん重い列だけ反転） */
+    .tbl--sev th.sev, .tbl--sev td.sev { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; }
+    .tbl--sev td.mid { background: color-mix(in srgb, var(--lg-green-lt) 14%, var(--lg-white)); }
+    .tbl--sev td.num, .tbl--sev th { text-align: center; }
+    .tbl--sev td:first-child, .tbl--sev th:first-child { text-align: left; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="呼吸器" data-lg-page="喘息">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Asthma</span>
+      <h1 class="lg-pagehead__ttl">喘息</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・国際の考え方を並べて、学ぶ・教えるための1枚です。なぜ症状だけで喘息と決めないのか、なぜ SABA だけの治療が危ないのか、なぜ日本と GINA で発作時に吸わせる薬が違うのかを中心に、救急での増悪の治療と帰宅の判断も扱います。成人が対象で、小児喘息は扱いません。COPD 本体は次に作る COPD のページで扱う予定です。息切れの見分けは<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全</a>と<a href="../急性肺塞栓症_AHA-ACC-ESC-JCS/急性肺塞栓症_クイックリファレンス.html#prob">急性肺塞栓症</a>のページにもあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">喘鳴・咳・息切れをくり返す人は、変動する気流制限を確かめて喘息と診断し、どの段階でも ICS を含む治療にする。<br>救急では増悪の強さを決め、中等度以上なら SABA の反復と全身ステロイドを始めて、1時間後の反応で次を決める。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">診断</span><span class="fdx">可逆性は FEV1 が 12% 以上かつ 200 mL 以上の改善で、日本と GINA で同じ。</span></li><li><span class="tag fdx">長期管理</span><span class="fdx">日本は治療ステップ1〜4 のどの段も ICS が基本で、3〜6か月以上よければステップダウンを考える（JGL2024）。</span></li><li><span class="tag fdx">発作時の薬</span><span class="fdx">発作時の薬は国ごとに違い、日本は SABA（シムビコートで長期管理中なら同じ薬）、GINA は ICS を含む薬を好ましいとし、米国 NAEPP は症状がまれな Step 1 だけ SABA 単独を残す。</span></li><li><span class="tag fdx">救急</span><span class="fdx">日本は1時間以内に目標（PEF 80% 以上・SpO2 95% 超）に届かなければステップアップを考える。</span></li><li><span class="tag fdx">帰すとき</span><span class="fdx">日本は増悪でステップ2 以上だった人にプレドニゾロン 0.5 mg/kg を5日処方してよいとし（JGL2021）、GINA はプレドニゾロン 40〜50 mg/日を5〜7日とする。</span></li></ul>
+
+      <figure class="dgm" id="dgmAirway"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>ふだんの炎症を抑えて増悪を減らす土台は ICS で、SABA は筋をゆるめるだけ</b><span>模式図（大きさは実際の比率ではない）。症状を楽にするのは気管支拡張薬だが、増悪と喘息死を減らすのは炎症を抑える ICS。GINA 2026 は SABA だけの治療を勧めない（p.93）。日本の JGL2024 も、どの治療ステップも ICS を基本にする。米国 NAEPP 2020 は、症状がまれな間欠型（Step 1）に限って頓用 SABA だけを残す</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="喘息の気道の断面の模式図。壁に炎症の細胞が集まり、平滑筋が縮んで内腔が狭い"><circle class="aw" cx="80" cy="70" r="58"/><circle class="sm is-tight" cx="80" cy="70" r="36"/><circle class="ef" cx="122.0" cy="83.0" r="3.2"/><circle class="ef" cx="110.6" cy="110.8" r="3.2"/><circle class="ef" cx="80.6" cy="114.0" r="3.2"/><circle class="ef" cx="50.6" cy="111.7" r="3.2"/><circle class="ef" cx="38.4" cy="84.2" r="3.2"/><circle class="ef" cx="31.3" cy="54.9" r="3.2"/><circle class="ef" cx="53.6" cy="34.8" r="3.2"/><circle class="ef" cx="79.3" cy="19.0" r="3.2"/><circle class="ef" cx="105.4" cy="34.0" r="3.2"/><circle class="ef" cx="128.3" cy="53.6" r="3.2"/><circle class="lm" cx="80" cy="70" r="12"/><text x="4" y="150">壁が厚い</text><text x="156" y="150" class="e">内腔が狭い</text></svg><b>喘息の気道</b><span>炎症で壁が厚くなり、平滑筋が縮む</span><em class="dgm__chip" data-pre="炎症は：">続いている</em><small>喘鳴・咳・息切れが出る</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="SABA だけを使った気道の模式図。平滑筋がゆるんで内腔は広がるが、壁の炎症の細胞は残る"><circle class="aw" cx="80" cy="70" r="58"/><circle class="sm" cx="80" cy="70" r="42"/><circle class="ef" cx="124.9" cy="83.9" r="3.2"/><circle class="ef" cx="112.4" cy="113.2" r="3.2"/><circle class="ef" cx="80.7" cy="117.0" r="3.2"/><circle class="ef" cx="48.9" cy="114.1" r="3.2"/><circle class="ef" cx="35.5" cy="85.2" r="3.2"/><circle class="ef" cx="28.4" cy="54.0" r="3.2"/><circle class="ef" cx="51.8" cy="32.4" r="3.2"/><circle class="ef" cx="79.2" cy="16.0" r="3.2"/><circle class="ef" cx="107.1" cy="31.6" r="3.2"/><circle class="ef" cx="131.1" cy="52.6" r="3.2"/><circle class="lm" cx="80" cy="70" r="30"/><text x="4" y="150">炎症は残る</text><text x="156" y="150" class="e">筋はゆるむ</text></svg><b>SABA だけ</b><span>平滑筋がゆるみ、症状は楽になる</span><em class="dgm__chip is-hot" data-pre="炎症は：">続いている</em><small>使いすぎは増悪と喘息死のしるし</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="ICS を含む治療の気道の模式図。壁の炎症の細胞が減り、内腔も広い"><circle class="aw" cx="80" cy="70" r="54"/><circle class="sm" cx="80" cy="70" r="42"/><circle class="lm" cx="80" cy="70" r="32"/><text x="4" y="150">炎症が鎮まる</text><text x="156" y="150" class="e">内腔が広い</text></svg><b>ICS を含む治療</b><span>壁の炎症を抑え、増悪を減らす</span><em class="dgm__chip" data-pre="炎症は：">鎮まる</em><small>発作時に ICS を含む薬を使う方法もある</small></li></ol></figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">3ステップ（変動を1つ確かめる・ICS を芯に段階を上げ下げする・1時間で目標に届くかで次を決める）と、落とし穴3つ（SABA だけで帰さない・NSAIDs 過敏喘息にコハク酸エステル型のステロイドを急いで入れない・発作時に ICS/LABA を足せるのはシムビコートの SMART だけ）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">喘息の診かたは、この3ステップに沿って考えると整理できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>症状だけで決めず、気流の変動を1つ確かめる</b><span>日本は気道可逆性・PEF の日内変動 20% 超・気道過敏性のどれか1つを求める（JGL2021 図1）。可逆性は FEV<sub>1</sub> が 12% 以上かつ 200 mL 以上の改善で、日本と GINA で同じ。ただし増悪中で治療を急ぐときは、検査より先に治療し、反応で確かめる。</span></li>
+        <li><span class="kp1__no">2</span><b>外来ではコントロールを評価し、ICS を芯に段階を上げ下げする</b><span>日本は治療ステップ1〜4 のどの段も ICS が基本で、3〜6か月以上よければステップダウンを考える（JGL2024）。発作時の薬は国ごとに違い、日本は SABA（シムビコートで長期管理中なら同じ薬）、GINA は ICS を含む薬を好ましいとし、米国 NAEPP は症状がまれな Step 1 だけ SABA 単独を残す。</span></li>
+        <li><span class="kp1__no">3</span><b>救急では強さを決め、1時間で目標に届くかで次を決める</b><span>中等度以上では SABA の反復と全身ステロイドを始め（日本は SABA をネブライザーで、GINA は pMDI＋スペーサーでもよい）、酸素は日本は SpO<sub>2</sub> 95% 前後、GINA は重症か SpO<sub>2</sub> 92% 未満なら 92〜95% に保つ。日本は1時間以内に目標（PEF 80% 以上・SpO<sub>2</sub> 95% 超）に届かなければステップアップを考える。帰すときの全身ステロイドは、日本は増悪でステップ2 以上だった人に処方してよいとし、GINA は ICS を含む長期管理薬とあわせて処方する。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>SABA だけで帰さない</b>：SABA の使いすぎは増悪と喘息死のしるしで、GINA 2026 は 200 吸入の缶を年3本以上使う人で増悪が増え、月1本を超えると死亡の危険が特に高いとする（Box 2-2・9-1）。GINA は救急から帰すとき、ICS を含む長期管理薬を必ず始めるか強めるとする（Box 9-7）</li>
+          <li><b>NSAIDs 過敏喘息にコハク酸エステル型のステロイドを急いで入れない</b>：日本の増悪治療ステップは、N-ERD（NSAIDs 過敏喘息）の可能性がないと分かっているときだけヒドロコルチゾン・メチルプレドニゾロンを使ってよいとし、それ以外ではベタメタゾンかデキサメタゾンを点滴する（JGL2024 表8 の注*5）。コハク酸エステル型を避ける根拠は JGL2020 の N-ERD の章にある</li>
+          <li><b>発作時に ICS/LABA を足せるのはシムビコートの SMART だけ</b>：日本でホルモテロール以外の LABA を含む配合剤（アドエア・レルベアなど）は、添付文書で急な発作に使わないとされる。症状のあるときだけ ICS/ホルモテロールを吸う方法（AIR）は、日本では適用がない（JGL2024 作成 WG の CQ3 報告）</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>喘息で最初に決めるのは、本当に喘息かどうかです。喘鳴は心不全でも肺塞栓でも鳴るので、症状だけでは決められません。
+
+診断では、気道の狭さが変わることを一度確かめます。気管支拡張薬を吸って、1秒量が 12% 以上かつ 200 ミリリットル以上増えれば可逆性ありで、この基準は日本も GINA も同じです。日本はピークフローの日内変動 20% 超と、気道過敏性も使えます。確かめておけば、治療が効かないときに診断を見直せます。ただし増悪で苦しい人には、検査より先に治療します。
+
+外来では、どの段階でも吸入ステロイドを治療の芯にします。症状を楽にするのは気管支拡張薬ですが、増悪と喘息死を減らすのは炎症を抑える吸入ステロイドだからです。日本の治療ステップは4段で、一番下の段も低用量の吸入ステロイドが基本です。3〜6か月よい状態が続けば減らします。
+
+国で分かれるのは、発作のときに吸う薬です。GINA は、発作時にも吸入ステロイドを含む薬を使うことを好ましいとし、サルブタモールのような SABA だけの治療を勧めません。米国の NAEPP は、症状がまれな一番軽い段に限って SABA だけを残しています。日本は発作時は SABA ですが、シムビコートで長期管理している人は、同じ吸入器を発作時にも使えます。これが SMART で、1回の発作で6吸入まで、1日は通常8吸入までです。症状のあるときだけ吸う使い方は、日本では適用がありません。
+
+救急では、まず増悪の強さを決めます。日本は呼吸困難の程度で決め、横になれなければ中等度、動けなければ高度です。中等度以上なら、最初の1時間で SABA をネブライザーでくり返し、全身ステロイドを始めます。酸素は SpO2 95% 前後を目標にします。1時間で PEF 80% 以上に届かなければ治療を強めます。入院は、中等度なら1〜2時間で反応がないか2〜4時間で不十分なとき、高度なら1時間で反応がないときに決めます。GINA の酸素の目標は 92〜95% で、反応が悪く低酸素が続く人にはマグネシウムの静注を考えます。日本の資料にマグネシウムの記載はなく、アミノフィリンの点滴を残しています。
+
+注意したいのは NSAIDs 過敏喘息です。鼻茸があり、痛み止めのあとに悪くなった人には、コハク酸エステル型のステロイドを急いで入れず、日本の資料ではベタメタゾンかデキサメタゾンを選びます。
+
+帰すときは、日本は中等度以上の増悪だった人にプレドニゾロンを5日ほど出してよいとし、GINA は吸入ステロイドを含む長期管理薬を必ず始めるか強めるとします。早めに受診してもらいます。SABA だけを持たせて帰さないことが、次の増悪を防ぐいちばんの近道です。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量や用法と違うものがあります）。日本の喘息予防・管理ガイドライン（JGL）は 2024 年版が最新ですが書籍だけなので、2024 年版の表は公的機関・学会の引用で確かめ、増悪強度などの表は 2021 年版・2020 年版の英語版（Allergology International）で確かめました。どの版の数字かを、それぞれの所に書いています。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#glance" data-short="早見"><span class="n">2</span>早見：増悪の強さと治療の目標</a></li>
+      <li><a href="#dx" data-short="診断"><span class="n">3</span>診断：変動を確かめ、似た病気を分ける</a></li>
+      <li><a href="#ctrl" data-short="評価"><span class="n">4</span>重症度とコントロールの評価</a></li>
+      <li><a href="#step" data-short="段階"><span class="n">5</span>長期管理の治療ステップ</a></li>
+      <li><a href="#inhaler" data-short="吸入器"><span class="n">6</span>吸入器の選び方と手技</a></li>
+      <li><a href="#severe" data-short="重症"><span class="n">7</span>重症喘息と生物学的製剤</a></li>
+      <li><a href="#exac" data-short="増悪"><span class="n">8</span>増悪の治療</a></li>
+      <li><a href="#dc" data-short="帰宅"><span class="n">9</span>帰宅・入院と退院時の処方</a></li>
+      <li><a href="#special" data-short="特殊"><span class="n">10</span>NSAIDs 過敏・妊娠・運動・咳喘息</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">11</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図：増悪か外来かで入口を分ける</span></div>
+      <p class="why"><b>なぜ</b>喘息は、気道の慢性の炎症に、変動する気道の狭まりが重なる病気です（JGL2021 の定義）。増悪している人は気道が今まさに狭く、検査を待つ間に悪くなるので、治療を先にします。落ち着いている人は、変動を確かめて診断し、炎症を抑える治療をどこまで強めるかを決めます。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>増悪していれば先に治療し、落ち着いていれば変動を確かめてから段階で治療する</b><span>日本と米国・国際の流れを並べた。どちらも、増悪している人には検査より治療を先にする。違うのは、発作時に何を吸わせるか（日本は SABA、シムビコートで長期管理中なら同剤。GINA は ICS を含む薬）と、段の数（日本4、GINA 5、NAEPP 6）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JGL2024・JGL2021）</p><div class="fc__box"><span class="fc__t">喘鳴・咳・息切れ・胸苦しさ</span><span class="fc__sub">夜間・早朝に出やすく、くり返す</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>いま増悪している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい：救急</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">増悪強度を決める</span><span class="fc__sub">呼吸困難・動作・PEF・SpO<sub>2</sub></span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">増悪治療ステップ1〜4</span><span class="fc__sub">中等度以上は SABA ネブライザーの反復・全身ステロイド・酸素</span></div><div class="fc__arrow"><span>1時間で届かない</span></div><div class="fc__box fc__box--x"><span class="fc__t">ステップアップを考える</span><span class="fc__sub">入院の目安は9章（中等度・高度で時間が違う）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ：外来</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">変動する気流制限を確かめる</span><span class="fc__sub">可逆性・PEF の日内変動・過敏性</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">コントロール状態を評価する</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">治療ステップ1〜4</span><span class="fc__sub">どの段も ICS が基本</span></div></div></div></div></div><p class="fc__foot">このページで、JGL2021 の診断アルゴリズム（図1）、JGL2024 の治療ステップ（長期管理）と増悪治療ステップをつないだ。JGL は「治療を優先する必要性・緊急性」があれば、検査より先に喘息として治療し、反応を見る（図1）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（NAEPP 2020・EPR-3）と国際（GINA 2026）</p><div class="fc__box"><span class="fc__t">喘鳴・咳・息切れ・胸苦しさ</span><span class="fc__sub">時間と強さが変わる</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>いま増悪している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい：救急</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">重症度を決める</span><span class="fc__sub">会話・SpO<sub>2</sub>・PEF</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">SABA をくり返す</span><span class="fc__sub">中等症以上は全身ステロイド・イプラトロピウム、低酸素なら酸素（GINA は SpO<sub>2</sub> &lt;92%）</span></div><div class="fc__arrow"><span>1時間後に再評価</span></div><div class="fc__box fc__box--x"><span class="fc__t">帰宅か入院かを決める</span><span class="fc__sub">PEF &gt;70% が帰宅の目安</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ：外来</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">変動する気流制限を確かめる</span><span class="fc__sub">FEV<sub>1</sub> ≥12% かつ ≥200 mL など</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">コントロールを評価する</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">Step を選ぶ</span><span class="fc__sub">GINA 1〜5、NAEPP 1〜6</span></div></div></div></div></div><p class="fc__foot">このページで、GINA 2026（Box 1-2・2-2・4-6・9-6）と EPR-3（Figure 15・21）をつないだ。発作時に何を吸うかが日米国際で違う（GINA は ICS を含む薬、NAEPP の Step 1・2 と日本は SABA）。帰宅の目安 PEF &gt;70% は GINA、EPR-3 は ≥70%。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">増悪の強さの境目と治療の目標は、すぐ下の早見表にあります。</p>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">At a glance</span><span class="lg-secttl__jp">早見：増悪の強さと治療の目標</span></div>
+      <p class="lede">増悪の強さは呼吸困難の程度で決め、ほかの項目も参考にし、強さの違う所見が混じれば重いほうを選びます（日本 JGL2021 表22 の注）。日本の表は5段で、強さがそのまま増悪治療ステップ1〜4 につながります。</p>
+      <div class="tbl-wrap"><table class="tbl tbl--sev">
+        <caption>日本 JGL2021 表22：右へ行くほど重い（いちばん右が重篤）</caption>
+        <thead><tr><th>項目</th><th>喘鳴・胸苦しい</th><th>軽度</th><th>中等度</th><th>高度</th><th class="sev">重篤</th></tr></thead>
+        <tbody>
+          <tr><td><b>PEF</b>（予測値か自己最良値に対して）</td><td class="num" colspan="2">≧80%</td><td class="num mid">60〜80%</td><td class="num">&lt;60%</td><td class="num sev">測れない</td></tr>
+          <tr><td><b>SpO<sub>2</sub></b></td><td class="num" colspan="2">≧96%</td><td class="num mid">91〜95%</td><td class="num">≦90%</td><td class="num sev">≦90%</td></tr>
+          <tr><td><b>PaO<sub>2</sub></b></td><td class="num" colspan="2">正常</td><td class="num mid">&gt;60 mmHg</td><td class="num">≦60 mmHg</td><td class="num sev">≦60 mmHg</td></tr>
+          <tr><td><b>PaCO<sub>2</sub></b></td><td class="num" colspan="2">&lt;45 mmHg</td><td class="num mid">&lt;45 mmHg</td><td class="num">≧45 mmHg</td><td class="num sev">≧45 mmHg</td></tr>
+          <tr><td><b>増悪治療ステップ</b></td><td class="num" colspan="2">1</td><td class="num mid">2</td><td class="num">3</td><td class="num sev">4</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <p><b>数字以外の所見（日本 JGL2021 表22）</b></p>
+        <ul class="kp">
+          <li><b>喘鳴・胸苦しい</b>：動くと苦しい。動作はほぼふつう</li>
+          <li><b>軽度</b>：苦しいが横になれる。動作はやや困難</li>
+          <li><b>中等度</b>：苦しくて横になれない。動作はかなり困難で、歩くのがつらい</li>
+          <li><b>高度</b>：苦しくて動けない。歩けず、話すのもつらい</li>
+          <li><b>重篤</b>：呼吸の減弱・停止、チアノーゼ、錯乱、意識障害、失禁があり、話せず動けない。緊急の状態として扱う</li>
+        </ul>
+        <p class="derived">PEF などは気管支拡張薬を吸ったあとの値で見る。PaCO<sub>2</sub> は軽い増悪では過換気でふつう下がり、狭まりが進むと正常から高い値へ上がる（同じ表の注）。正常に見える PaCO<sub>2</sub> は安心材料にならない。</p>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>米国・国際の記載（日本との違いと補足）：どれも PEF と SpO<sub>2</sub> と会話で分けるが、段の境目の数字が違う</caption>
+        <thead><tr><th>資料</th><th>日本との違いと補足</th></tr></thead>
+        <tbody>
+          <tr><td><b>米国 EPR-3</b>（2007、2020 年版で変わっていない）</td><td>PEF の境目は ≥70%（軽症）・40〜69%（中等症）・&lt;40%（重症）・&lt;25%（生命を脅かす）で、日本より低い。SaO<sub>2</sub> は &gt;95%・90〜95%・&lt;90%。PaCO<sub>2</sub> ≥42 mmHg を呼吸不全の可能性とする（日本は 45 mmHg）。傾眠・混乱・胸腹部の奇異運動・喘鳴が聞こえない・徐脈は呼吸停止が迫るしるし（Figure 5-3）</td></tr>
+          <tr><td><b>国際 GINA 2026</b>（Box 9-6）</td><td>3段＋生命を脅かす。PEF・FEV<sub>1</sub> は &gt;70%（軽症）・50〜70%（中等症）・&lt;50%（重症）。SpO<sub>2</sub> は ≥94%・≥92%・&lt;92%。重症は話せない・呼吸数 &gt;30/分などの1つで決める。生命を脅かすしるしは傾眠・混乱・チアノーゼ・呼吸音がほとんど聞こえないこと</td></tr>
+        </tbody></table></div>
+
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>治療の目標と酸素</th><th>日本（JGL2024 表8・JGL2021）</th><th>米国（EPR-3）</th><th>国際（GINA 2026）</th></tr></thead>
+        <tbody>
+          <tr><td><b>酸素の目標</b></td><td>SpO<sub>2</sub> 95% 前後</td><td>SaO<sub>2</sub> ≥90%</td><td>92〜95%（成人の重症増悪では 93〜95% の調節酸素が 100% 酸素より生理学的な指標がよい）</td></tr>
+          <tr><td><b>治療の目標</b></td><td>PEF 80% 以上、SpO<sub>2</sub> &gt;95%、呼吸困難がなく体動・睡眠がふつう。1時間以内に届かなければステップアップを考える</td><td>FEV<sub>1</sub>・PEF ≥70% で症状が少ない</td><td>「軽症」の基準を満たし、SpO<sub>2</sub> ≥92%、PEF・FEV<sub>1</sub> &gt;70%</td></tr>
+          <tr><td><b>帰宅までの観察</b></td><td>最後の治療から 60分以上、PEF &gt;80% で安定（JGL2021）</td><td>最後の気管支拡張薬から 30〜60分</td><td>最後の SABA から少なくとも 1〜2時間</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の JGL2018 の本文は SpO<sub>2</sub> が 90% 未満なら 90% を保つよう酸素を増やすとしていたが、JGL2021 で 95% 前後を保つと改めた（JGL2021 の解説、アレルギー 73:322）。</p>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：変動を確かめ、似た病気を分ける</span></div><span class="fd__sum fdx">日本は気道可逆性・PEF の日内変動 20% 超・気道過敏性のどれか1つで診断し、なければ素因と炎症の組み合わせで診断して経過中に確かめる（JGL2021 図1）。可逆性の 12% かつ 200 mL は日本と GINA で同じ。FeNO だけでは決めない。似た病気の見分けの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>喘鳴は細い気道ならどこでも鳴るので、喘鳴があるだけでは喘息と言えません。喘息の気道は、時間で、また薬で狭さが変わります。その変動を数字で一度確かめておくと、あとで治療が効かないときに「本当に喘息か」を見直す手がかりになります。</p>
+      <!--FLOW:dx--><figure class="fc fc--ch" id="fcDx"><figcaption class="fc__cap"><b>症状だけで決めず、変動する気流制限を1つ確かめる</b><span>日本の JGL2021 図1 と GINA 2026 の基準。どちらも客観的所見で確かめる。日本は確かめられないとき炎症と素因の組み合わせで診断し、経過中に確かめ直す。GINA は治療中の人を減量・増量して確かめる手順を持つ。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（JGL2021 図1）</p><div class="fc__box"><span class="fc__t">喘息を疑う</span><span class="fc__sub">典型的な症状・問診・呼気性喘鳴</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">他疾患を除外する</span><span class="fc__sub">上気道・COPD・心不全・肺塞栓など</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>治療を優先する必要・緊急性？</span><small>喘鳴・呼吸困難、検査ができない</small></div><div class="fc__side"><span class="fc__yes"><span>あり</span></span><div class="fc__box fc__box--x"><span class="fc__t">喘息として治療し、反応を見る</span><span class="fc__sub">反応がなければ他疾患を再び除外</span></div></div></div><div class="fc__arrow"><span>なし</span></div><div class="fc__group"><p class="fc__or">JGL2021 図1：客観的所見を1つ、なければ炎症と素因の組み合わせ</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">客観的所見（1つでよい）</span><span class="fc__sub"><span class="addrs">気道可逆性<br>PEF の日内変動 &gt;20%<br>気道過敏性の亢進</span></span></div><div class="fc__box"><span class="fc__t">組み合わせで考える5つ</span><span class="fc__sub"><span class="addrs">アトピー素因<br>アレルギー疾患の合併<br>血中好酸球 &gt;300/µL<br>FeNO &gt;35 ppb<br>喀痰好酸球 3% 以上</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>客観的所見が1つある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>あり</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">喘息と診断</span><span class="fc__sub">治療への反応を評価する</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>なし</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">組み合わせがそろえば喘息と診断</span><span class="fc__sub">経過中に客観的所見を確かめる</span></div></div></div></div></div><p class="fc__foot">原図の注：診断は治療への反応で確かめ、反応が乏しければ診断を見直す（＊6）。組み合わせで診断したときは、経過中に気道可逆性・PEF の日内変動 &gt;20%・気道過敏性のどれかを確かめる（＊4）。JGL2024 で数字が変わったかは、このページでは確かめていない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GINA 2026 Box 1-2・1-4）</p><div class="fc__box"><span class="fc__t">呼吸器症状の病歴</span><span class="fc__sub">喘鳴・息切れ・胸苦しさ・咳</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">GINA Box 1-2：変動する気流制限の確かめ方（成人）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">気道可逆性</span><span class="fc__sub"><span class="addrs">SABA 吸入の 10〜15分後<br>FEV<sub>1</sub> が ≥12% かつ ≥200 mL 増える</span></span></div><div class="fc__box"><span class="fc__t">ほかの確かめ方</span><span class="fc__sub"><span class="addrs">PEF の日内変動の平均 &gt;10%（2週）<br>ICS 4週で FEV<sub>1</sub> ≥12% かつ ≥200 mL<br>気道過敏性試験</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>変動する気流制限を確かめた？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">喘息と診断し、治療を始める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>できない・陰性</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">Type 2 の所見で支持する</span><span class="fc__sub">FeNO &gt;50 ppb・好酸球が高い</span></div><div class="fc__arrow"><span>治療中なら</span></div><div class="fc__box fc__box--x"><span class="fc__t">減量・増量して確かめる</span><span class="fc__sub">FEV<sub>1</sub> 70% を境に分ける</span></div></div></div></div></div><p class="fc__foot">GINA の Box 1-2 は表で、このページで流れにした。米国 NAEPP 2020 は FeNO &gt;50 ppb を診断を支持する値、&lt;25 ppb を喘息らしくない値とし、FeNO だけで評価しないよう強く推奨する（推奨1・3）。治療中の確かめ方（Box 1-4）は、FEV<sub>1</sub> &gt;70% なら ICS 含有薬を減らして2〜4週後、&lt;70% なら1〜2か月増やして再評価する。</p></div></div></figure><!--/FLOW:dx-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>可逆性の基準は日本と GINA で同じ</b>：気管支拡張薬のあと FEV<sub>1</sub> が 12% 以上かつ 200 mL 以上増えれば陽性（日本 JGL2021 表8、GINA Box 1-2）。GINA は 15% 以上かつ 400 mL 以上ならより確かとし、若い男性などで見逃しが増えるため、成人では 2022 年に提案された「予測値の 10% 超」でなく今の基準を使い続ける。陰性でも喘息は否定できない</li>
+          <li><b>PEF の変動の境目は日本と GINA で数え方が違う</b>：日本は日内変動 20% 超を客観的所見とし（JGL2021 図1）、1日2回測った日内変動の正常上限は 8%（表21 の注）。GINA は2週間の朝夕の測定で1日の変動の平均 10% 超を陽性とする（Box 1-2）</li>
+          <li><b>FeNO は診断を支える所見で、単独では決めない</b>：日本は JGL2021 図1 で FeNO &gt;35 ppb を組み合わせの1つとし、同じ JGL2021 の表8 は正常を 37 ppb 以下とする。米国 NAEPP 2020 は、診断がはっきりしないときに補助として足すことを提案し（条件付き推奨、確実性 moderate）、&gt;50 ppb を支持、&lt;25 ppb を喘息らしくない値とする。FeNO だけでコントロールや増悪を評価しないよう強く推奨する（推奨3）。GINA は &gt;50 ppb を Type 2 喘息の支持とする</li>
+          <li><b>治療中の人は、減量か増量で確かめる</b>：GINA は症状があって変動が見えない人で、FEV<sub>1</sub> &gt;70% なら ICS 含有薬を減らして2〜4週後に、&lt;70% なら1〜2か月増やして再評価する（Box 1-4）。日本も、診断は治療への反応で確かめ、反応が乏しければ診断を見直すとする（JGL2021 図1 の注）</li>
+          <li><b>息切れと喘鳴は、心不全・肺塞栓・上気道でも出る</b>：JGL2021 は除外する他疾患に、上気道疾患（喉頭炎・声帯機能不全など）、中枢気道の病気、COPD、うっ血性心不全、肺血栓塞栓症、ACE 阻害薬の咳を挙げる。高齢者の初めての喘鳴は、<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全</a>（BNP・心エコー）と<a href="../急性肺塞栓症_AHA-ACC-ESC-JCS/急性肺塞栓症_クイックリファレンス.html#prob">急性肺塞栓症</a>（検査前確率）を先に考える</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：似た病気の見分け方（日本｜米国・国際）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>似た病気</th><th>喘息と違う手がかり</th><th>このページでの扱い</th></tr></thead>
+          <tbody>
+            <tr><td><b>COPD</b></td><td>喫煙歴があり、気流制限が治療後も残る。日本では 65歳以上の喘息の 18.4〜31.7% が COPD を合併する（JGL2020 §5.8.1）。GINA は ICS を含まない LABA・LAMA を喘息では使わないとし、喘息の要素があれば ICS を必須とする（第7章）</td><td>ACO（喘息と COPD の合併）は短く触れるだけ。COPD のページを次に作り、そこでくわしく扱う予定</td></tr>
+            <tr><td><b>急性心不全</b>（心臓喘息）</td><td>起坐呼吸・Ⅲ音・下腿浮腫、BNP・NT-proBNP の上昇、心エコーとX線でうっ血を見る。喘鳴だけでは区別できない</td><td><a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全の診断</a>の章</td></tr>
+            <tr><td><b>肺塞栓症</b></td><td>喘鳴が目立たず、低酸素のわりに胸部X線がきれい。危険因子と検査前確率で D ダイマー・造影 CT へ進む</td><td><a href="../急性肺塞栓症_AHA-ACC-ESC-JCS/急性肺塞栓症_クイックリファレンス.html#prob">急性肺塞栓症の検査前確率</a>の章</td></tr>
+            <tr><td><b>上気道の病気</b>（声帯機能不全・誘発性喉頭閉塞など）</td><td>吸気時に音がする運動時の呼吸困難、喉の締めつけ。GINA は吸気時の喘鳴、めまい・手足のしびれを伴う息切れ、胸痛、局所の喘鳴を喘息らしくない所見とする（Box 1-1 の周り）</td><td>日本は JGL2021 の除外する疾患に vocal cord dysfunction を挙げる。くわしい検査はこのページで扱わない</td></tr>
+            <tr><td><b>咳だけの人</b></td><td>咳喘息・アトピー咳嗽・好酸球性気管支炎・胃食道逆流など</td><td>咳喘息は10章</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>日本（JGL2021）</th><th>米国（NAEPP 2020）</th><th>国際（GINA 2026）</th></tr></thead>
+          <tbody>
+            <tr><td><b>気道可逆性</b></td><td>FEV<sub>1</sub> ≥12% かつ ≥200 mL</td><td class="none">2020 年版の推奨の行なし</td><td>FEV<sub>1</sub>・FVC ≥12% かつ ≥200 mL（≥15% かつ ≥400 mL でより確か）。スパイロがなければ PEF ≥20%</td></tr>
+            <tr><td><b>PEF の変動</b></td><td>日内変動 &gt;20%（診断）、正常上限 8%</td><td class="none">2020 年版の推奨の行なし</td><td>2週間の1日の変動の平均 &gt;10%</td></tr>
+            <tr><td><b>FeNO</b></td><td>&gt;35 ppb（図1）、正常 ≤37 ppb（表8）</td><td>&gt;50 ppb で支持、25〜50 ppb は慎重に、&lt;25 ppb は喘息らしくない（推奨1 の手引き）</td><td>&gt;50 ppb で Type 2 喘息を支持</td></tr>
+            <tr><td><b>血中好酸球</b></td><td>&gt;300/µL（図1）。300〜400/µL 以上で症状とコントロール不良のリスクが上がる（表8）</td><td class="none">このページで扱わない</td><td>基準範囲より高ければ Type 2 喘息を支持</td></tr>
+            <tr><td><b>喀痰好酸球</b></td><td>3% 以上（図1）、表8 は 2〜3% 以上</td><td class="none">このページで扱わない</td><td class="none">診断の基準には挙げない（重症喘息の Type 2 判定は ≥2%）</td></tr>
+          </tbody></table></div>
+        <p class="derived">GINA は検査前の休薬を、SABA 4時間以上、ホルモテロール・サルメテロール 24時間、インダカテロール・ビランテロール 36時間、LAMA 36〜48時間とする（Box 1-2）。FeNO は朝に低く、好酸球は朝に高い。JGL2024 で FeNO と好酸球の境目が変わったかは、このページでは確かめていない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="ctrl">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Severity &amp; control</span><span class="lg-secttl__jp">重症度とコントロールの評価</span></div><span class="fd__sum fdx">日本は JGL2021 表21 で良好・不十分・不良の3段に分け、不十分が3つ以上か増悪が月1回以上で不良とし、3〜6か月以上よければステップダウンを考える（JGL2024）。上げる前に手技と服薬を確かめる。米国 EPR-3 は「よい」の条件を全部満たすかで見て、GINA は4項目の数で分け、増悪の危険は別に見る。未治療の重症度の日米の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>治療を決めるのは、いまの症状だけでなく、これから増悪する危険です。日本は治療を始める前は症状で重症度を決め、治療を始めたあとはコントロール状態で治療を上げ下げします。上げる前に手技と服薬を確かめるのは、薬が届いていないだけのことが多いからです。</p>
+      <!--FLOW:ctrl--><figure class="fc fc--ch" id="fcCtrl"><figcaption class="fc__cap"><b>コントロールが悪ければ、上げる前に手技と服薬を確かめる</b><span>日本の JGL2024 と米国の EPR-3。どちらも症状・発作時の薬・活動・呼吸機能・増悪で評価する。日本は5つのうち3つ以上で不良と数え、米国は「よい」の条件を全部満たすかで見る。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JGL2024）</p><div class="fc__group"><p class="fc__or">JGL2024：5つのうち3つ以上か、増悪が月1回以上で「コントロール不良」</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状と薬</span><span class="fc__sub"><span class="addrs">喘息症状（日中・夜間）が週1回以上<br>増悪治療薬の使用が週1回以上<br>運動を含む活動制限がある</span></span></div><div class="fc__box"><span class="fc__t">呼吸機能</span><span class="fc__sub"><span class="addrs">FEV<sub>1</sub>・PEF が予測値か自己最良値の 80% 未満<br>PEF の日（週）内変動が 20% 以上</span></span></div><div class="fc__box"><span class="fc__t">増悪</span><span class="fc__sub"><span class="addrs">予定外受診・救急受診・入院を伴う増悪が月1回以上<br>（これだけで不良）</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>コントロール不良？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">手技とアドヒアランスを確かめる</span><span class="fc__sub">増悪因子・併存症も見る</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">治療をステップアップする</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">今の治療を続ける</span><span class="fc__sub">3〜6か月以上続けば減量を考える</span></div></div></div></div></div><p class="fc__foot">コントロール不良の定義は、厚労省の最適使用推進ガイドラインの注に JGL2024 から引用されたもの。「アドヒアランスを確認し、必要に応じ是正して治療をステップアップする」は表2 の注3、ステップダウンは表2 の注1（JGL2024、岐阜県協議会の転載で確認）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（EPR-3 Figure 15）</p><div class="fc__group"><p class="fc__or">EPR-3 Figure 15：「よくコントロール」の条件（全部を満たす）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状と薬</span><span class="fc__sub"><span class="addrs">症状 週2日以下<br>夜間覚醒 月2回以下<br>SABA 週2日以下<br>活動の制限なし</span></span></div><div class="fc__box"><span class="fc__t">数字</span><span class="fc__sub"><span class="addrs">FEV<sub>1</sub>・PEF &gt;80%<br>ACT 20点以上<br>経口ステロイドを要する増悪 年0〜1回</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>コントロールは？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>よい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">今の Step を続ける</span><span class="fc__sub">3か月以上よければ減量</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>不十分・非常に悪い</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">手技・服薬・環境・併存症を確かめる</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">1〜2段上げ、2〜6週で再評価</span><span class="fc__sub">非常に悪ければ短期の経口ステロイドも</span></div></div></div></div></div><p class="fc__foot">EPR-3 は「不十分」で1段上げて2〜6週、「非常に悪い」で1〜2段上げて2週で再評価する。GINA 2026 は過去4週の4項目（日中の症状 週2回超・夜間の覚醒・SABA 週2回超・活動の制限）の数で、0＝よい、1〜2＝部分的、3〜4＝不良と分ける（Box 2-2）。</p></div></div></figure><!--/FLOW:ctrl-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本は3段で評価し、「不十分」が3つ以上で「不良」</b>：良好は全部なし、不十分は1つ以上（症状・発作治療薬が週1回以上、活動制限、FEV<sub>1</sub>・PEF 80% 未満、PEF の変動 20% 以上、増悪が年1回以上）。増悪が月1回以上なら、それだけで不良とする（JGL2021 表21）。厚労省の最適使用推進ガイドラインが引く JGL2024 の定義は、症状・発作治療薬・活動制限・呼吸機能・PEF の変動の5項目のうち3つ以上か、増悪が月1回以上で不良とする（下の流れ図）</li>
+          <li><b>質問票の境目は日米でほぼ同じ</b>：日本は ACT 25点を完全、20〜24点を良好、19点以下を不良とし、ACQ は 0.75 以下が良好、1.5 以上が不良（JGL2021 表8）。米国 EPR-3 は ACT 20点以上を「よくコントロール」とする</li>
+          <li><b>症状が少なくても増悪の危険は別に見る</b>：GINA は SABA の使いすぎ、ICS が足りない、FEV<sub>1</sub> 60% 未満、挿管・ICU の既往、過去1年の重症増悪を危険因子とする（Box 2-2）</li>
+          <li><b>減らすのは、よい状態が続いてから</b>：日本は 3〜6か月以上コントロールされていればステップダウンを考える（JGL2024 表2 の注）。中用量以上の ICS で12週以上良好な人の ICS の減量は弱く推奨する（JGL2024 作成 WG の CQ6 報告、エビデンス C）。米国 EPR-3 は3か月以上よければ減らす</li>
+          <li><b>日本は JGL2024 で「臨床的寛解」の目安を採った</b>：経口ステロイドの連用がない、症状がコントロールされている（ACT 23点以上・ACQ 0.75 以下など）、増悪がない、呼吸機能が最適化されている、の4つが1年続く状態（Nagase ら 2026、JGL2024 の定義の解説）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：治療前の重症度と、GINA の4項目（日本｜米国｜国際）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>未治療の重症度</th><th>日本（JGL2024 表1・JGL2021 表17）</th><th>米国（EPR-3 Figure 14）</th></tr></thead>
+          <tbody>
+            <tr><td><b>重症持続型</b>（日本ステップ4・米国 Step 4〜5）</td><td>増悪症状が毎日ある、夜間症状がしばしば、日常生活が困難。FEV<sub>1</sub>・PEF &lt;60%、PEF の変動 &gt;30%</td><td>一日中の症状、夜間覚醒が週7回のことも、SABA 1日数回。FEV<sub>1</sub> &lt;60%</td></tr>
+            <tr><td><b>中等症持続型</b>（日本ステップ3・米国 Step 3）</td><td>症状が毎日、SABA がほぼ毎日、夜間症状が週1回以上。FEV<sub>1</sub>・PEF 60〜80%、変動 &gt;30%</td><td>毎日の症状、夜間覚醒が週1回超。FEV<sub>1</sub> &gt;60% かつ &lt;80%</td></tr>
+            <tr><td><b>軽症持続型</b>（日本ステップ2・米国 Step 2）</td><td>症状が週1回以上だが毎日ではない、夜間症状が月2回以上。FEV<sub>1</sub>・PEF ≥80%、変動 20〜30%</td><td>症状が週2日超で毎日ではない、夜間覚醒が月3〜4回。FEV<sub>1</sub> &gt;80%</td></tr>
+            <tr><td><b>軽症間欠型</b>（日本ステップ1・米国 Step 1）</td><td>症状が週1回未満で軽く短い、夜間症状が月2回未満。FEV<sub>1</sub>・PEF ≥80%、変動 &lt;20%</td><td>症状が週2日以下、夜間覚醒が月2回以下。FEV<sub>1</sub> &gt;80%</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本は、どれか1つの所見か測定値で重症度を決める（JGL2021 表17 の注）。米国は、経口ステロイドを要する増悪が年2回以上なら症状が軽くても持続型として扱ってよいとする。日本は治療中の人の重症度を、今の治療ステップと残っている症状の組み合わせで決める（JGL2024 表2）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>GINA 2026 Box 2-2 の4項目を、このページで表に作り直した</caption>
+          <thead><tr><th>国際 GINA 2026 Box 2-2（過去4週）</th><th>当てはまるか</th></tr></thead>
+          <tbody>
+            <tr><td>日中の症状が週2回を超える</td><td rowspan="4">0個＝よくコントロール<br>1〜2個＝部分的<br>3〜4個＝コントロール不良</td></tr>
+            <tr><td>喘息で夜に目が覚める</td></tr>
+            <tr><td>症状のために SABA を週2回を超えて使う</td></tr>
+            <tr><td>喘息で活動が制限される</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="step">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Stepwise treatment</span><span class="lg-secttl__jp">長期管理の治療ステップ</span></div><span class="fd__sum fdx">日本の治療ステップは4段で、どの段も ICS が基本（症状がまれ、月1回未満なら SABA だけも可）。発作時は SABA で、維持と頓用に使えるのはシムビコートの SMART だけ。GINA は SABA 単独を勧めず ICS を含む頓用を好み、米国 NAEPP は Step 1 だけ SABA 単独を残す。ICS の用量と長期管理薬の量の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>喘息の症状は平滑筋の収縮で出ますが、増悪と喘息死を減らすのは炎症を抑える ICS です（1分でわかるの模式図）。だから日本も GINA も、どの段にも ICS を入れます。国ごとに分かれるのは、発作時に吸う薬に ICS を含めるかどうかです。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>軽い段から重い段へ。段の対応は目安で、このページで並べた</caption>
+        <thead><tr><th>段</th><th>日本（JGL2024、4段）</th><th>米国（NAEPP 2020、12歳以上）</th><th>国際（GINA 2026）</th></tr></thead>
+        <tbody>
+          <tr><td><b>いちばん軽い</b>（日本1・米国1・GINA 1）</td><td>低用量 ICS。使えなければ LTRA かテオフィリン徐放製剤。症状がまれなら長期管理薬なしで SABA だけも可（月1回未満の目安は JGL2021）</td><td>頓用 SABA だけ</td><td>Track 1：頓用の低用量 ICS-ホルモテロールだけ（AIR）<br>Track 2：頓用で ICS と SABA を一緒に吸う</td></tr>
+          <tr><td><b>2段目</b>（日本2・米国2・GINA 2）</td><td>低〜中用量 ICS。不十分なら LABA・LAMA・LTRA・テオフィリン徐放製剤のどれか1剤を足す</td><td>毎日の低用量 ICS＋頓用 SABA、または頓用で ICS と SABA を続けて吸う</td><td>Track 1：1段目と同じ<br>Track 2：毎日の低用量 ICS</td></tr>
+          <tr><td><b>3段目</b>（日本3・米国3〜4・GINA 3〜4）</td><td>中〜高用量 ICS に、LABA・LAMA・LTRA・テオフィリン徐放製剤の1剤か複数。コントロール不良なら抗IL-4Rα抗体・抗TSLP抗体も</td><td>SMART：低用量（Step 3）・中用量（Step 4）の ICS-ホルモテロールを維持と頓用に</td><td>Track 1：MART（低用量・中用量）<br>Track 2：毎日の ICS-LABA（低用量・中用量）</td></tr>
+          <tr><td><b>いちばん重い</b>（日本4・米国5〜6・GINA 5）</td><td>高用量 ICS に複数を足す。抗IgE・抗IL-5・抗IL-5Rα・抗IL-4Rα・抗TSLP 抗体、経口ステロイド（短期の間欠投与が原則）</td><td>中〜高用量 ICS-LABA＋LAMA（Step 5）。Step 6 は経口ステロイドを足す。Step 5・6 で生物学的製剤を考えるとするが、個別の推奨はない</td><td>LAMA を足す、表現型の評価に紹介、生物学的製剤を考える</td></tr>
+          <tr><td><b>発作時の薬</b></td><td>SABA。シムビコートで長期管理中なら同じ薬（SMART）</td><td>SABA（Step 3・4 は ICS-ホルモテロール）</td><td>Track 1：ICS-ホルモテロール<br>Track 2：ICS-SABA か SABA</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本はどの段でも、ダニアレルギー（特にアレルギー性鼻炎の合併）で安定期の %FEV<sub>1</sub> が 70% 以上ならアレルゲン免疫療法を考える（JGL2024 図1 の注*2）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>SABA だけの治療は、日米国際で扱いがいちばん違う</b>：GINA 2026 は成人に SABA だけの治療を勧めない（p.93）。症状がまれな人でも重い増悪が起き、SABA だけで治療した人は ICS を使う人より喘息死と緊急受診が多いため。米国 NAEPP 2020 は間欠型（Step 1）の好ましい治療として頓用 SABA を残す。日本は SABA だけでよいのを症状が月1回未満の人に限り、月1回以上なら低用量 ICS にする（JGL2021）</li>
+          <li><b>SMART は日本でもシムビコートでできる</b>：維持で1回1〜2吸入を1日2回使っている人に限り、発作時に1吸入、数分たっても続けばさらに1吸入する。1回の発作で6吸入まで、1日は通常8吸入まで、一時的に12吸入まで（シムビコート添付文書 6・7）。米国 NAEPP は Step 3・4 の好ましい治療とし（推奨12、強い推奨・確実性 high）、1日12吸入（ホルモテロール 54 µg）を上限とする。米国のシムビコートのラベルに SMART は入っていない</li>
+          <li><b>症状のあるときだけ ICS-ホルモテロールを吸う方法（AIR）は、日本では使えない</b>：GINA は Step 1〜2 の好ましい治療とし、SABA だけより重症増悪を 55%、救急受診・入院を 65% 減らすとする（Box 4-8A）。JGL2024 作成 WG は「本邦では適用がない」と書き、日本の軽症喘息にも有益な選択肢となりうると考察した（CQ3 報告、2025）</li>
+          <li><b>LABA と LAMA のどちらを足すかは、日米で温度差がある</b>：日本の WG は、どちらがよいかは判断できず、一方の副作用が出れば他方に替えられるとした（アレルギー 72:1158）。米国 NAEPP は ICS に LAMA より LABA を足すことを提案する（推奨14、条件付き）。日本で喘息の効能がある LAMA 単剤はスピリーバのレスピマットだけ（吸入用カプセルは COPD だけ）</li>
+          <li><b>LTRA とテオフィリンは、日本で選択肢に残る</b>：日本はステップ1〜4 に LTRA とテオフィリン徐放製剤を並べる。GINA は LTRA を ICS より弱いとし、ICS＋徐放テオフィリンは効果が乏しく安全性に懸念があるとする。モンテルカストには米国で 2020 年に精神神経系の副作用の枠付き警告が出た（NAEPP 2020 の注、JGL2021 も注意を書く）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：ICS の低・中・高用量と、日本の吸入薬の量</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>ICS 単剤（1日量）</th><th>低用量</th><th>中用量</th><th>高用量</th></tr></thead>
+          <tbody>
+            <tr><td>ベクロメタゾン（キュバール）・フルチカゾンプロピオン酸（フルタイド）・シクレソニド（オルベスコ）・モメタゾン（アズマネックス）</td><td class="num">100〜200 µg</td><td class="num">400 µg</td><td class="num">800 µg</td></tr>
+            <tr><td>ブデソニド（パルミコート）</td><td class="num">200〜400 µg</td><td class="num">800 µg</td><td class="num">1,600 µg</td></tr>
+            <tr><td>フルチカゾンフランカルボン酸（アニュイティ）</td><td class="num">100 µg</td><td class="num">100 か 200 µg</td><td class="num">200 µg</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本 JGL2024 表4（岐阜県協議会の転載で確認。JGL2021 表14 と同じ）。添付文書の成人の1日最大量は、フルタイド・オルベスコ・アズマネックス・キュバールが 800 µg、パルミコートが 1,600 µg。オルベスコは 800 µg のとき1日2回に分ける。GINA 2026 の用量表（Box 4-2）は製剤の粒子の大きさで分けており、日本の表と数字が違う（例：ブデソニドの高用量は &gt;800 µg）。どちらも同じ効き目の量を並べた表ではない。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>配合剤（日本 JGL2024 表5・6）</th><th>低用量</th><th>中用量</th><th>高用量</th></tr></thead>
+          <tbody>
+            <tr><td>ブデソニド/ホルモテロール（シムビコート）</td><td>1吸入1日2回</td><td>2吸入1日2回</td><td>4吸入1日2回</td></tr>
+            <tr><td>フルチカゾン/サルメテロール（アドエア ディスカス）</td><td>100 製剤 1吸入1日2回</td><td>250 製剤 1吸入1日2回</td><td>500 製剤 1吸入1日2回</td></tr>
+            <tr><td>フルチカゾン/ホルモテロール（フルティフォーム）</td><td>50 製剤 2吸入1日2回</td><td>125 製剤 2吸入1日2回</td><td>125 製剤 4吸入1日2回</td></tr>
+            <tr><td>フルチカゾンフランカルボン酸/ビランテロール（レルベア）</td><td>100 製剤 1日1回</td><td>100 か 200 製剤 1日1回</td><td>200 製剤 1日1回</td></tr>
+            <tr><td>モメタゾン/インダカテロール（アテキュラ）</td><td>低用量カプセル 1日1回</td><td>中用量カプセル 1日1回</td><td>高用量カプセル 1日1回</td></tr>
+            <tr><td>3剤：フルチカゾンフランカルボン酸/ウメクリジニウム/ビランテロール（テリルジー）</td><td>100 製剤 1日1回</td><td>100 か 200 製剤 1日1回</td><td>200 製剤 1日1回</td></tr>
+            <tr><td>3剤：モメタゾン/グリコピロニウム/インダカテロール（エナジア）</td><td class="none">低用量の製剤なし</td><td>中用量カプセル 1日1回</td><td>高用量カプセル 1日1回</td></tr>
+          </tbody></table></div>
+        <p class="derived">アテキュラの高用量は JGL2024 の初刷で「中用量」と誤記され、正誤表（2025-12-23）で直った。アドエアの COPD の効能は 250 ディスカスと 125 エアゾールだけ、レルベア・テリルジーの COPD の効能は 100 製剤だけ（各添付文書）。LAMA を含む薬（スピリーバ・テリルジー・エナジア）は閉塞隅角緑内障と前立腺肥大などによる排尿障害で禁忌。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>そのほかの長期管理薬（日本の添付文書）</th><th>成人の喘息の量</th></tr></thead>
+          <tbody>
+            <tr><td>チオトロピウム（スピリーバ レスピマット）</td><td>1.25 µg 製剤を1回2吸入、1日1回。重症度に応じて 2.5 µg 製剤を1回2吸入</td></tr>
+            <tr><td>モンテルカスト（シングレア・キプレス）</td><td>10 mg を1日1回、就寝前</td></tr>
+            <tr><td>プランルカスト（オノン）</td><td>1日 450 mg を朝夕2回に分ける</td></tr>
+            <tr><td>テオフィリン徐放（テオドール）</td><td>1回 200 mg を1日2回。血中濃度を見ながら使う</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>ICS-ホルモテロールを維持と頓用に使う量</th><th>日本（シムビコート添付文書）</th><th>米国（NAEPP 2020、12歳以上）</th><th>国際（GINA 2026 Box 4-8B）</th></tr></thead>
+          <tbody>
+            <tr><td><b>維持</b></td><td>1回1〜2吸入を1日2回（頓用を足せるのはこの人だけ）</td><td>1〜2吸入を1日1〜2回</td><td>Step 3：1吸入1日2回（か1回）、Step 4〜5：2吸入1日2回</td></tr>
+            <tr><td><b>頓用</b></td><td>1吸入、数分で続けばさらに1吸入。1回の発作で6吸入まで</td><td>1〜2吸入</td><td>1吸入、足りなければ数分後にもう1吸入</td></tr>
+            <tr><td><b>1日の量</b></td><td>通常8吸入まで、一時的に12吸入まで</td><td>12吸入（ホルモテロール 54 µg）まで</td><td>24時間で計12吸入を超えたら受診（「上限」の言い方は 2026 年版でやめた）</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国と GINA の量はホルモテロール 4.5 µg/吸入（ブデソニド/ホルモテロール 160/4.5 µg）で数える。サルメテロールを含む配合剤で維持している人に、ICS-ホルモテロールを発作時に使わない（NAEPP 2020・GINA）。GINA 2026 は Track 2 に ICS-SABA の頓用（米国の Airsupra：18歳以上）を加えたが、日本に ICS-SABA の配合剤はない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="inhaler">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Inhalers</span><span class="lg-secttl__jp">吸入器の選び方と手技</span></div><span class="fd__sum fdx">吸入薬は肺に届いた分しか効かないので、日本も GINA も治療を強める前に手技とアドヒアランスを確かめる。押す動作と吸う力で pMDI・DPI・SMI を選び（JGL2021）、ICS のあとはうがいをし、1日1回の配合剤は1回を超えて使わない（添付文書）。吸入器の種類と日本の主な製剤の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>吸入薬は、肺に届いた分しか効きません。同じ薬でも、吸入器の使い方を誤れば効かない薬と同じです。だから日本も GINA も、治療を強める前に、手技とアドヒアランスを確かめることを求めます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>吸入器</th><th>しくみ</th><th>向く人・気をつけること</th><th>日本の主な製剤</th></tr></thead>
+        <tbody>
+          <tr><td><b>pMDI</b>（加圧式定量噴霧吸入器）</td><td>ボンベを押して霧を出し、それに合わせて吸う</td><td>押すと吸うを合わせにくい人はスペーサーを使う。懸濁剤は毎回吸う直前に振る（GINA 2026）</td><td>サルタノール・メプチンエアー・キュバール・オルベスコ・フルタイド エアゾール・アドエア エアゾール・フルティフォーム</td></tr>
+          <tr><td><b>DPI</b>（ドライパウダー吸入器）</td><td>自分で勢いよく吸って粉を出す</td><td>吸う力が要る。合わせる手間はない</td><td>パルミコート・シムビコート（タービュヘイラー）、フルタイド・アドエア（ディスカス）、アズマネックス、アニュイティ・レルベア・テリルジー（エリプタ）、アテキュラ・エナジア（カプセル）</td></tr>
+          <tr><td><b>SMI</b>（ソフトミスト吸入器）</td><td>ゆっくり出る霧を吸う</td><td>吸う力が弱くても使える</td><td>スピリーバ レスピマット</td></tr>
+          <tr><td><b>ネブライザー</b></td><td>薬液を霧にして、ふつうの呼吸で吸う</td><td>救急で使う。軽症〜中等症の増悪では pMDI＋スペーサーと同じくらい効く（GINA、EPR-3）</td><td>ベネトリン吸入液・メプチン吸入液</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>吸入器は、吸う力と合わせる力で選ぶ</b>：日本の JGL2021 は、吸入と押す動作を合わせられるか、勢いよく吸えるかで吸入器を選ぶフローチャートと、手技 → アドヒアランス → コントロールの順に確かめる吸入指導の進め方を新しく載せた（JGL2021 の解説、日内会誌 113:1418）</li>
+          <li><b>ICS を含む吸入薬のあとは、うがいをする</b>：日本の添付文書はすべて、吸入後のうがい（難しければ口をすすぐ）を求める。口腔カンジダと声がれを防ぐため</li>
+          <li><b>1日1回の配合剤は1回を超えて使わない</b>：レルベア・アテキュラ・テリルジー・エナジアは1日1回の薬で、発作時に足さない（各添付文書）</li>
+          <li><b>手技は受診のたびに見せてもらう</b>：生物学的製剤を考える前に、ICS とその他の長期管理薬のアドヒアランスと吸入手技が良好であることを確かめる（厚労省の最適使用推進ガイドライン、3剤とも）</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="severe">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Severe asthma</span><span class="lg-secttl__jp">重症喘息と生物学的製剤</span></div><span class="fd__sum fdx">日本は、高用量 ICS・LABA に追加薬を要するか、それでも不良で、誤診・手技・服薬・増悪因子・併存症に対応しても不良なら重症喘息とし、ステップ3 以上で不良なら紹介を考え、好酸球 150/µL と FeNO 25 ppb で候補を絞る（手引き 2025）。GINA は好酸球 ≥150/µL・FeNO ≥20 ppb などで Type 2。薬ごとの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>高用量の ICS でもよくならない人の多くは、本当は手技・アドヒアランス・増悪因子・併存症・誤診のどれかが原因です。それを直してもよくならない人が重症喘息で、その多くは好酸球が関わる Type 2 炎症を持ちます。生物学的製剤は、この炎症の経路の1か所を止める薬です。</p>
+      <!--FLOW:bio--><figure class="fc fc--ch" id="fcBio"><figcaption class="fc__cap"><b>好酸球と FeNO の高さで、生物学的製剤の候補を絞る</b><span>日本の分子標的治療の手引き 2025 と GINA 2026。どちらも、まず重症喘息かを確かめ、Type 2 の所見で選ぶ。日本は好酸球 150/µL と FeNO 25 ppb の2つの軸、GINA は好酸球 ≥150/µL・FeNO ≥20 ppb などのどれかで Type 2 と考える。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（分子標的治療の手引き 2025 図14A）</p><div class="fc__box"><span class="fc__t">重症喘息と確かめる</span><span class="fc__sub">診断・手技・アドヒアランス・増悪因子</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">2つの軸で分ける（手引き 2025 図14A）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">血中好酸球</span><span class="fc__sub"><span class="addrs">150/µL 以上か、未満か<br>1,500/µL 以上なら別の病気を除外</span></span></div><div class="fc__box"><span class="fc__t">FeNO</span><span class="fc__sub"><span class="addrs">25 ppb 以上か、未満か</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>血中好酸球 150/µL 以上？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">抗IL-5・抗IL-5Rα を含む候補から選ぶ</span><span class="fc__sub">抗IL-4Rα・抗TSLP・抗IgE も候補</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__q"><span>FeNO 25 ppb 以上？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">抗IL-4Rα・抗TSLP・抗IgE</span><span class="fc__sub">抗IgE は通年性抗原の感作時</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">抗TSLP・抗IgE</span><span class="fc__sub">抗IgE は通年性抗原の感作時</span></div></div></div></div></div></div></div></div></div><p class="fc__foot">原図は好酸球（横）と FeNO（縦）の4つの区画の図で、このページで問いの順にした。好酸球が多い区画では FeNO の高低で候補が変わらない。相対的に好酸球が高ければ抗IL-5・抗IL-5Rα、FeNO が高いか鼻茸を伴う慢性副鼻腔炎があれば抗IL-4Rα を優先して考える（＊3・＊6）。手引き 2025 より新しい抗IL-5 抗体のデペモキマブ（26週ごと）は原図にない。保険で使う条件は薬ごとに違う（くわしくの表）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GINA 2026 Box 8-3・8-4）</p><div class="fc__box"><span class="fc__t">重症喘息と確かめる</span><span class="fc__sub">手技・服薬を直しても不良</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>Type 2 の所見がある？</span><small>好酸球 ≥150/µL・FeNO ≥20 ppb・喀痰好酸球 ≥2%・アレルゲンで悪化</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ICS の増量・追加薬を試し、使えれば生物学的製剤</span><span class="fc__sub">抗IgE・抗IL-5/5R・抗IL-4Rα・抗TSLP。過去1年の増悪などで選ぶ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">LAMA・低用量アジスロマイシン、抗TSLP</span><span class="fc__sub">経口ステロイドの維持なら抗IL-4Rα（抗TSLP はこの場合の証拠が足りない）</span></div></div></div></div></div><p class="fc__foot">Box 8-3 の値は「生物学的製剤の適応基準ではない」と注記がある。好酸球・FeNO が高くなければ、経口ステロイドをやめて1〜2週後か、できるだけ少ない量のときに3回まで測り直す。Box 8-3 の手順（アドヒアランスの確認、ICS を3〜6か月増やす、追加薬、生物学的製剤が使えるか）をまとめて1つの箱にした。4か月以上試して効果を判定する。米国 NAEPP 2020 は Step 5・6 で生物学的製剤を考えるとだけ書き、個別の推奨は出していない（Figure I.d の注）。</p></div></div></figure><!--/FLOW:bio-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>まず重症喘息かを確かめる</b>：日本の難治性喘息診断と治療の手引き 第2版（2023）は、高用量 ICS と LABA に加えて LTRA・テオフィリン・LAMA・経口ステロイド・生物学的製剤を要するか、それでもコントロール不良で、しかも誤診・手技・アドヒアランス・増悪因子（アレルゲン・NSAIDs・β遮断薬・たばこの煙）・併存症（鼻・副鼻腔の病気、肥満、N-ERD、COPD）に十分に対応しても不良な喘息とする。GINA も、手技やアドヒアランスを直して大きくよくなるなら重症と呼ばない</li>
+          <li><b>専門医への紹介は、日本はステップ3 以上で不良のとき</b>：JGL2021 は、治療ステップ3 以上でもコントロール不良なら専門医への紹介を考えるとする。米国 NAEPP は Step 4 以上で専門医に相談し、Step 3 から相談を考える。GINA は、Step 4 で手技と服薬が正しいのに症状が残る、経口ステロイドのコースが年2回以上などで紹介する（Box 3-8）</li>
+          <li><b>経口ステロイドをくり返すなら、早めに生物学的製剤を考える</b>：日本の分子標的治療の手引き 2025 は、プレドニゾロンの平均が 5 mg/日に満たなくても、また全身ステロイドを年2回以上追加して使うときも、生物学的製剤を検討するとする</li>
+          <li><b>日本の保険の条件は薬ごとに違う</b>：デュピルマブ・テゼペルマブ・デペモキマブは厚労省の最適使用推進ガイドラインで、中用量か高用量の ICS とその他の長期管理薬を使ってもコントロール不良の人が対象（中用量 ICS との併用は、高用量に増やせないと医師が判断した場合に限る）。メポリズマブ・ベンラリズマブは添付文書で、高用量 ICS とその他の長期管理薬を使っても全身ステロイドなどを要する増悪をきたす人に追加する。オマリズマブは添付文書で、高用量 ICS と複数の薬でも症状が安定せず、通年性吸入抗原が陽性で、体重と総 IgE が基準を満たす人に追加する。増悪の回数の条件も薬ごとに違う（くわしくの表）</li>
+          <li><b>効いたかは決めた期間で判定する</b>：GINA は少なくとも4か月試して評価し、はっきりしなければ6〜12か月に延ばす。日本の最適使用推進ガイドライン（デュピルマブ・テゼペルマブ・デペモキマブ）は、1年程度で効果を確かめ、効かなければ漫然と続けないとする</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：6つの生物学的製剤と、日本の保険の条件</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（日本の商品名）</th><th>日本の対象（手引き 2025 表4）</th><th>投与（喘息、成人）</th><th>国際（GINA Box 8-4）の典型的な基準</th></tr></thead>
+          <tbody>
+            <tr><td><b>抗IgE</b>：オマリズマブ（ゾレア）</td><td>通年性吸入抗原に感作され、血清総 IgE 30〜1,500 IU/mL（体重 20〜150 kg は添付文書の換算表。範囲内でも体重と IgE の組み合わせによっては投与できない）</td><td>体重と総 IgE の表で量と間隔を決める</td><td>感作あり、総 IgE と体重が範囲内、過去1年に増悪</td></tr>
+            <tr><td><b>抗IL-5</b>：メポリズマブ（ヌーカラ）</td><td>好酸球 150/µL 以上、か過去12か月に 300/µL 以上</td><td>100 mg を4週ごと</td><td>過去1年に増悪、好酸球（例 ≥150/µL か ≥300/µL）</td></tr>
+            <tr><td><b>抗IL-5Rα</b>：ベンラリズマブ（ファセンラ）</td><td>同上</td><td>30 mg を8週ごと（はじめの3回は4週ごと）。自己注射は手引きの表で不可</td><td>同上</td></tr>
+            <tr><td><b>抗IL-4Rα</b>：デュピルマブ（デュピクセント）</td><td>好酸球 150/µL 以上か FeNO 25 ppb 以上</td><td>初回 600 mg、その後 300 mg を2週ごと</td><td>過去1年に増悪、好酸球 ≥150 かつ ≤1,500/µL、または FeNO ≥25 ppb、または経口ステロイドの維持</td></tr>
+            <tr><td><b>抗TSLP</b>：テゼペルマブ（テゼスパイア）</td><td>重症喘息（バイオマーカーの条件なし）</td><td>210 mg を4週ごと</td><td>過去1年に増悪</td></tr>
+            <tr><td><b>抗IL-5</b>：デペモキマブ</td><td>手引き 2025 の表にはない（承認が新しい）。最適使用推進ガイドラインは、開始時に好酸球 150/µL 以上か、過去12か月に 300/µL 以上</td><td>100 mg を26週ごと</td><td>—（Box 8-4 の典型的な基準にない）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>厚労省 最適使用推進ガイドライン（気管支喘息）</th><th>増悪の条件</th><th>バイオマーカー</th></tr></thead>
+          <tbody>
+            <tr><td>デュピルマブ（2025-12 改訂）</td><td>全身ステロイドなどが必要な増悪が年1回以上</td><td>基準値はないが、好酸球・FeNO・総 IgE などを1つ以上測り、値と臨床成績を考えて選ぶ</td></tr>
+            <tr><td>テゼペルマブ（2026-02 改訂）</td><td>年2回以上</td><td>条件なし</td></tr>
+            <tr><td>デペモキマブ（抗IL-5、26週ごと。2026-12 改訂）</td><td>年2回以上</td><td>開始時に好酸球 150/µL 以上、か過去12か月に 300/µL 以上</td></tr>
+          </tbody></table></div>
+        <p class="derived">オマリズマブ・メポリズマブ・ベンラリズマブには、喘息の最適使用推進ガイドラインがない（PMDA の一覧、2026-12 確認）。添付文書の効能は、ゾレア・ヌーカラ・ファセンラが「既存治療によっても喘息症状をコントロールできない難治の患者に限る」、デュピクセント・テゼスパイアが「重症又は難治の患者に限る」。ヌーカラ・ファセンラの添付文書に好酸球の数値の基準はない。血中好酸球 1,500/µL 以上では血液疾患・寄生虫・ほかの好酸球増加症を除外する（手引き 2025 図14 の注）。GINA は好酸球 300/µL 以上で寄生虫などを探し、1,500/µL 以上で EGPA などを考える。ERS/ATS 2020 の推奨（抗IL-5 の開始は好酸球 ≥150/µL、抗IgE は好酸球 ≥260/µL・FeNO ≥19.5 ppb で効きやすい、チオトロピウム、長期のマクロライド、抗IL-4/13）は抄録で確かめた範囲で、推奨の強さは確かめていない。アジスロマイシンに日本で喘息の効能はない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="exac">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Exacerbation</span><span class="lg-secttl__jp">増悪の治療</span></div><span class="fd__sum fdx">日本は増悪強度（表22）で治療ステップ1〜4 を決め、軽度は SABA 吸入、中等度以上は SABA の反復・全身ステロイド・酸素（SpO2 95% 前後）で始め、1時間で目標に届かなければステップアップを考える（表8）。GINA は生命を脅かすしるしを先に分ける。Mg は日本の表になく、アミノフィリンは日本だけ残す。薬の量の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>増悪の気道は、平滑筋の収縮に加えて、むくみと痰でも狭くなっています。SABA は収縮をゆるめますが、むくみと炎症を引かせるのは全身ステロイドで、効き始めるまで数時間かかります。だから最初の1時間で SABA と全身ステロイドを同時に始めます。</p>
+      <!--FLOW:exac--><figure class="fc fc--ch" id="fcExac"><figcaption class="fc__cap"><b>強さで治療の段を決め、1時間で目標に届くかを見る</b><span>日本の JGL2021・2024 と GINA 2026。どちらも呼吸困難・会話・PEF・SpO<sub>2</sub> で強さを決め、中等度以上では SABA の反復と全身ステロイドを始める。日本は5段の強さを治療ステップ1〜4 に結びつけ、GINA は4段で治療を書き分ける。境目の数字が違う（日本 PEF 80%・60%、GINA 70%・50%）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JGL2024 増悪治療ステップ）</p><div class="fc__group"><p class="fc__or">JGL2021 表22：呼吸困難の程度で決める（混じれば重いほう）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">喘鳴・胸苦しい／軽度</span><span class="fc__sub"><span class="addrs">横になれる<br>PEF ≥80%<br>SpO<sub>2</sub> ≥96%</span></span></div><div class="fc__box"><span class="fc__t">中等度</span><span class="fc__sub"><span class="addrs">苦しくて横になれない<br>PEF 60〜80%<br>SpO<sub>2</sub> 91〜95%</span></span></div><div class="fc__box"><span class="fc__t">高度</span><span class="fc__sub"><span class="addrs">苦しくて動けない<br>PEF &lt;60%・SpO<sub>2</sub> ≤90%<br>PaCO<sub>2</sub> ≥45 mmHg</span></span></div><div class="fc__box"><span class="fc__t">重篤</span><span class="fc__sub"><span class="addrs">チアノーゼ・意識障害<br>話せず動けない<br>呼吸の減弱・停止</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>増悪強度は？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>喘鳴・軽度：ステップ1</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">SABA を吸入する</span><span class="fc__sub">pMDI 1〜2 パフ、20分おきに2回まで</span></div><div class="fc__arrow"><span>効果が乏しい</span></div><div class="fc__box fc__box--x"><span class="fc__t">経口ステロイド・救急受診</span><span class="fc__sub">PSL 0.5 mg/kg 相当の処方も可</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>中等度以上：ステップ2〜4</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">SABA ネブライザーを反復する</span><span class="fc__sub">20〜30分おき、脈拍 130/分以下</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">全身ステロイドと酸素</span><span class="fc__sub">SpO<sub>2</sub> 95% 前後を目標</span></div><div class="fc__arrow"><span>1時間で届かない</span></div><div class="fc__box fc__box--x"><span class="fc__t">ステップアップを考える</span><span class="fc__sub">入院の目安は9章（中等度・高度で時間が違う）。重篤は挿管・ICU</span></div></div></div></div></div><p class="fc__foot">表22 は JGL2021（英語版）、表8 は JGL2024（岐阜県協議会の転載）で確かめた。治療の目標は PEF 80% 以上・SpO<sub>2</sub> &gt;95% で、1時間以内に届かなければステップアップを考える。表8 は SABA のほか、短時間作用性抗コリン薬の吸入、アミノフィリン点滴、0.1% アドレナリン皮下注も「使用可」とする。入院の目安は9章。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（GINA 2026 Box 9-6）</p><div class="fc__group"><p class="fc__or">GINA Box 9-6：重症は1つでも当てはまれば</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">軽症</span><span class="fc__sub"><span class="addrs">文で話せる・横になれる<br>SpO<sub>2</sub> ≥94%<br>PEF・FEV<sub>1</sub> &gt;70%</span></span></div><div class="fc__box"><span class="fc__t">中等症</span><span class="fc__sub"><span class="addrs">句で話す・座りたがる<br>SpO<sub>2</sub> ≥92%<br>PEF・FEV<sub>1</sub> 50〜70%</span></span></div><div class="fc__box"><span class="fc__t">重症</span><span class="fc__sub"><span class="addrs">話せない・横になれない<br>SpO<sub>2</sub> &lt;92%・呼吸数 &gt;30/分<br>PEF・FEV<sub>1</sub> &lt;50%</span></span></div><div class="fc__box"><span class="fc__t">生命を脅かす</span><span class="fc__sub"><span class="addrs">傾眠・混乱<br>チアノーゼ<br>呼吸音がほとんど聞こえない</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>生命を脅かすしるしがある？</span><small>傾眠・混乱・チアノーゼ・呼吸音がほとんど聞こえない</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">すぐ治療し、ICU・麻酔科を呼ぶ</span><span class="fc__sub">ネブライザーで SABA＋イプラトロピウム、100% 酸素、全身ステロイド、静脈路、Mg 静注</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__q"><span>重症度は？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>軽症・中等症</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">SABA を吸入する</span><span class="fc__sub">中等症はイプラトロピウムを足し、全身ステロイドを始める</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>重症</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">SABA＋イプラトロピウム、酸素</span><span class="fc__sub">SpO<sub>2</sub> 92〜95%、全身ステロイド、Mg 静注を考える</span></div><div class="fc__arrow"><span>悪化</span></div><div class="fc__box fc__box--x"><span class="fc__t">ICU への移送を考える</span></div></div></div></div></div></div></div></div></div><p class="fc__foot">1時間以内に再評価する。米国 EPR-3 は PEF ≥40%（軽症〜中等症）と &lt;40%（重症）で分ける。重症は高用量 SABA とイプラトロピウムを20分ごとか持続で1時間使う。再評価で PEF 40〜69% なら1〜3時間治療を続け、4時間以内に入院を決める（Figure 21）。アナフィラキシーを伴えば、まずアドレナリン筋注（Box 9-6）。</p></div></div></figure><!--/FLOW:exac-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>SABA をくり返す</b>：日本は救急ではネブライザーで 20〜30分おきに反復し、脈拍を 130/分以下に保つ（JGL2024 表8 の注）。ネブライザーの量は、ベネトリン吸入液 1回 0.3〜0.5 mL（サルブタモール 1.5〜2.5 mg、添付文書）。GINA は中等症で pMDI＋スペーサーのサルブタモール 4〜6 吸入にイプラトロピウムを足す。日本の表8 は短時間作用性抗コリン薬の吸入を「併用可」とする</li>
+          <li><b>全身ステロイドを早く始める</b>：GINA は来院1時間以内に、プレドニゾロン換算 50 mg を朝1回（経口でも静注と同じくらい効く）とする。日本は点滴でベタメタゾン 4〜8 mg かデキサメタゾン 6.6〜9.9 mg を必要に応じて6時間ごと、N-ERD の可能性がないと分かっていればヒドロコルチゾン 200〜500 mg かメチルプレドニゾロン 40〜125 mg も使える（表8 の注）</li>
+          <li><b>酸素は目標の範囲で調節する</b>：日本は SpO<sub>2</sub> 95% 前後、GINA は 92〜95%。頻呼吸でかろうじて SpO<sub>2</sub> を保つ人がいるので、日本は頻呼吸なら 1 L/分ほどの酸素を始め、できれば動脈血ガスを測るとする</li>
+          <li><b>硫酸マグネシウムとアミノフィリンは、日本と GINA で逆になる</b>：GINA は初期治療に反応せず低酸素が続く人に Mg 2 g を20分で静注するとし、アミノフィリンの静注は使わない。日本は表8 にアミノフィリン点滴と 0.1% アドレナリン皮下注を「使用可」（使い方と副作用を熟知していれば）で残し、Mg の記載はない（JGL2021・2020 の英語版でも記載なし）。日本の硫酸マグネシウムの製剤に喘息の効能はない</li>
+          <li><b>挿管は、酸素を吸っても悪化するときに決める</b>：日本は酸素を吸っても PaO<sub>2</sub> 50 mmHg 以下か、意識障害を伴う急な PaCO<sub>2</sub> の上昇で人工呼吸とし、全身麻酔（イソフルラン・セボフルラン）や気管支洗浄も考える（表8 ステップ4）。鎮静薬は換気を悪くするので避ける（日本・GINA）。NPPV は、日本の資料に記載がなく、GINA も証拠が弱いとして推奨を出していない（試すなら注意深く見て、鎮静しない）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本の増悪治療ステップと、救急の薬の量（日本｜米国｜国際）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>日本 JGL2024 表8</th><th>治療</th><th>対応の目安</th></tr></thead>
+          <tbody>
+            <tr><td><b>ステップ4</b>（重篤）</td><td>上の治療を続ける。症状と呼吸機能が悪化すれば挿管。酸素を吸っても PaO<sub>2</sub> 50 mmHg 以下か、意識障害を伴う急な PaCO<sub>2</sub> の上昇で人工呼吸。気管支洗浄・全身麻酔を考える</td><td>すぐ入院、ICU で管理</td></tr>
+            <tr><td><b>ステップ3</b>（高度）</td><td>SABA ネブライザーの反復、酸素（SpO<sub>2</sub> 95% 前後）、全身ステロイド、短時間作用性抗コリン薬の吸入も可。アミノフィリン点滴（持続も）と 0.1% アドレナリン皮下注も使える</td><td>救急外来。1時間以内に反応がなければ入院。悪化すればステップ4 へ</td></tr>
+            <tr><td><b>ステップ2</b>（中等度）</td><td>SABA ネブライザーの反復、全身ステロイド、酸素（SpO<sub>2</sub> 95% 前後）、短時間作用性抗コリン薬の吸入も可。アミノフィリン点滴と 0.1% アドレナリン皮下注も使える</td><td>救急外来。2〜4時間で反応が不十分か、1〜2時間で反応がなければ入院（入院したらステップ3 として扱う）</td></tr>
+            <tr><td><b>ステップ1</b>（喘鳴・胸苦しい・軽度）</td><td>SABA 吸入（pMDI 1〜2 パフを20分おきに2回まで）。シムビコートの SMART 中なら同じ薬を追加</td><td>医師の指導のもとで自宅で治療してよい。効果が乏しければプレドニゾロン 0.5 mg/kg 相当を処方してもよい</td></tr>
+          </tbody></table></div>
+        <p class="derived">JGL2024 表8 は岐阜県協議会の転載で確かめ、JGL2021 の英語版（表23）と中身が一致した。COVID-19 の流行時は SABA のネブライザーを勧めず、スペーサーを付けた pMDI に替える（表8 の注）。家庭では SABA 1〜2 パフを吸い、効果が不十分なら1時間まで20分おきに吸う。効果がなく症状が続き、次の文の受診の目安（表7）が1つでもあれば、プレドニゾロン 15〜30 mg 相当を飲んで救急外来を受診する（JGL2024 の要点、岐阜県協議会）。中等度（苦しくて横になれない）以上の症状、SABA を1〜2時間おきに要する、悪化していくときは救急外来を受診する（JGL2024 表7・JGL2021 表25）。プレドニゾロン 5 mg の1回だけの内服に効果の証拠はない（JGL2021 の家庭での対応）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本（JGL2024 表8 の注・添付文書）</th><th>米国（EPR-3 Figure 22、成人）</th><th>国際（GINA 2026）</th></tr></thead>
+          <tbody>
+            <tr><td><b>SABA</b></td><td>ネブライザーで 20〜30分おき（ベネトリン吸入液 1回 0.3〜0.5 mL＝サルブタモール 1.5〜2.5 mg）。pMDI は1〜2 パフを20分おきに2回まで</td><td>サルブタモール（albuterol）ネブ 2.5〜5 mg を20分ごと3回、または 10〜15 mg/時の持続。MDI 4〜8 吸入を20分ごと</td><td>軽症 4 吸入（要れば30〜60分後に1回くり返す。ブデソニド/ホルモテロール 160/4.5 µg を2吸入でもよい）、中等症 4〜6 吸入、重症 6〜10 吸入（pMDI＋スペーサー。中等症・重症は20〜30分ごとに3回まで）</td></tr>
+            <tr><td><b>抗コリン薬</b></td><td>短時間作用性抗コリン薬の吸入を併用可</td><td>イプラトロピウム ネブ 0.5 mg を20分ごと3回。重症増悪で SABA に足す。入院後は上乗せ効果なし</td><td>中等症・重症でイプラトロピウムを足す（入院を減らす、成人 Evidence A）。最初の1〜2時間を過ぎると利益はない</td></tr>
+            <tr><td><b>全身ステロイド</b></td><td>ベタメタゾン 4〜8 mg かデキサメタゾン 6.6〜9.9 mg を6時間ごとに点滴。N-ERD でないと分かっていれば、ヒドロコルチゾン 200〜500 mg・メチルプレドニゾロン 40〜125 mg、以後ヒドロコルチゾン 100〜200 mg かメチルプレドニゾロン 40〜80 mg を4〜6時間ごと、またはプレドニゾロン 0.5 mg/kg/日の内服</td><td>40〜80 mg/日を1〜2回に分け、PEF 70% になるまで。高用量が有利という証拠はない</td><td>プレドニゾロン換算 50 mg を朝1回、またはヒドロコルチゾン 200 mg を分けて。来院1時間以内</td></tr>
+            <tr><td><b>硫酸マグネシウム</b></td><td class="none">JGL の表に記載なし。日本の製剤に喘息の効能はない</td><td>生命を脅かす増悪か、1時間の強い治療でも重症のままなら 2 g 静注を考える</td><td>初期治療に反応せず低酸素が続けば 2 g を20分で単回静注。ルーチンには使わない</td></tr>
+            <tr><td><b>アミノフィリン</b></td><td>125〜250 mg を補液 200〜250 mL に入れ1時間ほどで点滴。テオフィリンを飲んでいれば半量以下。持続は 125〜250 mg を5〜7時間で、血中濃度 8〜20 µg/mL</td><td>救急・入院で勧めない</td><td>使わない（効果が弱く安全性が悪い）</td></tr>
+            <tr><td><b>アドレナリン</b></td><td>0.1% を 0.1〜0.3 mL 皮下注、20〜30分おきに反復可。脈拍 130/分以下。虚血性心疾患・閉塞隅角緑内障・甲状腺機能亢進症では禁忌。高血圧では血圧・心電図をモニターする。アナフィラキシーに伴うときは初回は筋注</td><td>1 mg/mL を 0.3〜0.5 mg、20分ごと3回 皮下注（吸入より優れる証拠はない）</td><td>アナフィラキシーを伴うときだけ、まず筋注</td></tr>
+          </tbody></table></div>
+        <p class="derived">アドレナリンの禁忌の書き方は JGL2024 表8 の注（開放隅角緑内障は可）。ボスミン注の添付文書の成人量は 1回 0.2〜1 mg の皮下注か筋注で、表8 の 0.1〜0.3 mL（0.1〜0.3 mg）はその範囲より少ない量から始める。アミノフィリン（ネオフィリン注）の添付文書は、成人1回 250 mg を5〜10分かけてゆっくり静注、必要に応じて点滴とする。12時間以内にアデノシンを使う人には禁忌。水溶性ハイドロコートンの効能はショックだけで、喘息の効能はない。ソル・メドロールで喘息に使えるのは 40 mg と 125 mg の製剤で、40 mg 製剤は牛乳由来の乳糖を含む（乳製品に過敏な人に注意）。ボスミン注の添付文書の禁忌は、抗精神病薬（ブチロフェノン系・フェノチアジン系など）やα遮断薬を投与中の人（アナフィラキシーショックの救急治療時を除く）と、ほかのカテコールアミン製剤・アドレナリン作動薬を投与中の人（蘇生などの緊急時を除く）で、表8 の虚血性心疾患・緑内障・甲状腺機能亢進症は JGL の注の記載。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="dc">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Disposition</span><span class="lg-secttl__jp">帰宅・入院と退院時の処方</span></div><span class="fd__sum fdx">帰宅は日本が PEF 80% 超で60分以上安定、GINA が PEF &gt;70%・SpO2 ≥92%（EPR-3 ≥70%）。日本の入院は中等度で1〜2時間で反応なしか2〜4時間で不十分、高度で1時間で反応なし。日本は増悪でステップ2 以上の人に PSL 0.5 mg/kg を5日処方してよく、GINA は 40〜50 mg/日を5〜7日。退院の条件の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>救急で楽になっても、炎症は数日かけてしか引きません。帰したあとに再び悪くなる人を減らすのは、帰すときの全身ステロイドと ICS、そして早めの受診です。帰宅の判断は、来院時より治療を始めて1時間後の状態のほうが当てになります（GINA）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>帰宅の目安は、日本のほうが高い PEF を求める</b>：日本は最後の治療から 60分以上、PEF 80% 超で安定していれば帰宅できる（JGL2021）。米国 EPR-3 は PEF ≥70%、GINA は PEF &gt;70%・SpO<sub>2</sub> ≥92% で、最後の SABA から少なくとも1〜2時間おく</li>
+          <li><b>入院は、反応までの時間で決める</b>：日本はステップ2 で2〜4時間で不十分か1〜2時間で反応なし、ステップ3 で1時間以内に反応なしなら入院とし、重い増悪で入院した既往、数日〜1週間続く増悪、肺炎・無気肺・気胸の合併、精神疾患や意思疎通が難しいこと、通院が難しいことも入院の理由にする（JGL2021 表27）。GINA は SpO<sub>2</sub> &lt;92%、SABA が1〜2時間ごとより頻回に要る、全身ステロイドのあと4〜6時間たっても息切れが続く人の入院を考える</li>
+          <li><b>帰すときの全身ステロイドは5日ほど</b>：日本は増悪でステップ2 以上だった人にプレドニゾロン 0.5 mg/kg を5日処方してよいとし（JGL2021）、GINA はプレドニゾロン 40〜50 mg/日を5〜7日とする。5日・7日のコースは10日・14日と同じくらい効き、ICS を使っていれば漸減は要らない（GINA）</li>
+          <li><b>GINA は ICS を含む長期管理薬を必ず始めるか強める</b>：GINA は退院前に ICS 含有薬を始め、成人では ICS-ホルモテロールの MART を Step 4 から始めるのを好ましいとし、SABA で頓用するなら ICS を2〜4週増やす。米国 EPR-3 は ICS を始めることを考えるとする。日本の JGL2021 は長期管理のステップアップが要れば紹介状を出すとし、退院時の ICS の量の数字は書いていない</li>
+          <li><b>早めに受診させる</b>：GINA は退院後2〜7日以内、米国 EPR-3 は1〜4週以内の受診を勧める。日本は、かかりつけ医・専門医に早めに受診するよう指導する（JGL2021 表26）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：入院した人の退院の条件と、喘息死の危険因子</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>日本（JGL2021 表29）の退院の条件</th><th>国際（GINA 2026 Box 9-1）の喘息死の危険因子</th></tr></thead>
+          <tbody>
+            <tr><td>退院時の処方のまま12〜24時間悪化しない。PaO<sub>2</sub> か SpO<sub>2</sub> が正常、診察でほぼ異常がない、労作時の息切れがない、夜間症状で目が覚めない、SABA を4時間より短い間隔で使わない、吸入器を含む処方を正しく使える、行動計画に沿って自己管理できる、できれば PEF 80% 超で日内変動 20% 未満</td><td>挿管・人工呼吸の既往、過去1年の入院か複数回の救急受診、経口ステロイドを使用中か最近やめた、ICS を使っていない、服薬や行動計画を守れない、SABA の使いすぎ（月1缶を超えると特に危険）、精神疾患・心理社会的問題、食物アレルギー・アナフィラキシーの既往、気流制限を感じにくい、など</td></tr>
+          </tbody></table></div>
+        <p class="derived">JGL2021 は帰宅時に、発作時の薬（気管支拡張薬・経口ステロイドなど）を3〜5日分出し、増悪の原因（喫煙を含む）を避け、アドヒアランスと吸入手技を確かめるとする（表26）。ICU に入れる目安は、重篤な増悪か治療ステップ4 が要る、救急での初期治療に反応しない、呼吸停止や意識消失が迫ることを示す錯乱・めまい、呼吸停止につながる重い呼吸不全（JGL2021 表28）。GINA は、過去12か月に経口ステロイドか緊急受診を要した増悪が既にある人や、ICU を要した人を専門医に紹介するとする。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="special">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Special situations</span><span class="lg-secttl__jp">NSAIDs 過敏・妊娠・運動・咳喘息</span></div><span class="fd__sum fdx">NSAIDs 過敏喘息ではコハク酸エステル型ステロイドの急速静注を避け、アセトアミノフェンは1回 500 mg 未満なら比較的安全（JGL2020）。妊娠では ICS をやめない（GINA。日本も ICS が第一）。運動誘発喘息は日本が運動前の SABA、GINA が毎日の ICS。咳喘息は ICS で移行が減る（咳嗽 GL 2019）。咳喘息の治療の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>同じ喘息でも、引き金や時期で避ける薬と使う薬が変わります。NSAIDs 過敏喘息では、ふつうの解熱鎮痛薬や点滴のステロイドが増悪の引き金になります。妊娠では、薬をやめて増悪するほうが胎児への害が大きくなります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>NSAIDs 過敏喘息（N-ERD・AERD・アスピリン喘息）</b>：日本は成人喘息の 5〜10%、GINA は 7%（重症喘息の 15%）とする。鼻茸・嗅覚障害を手がかりに問診で疑い、確定は専門施設の負荷試験で行う。NSAIDs は注射・坐薬・内服の順に強く悪化させ、貼付剤・軟膏・点眼も使わない。アセトアミノフェンは 1回 500 mg 未満（できれば 300 mg 未満）なら比較的安全とする（JGL2020）。GINA は COX-2 阻害薬かアセトアミノフェンを、医療者のもとで少なくとも2時間観察して使う</li>
+          <li><b>N-ERD の増悪でのステロイド</b>：JGL2020 はコハク酸エステル型ステロイドの急速・大量の静注が重い発作を起こし、ときに死に至るとし、リン酸エステル型でも急速静注は安全でないとする。JGL2024 の増悪治療ステップは、N-ERD でないと分かっているときだけヒドロコルチゾン・メチルプレドニゾロン（日本の注射はコハク酸エステル型）を使ってよいとする。ソル・メドロール・ソル・コーテフの添付文書は、アスピリン喘息の既往のある人などに特に注意とし、リン酸エステル型のデカドロン注も、薬物・食物・添加物に過敏な喘息患者で発作の増悪の報告があるとする。N-ERD の発作には 0.1% アドレナリンが効き、0.1〜0.2 mL の少量を皮下注し、くり返してよい（JGL2020。表8 の禁忌は同じく守る）</li>
+          <li><b>妊娠では ICS をやめない</b>：GINA は、妊娠中の ICS が増悪を減らし、やめることが増悪の大きな危険因子だとする（Evidence A）。日本の JGL2020 は ICS を第一とし、ブデソニドの安全性がはっきり示されている、プレドニゾロンとメチルプレドニゾロンは胎盤をあまり通らないとする。増悪では SABA 2〜4 吸入を20分ごとに1時間、SpO<sub>2</sub> 95% 以上を保ち、アドレナリン皮下注は子宮動脈を収縮させるので、妊婦では原則避け、アナフィラキシーなどやむを得ないときだけ使う（JGL2020 表26 の注・表27）</li>
+          <li><b>運動誘発喘息は、コントロール不良のしるしとして見る</b>：日本は運動3〜8分後の FEV<sub>1</sub> 10% 以上の低下で診断し、予防に運動5〜20分前の SABA（効果2〜4時間）、2時間前の LTRA を挙げる（JGL2020）。GINA は毎日の ICS で運動誘発の気管支収縮が大きく減るとし、運動のたびに症状が出るなら手技と服薬を確かめて ICS 含有薬を強める</li>
+          <li><b>咳喘息は ICS で治療し、典型的な喘息への移行を防ぐ</b>：日本の咳嗽・喀痰の診療ガイドライン 2019 は、喘鳴のない咳が8週以上（3〜8週でも可）続き、聴診で喘鳴がなく、気管支拡張薬が効くことで診断する。治療が不十分だと成人の 30〜40% が典型的な喘息に移り、ICS で移行が減る（2019 版の解説）。2025 年の第2版は、咳喘息を疑えば ICS/LABA を約2週間使って反応を見る診断的治療を書く。GINA も咳喘息は通常の喘息と同じに治療するとする</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：喘息と COPD の合併（ACO）、咳喘息の治療の段</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>咳喘息の治療（日本 咳嗽・喀痰の診療 GL 2019）</th><th>軽症</th><th>中等症以上</th></tr></thead>
+          <tbody>
+            <tr><td><b>症状</b></td><td>毎日ではない。生活や睡眠の妨げが週1回未満、夜間症状が週1回未満</td><td>毎日ある。生活や睡眠の妨げが週1回以上、夜間症状が週1回以上</td></tr>
+            <tr><td><b>長期管理薬</b></td><td>中用量 ICS（使えなければ LTRA）</td><td>中〜高用量 ICS に LABA か LTRA・LAMA・テオフィリン徐放製剤（LABA は配合剤でよい）</td></tr>
+            <tr><td><b>発作時</b></td><td>SABA の頓用。足りなければ短期の経口ステロイド</td><td>SABA の頓用、中用量のブデソニド/ホルモテロールの維持と頓用。足りなければ経口ステロイド</td></tr>
+          </tbody></table></div>
+        <p class="derived">2025 年の第2版で咳喘息の診断基準が変わったかは、このページでは確かめていない（本体は会員向け）。第2版は慢性咳嗽の人全体への ICS を「使用しないことを弱く推奨」（確実性 D）とし、喘息による咳嗽に吸入抗コリン薬を弱く推奨する。<b>ACO</b>：日本は 65歳以上の喘息の 18.4〜31.7% が COPD を合併するとし（JGL2020）、日本呼吸器学会の ACO 診断と治療の手引き 第2版（2023）がある（本文は会員向けで、このページでは診断基準を確かめていない）。GINA は喘息の要素があれば ICS を必ず使い、ICS を含まない LABA・LAMA を喘息で使わないとする。くわしくは次に作る COPD のページで扱う予定。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">SABA だけの人に何を説明するか（日本は低用量 ICS、GINA は救急受診のあとなので Step 4 の MART）、PEF 75% に戻った人を帰してよいか（日本の目安には届かず、米国・国際には届く）、NSAIDs のあとの増悪でのステロイドと痛み止めの3問。日本・米国と国際・教えるポイントの答えつき。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>28歳女性。喘息と言われ、症状は月に2〜3回でサルタノールだけ使っている。救急に来たのは今年3回目。「症状は少ないから、吸入ステロイドは要らない」と話す。何を説明するか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：症状が月1回以上あるので、低用量 ICS を長期管理薬にする（JGL2021 の本文、JGL2024 ステップ1）。年3回の救急受診は、症状の回数と関係なく危険が高いしるしなので、吸入手技・増悪因子を確かめ、その後の経過でコントロールを見直す。JGL のコントロール評価では増悪が年1回以上で「不十分」になる</li>
+          <li><b>米国・国際</b>：GINA は SABA だけの治療を勧めない。救急受診のあとなので、ICS-ホルモテロールの MART を Step 4（中用量）から始めるのが好ましく、過去1年に救急を要した増悪があるので専門医に紹介する（Box 9-7）。米国 NAEPP でも症状が週2日を超えないだけでは足りず、経口ステロイドを要する増悪が年2回以上なら持続型として扱ってよい</li>
+          <li><b>教えるポイント</b>：増悪を減らすのは ICS で、SABA は症状を楽にするだけなので、症状の回数でなく増悪の危険で治療を決める（1分でわかるの模式図、5章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>45歳男性。救急で増悪の治療をした。来院時は苦しくて横になれず、PEF は予測値の 55%。SABA のネブライザーとステロイドの点滴で、1時間後に PEF 75%、SpO<sub>2</sub> 95%。帰してよいか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：来院時は横になれない呼吸困難で中等度（ステップ2）、PEF は高度の値なので、重いほうの高度（ステップ3）として扱う。1時間後の PEF 75% は治療の目標（80% 以上）に届いておらず、帰宅の目安（PEF 80% 超で60分以上安定）にも届かない。もう少し治療を続けて反応を見る。帰すなら、プレドニゾロン 0.5 mg/kg を5日処方してよく、長期管理薬のアドヒアランスと吸入手技を確かめる（JGL2021 本文・表26）</li>
+          <li><b>米国・国際</b>：EPR-3 の帰宅の目安（PEF ≥70%）と GINA の目安（PEF &gt;70%・SpO<sub>2</sub> ≥92%）には届くが、GINA は最後の SABA から少なくとも1〜2時間おいて「軽症」の基準を満たすか見る。GINA は、帰すならプレドニゾロン 40〜50 mg/日を5〜7日とし、ICS を含む長期管理薬を必ず始めるか強める（EPR-3 は ICS を始めることを考える）</li>
+          <li><b>教えるポイント</b>：同じ PEF でも、日本と米国・国際で帰宅の境目が違う。強さの違う所見が混じれば重いほうを選ぶ（2章・9章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>52歳女性。鼻茸の手術歴があり、においが分からない。腰痛でロキソプロフェンを飲んだ1時間後から喘鳴が強くなり、救急に来た。全身ステロイドは何を選ぶか。発作が落ち着いたら、痛み止めは何を勧めるか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：鼻茸・嗅覚障害・NSAIDs のあとの増悪で N-ERD を強く疑う。増悪治療ステップでは、N-ERD でないと分かっていない人にはベタメタゾンかデキサメタゾンを点滴する。急速静注は避け、点滴でゆっくり入れる（JGL2020）。0.1% アドレナリンの少量（0.1〜0.2 mL）の皮下注も効く（JGL2020）。痛み止めはアセトアミノフェンを少量（1回 500 mg 未満、できれば 300 mg 未満）で使い、貼付剤・軟膏の NSAIDs も避ける</li>
+          <li><b>米国・国際</b>：GINA は NSAIDs・COX-1 阻害薬を避け、要るなら COX-2 阻害薬かアセトアミノフェンを、医療者のもとで少なくとも2時間観察して使う。ステロイドの種類を分ける記載は GINA にはない</li>
+          <li><b>教えるポイント</b>：日本では注射のステロイドの塩の型（コハク酸エステル型とリン酸エステル型）まで気にする。GINA との違いは、日本の資料がこの病気の増悪時の注意をくわしく書いていることにある（10章）</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">喘息予防・管理ガイドライン 2024（転載で確認）と 2021・2020 の英語版、難治性喘息と分子標的治療の手引き、咳嗽・喀痰の診療ガイドライン、PMDA の電子添文、NAEPP 2020・EPR-3、GINA 2026 など、合わせて 16件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本アレルギー学会. 喘息予防・管理ガイドライン 2024（JGL2024、協和企画 2024年10月）と正誤表（2025-12-23 追記版）。治療ステップの図・表1・表2・表4〜6・表8 は、岐阜県喘息・アレルギー系疾患対策事業連絡協議会「喘息ガイドライン －成人－（岐阜県版）」2025年12月の引用で確認。コントロール不良の定義は厚生労働省の最適使用推進ガイドラインの注の引用で確認</li>
+        <li>Niimi A, et al. Executive summary: Japanese guidelines for adult asthma (JGL) 2021. Allergol Int 2023;72:207-226（表8・表17・表21〜29、図1。J-STAGE 版）</li>
+        <li>Nakamura Y, et al. Japanese guidelines for adult asthma 2020. Allergol Int 2020;69:519-548（§5.2 AERD・§5.3〜5.4 運動誘発・§5.7 妊娠・§5.8.1 ACO・§5.11 咳喘息。J-STAGE 版）</li>
+        <li>新実ほか. 喘息予防・管理ガイドライン 2021 at a glance. 日本内科学会雑誌 2024;113(8)（p.1415 図1 喘息診断のアルゴリズム、p.1417〜1418）／福居・今野. JGL2021 ワンポイント解説. アレルギー 2024;73(4)（p.320〜322：診断の目安、酸素の目標の変更）</li>
+        <li>日本アレルギー学会 喘息予防・管理ガイドライン 2024 作成委員会の CQ 報告：CQ3 症状時の ICS/ホルモテロール頓用（アレルギー 2025;74:290）、CQ6 ICS のステップダウン（アレルギー 2024;73:206）、LABA と LAMA の比較（アレルギー 2023;72:1158）</li>
+        <li>Nagase H, et al. Definition of clinical remission in asthma (JGL2024). Allergol Int 2026;75:3-14</li>
+        <li>日本呼吸器学会. 難治性喘息診断と治療の手引き 第2版 2023（定義は 權. アレルギー 2024;73(1) p.12 の引用で確認）</li>
+        <li>日本アレルギー学会. アレルギー総合診療のための分子標的治療の手引き 2025（表4・図14）</li>
+        <li>日本呼吸器学会. 咳嗽・喀痰の診療ガイドライン 2019（咳喘息の診断基準と治療は 斎藤. 日本内科学会雑誌 2020;109(10) p.2118・2121 の引用で確認）／同 第2版 2025（水村・權. 日大医学雑誌 2026;85(2):59-64 の解説で確認）</li>
+        <li>厚生労働省. 最適使用推進ガイドライン（気管支喘息）：デュピルマブ（2025年12月改訂）・テゼペルマブ（2026年2月改訂）・デペモキマブ（2026年12月改訂）</li>
+        <li>PMDA 医療用医薬品 電子添文：シムビコートタービュヘイラー（2024年1月）、パルミコートタービュヘイラー（2024年1月）、フルタイド ディスカス・エアゾール（2024年3月）、オルベスコインヘラー（2020年5月）、アズマネックスツイストヘラー（2021年8月）、キュバールエアゾール（2026年11月）、アニュイティエリプタ（2025年10月）、アドエア（2025年12月）、レルベアエリプタ（2024年6月）、フルティフォーム（2025年9月）、アテキュラ（2021年9月）、テリルジーエリプタ（2025年8月）、エナジア（2025年5月）、スピリーバ レスピマット・吸入用カプセル（2026年10月）、シングレア錠（2023年4月）・キプレス錠（2026年8月）、オノンカプセル（2026年11月）、テオドール錠（2026年6月）、サルタノールインヘラー（2025年12月）、ベネトリン吸入液（2025年8月）、メプチン エアー・スイングヘラー・吸入液（2019年10月）、ソル・メドロール静注用（2026年3月）、ソル・コーテフ（2026年3月）、水溶性ハイドロコートン（2026年4月）、デカドロン注射液（2026年4月）、リンデロン注（2026年3月）、ネオフィリン注（2024年5月）、ボスミン注（2026年3月）、静注用マグネゾール（2023年5月）・硫酸Mg補正液（2023年10月）、ゾレア（2025年1月）、ヌーカラ（2024年10月）、ファセンラ（2026年5月）、デュピクセント（2026年3月）、テゼスパイア（2026年2月）、ジスロマック錠（2022年6月）</li>
+        <li>National Asthma Education and Prevention Program. 2020 Focused Updates to the Asthma Management Guidelines. NHLBI 2020（J Allergy Clin Immunol 2020;146:1217-1270）。推奨1〜19、Figure I.d</li>
+        <li>National Asthma Education and Prevention Program. Expert Panel Report 3 (EPR-3): Guidelines for the Diagnosis and Management of Asthma. NHLBI 2007（Summary Report Figure 14・15・20〜22、Full Report Figure 5-3、第5章）</li>
+        <li>Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention, 2026 update（2026年5月公開。Box 1-2・1-4・2-2・3-8・4-2・4-6・4-8・8-3・8-4・9-1・9-6・9-7、第6章・第7章）。図は GINA の許可を得ていないので写さず、このページで作り直した</li>
+        <li>Holguin F, et al. Management of severe asthma: a European Respiratory Society/American Thoracic Society guideline. Eur Respir J 2020;55:1900588（抄録で確認）／Chung KF, et al. ERS/ATS guidelines on definition, evaluation and treatment of severe asthma. Eur Respir J 2014;43:343-373（抄録で確認）</li>
+        <li>FDA 添付文書：Symbicort（SPL v31）、Airsupra（SPL v10、2025）、Tezspire（SPL v16、2025）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
