@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>治療抵抗性肺炎 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 図の中の項目 */
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+    /* 胸水の表（右へ行くほど急ぐ。いちばん右だけ反転） */
+    .tbl--sev th.sev, .tbl--sev td.sev { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; }
+    .tbl--sev td.mid { background: color-mix(in srgb, var(--lg-green-lt) 14%, var(--lg-white)); }
+    /* キービジュアルの横棒：ラベルが長いので幅を広げる */
+    #kvResolve .hbar__row { grid-template-columns: 11em minmax(0, 1fr) 3.4em; }
+    @media (max-width: 520px) { #kvResolve .hbar__row { grid-template-columns: 8.4em minmax(0, 1fr) 3em; } }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="呼吸器" data-lg-page="治療抵抗性肺炎">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Nonresolving Pneumonia</span>
+      <h1 class="lg-pagehead__ttl">治療抵抗性肺炎</h1>
+      <p class="lg-pagehead__sub">
+        日本と米国・欧州の考え方を並べて、学ぶ・教えるための1枚です。効き目を熱や CRP でなく呼吸と循環で判定する理由と、画像が残るだけでは失敗と呼ばない理由を軸に、抗菌薬を広げる前の見直しの順と、CT・気管支鏡に進む時機を扱います。息切れの見分けは<a href="../急性心不全_AHA-ACC-ESC-JCS/急性心不全_クイックリファレンス.html#dx">急性心不全</a>と<a href="../急性肺塞栓症_AHA-ACC-ESC-JCS/急性肺塞栓症_クイックリファレンス.html#prob">急性肺塞栓症</a>、背景の肺の病気は<a href="../COPD_JRS-GOLD-ATS-ERS/COPD_クイックリファレンス.html">COPD</a>と<a href="../喘息_JGL-NAEPP-GINA/喘息_クイックリファレンス.html">喘息</a>のページにあります。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">肺炎の効き目は治療3〜4日目に呼吸と循環で判定し、改善しなければ抗菌薬を広げる前に、診断・病原体・合併症・非感染症の順に見直す。<br>画像が残るだけなら失敗と呼ばず、急に悪化していれば3〜4日目を待たない。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">判定の日（日本）</span><span class="fdx">日本の成人肺炎診療ガイドライン 2024 は、重症例を除き治療開始から3〜4日目に再評価し、72 時間を目安とする報告が多いとする。</span></li><li><span class="tag fdx">早い・遅い指標</span><span class="fdx">呼吸数・酸素化・循環は2〜3日で良くなり、画像と CRP は遅れて動く。</span></li><li><span class="tag fdx">2つの言葉</span><span class="fdx">このページでは、臨床が良くならないものを治療抵抗性、臨床は良くなったのに画像が残るものを遷延性と呼ぶ。</span></li><li><span class="tag fdx">画像の遅れ</span><span class="fdx">画像が完全に消えるのは全体でも6週で約4人に3人で、高齢者はさらに遅い。</span></li><li><span class="tag fdx">原因の表（日本）</span><span class="fdx">日本の GL は、原因を感染性（病原体側・宿主側・薬剤と医療側）と非感染性に分けて表にする。</span></li><li><span class="tag fdx">結核</span><span class="fdx">レスピラトリーキノロンの多くは結核菌にも効くので、肺結核が混じっていると診断が遅れる（日本 2024）。</span></li></ul>
+
+      <figure class="kp1__fig" id="kvResolve">
+  <figcaption><b>抗菌薬が効いていても、画像が消えるには何週もかかる</b><span>胸部写真で影が完全に消えた人の割合。臨床の安定は中央値2〜3日（Halm 1998）</span></figcaption>
+  <div class="hbar" role="img" aria-label="画像が完全に消えた割合：全体は2週で51%、6週で73%。70歳以上は6週で60%、12週で84%。菌血症のある肺炎球菌は4週で41%。重症市中肺炎は28日で53%">
+    <div class="hbar__row" title="全体・2週：51%（Mittl 1994（BTS 2009 の引用））"><span class="hbar__lab">全体・2週</span><span class="hbar__track"><span class="hbar__bar s1" style="width:51%"></span></span><span class="hbar__val">51%</span></div>
+    <div class="hbar__row" title="全体・6週：73%（Mittl 1994（BTS 2009 の引用））"><span class="hbar__lab">全体・6週</span><span class="hbar__track"><span class="hbar__bar s2" style="width:73%"></span></span><span class="hbar__val">73%</span></div>
+    <div class="hbar__row" title="70歳以上・6週：60%（El Solh 2004）"><span class="hbar__lab">70歳以上・6週</span><span class="hbar__track"><span class="hbar__bar s1" style="width:60%"></span></span><span class="hbar__val">60%</span></div>
+    <div class="hbar__row" title="70歳以上・12週：84%（El Solh 2004）"><span class="hbar__lab">70歳以上・12週</span><span class="hbar__track"><span class="hbar__bar s2" style="width:84%"></span></span><span class="hbar__val">84%</span></div>
+    <div class="hbar__row" title="菌血症の肺炎球菌・4週：41%（Jay 1975（BTS 2009 の引用））"><span class="hbar__lab">菌血症の肺炎球菌・4週</span><span class="hbar__track"><span class="hbar__bar s1" style="width:41%"></span></span><span class="hbar__val">41%</span></div>
+    <div class="hbar__row" title="重症市中肺炎・28日：53%（Bruns 2007）"><span class="hbar__lab">重症市中肺炎・28日</span><span class="hbar__track"><span class="hbar__bar s1" style="width:53%"></span></span><span class="hbar__val">53%</span></div>
+  </div>
+  <p class="kp1__note">日本の成人肺炎診療 GL 2024 は、画像の改善は個人差が大きいとだけ書き、週数を示していない。数字は米国・欧州の原著で、全体の2週・6週と菌血症の肺炎球菌の4週は BTS 2009 の引用、70歳以上と重症市中肺炎は抄録で確かめた。対象と時点が研究ごとに違うので、棒どうしを直接比べない。</p>
+</figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">3ステップ（3〜4日目に決まった項目で判定する・治療抵抗性と遷延性を分ける・段を追って見直し CT と気管支鏡で確かめる）と、落とし穴3つ（3日目の熱だけで抗菌薬を広げない・キノロンで結核を隠さない・治ったあとの影の残りを見逃さない）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">治療抵抗性肺炎の考え方は、この3ステップに沿って考えると整理できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>3〜4日目に、決まった項目で改善を判定する</b><span>日本の成人肺炎診療ガイドライン 2024 は、重症例を除き治療開始から3〜4日目に再評価し、72 時間を目安とする報告が多いとする。呼吸数・酸素化・循環は2〜3日で良くなり、画像と CRP は遅れて動く。悪化していればこの日を待たない。</span></li>
+        <li><span class="kp1__no">2</span><b>「治療抵抗性」と「遷延性」を分ける</b><span>このページでは、臨床が良くならないものを治療抵抗性、臨床は良くなったのに画像が残るものを遷延性と呼ぶ。欧州 ERS/ESCMID 2011 は、この2つを分けるよう勧める（A3）。画像が完全に消えるのは全体でも6週で約4人に3人で、高齢者はさらに遅い。</span></li>
+        <li><span class="kp1__no">3</span><b>段を追って見直し、CT と気管支鏡で確かめる</b><span>日本の GL は、原因を感染性（病原体側・宿主側・薬剤と医療側）と非感染性に分けて表にする。最も多い非感染性の原因は心不全。CT は全例ではなく、非感染性が疑われれば気管支鏡に進み、十分な量の胸水があれば胸水を調べる。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>3日目の熱だけで抗菌薬を広げない</b>：48〜72 時間でまだ熱があった人は 18% いたが、多くは抗菌薬を変えずに良くなった（Rosón 2004、抄録）。日本の GL も、レジオネラは 72 時間では改善しない例が多く、病勢が安定していれば安易に変えないとする。陰影と呼吸が良く熱だけ残るなら、膿胸・肺外の感染巣・薬剤熱・偽痛風を探す</li>
+          <li><b>キノロンで結核を隠さない</b>：レスピラトリーキノロンの多くは結核菌にも効くので、肺結核が混じっていると診断が遅れる（日本 2024）。高齢者の肺炎では喀痰の抗酸菌検査で結核がないかを積極的に確かめ、診断のときは連続3日の喀痰を出す（結核診療 GL 2024）</li>
+          <li><b>治ったあとの影の残りを見逃さない</b>：肺炎として治療した中に、肺炎型の浸潤性粘液性腺癌や気管支内の腫瘍がある。米国は症状が消えた人にルーチンのフォロー画像を勧めず、英国は喫煙者・50 歳超・症状が残る人に約6週後の胸部写真を考える。6週で一部も吸収していなければ、無症状でも別の原因を考える（Kuru 1999、抄録）</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>肺炎の治療がうまくいっているかは、治療を始めて3〜4日目に、呼吸と循環で判定します。
+
+日本の成人肺炎診療ガイドラインは、重症例を除き3〜4日目に再評価するとし、72時間を目安とする報告が多いと書いています。見るのは呼吸数、酸素化、循環、意識です。心拍と血圧はおよそ2日、呼吸数と酸素と体温はおよそ3日で落ち着きます。一方で CRP は下がり始めるまでに時間がかかり、胸の影が消えるには何週もかかります。だから熱や CRP や画像だけを見て「効いていない」と決めると、効いている抗菌薬を変えてしまいます。実際、3日目にまだ熱があった人の多くは、抗菌薬を変えずに良くなりました。
+
+言葉を2つ分けておきます。臨床が良くならないのが治療抵抗性、臨床は良くなったのに影が残るのが遷延性です。影が完全に消えるのは、全体でも6週で4人に3人、70歳以上では6週で6割です。良くなっている人の影が2〜4週残っていても、それだけで侵襲的な検査はいりません。ただし、急に悪化していれば72時間を待たずに見直します。
+
+本当に改善しないときは、抗菌薬を広げる前に、4つの段を順にたどります。まず、期待した回復の速さが現実的だったか。高齢、COPD、アルコール、免疫不全、重症の肺炎は回復が遅れます。次に、抗菌薬と病原体です。量は足りているか。日本の保険の量は低めです。耐性菌か、結核や真菌、ニューモシスチス、ノカルジアのように初めの薬が届かない相手か。3番目に、合併症と感染源です。治療に失敗した例の12〜22%に膿胸が関わるので、十分な量の胸水があれば積極的に調べます。肺膿瘍、閉塞性肺炎、心内膜炎やカテーテルの感染も探します。4番目に、そもそも感染症でない病気です。いちばん多いのは心不全で、器質化肺炎、好酸球性肺炎、薬剤性肺障害、肺胞出血、そして肺炎型の肺がんが続きます。
+
+検査は、病歴の取り直しと培養の読み直しから始めます。陰性の結果も読みます。CT は全員ではありませんが、膿胸や肺膿瘍、中枢の気道、非感染性の病変を探すのに役立ちます。非感染性が疑われれば気管支鏡で、BAL の細胞分画と微生物、必要なら生検を出します。悪化していなければ、診断がはっきりしないまま抗菌薬を広げ続けないことも大切です。
+
+最後に2つ。レスピラトリーキノロンは結核にも効くので、肺結核が混じっていると診断が遅れます。高齢者の肺炎では、喀痰の抗酸菌検査で結核を除いておきます。そして退院した人の影が6週たっても一部も消えていなければ、症状がなくても肺がんや気管支の閉塞を考えます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。日本の記載は成人肺炎診療ガイドライン 2024（頁は本文の頁）で確かめ、2017 年版だけにある記載は「2017」と書きました。米国の ATS が 2025 年に出した市中肺炎の部分改訂（期間とステロイドなど4問）は本文を確かめられなかったので、米国は 2019 年版で書いています。原著の多くは抄録の範囲で確かめ、そう書きました。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#def" data-short="定義"><span class="n">2</span>定義と時間の目安</a></li>
+      <li><a href="#s1" data-short="段1"><span class="n">3</span>段1 本当に不応か：宿主と期待の速さ</a></li>
+      <li><a href="#s2" data-short="段2"><span class="n">4</span>段2 抗菌薬と病原体</a></li>
+      <li><a href="#s3" data-short="段3"><span class="n">5</span>段3 合併症と感染源</a></li>
+      <li><a href="#s4" data-short="非感染"><span class="n">6</span>段4 感染症でない病気</a></li>
+      <li><a href="#tumor" data-short="腫瘍"><span class="n">7</span>段4 肺炎に見える腫瘍</a></li>
+      <li><a href="#eval" data-short="検査"><span class="n">8</span>検査の順と抗菌薬の判断</a></li>
+      <li><a href="#ct" data-short="CT"><span class="n">9</span>早見：CT 所見から引く</a></li>
+      <li><a href="#bal" data-short="BAL"><span class="n">10</span>早見：BAL の読み方</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">11</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図：悪化なら待たず、安定の項目で判定する</span></div>
+      <p class="why"><b>なぜ</b>肺炎の治療に失敗した人は、うまくいった人より死亡がずっと多くなります（日本 2024 は欧米中心の報告から、不成功の死亡を 25〜27%、成功を 2〜4% とまとめる）。早く気づくには、早く動く指標（呼吸・酸素・循環）を決まった日に見ます。遅く動く指標（CRP・画像）で判定すると、効いている治療を変えるか、失敗に気づくのが遅れます。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>悪化していれば待たず、3〜4日目に早く動く指標で判定する</b><span>日本と米国・欧州の流れを並べた。どちらも、判定は呼吸・循環などの早く動く指標で行い、改善しなければ原因を探す。違うのは判定の日（日本は3〜4日目、米国は5日以内に安定するか）と、安定の項目を数値で示すか（日本の表18 は米国 2007 年版の引用）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（成人肺炎診療 GL 2024）</p><div class="fc__box"><span class="fc__t">抗菌薬を始める</span><span class="fc__sub">重症度は A-DROP・I-ROAD</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急に悪化している？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">3〜4日目を待たずに見直す</span><span class="fc__sub">このページで置いた分かれ目</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">日本 2024 p.41：効果判定に使う指標（合わせて見る）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">早く動く</span><span class="fc__sub"><span class="addrs">酸素化・呼吸数<br>循環・意識・臓器障害<br>熱型・咳・痰</span></span></div><div class="fc__box"><span class="fc__t">遅れて動く</span><span class="fc__sub"><span class="addrs">炎症反応（CRP）<br>胸部画像（個人差が大きい）</span></span></div></div></div><div class="fc__arrow"><span>3〜4日目（72 時間が目安）</span></div><div class="fc__q"><span>改善している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">予定どおり治療する</span><span class="fc__sub">画像と検査は適宜追う</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">病態を見直す</span><span class="fc__sub">表21 感染性・表20 非感染性</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">病歴・培養・CT・気管支鏡</span><span class="fc__sub">十分な量の胸水なら胸水検査</span></div></div></div></div></div><p class="fc__foot">日本の GL は無効の定義が統一されていないとし、早い指標と遅い指標を合わせて見るとする（p.41〜42）。「急に悪化している」の分かれ目は、このページで置いた。GL は「重症例を除けば3〜4日目」とし、重症例の再評価の時期は示さない。院内肺炎は 48〜72 時間後に総合的に判定する（p.69）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（ATS/IDSA 2019・ERS/ESCMID 2011）</p><div class="fc__box"><span class="fc__t">抗菌薬を始める</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>治療しても改善せず、不安定・悪化している？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">全面的に調べ直し、2つ目の経験的治療</span><span class="fc__sub">ERS 2011 C3（5日を待たないのはこのページ）</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">ATS/IDSA 2019 の安定の項目（数値は Halm 1998）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">循環</span><span class="fc__sub"><span class="addrs">心拍数 ≤100<br>収縮期血圧 ≥90</span></span></div><div class="fc__box"><span class="fc__t">呼吸と熱</span><span class="fc__sub"><span class="addrs">呼吸数 ≤24、SpO<sub>2</sub> ≥90%<br>体温 ≤37.2℃</span></span></div><div class="fc__box"><span class="fc__t">ほか</span><span class="fc__sub"><span class="addrs">食べられる<br>意識が正常</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>5日以内に安定した？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">安定かつ5日以上で終える</span><span class="fc__sub">5〜7日で症状が消えれば画像はルーチンに撮らない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">耐性菌・膿胸・肺膿瘍・別の感染源や炎症</span><span class="fc__sub">72 時間より後は合併症が多い</span></div></div></div></div></div><p class="fc__foot">ATS/IDSA 2019 は安定の項目を数値なしで挙げ、5日以内に安定しなければ耐性菌、合併症（膿胸・肺膿瘍）、別の感染源や炎症を評価するとする（Q15 の解説）。欧州の C3 は、治療に反応しない人のうち不安定な人は全面的に調べ直して2つ目の経験的治療に替え、安定した人では替えるのを控えてよいとする。入院時の不安定さではなく、治療への反応で判断する。「5日を待たない」はこのページで置いた。フォロー画像を撮らないのは5〜7日で症状が消えた人で、条件付き・低い質（Q16）。</p></div></div></figure><!--/FLOW:map-->
+      <p class="derived">日本の GL は無効の定義が「統一されていない」と書く（2024 p.42）。この地図の判定の日と項目は、日本は本文 p.41、米国・欧州は ATS/IDSA 2019 と ERS/ESCMID 2011 に合わせた。</p>
+    </section>
+
+    <section class="sec sec--fold" id="def">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Definitions</span><span class="lg-secttl__jp">定義と時間の目安</span></div><span class="fd__sum fdx">日本の GL は無効の定義が統一されていないとし、重症例を除き3〜4日目に再評価する（院内肺炎は 48〜72 時間）。欧州は治療抵抗性と遷延性を分けるよう勧める（A3）。画像の完全な吸収は全体で6週 73%、70 歳以上で6週 60% で、週数はすべて米国・欧州の原著の数字。画像が消えるまでの研究の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>同じ「治らない肺炎」でも、臨床が良くならない人と、臨床は良いのに画像だけ遅れる人では、次にすることがまるで違います。臨床が良くならなければ原因を探しますが、画像だけ遅い人の多くは待てます。時期でも原因の見当が変わり、早い失敗は病原体と宿主の側、遅い失敗は合併症と感染症でない病気が多くなります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>言葉と判定の日（日本が先、違う所だけ米国・欧州）</caption>
+        <thead><tr><th>項目</th><th>日本（成人肺炎診療 GL 2024）</th><th>米国・欧州・英国</th></tr></thead>
+        <tbody>
+          <tr><td><b>定義</b></td><td>無効の定義は統一されていない。初期治療の失敗・抗菌薬不応肺炎などと呼ぶ（p.42）</td><td>欧州は治療抵抗性（non-responding）と遷延性（slowly resolving）を分ける（ERS/ESCMID 2011、A3）</td></tr>
+          <tr><td><b>判定の日</b></td><td>重症例を除き治療開始から3〜4日目に再評価。72 時間を目安とする報告が多い（p.41〜42）。院内肺炎は、抗菌薬の有効性を 48〜72 時間後に臨床症状・血液データ・画像所見などから総合的に判定する（p.69）</td><td>米国 ATS/IDSA 2019 は「5日以内に安定しない」ことを評価のきっかけに挙げる。英国 BTS 2009 は3日で順調でなければ CRP と胸部写真を撮り直す（B+）</td></tr>
+          <tr><td><b>早い失敗・遅い失敗</b></td><td>72 時間より前の変更が early failure、後が late failure。early は感染性、late は非感染性が多い（p.42）</td><td>欧州は 72 時間以内の不応を耐性菌・毒性の強い菌・宿主の防御の欠陥、72 時間より後を多くは合併症とする（ERS/ESCMID 2011）</td></tr>
+          <tr><td><b>頻度</b></td><td>市中肺炎の初期治療の不成功 6〜16%。原因は感染性 40〜60%、非感染性 15〜25%（欧米中心の報告のまとめ、p.42）</td><td>スペインの入院市中肺炎 1424 人で 15.1% が失敗し、62.3% が 72 時間未満の早い失敗（Menéndez 2004、抄録）</td></tr>
+          <tr><td><b>安定していない</b>の目安</td><td>表18 の基準は米国 2007 年版 GL からの引用（日本の独自の基準ではない）</td><td>英国 NICE 2025 は、48 時間以内の発熱か、収縮期血圧 &lt;90、心拍数 &gt;100、呼吸数 &gt;24、室内気で SpO<sub>2</sub> &lt;90% のうち2つ以上を「安定していない」とする</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>早い指標と遅い指標</b>：熱型・呼吸状態・一般状態は早く改善し、胸部画像の改善は個人差が大きく、CRP はピークを過ぎるまでに時間差がある（日本 2024 p.41）。入院 686 人では、心拍数と収縮期血圧が中央値2日、呼吸数・SpO<sub>2</sub>・体温が3日で安定した（Halm 1998、抄録）</li>
+          <li><b>画像は臨床より何週も遅い</b>：完全な吸収は全体で2週 51%、4週 64%、6週 73%（BTS 2009 が Mittl 1994 を引用）。遅くする独立の因子は年齢と多葉だった。重症市中肺炎では 28 日目でも画像の吸収は 53%、臨床の治癒は 78% だった（Bruns 2007、抄録）</li>
+          <li><b>入院後に影が広がることはある</b>：レジオネラの 65%、菌血症のある肺炎球菌の 52% で入院後に画像が悪化した（BTS 2009）。重症市中肺炎では、経過中の画像の悪化は 28 日の転帰と関係しなかった（Bruns 2007、抄録）</li>
+          <li><b>待ってよい長さ</b>：臨床が良くなっていれば、抗菌薬を始めて2〜4週たっても影が変わらないことは許容される。6週で一部も吸収していなければ、無症状でも閉塞や感染症でない病気を考える（Kuru 1999、抄録）。70 歳以上では「吸収しない」と呼ぶまで 12〜14 週待つ提案がある（El Solh 2004、抄録）</li>
+          <li><b>日本の数字の空白</b>：日本の GL は、画像が何週で消えるかの数字と、遷延性の定義を書いていない。上の週数はすべて米国・欧州の原著の数字</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：画像が消えるまでの研究と、2017 年版の判定のしかた</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>対象（研究）</th><th>完全に吸収した割合</th><th>遅くする因子</th></tr></thead>
+          <tbody>
+            <tr><td>免疫正常の市中肺炎 81 人（Mittl 1994、抄録）</td><td>2週 50.6%、4週 66.7%（4週まで追えた 75 人の割合。BTS 2009 は 64% と書く）。6週 73% は BTS 2009 の引用</td><td>年齢（10 歳ごとに 0.79）、多葉（0.55）</td></tr>
+            <tr><td>70 歳以上 74 人（El Solh 2004、抄録）</td><td>3週 35.1%、6週 60.2%、12週 84.2%</td><td>併存症、多葉</td></tr>
+            <tr><td>菌血症のある肺炎球菌 72 人（Jay 1975、抄録）</td><td>2週 13%、4週 41%（BTS 2009 の引用）。全員 8〜10 週で浸潤影が消えた</td><td>50 歳以上、アルコール依存、気道の病気</td></tr>
+            <tr><td>重症市中肺炎 288 人（Bruns 2007、抄録）</td><td>7日目 25%、28 日目 53%（臨床の改善は 56%、78%）</td><td>多葉、打診で濁音、CRP 200 を超える（mg/L）、呼吸数 &gt;25</td></tr>
+          </tbody></table></div>
+        <p class="derived">菌による違い：マイコプラズマは早く消え、レジオネラと肺炎球菌は 12 週以上かかることがある（BTS 2009）。日本の GL 2017 は、日本化学療法学会の臨床評価法に基づき、投与3日後に体温・咳・痰の量の3つのうち2つ以上の改善で「改善」とし、白血球・CRP と胸部写真は早期の判定に使わないとしていた（2017 p.26）。2024 年版はこの規則を載せず、酸素化・呼吸数・循環など多くの指標を合わせて見るとする（p.41）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="s1">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 1</span><span class="lg-secttl__jp">段1 本当に不応か：宿主と期待の速さ</span></div><span class="fd__sum fdx">回復の速さは主に菌より宿主で決まり（総説）、高齢・フレイル・COPD・重症では効いていても遅い。指標がずれたら、ずれ方で探す。欧州は CRP が4日目までに半分まで下がるかを見て、ICU の RCT では PCT の上昇を根拠に広げても生存は良くならなかった（Póvoa 2025）。日本の効果判定・切り替え・治療期間の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>回復の速さを主に決めるのは、菌より宿主です（Póvoa 2025、総説）。フレイルのある高齢者や重症の肺炎では、効いている治療でも数字の動きが遅く、それを失敗と読むと抗菌薬が無駄に広がります。最初に「この人でこの日にここまで良くなるはずだったか」を確かめます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>回復を遅らせる宿主</b>：高齢・フレイル、COPD（咳と線毛のクリアランスの低下）、アルコール依存、低栄養、慢性の誤嚥、神経疾患、心不全、糖尿病、悪性腫瘍、免疫抑制（Póvoa 2025）。日本の表21 も、宿主側に免疫低下（HIV・免疫抑制薬・血液悪性腫瘍）と受診の遅れを挙げる（2024 p.43）</li>
+          <li><b>重症度と菌</b>：多葉、空洞、胸水、白血球減少、レジオネラ、グラム陰性菌、入院時の重症度が高いと改善しにくい（BTS 2009）。菌血症のない肺炎球菌性肺炎は大部分が 72 時間以内に改善し、72 時間で十分でなければほかの因子を慎重に探す。レジオネラは 72 時間では明らかに改善しない例が多い（日本 2024 p.42〜43）</li>
+          <li><b>指標がずれたら、ずれ方で探す</b>：陰影と呼吸は良いのに熱と炎症が残るなら、肺外の感染巣・膿胸・薬剤熱・偽痛風・背景疾患の悪化を探す。熱と炎症は良いのに陰影と呼吸が悪いなら、心不全（輸液の過剰）か肺胞出血の合併を考える（日本 2024 p.43）</li>
+          <li><b>CRP は下がる割合で見る</b>：欧州は CRP を1日目と3〜4日目に測り、4日目までに半分まで下がらなければ死亡などが約5倍とする（ERS/ESCMID 2011）。英国 NICE 2025 は、治療失敗が心配なら3〜4日目に CRP か PCT を測ることを考え、高い・十分下がらないことは治療失敗と関係し、上級医の診察が要ることがあると注意を促す。抗菌薬を変えるとは書かない</li>
+          <li><b>PCT で抗菌薬を広げない</b>：PCT が下がらない・上がることを、抗菌薬を広げたり検査を強めたりする根拠にしない。ICU で PCT の上昇を根拠に広げた RCT では、臓器障害と ICU の滞在が増え、生存は良くならなかった（Póvoa 2025）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本の効果判定と切り替えの基準（2024 p.41）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（成人肺炎診療 GL 2024）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>効果判定に使う指標</b></td><td>酸素化・呼吸数・咳・痰・熱型・画像・炎症反応・グラム染色・循環・意識・臓器障害を合わせて見る</td><td>ATS/IDSA 2019 はバイタルサインの異常が消える・食べられる・意識が正常、を安定とする（数値は書かない）。数値は Halm 1998：心拍数 ≤100、収縮期血圧 ≥90、呼吸数 ≤24、SpO<sub>2</sub> ≥90%、体温 ≤37.2℃</td></tr>
+            <tr><td><b>経口への切り替え</b></td><td>症状と検査が改善すれば切り替えを強く推奨（CQ02、確実性 B）。日本の報告の基準 a）は、呼吸器症状の改善、CRP（mg/dL）15 未満、経口摂取の十分な改善、12 時間以上 38℃ 未満の4つすべて</td><td>英国 NICE 2025 は点滴なら 48 時間までに見直す</td></tr>
+            <tr><td><b>治療期間</b></td><td>初期治療が有効なら1週間以内の短期治療を弱く推奨（CQ03、確実性 B）。表19 は、菌血症のない肺炎球菌が解熱後3（〜5）日（最低5日）、菌血症ありが10〜14日、ブドウ球菌や嫌気性菌による壊死性肺炎が14日以上、緑膿菌が10〜14日、その他は最低5日かつ2〜3日平熱。肺膿瘍・膿胸・基礎疾患での難治化はより長く、高齢者・免疫低下者は延長を考える（p.41〜42）</td><td>ATS/IDSA 2019 は安定に達し、かつ5日以上（強い推奨、中等度）。欧州は反応していれば8日を超えない（C2）。NICE は5日で終え、安定していなければ続ける</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の表18（体温 ≤37.8℃、心拍数 ≤100、呼吸数 ≤24、収縮期血圧 ≥90、SpO<sub>2</sub> ≥90% か PaO<sub>2</sub> ≥60、経口摂取ができる、ふだんの意識）は、米国の 2007 年版 GL からの引用と明記されている（2024 p.41）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="s2">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 2</span><span class="lg-secttl__jp">段2 抗菌薬と病原体</span></div><span class="fd__sum fdx">日本の表21 の感染性の原因を、薬剤・医療側、病原体側、宿主側に分けて並べた。日本は保険適用量が低めのことが多く、基礎疾患のある人ではできるだけ高用量を使う。レスピラトリーキノロンは結核の診断を遅らせるので、高齢者では抗酸菌検査で結核がないかを確かめる。NHCAP の耐性菌リスクとレジオネラの扱いの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>抗菌薬が効かない理由は、菌が耐性であることだけではありません。量が足りないか肺に届いていないこと、そして初めから狙っていない相手（結核・真菌・ニューモシスチスなど）だったことも、よくある理由です。広域の薬に替える前に、いまの薬がその人のその肺に届いているかを確かめます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>日本 2024 表21（感染性の原因）を、このページで段に分けて並べた</caption>
+        <thead><tr><th>側</th><th>日本の表21 にある原因（p.43）</th><th>米国・欧州で足されていること</th></tr></thead>
+        <tbody>
+          <tr><td><b>薬剤・医療側</b>（段2）</td><td>投与量の不足、経路・回数が不適切、治療開始の遅れ、薬剤熱</td><td>重症患者は分布容積とクリアランスが変わるので量を見直し、肺への移行を確かめる。バンコマイシンは治療域まで4日かかることがあり、ダプトマイシンは肺のサーファクタントで効かなくなる（Póvoa 2025）</td></tr>
+          <tr><td><b>病原体側</b>（段2）</td><td>カバーしない病原体（ウイルス・真菌・抗酸菌）、非定型（マイコプラズマ・レジオネラ・クラミジア）、耐性菌（MRSA・PRSP・BLNAR・緑膿菌・ESBL）、改善に時間のかかる菌（ノカルジア・放線菌）、入院後の二次感染、劇症型</td><td>呼吸器の検体から出ていない耐性菌が悪化の原因である見込みは低い。鼻腔 MRSA が陰性なら抗 MRSA 薬は止めるか足さない（Póvoa 2025）</td></tr>
+          <tr><td><b>宿主側</b>（段3 と段1）</td><td>移行の悪い病巣（膿胸・肺膿瘍・ブラ内感染）、肺外の感染巣（心内膜炎・骨関節炎・カテーテル・脳髄膜炎）、気道のドレナージの障害（中枢型肺癌・異物・反復する誤嚥・気管支拡張症）、免疫低下、受診の遅れ</td><td>英国 BTS 2009 の Box 5 も同じ形で7群に分ける（診断違い・想定外の菌・薬の問題・防御の低下・合併症・圧倒的な感染・期待が早すぎる）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <ul class="kp">
+          <li><b>量と回数を確かめる</b>：日本の保険適用量は低めに設定されていることが多く、基礎疾患のある人ではできるだけ高用量を使う（日本 2024 p.42）。時間依存性の薬は回数と点滴の時間も見る。グラム陰性菌へのβラクタムは量が足りないことがよくある（Póvoa 2025）</li>
+          <li><b>薬剤熱を疑う</b>：陰影と呼吸が良く熱だけが残るとき、薬剤熱は日本の表21 の薬剤・医療側にある。好酸球が増えていれば特に疑う（Póvoa 2025）</li>
+          <li><b>結核を隠さない</b>：レスピラトリーキノロンは肺結核の診断を遅らせ、耐性の危険もある。高齢者の肺炎では喀痰の抗酸菌検査で結核がないかを積極的に確かめる（日本 2024 p.25〜26・p.34）。院内肺炎も結核を発症するリスクが高く、結核に効くキノロンの選択に注意する（p.69）。診断のときは連続3日の喀痰を調べ、初回の塗抹が 2+ 以上なら3回はいらない（結核診療 GL 2024）</li>
+          <li><b>免疫不全では原因の幅を広く見る</b>：治療に反応しない高度の免疫不全では、真菌・ニューモシスチスを画像と微生物が合えば考える。人工呼吸中の重症患者では CMV・HSV の再活性化がよく見つかるが、抗ウイルス薬の有用性に明確な推奨はない（Póvoa 2025）。ニューモシスチスは BAL の定量 PCR が感度 98.7%、特異度 89.3%（メタ解析）。侵襲性アスペルギルス症は BAL のガラクトマンナン ≥1.0 が probable の根拠になる（EORTC/MSGERC 2020）</li>
+          <li><b>耐性菌の危険を数える</b>：日本は院内肺炎で、ICU での発症・敗血症・90 日以内の抗菌薬・活動性の低下・eGFR &lt;60 のうち2つ以上を耐性菌の高リスクとする（2024 表3）。米国は HCAP の区分をやめ、以前の分離と最近の入院・点滴の抗菌薬で MRSA・緑膿菌を考える（ATS/IDSA 2019）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本の NHCAP の耐性菌リスクと、レジオネラ・ノカルジアの扱い</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本（成人肺炎診療 GL 2024）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>NHCAP の耐性菌リスク</b></td><td>経腸栄養（OR 2.29）、低アルブミン血症（1.80）、90 日以内の抗菌薬（2.50）、入院後早期の人工呼吸（3.22）、90 日以内の入院（1.28）、免疫抑制（1.39）（表2）。注に、有意ではないがオッズ比の高い過去1年間の耐性菌の検出歴も考えるべき因子とし、緑膿菌では慢性呼吸器疾患の既往も有意な因子として挙げる。リスク因子を考えて初期の抗菌薬を選ぶ必要があるとしたうえで、緑膿菌をカバーする広域の抗菌薬を使わないことを弱く推奨（CQ06、D）</td><td>米国は HCAP の区分を廃止（強い推奨、中等度）。欧州 2011 は HCAP を使わない</td></tr>
+            <tr><td><b>レジオネラ</b></td><td>適切な治療でも 72 時間程度で明らかな改善に至らない例が多く、病勢が安定していれば安易に変えない（p.43）。治療期間は7〜14日（表19）</td><td>尿中抗原は血清群1だけを見る（Póvoa 2025）</td></tr>
+            <tr><td><b>ノカルジア・放線菌</b></td><td>改善に時間のかかる病原体として表21 にある</td><td class="none">今回確かめた米国・欧州の GL に個別の記載はない</td></tr>
+          </tbody></table></div>
+        <p class="derived">欧州 ERS/ESCMID 2011 は、不安定な人は全面的に調べ直して2つ目の経験的治療に替え、安定した人は替えるのを控えてよいとする（C3）。日本の HAP は、I-ROAD 軽症かつ耐性菌リスク1つ以下なら狭域から始め、効かなければ広域へ移る（2024 図4）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="s3">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 3</span><span class="lg-secttl__jp">段3 合併症と感染源</span></div><span class="fd__sum fdx">治療に失敗した例の 12〜22% に膿胸が関わる（日本 2024）。日本は十分な量の胸水を伴う不応例で胸水検査を積極的に試みるとし、ドレナージの数値の基準は書いていない。英国 BTS 2023 は膿でない胸水で pH ≤7.2 なら、超音波で届く量があれば胸腔ドレーンとする（合意による強い推奨）。肺膿瘍・気道の閉塞・肺外の感染巣。胸水の pH の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膿や閉じた腔の中には抗菌薬が届きにくく、量を増やしても治りません。治療に失敗した例の 12〜22% に膿胸が関わります（日本 2024 p.44）。こうした病巣は、流れ出させるか取り除かないと治らないので、早く見つけることが治療そのものになります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>十分な量の胸水があれば刺す</b>：日本は、十分な量の胸水を伴う不応例では胸水検査を積極的に試みるとする（2024 p.44）。英国 BTS 2009 は肺炎随伴性胸水の全員に早めの胸腔穿刺を勧める（D）。ドレナージの数値の基準は日本の GL にない（下の表は英国 BTS 2023）</li>
+          <li><b>肺膿瘍・壊死性肺炎</b>：日本の表21 の「移行の悪い病巣」。黄色ブドウ球菌・クレブシエラ・嫌気性菌などの膿瘍性病変は2週間以上の投与が要る（日本 2024 CQ12）。嫌気性菌の可能性が高い病態では嫌気性菌をカバーする（同 p.66〜67）</li>
+          <li><b>気道のドレナージの障害</b>：中枢型肺癌、気道の異物、反復する誤嚥、去痰ができないことが原因になる（日本 2024 表21）。疑えば CT で中枢の気道を見る（日本 2024 p.43）</li>
+          <li><b>肺の外の感染巣</b>：心内膜炎、骨関節炎、カテーテル感染、脳髄膜炎（日本 2024 表21）。国際の総説は、Lemierre 症候群、無石胆嚢炎、<i>C. difficile</i> 腸炎も挙げる（Póvoa 2025）</li>
+          <li><b>院内での新しい感染</b>：入院後の二次感染は日本の表21 にある。72 時間以降に調べ直した 49 人では、院内感染が原因の 20% を占め、死亡と独立に関係した（Arancibia 2000、抄録）</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl tbl--sev">
+        <caption>英国 BTS 2023：膿でない胸水は、すぐ pH を測ってドレナージを決める（右へ行くほど急ぐ）。日本の GL に数値の基準はない</caption>
+        <thead><tr><th>胸水の pH</th><th>pH ≥7.4</th><th>pH 7.2〜7.4</th><th class="sev">pH ≤7.2</th></tr></thead>
+        <tbody>
+          <tr><td><b>リスク</b></td><td>低い</td><td class="mid">中間</td><td class="sev">複雑性胸水・胸膜感染のリスクが高い</td></tr>
+          <tr><td><b>ドレナージ</b></td><td>すぐには不要</td><td class="mid">胸水 LDH が 900 を超えれば（IU/L）ドレーンを考える</td><td class="sev">超音波で届く量があれば胸腔ドレーン</td></tr>
+        </tbody></table></div>
+      <p class="derived">pH がすぐ測れなければ、胸水の糖 &lt;3.3 mmol/L（mg/dL では約 60）を目安にしてよい（BTS 2023、どれも合意による強い推奨）。pH はヘパリン入りの血ガス用の注射器で空気を入れずに採り、血ガス分析器で測る（BTS 2009）。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="s4">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 4 · Non-infectious</span><span class="lg-secttl__jp">段4 感染症でない病気</span></div><span class="fd__sum fdx">日本の GL は非感染性で最も多い原因を心不全とし、表20 で CT・エコーで見分けるものと気管支鏡などが要るものに分ける。器質化肺炎は、ほかの原因を除いたうえで TBLB か TBLC で OP パターンがあり、臨床・画像が合えば特発性と診断できる（指定難病 85）。薬剤性を疑っても、まず BAL で感染を除く。表20 の病気と検査の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>肺炎に似た影は、心不全の水、出血、炎症細胞の集まり（器質化肺炎・好酸球性肺炎・過敏性肺炎・薬剤性）でもでき、抗菌薬はどれにも効きません。日本の GL は、非感染性で最も多いのは心不全とし、免疫チェックポイント阻害薬による肺障害が増えていると書きます（2024 p.42）。遅い失敗ほど、この段の病気が多くなります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>日本 2024 表20 の分け方：CT・エコーで見分けるもの（A）と、気管支鏡などが要るもの（B）</caption>
+        <thead><tr><th>病気</th><th>手がかり</th><th>確かめる検査（資料）</th></tr></thead>
+        <tbody>
+          <tr><td><b>心不全</b>（A）</td><td>非感染性で最も多い。熱と炎症は良いのに陰影と呼吸が悪い</td><td>心エコー・BNP（日本 2024 p.42〜43、厚労省マニュアル）</td></tr>
+          <tr><td><b>肺塞栓・肺梗塞</b>（A）</td><td>日本の表20 は CT・エコーで見分ける側に置く</td><td>造影 CT（日本 表20 A）</td></tr>
+          <tr><td><b>器質化肺炎</b>（B）</td><td>斑状でしばしば移動する、胸膜下・気管支周囲の浸潤影。逆ハローが約 20%</td><td>ほかの原因を除いたうえで、TBLB か TBLC で OP パターンがあり臨床と画像が合えば、特発性器質化肺炎（COP）と診断できる。呼吸器内科医・放射線科医・病理医の集学的検討を勧める（指定難病 85）</td></tr>
+          <tr><td><b>好酸球性肺炎</b>（B）</td><td>急性：1か月以内、両側の影、胸水が多い。慢性：末梢優位の浸潤影</td><td>BAL の好酸球：急性 ≥25%、慢性 ≥40% か末梢血 ≥1000/µL（Cottin の基準を総説が引用）</td></tr>
+          <tr><td><b>過敏性肺炎</b>（B）</td><td>鳥・カビ・住居の曝露、モザイク・小葉中心性の結節</td><td>BAL のリンパ球 &gt;30% を、委員会が経験から妥当とした目安にする（ATS/JRS/ALAT 2020。判別できる境目は見つからなかった）。日本の診療指針 2022 はこの診断基準を採る（抄録で確認）</td></tr>
+          <tr><td><b>薬剤性肺障害</b>（B）</td><td>投与の時期と発症の関係。同じ薬でも画像の型が違う。免疫チェックポイント阻害薬が増加</td><td>KL-6 と SP-D を両方測り、HRCT を積極的に。BAL にも画像にも薬剤性に特異な所見はない（厚労省マニュアル 令和8年）</td></tr>
+          <tr><td><b>肺胞出血・血管炎</b>（B）</td><td>MPA では肺出血か間質性肺炎が主要症候の1つ</td><td>BAL が回を追って血性に（総説）。MPA は MPO-ANCA 陽性と肺出血が診断基準にある（指定難病 43）</td></tr>
+          <tr><td><b>膠原病の間質性肺炎・肺胞蛋白症・サルコイドーシス</b></td><td>日本の表20 にはないが、指定難病 85 の「鑑別すべき疾患」の表にある</td><td>肺胞蛋白症は BAL の白濁と抗 GM-CSF 抗体、サルコイドーシスは BAL のリンパ球と CD4/CD8 比（10章）</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の表20 にはほかに、尿毒症肺（A）と、急性間質性肺炎・ARDS・放射線肺臓炎（B）がある（2024 p.42）。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>BAL で感染を除くことが先</b>：薬剤性を疑っても、まず感染症を除く。エベロリムスで薬剤性とされた 26 人のうち 12 人は実はニューモシスチス肺炎だった（Skeoch 2018 の系統的レビュー）</li>
+          <li><b>器質化肺炎の逆ハローは特異的でない</b>：免疫不全の人の逆ハローは、まずムーコル症などの侵襲性真菌症を考える。結核・肺梗塞・リンパ腫・肺がんでも出る（総説）</li>
+          <li><b>DAD の型は予後が悪い</b>：薬剤性肺障害のうちびまん性肺胞傷害（DAD）は最も予後が悪く、まず被疑薬を止め、改善しないか呼吸不全ならステロイドの投与を考慮する（厚労省マニュアル）</li>
+          <li><b>肺胞出血の血漿交換</b>：日本の ANCA 関連血管炎 GL 2023 は、重症の MPA・GPA で、ステロイド（大量静注を含む）にシクロホスファミドかリツキシマブを使う寛解導入では、血漿交換を併用しないことを提案する（弱い、確実性 中）。最重症の腎障害を伴うときは、ステロイドと経口シクロホスファミドに、大量静注の代わりに血漿交換を併用することを提案する（CQ2-2、弱い、確実性 非常に低）。肺胞出血の例での有用性は今後の検証課題とする</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="tumor">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 4 · Neoplasm</span><span class="lg-secttl__jp">段4 肺炎に見える腫瘍</span></div><span class="fd__sum fdx">肺炎型の浸潤性粘液性腺癌、気管支内の腫瘍による閉塞、MALT リンパ腫は肺炎に見えることがある。治ったあとの画像は、米国は症状が5〜7日で消えた人にルーチンに撮らず（条件付き・低い）、英国は喫煙者・50 歳超などに約6週後の胸部写真を考える（NICE 2025、BTS 2009 は D）。日本の GL は時期と対象を書いていない。肺がんの頻度の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>肺がんの一部は、肺胞の壁をなぞるように広がったり（肺炎型の浸潤性粘液性腺癌）、気管支をふさいでその先に肺炎を起こしたりします。抗菌薬で一時的に良く見えることもあり、熱が出にくく、ゆっくり残る影がいちばんの手がかりになります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>肺炎型の浸潤性粘液性腺癌</b>：感染性肺炎と比べて、不整な気管支透亮像（50.7% と 37.7%）、葉間裂の膨隆（18.7% と 9.7%）が多く、CT 値が低い（25.9 と 32.3 HU）。発熱は 14.2% と 55.1% で少ない（6施設の後ろ向き研究）。日本の指定難病 85 と厚労省マニュアルも鑑別に挙げる</li>
+          <li><b>気管支内の腫瘍による閉塞性肺炎</b>：日本の表21 の「気道のドレナージの障害」に中枢型肺癌がある。CT は中枢気道の異常の検出に役立つ（日本 2024 p.43）</li>
+          <li><b>リンパ腫</b>：日本の表20 はリンパ増殖性疾患を気管支鏡が要る側に置く。肺炎型の MALT リンパ腫は、浸潤影の中の気管支拡張が 83.9% にあった（肺炎型の腺癌では 20.7%）</li>
+          <li><b>がん性リンパ管症</b>：厚労省マニュアル（薬剤性肺障害との鑑別）と指定難病 85 が鑑別に挙げる。CT の特徴は今回の資料で確かめられなかった</li>
+          <li><b>治ったあとの画像</b>：米国は症状が5〜7日で消えた人にルーチンのフォロー画像を撮らない（ATS/IDSA 2019、条件付き・低い）。英国は退院6週後に、喫煙者・50 歳超・症状が続く・説明のつかない体重減少の人で考える（NICE 2025）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：肺炎のあとに見つかる肺がんの頻度と、6週の写真</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>数字</th></tr></thead>
+          <tbody>
+            <tr><td>米国 退役軍人 65 歳以上 40,744 人（Mortensen 2010）</td><td>9.2% が肺炎の入院後に肺の悪性腫瘍と診断。診断までの中央値 297 日（ATS/IDSA 2019 は「平均」と書くが、原著は中央値）</td></tr>
+            <tr><td>カナダ 3398 人（Tang 2011、抄録）</td><td>新しい肺がんは 90 日で 1.1%、5年で 2.3%。50 歳以上が最も強い因子（aHR 19.0）</td></tr>
+            <tr><td>英国 BTS 2009</td><td>症状が残る人、悪性腫瘍のリスクが高い人（喫煙者と 50 歳超）に約6週後の胸部写真（D）。6週後も異常が続けば気管支鏡を含む検査を考える（D）</td></tr>
+            <tr><td>米国 ATS/IDSA 2019</td><td>回復期の悪性腫瘍は 1.3〜4%。フォロー画像の代わりに、該当者は肺がん検診へ</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の成人肺炎診療 GL 2024 は、治療を終えたら画像と検査を適宜追うとし、フォロー画像の時期と対象は書いていない（p.41〜42）。BAL の細胞診の肺がんへの感度は、末梢の病変で約 15% と低い（Davidson 2020、総説）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="eval">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Work-up</span><span class="lg-secttl__jp">検査の順と抗菌薬の判断</span></div><span class="fd__sum fdx">原因は手元の病歴・培養・最初の画像から見つかることが多い。日本は CT を全例には行わず、非感染性の病変が疑われるときに気管支鏡に進むとし、適応基準は施設で違うとする。国際の総説（主に ICU）は、診断がはっきりせず悪化していなければ広げず、感染の診断がつかなければ止めて観察することを考える。日本と英国・国際の流れ図と、気管支鏡の診断率の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>不応の原因は、もう手元にある情報（病歴・培養・最初の画像）から見つかることが多く、検査を足す前に読み直す価値があります。72 時間以降に調べ直すと、原因は 65% で確定し 18% で推定できました（Arancibia 2000、抄録）。侵襲のある検査は、読み直しと CT で当たりをつけてから選びます。</p>
+      <!--FLOW:eval--><figure class="fc fc--ch" id="fcEval"><figcaption class="fc__cap"><b>手元の情報を読み直してから、CT と気管支鏡に進む</b><span>日本の GL の再評価の項目をこのページで順に並べたものと、英国の GL・国際の総説の順。日本は十分な量の胸水があれば胸水を調べ、非感染性を疑えば気管支鏡に進む。国際の総説（集中治療）は、悪化していなければ抗菌薬を広げず、診断がつかなければ止めて観察することも考えるとする。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（2024 p.42〜44）</p><div class="fc__box"><span class="fc__t">病歴を取り直す</span><span class="fc__sub">薬・曝露・免疫・結核の接触</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">培養を読み直す</span><span class="fc__sub">陰性も読む。喀痰の抗酸菌も</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>十分な量の胸水がある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">胸水検査を積極的に</span><span class="fc__sub">不応例の 12〜22% に膿胸</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__box"><span class="fc__t">胸部 CT</span><span class="fc__sub">全例ではない</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>非感染性の病変が疑われる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">気管支鏡</span><span class="fc__sub">適応は施設で異なる</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">表21 の感染側を見直す</span><span class="fc__sub">量・経路・耐性菌・カバー外</span></div></div></div></div></div><p class="fc__foot">日本は、抗菌薬の変更・強化だけでなく初期判断の妥当性を見直すとし、CT は非感染性の病態・膿胸・肺膿瘍・中枢気道の異常の検出に役立つとする。BAL と TBLB の使い分けは書いていない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">英国・国際（BTS 2009・Póvoa 2025）</p><div class="fc__box"><span class="fc__t">経験のある医師が全体を見直す</span><span class="fc__sub">BTS 推奨 127（D）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">CRP・胸部写真・微生物を取り直す</span><span class="fc__sub">3日目の CRP と写真は B+</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">胸部 CT を撮る</span><span class="fc__sub">総説は強く勧める</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>臨床的に悪化している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">BAL で検体、必要なら広げる</span><span class="fc__sub">耐性菌の危険があり未カバーなら</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">広げない。止めて観察も</span><span class="fc__sub">感染の診断がつかなければ</span></div></div></div></div></div><p class="fc__foot">Póvoa 2025 は主に ICU の重症肺炎を扱う国際の総説で、推奨の強さはない。抗菌薬を変える試験はなく、見直しは量の確認、耐性菌をカバーする広域化、別の系統の追加に分けて考えるとする。英国 BTS 2009 は呼吸器内科への紹介も考えるとする（D）。</p></div></div></figure><!--/FLOW:eval-->
+      <div class="box">
+        <ul class="kp">
+          <li><b>培養は陰性も読む</b>：喀痰から MRSA が出ても起炎菌かは判断が難しいが、陰性ならほぼ除外できる（日本 2024 p.43）</li>
+          <li><b>CT は全例ではない</b>：日本は、全例に行うべきではないが低侵襲で、非感染性の病態・膿胸・肺膿瘍・中枢気道の異常の検出に役立つとする（2024 p.43）。国際の総説は、改善しない・悪化しているときに胸部 CT を強く勧める（Póvoa 2025、著者の意見）</li>
+          <li><b>気管支鏡は非感染性を疑うとき</b>：日本は、侵襲的だが非感染性の肺病変が示唆されるときに有用性が高く、適応基準は施設で違うとする（2024 p.43〜44）。ICU の治療失敗例では、BAL で 40% を超える人が確定診断に近づいた（Póvoa 2025）。結核を強く疑い、自発的に痰が出ないか塗抹が陰性なら、気管支鏡より先に誘発喀痰を採る（結核診療 GL 2024 p.9。米国 ATS/IDSA/CDC 2017 も、痰が出ないか塗抹が陰性の人で条件付きで勧める）</li>
+          <li><b>BAL に出すもの</b>：細胞数と分画、一般細菌・レジオネラの培養、抗酸菌・真菌の塗抹と培養、ニューモシスチスの PCR、ガラクトマンナン、必要ならウイルスのパネル（Póvoa 2025）。気管支の中に異常がなく膿もなければ、経気管支生検を足す（Kuru 1999、抄録）</li>
+          <li><b>悪化していなければ広げない</b>：診断がはっきりしないまま臨床的に悪化していなければ、広げず、評価の間は止めてもよい。感染の診断がつかなければ、止めて注意深く観察することを考える（Póvoa 2025）。日本も、変更・強化だけでなく初期判断の妥当性を見直すとする（2024 p.42）</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：気管支鏡の診断率の研究</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>研究</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>非改善の肺炎 35 人（Feinsilver 1990、抄録）</td><td>特定の原因が見つかった 14 人のうち 12 人で気管支鏡が診断的（全体では 12/35）。非喫煙で多葉の、長く続く影の人で診断がつきやすかった</td></tr>
+            <tr><td>治療失敗 49 人（Arancibia 2000、抄録）</td><td>確定 65%、推定 18%。感染性が主で、持続する感染の多くは初期治療への耐性</td></tr>
+            <tr><td>非解決の肺炎 109 人をランダムに割り付けた研究（中国の単施設、2025）</td><td>EBUS-TBLB の診断率 50%、mNGS を足して 72.1%。最終診断の 57.8% が悪性。気胸 4.5% と 0%</td></tr>
+          </tbody></table></div>
+        <p class="derived">中国の研究は 21 日以上続く影を対象にした単施設の研究で、日本にそのまま当てはまるかは分からない。TBLB とクライオ生検の出血・気胸の頻度は、今回の資料で確かめられなかった。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="ct">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">CT at a glance</span><span class="lg-secttl__jp">早見：CT 所見から鑑別を引く</span></div><span class="fd__sum fdx">日本の GL は CT 所見ごとの鑑別を表にしていないので、米国・欧州・国際の GL と総説で確かめた範囲だけを並べた。空洞、胸水、移動する陰影、逆ハロー、ハロー、モザイク、肺門リンパ節など 11 の所見から、まず考える病気とほかに考える病気を引く表。所見は単独で診断を決めず、宿主と経過と合わせて読む。</span></summary><div class="fd__body">
+      <p class="lede">日本の GL は CT の所見ごとの鑑別を表にしていません。下の表は、米国・欧州・国際の GL と総説で確かめた範囲だけを並べました。所見は単独で診断を決めず、宿主（免疫不全か）と経過と合わせて読みます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>CT 所見</th><th>まず考える</th><th>ほかに考える（資料）</th></tr></thead>
+        <tbody>
+          <tr><td><b>空洞</b></td><td>肺膿瘍・壊死性肺炎（日本 表21）</td><td>結核・抗酸菌、侵襲性アスペルギルス症（air crescent）、肺がん（EORTC/MSGERC 2020、総説）</td></tr>
+          <tr><td><b>胸水</b></td><td>肺炎随伴性胸水・膿胸（入院した細菌性肺炎の 36〜57%、BTS 2009）</td><td>急性好酸球性肺炎（60〜100%）、器質化肺炎（10〜30%）、心不全</td></tr>
+          <tr><td><b>移動する陰影</b></td><td>器質化肺炎（Travis 2013）</td><td>慢性好酸球性肺炎（治療前 25.5%、Marchand 1998 抄録）、Löffler 症候群</td></tr>
+          <tr><td><b>末梢優位・胸膜下</b></td><td>慢性好酸球性肺炎（胸部写真の「肺水腫の陰画」は半数に満たない）</td><td>器質化肺炎（胸膜下が最多）</td></tr>
+          <tr><td><b>逆ハロー</b></td><td>器質化肺炎（約 20%）</td><td>免疫不全なら侵襲性真菌症（特にムーコル症）、結核、肺梗塞、リンパ腫、肺がん</td></tr>
+          <tr><td><b>ハロー（濃い結節の周りのすりガラス）</b></td><td>侵襲性アスペルギルス症（免疫不全）</td><td>楔状・区域性の浸潤影も EORTC/MSGERC 2020 の所見に入る</td></tr>
+          <tr><td><b>すりガラス＋小葉間隔壁の肥厚</b></td><td>急性好酸球性肺炎（心原性肺水腫に似る、Front Med 2024）</td><td>crazy paving なら肺胞蛋白症（地図状の分布）</td></tr>
+          <tr><td><b>モザイク・エアトラッピング・小葉中心性の結節</b></td><td>非線維性の過敏性肺炎（ATS/JRS/ALAT 2020 の「典型」）</td><td>吸気と呼気の2つで撮る</td></tr>
+          <tr><td><b>両側肺門リンパ節腫大・リンパ路に沿う結節</b></td><td>サルコイドーシス（ATS 2020 の Highly probable）</td><td>BAL のリンパ球と CD4/CD8 比を見る（10章）</td></tr>
+          <tr><td><b>不整な気管支透亮像・葉間裂の膨隆・低い CT 値</b></td><td>肺炎型の浸潤性粘液性腺癌</td><td>浸潤影の中の気管支拡張なら MALT リンパ腫（83.9%）</td></tr>
+          <tr><td><b>中枢気道の異常・区域の無気肺</b></td><td>気管支内の腫瘍・異物による閉塞（日本 2024 p.43）</td><td>気管支鏡で確かめる</td></tr>
+        </tbody></table></div>
+      <p class="derived">tree-in-bud、心不全・肺塞栓・膠原病の間質性肺炎・がん性リンパ管症の CT の特徴は、今回の資料で確かめられなかったので表に入れていない。Fleischner の用語集は本文を読めず、逆ハローの定義は引用した総説で確かめた。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="bal">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">BAL at a glance</span><span class="lg-secttl__jp">早見：BAL の読み方</span></div><span class="fd__sum fdx">BAL だけでは特定の間質性肺疾患は確定できず、役目は感染と悪性の除外と、型を示すこと。日本の資料はサルコイドーシス（指定難病 84）と肺胞蛋白症（指定難病 229）にだけ目安を書く。過敏性肺炎のリンパ球 &gt;30% は ATS/JRS/ALAT 2020 が経験から妥当とした目安。IPF と分ける境目ごとの感度・特異度の表。</span></summary><div class="fd__body">
+      <p class="lede">BAL（気管支肺胞洗浄）だけで特定の間質性肺疾患は確定できず、役目は感染と悪性の除外と、好酸球性肺炎・過敏性肺炎などの型を示すことです（ATS 2020 サルコイドーシス GL）。健常な非喫煙者の分画は、マクロファージ約 85%、リンパ球約 10%、好中球約 5%、好酸球 1% 未満（Davidson 2020、総説）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>BAL の所見</th><th>考える病気</th><th>日本の資料の境目</th><th>米国・欧州・国際の境目</th></tr></thead>
+        <tbody>
+          <tr><td><b>回を追って血性が濃くなる</b>、ヘモジデリンを食べたマクロファージ</td><td>肺胞出血</td><td class="none">記載なし</td><td>鉄染色でシデロファージ ≥20%（免疫不全の人の研究、De Lassence 1995、抄録）。出血から 48 時間後に出る</td></tr>
+          <tr><td><b>白く濁り、置くと沈む</b>、PAS 陽性の物質</td><td>肺胞蛋白症</td><td>白濁・沈殿、自己免疫性は抗 GM-CSF 抗体陽性が必要（指定難病 229）</td><td>抗 GM-CSF 抗体は ERS 2025 が 10.2 を超える（µg/mL）、総説は 5 以上</td></tr>
+          <tr><td><b>好酸球が多い</b></td><td>好酸球性肺炎、薬剤性、寄生虫</td><td class="none">記載なし</td><td>急性 ≥25%、慢性 ≥40%（好酸球性肺炎全体は &gt;5%）</td></tr>
+          <tr><td><b>リンパ球が多い</b></td><td>過敏性肺炎、サルコイドーシス、薬剤性、器質化肺炎</td><td>サルコイドーシス：リンパ球 非喫煙者 20%・喫煙者 10%、CD4/CD8 3.5 を目安（指定難病 84）</td><td>過敏性肺炎 &gt;30% を妥当とする（ATS/JRS/ALAT 2020）。&gt;40%（Delphi）、&gt;50%（総説）もある</td></tr>
+          <tr><td><b>好中球が多い</b></td><td>細菌性肺炎、ARDS・急性間質性肺炎、GPA</td><td class="none">記載なし</td><td>非特異的（Davidson 2020）</td></tr>
+          <tr><td><b>病原体の検査</b></td><td>ニューモシスチス、アスペルギルス、結核</td><td>薬剤性を疑っても感染を除く（厚労省マニュアル）</td><td>ニューモシスチスの定量 PCR、BAL ガラクトマンナン ≥1.0（EORTC/MSGERC 2020）</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>過敏性肺炎の BAL リンパ球の境目ごとの成績（線維性の過敏性肺炎と IPF の区別、ATS/JRS/ALAT 2020 のメタ解析）</caption>
+        <thead><tr><th>境目</th><th>感度</th><th>特異度</th></tr></thead>
+        <tbody>
+          <tr><td>20%</td><td>69%</td><td>61%</td></tr>
+          <tr><td>30%</td><td>55%</td><td>80%</td></tr>
+          <tr><td>40%</td><td>41%</td><td>93%</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本の列の「記載なし」は、今回確かめた日本の資料（成人肺炎診療 GL・指定難病・厚労省マニュアル）に記載がないという意味。境目を上げるほど見逃しが増える。薬剤性肺障害の BAL に特異な所見はない（厚労省マニュアル）。米国 ATS 2012 の BAL の GL は本文を読めず、正常値の境目は総説で確かめた。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">3問。3日目に呼吸と酸素化は良いのに熱だけ残る人で抗菌薬を替えるか、退院時に影が残る喫煙者をいつ撮るか（米国と英国で分かれる）、2週の抗菌薬のあとに移動する胸膜下の浸潤影が残る人に何をするか。答えは日本・米国と欧州（または英国）・教えるポイントの順に開く。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>80歳女性。市中肺炎でセフトリアキソンを始めて3日目。呼吸数は 28 から 20 に下がり、酸素は 3 L から室内気になった。熱は 38.3℃ が残る。研修医が「効いていないのでメロペネムに替えたい」と言う。何を説明するか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：呼吸と酸素化は良くなっているので、熱だけで無効と判断しない。陰影と呼吸が良く熱が残るずれは、肺外の感染巣・膿胸・薬剤熱・偽痛風・背景疾患の悪化を探す手がかりになる（2024 p.43）。十分な量の胸水があれば刺し、関節と点滴の刺入部を診る</li>
+          <li><b>米国・欧州</b>：48〜72 時間で熱が残った人の多くは抗菌薬を変えずに良くなった（Rosón 2004、抄録）。欧州は安定した人では2つ目の経験的治療を控えてよいとする（C3）</li>
+          <li><b>教えるポイント</b>：早く動く指標（呼吸・酸素・循環）で判定し、遅れて動く熱・CRP・画像は「ずれ方」で原因を探すのに使う（段1）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>62歳男性、現在も喫煙。市中肺炎で入院し、7日で症状が消えて退院した。退院時の胸部写真にはまだ影が残っている。いつ、何を撮るか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：成人肺炎診療 GL 2024 は治療後の画像を適宜追うとだけ書き、時期と対象を決めていない。影が残るだけでは失敗と呼ばない</li>
+          <li><b>米国・英国</b>：米国は症状が消えた人にルーチンのフォロー画像を勧めず、該当すれば肺がん検診へつなぐ（ATS/IDSA 2019、条件付き・低い）。英国は喫煙者・50 歳超に退院6週後の胸部写真を考える（NICE 2025、BTS 2009 は D）</li>
+          <li><b>教えるポイント</b>：同じ人でも、米国と英国で撮るかが分かれる。6週で一部も吸収していなければ、無症状でも閉塞や肺炎型の肺がんを考える（7章）</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>68歳男性。肺炎として抗菌薬を2週間使い、熱は下がったが、息切れと両側の胸膜下の浸潤影が残り、場所が少し動いている。培養は陰性。次に何をするか。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：遅い失敗は非感染性が多い（2024 p.42）。CT で非感染性の病変を疑えば気管支鏡に進む。ほかの原因を除いたうえで、TBLB か TBLC の OP パターンと臨床・画像が合えば特発性器質化肺炎と診断でき、集学的に検討する（指定難病 85）。薬の使用歴と曝露を取り直す</li>
+          <li><b>米国・欧州</b>：移動する胸膜下の浸潤影は器質化肺炎の典型（Travis 2013）。感染のあとにも OP の反応は出るので、器質化肺炎の型だけで特発性とは決めない（BJR 2017 総説）。BAL で好酸球が多ければ慢性好酸球性肺炎、リンパ球が多ければ過敏性肺炎や薬剤性も考える（10章）</li>
+          <li><b>教えるポイント</b>：抗菌薬を足し続けるより、感染を除いて非感染性の診断に進む。免疫不全なら逆ハローはまず真菌を考える（段4）</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本呼吸器学会の成人肺炎診療ガイドライン 2024・2017、結核診療ガイドライン 2024、厚労省のマニュアルと指定難病、ATS/IDSA 2019、ERS/ESCMID 2011、BTS 2009・2023、NICE NG250、総説と原著など、合わせて 18件。2026年12月に確認した版。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本呼吸器学会 成人肺炎診療ガイドライン2024作成委員会. 成人肺炎診療ガイドライン2024. 日本呼吸器学会 2024（第1版第2刷。A-DROP 表1 p.31、高齢者の結核の除外 p.25〜26、キノロンと結核 p.34、ステロイド CQ05 p.40、D 臨床評価 表18・表19 p.41、E 抗菌薬無効時の考え方 表20・表21 p.42〜44、NHCAP 表2 p.52、HAP 表3・図4 p.67、CQ02・CQ03・CQ06・CQ12）。頁は本文の頁</li>
+        <li>日本呼吸器学会 成人肺炎診療ガイドライン2017作成委員会. 成人肺炎診療ガイドライン2017. 日本呼吸器学会 2017（臨床評価法と抗菌薬無効時の考え方、表22・表23 p.25〜28。2024 年版にない判定の規則だけ使った）</li>
+        <li>日本結核・非結核性抗酸菌症学会. 結核診療ガイドライン2024. 南江堂 2024（喀痰検査の回数 p.19、高齢者 p.13、CQ3）</li>
+        <li>厚生労働省. 重篤副作用疾患別対応マニュアル 間質性肺炎（肺臓炎、胞隔炎、肺線維症）. 2026年（令和8年2月改定）</li>
+        <li>厚生労働省. 指定難病 85 特発性間質性肺炎（概要・診断基準等、2023年 令和5年10月改正）、43 顕微鏡的多発血管炎、84 サルコイドーシス、229 肺胞蛋白症（自己免疫性又は先天性）の診断基準 2026年（令和8年4月時点の掲載版）</li>
+        <li>日本呼吸器学会 過敏性肺炎診療指針2022作成委員会. 過敏性肺炎診療指針2022（英文版 Respir Investig 2024;62:16-43、抄録で確認）</li>
+        <li>厚生労働省難治性疾患政策研究事業. ANCA関連血管炎診療ガイドライン2023（Minds 掲載 Part 1、CQ2-1）</li>
+        <li>Metlay JP, et al. Diagnosis and Treatment of Adults with Community-acquired Pneumonia. An Official Clinical Practice Guideline of the ATS and IDSA. Am J Respir Crit Care Med 2019;200:e45-e67（Q1・Q5・Q11・Q12・Q15・Q16）。Jones BE, et al. ATS 2025 部分改訂 Am J Respir Crit Care Med 2026;212:24-44 は本文を読めず、扱う4問だけ抄録で確認</li>
+        <li>Woodhead M, et al. Guidelines for the management of adult lower respiratory tract infections. ERS/ESCMID. Clin Microbiol Infect 2011;17 Suppl 6:E1-E59</li>
+        <li>Lim WS, et al. BTS guidelines for the management of community acquired pneumonia in adults: update 2009. Thorax 2009;64 Suppl 3:iii1-iii55（5.5・5.6 節、9 章、Box 5、推奨 59〜60・71・127〜134）</li>
+        <li>National Institute for Health and Care Excellence. Pneumonia: diagnosis and management（NG250）. 2025年9月（CG191 を置き換え。1.5.5・1.6.3・1.10・1.11・1.12）</li>
+        <li>Roberts ME, et al. British Thoracic Society Guideline for pleural disease. Thorax 2023（胸膜感染の pH・LDH・糖の基準）</li>
+        <li>Póvoa P, et al. How to approach a patient hospitalized for pneumonia who is not responding to treatment? Intensive Care Med 2025;51:893-903（総説。訂正 ICM 2025;51:1570）</li>
+        <li>Raghu G, et al. Diagnosis of Hypersensitivity Pneumonitis in Adults. An Official ATS/JRS/ALAT Clinical Practice Guideline. Am J Respir Crit Care Med 2020;202:e36-e69／Crouser ED, et al. Diagnosis and Detection of Sarcoidosis. An Official ATS Clinical Practice Guideline. Am J Respir Crit Care Med 2020;201:e26-e51／Travis WD, et al. An Official ATS/ERS Statement: Update of the International Multidisciplinary Classification of the Idiopathic Interstitial Pneumonias. Am J Respir Crit Care Med 2013;188:733-748</li>
+        <li>Donnelly JP, et al. Revision and Update of the Consensus Definitions of Invasive Fungal Disease from the EORTC/MSGERC. Clin Infect Dis 2020;71:1367-1376／Lewinsohn DM, et al. ATS/IDSA/CDC Clinical Practice Guidelines: Diagnosis of Tuberculosis in Adults and Children. Clin Infect Dis 2017;64:e1-e33／ERS 肺胞蛋白症ガイドラインの要約（Breathe 2025）</li>
+        <li>総説：Davidson KR, et al. Bronchoalveolar lavage as a diagnostic procedure: a review of known cellular and molecular findings in various lung diseases. J Thorac Dis 2020;12:4991-5019／好酸球性肺炎の総説（Front Med 2024）／Skeoch S, et al. Drug-Induced Interstitial Lung Disease: A Systematic Review. J Clin Med 2018;7:356／器質化肺炎の画像の総説（Br J Radiol 2017）／Salvaterra E, et al. Breathe 2020（肺胞蛋白症）／ニューモシスチスの PCR のメタ解析（Clin Infect Dis 2024）</li>
+        <li>原著（多くは抄録で確認）：Halm EA, et al. JAMA 1998;279:1452-7／Menéndez R, et al. Thorax 2004;59:960-5／Rosón B, et al. Arch Intern Med 2004;164:502-8／Arancibia F, et al. Am J Respir Crit Care Med 2000;162:154-60／Mittl RL Jr, et al. Am J Respir Crit Care Med 1994;149:630-5／El Solh AA, et al. J Am Geriatr Soc 2004;52:224-9／Jay SJ, et al. N Engl J Med 1975;293:798-801／Bruns AH, et al. Clin Infect Dis 2007;45:983-91／Kuru T, Lynch JP. Clin Chest Med 1999;20:623-51／Feinsilver SH, et al. Chest 1990;98:1322-6／Mortensen EM, et al. Am J Med 2010;123:66-71（全文）／Tang KL, et al. Arch Intern Med 2011;171:1193-8／De Lassence A, et al. Am J Respir Crit Care Med 1995;151:157-63／Marchand E, et al. Medicine 1998;77:299-312</li>
+        <li>肺炎に似る腫瘍・気管支鏡：肺炎型浸潤性粘液性腺癌と感染性肺炎の CT（BMC Pulm Med 2022）／肺炎型 MALT リンパ腫と肺炎型腺癌の CT（Front Oncol 2023）／非解決の肺炎で EBUS-TBLB と mNGS をランダムに割り付けた研究（Can Respir J 2025）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
