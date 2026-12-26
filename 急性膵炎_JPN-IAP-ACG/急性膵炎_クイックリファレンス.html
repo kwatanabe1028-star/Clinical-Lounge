@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>急性膵炎 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    /* 図の中の項目 */
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+    /* 重症度の早見（右へ行くほど重い。いちばん右だけ反転） */
+    .tbl--sev th.sev, .tbl--sev td.sev { background: var(--lg-ink); color: var(--lg-white); font-weight: 700; }
+    .tbl--sev td.mid { background: color-mix(in srgb, var(--lg-green-lt) 14%, var(--lg-white)); }
+    /* 48時間の時間軸 */
+    .tl48 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .tl48__col { margin: 0; padding: 0; }
+    .tl48__t { margin: 0 0 8px; padding: 5px 10px; background: var(--lg-green); color: var(--lg-white); border-radius: 4px; font-size: .75rem; }
+    .tl48__t b { font-family: var(--lg-en); font-size: 1.05rem; margin-right: 3px; color: inherit; }
+    .tl48__ttl { margin: 0 0 6px; font-weight: 700; font-size: .8125rem; line-height: 1.5; color: var(--lg-ink); }
+    .tl48__col ul { list-style: none; margin: 0; padding: 0; }
+    .tl48__col li { margin: 0 0 6px; padding: 7px 9px; background: var(--lg-paper2); border-radius: 4px; font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .tl48__col li b { display: block; color: var(--lg-green); font-size: .6875rem; }
+    @media (max-width: 760px) { .tl48 { grid-template-columns: 1fr; } }
+    .chk { list-style: none; margin: 0; padding: 0; }
+    .fc__group > .fc__box + .fc__box { margin-top: 8px; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="消化器・周術期" data-lg-page="急性膵炎">
+
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Acute Pancreatitis</span>
+      <h1 class="lg-pagehead__ttl">急性膵炎</h1>
+      <p class="lg-pagehead__sub">
+        なぜ輸液は「たくさん」から「見直しながら」に変わったのか。胆石が原因なら全員に ERCP が要るのか。日本の「重症」と国際分類の「重症」は何が違うのか。
+        日本と米国・欧州・国際の考え方を並べて、学ぶ・教えるための1枚です。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">治療を始めながら原因を探し、<br>胆管炎と臓器不全を見逃さない</h2>
+      </div>
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">始め方</span><span class="fdx">診断がついたら、初期治療と原因検索を同時に始めます。</span></li><li><span class="tag fdx">輸液（日本）</span><span class="fdx">日本は積極的輸液を提案し（弱い・非常に低）、解説で約 200 mL/h を「一つの目安になる可能性」とする。</span></li><li><span class="tag fdx">輸液（国際）</span><span class="fdx">国際は 1.5 mL/kg/時 とし、低容量か低血圧があればボーラスを足す（強・中）。</span></li><li><span class="tag fdx">原因</span><span class="fdx">胆管炎があれば ERCP を急ぐので、胆石性かどうかを最初に決める。</span></li><li><span class="tag fdx">重症（日本）</span><span class="fdx">日本では、予後因子3点以上か造影CT Grade 2以上のどちらかで重症です。</span></li><li><span class="tag fdx">重症（国際）</span><span class="fdx">国際分類の「重症」は、臓器不全が48時間を超えて初めて決まる。</span></li></ul>
+
+      <figure class="kp1__fig" id="kvTime48">
+  <figcaption><b>来院から48時間：最初の3時間で3つを同時に始め、あとは見直しをくり返す</b><span>日本の Pancreatitis Bundles 2021 を軸に、国際・米国の目安を重ねた時間軸</span></figcaption>
+  <ol class="tl48"><li class="tl48__col"><p class="tl48__t"><b>0〜3</b>時間</p><p class="tl48__ttl">診断・治療・原因検索を同時に</p><ul><li><b>輸液・鎮痛</b>緩衝液を始め、痛み止めを待たせない</li><li><b>原因</b>病歴・肝胆道系酵素・TG・Ca・超音波（日本は診断後3時間以内）</li><li><b>重症度</b>予後因子1回目。重症なら転送を検討し、治療する施設では造影CT</li></ul></li><li class="tl48__col"><p class="tl48__t"><b>3〜6</b>時間</p><p class="tl48__ttl">輸液の量を見直す</p><ul><li><b>輸液</b>血圧・尿量・呼吸を見て、足す・保つ・減らすを決める（米国は受診6時間以内）</li><li><b>胆管</b>胆管炎があれば血培と抗菌薬、ERCP の相談</li></ul></li><li class="tl48__col"><p class="tl48__t"><b>6〜24</b>時間</p><p class="tl48__ttl">胆管炎を開け、点数を数え直す</p><ul><li><b>胆管</b>胆管炎の ERCP は24時間以内（米国）</li><li><b>重症度</b>予後因子2回目（診断から24時間以内）</li><li><b>栄養</b>軽症は、腸が動き食べられれば経口を始める</li></ul></li><li class="tl48__col"><p class="tl48__t"><b>24〜48</b>時間</p><p class="tl48__ttl">栄養を入れ、輸液を減らす</p><ul><li><b>栄養</b>重症は診断後48時間以内に経腸栄養を少量から（日本）</li><li><b>重症度</b>予後因子3回目。臓器不全が48時間を超えれば国際分類の重症</li><li><b>輸液</b>食べられて低容量がなければ終える</li></ul></li></ol>
+  <p class="kp1__note">時間の起点は資料で違う。日本の Bundles は、原因の鑑別・転送の検討・経腸栄養が「診断後」、造影CT が「初療後」、モニタリングと輸液が「発症後」。来院してすぐ診断がついた人を想定して1本に並べた。発症から時間がたって来た人では、発症の時刻からも数える。</p>
+</figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">3ステップ（輸液と鎮痛をすぐ始め、量は数時間ごとに見直す・同じ時間に原因を探す・48時間は重症度を数え直す）と、落とし穴3つ（アミラーゼが正常でも膵炎はある・輸液を増やすほど良いわけではない・来院時に軽症でも安心できない）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">急性膵炎の最初の48時間は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>輸液と鎮痛をすぐ始め、量は数時間ごとに見直す</b><span>緩衝液を使う。日本の GL は積極的輸液を弱く提案し、国際と米国は、低容量がなければ 1.5 mL/kg/時 にする。どちらも過剰輸液を警戒する。</span></li>
+        <li><span class="kp1__no">2</span><b>同じ時間に原因を探す</b><span>病歴、肝胆道系酵素、TG、Ca、腹部超音波は全例。胆管炎があれば ERCP を急ぐので、胆石性かどうかを最初に決める。</span></li>
+        <li><span class="kp1__no">3</span><b>48時間は重症度を数え直す</b><span>日本は予後因子3点以上か造影CT Grade 2以上で重症とし、転送を考える。国際分類の「重症」は、臓器不全が48時間を超えて初めて決まる。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>アミラーゼが正常でも膵炎はある</b>：高TG血症とアルコール性では上がらないことがある。リパーゼを測り、合わなければ画像で決める。</li>
+          <li><b>輸液を増やすほど良いわけではない</b>：WATERFALL 試験では、積極的輸液で体液過剰が 20.5%（中等量は 6.3%）に増え、重症化は減らなかった。</li>
+          <li><b>来院時に軽症でも安心できない</b>：日本の GL は、発症後3日間は重症化しうるとして判定のくり返しを求める。</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>急性膵炎の最初の48時間についてお話しします。
+
+いちばん大事なのは、治療と原因検索を同時に始めることです。診断は、上腹部の痛み、膵酵素の上昇、画像の所見の3つのうち2つで決まります。酵素はリパーゼを使います。アミラーゼは、中性脂肪がとても高い人やお酒による膵炎では、正常のことがあります。
+
+治療の柱は輸液と鎮痛です。輸液は以前、多いほど良いと考えられていました。ところが2022年のWATERFALL試験では、積極的に入れた群で体液過剰が約3倍に増え、重症化は減りませんでした。いま国際と米国のガイドラインは、脱水がなければ、1時間に体重1キロあたり1.5ミリリットルにします。脱水があれば、先にまとめて足します。日本の2021年版は積極的輸液を弱く提案していますが、この試験より前の文献で作られています。ですから、数字の違いは出た時期の違いも大きいと考えてください。どちらにも共通するのは、数時間ごとに血圧、尿量、呼吸を見て、量を決め直すことです。
+
+原因検索では、胆石かどうかを最初に決めます。胆管炎があれば、急いで胆管を開ける必要があるからです。反対に、胆管炎も胆管の閉塞もなければ、早い時期のERCPはしません。重症になりそうな人を集めたAPEC試験でも、急いでERCPをする利益は示されませんでした。病歴、肝機能、中性脂肪、カルシウム、腹部超音波は全員に行います。中性脂肪は絶食と点滴で下がっていくので、来院時の採血で測ってください。
+
+3つ目は重症度です。日本は、予後因子が3点以上か、造影CTのグレードが2以上なら重症として、集中治療や転送を考えます。一方、国際分類の「重症」は、臓器不全が48時間を超えて続いたときに初めて決まります。日本の重症は、早く転送を考えるための判定です。来院した時点で国際分類の重症かどうかは言えません。
+
+最後に、抗菌薬と食事です。軽症に予防の抗菌薬は使いません。使うのは、胆管炎や、壊死した所に感染が疑われるときです。食事も、膵臓を休ませるために長く止める必要はありません。軽症なら、腸が動いて食べられそうなら始めます。重症でも、日本のガイドラインは入院から48時間以内に、管を使って少量の栄養を始めるよう強く勧めています。
+
+回診で確かめてほしいことが3つあります。点滴の量をいつ見直したか、原因をどこまで調べたか、そして重症度をいつ数え直すかです。最初に軽症でも、48時間は数え直してください。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います。日本の数字のうち輸液の速度の一部は第4版（2015年）のもので、そのつど版を書きました。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#sev" data-short="重症度"><span class="n">2</span>早見：重症度</a></li>
+      <li><a href="#dx" data-short="診断"><span class="n">3</span>診断</a></li>
+      <li><a href="#init" data-short="初期対応"><span class="n">4</span>初期対応</a></li>
+      <li><a href="#cause" data-short="原因"><span class="n">5</span>原因検索</a></li>
+      <li><a href="#bil" data-short="胆石性"><span class="n">6</span>胆石性膵炎</a></li>
+      <li><a href="#tg" data-short="TG・薬"><span class="n">7</span>高TG血症と薬剤性</a></li>
+      <li><a href="#icu" data-short="重症管理"><span class="n">8</span>重症管理</a></li>
+      <li><a href="#local" data-short="合併症"><span class="n">9</span>急性期の局所合併症</a></li>
+      <li><a href="#bundle" data-short="Bundles"><span class="n">10</span>Pancreatitis Bundles</a></li>
+      <li><a href="#dc" data-short="退院"><span class="n">11</span>退院まで</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">12</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">診断がついたら、<b>初期治療と原因検索を同時に始めます</b>。日本と国際で違うのは、重症の決め方と、胆管炎のない胆管閉塞に早期の ERCP をするかどうかです。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>治療と原因検索を同時に始め、胆管と重症度で行き先を決める</b><span>診断と最初の治療は共通。日本は点数で早く重症を見つけて転送を考え、国際は臓器不全があるかで ICU を決める。国際の「重症」は48時間たって初めて決まる。</span></figcaption><div class="fc__entry"><div class="fc__group"><p class="fc__or">診断：3つのうち2つ以上（ほかの急性腹症を除く）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状</span><span class="fc__sub"><span class="addrs">上腹部の急な痛みと圧痛</span></span></div><div class="fc__box"><span class="fc__t">膵酵素</span><span class="fc__sub"><span class="addrs">リパーゼ（なければアミラーゼ）<br>国際は上限の3倍。日本は境目なし</span></span></div><div class="fc__box"><span class="fc__t">画像</span><span class="fc__sub"><span class="addrs">超音波・CT・MRI の所見</span></span></div></div></div><div class="fc__arrow"><span>診断したら</span></div><div class="fc__group"><p class="fc__or">同時に始める</p><div class="fc__box"><span class="fc__t">初期治療</span><span class="fc__sub">ショック・低酸素が先。輸液・鎮痛・監視</span></div><div class="fc__box"><span class="fc__t">原因検索</span><span class="fc__sub">病歴・肝胆道系酵素・TG・Ca・超音波</span></div></div><div class="fc__fork"><span>胆管と重症度<em>（日本・国際それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（急性膵炎診療GL 2021）</p><div class="fc__qrow"><div class="fc__q"><span>胆管炎、または黄疸・胆管拡張がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">胆管を開ける相談</span><span class="fc__sub">胆管炎は石が見えなくても急ぐ。黄疸だけなら石を確かめて</span></div></div></div><div class="fc__arrow"><span>どちらでも</span></div><div class="fc__group"><p class="fc__or">厚労省基準：予後因子（各1点、9点満点）と造影CT Grade</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">循環・呼吸・腎</span> <span class="fc__cls">各1点</span><span class="fc__sub"><span class="addrs">BE ≦−3 か、収縮期血圧 ≦80<br>PaO<sub>2</sub> ≦60（室内気）か、人工呼吸<br>BUN ≧40 か Cr ≧2（mg/dL）、または乏尿</span></span></div><div class="fc__box"><span class="fc__t">採血</span> <span class="fc__cls">各1点</span><span class="fc__sub"><span class="addrs">LDH ≧上限の2倍<br>血小板 ≦10万/mm³<br>総Ca ≦7.5 mg/dL<br>CRP ≧15 mg/dL</span></span></div><div class="fc__box"><span class="fc__t">全身</span> <span class="fc__cls">各1点</span><span class="fc__sub"><span class="addrs">SIRS 3項目以上<br>70歳以上</span></span></div><div class="fc__box"><span class="fc__t">造影CT Grade</span> <span class="fc__cls">合計2点で Grade 2</span><span class="fc__sub"><span class="addrs">広がり：結腸間膜根部1・腎下極以遠2<br>造影不良：2区域にかかる1・全体2</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>予後因子3点以上か、CT Grade 2以上？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい＝重症</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ICU、なければ転送</span><span class="fc__sub">転送の検討は診断後3時間以内</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">経腸栄養を少量から</span> <span class="fc__cls">強い・高</span><span class="fc__sub">48時間以内、禁忌がなければ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ＝軽症</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">基本的治療を続ける</span><span class="fc__sub">痛みが強く続く・不安定なら厳重な病棟へ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">予後因子をくり返し数える</span> <span class="fc__cls">強い・低</span><span class="fc__sub">24時間以内と 24〜48時間。3点なら重症へ</span></div></div></div></div></div><p class="fc__foot">GL2021 の図（p.24）に、胆石性の図（p.25）の最初の分かれ目と、重症度判定基準（p.26）の項目を足して1枚にした。胆管炎がない黄疸・胆管拡張では、総胆管の結石・胆泥を確かめて早期 ERCP/EST（胆石性の章）。予後因子2点以下でも、症状が強く続くか全身状態が不安定なら、より厳重に管理できる病棟へ（p.82）。造影CT は、重症例を治療する施設で、造影できる重症例に初療後3時間以内（Bundles 5）。発症後3日間は重症化しうるので判定をくり返す（p.71）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">国際・米国（IAP 2025・ACG 2024）</p><div class="fc__qrow"><div class="fc__q"><span>胆管炎がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">ERCP</span> <span class="fc__cls">強・高</span><span class="fc__sub">米国は24時間以内（KC13）</span></div></div></div><div class="fc__arrow"><span>どちらでも</span></div><div class="fc__group"><p class="fc__or">改変 Marshall：どれか1臓器で2点以上なら臓器不全</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">呼吸</span> <span class="fc__cls">2点</span><span class="fc__sub"><span class="addrs">PaO<sub>2</sub>/FiO<sub>2</sub> ≦300</span></span></div><div class="fc__box"><span class="fc__t">循環</span> <span class="fc__cls">2点</span><span class="fc__sub"><span class="addrs">収縮期血圧 &lt;90 で輸液に反応しない</span></span></div><div class="fc__box"><span class="fc__t">腎</span> <span class="fc__cls">2点</span><span class="fc__sub"><span class="addrs">Cr ≧1.9 mg/dL<br>慢性腎不全は基礎値から判断</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>臓器不全がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ICU</span> <span class="fc__cls">GPS</span><span class="fc__sub">専門性がなければ高次施設へ</span></div><div class="fc__arrow"><span>48時間を超えて続けば</span></div><div class="fc__box fc__box--x"><span class="fc__t">改訂アトランタの「重症」</span><span class="fc__sub">来院時には決まらない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">SIRS があれば監視できる病床</span><span class="fc__sub">ACG KC6</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">48時間は重症化を警戒</span><span class="fc__sub">続く SIRS は早めの転送も考える</span></div></div></div></div></div><p class="fc__foot">図は推奨文からこのページで組んだ。GPS は強さのつかない「良い診療の表明」。胆管炎のない胆管閉塞の ERCP は資料で割れる（胆石性の章）。IAP 2025 は日本膵臓学会も支持している。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="sev">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Severity at a glance</span><span class="lg-secttl__jp">早見：重症度</span></div>
+      <p class="lede">日本の基準は<b>早く見つけて転送するため</b>、改訂アトランタ分類は<b>経過を見て分類するため</b>にあります。日本では、予後因子3点以上か造影CT Grade 2以上のどちらかで重症です。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>日本：厚生労働省 重症度判定基準（2008年）の予後因子。各1点、9点満点</caption>
+        <thead><tr><th>項目</th><th>1点になる値</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 循環・代謝</b></td><td>BE ≦−3 mEq/L、またはショック（収縮期血圧 ≦80 mmHg）</td></tr>
+          <tr><td><b>2 呼吸</b></td><td>PaO<sub>2</sub> ≦60 mmHg（室内気）、または呼吸不全（人工呼吸管理が必要）</td></tr>
+          <tr><td><b>3 腎</b></td><td>BUN ≧40 mg/dL か Cr ≧2 mg/dL、または乏尿（輸液後も1日尿量 ≦400 mL）</td></tr>
+          <tr><td><b>4 LDH</b></td><td>基準値上限の2倍以上</td></tr>
+          <tr><td><b>5 血小板</b></td><td>≦10万/mm³</td></tr>
+          <tr><td><b>6 総Ca</b></td><td>≦7.5 mg/dL</td></tr>
+          <tr><td><b>7 CRP</b></td><td>≧15 mg/dL</td></tr>
+          <tr><td><b>8 SIRS</b></td><td>陽性項目が3つ以上（体温 &gt;38℃ か &lt;36℃、脈拍 &gt;90/分、呼吸数 &gt;20/分 か PaCO<sub>2</sub> &lt;32 mmHg、白血球 &gt;12,000 か &lt;4,000/mm³ または幼若球 &gt;10%）</td></tr>
+          <tr><td><b>9 年齢</b></td><td>70歳以上</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl tbl--sev">
+        <caption>日本：造影CT Grade。広がりと造影不良の点を足す（原則として発症後48時間以内に判定）</caption>
+        <thead><tr><th>見る所</th><th>0点</th><th>1点</th><th>2点</th></tr></thead>
+        <tbody>
+          <tr><td><b>炎症の膵外への広がり</b></td><td class="num">前腎傍腔</td><td class="num">結腸間膜根部</td><td class="num">腎下極より遠く</td></tr>
+          <tr><td><b>膵の造影不良域</b>（頭部・体部・尾部の3区域）</td><td class="num">1区域に限るか、膵の周辺だけ</td><td class="num">2区域にかかる</td><td class="num">2区域全体か、それ以上</td></tr>
+          <tr><td><b>合計と Grade</b></td><td class="num">1点以下＝Grade 1</td><td class="num mid">2点＝Grade 2（重症）</td><td class="num sev">3点以上＝Grade 3（重症）</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl tbl--sev">
+        <caption>日本：2つの判定の組み合わせと致命率（全国調査）</caption>
+        <thead><tr><th></th><th>両方とも軽症</th><th>CT だけ重症</th><th>予後因子だけ重症</th><th class="sev">両方とも重症</th></tr></thead>
+        <tbody><tr><td><b>2016年</b></td><td class="num">0.5%</td><td class="num mid">2.1%</td><td class="num mid">9.0%</td><td class="num sev">19.1%</td></tr><tr><td><b>2021年</b></td><td class="num">0.6%</td><td class="num mid">2.4%</td><td class="num mid">13.2%</td><td class="num sev">14.4%</td></tr></tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>国際・米国の物差し：日本の基準との違いだけ</caption>
+        <thead><tr><th>物差し</th><th>いつ決まるか</th><th>何に使うか・日本との違い</th></tr></thead>
+        <tbody>
+          <tr><td><b>改訂アトランタ分類</b>（2012年）</td><td>48時間たってから</td><td>軽症＝臓器不全も合併症もない。中等症＝48時間以内に治まる臓器不全、または局所・全身合併症（持病の悪化を含む）。重症＝48時間を超える臓器不全。<b>来院時の予測には使えない</b></td></tr>
+          <tr><td><b>改変 Marshall</b></td><td>来院時から毎日</td><td>呼吸・循環・腎のどれかが2点以上で臓器不全。国際は ICU の目安にする（IAP、GPS）</td></tr>
+          <tr><td><b>BISAP</b></td><td>最初の24時間</td><td>BUN &gt;25 mg/dL、意識障害、SIRS 2項目以上、60歳を超える、胸水の5項目で各1点。原著の死亡率は0点 0.1%、3点 5.3%、5点 22.5%（検証群）</td></tr>
+          <tr><td><b>SIRS</b></td><td>来院時と、発症から48時間</td><td>国際は、入院時の SIRS と、腹痛が始まって48時間でも続く SIRS を予測に使う（IAP、強・中）。日本は3項目以上で1点</td></tr>
+        </tbody></table></div>
+      <p class="derived">BISAP の死亡率は2000年代の米国の病院データで、今の日本の患者の死亡率としては読まない。日本の2021年の全国調査では、重症が 31.1%、致命率は全体 2.1%・重症 5.3% だった。米国 ACG は、点数や画像だけでは重症化を正確に当てられないとする（KC7）。</p>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：3つのうち2つ</span></div><span class="fd__sum fdx">上腹部の痛みと圧痛・膵酵素の上昇・画像の2つ以上で診断し、ほかの急性腹症を除く。酵素はリパーゼ（日本 強い・中）。境目は日本になく、国際は上限の3倍。造影CT は、日本では治療する施設で造影できる重症に初療後3時間以内、国際は発症72〜96時間以降（強・中）。診断が不確か、ほかの急性腹症を除けないなら待たない。鑑別・酵素の落とし穴・CT の時期の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膵酵素は膵炎以外でも上がり、膵炎でも上がらないことがあります。だから痛み・酵素・画像を組み合わせます。上腹部の激痛には数時間で命に関わる病気が混じるので、膵酵素が高くても、ほかの急性腹症を除くまでが診断です。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>3項目のうち2つ以上で診断する</b>：上腹部の急な痛みと圧痛、膵酵素の上昇、超音波・CT・MRI の所見。日本の基準は酵素の境目を決めず、国際は正常上限の3倍を境目にする。</li>
+          <li><b>酵素はリパーゼを選ぶ</b>：日本も強く推奨する（強い・中）。3倍を境目にすると感度はリパーゼ 79%、アミラーゼ 72%。酵素の高さは重症度を表さない。</li>
+          <li><b>腹膜刺激症状・背部痛・ショックがあれば、造影CT を待たない</b>：消化管穿孔、腸間膜動脈閉塞、急性大動脈解離は、膵酵素が上がることがある。</li>
+          <li><b>診断が確かなら、診断のための CT は要らない</b>：日本は超音波などで決まらないときに撮り、米国は入院時のルーチンの CT を勧めない（KC1）。</li>
+          <li><b>日本では、重症なら重症度のために造影CT を撮る</b>：治療する施設で、造影できる人に、初療後3時間以内（Bundles）。国際は発症から72〜96時間以降を勧める（強・中）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：見逃せない鑑別と、最初の一手</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>病気</th><th>疑う手がかり</th><th>確かめる検査</th></tr></thead>
+          <tbody>
+            <tr><td><b>消化管穿孔</b></td><td>突然の発症、板状硬。膵酵素も上がりうる</td><td>CT で腹腔内遊離ガス</td></tr>
+            <tr><td><b>腸管虚血・腸間膜動脈閉塞</b></td><td>所見に比べて強い痛み、心房細動、乳酸の上昇</td><td>造影CT（動脈相を含む）</td></tr>
+            <tr><td><b>急性大動脈解離・大動脈瘤破裂</b></td><td>突然の背部痛、血圧の左右差、ショック</td><td>造影CT。<a href="../急性大動脈解離_ACC-AHA-ESC-JCS/急性大動脈解離_クイックリファレンス.html">急性大動脈解離</a></td></tr>
+            <tr><td><b>急性冠症候群</b></td><td>心窩部痛、冷汗、冠危険因子</td><td>12誘導心電図とトロポニン。<a href="../急性冠症候群_ACC-AHA-ESC-JCS/急性冠症候群_クイックリファレンス.html">急性冠症候群</a></td></tr>
+            <tr><td><b>胆管炎・胆嚢炎</b></td><td>発熱、黄疸、右季肋部痛。膵炎と同時に起こる</td><td>肝胆道系酵素、超音波、血液培養</td></tr>
+            <tr><td><b>糖尿病性ケトアシドーシス</b></td><td>高血糖、口渇、深い呼吸。腹痛と高アミラーゼ血症を伴う</td><td>血液ガス、ケトン体。TG も測る（膵炎と重なる）</td></tr>
+            <tr><td><b>腸閉塞</b></td><td>嘔吐、腹部膨満、手術歴</td><td>CT</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の GL が鑑別に挙げるのは、消化管穿孔、急性胆嚢炎、腸閉塞、腸間膜動脈閉塞、急性大動脈解離（p.32）。ほかの行と手がかりは一般的な臨床知識で補った。まれに腹痛のない急性膵炎もある。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：リパーゼとアミラーゼの落とし穴</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>起こること</th><th>どう読むか</th></tr></thead>
+          <tbody>
+            <tr><td><b>高TG血症</b></td><td>アミラーゼが正常に見えることがある（ACG）。測定の干渉でリパーゼも低めに出ることがある</td><td>血清が白く濁る、痛みが合うのに酵素が低いときは、画像で診断する</td></tr>
+            <tr><td><b>アルコール性</b></td><td>アミラーゼが正常のことがある（ACG）</td><td>リパーゼを測る</td></tr>
+            <tr><td><b>発症から時間がたった</b></td><td>アミラーゼが先に下がり、リパーゼは長く高い（ACG）</td><td>発症の時刻を聞く</td></tr>
+            <tr><td><b>膵炎以外の上昇</b></td><td>腎不全、唾液腺の病気、マクロアミラーゼ血症、消化管穿孔、腸間膜動脈の閉塞、異所性妊娠、アシドーシス、急性大動脈解離（日本 GL p.34 表3 ほか）</td><td>痛みと画像がそろわなければ膵炎と決めない</td></tr>
+          </tbody></table></div>
+      </div></details>
+      <details class="more"><summary>くわしく：造影CT を最初から撮る場面と、待ってよい場面</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（GL 2021）</th><th>国際・米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>診断が不確か、ほかの急性腹症を除けない</b></td><td>撮る（BQ4）</td><td>撮る（IAP Q7、ACG KC1）</td></tr>
+            <tr><td><b>診断が確かで軽症</b></td><td class="none">早く撮る推奨の記載なし</td><td>ルーチンには撮らない（ACG KC1）</td></tr>
+            <tr><td><b>重症</b></td><td>治療する施設で、造影できる人に、初療後3時間以内（Bundles 5）</td><td>発症72〜96時間以降（IAP 強・中）。WSES は重症の全例に同じ時期で撮る（1C）</td></tr>
+            <tr><td><b>改善しない・悪化した</b></td><td>発症4〜10日後の再評価が要ることがある（p.66）</td><td>入院48〜72時間で改善しなければ撮る（ACG KC1）。定期の再検は根拠がない（IAP Q8）</td></tr>
+          </tbody></table></div>
+        <p class="derived"><b>腎機能が悪いとき</b>：日本の GL は eGFR の境目を決めず、脱水や腎機能低下があれば時期を慎重に判断するとする。添付文書（イオパミロン）は、重篤な腎障害では診断上やむを得ない場合を除いて投与しないとし、急性膵炎では投与の前後に十分な輸液を求める。命に関わる鑑別が残るなら造影の利益が勝ることが多い。急がなければ、輸液で立て直してから撮るか、単純CT（IAP Q9）や造影なしの MRI（ACG）から始める方法がある。メトホルミンなどのビグアナイドは一時中止する。早い時期の造影不良は、血流が戻って壊死にならないことがある。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="init">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">First 48 hours</span><span class="lg-secttl__jp">初期対応：輸液・鎮痛・栄養・抗菌薬</span></div><span class="fd__sum fdx">輸液は緩衝液で始め、数時間ごとに見直す。日本は過剰輸液の監視を条件に積極的輸液を提案し（弱い・非常に低）、国際は 1.5 mL/kg/時 で、低容量か低血圧があればボーラスを足す（強・中）。日本は禁忌のない重症例に入院後48時間以内の経腸栄養を強く推奨する（強い・高）。軽症に予防の抗菌薬は使わない。輸液の数字、鎮痛薬の量、指示の例の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>炎症で血管から水が漏れ、膵臓も腎臓も血流が足りなくなります。だから最初は輸液が要ります。ところが漏れやすい血管に入れすぎた水は、肺と腹腔にたまって呼吸を悪くし、腹腔内圧を上げます。不足しているあいだは補い、循環が戻ったら減らします。その切り替えのために、数時間ごとに見直します。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>輸液は緩衝液で始め、低容量かどうかで速度を分ける</b>：日本は積極的輸液を提案し（弱い・非常に低）、解説で約 200 mL/h を「一つの目安になる可能性」とする。国際は 1.5 mL/kg/時 とし、低容量か低血圧があればボーラスを足す（強・中）。米国は、低容量がなければ 1.5 mL/kg/時 を超えないとする。</li>
+          <li><b>鎮痛は待たせない</b>：日本はアセトアミノフェンなどの非オピオイドから始め、痛みに応じてオピオイドを考える。国際は、強い痛みならオピオイドが優れるとする（強・中）。</li>
+          <li><b>軽症は早く食べ、重症は48時間以内に経腸栄養</b>：日本は重症例に、入院後48時間以内の経腸栄養を強く推奨する（強い・高）。経路は胃でもよい。</li>
+          <li><b>予防の抗菌薬は軽症に使わない</b>（日本 強い・高）：重症例の予防投与は、日本は「推奨なし」、国際は「しない」（強・高）。胆管炎や感染性膵壊死の疑いでは使う。</li>
+          <li><b>蛋白分解酵素阻害薬は日米欧で位置づけが違う</b>：日本では効能があるが、予後や合併症を明らかに改善する効果は証明されておらず「推奨なし」。国際は有効な標的治療はないとする。膵局所動注は、日本でも通常診療の適応がない。</li>
+        </ul>
+      </div>
+
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>輸液：日本と国際・米国の数字の違い</caption>
+        <thead><tr><th>見る所</th><th>日本（GL 2021。古い版はそう書く）</th><th>国際（IAP 2025）・米国（ACG 2024）</th></tr></thead>
+        <tbody>
+          <tr><td><b>種類</b></td><td>晶質液の緩衝液（乳酸・酢酸・重炭酸リンゲル。弱い・低）。膠質液でなく晶質液を使う（弱い・非常に低）</td><td>乳酸リンゲル（IAP 強・中、ACG 条件・低）</td></tr>
+          <tr><td><b>第5版の目安</b>（低容量の有無で分けない）</td><td>積極的輸液を提案する（弱い・非常に低）。過剰輸液を防ぐモニタリングが条件。量は推奨文になく、解説が約 200 mL/h（約 4.8 L/日）を「一つの目安になる可能性」とする</td><td>—（下の2行のように、低容量の有無で分ける）</td></tr>
+          <tr><td><b>低容量・ショックがある</b></td><td>第4版（2015）：150〜600 mL/h、上限 10 mL/kg/h。数時間から24時間以内に段階的に下げる</td><td>10 mL/kg のボーラスを足す（ACG）</td></tr>
+          <tr><td><b>低容量がない</b></td><td>第4版（2015）：130〜150 mL/h</td><td>1.5 mL/kg/時（体重 60 kg で 90 mL/時）。ACG は、これを超えないとする</td></tr>
+          <tr><td><b>見直す間隔</b></td><td>発症後48時間はモニタリング（Bundles 6）</td><td>受診6時間以内、その後24〜48時間はくり返す。BUN・Ht の最初の再検は、遅くとも入院後6〜8時間（ACG）</td></tr>
+          <tr><td><b>足りているかの指標</b></td><td>BUN・Ht・中心静脈圧・心拍数・血圧・尿量を組み合わせる。数字の目標はない</td><td>平均血圧 65〜85 mmHg、尿量 ≥0.5 mL/kg/時、BUN &lt;20 mg/dL、Ht &lt;44%（IAP、GPS）</td></tr>
+          <tr><td><b>減らす・止める</b></td><td>第4版：平均血圧 65 mmHg 以上と尿量 0.5 mL/kg/h 以上を確保したら速度を下げる</td><td>体液過剰があれば減らすか止める。WATERFALL の手順では、経口を8時間続けられれば止めてよい</td></tr>
+        </tbody></table></div>
+      <p class="derived"><b>なぜ日本の量が多いのか</b>：第5版の文献検索は2019年9月までで、2022年の WATERFALL 試験は入っていない。日本の推奨の元になった試験6編でも、積極的輸液（約 4.7 L/日）と保存的輸液（約 3.5 L/日）で致命率に差はなく、推奨は弱い。体重 60 kg なら 1.5 mL/kg/時 は1日約 2.2 L で、日本の目安の半分ほどになる。ただし WATERFALL の中等量群にも、ボーラスを含めて48時間で 5.5 L（中央値）が入っていて、「絞る輸液」ではない。ACG も、多くの人で最初の24時間に合計 3〜4 L が役立つとする（体格による）。</p>
+      <details class="more"><summary>くわしく：WATERFALL 試験と、心不全・腎不全・高齢者での調整</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>WATERFALL（2022年、249例、乳酸リンゲル）</th><th>積極的輸液</th><th>中等量輸液</th></tr></thead>
+          <tbody>
+            <tr><td><b>最初のボーラス</b></td><td>全例に 20 mL/kg（2時間で）</td><td>低容量のときだけ 10 mL/kg（2時間で）</td></tr>
+            <tr><td><b>その後</b></td><td>3 mL/kg/時。12時間の判定で過不足がなければ 1.5 mL/kg/時 に落とす</td><td>1.5 mL/kg/時</td></tr>
+            <tr><td><b>48時間で入った量</b>（中央値）</td><td>7.8 L</td><td>5.5 L</td></tr>
+            <tr><td><b>中等症〜重症になった</b></td><td>22.1%</td><td>17.3%（差は有意でない）</td></tr>
+            <tr><td><b>体液過剰</b></td><td>20.5%</td><td>6.3%</td></tr>
+          </tbody></table></div>
+        <ul class="kp">
+          <li><b>見直した時刻</b>：3、12、24、48、72時間。低容量があれば足し（中等量群 10 mL/kg、積極群 20 mL/kg）、体液過剰があれば減らすか止めた。体液過剰が増えたため、試験は途中で終わった。</li>
+          <li><b>当てはめるときの注意</b>：発症から24時間を超えた人、輸液に反応しないショック、呼吸不全、心不全（NYHA II 以上）や体液過剰、腎機能低下（GFR &lt;60）、非代償性肝硬変のある人は登録されていない。こうした人の輸液量は、この試験からは決められない。</li>
+          <li><b>心不全・腎不全・高齢者</b>：日本は、精度の高い綿密なモニタリングを求める（CQ10）。第4版は、心不全・腎不全では脱水なしの速度（130〜150 mL/h）より少ないこともあるとする。米国は体液過剰を監視するとし（KC10）、量の数字はどちらにもない。</li>
+          <li><b>実際の調整</b>：ボーラスを小分けにし、入れるたびに呼吸数、SpO<sub>2</sub>、肺エコーか聴診を確かめる。この小分けの方法は GL の推奨ではなく、このページの考え方。</li>
+          <li><b>日本の添付文書の速度</b>：ラクテックは 300〜500 mL/時、酢酸・重炭酸リンゲルは 10 mL/kg/時以下。乳酸リンゲルは高乳酸血症に禁忌。原因が高Ca血症で、Ca が 14 mg/dL を超えるか意識の変化があれば、生理食塩水にする（IAP、GPS）。</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>くわしく：鎮痛薬の量と、日本での適応</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（日本の主な商品名）</th><th>日本の添付文書の量</th><th>急性膵炎での注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>アセトアミノフェン静注</b>（アセリオ）</td><td>1回 300〜1000 mg を15分で、4〜6時間以上あけて、1日 4000 mg まで。体重 50 kg 未満は1回 15 mg/kg、1日 60 mg/kg まで</td><td>最初に使いやすい。経口や坐剤が使いにくいときの薬。重篤な肝障害は禁忌</td></tr>
+            <tr><td><b>ペンタゾシン</b>（ソセゴン）</td><td>1回 15 mg を筋注か皮下注、3〜4時間ごとに反復</td><td>承認された痛みに急性膵炎はなく、<b>適応外</b>。日本の GL は非オピオイドの1つに挙げ、欧州の疼痛 GL（2026年）は強オピオイドの1つとして勧める（弱・低）。モルヒネの作用に拮抗することがあり、併用は避ける</td></tr>
+            <tr><td><b>ブプレノルフィン</b>（レペタン）</td><td>1回 0.2〜0.3 mg を筋注、6〜8時間ごとに反復</td><td>承認された痛みに急性膵炎はなく、<b>適応外</b>。欧州の疼痛 GL（2026年）は強オピオイドの中で勧める（弱・低）</td></tr>
+            <tr><td><b>フェンタニル</b></td><td>術後の痛みでは 1〜2 μg/kg を緩徐に静注後、1〜2 μg/kg/時で持続。膵炎を名指しした量はない</td><td>「激しい疼痛」の効能で使う。呼吸を監視する</td></tr>
+            <tr><td><b>モルヒネ</b></td><td>1回 5〜10 mg を皮下注</td><td>呼吸抑制、イレウスに注意。<b>急性アルコール中毒の人に禁忌</b></td></tr>
+            <tr><td><b>NSAIDs</b>（ロピオン、ボルタレンサポなど）</td><td>膵炎の痛みは<b>適応外</b></td><td>急性腎障害では避ける（WSES）。脱水があるときも避けたい（このページの考え）。<b>インドメタシン坐剤は、重篤な膵炎の患者に禁忌</b></td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の GL は、アセトアミノフェン・NSAIDs・ペンタゾシンを先に挙げ、薬の量は書いていない（p.93）。国際は硬膜外鎮痛をルーチンに勧めず、強い痛みと心肺の病気がある人では考えてよいとする。痛みは点数で定期的に評価する（IAP Q13、GPS）。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：栄養の始め方</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本（GL 2021）</th><th>国際・米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>軽症の経口</b></td><td>腸の動きが戻れば始める（弱い・高）。ルーチンの経鼻胃管は不要</td><td>食欲があり嘔吐がなければできるだけ早く（IAP 強・中）。24時間以内（AGA 強・中）、24〜48時間（ACG 条件・低）。低脂肪の固形食から始めてよい。リパーゼの低下を待たない（ESPEN）</td></tr>
+            <tr><td><b>重症の経腸栄養</b></td><td>入院後48時間以内に少量から（強い・高）。従来は 20〜30 mL/時 で始めることが多かった。Bundles は「診断後」48時間以内と書く</td><td>経口できなければ発症72時間以内（IAP 強・高）</td></tr>
+            <tr><td><b>経路</b></td><td>空腸に限らず、十二指腸や胃でもよい（弱い・中）。胃からは誤嚥に注意し、少量から</td><td>胃管でも空腸管でもよい（IAP 強・高）</td></tr>
+            <tr><td><b>始めない場面</b></td><td>高度の腸閉塞、腸管の虚血・壊死、消化管の閉塞・穿孔、活動性の消化管出血、重い下痢、難治性の嘔吐、汎発性腹膜炎、膵性胸腹水</td><td>腹腔内圧 &gt;20 mmHg か腹部コンパートメント症候群では一時中止し、静脈栄養を始める。&gt;15 mmHg では空腸管から 20 mL/時 で始める（ESPEN）</td></tr>
+            <tr><td><b>静脈栄養</b></td><td>完全静脈栄養はできるだけ避ける</td><td>経腸で目標に届かないとき（IAP 強・中）</td></tr>
+          </tbody></table></div>
+        <p class="derived">PYTHON 試験（208例）では、重症化しそうな人に24時間以内の経鼻腸管栄養を始めても、72時間まで経口を待つ方法と比べて感染・死亡は減らなかった（30% と 27%）。待った群の69%は管が要らなかった。高TG血症性だけは、最初の48時間を絶食にする（IAP Q66、強・低）。大量飲酒や低栄養の人に栄養を始めるときは、<a href="../内科Overview/FD-22_リフィーディング症候群.html">リフィーディング症候群</a>を警戒し、P・K・Mg を測ってビタミンB1を先に入れる。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：抗菌薬と、蛋白分解酵素阻害薬・動注</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>治療</th><th>日本</th><th>国際・米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>予防的抗菌薬（軽症）</b></td><td>行わない（強い・高）</td><td>しない</td></tr>
+            <tr><td><b>予防的抗菌薬（重症）</b></td><td>推奨なし（中）。試験7編で致命率のオッズ比 0.60（0.33〜1.07）</td><td>しない（IAP 強・高、ACG 条件・最低）</td></tr>
+            <tr><td><b>使う場面</b></td><td>胆管炎、感染性膵壊死の疑い</td><td>膵外感染が証明されたとき、感染性膵壊死を強く疑うとき（IAP 強・中）。CRP・白血球・プロカルシトニンの単独では始めない</td></tr>
+            <tr><td><b>蛋白分解酵素阻害薬</b></td><td>急性膵炎で生命予後や合併症を明らかに改善する効果は証明されておらず、推奨なし（中）。急性膵炎の効能はある</td><td>有効な標的治療はなく、推奨しない（IAP、GPS）</td></tr>
+            <tr><td><b>膵局所動注</b></td><td>保険未収載で、通常診療の適応はない（臨床研究として）</td><td>有用性は確かめられていない（IAP Q30）</td></tr>
+            <tr><td><b>胃酸抑制薬</b></td><td>行わないことを提案。消化管出血などがあれば考える</td><td>有用性は確かめられていない（IAP Q30）</td></tr>
+          </tbody></table></div>
+        <ul class="kp">
+          <li><b>使うときの日本の量</b>：ガベキサート（エフオーワイ100）は1回 100 mg を 8 mL/分以下で点滴し、初期は1日 100〜300 mg。ナファモスタット（フサン）は1回 10 mg を約2時間で1日1〜2回、高K血症に注意する。ウリナスタチン（ミラクリッド）は初期に1回 25,000〜50,000 単位を1日1〜3回。</li>
+          <li><b>間違えやすい所</b>：ガベキサートの 500 mg 製剤の効能は DIC だけ。経口のカモスタット（フオイパン）に急性膵炎の効能はない。動注はどの薬も適応外。</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>くわしく：モニタリングと、最初の指示の例</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>モニタリングの例（間隔はこのページで組んだ。GL の数字は括弧に示す）</caption>
+          <thead><tr><th>項目</th><th>最初の24時間</th><th>24〜48時間</th></tr></thead>
+          <tbody>
+            <tr><td><b>血圧・脈拍・呼吸数・SpO<sub>2</sub>・意識</b></td><td>1〜2時間ごと、落ち着けば4時間ごと</td><td>4〜6時間ごと</td></tr>
+            <tr><td><b>尿量</b></td><td>1時間ごと（重症）</td><td>4〜6時間ごと</td></tr>
+            <tr><td><b>BUN・Cr・Ht・電解質・血糖</b></td><td>6〜8時間ごと（間隔はこのページで組んだ。ACG が書くのは、最初の再検を入院後6〜8時間までに、という点）</td><td>12〜24時間ごと</td></tr>
+            <tr><td><b>予後因子</b></td><td>診断時と24時間以内（Bundles 1）</td><td>1回（Bundles 1）</td></tr>
+            <tr><td><b>腹腔内圧</b></td><td colspan="2">重症や大量輸液、腹部膨満があれば4〜6時間ごと</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>最初の指示の例（架空：体重 60 kg、低容量なし、心・腎機能は正常、胆管炎なし）</caption>
+          <thead><tr><th>項目</th><th>指示の例</th></tr></thead>
+          <tbody>
+            <tr><td><b>輸液</b></td><td>乳酸か酢酸リンゲル。国際の目安は 90 mL/時、日本は第5版で約 200 mL/時が「目安になる可能性」、第4版の脱水なしで 130〜150 mL/時。200 mL/時 はこの体重では 3.3 mL/kg/時 で、体液過剰が増えた WATERFALL の積極群（3 mL/kg/時）を上回るので、選ぶなら見直しを早める。どの速度でも6時間以内に医師が見直す</td></tr>
+            <tr><td><b>鎮痛</b></td><td>アセトアミノフェン静注を定時で。足りなければオピオイドを足し、呼吸数を見る</td></tr>
+            <tr><td><b>食事</b></td><td>嘔気と腸の動きを毎日確かめ、食べられれば低脂肪食。長い絶食を決めておかない</td></tr>
+            <tr><td><b>検査</b></td><td>肝胆道系酵素、TG、Ca、LDH、CRP、血算、血液ガス、腹部超音波</td></tr>
+            <tr><td><b>すぐ呼ぶ目安</b></td><td>収縮期血圧 &lt;90 mmHg、尿量 0.5 mL/kg/時を下回る、SpO<sub>2</sub> の低下、38℃を超える発熱、黄疸、意識の変化、痛みの増強</td></tr>
+          </tbody></table></div>
+        <p class="derived">指示の例は、上の推奨を1人の患者に当てはめた学習用の例で、GL にある指示書ではない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="cause">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Find the cause</span><span class="lg-secttl__jp">原因検索：初日に全例で、不明なら順番に</span></div><span class="fd__sum fdx">全例で病歴・肝胆道系酵素・TG・Ca・腹部超音波を確かめる（日本は診断後3時間以内）。ALT ≧150 IU/L は胆石性を疑う手がかり。初回で不明なら、日本は MRCP か EUS のどちらでもよく（確実性 低）、国際は超音波の再検、EUS、MRCP の順（強・中）。流れ図と、13の原因の早見表、「特発性」と書く前の確認の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>原因によって、その日の治療が変わります。胆管炎があれば胆管を開けます。高Ca血症では輸液の種類が変わり、薬が原因なら中止そのものが治療です。原因を残したまま帰すと再発します。TG のように、時間がたつと消える手がかりもあります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>全例で同じセットを確かめる</b>：病歴、飲酒、薬歴、家族歴、最近の ERCP・手術・外傷、肝胆道系酵素、TG、Ca、腹部超音波。日本は診断後3時間以内の鑑別を求める（Bundles 3）。</li>
+          <li><b>胆石性かどうかを最初に決める</b>：ALT ≧150 IU/L は胆石性を疑う手がかりになる。超音波で石が見えなくても否定できない。</li>
+          <li><b>TG は来院時の採血で測る</b>：絶食と輸液で数日のうちに下がる。</li>
+          <li><b>初回で不明なら、MRCP か EUS に進む</b>：日本はどちらを選んでもよいとする（確実性 低）。国際は超音波の再検、EUS、MRCP の順を勧める（強・中）。</li>
+          <li><b>中高年の「原因不明」では膵癌を疑う</b>：国際は50歳を超える人、米国は40歳を超える人で膵腫瘍を考える。</li>
+        </ul>
+      </div>
+      <!--FLOW:cause--><figure class="fc fc--ch" id="fcCause"><figcaption class="fc__cap"><b>全例の基本検査で決まらなければ、MRCP と EUS に進む</b><span>日本は診断後3時間以内の鑑別を求め、国際は入院中に原因を決めるとする。基本検査の中身は同じで、違うのは不明なときの順番。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（GL 2021 p.41〜49）</p><div class="fc__box"><span class="fc__t">全例：病歴・採血・超音波</span><span class="fc__sub">診断後3時間以内に鑑別（Bundles 3）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>胆石性らしい？</span><small>ALT ≧150 IU/L、胆石、胆管拡張</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">胆管炎・胆汁うっ滞を確かめる</span><span class="fc__sub">胆石性の章へ</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>ほかの原因が見つかった？</span><small>飲酒・TG・Ca・薬・処置</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">原因への治療</span><span class="fc__sub">早見表へ</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">MRCP か EUS</span><span class="fc__sub">どちらを選んでもよい（確実性 低）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">膵臓の画像で腫瘍・IPMN も見る</span><span class="fc__sub">膵癌・IPMN が原因のことがある</span></div><p class="fc__foot">GL2021 には検査の順番を定めた推奨がないので、矢印の順はこのページで置いた。診断的 ERCP は急性膵炎の診断には不要（p.46）。遺伝子検査はルーチンに勧めず、若年発症や家族集積で意味がある。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">国際・米国（IAP 2025・ACG 2024）</p><div class="fc__box"><span class="fc__t">全例：病歴・肝機能・Ca・TG・超音波</span> <span class="fc__cls">GPS</span><span class="fc__sub">入院中に原因を決める</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>原因が見つかった？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">原因への治療</span><span class="fc__sub">早見表へ</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">退院後に超音波を再検</span> <span class="fc__cls">強・中</span><span class="fc__sub">IAP。ACG も再検を提案</span></div><div class="fc__arrow"><span>不明なら</span></div><div class="fc__box"><span class="fc__t">EUS</span> <span class="fc__cls">強・中</span><span class="fc__sub">ACG は順番を決めない</span></div><div class="fc__arrow"><span>不明なら</span></div><div class="fc__box"><span class="fc__t">MRI/MRCP</span> <span class="fc__cls">強・中</span></div><div class="fc__arrow"><span>なお不明・再発</span></div><div class="fc__box fc__box--x"><span class="fc__t">遺伝学的検査を考える</span> <span class="fc__cls">条件・低</span><span class="fc__sub">とくに再発したあと</span></div><p class="fc__foot">IAP は50歳を超える原因不明例で、断面画像と、できれば EUS で膵癌を除く。ACG は40歳を超えれば膵腫瘍を考える（KC3）。ACG は原因不明の2回目のあと、手術できるなら胆嚢摘出を提案する（KC4）。IAP にこの記載はない。</p></div></div></figure><!--/FLOW:cause-->
+      <details class="more"><summary>くわしく：原因ごとの早見表（手がかり・検査・原因への治療）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>原因</th><th>疑う手がかり</th><th>確かめる検査</th><th>原因への治療</th></tr></thead>
+          <tbody>
+            <tr><td><b>胆石</b></td><td>胆石の既往、ALT ≧150 IU/L、黄疸、胆管拡張</td><td>超音波、くり返して陰性なら MRCP か EUS</td><td>胆管炎なら ERCP。沈静化後に胆嚢摘出（6章）</td></tr>
+            <tr><td><b>アルコール</b></td><td>長年の大量飲酒。米国の目安は5年以上、1日 50 g を超える</td><td>飲酒量の聞き取り。ほかの原因も必ず除く</td><td>入院中の短い禁酒介入（AGA 強・中）、離脱の予防</td></tr>
+            <tr><td><b>高TG血症</b></td><td>TG &gt;1,000 mg/dL、白く濁った血清、糖尿病、妊娠、薬</td><td>来院時の TG、血糖、HbA1c。退院1か月後に空腹時 TG</td><td>絶食、輸液、糖尿病があればインスリン（7章）</td></tr>
+            <tr><td><b>高Ca血症</b></td><td>膵炎では下がるはずの Ca が正常以上</td><td>アルブミン補正 Ca、PTH</td><td>生理食塩水で補液。副甲状腺機能亢進症の治療</td></tr>
+            <tr><td><b>薬剤</b></td><td>新しく始めた薬、量を増やした薬</td><td>開始日と発症日の並べ直し。ほかの原因を除く</td><td>疑う薬の中止（7章）</td></tr>
+            <tr><td><b>ERCP 後</b></td><td>処置のあとの新しい腹痛</td><td>膵酵素と CT。処置直後は膵炎がなくても酵素が上がる</td><td>膵炎としての治療。穿孔を除く</td></tr>
+            <tr><td><b>自己免疫性膵炎</b></td><td>閉塞性黄疸、膵のびまん性腫大。強い腹痛は少ない</td><td>IgG4（日本の基準は ≧135 mg/dL）、膵管像、組織</td><td>癌を除いてからプレドニゾロン 0.6 mg/kg/日</td></tr>
+            <tr><td><b>膵管癒合不全・膵胆管合流異常など</b></td><td>若い人の再発、ほかの原因がない</td><td>MRCP、EUS</td><td>癒合不全だけで原因と決めない。内視鏡治療は専門施設で</td></tr>
+            <tr><td><b>遺伝性</b></td><td>若年発症、家族に膵炎</td><td>遺伝カウンセリングのうえ PRSS1・SPINK1 など</td><td>専門施設でのフォロー（膵癌のリスクが高い）。指定難病</td></tr>
+            <tr><td><b>感染</b></td><td>ムンプス、コクサッキー B、肝炎ウイルス、マイコプラズマ、回虫など。耳下腺腫脹、発疹、渡航歴</td><td>疑う病原体の検査</td><td>病原体への治療</td></tr>
+            <tr><td><b>外傷</b></td><td>ハンドル外傷などの上腹部の打撲</td><td>造影CT。膵管損傷の疑いが残れば MRCP</td><td>外科へ相談。安定した主膵管断裂ではステントを考える（IAP 条件・低）</td></tr>
+            <tr><td><b>虚血</b></td><td>ショック、心停止後、大動脈解離、心臓・大血管手術のあと</td><td>造影CT（動脈相）、乳酸</td><td>循環の回復と、血管病変の治療</td></tr>
+            <tr><td><b>腫瘍による閉塞</b></td><td>40〜50歳を超える、体重減少、新しい糖尿病、膵管拡張</td><td>膵の造影CT か MRI、EUS</td><td>消化器内科へ紹介</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の2021年の全国調査では、アルコール 31.2%、胆石 22.5%、特発性 22.1%、膵腫瘍 4.9%、治療的 ERCP 4.3%、脂質異常症 3.0% だった。感染と虚血は GL の本文に独立した記載がなく、総説と観察研究（抄録）で補った。虚血性は、アイスランドの ICU の急性膵炎67例のうち 22% という報告がある。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：「特発性」と書く前のチェックリストと、次の検査の時期</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>特発性とする前に確かめること</caption>
+          <thead><tr><th>確認</th><th>抜けやすい所</th></tr></thead>
+          <tbody>
+            <tr><td>□ 飲酒量を、家族からも聞いた</td><td>本人の申告だけで否定しない</td></tr>
+            <tr><td>□ 薬・サプリ・注射薬を全部見た</td><td>数か月前に始めた薬、GLP-1 受容体作動薬、免疫チェックポイント阻害薬</td></tr>
+            <tr><td>□ 来院時の TG を見た</td><td>絶食後の値しかなければ、退院1か月後に空腹時 TG</td></tr>
+            <tr><td>□ Ca を回復後にも測った</td><td>急性期は低く出るので、高Ca血症が隠れる</td></tr>
+            <tr><td>□ 腹部超音波を2回した</td><td>急性期は腸のガスで見えにくい</td></tr>
+            <tr><td>□ 膵臓そのものを画像で見た</td><td>膵管拡張、腫瘤、IPMN</td></tr>
+            <tr><td>□ 家族歴（膵炎・膵癌）を聞いた</td><td>若年発症なら遺伝性膵炎</td></tr>
+            <tr><td>□ IgG4 が要る所見がないか見た</td><td>膵の腫大、黄疸、膵外病変。全例に測る推奨はない</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>次の検査</caption>
+          <thead><tr><th>検査</th><th>日本（GL 2021）</th><th>国際・米国</th></tr></thead>
+          <tbody>
+            <tr><td><b>超音波の再検</b></td><td>胆石性を疑えばくり返す</td><td>退院後に再検（IAP 強・中）</td></tr>
+            <tr><td><b>EUS</b></td><td>診断的 ERCP より EUS を提案する（弱い・低）。MRCP とはどちらを選んでもよい（確実性 低）</td><td>超音波の再検で不明なら次に行う（IAP 強・中）。ACG は順番を決めない（条件・最低）</td></tr>
+            <tr><td><b>MRI/MRCP</b></td><td>総胆管結石、合流異常、膵管癒合不全を見る</td><td>EUS で不明なら行う（IAP 強・中）</td></tr>
+            <tr><td><b>診断だけの ERCP</b></td><td>急性膵炎の診断には不要。くり返す例で待機的に行うことがある</td><td>避ける（ACG KC14）</td></tr>
+            <tr><td><b>遺伝学的検査</b></td><td>ルーチンには勧めない。若年発症・家族集積で意味がある</td><td>不明が続くとき、とくに再発後（IAP 条件・低）</td></tr>
+          </tbody></table></div>
+        <p class="derived">EUS で原因が分かるのは、系統的レビューで 59%、その後の前向き研究で 32% と幅がある。どちらも腫瘍は2〜3%に見つかった。米国は、原因不明の膵炎が2回起きた人で、手術できるなら胆嚢摘出を提案する（KC4）。検査の時期の数字は日本の GL にない。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：腫瘍を疑う手がかりと、紹介の目安</summary><div>
+        <ul class="kp">
+          <li><b>急性期に疑う手がかり</b>：説明のつかない体重減少、新しい糖尿病や急な血糖の悪化、膵管の拡張や途絶、限局した腫大、膵の萎縮。</li>
+          <li><b>年齢</b>：国際は50歳を超える原因不明例で、断面画像と、できれば EUS で膵癌を除く（IAP Q3）。家族歴などがあれば、より若くても考える。</li>
+          <li><b>時期</b>：急性期は炎症で小さな腫瘍が隠れる。炎症が引いてから膵の画像を撮り直す。</li>
+          <li><b>紹介</b>：手がかりが1つでもあれば、原因不明のまま終わりにせず、退院前に消化器内科へつなぐ。膵腫瘍・嚢胞の精査はこのページでは扱わない。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="bil">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Gallstone pancreatitis</span><span class="lg-secttl__jp">胆石性膵炎：ERCP と胆嚢摘出の時期</span></div><span class="fd__sum fdx">胆管炎があれば ERCP を急ぎ、胆管炎も閉塞もなければ早期にはしない。胆管炎のない閉塞は、日本は総胆管に結石・胆泥があれば早期 ERCP/EST を強く推奨し（強い・高）、国際・米国は急がない（条件・低）。重症・中等症でビリルビンが上がり続ける例は表に。軽症の胆嚢摘出は日本は発症5日以内か同じ入院（強い・中）、国際・米国は初回入院中（強・中）。流れ図と表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>石の多くは自然に十二指腸へ落ちるので、全員に ERCP をしても得はなく、ERCP そのものが膵炎を悪くすることがあります。急ぐのは、胆管に膿がたまって敗血症になる人です。胆嚢を残して帰すと、次の石がまた落ちます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>胆管炎があれば ERCP を急ぐ</b>：日米欧・国際で一致する。米国は24時間以内（KC13）。日本は、胆管炎か胆汁うっ滞があり、画像で総胆管に結石か胆泥があれば、早期の ERCP/EST を強く推奨する（強い・高）。CT に写らない石もある。日本の流れ図（p.25）は石の証明を条件にしていないので、胆管炎なら石が見えなくてもドレナージを待たせない。</li>
+          <li><b>胆管炎も閉塞もなければ、早期の ERCP はしない</b>：重症化しそうな人でも同じ（APEC 試験）。</li>
+          <li><b>胆管炎のない胆管閉塞は、資料で割れる</b>：日本は総胆管に結石・胆泥があれば早期 ERCP の対象に含める。国際は行わなくてよいとし（条件・低）、米国もまず内科的治療を提案する（条件・低）。</li>
+          <li><b>石があるか迷うときは、先に MRCP か EUS</b>：診断のための ERCP を避けられる。</li>
+          <li><b>軽症なら胆嚢を早く取る</b>：日本は発症5日以内か同じ入院での手術を強く推奨し（強い・中）、国際・米国も初回入院中とする（強・中）。</li>
+        </ul>
+      </div>
+      <!--FLOW:bil--><figure class="fc fc--ch" id="fcBil"><figcaption class="fc__cap"><b>胆管炎なら早く開け、何もなければ急がない</b><span>日本と国際で違うのは、胆管炎のない胆管閉塞の扱い。日本は総胆管に結石・胆泥があれば早期の ERCP/EST を強く推奨する。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（GL 2021 p.25・116・125）</p><div class="fc__qrow"><div class="fc__q"><span>胆管炎がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">胆管ドレナージを急ぐ</span><span class="fc__sub">石が見えなくても。時期は TG18 で</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>黄疸・胆管拡張がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">総胆管の石を確かめる</span><span class="fc__sub">見えなければ EUS か MRCP</span></div><div class="fc__arrow"><span>石・胆泥あり</span></div><div class="fc__box"><span class="fc__t">早期に ERCP/EST</span> <span class="fc__cls">強い・高</span><span class="fc__sub">多くの研究で診断から72時間以内</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">早期の ERCP はしない</span><span class="fc__sub">有用性は否定的。必要なら待期的に</span></div></div></div></div></div><p class="fc__foot">石を確かめて、EUS や MRCP でも石・胆泥がなければ、早期の ERCP はしない（有用性は否定的、p.118）。黄疸が増悪・遷延すれば、早期 ERCP＋EST を検討する（Bundles 4）。胆管炎に総胆管の結石・胆泥があれば、早期 ERCP/EST の推奨は同じく強い・高（CQ23）。急ぐ度合いは TG18 の重症度で決める（下の表）。胆嚢摘出は、軽症なら早期（発症5日以内か同じ入院、強い・中）、液体貯留や壊死を伴えば消えてから、消えなければ発症4〜6週以降（弱い・低）。Bundles は同じ入院か再入院かを問わない。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">国際・米国（IAP 2025・ACG 2024）</p><div class="fc__qrow"><div class="fc__q"><span>胆管炎がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">ERCP</span> <span class="fc__cls">強・高</span><span class="fc__sub">米国は24時間以内</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>胆管閉塞が続いている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">資料で割れる</span><span class="fc__sub">IAP・ACG は急がない（条件・低）。欧州は下の表</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">早期の ERCP はしない</span> <span class="fc__cls">強・高</span><span class="fc__sub">重症予測でも（強・中）</span></div></div></div></div></div><p class="fc__foot">胆管閉塞だけでも、重症・中等症の膵炎でビリルビンが上がり続ければ ERCP の適応とする（ACG が引く APEC の著者の結論）。結石を疑うだけなら、先に MRCP か EUS で確かめる（ACG KC14）。確かめた結石は待機的に ERCP/ES（IAP 強・高）。胆嚢摘出は、軽症なら初回の入院中（IAP 強・中）、液体貯留や壊死があれば、ほぼ消えるまで延ばす（条件・低）。</p></div></div></figure><!--/FLOW:bil-->
+      <details class="more"><summary>くわしく：ERCP の適応と時期、胆管炎の重症度（TG18）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>早期 ERCP の適応</caption>
+          <thead><tr><th>状態</th><th>日本（GL 2021 CQ23）</th><th>国際・米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>胆管炎あり</b></td><td>総胆管に結石・胆泥があれば早期 ERCP/EST（強い・高）。流れ図（p.25）は胆管炎があれば緊急とし、石の証明を条件にしていない。多くの研究の「早期」は診断から72時間以内。急ぐ度合いは下の TG18</td><td>24時間以内（ACG KC13、ESGE 2018 強・高）。IAP も行う（強・高）</td></tr>
+            <tr><td><b>胆管閉塞だけ</b></td><td>黄疸や胆管拡張があり、総胆管に結石・胆泥があれば、上と同じ推奨。流れ図（p.25）は胆道通過障害も緊急 ERCP/EST とする。石が見えなければ EUS か MRCP を足す</td><td>IAP：行わなくてよい（条件・低）。ACG：胆管炎がなければ早期 ERCP より内科的治療（条件・低）。重症・中等症の膵炎でビリルビンが上がり続け（&gt;3〜5 mg/dL）、胆汁うっ滞が進めば適応とする（本文が引く APEC の著者の結論）。ESGE：72時間以内（弱・中）。WSES：適応あり（2B）</td></tr>
+            <tr><td><b>どちらもない</b></td><td>有用性は否定的</td><td>しない（IAP 軽症予測 強・高、重症予測 強・中。ACG 条件・低）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>胆管炎の重症度と、胆管ドレナージの時期（日本 TG18）</caption>
+          <thead><tr><th>重症度</th><th>基準</th><th>時期</th></tr></thead>
+          <tbody>
+            <tr><td><b>重症（Grade III）</b></td><td>昇圧薬の必要、意識障害、PaO<sub>2</sub>/FiO<sub>2</sub> &lt;300、乏尿か Cr &gt;2.0 mg/dL、PT-INR &gt;1.5、血小板 &lt;10万/mm³ のどれか</td><td>呼吸・循環を立て直しながら、できるだけ早く</td></tr>
+            <tr><td><b>中等症（Grade II）</b></td><td>白血球 &gt;12,000 か &lt;4,000/mm³、体温 ≧39℃、75歳以上、総ビリルビン ≧5 mg/dL、低アルブミン（下限の 0.73 倍未満）のうち2つ以上。または、初期治療に反応しなかった例</td><td>可能なかぎり24時間以内</td></tr>
+            <tr><td><b>軽症（Grade I）</b></td><td>どちらも満たさない</td><td>初期治療に反応しなければ早めに</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>急性胆管炎の診断（日本 TG18）：A・B・C がそろえば確診、A と、B か C のどちらかがあれば疑診</caption>
+          <thead><tr><th>項目</th><th>どれかがあれば当てはまる</th></tr></thead>
+          <tbody>
+            <tr><td><b>A 全身の炎症</b></td><td>38℃を超える発熱、白血球か CRP の異常</td></tr>
+            <tr><td><b>B 胆汁うっ滞</b></td><td>総ビリルビン ≧2 mg/dL、肝胆道系酵素が上限の1.5倍を超える</td></tr>
+            <tr><td><b>C 画像</b></td><td>胆管拡張、狭窄・結石などの原因</td></tr>
+          </tbody></table></div>
+        <p class="derived">膵炎でも A と B は動くので、発熱・黄疸の経過と血液培養を合わせて読む。血液培養は中等症・重症で必須とされる。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：胆嚢摘出の時期</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>状態</th><th>日本（GL 2021 CQ24）</th><th>国際・米国</th></tr></thead>
+          <tbody>
+            <tr><td><b>軽症</b></td><td>早期：発症5日以内か同じ入院（強い・中）。Bundles は再入院での手術も可とする</td><td>初回入院中（IAP 強・中、AGA 強・中）</td></tr>
+            <tr><td><b>液体貯留・壊死がある</b></td><td>消えてから。消えなければ発症4〜6週以降（弱い・低）</td><td>ほぼ消えるまで延ばす（IAP 条件・低）</td></tr>
+            <tr><td><b>ERCP/EST をしたあと</b></td><td>胆嚢に石があれば、沈静化後に摘出（Bundles 11）</td><td>手術できるなら摘出（IAP 条件・中）</td></tr>
+            <tr><td><b>手術できない人</b></td><td>年齢や全身状態で手術を避けたときは、ERCP/EST が膵炎の再発予防に有用（BQ17、推奨度なし）。胆嚢が残るので、胆石の合併症は起こりうる</td><td>同じ入院で胆嚢摘出ができなければ、ERCP/ES をしてよい（IAP 条件・低）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の GL は、国内の DPC 施設ではいったん退院後に手術する施設が多いと書いている（p.126）。待つあいだの再発を患者に説明し、手術日を決めてから帰す。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：APEC・PONCHO 試験</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>比べたもの</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td><b>APEC</b>（2020年、232例）</td><td>重症化が予測され、胆管炎のない人。24時間以内の ERCP と保存的治療</td><td>死亡・主要合併症 38% と 44% で差なし（RR 0.87、0.64〜1.18）。胆管炎は 2% と 10% で、ERCP 群に少ない。著者は、胆管炎か続く胆汁うっ滞のときに行うと結論した</td></tr>
+            <tr><td><b>APEC-2</b>（2023年）</td><td>EUS で石か胆泥を確かめた人だけに緊急 ERCP（比較は APEC の保存群）</td><td>41% と 44% で差なし</td></tr>
+            <tr><td><b>PONCHO</b>（2015年、266例）</td><td>軽症。同じ入院での胆嚢摘出と、25〜30日後の摘出</td><td>胆石関連の再入院・死亡 5% と 17%（RR 0.28、0.12〜0.66）</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="tg">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Triglyceride &amp; drugs</span><span class="lg-secttl__jp">高TG血症と薬剤性</span></div><span class="fd__sum fdx">TG &gt;1,000 mg/dL なら原因と考える。土台は初期治療・栄養・薬で、血漿交換は、日本では反応しないときの補助として検討する（弱い・低、保険の対象外）。インスリンは国際が糖尿病のある人に推奨し、日本では糖尿病のない人に適応外。薬剤性は中止して再投与しない（どうしても必要な薬は処方した科と相談）。治療の日本と国際の違い、疑う薬と証拠の強さの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>増えすぎた TG は膵臓の中で分解され、できた脂肪酸が膵臓を傷めます。絶食と輸液だけで TG は速く下がるので、特別な治療の上乗せ効果は見えにくくなります。薬剤性は決め手になる検査がなく、ほかの原因を除いた残りとして考えます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>TG &gt;1,000 mg/dL なら、高TG血症を原因と考える</b>：日本の GL、米国の KC2 で同じ。胆石や飲酒がないかも確かめる。</li>
+          <li><b>治療の土台は、ほかの膵炎と同じ</b>：日本は初期治療・栄養・薬を優先し、血漿交換は反応しないときの補助として検討する（弱い・低）。</li>
+          <li><b>インスリンは糖尿病があれば使う</b>：国際は糖尿病のある人に推奨し、ない人でも考えてよいとする（強・中）。日本では、糖尿病のない人への投与は適応外。</li>
+          <li><b>薬剤性は、中止して再投与しない</b>：代わりの薬があれば戻さない。GLP-1 受容体作動薬とチルゼパチドは、膵炎と診断したら再投与しないと添付文書に書かれている。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：高TG血症性膵炎の治療（日本｜国際・米国）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本</th><th>国際・米国</th></tr></thead>
+          <tbody>
+            <tr><td><b>採血の時期</b></td><td class="none">時期の記載なし</td><td>来院後すぐ、遅くとも24時間以内（総説）。絶食72時間でほぼ正常近くまで下がる人が多い</td></tr>
+            <tr><td><b>食事</b></td><td class="none">高TG血症だけの記載なし</td><td>最初の48時間は絶食、その後は低脂肪の軟食（IAP 強・低）。TG &gt;400 mg/dL では脂肪乳剤を使わない</td></tr>
+            <tr><td><b>インスリン</b></td><td>糖尿病のない人には<b>適応外</b></td><td>糖尿病で推奨、ない人でも考えてよい（IAP 強・中）。血糖とカリウムを監視する</td></tr>
+            <tr><td><b>ヘパリン</b></td><td><b>適応外</b>。国内の総説は単独では勧めない</td><td>低分子ヘパリンの短期（3日未満）を考えてよい。出血傾向・腎不全では使わない（IAP 条件・中）</td></tr>
+            <tr><td><b>血漿交換</b></td><td>初期治療に反応しないとき、補助として検討（弱い・低）。診療報酬の血漿交換療法（J039）の対象に、高TG血症も急性膵炎も入っていない（2026年度）</td><td>高TG が残り、臓器不全が続くとき、とくに急性腎不全がある人で考えてよい（IAP 条件・低）。米国アフェレシス学会はカテゴリー III（役割は未確立）</td></tr>
+            <tr><td><b>下げる目標</b></td><td>急性期の目標値を示した GL はないとし、入院後48時間以内に 500 mg/dL 以下を提案した観察研究を紹介する（p.112）</td><td>退院後は &lt;500 mg/dL を保つ（IAP 条件・低）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>血漿交換が標準にならない理由：TG を速く下げても、臓器不全や死亡が減る証拠がない</caption>
+          <thead><tr><th>研究</th><th>TG の下がり方</th><th>転帰</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本の GL が引く研究</b>（p.112）</td><td>500 mg/dL を下回るまでの中央値：血漿交換 44時間、強化インスリン 49時間、強化しないインスリン 72時間</td><td>致命率に差なし</td></tr>
+            <tr><td><b>Gubensek 2022</b>（無作為化、22例）</td><td>24時間の低下：血漿交換 67%、インスリン 53%（有意差なし）</td><td>重症化は各群2例</td></tr>
+          </tbody></table></div>
+        <p class="derived">退院後の脂質の治療は<a href="../脂質異常症_ACC-AHA/脂質異常症_クイックリファレンス.html#htg">脂質異常症の高TG血症の章</a>へ。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：疑う薬と、因果関係の強さ</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>証拠の種類（Badalov 2007／Saini 2023）</th><th>日本の添付文書</th></tr></thead>
+          <tbody>
+            <tr><td><b>アザチオプリン・6-MP</b></td><td>Ib／1（無作為化試験）</td><td>その他の副作用に膵炎（イムラン、ロイケリン）</td></tr>
+            <tr><td><b>バルプロ酸</b>（デパケン）</td><td>Ia／2</td><td>重大な副作用に急性膵炎。疑う異常があれば中止</td></tr>
+            <tr><td><b>メサラジン</b>（ペンタサ）</td><td>Ia／3a</td><td>重大な副作用に膵炎</td></tr>
+            <tr><td><b>L-アスパラギナーゼ</b>（オンキャスパーなど）</td><td>II／2</td><td>オンキャスパーは、原因を問わず膵炎の既往がある人に禁忌</td></tr>
+            <tr><td><b>ACE 阻害薬</b>（レニベースなど）</td><td>エナラプリル Ia／2</td><td>重大な副作用に膵炎</td></tr>
+            <tr><td><b>GLP-1 受容体作動薬・チルゼパチド</b>（オゼンピック、マンジャロなど）</td><td>記載なし／GLP-1 作動薬 2</td><td>膵炎を疑えば中止、診断したら再投与しない</td></tr>
+            <tr><td><b>DPP-4 阻害薬</b>（ジャヌビアなど）</td><td>記載なし／2</td><td>重大な副作用に急性膵炎</td></tr>
+            <tr><td><b>免疫チェックポイント阻害薬</b>（オプジーボ、キイトルーダ）</td><td>記載なし／2</td><td>重大な副作用に膵炎</td></tr>
+            <tr><td><b>ST 合剤</b>（バクタ）</td><td>Ib／3b</td><td>重大な副作用に急性膵炎</td></tr>
+            <tr><td><b>メトロニダゾール</b>（アネメトロ）</td><td>Ia／2</td><td>重大な副作用に急性膵炎。疑う異常があれば中止</td></tr>
+            <tr><td><b>エストロゲン</b>（ジュリナなど）</td><td>II／3b</td><td>重篤な高TG血症から膵炎になるおそれ</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>クラスの意味（番号が同じでも、2つの分類で定義が違う）</caption>
+          <thead><tr><th>分類</th><th>強い側</th><th>弱い側</th></tr></thead>
+          <tbody>
+            <tr><td><b>Badalov 2007</b></td><td>Ia：再投与で再発し、ほかの原因を除外。Ib：再投与で再発したが、除外が不十分</td><td>II：4例以上で発症までの期間がそろう。III：2例以上。IV：1例だけ</td></tr>
+            <tr><td><b>Saini 2023</b></td><td>1：無作為化試験。2：症例対照研究など</td><td>3a〜3c：症例報告（再投与か期間で支持）。4：それ以外</td></tr>
+          </tbody></table></div>
+        <p class="derived">クラスは証拠の種類で、起こりやすさではない。中止して良くなっても、膵炎は自然に治る病気なので証明にはならない。再投与で確かめることは倫理的に正当化されにくい（WHO-UMC）。急性膵炎の人がアザチオプリン・6-MP・ジダノシンを飲んでいれば、中止する。原因不明の膵炎で、それ以外の薬まですべて止める根拠は乏しい（どちらも Saini 2023）。ただし、GLP-1 受容体作動薬やバルプロ酸のように、添付文書が膵炎での中止を求める薬は、それに従う。<b>バルプロ酸は、急にやめるとてんかん重積状態が起こることがある</b>。添付文書は、やめるときは徐々に減らすなど慎重にとする。止めるときは、代わりの薬を処方した科とすぐ相談する（相談の勧めはこのページの補い）。どうしても必要な薬は、処方した科と相談し、ほかの原因を除いたうえで決める。SGLT2 阻害薬の添付文書（フォシーガ）に膵炎の記載はないが、絶食中は正常血糖ケトアシドーシスを起こしうるので止める。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="icu">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Critical care</span><span class="lg-secttl__jp">重症管理：ICU・転送と臓器ごとの対応</span></div><span class="fd__sum fdx">日本の重症なら ICU、なければ転送を診断後3時間以内に検討する（Bundles 2）。国際は改変 Marshall でどれか1臓器が2点以上なら ICU。尿が出ず呼吸が悪いときは、輸液を足す前に腹腔内圧を測る。日本は 12 mmHg 以上が続けば内科的治療を始め、15 mmHg 以下を目標にする（弱い・低）。転送を考える所見と、臓器ごとの対応の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>最初の1〜2週の死因は全身の炎症による臓器不全で、膵臓そのものを治す薬はありません。臓器を支えているあいだに炎症が引くのを待ちます。輸液を減らせなくなった人では、腹腔内圧が上がっていないかを必ず疑います。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>日本の重症なら ICU、なければ転送</b>：転送の検討は診断後3時間以内（Bundles 2）。経過中に重症化したときも同じ。</li>
+          <li><b>国際は臓器不全で ICU を決める</b>：改変 Marshall でどれか1臓器が2点以上（IAP、GPS）。臓器不全か感染性膵壊死で、専門性がなければ高次施設へ。</li>
+          <li><b>尿が出ず呼吸が悪いとき、輸液を足す前に腹腔内圧を測る</b>：20 mmHg を超えて続き、新しい臓器障害があれば腹部コンパートメント症候群。</li>
+          <li><b>臓器の支え方は、ほかの重症患者と同じ</b>：膵炎だけの特別な設定はない（IAP、GPS）。</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>相談・転送を考える所見</caption>
+        <thead><tr><th>時期</th><th>日本（GL 2021）</th><th>国際・米国</th></tr></thead>
+        <tbody>
+          <tr><td><b>来院時</b></td><td>予後因子3点以上か CT Grade 2以上</td><td>改変 Marshall 2点以上。SIRS があれば監視できる病床（ACG KC6）</td></tr>
+          <tr><td><b>48〜72時間</b></td><td>判定をくり返し、重症になった</td><td>SIRS や臓器不全が続く</td></tr>
+          <tr><td><b>それ以降</b></td><td>感染、出血、胆道ドレナージ、CHDF などに自施設で対応できない</td><td>感染性膵壊死に敗血症・腹腔内出血・結腸瘻が加わる</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：循環・呼吸・腎・Ca・血糖・DIC</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>問題</th><th>見つけ方</th><th>対応</th></tr></thead>
+          <tbody>
+            <tr><td><b>循環不全</b></td><td>血圧、乳酸、尿量、心エコー</td><td>足りない分を輸液で補い、反応が乏しければ早めに昇圧薬。出血と感染を探す。目標と薬は<a href="https://kwatanabe1028-star.github.io/Critical-Lounge/目標血圧_JSSCG-SSC-ILCOR/目標血圧_クイックリファレンス.html">Critical Lounge の目標血圧</a>へ</td></tr>
+            <tr><td><b>呼吸不全・ARDS</b></td><td>呼吸数、PaO<sub>2</sub>/FiO<sub>2</sub>、胸水、体液過剰、横隔膜の挙上</td><td>輸液を見直し、痛みを取る。人工呼吸の設定は<a href="https://kwatanabe1028-star.github.io/Critical-Lounge/肺保護換気_ATS-ESICM-JARDS/肺保護換気_クイックリファレンス.html">Critical Lounge の肺保護換気</a>へ</td></tr>
+            <tr><td><b>AKI</b></td><td>尿量、Cr。造影剤と NSAIDs の有無。腹腔内圧</td><td>循環を立て直し、腎毒性の薬を止める。日本は、十分な初期輸液でも循環が安定せず尿が出ない重症例や、腹部コンパートメント症候群の合併例に、持続的血液浄化を提案する（弱い・低）。持続緩徐式血液濾過の保険は重症急性膵炎でおおむね8回まで</td></tr>
+            <tr><td><b>低Ca血症</b></td><td>イオン化Ca。総Ca は低アルブミンでも下がる。Mg も測る</td><td>テタニー、けいれん、QT 延長などがあれば補正する。グルコン酸Ca（カルチコール8.5%）は 0.4〜2.0 g を1日1回、ゆっくり静注。セフトリアキソンと混ぜない。ジギタリスを使っている人では原則避ける。日本の GL に補正の記載はない</td></tr>
+            <tr><td><b>高血糖</b></td><td>血糖、ケトン体</td><td>インスリンで調整し、低血糖を避ける。日本の GL に目標値の記載はない</td></tr>
+            <tr><td><b>DIC</b></td><td>血小板、PT、FDP・D ダイマー、フィブリノゲン</td><td>原因の治療が先。アンチトロンビンとトロンボモジュリンは、急性膵炎の DIC では「有用性は明らかではない」（日本 DIC 診療GL 2024）。発症10日目以降は敗血症による DIC を疑う</td></tr>
+          </tbody></table></div>
+      </div></details>
+      <details class="more"><summary>くわしく：腹腔内圧と腹部コンパートメント症候群</summary><div>
+        <div class="tbl-wrap"><table class="tbl tbl--sev">
+          <caption>腹腔内圧の Grade（WSACS 2013。日本の GL も同じ）</caption>
+          <thead><tr><th></th><th>I</th><th>II</th><th>III</th><th class="sev">IV</th></tr></thead>
+          <tbody><tr><td><b>mmHg</b></td><td class="num">12〜15</td><td class="num mid">16〜20</td><td class="num mid">21〜25</td><td class="num sev">&gt;25</td></tr></tbody></table></div>
+        <ul class="kp">
+          <li><b>測る人</b>：日本は、大量輸液、高い重症度、腎障害・呼吸障害、CT で複数部位の液体貯留、高乳酸血症で経時的に測る（弱い・低）。腹部の張りや気道内圧の上昇もきっかけになる。膀胱から、仰臥位・呼気の終わりに、生理食塩水は最大 25 mL で測る。くり返すなら4〜6時間ごと。</li>
+          <li><b>始める境目と目標</b>：日本は、12 mmHg 以上が続けば内科的治療を始め、15 mmHg 以下を目標にする（弱い・低）。</li>
+          <li><b>下げ方</b>：胃管と直腸管での減圧、鎮痛・鎮静、輸液を減らすこと、腹水や液体のドレナージ。</li>
+          <li><b>内科的治療で下がらない腹部コンパートメント症候群</b>：日本は外科的減圧を考慮し（弱い・非常に低）、国際も考えてよいとする（条件・最低）。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="local">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Local complications</span><span class="lg-secttl__jp">急性期の局所合併症：感染・出血・虚血・血栓</span></div><span class="fd__sum fdx">感染性膵壊死は、抗菌薬で待ち、通常は発症4週以降にドレナージする。臓器不全や敗血症が続けば4週を待たない。FNA はルーチンにしない。介入は、まず管を入れ、足りないときだけ壊死を取る（国際 強・高、日本は Bundles 10）。急な Hb 低下は仮性動脈瘤を疑い、動脈相を含む造影CT。流れ図と、抗菌薬の承認用量、悪化したときの検査の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>壊死した組織は、はじめ周りとの境目がありません。この時期に触ると出血し、取り残します。約4週で壁ができると、安全に中身を抜けます。だから感染しても、全身が持ちこたえていれば待ちます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>4週までの液体は2つに分ける</b>：均一なら急性膵周囲液体貯留、壊死を含んで不均一なら急性壊死性貯留。早い時期の CT では区別しにくい。</li>
+          <li><b>発症7〜10日で良くならない、または熱がぶり返したら、感染を疑う</b>：貯留の中のガスは強い手がかり。針を刺す検査（FNA）はルーチンにしない。</li>
+          <li><b>感染性膵壊死は、抗菌薬で待ってからドレナージ</b>：通常は発症4週以降。臓器不全や敗血症が続けば、4週を待たない。</li>
+          <li><b>介入はステップアップ</b>：まず管を入れ、足りないときだけ壊死を取る（国際 強・高、日本は Bundles 10）。日本は、どちらも選べるなら外科的より内視鏡的ステップアップを勧める（弱い・中）。骨盤腔など内視鏡が届かない所は、外科的の併用を考える。</li>
+          <li><b>急な Hb 低下やドレーンの血液は、仮性動脈瘤を疑う</b>：動脈相を含む造影CT を撮り、血管内塞栓につなぐ。</li>
+        </ul>
+      </div>
+      <!--FLOW:inf--><figure class="fc fc--ch" id="fcInf"><figcaption class="fc__cap"><b>感染を疑っても、全身状態が保たれていれば4週まで待つ</b><span>どちらもまず保存治療で、待てないときだけ4週より前に管を入れる。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（GL 2021 p.24・138〜144）</p><div class="fc__box"><span class="fc__t">感染を疑う</span> <span class="fc__cls">強い・低</span><span class="fc__sub">臨床徴候・血液・画像を合わせて診断</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>保存的治療で全身状態が保たれている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">被包化を待ってドレナージ</span> <span class="fc__cls">弱い・低</span><span class="fc__sub">ふつう発症4週以降</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">4週未満でもドレナージ</span><span class="fc__sub">臓器不全・敗血症が続くとき</span></div></div></div></div></div><p class="fc__foot">FNA はルーチンにしない。介入はステップアップ・アプローチ（ドレナージが先、足りなければネクロセクトミー）。ネクロセクトミーはできれば4週以降まで待つ（p.24）。感染性膵壊死に使う抗菌薬の種類は GL2021 に記載がない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際（IAP 2025）</p><div class="fc__box"><span class="fc__t">感染を疑う</span> <span class="fc__cls">強・低</span><span class="fc__sub">発症7〜10日で改善しない、新たな発熱</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">広域抗菌薬＋栄養で保存治療</span> <span class="fc__cls">強・低</span><span class="fc__sub">FNA はルーチンにしない</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>発熱・白血球増加が続く、敗血症へ悪化？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ドレナージ</span> <span class="fc__cls">強・高</span><span class="fc__sub">できれば被包化後（約4週）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">保存治療を続ける</span></div></div></div></div></div><p class="fc__foot">4週未満のドレナージは、保存治療に失敗し、少なくとも部分的に被包化していれば行ってよい（条件・低）。低侵襲の壊死切除は、抗菌薬とドレナージでも発熱・敗血症が続くとき（強・高）。</p></div></div></figure><!--/FLOW:inf-->
+      <details class="more"><summary>くわしく：間質性浮腫性膵炎と壊死性膵炎、4つの貯留</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>改訂アトランタ分類（日本の GL も使う）</caption>
+          <thead><tr><th></th><th>発症4週まで（壁がない）</th><th>4週より後（壁がある）</th></tr></thead>
+          <tbody>
+            <tr><td><b>間質性浮腫性膵炎</b><span class="sub">膵が全体に造影される</span></td><td>急性膵周囲液体貯留（APFC）：均一な液体</td><td>膵仮性嚢胞（PPC）：液体だけ</td></tr>
+            <tr><td><b>壊死性膵炎</b><span class="sub">膵か膵周囲に壊死がある。全体の5〜10%</span></td><td>急性壊死性貯留（ANC）：液体と壊死が混じる</td><td>被包化壊死（WON）：壁の中に壊死</td></tr>
+          </tbody></table></div>
+        <p class="derived">症状のない液体貯留は、大きさだけでは治療しない。仮性嚢胞と被包化壊死の長期の管理は、このページでは扱わない。4週を過ぎても貯留が残る、症状があるときは、消化器内科へ紹介する。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：感染性膵壊死の抗菌薬と、日本の承認用量</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（主な商品名）</th><th>日本の添付文書の量（腎機能が正常な成人）</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>メロペネム</b>（メロペン）</td><td>1日 0.5〜1 g を2〜3回に分ける。重症・難治では1回 1 g、1日 3 g まで</td><td>バルプロ酸との併用は禁忌。CCr 50 mL/分以下で減量</td></tr>
+            <tr><td><b>イミペネム・シラスタチン</b>（チエナム）</td><td>1日 0.5〜1 g を2〜3回に分ける。重症・難治では1日 2 g まで</td><td>バルプロ酸との併用は禁忌。腎障害で減量、けいれん</td></tr>
+            <tr><td><b>タゾバクタム・ピペラシリン</b>（ゾシン）</td><td>腹腔内感染症では1回 4.5 g を1日3回</td><td>1日4回は、腹腔内感染では承認外</td></tr>
+            <tr><td><b>セフトリアキソン＋メトロニダゾール</b>（ロセフィン、アネメトロ）</td><td>セフトリアキソン 1日 1〜2 g（重症は1日 4 g を2回に分ける）。メトロニダゾール1回 500 mg を1日3回（重症は4回）</td><td>セフトリアキソンは Ca を含む輸液と同時に投与しない。メトロニダゾールは急性膵炎の副作用がある</td></tr>
+          </tbody></table></div>
+        <p class="derived"><b>「感染性膵壊死」を効能に書いた薬はない</b>ので、腹腔内感染などの適応で使う。日本の GL は種類を書いていない。国際は、第3・4世代セフェム、カルバペネム、ウレイドペニシリン、キノロンを例に挙げる。WSES は、カルバペネムを最重症に限り、キノロンは βラクタムアレルギーのときに限る。抗真菌薬は、予防的にも経験的にも勧められていない（IAP 条件・低）。ただし、抗菌薬とドレナージ・壊死切除が効かない重篤な人では、真菌の培養が陰性でも補助として考えてよい（同じ項の解説）。プロカルシトニン &gt;3.5 ng/mL は感染の予測に感度90%・特異度89% という報告があるが、国際は単独では抗菌薬を始めないとする。培養が出たら狭める。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：ドレナージの時期と、PANTER・TENSION・POINTER 試験</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>試験</th><th>比べたもの</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td><b>PANTER</b>（2010年、88例）</td><td>ステップアップと、最初からの開腹</td><td>死亡・主要合併症 40% と 69%（RR 0.57、0.38〜0.87）。ステップアップ群の35%は管だけで済んだ</td></tr>
+            <tr><td><b>TENSION</b>（2018年、98例）</td><td>内視鏡のステップアップと、外科のステップアップ</td><td>死亡・主要合併症 43% と 45% で差なし。膵液瘻と入院日数は内視鏡で少ない</td></tr>
+            <tr><td><b>POINTER</b>（2021年、104例）</td><td>すぐドレナージと、被包化まで待つ</td><td>合併症の点数、死亡（13% と 10%）とも差なし。待った群の39%は抗菌薬だけで済んだ</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の GL は、4週未満のドレナージは4週以降より致命率が高かったとする（オッズ比 1.59、1.01〜2.49）。早く入れざるをえない重い人が多い観察研究なので、早い処置が死亡を増やすとは言い切れない。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：悪化したときに、何の検査をやり直すか</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>きっかけ</th><th>疑うもの</th><th>やり直す検査</th><th>次の一手</th></tr></thead>
+          <tbody>
+            <tr><td><b>48〜72時間で改善しない</b></td><td>壊死、診断の誤り、輸液の過不足</td><td>予後因子、BUN・Ht、造影CT</td><td>輸液の見直し、転送の相談</td></tr>
+            <tr><td><b>尿量低下・呼吸悪化・腹部膨満</b></td><td>腹部コンパートメント症候群、体液過剰、ARDS</td><td>腹腔内圧、血液ガス、胸部X線、心・肺エコー</td><td>輸液を減らす、減圧、ICU</td></tr>
+            <tr><td><b>黄疸・発熱</b></td><td>胆管炎、胆嚢炎</td><td>肝胆道系酵素、超音波、血液培養</td><td>抗菌薬と ERCP</td></tr>
+            <tr><td><b>7〜10日以降の発熱、CRP の再上昇</b></td><td>感染性膵壊死、カテーテル感染、肺炎</td><td>血液培養、造影CT（ガスの有無）、プロカルシトニン</td><td>抗菌薬、ドレナージの相談</td></tr>
+            <tr><td><b>急な Hb 低下、吐下血、ドレーンの血液</b></td><td>仮性動脈瘤、消化管出血</td><td>動脈相を含む造影CT</td><td>血管内塞栓（IAP 強・低）。内視鏡の前に CT を考える</td></tr>
+            <tr><td><b>痛みの急な悪化、乳酸の上昇、血便</b></td><td>腸管虚血、結腸の壊死・穿孔</td><td>造影CT</td><td>外科へ緊急相談</td></tr>
+            <tr><td><b>腹水、脾腫、肝機能の悪化</b></td><td>門脈・脾静脈・上腸間膜静脈の血栓</td><td>門脈相の造影CT</td><td>脾静脈だけなら抗凝固しない。門脈・腸間膜静脈に及べば考えてよい（IAP 条件・低）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の GL は、造影CT が仮性動脈瘤と門脈系の血栓を見つけるのに有用とし（強い・低）、出血を見つける感度 94.7%、特異度 90% という報告を引く。腸管虚血の診断と治療は、日本の GL に記載がない。きっかけと検査の組み合わせは、推奨をもとにこのページで並べた。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="bundle">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Bundles 2021</span><span class="lg-secttl__jp">Pancreatitis Bundles：時間の目標つきチェックリスト</span></div><span class="fd__sum fdx">日本の Pancreatitis Bundles 2021 の11項目を、時間の目標と対象つきのチェックリストにした表。転送の検討（重症）と成因の鑑別は診断後3時間以内、造影CT は治療する施設で造影できる重症に初療後3時間以内、経腸栄養は禁忌のない重症に診断後48時間以内。日本は遵守を強く推奨する（強い・低）。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>急性膵炎は、効く薬が1つあるわけではなく、早い評価と基本の積み重ねで差がつきます。日本の GL は、原則としてすべて実施し、したかどうかを診療録に書くよう求めています。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>日本：Pancreatitis Bundles 2021（要約。時間の起点は項目で違う）</caption>
+        <thead><tr><th>時間の目標</th><th>すること</th><th>対象</th></tr></thead>
+        <tbody>
+          <tr><td><b>診断時・24時間以内・24〜48時間</b></td><td>□ 1 予後因子スコアで重症度をくり返し評価</td><td>全例</td></tr>
+          <tr><td><b>診断後3時間以内</b></td><td>□ 2 適切な施設への転送を検討</td><td>重症</td></tr>
+          <tr><td><b>診断後3時間以内</b></td><td>□ 3 病歴・血液検査・画像検査で成因を鑑別</td><td>全例</td></tr>
+          <tr><td><b>早期</b>（チェックリストでは診断から24時間以内の欄）</td><td>□ 4 ERCP＋EST を検討</td><td>胆石性で、胆管炎の合併か胆道通過障害の遷延を疑う</td></tr>
+          <tr><td><b>初療後3時間以内</b></td><td>□ 5 造影CT で CT Grade を判定</td><td>重症で造影でき、治療を行う施設</td></tr>
+          <tr><td><b>発症後48時間以内</b></td><td>□ 6 モニタリングと、初期の積極的な輸液</td><td>全例</td></tr>
+          <tr><td><b>はじめから</b></td><td>□ 7 疼痛のコントロール</td><td>全例</td></tr>
+          <tr><td><b>はじめから</b></td><td>□ 8 予防的抗菌薬を使わない</td><td>軽症</td></tr>
+          <tr><td><b>診断後48時間以内</b></td><td>□ 9 経腸栄養を少量から開始（胃でも可）</td><td>重症で禁忌がない</td></tr>
+          <tr><td><b>介入するとき</b></td><td>□ 10 ステップアップ・アプローチ</td><td>感染性膵壊死</td></tr>
+          <tr><td><b>沈静化したあと</b></td><td>□ 11 胆嚢摘出（同じ入院か再入院かは問わない）</td><td>胆石性で胆嚢結石がある</td></tr>
+        </tbody></table></div>
+      <p class="derived">日本は Bundles の遵守を強く推奨する（CQ1、強い・低）。2016年の全国調査の重症例では、8項目以上を実施した人の致命率は 1.0%、8項目未満は 7.1% だった。旧版の Bundles 2015 での観察研究なので、因果関係を示すものではない。6の「積極的な輸液」は WATERFALL 試験の前に作られた言葉なので、4章の見直しの指標と合わせて使う。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="dc">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Before discharge</span><span class="lg-secttl__jp">退院まで：再発を防ぎ、残りの検査をつなぐ</span></div><span class="fd__sum fdx">退院の目安は、全身が安定して食べられ、発熱がなく、CRP・白血球が良くなり、鎮痛薬がなしか少量の非オピオイドで足りること（IAP 条件・低。日本の GL に基準の記載はない）。胆石性で胆嚢摘出がまだなら手術日を決め、原因不明なら残った検査と担当を紹介状に書く。外来への申し送りチェックリストと、高TG血症の薬の量の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>原因が残っていれば膵炎はくり返します。再発を防ぐ処置の多くは、入院中か退院直後に予定を決めないと抜け落ちます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>退院の目安</b>：全身が安定し、食べられ、発熱がなく、CRP・白血球が良くなり、鎮痛薬がなしか少量の非オピオイドで足りる（IAP 条件・低）。日本の GL に基準の記載はない。</li>
+          <li><b>胆石性</b>：胆嚢摘出がまだなら、手術日を決めてから帰す。</li>
+          <li><b>アルコール性</b>：入院中に短い禁酒介入をし（AGA 強・中）、外来でくり返す。日本の GL に記載はない。</li>
+          <li><b>高TG血症性</b>：TG &lt;500 mg/dL を目標に、食事・糖尿病・薬を整える（IAP 条件・低）。</li>
+          <li><b>原因不明</b>：残った検査と担当を紹介状に書く。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：外来への申し送りと、TG の薬</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>申し送りチェックリスト</caption>
+          <thead><tr><th>項目</th><th>書くこと</th></tr></thead>
+          <tbody>
+            <tr><td>□ 原因と根拠</td><td>決めた原因、除いた原因、来院時の TG・Ca・ALT</td></tr>
+            <tr><td>□ 残りの検査</td><td>超音波の再検、空腹時 TG（退院1か月後）、MRCP・EUS、回復後の Ca</td></tr>
+            <tr><td>□ 膵の画像</td><td>膵管拡張や腫瘤の有無、撮り直す時期</td></tr>
+            <tr><td>□ 中止した薬</td><td>薬の名前、再投与しない理由。お薬手帳にも書く</td></tr>
+            <tr><td>□ 胆嚢摘出</td><td>手術日、待つあいだに受診する症状</td></tr>
+            <tr><td>□ 液体貯留</td><td>種類、大きさ、紹介先</td></tr>
+            <tr><td>□ 糖尿病のスクリーニング</td><td>回復3〜6か月後から、血糖と HbA1c を12か月ごと（IAP 強・中）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>高TG血症の主な薬（日本の添付文書）</caption>
+          <thead><tr><th>薬（主な商品名）</th><th>量</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>ペマフィブラート</b>（パルモディア錠）</td><td>1回 0.1 mg を1日2回、最大1回 0.2 mg を1日2回</td><td>胆石・胆道閉塞に禁忌。eGFR 30 未満は1日 0.2 mg まで</td></tr>
+            <tr><td><b>フェノフィブラート</b>（リピディル）</td><td>1日1回 106.6〜160 mg。TG だけが高い人は 53.3 mg から</td><td>胆嚢疾患に禁忌。Cr 2.5 mg/dL 以上か CCr 40 mL/分未満に禁忌。重大な副作用に膵炎</td></tr>
+            <tr><td><b>オメガ3脂肪酸エチル</b>（ロトリガ）</td><td>1日1回 2 g、最大1回 2 g を1日2回</td><td>出血している人に禁忌</td></tr>
+          </tbody></table></div>
+        <p class="derived">胆石のある人では、フィブラート系の多くが使えない。飲酒の再発予防では、6か月ごとに介入をくり返すと2年間に再発した人が 21% から 8% に減ったという試験がある（120例、Nordback 2009）。膵外分泌・内分泌の機能不全と慢性膵炎は別のページで扱う予定。脂肪便や体重減少が続くとき、膵炎をくり返すときは消化器内科へ紹介する。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">3問。脱水のない 60 kg の人の輸液をどう始め、いつ見直すか、胆管炎はないが総胆管に結石と拡張がある人に早期の ERCP をするか（日本と国際・米国・欧州で分かれる）、予後因子2点・CT Grade 2・PaO2/FiO2 280 の人を「重症」と言えるか。答えは日本、国際（問いにより米国・欧州を含む）、教えるポイントの順に開く。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>58歳、体重 60 kg。急性膵炎で来院し、血圧 128/76 mmHg、脈拍 88/分、脱水の所見はない。輸液をどう始め、いつ何を見直す？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：積極的輸液の提案があり、約 200 mL/h が目安になる可能性とされる。過剰輸液を防ぐモニタリングが条件で、BUN・Ht・尿量・血圧などを組み合わせて見る。第4版（2015）は、脱水がなければ 130〜150 mL/h とした。</li>
+          <li><b>国際・米国</b>：緩衝液を 1.5 mL/kg/時、この人なら 90 mL/時。低容量がないのでボーラスは要らない。6時間以内に見直す。</li>
+          <li><b>教えるポイント</b>：違いの大きな理由は、日本の版が WATERFALL 試験の前に作られたこと。どちらの速度で始めても、見直して減らすことが要る。200 mL/h はこの人では 3.3 mL/kg/時 で、WATERFALL の積極群の速度を上回る（4章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>70歳、胆石性膵炎。総ビリルビン 4.2 mg/dL、超音波で総胆管に結石と拡張。発熱はなく、白血球も正常で、血圧は安定している。早期の ERCP をする？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：胆汁うっ滞があり、総胆管に結石がある。胆管炎がなくても、早期の ERCP/EST を強く推奨する対象になる（強い・高）。</li>
+          <li><b>国際・米国・欧州</b>：割れる。国際は行わなくてよい（条件・低）。米国はまず内科的治療を提案し（条件・低）、重症・中等症の膵炎でビリルビンが上がり続けるときに ERCP の適応とする APEC の著者の結論を引く。ESGE は72時間以内（弱・中）、WSES は適応あり（2B）。</li>
+          <li><b>教えるポイント</b>：発熱か、白血球・CRP の上昇があれば、胆管炎として見直して急ぐ。黄疸が自然に引けば、石が落ちた可能性を MRCP か EUS で確かめる。胆嚢摘出の予定も同時に立てる（6章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>来院6時間。予後因子は2点、造影CT は Grade 2。PaO<sub>2</sub>/FiO<sub>2</sub> は 280。この人は「重症」と言える？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：重症。予後因子が3点に届かなくても、CT Grade 2以上なら重症で、ICU か転送を考える。</li>
+          <li><b>国際</b>：呼吸の臓器不全（改変 Marshall 2点以上）があるので ICU の対象。改訂アトランタ分類の重症かどうかは、48時間を超えて続くかを見るまで決まらない。</li>
+          <li><b>教えるポイント</b>：日本の重症は、早く転送を考えるための判定。国際の重症は、48時間たってから決まる。申し送りでは、どの基準の重症かを言う（2章）。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本の急性膵炎診療ガイドライン2021（第5版）と2015（第4版）、TG18、PMDA の添付文書、国際の IAP 2025、米国の ACG 2024・AGA、欧州の ESGE・ESPEN、WSES、WATERFALL などの試験と日本の全国調査など、合わせて 26件。2026年12月に確認した版。IAP 2025 は著者の最終原稿で確認した。</span></summary><div class="fd__body">
+      <ol>
+        <li>急性膵炎診療ガイドライン2021改訂出版委員会（日本腹部救急医学会・日本肝胆膵外科学会・日本膵臓学会・日本医学放射線学会）. 急性膵炎診療ガイドライン2021 第5版. 金原出版 2021（Bundles p.27、流れ図 p.24・25、診断 p.32〜50、重症度 p.26・56〜71、治療 p.82〜145）。頁は本文の頁。文献の検索は 2019年9月まで</li>
+        <li>同 第4版（急性膵炎診療ガイドライン2015）. 金原出版 2015（CQ20・21 の輸液速度と終える指標、p.125〜128。第5版の推奨文にない数字だけに使った）</li>
+        <li>急性胆管炎・胆嚢炎診療ガイドライン改訂出版委員会. 急性胆管炎・胆嚢炎診療ガイドライン2018 第3版（TG18）. 医学図書出版 2018（診断基準・重症度・ドレナージの時期 p.49〜55・77・150）</li>
+        <li>日本膵臓学会. ERCP後膵炎ガイドライン2023. 膵臓 2024;39(2)（Q4・Q5・Q7）</li>
+        <li>日本膵臓学会・厚生労働省研究班. 自己免疫性膵炎臨床診断基準2018. 膵臓 2018;33:902-913／自己免疫性膵炎診療ガイドライン2020</li>
+        <li>厚生労働省. 指定難病 262 原発性高カイロミクロン血症、298 遺伝性膵炎（概要・診断基準等、2024年に確認した掲載版）／日本動脈硬化学会. 動脈硬化性疾患予防ガイドライン2022年版</li>
+        <li>日本血栓止血学会. DIC診療ガイドライン2024（BQ29、FRQ30〜32）. 血栓止血誌 2025;36:68-156</li>
+        <li>厚生労働省. 令和8年度診療報酬 算定方法の留意事項通知 別添1 医科（J038-2 持続緩徐式血液濾過、J039 血漿交換療法）2026年</li>
+        <li>PMDA 医療用医薬品 添付文書（鎮痛）：アセリオ静注液（2026年8月）、フェンタニル注射液テルモ（2025年8月）、モルヒネ塩酸塩注射液（2025年4月）、ペチジン塩酸塩注射液（2024年2月）、ソセゴン注射液15 mg（2024年3月）、レペタン注（2023年2月）、ロピオン静注（2024年10月）、ボルタレンサポ・インテバン坐剤（2024年10月）</li>
+        <li>PMDA 添付文書（輸液・蛋白分解酵素阻害薬・補正）：ラクテック注（2023年3月）、ヴィーンF輸液（2026年10月）、ビカーボン輸液（2026年4月）、大塚生食注（2026年8月）、注射用エフオーワイ100（2024年2月）、注射用フサン（2025年4月）、ミラクリッド注射液（2021年4月）、フオイパン錠（2026年9月）、カルチコール注射液8.5%（2026年4月）、リコモジュリン（2026年4月）、イオパミロン注（2025年4月）</li>
+        <li>PMDA 添付文書（抗菌薬）：メロペン（2026年4月）、チエナム（2026年2月）、ゾシン（2023年2月）、セフメタゾン（2022年10月）、ロセフィン（2026年6月）、アネメトロ（2025年11月）、シプロキサン注（2026年9月）</li>
+        <li>PMDA 添付文書（TG と薬剤性）：ヒューマリンR、ヘパリンNa注モチダ、パルモディア錠・XR錠、リピディル錠、ベザトールSR錠、ロトリガ、オゼンピック、マンジャロ、トルリシティ、ビクトーザ、オンキャスパー、デパケン、ペンタサ、ジャヌビア、バクタ、オプジーボ、キイトルーダ、レニベース、ジュリナ、フォシーガ（改訂は 2022年11月〜2026年12月）</li>
+        <li>IAP/APA/EPC/IPC/JPS Working Group. International Association of Pancreatology Revised Guidelines on Acute Pancreatitis 2025. Pancreatology 2025;25:770-814. doi:10.1016/j.pan.2025.04.020（著者最終原稿で確認。出版版とは照合していない）</li>
+        <li>Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol 2024;119:419-437. doi:10.14309/ajg.0000000000002645</li>
+        <li>Crockett SD, et al. AGA Guideline on Initial Management of Acute Pancreatitis. Gastroenterology 2018;154:1096-1101／Baron TH, et al. AGA Clinical Practice Update: Management of Pancreatic Necrosis. Gastroenterology 2020;158:67-75</li>
+        <li>Banks PA, et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62:102-111／Wu BU, et al. The early prediction of mortality in acute pancreatitis（BISAP）. Gut 2008;57:1698-1703</li>
+        <li>Arvanitakis M, et al. Endoscopic management of acute necrotizing pancreatitis: ESGE Guideline. Endoscopy 2018;50:524-546／Manes G, et al. ESGE Guideline: common bile duct stones. Endoscopy 2019;51:472-491</li>
+        <li>Arvanitakis M, et al. ESPEN practical guideline on clinical nutrition in acute and chronic pancreatitis. Clin Nutr 2024;43:395-412／Leppäniemi A, et al. 2019 WSES guidelines for severe acute pancreatitis. World J Emerg Surg 2019;14:27／Kirkpatrick AW, et al. WSACS. Intensive Care Med 2013;39:1190-1206</li>
+        <li>欧州の急性膵炎の疼痛管理ガイドライン. United European Gastroenterol J 2026;14:e70230（推奨文）／ASFA Guidelines 第10版. J Clin Apher 2026;41 Suppl 2:e70141（高TG血症性膵炎の項）／Berglund L, et al. Endocrine Society. J Clin Endocrinol Metab 2012;97:2969-2989</li>
+        <li>輸液と栄養の試験：de-Madaria E, et al.（WATERFALL）N Engl J Med 2022;387:989-1000 と計画論文 Front Med 2020／Bakker OJ, et al.（PYTHON）N Engl J Med 2014;371:1983-93（抄録と計画論文）</li>
+        <li>胆石性の試験：Schepers NJ, et al.（APEC）Lancet 2020;396:167-176／Hallensleben ND, et al.（APEC-2）Gut 2023;72:1534-1542／da Costa DW, et al.（PONCHO）Lancet 2015;386:1261-1268</li>
+        <li>感染性膵壊死の試験：van Santvoort HC, et al.（PANTER）N Engl J Med 2010;362:1491-502（抄録と計画論文）／van Brunschot S, et al.（TENSION）Lancet 2018;391:51-58／Boxhoorn L, et al.（POINTER）N Engl J Med 2021;385:1372-1381（抄録と計画論文）</li>
+        <li>高TG血症：Gubensek J, et al. Front Med 2022;9:870067（全文）／Zhou J, et al.（PERFORM）BMC Med 2024;22:535／He W, et al. JAMA Netw Open 2025;8:e2542124／Scherer J, et al. J Clin Gastroenterol 2014;48:195-203（総説、全文）</li>
+        <li>原因検索と再発予防：Umans DS, et al. Endoscopy 2020;52:955-964、Br J Surg 2023;110:1877-1882／Kirkegård J, et al. HPB 2020;22:553-562（抄録）／Nordback I, et al. Gastroenterology 2009;136:848-55／Rawla P, et al. Gastroenterology Res 2017;10:153-158（感染の総説、抄録）／Baldursdottir MB, et al. J Clin Gastroenterol 2023;57:97-102（虚血性、抄録）</li>
+        <li>薬剤性：Badalov N, et al. Clin Gastroenterol Hepatol 2007;5:648-661／Saini J, et al. Clin Transl Gastroenterol 2023;14:e00621／WHO-UMC causality categories</li>
+        <li>日本の全国調査（2021年の急性膵炎）. J Gastroenterol 2025. doi:10.1007/s00535-025-02284-2</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。IAP 2025 は著者の最終原稿で読み、出版版とは照合していません。主な試験のうち PYTHON・PANTER・POINTER は、本文を開けず抄録と計画論文で確認しました。日本の急性膵炎診療GLの新しい版は、2026年12月の時点で見つかりませんでした。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
