@@ -500,6 +500,26 @@
     @media (max-width: 760px) { .tl48 { grid-template-columns: 1fr; } }
     .chk { list-style: none; margin: 0; padding: 0; }
     .fc__group > .fc__box + .fc__box { margin-top: 8px; }
+    /* 薬剤性のクラス（濃いほど証拠が強い） */
+    .tbl--cls tbody th { width: 5.5em; text-align: center; vertical-align: middle; color: var(--lg-ink); font-weight: 700; }
+    .tbl--cls tbody th b { display: block; font-family: var(--lg-en); font-size: 1.15rem; line-height: 1.3; color: inherit; }
+    .tbl--cls tbody th span { display: block; font-size: .6875rem; line-height: 1.4; }
+    .tbl--cls .c1 th { background: var(--lg-ink); color: var(--lg-white); }
+    .tbl--cls .c2 th { background: color-mix(in srgb, var(--lg-green-lt) 42%, var(--lg-white)); }
+    .tbl--cls .c3 th { background: color-mix(in srgb, var(--lg-green-lt) 20%, var(--lg-white)); }
+    .tbl--cls .c4 th { background: var(--lg-paper2); }
+    .kp--cls { margin-top: 14px; }
+    .tbl-wrap--gap { margin-top: 22px; }
+    .mv { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 1.6em; }
+    .mv b { white-space: nowrap; color: var(--lg-ink); }
+    @media (max-width: 640px) {   /* スマホはクラスを左、証拠と薬を右に縦に積む */
+      .tbl--cls, .tbl--cls caption, .tbl--cls tbody { display: block; }
+      .tbl--cls thead { display: none; }
+      .tbl--cls tbody tr { display: grid; grid-template-columns: 5em minmax(0, 1fr); border-bottom: 1px solid var(--lg-line-soft); }
+      .tbl--cls tbody th { grid-row: 1 / span 2; width: auto; min-width: 0; border: 0; display: flex; flex-direction: column; justify-content: center; }
+      .tbl--cls tbody td { min-width: 0; border: 0; padding: .5em .7em; }
+      .tbl--cls tbody td:nth-child(2) { padding-bottom: 0; font-size: .75rem; color: var(--lg-text-sub); }
+    }
   </style>
 
   <style>
@@ -985,15 +1005,35 @@
     </section>
 
     <section class="sec sec--fold" id="tg">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Triglyceride &amp; drugs</span><span class="lg-secttl__jp">高TG血症と薬剤性</span></div><span class="fd__sum fdx">TG &gt;1,000 mg/dL なら原因と考える。土台は初期治療・栄養・薬で、血漿交換は、日本では反応しないときの補助として検討する（弱い・低、保険の対象外）。インスリンは国際が糖尿病のある人に推奨し、日本では糖尿病のない人に適応外。薬剤性は中止して再投与しない（どうしても必要な薬は処方した科と相談）。治療の日本と国際の違い、疑う薬と証拠の強さの表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Triglyceride &amp; drugs</span><span class="lg-secttl__jp">高TG血症と薬剤性</span></div><span class="fd__sum fdx">TG &gt;1,000 mg/dL なら原因と考える。土台は初期治療・栄養・薬で、血漿交換は、日本では反応しないときの補助として検討する（弱い・低、保険の対象外）。インスリンは国際が糖尿病のある人に推奨し、日本では糖尿病のない人に適応外。薬剤性は中止して再投与しない（どうしても必要な薬は処方した科と相談）。治療の日本と国際の違い、薬のクラス分類（証拠の強さ）の表。</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>増えすぎた TG は膵臓の中で分解され、できた脂肪酸が膵臓を傷めます。絶食と輸液だけで TG は速く下がるので、特別な治療の上乗せ効果は見えにくくなります。薬剤性は決め手になる検査がなく、ほかの原因を除いた残りとして考えます。</p>
       <div class="box">
         <ul class="kp">
           <li><b>TG &gt;1,000 mg/dL なら、高TG血症を原因と考える</b>：日本の GL、米国の KC2 で同じ。胆石や飲酒がないかも確かめる。</li>
           <li><b>治療の土台は、ほかの膵炎と同じ</b>：日本は初期治療・栄養・薬を優先し、血漿交換は反応しないときの補助として検討する（弱い・低）。</li>
           <li><b>インスリンは糖尿病があれば使う</b>：国際は糖尿病のある人に推奨し、ない人でも考えてよいとする（強・中）。日本では、糖尿病のない人への投与は適応外。</li>
+          <li><b>無作為化試験で膵炎を起こすと示された薬は3つだけ</b>：アザチオプリン・6-MP・ジダノシン。急性膵炎の人が飲んでいれば中止する（Saini 2023）。ほかの薬は、証拠の強さと添付文書の両方を見る。</li>
           <li><b>薬剤性は、中止して再投与しない</b>：代わりの薬があれば戻さない。GLP-1 受容体作動薬とチルゼパチドは、膵炎と診断したら再投与しないと添付文書に書かれている。</li>
         </ul>
+      </div>
+      <div class="box">
+        <div class="tbl-wrap"><table class="tbl tbl--cls">
+          <caption>薬と膵炎の因果関係：証拠の強さ（Saini 2023。上ほど強い）</caption>
+          <thead><tr><th>クラス</th><th>何で示されたか</th><th>薬</th></tr></thead>
+          <tbody>
+            <tr class="c1"><th scope="row"><b>1</b><span>高い</span></th><td>無作為化試験</td><td><b>アザチオプリン、6-MP、ジダノシン</b></td></tr>
+            <tr class="c2"><th scope="row"><b>2</b><span>中等度</span></th><td>症例対照研究、薬剤疫学研究</td><td>GLP-1 受容体作動薬、DPP-4 阻害薬、免疫チェックポイント阻害薬、バルプロ酸、L-アスパラギナーゼ（ペグ化製剤を含む）、ACE 阻害薬、メトロニダゾール、SSRI、チアマゾール、コデイン、プロテアーゼ阻害薬、定型抗精神病薬、アセトアミノフェンとベンゾジアゼピン（どちらも中毒量）</td></tr>
+            <tr class="c3"><th scope="row"><b>3a</b><span>低い</span></th><td>質の高い症例報告：再投与で再発し、発症までの期間もそろう</td><td>5-ASA（メサラジン）、スリンダク</td></tr>
+            <tr class="c3"><th scope="row"><b>3b</b><span>低い</span></th><td>質の高い症例報告：再投与で再発だけ</td><td>ST 合剤、イソニアジド、エストロゲン、プラバスタチン、ロスバスタチン、シンバスタチン、ベザフィブラート、フェノフィブラート、サラゾスルファピリジンなど</td></tr>
+            <tr class="c3"><th scope="row"><b>3c</b><span>低い</span></th><td>質の高い症例報告：発症までの期間がそろうだけ</td><td>ドキシサイクリン、インターフェロン α-2b とリバビリン</td></tr>
+            <tr class="c4"><th scope="row"><b>4</b><span>非常に低い</span></th><td>質の高い症例報告：どちらの裏づけもない</td><td>メトホルミン、フロセミド、オメプラゾール、アトルバスタチン、プロポフォールなど</td></tr>
+          </tbody></table></div>
+        <ul class="kp kp--cls">
+          <li><b>クラスは証拠の強さで、起こりやすさではない</b>：クラスだけで中止や継続を決めない（クラス1の3つは中止する）。クラスが低くても、添付文書が膵炎での中止を求める薬はそれに従う。</li>
+          <li><b>メトホルミン</b>：膵炎の原因でなくても、脱水や絶食のあいだは止める。</li>
+          <li><b>バルプロ酸</b>：添付文書は、膵炎を疑う異常があれば中止するよう求める。ただし、急にやめるとてんかん重積状態が起こることがあるので、代わりの薬を処方した科とすぐ相談する（相談の勧めはこのページの補い）。</li>
+        </ul>
+        <p class="derived">質の高い症例報告とは、胆石・飲酒・高TG血症を除いてある報告のこと。「期間がそろう」は、3例以上の報告があり、3例を超えるときは4分の3以上でそろうことを指す。</p>
       </div>
       <details class="more"><summary>くわしく：高TG血症性膵炎の治療（日本｜国際・米国）</summary><div>
         <div class="tbl-wrap"><table class="tbl">
@@ -1015,9 +1055,9 @@
           </tbody></table></div>
         <p class="derived">退院後の脂質の治療は<a href="../脂質異常症_ACC-AHA/脂質異常症_クイックリファレンス.html#htg">脂質異常症の高TG血症の章</a>へ。</p>
       </div></details>
-      <details class="more"><summary>くわしく：疑う薬と、因果関係の強さ</summary><div>
+      <details class="more"><summary>くわしく：疑う薬の添付文書と、クラス分類の新旧</summary><div>
         <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>薬</th><th>証拠の種類（Badalov 2007／Saini 2023）</th><th>日本の添付文書</th></tr></thead>
+          <thead><tr><th>薬</th><th>クラス（Badalov 2007／Saini 2023）</th><th>日本の添付文書</th></tr></thead>
           <tbody>
             <tr><td><b>アザチオプリン・6-MP</b></td><td>Ib／1（無作為化試験）</td><td>その他の副作用に膵炎（イムラン、ロイケリン）</td></tr>
             <tr><td><b>バルプロ酸</b>（デパケン）</td><td>Ia／2</td><td>重大な副作用に急性膵炎。疑う異常があれば中止</td></tr>
@@ -1029,16 +1069,27 @@
             <tr><td><b>免疫チェックポイント阻害薬</b>（オプジーボ、キイトルーダ）</td><td>記載なし／2</td><td>重大な副作用に膵炎</td></tr>
             <tr><td><b>ST 合剤</b>（バクタ）</td><td>Ib／3b</td><td>重大な副作用に急性膵炎</td></tr>
             <tr><td><b>メトロニダゾール</b>（アネメトロ）</td><td>Ia／2</td><td>重大な副作用に急性膵炎。疑う異常があれば中止</td></tr>
-            <tr><td><b>エストロゲン</b>（ジュリナなど）</td><td>II／3b</td><td>重篤な高TG血症から膵炎になるおそれ</td></tr>
+            <tr><td><b>エストロゲン</b>（ジュリナなど）</td><td>II（本文の解説では Ib）／3b</td><td>重篤な高TG血症から膵炎になるおそれ</td></tr>
           </tbody></table></div>
-        <div class="tbl-wrap"><table class="tbl">
-          <caption>クラスの意味（番号が同じでも、2つの分類で定義が違う）</caption>
-          <thead><tr><th>分類</th><th>強い側</th><th>弱い側</th></tr></thead>
+        <div class="tbl-wrap tbl-wrap--gap"><table class="tbl">
+          <caption>クラス分類の新旧：番号が同じでも意味が違うので、どちらの分類かを添えて書く</caption>
+          <thead><tr><th>クラス</th><th>Badalov 2007（旧）<span class="sub">症例報告だけで分けた</span></th><th>Saini 2023（改訂）<span class="sub">無作為化試験と疫学研究を加えた</span></th></tr></thead>
           <tbody>
-            <tr><td><b>Badalov 2007</b></td><td>Ia：再投与で再発し、ほかの原因を除外。Ib：再投与で再発したが、除外が不十分</td><td>II：4例以上で発症までの期間がそろう。III：2例以上。IV：1例だけ</td></tr>
-            <tr><td><b>Saini 2023</b></td><td>1：無作為化試験。2：症例対照研究など</td><td>3a〜3c：症例報告（再投与か期間で支持）。4：それ以外</td></tr>
+            <tr><td><b>1</b></td><td>Ia：再投与で再発し、ほかの原因を除外<br>Ib：再投与で再発したが、除外が不十分</td><td>無作為化試験</td></tr>
+            <tr><td><b>2</b></td><td>4例以上あり、75%以上で発症までの期間がそろう</td><td>症例対照研究、薬剤疫学研究</td></tr>
+            <tr><td><b>3</b></td><td>2例以上。再投与の報告がなく、期間もそろわない</td><td>質の高い症例報告で、再投与か期間の裏づけがある（3a〜3c）</td></tr>
+            <tr><td><b>4</b></td><td>1例だけ</td><td>質の高い症例報告だが、どちらの裏づけもない</td></tr>
+            <tr><td><b>動いた薬の例</b><span class="sub">旧 → 改訂</span></td><td colspan="2"><ul class="mv"><li>アザチオプリン・6-MP <b>Ib → 1</b></li><li>ジダノシン <b>II → 1</b></li><li>メトホルミン <b>III → 4</b></li><li>プロポフォール <b>II → 4</b></li></ul></td></tr>
           </tbody></table></div>
-        <p class="derived">クラスは証拠の種類で、起こりやすさではない。中止して良くなっても、膵炎は自然に治る病気なので証明にはならない。再投与で確かめることは倫理的に正当化されにくい（WHO-UMC）。急性膵炎の人がアザチオプリン・6-MP・ジダノシンを飲んでいれば、中止する。原因不明の膵炎で、それ以外の薬まですべて止める根拠は乏しい（どちらも Saini 2023）。ただし、GLP-1 受容体作動薬やバルプロ酸のように、添付文書が膵炎での中止を求める薬は、それに従う。<b>バルプロ酸は、急にやめるとてんかん重積状態が起こることがある</b>。添付文書は、やめるときは徐々に減らすなど慎重にとする。止めるときは、代わりの薬を処方した科とすぐ相談する（相談の勧めはこのページの補い）。どうしても必要な薬は、処方した科と相談し、ほかの原因を除いたうえで決める。SGLT2 阻害薬の添付文書（フォシーガ）に膵炎の記載はないが、絶食中は正常血糖ケトアシドーシスを起こしうるので止める。</p>
+        <ul class="kp kp--cls">
+          <li><b>分類の位置づけ</b>：Saini 2023 は Badalov 2007 の改訂版で、米国の ACG 2024 も、薬の証拠の強さを見る助けとして紹介している。</li>
+          <li><b>中止する薬</b>：急性膵炎の人がアザチオプリン・6-MP・ジダノシンを飲んでいれば、中止する。原因不明の膵炎で、それ以外の薬まですべて止める根拠は乏しい（どちらも Saini 2023）。ただし、GLP-1 受容体作動薬やバルプロ酸のように、添付文書が膵炎での中止を求める薬は、それに従う。</li>
+          <li><b>バルプロ酸は、急にやめるとてんかん重積状態が起こることがある</b>：添付文書は、やめるときは徐々に減らすなど慎重にとする。止めるときは、代わりの薬を処方した科とすぐ相談する（相談の勧めはこのページの補い）。</li>
+          <li><b>「重大な副作用に膵炎」とだけある薬も、続けてよいという意味ではない</b>：ペンタサ、オプジーボ、ST 合剤（バクトラミン）の添付文書は、副作用の章（11章）の冒頭で、異常があれば中止するなど適切な処置をするよう求めている。</li>
+          <li><b>どうしても必要な薬</b>：処方した科と相談し、ほかの原因を除いたうえで決める。</li>
+          <li><b>中止・再投与では証明できない</b>：膵炎は自然に治る病気なので、中止して良くなっても証明にはならない。再投与で確かめることは倫理的に正当化されにくい（WHO-UMC）。</li>
+          <li><b>膵炎の原因でなくても止める薬</b>：メトホルミンはクラス4で、原因と決めつける根拠は乏しい。それでも、脱水（乳酸アシドーシスを起こしやすい）と飢餓状態（低血糖のおそれ）は添付文書（メトグルコ）の禁忌なので、急性期は止める。SGLT2 阻害薬の添付文書（フォシーガ）に膵炎の記載はないが、絶食中は正常血糖ケトアシドーシスを起こしうるので止める。</li>
+        </ul>
       </div></details></div></details>
     </section>
 
@@ -1245,7 +1296,7 @@
         <li>PMDA 医療用医薬品 添付文書（鎮痛）：アセリオ静注液（2026年8月）、フェンタニル注射液テルモ（2025年8月）、モルヒネ塩酸塩注射液（2025年4月）、ペチジン塩酸塩注射液（2024年2月）、ソセゴン注射液15 mg（2024年3月）、レペタン注（2023年2月）、ロピオン静注（2024年10月）、ボルタレンサポ・インテバン坐剤（2024年10月）</li>
         <li>PMDA 添付文書（輸液・蛋白分解酵素阻害薬・補正）：ラクテック注（2023年3月）、ヴィーンF輸液（2026年10月）、ビカーボン輸液（2026年4月）、大塚生食注（2026年8月）、注射用エフオーワイ100（2024年2月）、注射用フサン（2025年4月）、ミラクリッド注射液（2021年4月）、フオイパン錠（2026年9月）、カルチコール注射液8.5%（2026年4月）、リコモジュリン（2026年4月）、イオパミロン注（2025年4月）</li>
         <li>PMDA 添付文書（抗菌薬）：メロペン（2026年4月）、チエナム（2026年2月）、ゾシン（2023年2月）、セフメタゾン（2022年10月）、ロセフィン（2026年6月）、アネメトロ（2025年11月）、シプロキサン注（2026年9月）</li>
-        <li>PMDA 添付文書（TG と薬剤性）：ヒューマリンR、ヘパリンNa注モチダ、パルモディア錠・XR錠、リピディル錠、ベザトールSR錠、ロトリガ、オゼンピック、マンジャロ、トルリシティ、ビクトーザ、オンキャスパー、デパケン、ペンタサ、ジャヌビア、バクタ、オプジーボ、キイトルーダ、レニベース、ジュリナ、フォシーガ（改訂は 2022年11月〜2026年12月）</li>
+        <li>PMDA 添付文書（TG と薬剤性）：ヒューマリンR、ヘパリンNa注モチダ、パルモディア錠・XR錠、リピディル錠、ベザトールSR錠、ロトリガ、オゼンピック、マンジャロ、トルリシティ、ビクトーザ、オンキャスパー、デパケン、ペンタサ、ジャヌビア、バクタ、バクトラミン、オプジーボ、キイトルーダ、レニベース、ジュリナ、メトグルコ、フォシーガ（改訂は 2022年11月〜2026年12月）</li>
         <li>IAP/APA/EPC/IPC/JPS Working Group. International Association of Pancreatology Revised Guidelines on Acute Pancreatitis 2025. Pancreatology 2025;25:770-814. doi:10.1016/j.pan.2025.04.020（著者最終原稿で確認。出版版とは照合していない）</li>
         <li>Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol 2024;119:419-437. doi:10.14309/ajg.0000000000002645</li>
         <li>Crockett SD, et al. AGA Guideline on Initial Management of Acute Pancreatitis. Gastroenterology 2018;154:1096-1101／Baron TH, et al. AGA Clinical Practice Update: Management of Pancreatic Necrosis. Gastroenterology 2020;158:67-75</li>
