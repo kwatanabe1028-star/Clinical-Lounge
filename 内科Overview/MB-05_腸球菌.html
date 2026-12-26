@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腸球菌</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    .mx__leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: .75rem; color: var(--lg-text-sub); }
+    .mx__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .mx__sw { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: .8125rem; }
+    .mx__c--best { background: var(--lg-green); color: var(--lg-white); }
+    .mx__c--ok { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .mx__c--care { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .mx__c--no { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .mx__swipe { display: none; margin: 0 0 4px; text-align: center; font-size: .625rem; color: var(--lg-text-faint); }
+    figure.fd { border: 0; border-radius: 0; background: transparent; }  /* fold.py の .fd と名前が同じなので、枠を消す */
+    .fd { margin: 4px 0 0; }
+    .fd__grp + .fd__grp { margin-top: 14px; }
+    .fd__gh { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-text-sub); letter-spacing: .04em; }
+    .fd__row { border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: var(--lg-white); }
+    .fd__row + .fd__row { margin-top: 6px; }
+    .fd__row summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px 8px 34px; position: relative; }
+    .fd__row summary::-webkit-details-marker { display: none; }
+    .fd__row summary::before { content: ""; position: absolute; left: 13px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--lg-ink); border-bottom: 2px solid var(--lg-ink); transform: translateY(-70%) rotate(-45deg); transition: transform .15s; }
+    .fd__row[open] summary::before { transform: translateY(-50%) rotate(45deg); }
+    .fd__row[open] summary { background: var(--lg-paper); border-bottom: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm) var(--lg-r-sm) 0 0; }
+    .fd__nm { flex: 1; min-width: 0; }
+    .fd__nm b { display: block; font-size: .875rem; color: var(--lg-ink); }
+    .fd__nm small { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fd__cnt { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 46%; }
+    .fd__n { display: inline-block; min-width: 2.2em; padding: 1px 6px; border-radius: 999px; font-size: .6875rem; font-weight: 700; text-align: center; }
+    .fd__list { list-style: none; margin: 0; padding: 4px 10px 0; }
+    .fd__it { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--lg-line-soft); }
+    .fd__mk { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-size: .875rem; }
+    .fd__cl { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); line-height: 1.5; }
+    .fd__cl small { margin-left: .5em; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fd__why { margin: 2px 0 0; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .fd__src { color: var(--lg-text-sub); font-size: .6875rem; }
+    .fd__rest { margin: 0; padding: 6px 10px 10px; font-size: .6875rem; color: var(--lg-text-faint); }
+    .fd figcaption { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    .mx__swipe { display: block; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="微生物" data-lg-page="腸球菌">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Enterococcus</span>
+      <h1 class="lg-pagehead__ttl">腸球菌</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム MB-05 ・ 優先度 A ・ MKSAP：Community-Acquired Bacteremia and Endocarditis、Stewardship and Emerging Resistance ・ 疾患群：—</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">腸球菌は、出た場所で治療するかを決め、血液から出たら菌種を確かめて心内膜炎を探す。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">尿だけのとき</span><span class="fdx">尿だけから出て症状がなければ、妊婦と、粘膜から出血する泌尿器科の処置の前を除いて治療しない。</span></li><li><span class="tag fdx">菌種と薬</span><span class="fdx">E. faecalis はアンピシリンがよく効く。E. faecium はほとんどがアンピシリン耐性なので、バンコマイシンで始める。</span></li><li><span class="tag fdx">セフェム系薬</span><span class="fdx">セフェム系薬は、どちらにも効かない。</span></li><li><span class="tag fdx">心内膜炎</span><span class="fdx">E. faecalis の菌血症では、日本の指針も欧州の指針も、心エコーを考えるよう勧める（IE GL 2026、ESC 2023）。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">どの検体から出たか、菌種と感受性、感染源と心内膜炎の順に3段で書く。落とし穴は3つ。セフェム系薬で安心しない、尿の腸球菌を症状なしに治療しない（妊婦と、粘膜から出血する泌尿器科の処置の前は別）、E. faecium にアンピシリンとセフトリアキソンの併用を使わない。</span></summary><div class="fd__body"><p class="kp1__lede">腸球菌の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>どの検体から出たかを見る</b><span>尿だけから出て症状がなければ、妊婦と、粘膜から出血する泌尿器科の処置の前を除いて治療しない。血液から出たら治療する。</span></li>
+        <li><span class="kp1__no">2</span><b>菌種と感受性を見る</b><span>E. faecalis はアンピシリンがよく効く。E. faecium はほとんどがアンピシリン耐性なので、バンコマイシンで始める。セフェム系薬は、どちらにも効かない。</span></li>
+        <li><span class="kp1__no">3</span><b>血液から出たら、感染源と心内膜炎を探す</b><span>尿路、胆道、カテーテルを調べ、血液培養を取り直す。E. faecalis の菌血症では、日本の指針も欧州の指針も、心エコーを考えるよう勧める（IE GL 2026、ESC 2023）。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>セフェム系薬で安心しない</b>：腸球菌はセフェム系薬に生まれつき耐性がある。セフトリアキソンやセファゾリンで治療中に出てきた連鎖状のグラム陽性球菌では、腸球菌を考える。</li>
+          <li><b>尿の腸球菌を、症状なしに治療しない</b>：カテーテルの入った人の尿からはよく出る。熱があるときは症状ありとして扱い、血液培養を採って、尿路以外の原因も並行して探す。</li>
+          <li><b>E. faecium に、アンピシリンとセフトリアキソンの併用を使わない</b>：E. faecalis の心内膜炎に使う組み合わせで、E. faecium には無効になる（IE GL 2026）。</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>腸球菌が培養から出たら、薬を選ぶ前に、どこから出たかを見てください。
+
+尿だけから出て、熱も排尿の痛みもないなら、治療しません。例外は、妊婦さんと、粘膜から出血するような泌尿器科の処置の前です。カテーテルの入った人の尿からは、腸球菌がよく出ます。それだけで抗菌薬を始めると、耐性菌を増やすことになります。胆汁やおなかの膿から出たときは、膿を出す処置が先です。重症の人や、入院中に起きた感染では、薬でも腸球菌を狙います。
+
+血液から出たときは、話が変わります。腸球菌が採血の汚染で出ることは1割ほどしかありません。本物と考えて、治療を始めます。同時に血液培養を取り直して、菌血症が続いていないかを確かめてください。
+
+次に、菌種を見ます。覚えておきたいのは2つです。フェカーリスには、アンピシリンがよく効きます。日本のデータでは、99.9パーセントが感性でした。フェシウムは逆で、9割近くがアンピシリン耐性です。こちらはバンコマイシンで始めます。日本の添付文書では、バンコマイシンの適応に腸球菌が入っていないことも知っておいてください。
+
+どちらの菌にも、セフェム系の薬は効きません。セフェムがくっつきにくい酵素で、細胞の壁を作っているからです。セフトリアキソンで治療しているのに熱が続き、血液から連鎖したグラム陽性球菌が出た。そんなときは、腸球菌を考えます。
+
+血液から出たら、もう一つ大事な仕事があります。心内膜炎を探すことです。デンマークで、治療を続けられるフェカーリスの菌血症の人344人に心エコーをしたところ、4人に1人が心内膜炎でした。症状が7日以上続く、塞栓がある、2本以上が陽性、感染源が分からない、弁膜症がある、心雑音がある。この6つを1点ずつ数えるのが、デノバスコアです。フェカーリスだけが出た人で使います。3点以上なら、経食道心エコーまで進みます。
+
+ただし、3点に届かなくても安心はできません。別の国の患者さんで確かめると、心内膜炎の人の5人に1人が、3点に届いていませんでした。人工弁がある人や、菌血症が続く人では、点数が低くても調べます。
+
+最後に、バンコマイシンが効かない腸球菌、VREです。日本ではまだ少なく、ほとんどがフェシウムです。見つかったら、感染対策チームと感染症の専門医にすぐ連絡します。症状のない保菌でも、院内の対策は1例目から始めます。感染症を起こしていれば、7日以内に保健所へ届け出ます。
+
+出た場所、菌種、心内膜炎。この順に見ていけば、必要な人に必要な治療が届きます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>どこから出たかで治療を決め、血液から出たら心内膜炎を探す</b><span>上は治療するかと始めの薬、下は心内膜炎の探し方。アンピシリン耐性の E. faecalis や、ほかの菌種では、感受性の結果で薬を選ぶ。図にない検体では、出た場所に感染があるかを見て決める（このページの提案）。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">腸球菌が培養から出た</span><span class="fc__sub">まず、どの検体から出たかを見る</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>尿だけで、症状がない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">治療しない</span><span class="fc__sub">例外は妊婦と、粘膜から出血する泌尿器科の処置の前</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>尿だけで、症状がある？</span><small>発熱・排尿痛・背中の痛みなど</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">血液培養も採って治療</span><span class="fc__sub">カテーテルは抜くか入れ替える。血液からも出たら下へ</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>腹腔内か胆汁だけ？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">重症か医療関連なら狙う</span><span class="fc__sub">感染源の処置が先。市中の軽症・中等症では狙わない。血液からも出たら下へ</span></div></div></div><div class="fc__arrow"><span>血液から出た</span></div><div class="fc__box"><span class="fc__t">治療を始め、血液培養を取り直す</span><span class="fc__sub">1セットだけでも汚染と決めず、追加で採る。感染源も探す</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>E. faecium？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">バンコマイシンで始める</span> <span class="fc__cls">保険適応外</span><span class="fc__sub">感性ならアンピシリンに変える。VRE は専門医に相談。心内膜炎は下で探す</span></div></div></div><div class="fc__arrow"><span>E. faecalis</span></div><div class="fc__box"><span class="fc__t">アンピシリン</span><span class="fc__sub">アレルギーがあればバンコマイシン（保険適応外）</span></div><div class="fc__fork"><span>心内膜炎を探す<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（IE GL 2026）</p><div class="fc__box fc__box--x"><span class="fc__t">心エコー</span><span class="fc__sub">E. faecalis では積極的に。ほかの菌種では、疑えば全員に経胸壁</span></div><div class="fc__arrow"><span>経胸壁で陰性</span></div><div class="fc__qrow"><div class="fc__q"><span>まだ疑わしい？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">感染源の治療を続ける</span><span class="fc__sub">悪くなれば、もう一度考える</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box fc__box--x"><span class="fc__t">経食道心エコー</span></div><div class="fc__arrow"><span>陰性</span></div><div class="fc__box fc__box--x"><span class="fc__t">疑いが残れば3〜7日後に再検</span></div><p class="fc__foot">人工弁やデバイスがある人で疑うときは、経食道心エコーを行う。心内膜炎と分かれば『感染性心内膜炎』のページへ（米国・欧州も同じ）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（IDSA・ESC・DENOVA）</p><div class="fc__qrow"><div class="fc__q"><span>雑音・塞栓・人工弁、続く菌血症か発熱がある？</span><small>続く＝治療して72時間を超える</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">経食道心エコー</span> <span class="fc__cls">B-III</span><span class="fc__sub">カテーテル感染の GL</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__qrow"><div class="fc__q"><span>DENOVA が3点以上？</span><small>E. faecalis だけが出たとき</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">経食道心エコー</span><span class="fc__sub">研究で作られたスコア</span></div></div></div><div class="fc__arrow"><span>3点未満</span></div><div class="fc__box fc__box--x"><span class="fc__t">否定はできない</span> <span class="fc__cls">ESC IIa</span><span class="fc__sub">E. faecalis なら経胸壁心エコーは考える。ほかの菌種は疑う所見が出たら行う</span></div><p class="fc__foot">雑音は新しいもの。IDSA 2009 は、敗血症性肺塞栓の画像があるときと、血管内に異物があるときも挙げる。DENOVA の6項目は、下の早見表にある。別の国の検証では、心内膜炎の人の約5人に1人が3点に届かなかった。</p></div></div></figure>
+      <div class="box">
+        <h3>出た検体ごとに、まずすること</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検体</th><th>まずすること</th><th>根拠</th></tr></thead>
+          <tbody>
+            <tr><td>尿だけ・症状なし</td><td>治療しない。例外は、妊婦と、粘膜から出血する泌尿器科の処置の前。女性でカテーテルを抜いて48時間以上続くときは、治療を考えてもよい（JAID/JSC 2015、C-I）。腎移植から1か月以内と、重い好中球減少では、IDSA 2019 も決めていない</td><td>JAID/JSC 2015、IDSA 2019</td></tr>
+            <tr><td>尿・症状あり</td><td>血液培養も採る。カテーテルは抜く。抜けず、2週間以上入っていれば、治療の前に入れ替える</td><td>JAID/JSC 2015（要約で A-I、解説で B-I）</td></tr>
+            <tr><td>腹腔内・胆汁</td><td>感染源の処置が先。薬で狙うかは、重さと医療関連かどうかで決める（下の表）</td><td>TG18、IDSA/SIS 2010、SIS 2024</td></tr>
+            <tr><td>血液</td><td>治療する。取り直して、続いているかを見る。<b>1セットだけの陽性でも、汚染と決めつけずに追加で採る</b>。感染源と心内膜炎を探す</td><td>IE GL 2026、IDSA 2009</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>2つの菌種の違い</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>比べること</th><th>E. faecalis</th><th>E. faecium</th></tr></thead>
+          <tbody>
+            <tr><td>アンピシリン感性（JANIS 2025年）</td><td><b>99.9%</b></td><td><b>11.6%</b></td></tr>
+            <tr><td>バンコマイシン感性（同）</td><td>100%</td><td>98.7%</td></tr>
+            <tr><td>レボフロキサシン感性（同）</td><td>89.6%</td><td>9.3%</td></tr>
+            <tr><td>菌血症の感染源（福井大学病院、院内発症）</td><td>尿路 35.4%、不明 33.3%、腹腔内 18.8%</td><td>不明 45.2%、腹腔内 43.8%、尿路 6.8%</td></tr>
+            <tr><td>30日以内の広域抗菌薬（同）</td><td>14.6%</td><td>57.5%</td></tr>
+            <tr><td>30日死亡（同、この菌だけが出た127人）</td><td>8.3%</td><td>31.5%</td></tr>
+            <tr><td>心内膜炎</td><td>腸球菌の心内膜炎の90%以上</td><td>少ない</td></tr>
+            <tr><td>VRE（バンコマイシン耐性腸球菌）</td><td>まれ</td><td>国内の VRE の大半</td></tr>
+          </tbody></table></div>
+        <p class="lede">感性の割合は、入院検体で検査に出た株のもので、患者の割合ではない。福井大学病院では、重症度と持病の点数で調整しても E. faecium の死亡は多かった（ハザード比 2.98、1.19〜7.43）。ただし1施設の後ろ向き研究で、菌そのものの強さの差とまでは言えない。</p>
+      </div>
+      <div class="box">
+        <h3>薬の選び方（場面を押すと、薬と理由が開く）</h3>
+        <figure class="fd" id="fdEnt"><p class="mx__leg"><span><b class="mx__sw mx__c--best">◎</b>まず選ぶ</span><span><b class="mx__sw mx__c--ok">○</b>使える</span><span><b class="mx__sw mx__c--care">△</b>条件つき・資料で分かれる</span><span><b class="mx__sw mx__c--no">×</b>使わない</span></p><div class="fd__grp"><p class="fd__gh">菌種だけ分かり、感受性はまだ</p><details class="fd__row"><summary><span class="fd__nm"><b>E. faecalis</b><small>入院検体の株の 99.9% がアンピシリン感性</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">アンピシリン</p><p class="fd__why">日本でも感性がほとんど。感受性の結果で確かめる<span class="fd__src">（JANIS 2025、JAID/JSC 2017）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">バンコマイシン<small>腸球菌は保険適応外</small></p><p class="fd__why">ペニシリンアレルギーがあるとき<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>E. faecium</b><small>入院検体の株の 88.4% がアンピシリン耐性</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--no" aria-label="使わない 1">×1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>腸球菌は保険適応外</small></p><p class="fd__why">アンピシリンは効かないことが多い。バンコマイシンは 98.7% が感性。アンピシリン感性と分かれば変える<span class="fd__src">（JANIS 2025、JAID/JSC 2017）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">カルバペネム系薬</p><p class="fd__why">神戸大学病院の血液の株では、イミペネム感性が 0% だった<span class="fd__src">（Antibiotics 2021）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">感受性が分かった血流感染（心内膜炎を除く）</p><details class="fd__row"><summary><span class="fd__nm"><b>アンピシリン感性</b><small>菌種は問わない</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--no" aria-label="使わない 1">×1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">アンピシリン</p><p class="fd__why">日米とも第一選択<span class="fd__src">（JAID/JSC 2017、IDSA 2009）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">バンコマイシン<small>保険適応外・第二選択</small></p><p class="fd__why">ペニシリンアレルギーがあるとき<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">セフェム系薬だけ</p><p class="fd__why">腸球菌は、セフェムがくっつきにくい酵素で細胞壁を作るので効かない<span class="fd__src">（Virulence 2012）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>アンピシリン耐性・バンコマイシン感性</b><small>E. faecium に多い</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>保険適応外</small></p><p class="fd__why">日米とも第一に挙げる<span class="fd__src">（JAID/JSC 2017、IDSA 2009）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">ゲンタマイシンの併用<small>保険適応外</small></p><p class="fd__why">日本の GL は足してもよいとし、米国は心内膜炎がなければ必要かどうかは未解決とする（C-II）<span class="fd__src">（JAID/JSC 2017、IDSA 2009）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>バンコマイシン耐性（VRE）</b><small>感染症の専門医に相談する</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 3">△3</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">アンピシリン</p><p class="fd__why">感性の株なら、まずこれを使う<span class="fd__src">（手引き 第四版）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">リネゾリド<small>E. faecium の VRE に適応あり</small></p><p class="fd__why">JAID/JSC 2017 が挙げるのはこの薬。手引き 第四版は、菌血症ではほかの薬が効かないか使えないときに限る<span class="fd__src">（JAID/JSC 2017、手引き 第四版）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">テイコプラニン<small>適応菌種は MRSA だけ</small></p><p class="fd__why">アンピシリン耐性で、テイコプラニン感性の株（VanB 型など）のとき<span class="fd__src">（手引き 第四版）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">ダプトマイシンの高用量<small>保険適応外</small></p><p class="fd__why">アンピシリンもテイコプラニンも効かない株（VanA 型など）のとき。8〜12 mg/kg で、院内の手続きが要る。CK を測る<span class="fd__src">（手引き 第四版）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>E. gallinarum・E. casseliflavus</b><small>生まれつきバンコマイシンが効きにくい</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--no" aria-label="使わない 1">×1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">アンピシリン</p><p class="fd__why">感性を確かめて使う<span class="fd__src">（手引き 第四版）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">バンコマイシン</p><p class="fd__why">自然耐性（VanC 型）<span class="fd__src">（手引き 第四版）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">尿路・胆道（症状があるとき）</p><details class="fd__row"><summary><span class="fd__nm"><b>カテーテル関連の尿路感染</b><small>無症候性細菌尿は治療しない</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span><span class="fd__n mx__c--no" aria-label="使わない 1">×1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">ペニシリン系薬</p><p class="fd__why">腸球菌を考えるときに選ぶ（C-IV）。感受性の結果で決める<span class="fd__src">（JAID/JSC 2015）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">バンコマイシンの併用<small>保険適応外</small></p><p class="fd__why">E. faecium などのアンピシリン耐性が心配な人で考える（C-IV）<span class="fd__src">（JAID/JSC 2015、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">セフェム系薬</p><p class="fd__why">腸球菌には無効<span class="fd__src">（JAID/JSC 2015）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>重症の胆管炎・胆嚢炎、医療関連の胆道感染</b><small>培養の結果が出るまで</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシンを足す<small>保険適応外</small></p><p class="fd__why">米国の IDSA/SIS 2010 は、市中の胆道感染では不要とする<span class="fd__src">（TG18、IDSA/SIS 2010）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">アンピシリン</p><p class="fd__why">感性と分かったら変えられる<span class="fd__src">（TG18）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">リネゾリドかダプトマイシン<small>適応は薬で違う</small></p><p class="fd__why">VRE の保菌、バンコマイシンの使用歴、VRE の多い地域のとき<span class="fd__src">（TG18）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">心内膜炎</p><details class="fd__row"><summary><span class="fd__nm"><b>アンピシリン感性の E. faecalis</b><small>くわしくは「感染性心内膜炎」のページ</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 2">◎2</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">アンピシリン＋ゲンタマイシン<small>ゲンタマイシンは保険適応外</small></p><p class="fd__why">ゲンタマイシンの高度耐性がないとき（クラス I）<span class="fd__src">（IE GL 2026）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">アンピシリン＋セフトリアキソン<small>腸球菌は適応菌種にない</small></p><p class="fd__why">高齢、腎機能低下、ゲンタマイシン高度耐性のとき（クラス I）。E. faecium には無効<span class="fd__src">（IE GL 2026、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">バンコマイシン<small>保険適応外</small></p><p class="fd__why">β-ラクタム系薬のアレルギーがあるとき（自己弁で単剤、クラス IIa）。人工弁ではゲンタマイシンを足す<span class="fd__src">（IE GL 2026）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">効くと思って選びやすい薬</p><details class="fd__row"><summary><span class="fd__nm"><b>検査で感性に見えても頼らない薬</b></span><span class="fd__cnt"><span class="fd__n mx__c--no" aria-label="使わない 3">×3</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">ST 合剤</p><p class="fd__why">腸球菌は葉酸を外から取り込めるので、重い感染では効かない<span class="fd__src">（Virulence 2012）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">クリンダマイシン</p><p class="fd__why">E. faecalis は自然耐性<span class="fd__src">（Virulence 2012）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">アミノグリコシドだけ</p><p class="fd__why">菌の中に入りにくく、単独では効かない<span class="fd__src">（Virulence 2012）</span></p></div></li></ul></details></div><figcaption>JAID/JSC 2017 と IDSA 2009 はカテーテル関連血流感染の GL。A〜C は推奨の強さ、I〜IV は根拠の質。JANIS の割合は検査に出た株のもので、患者の割合ではない。保険適応は電子添文の適応菌種で見た。</figcaption></figure>
+      </div>
+      <div class="box">
+        <h3>心内膜炎を探す目安（DENOVA スコア。E. faecalis だけが出た菌血症）</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>点</th></tr></thead>
+          <tbody>
+            <tr><td>症状が7日以上続いている</td><td>1</td></tr>
+            <tr><td>塞栓がある</td><td>1</td></tr>
+            <tr><td>血液培養が2本以上で陽性（原文は「陽性の培養の数が2以上」）</td><td>1</td></tr>
+            <tr><td>感染源が分からない</td><td>1</td></tr>
+            <tr><td>弁膜症がある（人工弁と心内膜炎の既往を含む。ペースメーカーは入らない）</td><td>1</td></tr>
+            <tr><td>心雑音がある</td><td>1</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>合計</th><th>読み方</th></tr></thead>
+          <tbody>
+            <tr><td><b>3点以上</b></td><td>心内膜炎を強く疑い、経食道心エコーまで進む。実際に心内膜炎なのは半分前後</td></tr>
+            <tr><td><b>3点未満</b></td><td>可能性は下がるが、否定はできない。経胸壁心エコーは考える。人工弁や続く菌血症があれば、点数によらず経食道まで調べる（このページの提案）</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>調べた集団</th><th>感度</th><th>特異度</th></tr></thead>
+          <tbody>
+            <tr><td>作ったときの集団（2019、この菌だけの397回）</td><td>100%</td><td>83%</td></tr>
+            <tr><td>同じ論文の別の集団（282回）</td><td>100%</td><td>85%</td></tr>
+            <tr><td>6か国23施設の、この菌だけの菌血症で、心エコーを受けた543人（2026）</td><td><b>79.2%</b></td><td>83.0%</td></tr>
+            <tr><td>スイス2施設の腸球菌の菌血症827回（2026）</td><td>91%</td><td>92%</td></tr>
+          </tbody></table></div>
+        <p class="lede">6か国の調査では、心内膜炎の人の約5人に1人が3点に届かなかった。点数だけで心エコーを省かない。スイスの数字は、ほかの腸球菌と、ほかの菌も一緒に出た人を含む後ろ向き研究のもの。心内膜炎の人と、疑った人の集団を足しているため、感度は高めに出ている可能性がある。42%は心臓の画像検査を受けておらず、見逃しがないとは言い切れない。弁膜症の範囲も、このスイスの論文の表による。</p>
+      </div>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">用量（腎機能が正常な成人の血流感染。心内膜炎を除く）</span><span class="fd__sum fdx">JAID/JSC 2017 のアンピシリンは1回 2 g を1日4〜6回で、電子添文のふつうの量（点滴で1日 1〜4 g）を超えるが、添文は敗血症などで多い量を使うとする。バンコマイシンとダプトマイシンは、腸球菌には保険適応外。リネゾリドの適応は、腸球菌では VRE の E. faecium だけになる。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本の電子添文</th><th>指針の量</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>アンピシリン</td><td>点滴は1日 1〜4 g を1〜2回に分ける。敗血症などでは、ふつうより多い量を使う</td><td>1回 2 g を1日4〜6回（JAID/JSC 2017）</td><td>腸球菌の適応あり。指針の1日 8〜12 g は、添文のふつうの量を超える<br>腎機能で調整が要る</td></tr>
+            <tr><td>バンコマイシン</td><td>1日 2 g を2〜4回に分ける。<b>高齢者は1日 1 g を1〜2回に分ける</b>。どちらも60分以上かける</td><td>1回 1 g（または 15 mg/kg）を1日2回（JAID/JSC 2017）</td><td><b>腸球菌は保険適応外</b>。血中濃度を測る<br>腎機能で調整が要る</td></tr>
+            <tr><td>ダプトマイシン</td><td>6 mg/kg を1日1回（適応菌種は MRSA だけ）</td><td>VRE に 8〜12 mg/kg を1日1回（手引き 第四版）</td><td><b>腸球菌は保険適応外で、量も添文を超える</b>。患者ごとの慎重な判断と、院内の手続きが要る（手引き 第四版）。IDSA 2009 の量は 6 mg/kg<br>CK を測る。肺炎には使わない<br>腎機能で調整が要る</td></tr>
+            <tr><td>リネゾリド</td><td>600 mg を12時間ごと</td><td>1回 600 mg を1日2回（JAID/JSC 2017）</td><td><b>適応は VRE の E. faecium</b>。血球減少に注意。28日を超えないことが望ましい</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">腹腔内から出たとき、腸球菌を狙うか</span><span class="fd__sum fdx">市中の軽症・中等症では狙わず、重症か医療関連なら狙うのが、日米の大きな流れになる。分かれるのは市中の重症の胆道感染で、TG18 はバンコマイシンを足し、米国の IDSA/SIS 2010 は不要とする（肝移植後などの免疫不全は別）。培養でアンピシリン感性と分かれば、アンピシリンに変えられる。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>日本発の国際指針（TG18、胆管炎・胆嚢炎）</th><th>米国（IDSA/SIS 2010・SIS 2024、腹腔内感染）</th></tr></thead>
+          <tbody>
+            <tr><td>市中の軽症・中等症</td><td>腸球菌を狙う薬を足す記載はない</td><td>狙わない（IDSA/SIS 2010 は A-I、SIS 2024 は低リスクの人で 1-B）</td></tr>
+            <tr><td>市中の重症</td><td><b>バンコマイシンを足す</b>（Grade III、培養の結果が出るまで）</td><td>腸球菌に効く薬を使う（IDSA/SIS 2010 は B-II、SIS 2024 は高リスクの人で 2-B）。ただし IDSA/SIS 2010 は、市中の胆道感染では不要とする（B-III）</td></tr>
+            <tr><td>医療関連</td><td><b>バンコマイシンを足す</b>（表の注）。本文は、耐性のグラム陽性菌の保菌や心配があるときと書く</td><td>始めから E. faecalis を狙う。術後、セフェム系薬の使用後、免疫不全、弁膜症や血管内の人工物がある人では特に（IDSA/SIS 2010、B-II）。SIS 2024 も、高リスクに入る医療関連の感染では狙うことを提案する（2-B）</td></tr>
+            <tr><td>培養で出たあと</td><td>アンピシリン感性なら、アンピシリンに変えられる</td><td>医療関連の感染なら治療する（B-III）</td></tr>
+          </tbody></table></div>
+        <p class="lede">IDSA/SIS 2010 は、肝移植を受けた人などの一部の免疫不全を、「胆道感染では不要」の例外にしている。</p></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">期間・再検・相談</span><span class="fd__sum fdx">合併症のないカテーテル感染は、短期のカテーテルを抜いたうえで、日米とも7〜14日。日本の指針は、悪性腫瘍や免疫低下、ペースメーカーも「合併症あり」に数える。合併した心内膜炎と血栓性静脈炎は4〜6週間（人工弁の心内膜炎は6週間）、骨髄炎は6〜8週間。長期のカテーテルを残したときは、治療72時間後の血液培養が陽性なら抜く。抜いたあとも続く菌血症の期間は、日米で違う。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>カテーテル感染・合併症なし</td><td>短期のカテーテルは抜いて <b>7〜14日</b>（JAID/JSC 2017）。<b>ペースメーカー、悪性腫瘍、免疫低下は「合併症あり」に数える</b>が、これだけに当たる人の期間は図に書かれていない</td><td><b>7〜14日</b>（IDSA 2009、C-III）。短期は抜く（B-II）。長期を残すなら抗菌薬ロックを足す（C-II）</td></tr>
+            <tr><td>長期のカテーテル</td><td>7〜14日の全身投与に抗菌薬ロックを足して、残せる可能性がある。<b>敗血症、心内膜炎、血栓性静脈炎があるとき、72時間以上治療しても効果が乏しいときは抜く</b>（A-II）。悪化や再発でも抜く。抗菌薬ロックは日本では一般的でない</td><td>刺入部やポケットの感染、血栓性静脈炎、敗血症、心内膜炎、続く菌血症、転移性の感染があれば抜く（B-II）</td></tr>
+            <tr><td>残すのをやめるとき</td><td>治療72時間後の血液培養がまだ陽性なら抜く（B-II）</td><td>72時間を超えて菌血症が続けば抜く（B-II）</td></tr>
+            <tr><td>カテーテル感染・合併症あり</td><td>心内膜炎と血栓性静脈炎は4〜6週間、骨髄炎は6〜8週間</td><td>心内膜炎と血栓性静脈炎は4〜6週間、骨髄炎は6〜8週間（IDSA 2009）</td></tr>
+            <tr><td>抜いたあとも菌血症が続くとき</td><td>72時間以上続けば、心内膜炎・血栓性静脈炎・骨髄炎を考えて6〜8週間（A-II）</td><td>72時間を超えて続けば4〜6週間（C-III）</td></tr>
+            <tr><td>胆管炎・胆嚢炎に菌血症を伴うとき</td><td>最低2週間（TG18、グラム陽性球菌）</td><td>TG18 は国際指針で、左と同じ</td></tr>
+            <tr><td>カテーテル関連の尿路感染</td><td>すぐ良くなれば7日、反応が乏しければ10〜14日、重症で合併症があれば14〜21日（JAID/JSC 2015）</td><td>このページでは扱わない</td></tr>
+            <tr><td>心内膜炎</td><td>自己弁4〜6週間、人工弁6週間（IE GL 2026）</td><td>アンピシリンとセフトリアキソンなら6週間（ESC 2023）</td></tr>
+            <tr><td>感染症医への相談</td><td>VRE では相談を勧める（手引き 第四版）</td><td>このページでは扱わない</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">7日前後で足りるかを調べた研究</span><span class="fd__sum fdx">合併症のない腸球菌の菌血症で、短い治療と長い治療を比べた後ろ向き研究が2本ある。条件をそろえた死亡の推定（イスラエル）と、120日までの悪い経過（スイス）に差は示されなかった。ただし、心内膜炎の人などは入らず、イスラエルの研究では47%が心エコーを受けていない。腸球菌だけの無作為化試験は進行中。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>研究と対象</th><th>結果</th><th>読むときの注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>7日前後か、14日前後か</b>（Mudrik-Zohar 2026）<br>イスラエル8病院。合併症のない、この菌だけの菌血症485人。83%が E. faecalis</td><td>30日死亡は、条件をそろえた推定で 21.6% 対 21.3%（リスク比 1.01、0.84〜1.22）</td><td>後ろ向き研究。そろえる前は 31.8% 対 9.9% で、早く亡くなった人が短い群に入る偏りがある。47%は心エコーを受けていない。VRE は2%だけ。21日を超えて治療した人は入らない</td></tr>
+            <tr><td><b>4〜10日か、11〜18日か</b>（Zimmermann 2026）<br>スイス1施設の331回</td><td>120日までの悪い経過 23% 対 23%</td><td>後ろ向き研究。心内膜炎、骨や関節の感染、48時間以上続く菌血症、5日目に状態が不安定な人、好中球減少、必要な処置を48時間以内にできなかった人、14日以内に亡くなった人などは入らない</td></tr>
+          </tbody></table></div>
+        <p class="lede">どちらも無作為化試験ではない。菌血症全体で7日と14日を比べた無作為化試験（BALANCE）では7日が劣らなかったが、腸球菌250人だけの結果は報告されていない。腸球菌で比べる無作為化試験（INTENSE）が進んでいる。</p></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">感染対策と届出（VRE）</span><span class="fd__sum fdx">VRE 感染症は5類の全数把握で、7日以内に届け出る。感染症の症状や所見があり、バンコマイシンの MIC が 16 μg/mL 以上であることが前提。尿や膿など無菌でない検体では、感染の原因と判定されたときに限る。症状のない保菌は届出の基準に当てはまらないが、院内の感染対策は1例目から始める。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>すること</th></tr></thead>
+          <tbody>
+            <tr><td>届出</td><td>VRE 感染症は5類の全数把握で、<b>7日以内</b>に届け出る。バンコマイシンの MIC が 16 μg/mL 以上で、感染症の症状や所見があることが前提になる</td></tr>
+            <tr><td>血液・腹水・胸水・髄液など、ふつう無菌の検体</td><td>上の条件で検出されれば届け出る</td></tr>
+            <tr><td>尿・膿・喀痰など、無菌でない検体</td><td>さらに、その菌が感染の原因と判定されたときに届け出る</td></tr>
+            <tr><td>保菌だけのとき</td><td>症状がなければ、この届出基準には当てはまらない。<b>院内の感染対策は、保菌でも1例目から始める</b>（厚生労働省 2014年の通知）</td></tr>
+            <tr><td>病棟で</td><td>感染対策チームにすぐ知らせる。接触予防策と手指衛生を徹底する</td></tr>
+          </tbody></table></div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">セフェム系薬が効かない理由、広域抗菌薬のあとに E. faecium が増えること、感性に見えても頼らない薬、E. faecalis の菌血症に心内膜炎が多いこと（デンマークで心エコーを受けた344人の26%）、汚染が1割ほどと少ないこと、VRE の薬に決め手がないこと、大腸の検査の考え方を読む。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>腸球菌は腸にふだんからいる菌で、尿路、胆道、カテーテルを通って血液に入る。弱った人の医療関連感染に多く、高齢者の心内膜炎の原因としても大事になる。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>セフェム系薬が効かない理由</b>：β-ラクタム系薬は、細胞壁を作る酵素（PBP）にくっついて菌を殺す。腸球菌は、セフェム系薬がくっつきにくい型の PBP を持っているので、壁を作り続けられる。</li>
+          <li><b>広域抗菌薬のあとに E. faecium が増える</b>：動物実験では、広域のセフェム系薬や嫌気性菌に強い薬が、腸の中のアンピシリン耐性 E. faecium を増やす。国内の2つの大学病院でセフェム系薬の差ははっきりせず、E. faecium の人に使用が多かったのは、キノロン系薬（福井）、カルバペネム系薬と抗緑膿菌ペニシリン（神戸）だった。</li>
+          <li><b>検査で感性に見えても、頼らない薬がある</b>：ST 合剤は、腸球菌が葉酸を外から取り込めるため、重い感染では効かない。アミノグリコシド系薬は、単独では菌の中に入りにくい。</li>
+          <li><b>E. faecalis の菌血症は、心内膜炎を伴いやすい</b>：デンマークの10病院で、344人に心エコーをしたところ、26%が心内膜炎だった。終末期の人、心エコーを断った人、早く退院した人などは入らない。市中の発症、感染源が不明、人工弁、免疫抑制、この菌だけの陽性、3本以上の陽性が、心内膜炎と関連していた。</li>
+          <li><b>汚染は少ない</b>：血液から出た腸球菌のうち、汚染と判定されるのは10〜11%にとどまる（IE GL 2026）。心内膜炎を疑う人では、1セットだけの陽性でも意味があるので、追加で採る。</li>
+          <li><b>VRE の薬は、決め手がない</b>：ダプトマイシンとリネゾリドを無作為に比べた試験は、2026年12月の検索では見つからなかった。台湾の前向き研究（212人）は観察研究で、14日死亡はダプトマイシン全体で 36.9%、リネゾリドで 21.1% だった。6〜9 mg/kg で死亡が多く、9 mg/kg 以上（34人）ではリネゾリドとの差は示されなかった。人数が少なく、同等とは言えない。日本の VRE の届出は、2020年以降、年120件以上になった。</li>
+          <li><b>大腸の検査</b>：E. faecalis の心内膜炎で大腸内視鏡を受けた142人のうち、14.8%に進行腺腫か大腸がんが見つかった（スペイン、比べる相手のない後ろ向き研究。検査を受けた人は全体の約3分の1で、選ばれた人の割合になる）。著者は大腸も調べるよう勧めているが、ESC 2023 の本文と IE GL 2026 に、腸球菌を理由に勧める記載は見つからなかった。</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">主な指針と、日米で分かれる4つの論点を並べる。アンピシリン耐性の菌血症でゲンタマイシンを足すか、VRE の菌血症でダプトマイシンとリネゾリドのどちらを先に挙げるか、重症の市中の胆管炎でバンコマイシンを足すか、菌血症の人のうち誰に心エコーを勧めるか。</span></summary><div class="fd__body">
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>JAID/JSC 2017（カテーテル感染）、手引き 第四版（VRE）、IE GL 2026、JAID/JSC 2015（尿路）</td><td>IDSA 2009（カテーテル感染）、ESC 2023（心内膜炎）、IDSA/SIS 2010 と SIS 2024（腹腔内）</td></tr>
+            <tr><td>アンピシリン耐性の菌血症</td><td>バンコマイシン。ゲンタマイシンを足してもよい</td><td>バンコマイシン（A-III）。心内膜炎がないときに併用するかは未解決（C-II）</td></tr>
+            <tr><td>VRE の菌血症</td><td>手引き 第四版は、アンピシリン感性ならアンピシリン、テイコプラニン感性ならテイコプラニン。<b>どちらも耐性なら</b>ダプトマイシンの高用量で、リネゾリドはその代わり。JAID/JSC 2017 が挙げるのはリネゾリド</td><td>IDSA 2009 はリネゾリドとダプトマイシンを並べる（B-II）</td></tr>
+            <tr><td>重症の市中の胆管炎</td><td>TG18 はバンコマイシンを足す</td><td>IDSA/SIS 2010 は、市中の胆道感染では不要とする</td></tr>
+            <tr><td>心エコー</td><td>E. faecalis の菌血症では積極的に考える。欧米のスコアを紹介している（IE GL 2026）</td><td>欧州は、E. faecalis の菌血症で心エコーを考えるとする（ESC 2023、IIa・B）。米国は、カテーテル感染では疑う所見がある人に経食道心エコーを勧める（IDSA 2009、B-III）</td></tr>
+          </tbody></table></div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">2週間前から微熱とだるさが続く78歳の男性。前立腺肥大があるが、尿の症状はない。血液培養2セットのうち3本から E. faecalis が出て、心尖部に収縮期雑音があり、CT で感染源は見つからない。薬の選び方と心エコーの進め方を、日本と米国の考え方で答える（症例は架空）。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>78歳の男性。前立腺肥大があり、2週間前から微熱とだるさが続いて入院した。血圧は 132/68 mmHg。尿の症状はない。血液培養2セットのうち3本から E. faecalis が出た。心尖部に収縮期雑音があるが、弁膜症と言われたことはない。塞栓を疑う所見はない。CT で感染源は見つからない。薬は何を選ぶか。心エコーはどうするか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：アンピシリンで始める。日本の E. faecalis はほとんどが感性だが、感受性の結果で確かめる。心内膜炎を疑うので、量は IE GL 2026 の1回 2 g を1日4〜6回で始める。同じ GL は、E. faecalis の菌血症では心エコーを積極的に考えるとしている。経胸壁心エコーが陰性でも、心内膜炎が疑わしければ経食道心エコーに進み、それも陰性なら3〜7日後にもう一度みる。心内膜炎と分かれば、ゲンタマイシンかセフトリアキソンを組み合わせる（どちらもクラス I。ゲンタマイシンは高度耐性でないとき）。</li>
+          <li><b>米国</b>：欧州の ESC 2023 は、E. faecalis の菌血症で心エコーを考えるとする（IIa）。研究で作られた DENOVA は、7日以上の症状、2本以上の陽性、感染源不明、心雑音で4点になる。3点以上なので、経食道心エコーまで進む。心内膜炎と分かれば、アンピシリンにセフトリアキソンかゲンタマイシンを組み合わせる。</li>
+          <li><b>教えるポイント</b>：高齢の男性の「なんとなく元気がない」が2週間続くとき、血液培養を採らないと心内膜炎は見つからない。前立腺の病気があっても、尿路が感染源と決めつけると、心臓を調べるのが遅れる。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">JAID/JSC 2017 と 2015、手引き 第四版、感染性心内膜炎の GL 2026、電子添文、JANIS、VRE の届出基準、TG18、IDSA、SIS、ESC の指針と、論文11本の計25件。論文は9本を本文で、2本を PubMed の抄録で確認した。台帳に、数字ごとの版と頁、確認した日を書いてある。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本感染症学会・日本化学療法学会. JAID/JSC 感染症治療ガイドライン2017 ―敗血症およびカテーテル関連血流感染症―. 感染症学雑誌 2018;92(1):10-45. doi:10.11150/kansenshogakuzasshi.92.10</li>
+        <li>厚生労働省. 抗微生物薬適正使用の手引き 第四版 薬剤耐性菌感染症の抗菌薬適正使用編（2026年。p.7-8、p.61-62）.</li>
+        <li>日本循環器学会ほか. 感染性心内膜炎の診療に関するガイドライン 2026年改訂版（p.19、p.23、p.25、p.54-56）.</li>
+        <li>日本感染症学会・日本化学療法学会. JAID/JSC 感染症治療ガイドライン2015 ―尿路感染症・男性性器感染症―. 感染症学雑誌 2016;90(1):1-30.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ビクシリン注射用 2023年5月改訂（第2版）、塩酸バンコマイシン点滴静注用 2026年4月改訂（第2版）、キュビシン静注用 2024年2月改訂（第4版）、ザイボックス注射液 2026年6月改訂（第7版）、ロセフィン静注用 2026年6月改訂（第2版）、ゲンタシン注 2026年4月改訂（第2版）</li>
+        <li>厚生労働省 院内感染対策サーベイランス（JANIS）検査部門. 公開情報 2025年1月〜12月 年報（CLSI 2025版、入院検体、2026年8月17日掲載。p.9-10）.</li>
+        <li>厚生労働省. 感染症法に基づく医師の届出 21 バンコマイシン耐性腸球菌感染症（2026年12月26日閲覧）.</li>
+        <li>厚生労働省医政局地域医療計画課長通知. 医療機関における院内感染対策について（医政地発1219第1号、2014年12月19日）.</li>
+        <li>Gomi H, et al. Tokyo Guidelines 2018: antimicrobial therapy for acute cholangitis and cholecystitis. J Hepatobiliary Pancreat Sci 2018;25(1):3-16. doi:10.1002/jhbp.518</li>
+        <li>Mermel LA, et al. Clinical practice guidelines for the diagnosis and management of intravascular catheter-related infection: 2009 update by the Infectious Diseases Society of America. Clin Infect Dis 2009;49(1):1-45. doi:10.1086/599376</li>
+        <li>Solomkin JS, et al. Diagnosis and management of complicated intra-abdominal infection in adults and children. Clin Infect Dis 2010;50(2):133-64. doi:10.1086/649554</li>
+        <li>Huston JM, et al. The Surgical Infection Society guidelines on the management of intra-abdominal infection: 2024 update. Surg Infect 2024;25(6):419-35. doi:10.1089/sur.2024.137</li>
+        <li>Nicolle LE, et al. Clinical practice guideline for the management of asymptomatic bacteriuria: 2019 update by the Infectious Diseases Society of America. Clin Infect Dis 2019;68(10):e83-110. doi:10.1093/cid/ciy1121</li>
+        <li>Delgado V, et al. 2023 ESC Guidelines for the management of endocarditis. Eur Heart J 2023;44(39):3948-4042. doi:10.1093/eurheartj/ehad193</li>
+        <li>Berge A, et al. The DENOVA score efficiently identifies patients with monomicrobial Enterococcus faecalis bacteremia where echocardiography is not necessary. Infection 2019;47(1):45-50. doi:10.1007/s15010-018-1208-3</li>
+        <li>Varisco B, et al. Clinical utility of the DENOVA score for predicting infective endocarditis in Enterococcus faecalis bacteraemia: external validation with decision curve analysis. Clin Microbiol Infect 2026;32(7):1144-51. doi:10.1016/j.cmi.2026.02.019</li>
+        <li>Zimmermann V, et al. Prediction scores identifying patients at high risk of endocarditis in enterococcal bacteremia. Open Forum Infect Dis 2026;13(1):ofaf796. doi:10.1093/ofid/ofaf796</li>
+        <li>Dahl A, et al. Prevalence of infective endocarditis in Enterococcus faecalis bacteremia. J Am Coll Cardiol 2019;74(2):193-201. doi:10.1016/j.jacc.2019.04.059</li>
+        <li>Mudrik-Zohar H, et al. Antibiotic treatment duration for uncomplicated monomicrobial enterococcal bloodstream infection: a multicenter target trial emulation. Clin Infect Dis 2026;83(4):e718-29. doi:10.1093/cid/ciag387</li>
+        <li>Zimmermann V, et al. Short course of antimicrobial treatment for uncomplicated enterococcal bacteremia. Eur J Clin Microbiol Infect Dis 2026;45(2):557-65. doi:10.1007/s10096-025-05348-6</li>
+        <li>Chuang YC, et al. Daptomycin versus linezolid for the treatment of vancomycin-resistant enterococcal bacteraemia: implications of daptomycin dose. Clin Microbiol Infect 2016;22(10):890.e1-7. doi:10.1016/j.cmi.2016.07.018</li>
+        <li>Tsukamoto H, et al. Clinical characteristics and mortality risk factors in enterococcal bloodstream infections: a 9-year retrospective cohort study in Japan. Infect Prev Pract 2026;8(2):100533. doi:10.1016/j.infpip.2026.100533</li>
+        <li>Uda A, et al. Risk factors for the acquisition of Enterococcus faecium infection and mortality in patients with enterococcal bacteremia: a 5-year retrospective analysis in a tertiary care university hospital. Antibiotics (Basel) 2021;10(1):64. doi:10.3390/antibiotics10010064</li>
+        <li>Hollenbeck BL, Rice LB. Intrinsic and acquired resistance mechanisms in enterococcus. Virulence 2012;3(5):421-33. doi:10.4161/viru.21282</li>
+        <li>Pericàs JM, et al. Prevalence of colorectal neoplasms among patients with Enterococcus faecalis endocarditis in the GAMES cohort (2008-2017). Mayo Clin Proc 2021;96(1):132-46. doi:10.1016/j.mayocp.2020.06.056</li>
+      </ol>
+      <p>論文のうち 17〜25 は本文で、15・16 は PubMed の抄録で確認しました（15 は出版社のサイトのエラー、16 は購読が必要なため）。IDSA 2019 は推奨の部分だけを読んでいます。内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>

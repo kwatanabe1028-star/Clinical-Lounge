@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>血液培養の汚染菌と CNS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+
+    .mx__leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: .75rem; color: var(--lg-text-sub); }
+    .mx__leg span { display: inline-flex; align-items: center; gap: 5px; }
+    .mx__sw { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: .8125rem; }
+    .mx__c--best { background: var(--lg-green); color: var(--lg-white); }
+    .mx__c--ok { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .mx__c--care { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .mx__c--no { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .mx__swipe { display: none; margin: 0 0 4px; text-align: center; font-size: .625rem; color: var(--lg-text-faint); }
+    figure.fd { border: 0; border-radius: 0; background: transparent; }  /* fold.py の .fd と名前が同じなので、枠を消す */
+    .fd { margin: 4px 0 0; }
+    .fd__grp + .fd__grp { margin-top: 14px; }
+    .fd__gh { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-text-sub); letter-spacing: .04em; }
+    .fd__row { border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: var(--lg-white); }
+    .fd__row + .fd__row { margin-top: 6px; }
+    .fd__row summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px 8px 34px; position: relative; }
+    .fd__row summary::-webkit-details-marker { display: none; }
+    .fd__row summary::before { content: ""; position: absolute; left: 13px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--lg-ink); border-bottom: 2px solid var(--lg-ink); transform: translateY(-70%) rotate(-45deg); transition: transform .15s; }
+    .fd__row[open] summary::before { transform: translateY(-50%) rotate(45deg); }
+    .fd__row[open] summary { background: var(--lg-paper); border-bottom: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm) var(--lg-r-sm) 0 0; }
+    .fd__nm { flex: 1; min-width: 0; }
+    .fd__nm b { display: block; font-size: .875rem; color: var(--lg-ink); }
+    .fd__nm small { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fd__cnt { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 46%; }
+    .fd__n { display: inline-block; min-width: 2.2em; padding: 1px 6px; border-radius: 999px; font-size: .6875rem; font-weight: 700; text-align: center; }
+    .fd__list { list-style: none; margin: 0; padding: 4px 10px 0; }
+    .fd__it { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--lg-line-soft); }
+    .fd__mk { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-size: .875rem; }
+    .fd__cl { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); line-height: 1.5; }
+    .fd__cl small { margin-left: .5em; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fd__why { margin: 2px 0 0; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .fd__src { color: var(--lg-text-sub); font-size: .6875rem; }
+    .fd__rest { margin: 0; padding: 6px 10px 10px; font-size: .6875rem; color: var(--lg-text-faint); }
+    .fd figcaption { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+    .mx__swipe { display: block; }
+    .rt { margin: 4px 0 0; }
+    .rt ul { list-style: none; margin: 0; padding: 0; }
+    .rt li { display: grid; grid-template-columns: 9.5em 1fr 3em; gap: 8px; align-items: center; padding: 5px 0; font-size: .8125rem; }
+    .rt__n { color: var(--lg-ink); }
+    .rt__b { display: block; height: 14px; border-radius: 3px; background: var(--lg-paper); overflow: hidden; }
+    .rt__f { display: block; height: 100%; border-radius: 3px; }
+    .rt__f--s { background: var(--lg-amber); }
+    .rt__f--m { background: color-mix(in srgb, var(--lg-amber) 50%, var(--lg-white)); }
+    .rt__f--t { background: var(--lg-green); }
+    .rt__v { text-align: right; color: var(--lg-ink); }
+    .rt figcaption { margin: 8px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="微生物" data-lg-page="血液培養の汚染菌と CNS">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Blood Culture Contaminants and Coagulase-Negative Staphylococci</span>
+      <h1 class="lg-pagehead__ttl">血液培養の汚染菌と CNS</h1>
+      <p class="lg-pagehead__sub">
+        3分で話せる要点と、日本と米国の違いをまとめた学習用の1枚です。<br>
+        <small>内科カリキュラム MB-02 ・ 優先度 A ・ MKSAP：Community-Acquired Bacteremia and Endocarditis ・ 疾患群：—</small>
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">皮膚の菌が1セットだけから出たら、抗菌薬より先に血液培養を取り直し、カテーテルと人工物を確かめる。</h2>
+      </div>
+
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">2セット以上</span><span class="fdx">別々に採った2セット以上から同じ菌が出れば、本物の菌血症を考える。</span></li><li><span class="tag fdx">1セットだけ</span><span class="fdx">カテーテルのある人で CNS が1セットだけ陽性なら、抗菌薬を始める前にカテーテルと末梢の静脈から取り直す（IDSA 2009、A-II）。</span></li><li><span class="tag fdx">S. lugdunensis</span><span class="fdx">CNS の仲間でも、黄色ブドウ球菌と同じようにふるまう。血液から出たら、黄色ブドウ球菌と同じ扱いにする（手引き 第四版）。</span></li><li><span class="tag fdx">始めの薬</span><span class="fdx">CNS はメチシリン耐性が多いので、感受性が出るまではバンコマイシンを軸にする。</span></li><li><span class="tag fdx">期間</span><span class="fdx">カテーテルの CNS 感染で合併症がなければ、短期のカテーテルは抜去して5〜7日が目安になる（JAID/JSC 2017）。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">菌の名前とセット数、カテーテルと人工物、感染源と薬と期間の順に3段で書く。落とし穴は3つ。S. lugdunensis を汚染と片づけない、1セットしか採らないまま抗菌薬を始めない（不安定なら2セット以上採ってすぐ始める）、カテーテルや血液の病気のある人のバシラスをいつも汚染と決めない。</span></summary><div class="fd__body"><p class="kp1__lede">血液培養の汚染菌と CNSの考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>菌の名前とセット数を見る</b><span>CNS（コアグラーゼ陰性ブドウ球菌）、コリネバクテリウム、バシラス、C. acnes は皮膚や環境にいる菌で、採血のときに混ざりやすい。別々に採った2セット以上から同じ菌が出れば、本物の菌血症を考える。</span></li>
+        <li><span class="kp1__no">2</span><b>カテーテルと人工物を確かめる</b><span>中心静脈カテーテル、人工弁、ペースメーカー、人工血管、人工関節があると、同じ菌でも本物のことがある。カテーテルのある人で CNS が1セットだけ陽性なら、抗菌薬を始める前にカテーテルと末梢の静脈から取り直す（IDSA 2009、A-II）。</span></li>
+        <li><span class="kp1__no">3</span><b>本物なら感染源を取り、薬と期間を決める</b><span>カテーテルの CNS 感染で合併症がなければ、短期のカテーテルは抜去して5〜7日が目安になる（JAID/JSC 2017）。CNS はメチシリン耐性が多いので、感受性が出るまではバンコマイシンを軸にする。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>S. lugdunensis を「CNS だから汚染」と片づけない</b>：CNS の仲間でも、黄色ブドウ球菌と同じようにふるまう。血液から出たら、黄色ブドウ球菌と同じ扱いにする（手引き 第四版）。</li>
+          <li><b>1セットしか採らないまま抗菌薬を始めない</b>：1セットだけでは、皮膚の菌が出たときに汚染かどうかを見分けにくい。状態が不安定なら待たずに始めるが、その前に2セット以上を採る。カテーテルが疑わしければ抜く。</li>
+          <li><b>バシラスをいつも汚染と決めない</b>：日本の病院で、リネンの汚染からセレウス菌の菌血症が11人に広がった報告がある。カテーテルのある人や血液の病気の人、同じ病棟で続けて出たときは本物を疑う。</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>血液培養から皮膚の菌が1セットだけ出たら、抗菌薬を始める前に、もう一度血液培養を採ります。
+
+CNSと呼ばれるコアグラーゼ陰性ブドウ球菌、コリネバクテリウム、バシラス、アクネ菌。この4つは皮膚や環境にいる菌で、採血のときに針と一緒に入りやすい菌です。アメリカの3つの病院で調べると、血液から出たCNSのうち、本当に意味があったのは10パーセントでした。
+
+では、どう見分けるか。まず、セット数を見ます。別々の場所から採った2セット以上で同じ菌が出れば、本物を考えます。逆に、2セットのうち1セットだけなら、汚染の可能性が高くなります。だから、最初から2セット以上採っておくことがとても大切です。1セットしかないと、皮膚の菌が出たときに判断のしようがありません。
+
+次に、患者さんの体を見ます。中心静脈カテーテル、人工弁、ペースメーカー、人工血管。こうした人工物があると、CNSは表面に膜を作って居つきます。CNSは汚染で一番多い菌であると同時に、カテーテル感染の原因としても一番多い菌です。カテーテルがある人では、カテーテルと腕の静脈から1セットずつ採ります。カテーテルの血液が2時間以上早く陽性になれば、カテーテルが原因と考えます。
+
+本物と分かったら、カテーテルを抜くことを考えます。日本のガイドラインでは、短期のカテーテルを抜いて合併症がなければ、抗菌薬は5日から7日です。日本ではCNSの6割から7割がメチシリン耐性なので、感受性が出るまではバンコマイシンを使います。感性と分かれば、セファゾリンに変えます。
+
+CNSだからといって、いつも汚染とは限りません。気をつけたい菌が2つあります。一つ目は、スタフィロコッカス・ルグドゥネンシスです。CNSの仲間ですが、弁を壊す力が強いので、1本でも黄色ブドウ球菌と同じように扱います。二つ目はバシラスです。日本の病院で、汚れたリネンから菌血症が広がったことがあります。同じ病棟で続けて出たら、感染対策チームに知らせてください。
+
+熱があって血圧が下がっている人では、結果を待ちません。血液培養を2セット採って、すぐに治療を始めます。カテーテルが疑わしければ抜きます。始めたあとも、結果が出るたびに、本物かどうかを考え直します。取り直しが陰性で、汚染と判断したら、バンコマイシンはやめます。汚染に抗菌薬を続けても、患者さんの得にはならないからです。
+
+菌の名前、セット数、人工物。この順に確かめれば、慌てずに判断できます。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
+      <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
+      <li><a href="#jpus" data-short="日米"><span class="n">3</span>日本と米国</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">4</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="quick">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
+      <figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>菌の名前、セット数、人工物の順に見て、汚染か本物かを分ける</b><span>上は共通の見分け方、下はカテーテルの CNS 感染と分かったあとの期間。1セットしか採っていなければ、まず追加で採る。2セットで菌種が違うときは「1セットだけ」と同じに考える。2セット以上から、または取り直しでまた同じ菌が出れば、どの箱からも「本物」へ進む。始めた薬は、取り直しが陰性で汚染と判断したらやめる。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血液培養から皮膚の菌</span><span class="fc__sub">CNS・コリネバクテリウム・バシラス・C. acnes</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>S. lugdunensis？</span><small>CNS の仲間</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">1本でも本物として扱う</span><span class="fc__sub">「黄色ブドウ球菌」のページへ</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>状態が不安定？</span><small>血圧低下・意識の変化など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">2セット以上採ってすぐ治療</span><span class="fc__sub">疑わしいカテーテルは抜く</span></div></div></div><div class="fc__arrow"><span>落ち着いている</span></div><div class="fc__qrow"><div class="fc__q"><span>1セットだけで、強い免疫不全がある？</span><small>好中球減少・血液の病気など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">取り直し、早めの治療を相談</span><span class="fc__sub">結果を待つかを感染症医と決める</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>1セットだけで、カテーテルも人工物もない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">汚染を考え、薬なしで取り直す</span><span class="fc__sub">ほかの熱の原因も並行して探す</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>1セットだけで、カテーテルか人工物がある？</span><small>人工弁・ペースメーカー・人工血管など</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">抗菌薬の前に取り直す</span><span class="fc__sub">また同じ菌が出れば本物を考える</span></div></div></div><div class="fc__arrow"><span>2セット以上から同じ菌</span></div><div class="fc__box"><span class="fc__t">本物を考え、感染源を探す</span><span class="fc__sub">カテーテル・人工弁・デバイス</span></div><div class="fc__fork"><span>カテの CNS 感染<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（JAID/JSC 2017）</p><div class="fc__qrow"><div class="fc__q"><span>合併症がある？</span><small>心内膜炎・血栓性静脈炎・骨髄炎、抜去後も続く菌血症</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抜去して4〜6週間</span><span class="fc__sub">骨髄炎と、続く菌血症は6〜8週間</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__qrow"><div class="fc__q"><span>カテーテルを抜ける？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">5〜7日</span><span class="fc__sub">短期のカテーテルを抜いたとき</span></div></div></div><div class="fc__arrow"><span>残す</span></div><div class="fc__box fc__box--x"><span class="fc__t">10〜14日と抗菌薬ロック</span><span class="fc__sub">治療72時間後も陽性、悪化、再発なら抜く</span></div><p class="fc__foot">「抜去後も続く」は72時間以上のとき。この GL は、ペースメーカー、悪性腫瘍などの免疫低下も「合併症」に含める。その人たちの期間は、感染症医と個別に決めたい（このページの提案）。抗菌薬ロックは日本では一般的でない。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国（IDSA 2009）</p><div class="fc__qrow"><div class="fc__q"><span>合併症がある？</span><small>心内膜炎・血栓性静脈炎・骨髄炎、抜去後も続く菌血症</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抜去して4〜6週間</span><span class="fc__sub">骨髄炎は6〜8週間</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__qrow"><div class="fc__q"><span>カテーテルを残す？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">10〜14日と抗菌薬ロック</span> <span class="fc__cls">B-III</span><span class="fc__sub">治療72時間後も陽性なら抜く</span></div></div></div><div class="fc__arrow"><span>抜いた</span></div><div class="fc__qrow"><div class="fc__q"><span>薬を使わずに観察する？</span><small>人工物がなく、薬なしの再検が陰性の人だけ</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">抗菌薬なしの観察も選べる</span> <span class="fc__cls">C-III</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box fc__box--x"><span class="fc__t">5〜7日</span> <span class="fc__cls">B-III</span></div><p class="fc__foot">「抜去後も続く」は72時間を超えるとき。人工物は、血管内と整形外科のもの。人工弁やペースメーカーのある人は、心内膜炎を調べてから期間を決めたい（このページの提案）。</p></div></div></figure>
+      <div class="box">
+        <h3>菌ごとに、本物を疑う条件とまずすること</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>菌</th><th>本物を疑う条件</th><th>まずすること</th></tr></thead>
+          <tbody>
+            <tr><td>CNS（表皮ブドウ球菌など）</td><td>2セット以上から同じ菌。カテーテルや人工弁がある</td><td>カテーテルと末梢から取り直す。<b>S. lugdunensis なら黄色ブドウ球菌と同じ扱い</b></td></tr>
+            <tr><td>コリネバクテリウム</td><td>2セット以上、または続けて陽性。人工物がある</td><td>人工物があれば取り直し、感受性を見る。人工物がなければほとんど汚染として扱われるが、まれに心内膜炎もある（IE GL 2026）</td></tr>
+            <tr><td>バシラス（セレウス菌など）</td><td>2セット以上。カテーテルがある、血液の病気がある</td><td>汚染でないと分かれば、カテーテルは短期でも長期でも抜く（JAID/JSC 2017、B-III）</td></tr>
+            <tr><td>C. acnes（アクネ菌）</td><td>人工弁などの人工物がある</td><td>陽性になるまで日数がかかる（中央値7日）。IE GL 2026 は培養全般で7日間を目安とし、長期培養は基本的に不要とする（C. acnes の名指しはない）。この菌を強く疑うなら、延ばすかを検査室と相談したい（このページの提案）。カテーテル感染で汚染でないと分かれば、カテーテルを抜く（JAID/JSC 2017、B-III）</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>汚染の割合は、菌の名前で大きく違う</h3>
+        <figure class="rt" id="rtCns"><ul><li><span class="rt__n">C. acnes など</span><span class="rt__b"><i class="rt__f rt__f--s" style="width:94%"></i></span><b class="rt__v">94%</b></li><li><span class="rt__n">コリネバクテリウム</span><span class="rt__b"><i class="rt__f rt__f--s" style="width:88%"></i></span><b class="rt__v">88%</b></li><li><span class="rt__n">CNS</span><span class="rt__b"><i class="rt__f rt__f--s" style="width:82%"></i></span><b class="rt__v">82%</b></li><li><span class="rt__n">緑色レンサ球菌</span><span class="rt__b"><i class="rt__f rt__f--m" style="width:55%"></i></span><b class="rt__v">55%</b></li><li><span class="rt__n">腸球菌</span><span class="rt__b"><i class="rt__f rt__f--t" style="width:11%"></i></span><b class="rt__v">11%</b></li><li><span class="rt__n">黄色ブドウ球菌</span><span class="rt__b"><i class="rt__f rt__f--t" style="width:1%"></i></span><b class="rt__v">1%</b></li><li><span class="rt__n">大腸菌</span><span class="rt__b"><i class="rt__f rt__f--t" style="width:1%"></i></span><b class="rt__v">1%</b></li></ul><figcaption>血液培養から出た菌のうち、汚染と判定された割合。米国3病院の成人の調査（2010年）で、IE GL 2026 の表9にある数字。バシラスは表9になく、元の論文（Pien 2010）では33株すべてが汚染と判定された。それでも、カテーテルや血液の病気がある人では本物を疑う。患者の背景で変わるので、割合だけで決めない。</figcaption></figure>
+      </div>
+      <div class="box">
+        <h3>薬の選び方（場面を押すと、薬と理由が開く）</h3>
+        <figure class="fd" id="fdCns"><p class="mx__leg"><span><b class="mx__sw mx__c--best">◎</b>まず選ぶ</span><span><b class="mx__sw mx__c--ok">○</b>使える</span><span><b class="mx__sw mx__c--care">△</b>条件つき・資料で分かれる</span><span><b class="mx__sw mx__c--no">×</b>使わない</span></p><div class="fd__grp"><p class="fd__gh">汚染か本物か、まだ分からない</p><details class="fd__row"><summary><span class="fd__nm"><b>1セットだけ陽性で、落ち着いている</b><small>強い免疫不全がなく、取り直しの結果を待てる</small></span><span class="fd__cnt"><span class="fd__n mx__c--no" aria-label="使わない 1">×1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">抗菌薬</p><p class="fd__why">カテーテルのある人の CNS では、始める前にカテーテルと末梢から取り直す（A-II）<span class="fd__src">（IDSA 2009）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>カテーテル感染を疑い、待てない</b><small>血液培養を2セット以上採ってから</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン</p><p class="fd__why">CNS も MRSA も念頭に始める。日本の GL は広域の抗菌薬を足すとする<span class="fd__src">（JAID/JSC 2017）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ダプトマイシン<small>MRSA のほかは保険適応外</small></p><p class="fd__why">GL はバンコマイシンと並べて挙げる。肺炎があれば使わない<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">リネゾリド<small>CNS は保険適応外・第二選択</small></p><p class="fd__why">日本の GL は、始めの治療で使う必要はないとし（A-I）、第二選択に置く<span class="fd__src">（JAID/JSC 2017）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">CNS の本物の感染</p><details class="fd__row"><summary><span class="fd__nm"><b>メチシリン感性の CNS</b></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">セファゾリン</p><p class="fd__why">日本の GL の第一選択。電子添文の適応菌種にブドウ球菌属が入っている<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">アンピシリン・スルバクタム<small>敗血症は保険適応外・第二選択</small></p><p class="fd__why">セファゾリンが使えないときに考える<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>メチシリン耐性の CNS</b><small>JANIS で6〜7割、IE GL 2026 は80%程度</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>適応あり</small></p><p class="fd__why">日本の GL の第一選択。メチシリン耐性の CNS の適応がある<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ダプトマイシン<small>保険適応外</small></p><p class="fd__why">GL はバンコマイシンと並べて第一選択に挙げるが、電子添文の適応菌種は MRSA だけ<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">リネゾリド<small>保険適応外・第二選択</small></p><p class="fd__why">上の2剤が使えないときに考える。長く使うと骨髄抑制が問題になる<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>CNS の心内膜炎</b><small>人工弁に多いが、自己弁でも起こる</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">黄色ブドウ球菌に準じた薬</p><p class="fd__why">感受性が分かるまでは MRSA に準じて選ぶ。くわしくは「感染性心内膜炎」のページ<span class="fd__src">（IE GL 2026）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">ほかの皮膚の菌の、本物の感染</p><details class="fd__row"><summary><span class="fd__nm"><b>コリネバクテリウム</b><small>多剤耐性の株がある</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>保険適応外</small></p><p class="fd__why">日本の GL の第一選択。感受性の結果を必ず見る<span class="fd__src">（JAID/JSC 2017、IE GL 2026）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">リネゾリド<small>保険適応外・第二選択</small></p><p class="fd__why">バンコマイシンが使えないときに考える<span class="fd__src">（JAID/JSC 2017）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>バシラス（セレウス菌など）</b><small>カテーテルは抜く</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>保険適応外</small></p><p class="fd__why">日本の GL の第一選択。血液の病気の人176人の後ろ向き研究では、バンコマイシンなどのグリコペプチド系薬の使用が、感染による死亡の少なさと関連していた<span class="fd__src">（JAID/JSC 2017、Int J Hematol 2023）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">クリンダマイシン<small>保険適応外・第二選択</small></p><p class="fd__why">GL の量は1回 600 mg を1日3回<span class="fd__src">（JAID/JSC 2017）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>C. acnes（アクネ菌）</b><small>人工物の感染</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">ペニシリン系薬<small>菌種の適応を確かめる</small></p><p class="fd__why">耐性菌は少なく、第一選択になる<span class="fd__src">（IE GL 2026）</span></p></div></li></ul></details></div><figcaption>JAID/JSC 2017 はカテーテル関連血流感染の GL。A〜C は推奨の強さ、I〜III は根拠の質。S. lugdunensis の薬は「黄色ブドウ球菌」のページにある。</figcaption></figure>
+      </div>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary><span class="fd__ttl">用量（腎機能が正常な成人のカテーテル関連血流感染）</span><span class="fd__sum fdx">電子添文の量は、バンコマイシンが1日 2 g（高齢者は1日 1 g）で60分以上かけ、セファゾリンが特に重篤なら1日 5 g まで。JAID/JSC 2017 のセファゾリンは1回 2 g を1日3回で、添文の上限を超えるが、手引き 第四版は重症例なら審査上認められるとする。ダプトマイシンとリネゾリドは、CNS には保険適応外になる。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本の電子添文</th><th>JAID/JSC 2017 の量</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>バンコマイシン</td><td>1日 2 g を2〜4回に分ける。<b>高齢者は1日 1 g を1〜2回に分ける</b>。どちらも60分以上かける</td><td>1回 1 g（または 15 mg/kg）を1日2回</td><td>適応があるのはメチシリン耐性の CNS。コリネバクテリウムとバシラスは適応外<br>血中濃度を測る。初回の量と血中濃度の目標は「黄色ブドウ球菌」のページ<br>腎機能で調整が要る</td></tr>
+            <tr><td>セファゾリン</td><td>特に重篤なら1日 5 g まで</td><td>1回 2 g を1日3回</td><td>メチシリン感性の CNS に使う。1日 6 g は添文の上限を超える。手引き 第四版は、「現行の適応症の重症例」なら審査上認められるとする<br>腎機能で調整が要る</td></tr>
+            <tr><td>ダプトマイシン</td><td>6 mg/kg を1日1回（適応菌種は MRSA だけ）</td><td>1回 6 mg/kg を1日1回</td><td><b>CNS には保険適応外</b>。肺炎には使わない<br>CK を週1回以上測る<br>腎機能で調整が要る</td></tr>
+            <tr><td>リネゾリド</td><td>600 mg を12時間ごと（CNS は適応菌種にない）</td><td>1回 600 mg を1日2回</td><td><b>CNS には保険適応外</b>。28日を超えないことが望ましい</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary><span class="fd__ttl">期間・再検・相談</span><span class="fd__sum fdx">合併症のない CNS のカテーテル感染は、日米とも抜いて5〜7日（日本は短期のカテーテル）、残すなら10〜14日に抗菌薬ロックを足す。治療を始めて72時間後の血液培養がまだ陽性なら抜く。心内膜炎と血栓性静脈炎は4〜6週間、骨髄炎は6〜8週間。抜いたあとも続く菌血症の期間は、日米で違う。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本（JAID/JSC 2017）</th><th>米国（IDSA 2009）</th></tr></thead>
+          <tbody>
+            <tr><td>カテーテルを抜いた CNS</td><td>短期のカテーテルで合併症がなければ <b>5〜7日</b></td><td>合併症がなければ <b>5〜7日</b>（B-III）</td></tr>
+            <tr><td>残す CNS</td><td>短期は10〜14日に抗菌薬ロックを足す。長期のカテーテルやポートも、10〜14日の全身投与に抗菌薬ロックを足して残せる可能性がある。悪化や再発があれば抜く</td><td>10〜14日に抗菌薬ロックを足す（B-III）</td></tr>
+            <tr><td>残すのをやめるとき</td><td><b>治療を始めて72時間後の血液培養がまだ陽性なら抜く</b>（B-II）。長期のカテーテルでも、敗血症・心内膜炎・血栓性静脈炎があるときや、72時間以上治療しても効果が乏しいときは抜く（A-II）</td><td><b>治療を始めて72時間後の血液培養がまだ陽性なら抜く</b>（B-II）。長期のカテーテルは、重症敗血症・心内膜炎・血栓性静脈炎でも抜く（A-II）</td></tr>
+            <tr><td>抗菌薬なしで見る</td><td>成人の章に記載はない</td><td>血管内にも整形外科にも人工物がなく、カテーテルを抜き、抗菌薬なしで採った再検が陰性なら、経過観察も選べる（C-III）</td></tr>
+            <tr><td>合併症があるとき</td><td>心内膜炎と血栓性静脈炎は4〜6週間、骨髄炎は6〜8週間</td><td>心内膜炎と血栓性静脈炎は4〜6週間、成人の骨髄炎は6〜8週間</td></tr>
+            <tr><td>抜いたあとも菌血症が続くとき</td><td>72時間以上続けば、心内膜炎・血栓性静脈炎・骨髄炎を考えて6〜8週間（A-II）</td><td>72時間を超えて続けば4〜6週間（黄色ブドウ球菌以外は C-III）</td></tr>
+            <tr><td>コリネバクテリウム・バシラス</td><td>バシラスは、汚染でないと分かれば短期でも長期でも抜く（B-III）。コリネバクテリウムの抜去は名指しされていない。どちらも薬の記載はあるが、期間の記載はない</td><td>別々の場所から2回以上の陽性で診断する（A-II）。短期のカテーテルは抜く。長期も、ほかに血管の道がないとき以外は抜く（B-III）</td></tr>
+            <tr><td>数え始める日</td><td>CNS では記載がない</td><td>最初に陰性になった血液培養の日（C-III）</td></tr>
+          </tbody></table></div>
+        <p class="lede">抗菌薬ロックは、濃い抗菌薬をカテーテルの中に満たしておく方法。JAID/JSC 2017 は、日本では一般的でないと書いている。</p></div></details>
+      <details class="fd" id="q-3"><summary><span class="fd__ttl">短い治療と、抗菌薬を使わない選択の根拠</span><span class="fd__sum fdx">3つの研究を並べる。合併症のない CNS 菌血症を5日で治す群と医師に任せる群を比べた無作為化試験は1本で、この集団だけで優劣を決められる人数ではない。抗菌薬を使わなかった人の成績は、1セットだけ陽性で取り直しが陰性の人と、カテーテルを抜いた人で調べられたが、どちらも無作為の比較ではない。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>研究と対象</th><th>結果</th><th>読むときの注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>3日以内か、それより長いか</b>（San-Juan 2019）<br>カテーテルを抜いた CNS のカテーテル感染79人</td><td>再発に差がなかった。再発はトンネル型のカテーテルで多かった</td><td>後ろ向き研究で人数が少ない</td></tr>
+            <tr><td><b>5日か、医師に任せるか</b>（Holland 2018、無作為化試験）<br>24時間以内の間隔で採った2セット以上が陽性か、1セット陽性で刺入部に感染の所見がある、合併症のない CNS 菌血症。カテーテルは抜く決まり</td><td>治療の成功は、5日の群で39人中34人（87%）、任せた群で52人中48人（92%）。計画どおり治療できた33人と42人で、治療の長さは平均5.3日と8.4日</td><td>この集団だけで優劣を決められる人数ではない。失敗には、最後の判定ができなかった人も入る。カテーテルを残す人の期間は、この試験では分からない</td></tr>
+            <tr><td><b>抗菌薬なしか、ありか</b>（Holland 2018 の中の比較）<br>1セットだけ陽性で、取り直しは陰性。刺入部の感染所見、転移巣の所見、血管内の人工物がどれもない人</td><td>治療の成功は、なしで84人中72人（86%）、ありで176人中152人（86%）</td><td>抗菌薬の有無は無作為に分けていない。汚染だった人を含むとみられる。失敗には、最後の判定ができなかった人も入る</td></tr>
+            <tr><td><b>抗菌薬なしか、5日以上か</b>（Hebeisen 2019）<br>カテーテルを抜いた CNS のカテーテル感染184回。S. lugdunensis は除いている</td><td>抗菌薬なしの32回に、治りきらない感染も再発もなかった。院内死亡は、なしで32回中6回（19%）、5日以上で140回中12回（9%）で、差は示されていない（p=0.17）</td><td>後ろ向き研究。著者の結論は、好中球減少がなく、刺入部の感染所見もない人に限っている。抗菌薬なしの群は、もともと刺入部の所見（9% 対 40%）と発熱（53% 対 76%）が少なかった</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary><span class="fd__ttl">感受性の読み方と、日本の割合</span><span class="fd__sum fdx">オキサシリン感性の CNS ならセファゾリンに変え、耐性ならバンコマイシンを続ける。JANIS 2025年の入院検体では、検査に出た表皮ブドウ球菌の株の 72.0%、そのほかの CNS の 62.5% がオキサシリン耐性だった。患者の割合ではなく、汚染で出た株を含む。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>報告</th><th>読み方</th></tr></thead>
+          <tbody>
+            <tr><td>オキサシリン（MPIPC）感性の CNS</td><td>セファゾリンに変える</td></tr>
+            <tr><td>オキサシリン耐性の CNS</td><td>セファゾリンなど、ふつうのβ-ラクタム系薬は使えない。バンコマイシンを続ける</td></tr>
+            <tr><td>2セットの CNS で、菌種や感受性が違う</td><td>汚染を考える。本物の菌血症では、セットの間で菌種も感受性もそろっていた（García 2004、2回以上陽性で本物だった16人）。検査室に菌種まで聞く</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>JANIS 2025年 年報（入院検体）</th><th>表皮ブドウ球菌</th><th>そのほかの CNS</th></tr></thead>
+          <tbody>
+            <tr><td>オキサシリン感性</td><td>27.7%</td><td>36.9%</td></tr>
+            <tr><td>オキサシリン耐性</td><td>72.0%</td><td>62.5%</td></tr>
+            <tr><td>バンコマイシン感性</td><td>ほぼ100%</td><td>ほぼ100%</td></tr>
+            <tr><td>テイコプラニン感性</td><td>98.2%</td><td>99.1%</td></tr>
+          </tbody></table></div>
+        <p class="lede">割合は検査に出た株のもので、患者の割合ではない。汚染で出た株も含まれる。IE GL 2026 は、日本の CNS のメチシリン耐性を全体の80%程度と書いている。</p></div></details>
+      <details class="fd" id="q-5"><summary><span class="fd__ttl">汚染を減らす採り方と届出</span><span class="fd__sum fdx">場所を変えて2セット以上、心内膜炎を疑えば3セット以上を、上肢の静脈から採る。皮膚は0.5%を超えるクロルヘキシジンアルコールで消毒する。カテーテル感染を疑うときだけ、カテーテルと末梢から1セットずつ採る。カテーテルからの採血は汚染しやすい。CNS の感染症は、届出の対象に見当たらない。</span></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>場面</th><th>すること</th></tr></thead>
+          <tbody>
+            <tr><td>セット数</td><td>場所を変えて2セット以上。心内膜炎を疑えば3セット以上（IE GL 2026）</td></tr>
+            <tr><td>皮膚の消毒</td><td>0.5%を超えるクロルヘキシジンアルコール。使えなければポビドンヨード（JAID/JSC 2017）</td></tr>
+            <tr><td>採る場所</td><td>上肢の静脈。大腿とカテーテルからの採血は汚染しやすい。カテーテル感染を疑うときだけ、カテーテルと末梢から1セットずつ採る</td></tr>
+            <tr><td>病院の目安</td><td>汚染率は3%以下が目安とされてきたが、根拠には議論がある。もっと低い目安を勧める意見もある（米国微生物学会 2024）</td></tr>
+            <tr><td>届出</td><td>CNS の感染症は、感染症法の届出の対象に見当たらない</td></tr>
+          </tbody></table></div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">CNS がカテーテル感染の一番多い原因で、汚染でも一番多い菌であること、本物の割合、陽性になるまでの時間、カテーテルが原因と示す方法、心内膜炎との関係、短い治療の考え方を読む。岡山大学病院の71人（7割が CNS）では、汚染の43.2%も24時間以内に陽性になり、時間だけでは決められない。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>血液培養で一番よく出る菌の1つが CNS で、その多くは採血のときに皮膚から混ざったものになる。一方で CNS は、カテーテル関連血流感染の一番多い原因でもある。菌の名前だけでは決められないので、セット数、人工物、体の状態を合わせて読む。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>CNS とは</b>：コアグラーゼという酵素を作らないブドウ球菌の総称で、表皮ブドウ球菌が代表になる。カテーテルや人工弁の表面に膜（バイオフィルム）を作って居つくため、人工物がある人で問題になる。</li>
+          <li><b>本物の割合</b>：米国3病院の調査（2010）では、血液から出た CNS のうち臨床的に意味があったのは10%だった。日本の大学病院で表皮ブドウ球菌以外の CNS を調べた研究では、235人のうち29%が本物か、その可能性ありと判定された。どんな患者が多い病院かで割合は変わる。</li>
+          <li><b>陽性になるまでの時間</b>：早く生えるほど本物らしい。岡山大学病院で主な汚染菌が出た71人（7割が CNS）では、中央値が本物で18.6時間、汚染で25.8時間だった。ただし汚染の43.2%も24時間以内に陽性になっており、時間だけでは決められない。</li>
+          <li><b>カテーテルが原因と示すには</b>：カテーテルから採った血液が、末梢より2時間以上早く陽性になれば、カテーテル関連血流感染と診断できる（JAID/JSC 2017、A-II）。同じ量を同時に採り、どちらの検体かをボトルに書く。</li>
+          <li><b>人工弁がある人</b>：2セット以上から CNS かコリネバクテリウムが出れば、心内膜炎の診断基準で「典型的な菌」として数える（IE GL 2026）。人工弁がない人でも、CNS は心内膜炎の原因菌の8%を占めるので、可能性は残しておく。心エコーと治療は「感染性心内膜炎」のページに進む。</li>
+          <li><b>短い治療と、抗菌薬を使わない選択</b>：カテーテルを抜けば、短い治療や経過観察で足りる人がいる可能性を示す研究はある。ただし人数が少なく、ここに挙げた無作為化試験は1本だけなので、指針の5〜7日を変えるほどの根拠ではない。数字は早見表の「短い治療と、抗菌薬を使わない選択の根拠」にまとめた。</li>
+          <li><b>本物なら軽くみない</b>：スイスの大学病院の326回の CNS 菌血症（S. lugdunensis 10%、心内膜炎15%を含む）では、30日死亡が9%だった。48時間以内の感染源の処置と感染症医への相談は、死亡が少ないことと関連していた（観察研究）。</li>
+        </ul>
+      </div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">1セットだけの CNS は、米国（IDSA 2009）が、カテーテルのある人では抗菌薬や抜去の前に取り直すとする。JAID/JSC 2017 に、その手順は書かれていない。抗菌薬を使わない観察は、米国が条件つきで認め（C-III）、日本の成人の章には記載がない。始めの薬と、メチシリン感性の CNS の薬を並べる。</span></summary><div class="fd__body">
+      <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>論点</th><th>日本</th><th>米国</th></tr></thead>
+          <tbody>
+            <tr><td>主な指針</td><td>JAID/JSC 感染症治療ガイドライン 2017（敗血症・カテーテル関連血流感染症）。汚染の見分け方だけを扱う GL はない</td><td>IDSA 2009（カテーテル関連感染）。2026年12月の検索では、改訂版は見つからなかった</td></tr>
+            <tr><td>1セットだけの CNS</td><td>JAID/JSC 2017 に、1セットだけのときの手順は書かれていない。IE GL 2026 は、見分けるために複数の場所から採るよう勧める</td><td>カテーテルのある人では、抗菌薬や抜去の前に、カテーテルと末梢から取り直す（A-II）</td></tr>
+            <tr><td>始めの薬</td><td>バンコマイシンかダプトマイシンに、広域の抗菌薬を足す（ダプトマイシンの適応菌種は MRSA だけ）</td><td>MRSA の多い施設ではバンコマイシン。リネゾリドは、菌血症が確かでない段階では使わない（A-I）</td></tr>
+            <tr><td>メチシリン感性の CNS</td><td>セファゾリン</td><td>抗ブドウ球菌ペニシリン。代わりに第1世代セフェムなど</td></tr>
+            <tr><td>抗菌薬を使わない選択</td><td>成人の章に記載はない</td><td>条件がそろえば選べる（C-III）</td></tr>
+          </tbody></table></div></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">大腸がんの手術後で、中心静脈カテーテルが入って9日目の72歳の女性が発熱した。血圧は 124/70 mmHg に保たれ、血液培養2セットのうち末梢の1セットだけから CNS が出た。抗菌薬を始めるか、カテーテルを抜くかを、日本と米国の考え方で答える（症例は架空）。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
+      <details class="more qa"><summary><b>Q</b>72歳の女性。大腸がんの手術後で、右の内頸静脈に中心静脈カテーテルが入って9日目。38.4℃の発熱があり、血圧は 124/70 mmHg。血液培養2セットのうち、末梢の1セットだけから CNS が出た。抗菌薬を始めるか。カテーテルは抜くか（症例は架空）。</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：カテーテルがあるので汚染とは決めない。状態は落ち着いているので、カテーテルと末梢から血液培養を取り直し、創部、肺、尿などほかの熱の原因も調べる。JAID/JSC 2017 は、発熱だけを理由に中心静脈カテーテルを抜かないとする。必要がなくなったカテーテルなら、この機会に抜く。同じ CNS がまた出れば、抜去してバンコマイシンで治療する。がんのある人は、この GL の図では「合併症あり」の側に入るので、5〜7日で終えてよいかは感染症医と決める。</li>
+          <li><b>米国</b>：カテーテルのある人で CNS が1セットだけなら、抗菌薬や抜去の前に両方から取り直す（A-II）。取り直しが陽性で、合併症がなければ、抜去して5〜7日とする。</li>
+          <li><b>教えるポイント</b>：取り直しの前に抗菌薬を入れると、陰性が「汚染だったから」なのか「薬が効いたから」なのか分からなくなる。血圧が下がる、意識が変わるなど悪くなれば、採ってすぐに始め、カテーテルは抜く。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">JAID/JSC 感染症治療ガイドライン2017、厚生労働省の手引き 第四版、感染性心内膜炎の GL 2026、電子添文、JANIS、IDSA 2009、汚染の割合や陽性になるまでの時間、短い治療、セレウス菌を調べた論文など17件。論文は5本を本文で、6本を PubMed の抄録で確認した。版と確認した時期も書いてある。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本感染症学会・日本化学療法学会. JAID/JSC 感染症治療ガイドライン2017 ―敗血症およびカテーテル関連血流感染症―. 感染症学雑誌 2018;92(1):10-45. doi:10.11150/kansenshogakuzasshi.92.10</li>
+        <li>厚生労働省. 抗微生物薬適正使用の手引き 第四版 薬剤耐性菌感染症の抗菌薬適正使用編（2026年。p.4、p.61）.</li>
+        <li>日本循環器学会ほか. 感染性心内膜炎の診療に関するガイドライン 2026年改訂版（4.1 血液培養、表9、診断基準、3.2.5、Appendix 4.1・4.6・4.7）.</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：塩酸バンコマイシン点滴静注用 2026年4月改訂（第2版）、セファメジンα注射用 2026年9月改訂（第3版）、キュビシン静注用 2024年2月改訂（第4版）、ザイボックス注射液 2026年6月改訂（第7版）、ダラシンS注射液 2026年2月改訂（第2版）、ビクシリン注射用 2023年5月改訂（第2版）</li>
+        <li>厚生労働省 院内感染対策サーベイランス（JANIS）検査部門. 公開情報 2025年1月〜12月 年報（CLSI 2025版、入院検体、2026年8月17日掲載。p.7-8）.</li>
+        <li>Mermel LA, et al. Clinical practice guidelines for the diagnosis and management of intravascular catheter-related infection: 2009 update by the Infectious Diseases Society of America. Clin Infect Dis 2009;49(1):1-45. doi:10.1086/599376（用量の訂正が2010年に出ている）</li>
+        <li>Pien BC, et al. The clinical and prognostic importance of positive blood cultures in adults. Am J Med 2010;123(9):819-28. doi:10.1016/j.amjmed.2010.03.021</li>
+        <li>Asai N, et al. Clinical characteristics and relevance of coagulase-negative staphylococci other than S. epidermidis by positive blood culture. J Microbiol Immunol Infect 2021;54(4):632-8. doi:10.1016/j.jmii.2020.03.001</li>
+        <li>Manabe Y, et al. Time to positivity for differentiating blood culture contamination: a 20-hour cutoff for major contaminants. Diagn Microbiol Infect Dis 2025;113(4):117030. doi:10.1016/j.diagmicrobio.2025.117030</li>
+        <li>San-Juan R, et al. A short course of antibiotic treatment is safe after catheter withdrawal in catheter-related bloodstream infections due to coagulase-negative staphylococci. Eur J Clin Microbiol Infect Dis 2019;38(5):977-83. doi:10.1007/s10096-019-03545-8</li>
+        <li>Papadimitriou-Olivgeris M, et al. Validation of the proposed definition for complicated coagulase-negative staphylococcal bacteremia. Clin Infect Dis 2025;80(6):1208-15. doi:10.1093/cid/ciaf119</li>
+        <li>Sasahara T, et al. Bacillus cereus bacteremia outbreak due to contaminated hospital linens. Eur J Clin Microbiol Infect Dis 2011;30(2):219-26. doi:10.1007/s10096-010-1072-2</li>
+        <li>Shimada T, et al. Risk factors associated with infection-related mortality of Bacillus cereus bacteremia in hematologic disorders. Int J Hematol 2023;118(6):726-30. doi:10.1007/s12185-023-03671-2</li>
+        <li>Sautter RL, et al. American Society for Microbiology evidence-based laboratory medicine practice guidelines to reduce blood culture contamination rates. Clin Microbiol Rev 2024;37(4):e0008724. doi:10.1128/cmr.00087-24</li>
+        <li>García P, et al. Coagulase-negative staphylococci: clinical, microbiological and molecular features to predict true bacteraemia. J Med Microbiol 2004;53(1):67-72. doi:10.1099/jmm.0.04994-0</li>
+        <li>Holland TL, et al. Effect of algorithm-based therapy vs usual care on clinical success and serious adverse events in patients with staphylococcal bacteremia: a randomized clinical trial. JAMA 2018;320(12):1249-58. doi:10.1001/jama.2018.13155</li>
+        <li>Hebeisen UP, et al. Catheter-related bloodstream infections with coagulase-negative staphylococci: are antibiotics necessary if the catheter is removed? Antimicrob Resist Infect Control 2019;8:21. doi:10.1186/s13756-019-0474-x</li>
+      </ol>
+      <p>論文のうち 7・11・14・16・17 は本文で、8〜10・12・13・15 は PubMed の抄録で確認しました。内容は 2026年12月に、上の版で確認しました。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>

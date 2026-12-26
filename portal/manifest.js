@@ -1,8 +1,8 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.54.0",
-  "updated": "2026-12-18",
-  "changelogNote": "呼吸器デスクに治療抵抗性肺炎を追加",
+  "version": "1.55.0",
+  "updated": "2026-12-26",
+  "changelogNote": "2026-12-26 微生物デスクを新設（黄色ブドウ球菌、血液培養の汚染菌と CNS、腸球菌）",
   "desks": [
     {
       "id": "desk-cardiology",
@@ -2257,6 +2257,79 @@ window.PORTAL_MANIFEST = {
       ]
     },
     {
+      "id": "desk-microbe",
+      "roleLabel": "Clinical desk",
+      "nameEn": "Microbiology",
+      "name": "微生物",
+      "lede": "菌の名前から、出たらまずすることと薬の選び方を引く。",
+      "keywords": [
+        "微生物",
+        "グラム染色",
+        "培養",
+        "感受性",
+        "耐性菌"
+      ],
+      "tools": [
+        {
+          "href": "../内科Overview/MB-01_黄色ブドウ球菌.html",
+          "title": "黄色ブドウ球菌",
+          "desc": "血液から出たときの動き、MSSA と MRSA の薬の選び方、探す感染巣、期間",
+          "keywords": [
+            "黄色ブドウ球菌",
+            "MSSA",
+            "MRSA",
+            "Staphylococcus aureus",
+            "S. lugdunensis",
+            "菌血症",
+            "セファゾリン",
+            "バンコマイシン",
+            "ダプトマイシン"
+          ]
+        },
+        {
+          "href": "../内科Overview/MB-02_血液培養の汚染菌とCNS.html",
+          "title": "血液培養の汚染菌と CNS",
+          "desc": "皮膚の菌が出たときに汚染か本物かを見分ける流れ、CNS の薬、カテーテル感染の期間",
+          "keywords": [
+            "コアグラーゼ陰性ブドウ球菌",
+            "表皮ブドウ球菌",
+            "S. epidermidis",
+            "コリネバクテリウム",
+            "バシラス",
+            "セレウス菌",
+            "Cutibacterium acnes",
+            "CNS",
+            "CoNS",
+            "コンタミ",
+            "汚染",
+            "Propionibacterium acnes",
+            "アクネ菌",
+            "バンコマイシン"
+          ]
+        },
+        {
+          "href": "../内科Overview/MB-05_腸球菌.html",
+          "title": "腸球菌",
+          "desc": "出た検体ごとに治療するか、faecalis と faecium の薬の違い、心内膜炎を探す目安、VRE の届出",
+          "keywords": [
+            "腸球菌",
+            "エンテロコッカス",
+            "Enterococcus",
+            "E. faecalis",
+            "E. faecium",
+            "VRE",
+            "バンコマイシン耐性腸球菌",
+            "アンピシリン",
+            "ビクシリン",
+            "バンコマイシン",
+            "リネゾリド",
+            "ザイボックス",
+            "DENOVA"
+          ]
+        }
+      ]
+    },
+    {
       "id": "desk-neuro",
       "roleLabel": "Clinical desk",
       "nameEn": "Neurology",
@@ -2799,9 +2872,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.49.0",
-  "updated": "2026-12-18",
+  "version": "1.50.0",
+  "updated": "2026-12-26",
   "news": [
+    {
+      "date": "2026-12-26",
+      "category": "新ツール",
+      "title": "微生物デスクを開き、菌のページを3本公開しました",
+      "body": "培養の報告で出た菌の名前から、まずすることと薬の選び方を引く「微生物」デスクを新設しました。黄色ブドウ球菌は、血液から出たときの動き、MSSA と MRSA の薬、探す感染巣と期間を扱います。血液培養の汚染菌と CNS は、皮膚の菌が出たときに汚染か本物かを見分ける流れをまとめました。腸球菌は、出た検体ごとに治療するかを決め、E. faecalis と E. faecium の薬の違い、心内膜炎を探す目安（DENOVA スコア）、VRE の届出を載せています。3本とも、開いた直後に要点と流れ図が見え、日本と米国・欧州を並べました。日本で保険適応外になる薬には札を付けています。病気そのものの治療は、感染症・循環器デスクのページに分けています。",
+      "href": "../内科Overview/MB-01_黄色ブドウ球菌.html"
+    },
     {
       "date": "2026-12-18",
       "category": "新ツール",
