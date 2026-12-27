@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慢性膵炎と急性膵炎後の合併症 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* 図の中の項目 */
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .fc__group > .fc__box + .fc__box { margin-top: 8px; }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+    /* 退院後の時間軸 */
+    .tl48 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .tl48--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .tl48__col { margin: 0; padding: 0; }
+    .tl48__t { margin: 0 0 8px; padding: 5px 10px; background: var(--lg-green); color: var(--lg-white); border-radius: 4px; font-size: .75rem; }
+    .tl48__t b { font-family: var(--lg-en); font-size: 1.05rem; margin-right: 3px; color: inherit; }
+    .tl48__ttl { margin: 0 0 6px; font-weight: 700; font-size: .8125rem; line-height: 1.5; color: var(--lg-ink); }
+    .tl48__col ul { list-style: none; margin: 0; padding: 0; }
+    .tl48__col li { margin: 0 0 6px; padding: 7px 9px; background: var(--lg-paper2); border-radius: 4px; font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .tl48__col li b { display: block; color: var(--lg-green); font-size: .6875rem; }
+    @media (max-width: 860px) { .tl48, .tl48--5 { grid-template-columns: 1fr; } }
+    /* 膵酵素が効かないときの順番 */
+    .steps { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .steps figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .steps figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .steps ol { list-style: none; counter-reset: st; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+    .steps li { counter-increment: st; display: grid; grid-template-columns: 2em 6.5em minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 12px; align-items: center; padding: 9px 12px; background: var(--lg-paper2); border-radius: 4px; font-size: .8125rem; line-height: 1.6; color: var(--lg-text); }
+    .steps li::before { content: counter(st); display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--lg-green); color: var(--lg-white); font-family: var(--lg-en); font-weight: 700; }
+    .steps li b { color: var(--lg-ink); }
+    .steps__q { font-weight: 700; color: var(--lg-ink); }
+    @media (max-width: 760px) {
+      .steps { margin: 16px 16px 4px; padding: 14px 12px; }
+      .steps li { grid-template-columns: 2em minmax(0, 1fr); }
+      .steps li::before { grid-row: 1 / span 3; align-self: start; }
+    }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="消化器・周術期" data-lg-page="慢性膵炎">
+
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Chronic Pancreatitis &amp; After Acute Pancreatitis</span>
+      <h1 class="lg-pagehead__ttl">慢性膵炎と急性膵炎後の合併症</h1>
+      <p class="lg-pagehead__sub">
+        急性膵炎が治ったあと、何をいつ確かめるのか。残った液体は、なぜ大きさだけで治療を決めないのか。続く痛みは、いつ外科に相談するのか。
+        日本の基準を中心に、米国・欧州・国際との違いを並べて、学ぶ・教えるための1枚です。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">膵炎のあとは機能の低下を拾い、<br>痛みや体重が変わったら膵癌を疑う</h2>
+      </div>
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">急性膵炎のあと</span><span class="fdx">回復して3〜6か月から、その後は12か月ごとに血糖と HbA1c（国際 強・中）。軽症でも省かない。</span></li><li><span class="tag fdx">残った液体</span><span class="fdx">感染・閉塞・続く痛みがあれば、ドレナージを相談する。時期はふつう発症4週以降だが、感染して臓器不全や敗血症が続くなら待たない。その前に、嚢胞性腫瘍と仮性動脈瘤がないかを必ず確かめる。</span></li><li><span class="tag fdx">診断</span><span class="fdx">アミラーゼとリパーゼが正常でも、慢性膵炎は否定できない：進んだ慢性膵炎では上がらないことが多い。画像で確かめる。</span></li><li><span class="tag fdx">痛み</span><span class="fdx">痛みの性質が変わったときは、鎮痛薬を増やす前に合併症と膵癌を調べる。</span></li><li><span class="tag fdx">栄養</span><span class="fdx">脂肪便がなくても、体重減少や低栄養があれば膵外分泌機能不全を疑う。日本の膵酵素は1回 600 mg を1日3回、食直後から始める。</span></li><li><span class="tag fdx">膵癌</span><span class="fdx">体重減少、黄疸、新しい糖尿病や急な悪化、痛みの変化があれば、すぐ画像を撮る：慢性膵炎のせいと決めない。慢性膵炎の診断から2年以内を、いちばん警戒する：日本の1,110例では、膵癌は一般の人の 6.44倍、診断から2年以内では 29.73倍だった。</span></li></ul>
+
+      <figure class="kp1__fig" id="kvFollow">
+  <figcaption><b>急性膵炎のあと：4週で貯留を分け、3か月から糖尿病を調べる</b><span>国際（IAP 2025）の時期を軸に、日本の GL の記載を重ねた時間軸</span></figcaption>
+  <ol class="tl48 tl48--5"><li class="tl48__col"><p class="tl48__t"><b>退院</b>時</p><p class="tl48__ttl">再発の原因を残さない</p><ul><li><b>胆石</b>胆嚢摘出が済んだか、手術日が決まったか</li><li><b>飲酒・喫煙・TG・薬</b>禁酒・禁煙の支援、TG の目標、中止した薬</li><li><b>液体貯留</b>種類と紹介先を申し送る</li></ul></li><li class="tl48__col"><p class="tl48__t"><b>4</b>週前後</p><p class="tl48__ttl">残った貯留を分ける</p><ul><li><b>診察</b>痛み、発熱、黄疸、食事量、体重</li><li><b>画像</b>貯留・壊死があった人と症状のある人。MRI で仮性嚢胞と被包化壊死を分ける</li><li><b>原因不明</b>超音波の再検、EUS</li></ul></li><li class="tl48__col"><p class="tl48__t"><b>3</b>か月</p><p class="tl48__ttl">糖尿病の検査を始める</p><ul><li><b>糖尿病</b>3〜6か月に血糖と HbA1c（国際 強・中）</li><li><b>膵外分泌</b>便、体重、栄養。機能不全があれば3・6・12か月に再検（欧州）</li><li><b>膵の画像</b>原因不明で40歳を超えたら、ここまでに造影CT・MRI か EUS（独）</li></ul></li><li class="tl48__col"><p class="tl48__t"><b>6〜12</b>か月</p><p class="tl48__ttl">機能の低下と膵癌を見直す</p><ul><li><b>糖尿病</b>12か月ごとに再検（国際 強・中）</li><li><b>膵の画像</b>原因不明のまま、体重減少、膵管拡張、新しい糖尿病のある人で膵癌を探し直す。原因不明の40歳超は12〜24か月に再検も（独）</li></ul></li><li class="tl48__col"><p class="tl48__t"><b>その後</b></p><p class="tl48__ttl">年1回、慢性膵炎への移行を見る</p><ul><li><b>年1回</b>血糖・HbA1c、体重、便、飲酒と喫煙</li><li><b>痛みの再発</b>再発性膵炎、慢性膵炎、膵癌を考える</li></ul></li></ol>
+  <p class="kp1__note">日本の急性膵炎GL 2021 には、退院後にいつ何を調べるかの推奨がない。国際も「定期的に経過をみる」ことを強く勧めるが、受診の間隔は書いていない。時期の推奨があるのは、糖尿病（国際・米国）、膵外分泌（欧州、専門家の意見）、原因不明のときの画像と、軽症でない人・アルコール性の定期受診（ドイツ）で、ほかの置き場所はこのページで組んだ。症状が出たら、時期を待たずに受診してもらう。新しい糖尿病が見つかったら、時期を待たずに膵の画像を撮る（このページの判断。8章）。</p>
+</figure>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">3ステップ（残った液体は症状と中身で治療を決める・体重と便と血糖で膵機能の低下を拾う・痛みが続けば早めに外科の意見を聞く）と、落とし穴3つ（膵酵素が正常でも慢性膵炎はある・膵酵素薬は痛み止めではない・IgG4 が高くても膵癌は否定できない）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">急性膵炎後と慢性膵炎の外来は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>残った液体は、症状と中身で治療を決める</b><span>感染・閉塞・続く痛みがあれば、ドレナージを相談する。時期はふつう発症4週以降だが、感染して臓器不全や敗血症が続くなら待たない。その前に、嚢胞性腫瘍と仮性動脈瘤がないかを必ず確かめる。</span></li>
+        <li><span class="kp1__no">2</span><b>体重と便と血糖で、膵機能の低下を拾う</b><span>脂肪便がなくても、体重減少や低栄養があれば膵外分泌機能不全を疑う。日本の膵酵素は1回 600 mg を1日3回、食直後から始める。</span></li>
+        <li><span class="kp1__no">3</span><b>痛みが続けば、早めに外科の意見を聞く</b><span>内視鏡治療を何年もくり返さない。痛みの性質が変わったときは、鎮痛薬を増やす前に合併症と膵癌を調べる。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>アミラーゼとリパーゼが正常でも、慢性膵炎は否定できない</b>：進んだ慢性膵炎では上がらないことが多い。画像で確かめる。</li>
+          <li><b>膵酵素薬は痛み止めではない</b>：日本も米国も、痛みのために使うことは勧めない。使うのは消化吸収の障害があるとき。</li>
+          <li><b>IgG4 が高くても、膵癌は否定できない</b>：悪性を除く前にステロイドを試さない。</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>急性膵炎は、退院したら終わりではありません。退院のときに、まず再発の原因が残っていないかを確かめます。胆石なら胆嚢摘出の予定、お酒とたばこ、中性脂肪、中止した薬です。
+
+4週を過ぎて液体が残っていたら、大きさではなく、症状と中身で考えます。中が液体だけなら仮性嚢胞、壊死が混じっていれば被包化壊死で、見分けるには MRI が役に立ちます。感染や閉塞、続く痛みがあれば、ドレナージを相談します。ただし、その前に二つ確かめてください。もともとあった嚢胞性腫瘍ではないか。そばに仮性動脈瘤がないか。金属ステントを入れた人は、抜く日をその場で決めておきます。急にヘモグロビンが下がったら、当日に造影CT です。
+
+膵臓の働きの低下は、こちらから探しに行かないと見つかりません。糖尿病は、回復して3か月から6か月で調べ、その後は年に1回みます。体重が減る、便がゆるい、栄養が悪い。こういう人は、脂肪便がはっきりしなくても膵外分泌機能不全を疑います。
+
+慢性膵炎は、アミラーゼが正常でも否定できません。日本では、膵管の中の石など、決め手になる画像所見があれば、それだけで確診です。画像の所見がそこまではっきりしないときは、その所見に、痛み、膵酵素、外分泌の検査を組み合わせます。早期の判定では、飲酒歴や急性膵炎の既往も数えます。早期慢性膵炎という区分があるのは日本の特徴で、国際的には、画像だけでは早期を診断できないとされています。
+
+治療では、禁酒と禁煙の支援を続けながら、痛みと栄養を分けて考えます。膵酵素薬は消化を助ける薬で、痛み止めとしては勧められていません。日本では1回600ミリグラムを1日3回、食直後に飲みます。効かないときは、量を増やす前に、本当に食直後に飲めているかを確かめます。それでもだめなら、量、胃酸、腸内細菌、ほかの病気の順に考えます。脂肪を厳しく制限し続けると、かえってやせてしまいます。膵酵素を始めたあとは血糖が動くことがあるので、インスリンを使う人は特に気をつけてください。
+
+痛みが続くときは、早めに外科の意見を聞いてください。膵管が広がった患者さんの試験では、早い手術のほうが、内視鏡から始めるより痛みが少なく、その差は約8年後にも残っていました。日本のガイドラインも、内視鏡治療を2年、3年とくり返さないよう提案しています。
+
+最後に、膵癌です。日本の調査では、慢性膵炎と診断されてから2年以内に多く見つかっています。体重減少、黄疸、新しい糖尿病、痛みの変化。このどれかがあれば、慢性膵炎のせいと決めつけず、膵臓の画像を撮り直してください。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。急性膵炎の診断・初期治療・重症管理と、発症4週までの感染性膵壊死は、<a href="../急性膵炎_JPN-IAP-ACG/急性膵炎_クイックリファレンス.html">急性膵炎のページ</a>にあります。膵腫瘍と膵嚢胞性病変の精査、手技の詳細、小児は扱いません。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#fu" data-short="膵炎後"><span class="n">2</span>急性膵炎のあと</a></li>
+      <li><a href="#coll" data-short="液体貯留"><span class="n">3</span>4週以降の液体貯留</a></li>
+      <li><a href="#vasc" data-short="血管・膵管"><span class="n">4</span>血管と膵管の合併症</a></li>
+      <li><a href="#dx" data-short="診断"><span class="n">5</span>慢性膵炎の診断</a></li>
+      <li><a href="#pain" data-short="痛み"><span class="n">6</span>痛みの治療</a></li>
+      <li><a href="#pei" data-short="外分泌"><span class="n">7</span>膵外分泌機能不全と栄養</a></li>
+      <li><a href="#dm" data-short="糖尿病"><span class="n">8</span>膵性糖尿病</a></li>
+      <li><a href="#cancer" data-short="膵癌"><span class="n">9</span>膵癌を見落とさない</a></li>
+      <li><a href="#long" data-short="長期"><span class="n">10</span>長期フォローと紹介</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">11</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">全体の地図：どの場面で、何を先に確かめるか</span></div>
+      <p class="why"><b>なぜ</b>膵炎のあとの症状は、膵臓の機能低下、合併症、膵癌のどれでも似た形で出ます。急ぐものを先に除いてから、原因ごとの章に進みます。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>場面</th><th>先に確かめるもの</th><th>次に読む章</th></tr></thead>
+        <tbody>
+          <tr><td><b>吐血・下血、急な Hb 低下、ショック</b></td><td>仮性動脈瘤、胃静脈瘤。当日に救急で造影CT</td><td><a href="#vasc">4 血管と膵管</a></td></tr>
+          <tr><td><b>発熱、黄疸、くり返す嘔吐</b></td><td>感染した貯留、胆管炎、十二指腸狭窄。当日に救急へ</td><td><a href="#coll">3 液体貯留</a></td></tr>
+          <tr><td><b>体重減少、痛みの変化、新しい糖尿病</b></td><td>膵癌。膵の画像を撮り直す</td><td><a href="#cancer">9 膵癌</a></td></tr>
+          <tr><td><b>急性膵炎が治った</b></td><td>再発の原因、残った液体、糖尿病</td><td><a href="#fu">2 急性膵炎のあと</a></td></tr>
+          <tr><td><b>くり返す上腹部痛・背部痛</b></td><td>膵癌と消化性潰瘍、そのあと慢性膵炎の画像</td><td><a href="#dx">5 診断</a>、<a href="#pain">6 痛み</a></td></tr>
+          <tr><td><b>脂肪便、低栄養</b></td><td>膵外分泌機能不全</td><td><a href="#pei">7 膵外分泌</a></td></tr>
+          <tr><td><b>やせ型の高血糖、低血糖のくり返し</b></td><td>膵性糖尿病、栄養と飲酒</td><td><a href="#dm">8 膵性糖尿病</a></td></tr>
+        </tbody></table></div>
+      <p class="derived">この並びは、日本と各国の推奨をもとにこのページで組んだ。日本の GL に、場面ごとの入口をまとめた推奨はない。</p>
+    </section>
+
+    <section class="sec sec--fold" id="fu">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">After acute pancreatitis</span><span class="lg-secttl__jp">急性膵炎のあと：何を、いつ確かめるか</span></div><span class="fd__sum fdx">退院後は定期的に経過をみる（国際 強・中）。国際は間隔を決めず、日本の急性膵炎GL に時期の推奨はない。糖尿病は全例で、回復して3〜6か月から、その後は12か月ごとに血糖と HbA1c で調べる（国際 強・中）。胆石性なら胆嚢摘出が済んだかを毎回確かめ、原因不明なら EUS まで進める。時期ごとの診察・検査、ドイツの指針、再発予防の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>急性膵炎のあとは、再発が最大3人に1人、糖尿病が約4人に1人に起こり、約10人に1人は慢性膵炎へ進みます。どれも、症状がそろう前に見つけられます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>退院したら定期的に経過をみる</b>：国際は強く勧める（強・中）が、間隔は決めていない。日本の急性膵炎GL にフォローの時期の推奨はない。</li>
+          <li><b>糖尿病は全例で調べる</b>：回復して3〜6か月から、その後は12か月ごとに血糖と HbA1c（国際 強・中）。軽症でも省かない。</li>
+          <li><b>膵外分泌は、体重・便・栄養で疑う</b>：欧州は、全例を一度は調べ、症状が出たら調べ直すとする。機能不全があった人は3・6・12か月に確かめ直し、続けば6〜12か月ごと、回復すれば終える（どちらも専門家の意見）。</li>
+          <li><b>胆石性なら、胆嚢摘出が済んだかを毎回確かめる</b>：貯留や壊死があった人は、消えるのを待って行うので、予定が抜けやすい。</li>
+          <li><b>原因不明のままなら、EUS まで進める</b>：とくに中高年では、膵癌が急性膵炎の形で始まることがある。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：時期ごとの診察・検査・紹介</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>時期</th><th>診察</th><th>検査</th><th>紹介</th></tr></thead>
+          <tbody>
+            <tr><td><b>退院時</b></td><td>原因、飲酒、喫煙、薬、体重</td><td>残った検査を紹介状に書く</td><td>胆嚢摘出の予定、液体貯留の紹介先</td></tr>
+            <tr><td><b>4週前後</b></td><td>痛み、発熱、黄疸、食事量</td><td>壊死・貯留があった人と症状のある人は MRI か造影CT。空腹時 TG</td><td>貯留が残り、症状があれば消化器内科へ</td></tr>
+            <tr><td><b>3か月</b></td><td>体重、便、腹部膨満</td><td>3〜6か月に血糖と HbA1c</td><td>原因不明なら EUS のできる施設へ</td></tr>
+            <tr><td><b>6〜12か月</b></td><td>体重、便、低血糖・高血糖の症状</td><td>血糖と HbA1c の再検。症状か低栄養があれば外分泌の検査</td><td>体重減少・膵管拡張・新しい糖尿病は膵癌を疑って紹介</td></tr>
+            <tr><td><b>その後</b></td><td>年1回：飲酒、喫煙、痛みの再発</td><td>年1回：血糖と HbA1c</td><td>再発したら原因を調べ直す</td></tr>
+          </tbody></table></div>
+        <p class="derived">米国糖尿病学会（ADA）も、急性膵炎のあと3〜6か月以内と、以後は毎年の検査を勧める（推奨2.23、E）。膵外分泌の時期は欧州（UEG 2025）の専門家の意見。それ以外の時期の置き方は、下の表のドイツの指針を除き、このページの整理。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>ドイツの指針（S3、2022年）：はじめての急性膵炎のあと、症状のない人</caption>
+          <thead><tr><th>対象</th><th>フォロー</th></tr></thead>
+          <tbody>
+            <tr><td><b>軽症でなかった人</b></td><td>年1回の診察と、外分泌・糖尿病の検査</td></tr>
+            <tr><td><b>アルコール性</b></td><td>最初の2年は6か月ごとに診察と同じ検査。断酒の支援を合わせる</td></tr>
+            <tr><td><b>原因不明で40歳を超えた人</b></td><td>回復後3か月以内に造影CT・MRI か EUS。12〜24か月後にもう一度撮ってもよい。糖尿病もあれば、年1回の画像を5年まで続けてもよい</td></tr>
+            <tr><td><b>原因が分かり、できれば治療も済んだ、アルコール以外の軽症</b></td><td>決まったフォローを省いてもよい</td></tr>
+            <tr><td><b>退院後も症状が残る人</b>（表題の例外）</td><td>フォローの対象。間隔の記載なし</td></tr>
+          </tbody></table></div>
+      </div></details>
+      <details class="more"><summary>くわしく：膵外分泌機能不全と糖尿病の頻度</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>頻度</th><th>起こりやすい人</th></tr></thead>
+          <tbody>
+            <tr><td><b>膵外分泌機能不全</b></td><td>入院中 62%、外来で 35%、約3年の追跡で 27.1%（日本の GL）。2026年の解析では 22%（抄録）</td><td>重症、壊死、アルコール性。軽症でも起こる</td></tr>
+            <tr><td><b>糖尿病</b></td><td>23%（16〜31%）、12か月以内では 15%。日本の報告は 13.0%</td><td>重症、壊死。重症度の影響は小さいとする解析もある</td></tr>
+            <tr><td><b>慢性膵炎への移行</b></td><td>日本の GL は 5〜15%、国際は 10%</td><td>再発、飲酒、喫煙</td></tr>
+          </tbody></table></div>
+        <p class="derived">膵酵素の補充を、急性膵炎のあとの全員に始める根拠はない。国際は、脂肪便の症状がある人か、重い低栄養に便中エラスターゼ &lt;100 µg/g を伴う人に使ってよいとする（条件・中）。便中エラスターゼは日本では保険で測れないので、体重・便・栄養の指標で判断する（7章）。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：再発を防ぐ。原因不明の再発で次にすること</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>原因</th><th>すること</th><th>推奨</th></tr></thead>
+          <tbody>
+            <tr><td><b>胆石</b></td><td>軽症は同じ入院か早期に胆嚢摘出。貯留・壊死があれば消えてから。消えなければ日本は発症4〜6週以降、国際は6週を超えたら個別に決める</td><td>日本 強・中（軽症）、弱・低（貯留あり）。国際 強・中、条件・低</td></tr>
+            <tr><td><b>飲酒・喫煙</b></td><td>禁酒・禁煙を外来でくり返し支援する</td><td>急性膵炎GL に独立した推奨なし。国際は実践上の声明</td></tr>
+            <tr><td><b>高TG血症</b></td><td>TG を 500 mg/dL 未満に保つ。<a href="../脂質異常症_ACC-AHA/脂質異常症_クイックリファレンス.html#htg">脂質異常症のページ</a>へ</td><td>国際 条件・低</td></tr>
+            <tr><td><b>薬</b></td><td>原因と判断した薬を再投与しない。お薬手帳に書く</td><td class="none">このページの整理</td></tr>
+            <tr><td><b>原因不明</b></td><td>腹部超音波を再検し、EUS、次に MRI・MRCP</td><td>国際 強・中</td></tr>
+          </tbody></table></div>
+        <p class="derived">それでも不明なら、遺伝学的検査を考える（国際 条件・低）。日本では、遺伝性膵炎の遺伝学的検査が、届出をした施設で保険の対象になった（令和8年度 D006-4）。EUS は、急性の炎症が引く2〜6週後に行う（AGA）。50歳を超えた人では、膵癌を除く（国際の解説）。膵管癒合不全に副乳頭切開をしても、再発の減少は示せなかった（SHARP 試験：34.7% と 43.8%、HR 0.83、0.49〜1.41）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="coll">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Fluid collections after 4 weeks</span><span class="lg-secttl__jp">4週以降の液体貯留：治療するか、待つか</span></div><span class="fd__sum fdx">発熱、黄疸、くり返す嘔吐、出血は当日に救急へ。ほかは大きさだけで決めない。まず嚢胞性腫瘍でないかを疑い、MRI で壊死が混じるかを見る。感染・閉塞・続く症状があれば治療し、日本は増大傾向でも検討する。処置の前に造影CT で仮性動脈瘤を探す。無症状の被包化壊死は、見つけてから3か月を特に注意する。流れ図と、見分け方、ドレナージの選び方の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>大きい嚢胞でも、症状がなければ消えることがあります。反対に、小さくても感染や閉塞を起こせば治療が要ります。だから、大きさではなく、症状・合併症・中身で決めます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>最初に、嚢胞性腫瘍でないかを疑う</b>：膵炎より前から嚢胞があった、膵炎の経過が合わない、隔壁や壁の結節がある。取り違えると、腫瘍に管を入れてしまう。</li>
+          <li><b>壊死が混じるかは MRI で見る</b>：CT では、液体の中の壊死を見落とすことがある。</li>
+          <li><b>治療するのは、感染・閉塞・続く症状があるとき</b>：日本は、増大傾向ならドレナージも検討する。時期はふつう発症4週以降。感染した壊死で、保存的治療をしても臓器不全や敗血症が続くなら、4週を待たない（日本 弱・低）。</li>
+          <li><b>処置の前に、造影CT で仮性動脈瘤を探す</b>：見つかれば、先に塞栓を相談する。</li>
+          <li><b>無症状の被包化壊死は、画像で見つけてから3か月を特に注意してみる</b>：54例の観察研究では、59.2% が見つけてから12か月以内に処置を要し、多くは3か月以内だった。1施設の成績で、もっと低い報告もある。</li>
+        </ul>
+      </div>
+      <!--FLOW:coll--><figure class="fc fc--ch" id="fcColl"><figcaption class="fc__cap"><b>危険な所見と腫瘍を先に除き、症状があれば治療する</b><span>大きさだけでは治療を決めない。日本と国際の違いは、症状のない増大の扱い。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__group"><p class="fc__or">先に見る危険な所見：1つでもあれば当日に救急へ</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">出血</span><span class="fc__sub"><span class="addrs">急な Hb 低下、吐血・下血<br>急に強くなった腹痛（腸の虚血も）、失神・ショック<br>画像で見つかった仮性動脈瘤</span></span></div><div class="fc__box"><span class="fc__t">感染</span><span class="fc__sub"><span class="addrs">発熱・悪寒、敗血症の徴候<br>貯留の中のガス</span></span></div><div class="fc__box"><span class="fc__t">閉塞</span><span class="fc__sub"><span class="addrs">黄疸に発熱（胆管炎）<br>飲めないほどの嘔吐</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>1つでもある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">救急で造影CT、入院</span><span class="fc__sub">出血は IVR、虚血は外科、感染は抗菌薬とドレナージの相談、胆管炎は急いで胆道ドレナージ</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">MRI か EUS で中身を見分ける</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">仮性嚢胞</span><span class="fc__sub"><span class="addrs">境界が明瞭で、中は均一な液体<br>膵炎のあとに新しくできた</span></span></div><div class="fc__box"><span class="fc__t">被包化壊死</span><span class="fc__sub"><span class="addrs">液体の中に固形の壊死が混じる<br>不均一・分葉、膵の外へ広がる</span></span></div><div class="fc__box"><span class="fc__t">嚢胞性腫瘍を疑う</span><span class="fc__sub"><span class="addrs">膵炎より前から嚢胞があった<br>膵炎の経過が合わない<br>隔壁・壁の結節</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>腫瘍を疑う所見がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">ドレナージせず専門施設へ</span><span class="fc__sub">EUS などで腫瘍かを先に決める</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">治療が要るかを決める</span><span class="fc__sub">仮性嚢胞か被包化壊死として</span></div><div class="fc__fork"><span>治療を考える所見で<em>（日本・国際それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（急性膵炎GL 2021・慢性膵炎GL 2021）</p><div class="fc__group"><p class="fc__or">治療を考える所見（大きさだけでは決めない）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状</span><span class="fc__sub"><span class="addrs">続く腹痛、食べられない、体重減少</span></span></div><div class="fc__box"><span class="fc__t">圧迫</span><span class="fc__sub"><span class="addrs">胆管狭窄（黄疸・胆管拡張）<br>消化管狭窄（嘔吐・早い満腹）</span></span></div><div class="fc__box"><span class="fc__t">増大・感染</span><span class="fc__sub"><span class="addrs">縮まない、大きくなっている<br>感染の疑い</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>1つでもある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">造影CT で仮性動脈瘤を探す</span> <span class="fc__cls">強い・低</span><span class="fc__sub">処置の前に。あれば先に塞栓</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">EUS 下の経消化管ドレナージ</span> <span class="fc__cls">弱い・中</span><span class="fc__sub">ふつう発症4週以降。増大だけなら検討</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">経過観察</span><span class="fc__sub">被包化壊死は見つけて3か月は特に注意</span></div><div class="fc__arrow"><span>発熱・痛み・黄疸・増大・出血</span></div><div class="fc__box fc__box--x"><span class="fc__t">図のはじめから見直す</span></div></div></div></div></div><p class="fc__foot">原典に流れ図はなく、推奨から組んだ。CT で仮性動脈瘤を探す推奨（CQ8）は血管の合併症を見つける検査としてのもので、ドレナージの前に置いたのはこのページ（ASGE 2016 も処置前の除外を求める）。急性膵炎GL は、無症状でも増大傾向ならドレナージを「検討すべき」とする（p.146）。慢性膵炎に伴う仮性嚢胞は、症状があれば径に関係なく治療の対象で、内視鏡的ドレナージが第一選択（CQ4-13、強・C）。4 cm 未満か膵内に限る無症状のものは経過観察もできる。感染した壊死で、保存的治療をしても臓器不全や敗血症が続けば、4週未満でもドレナージをする（急性膵炎GL CQ28、弱い・低）。「見つけて3か月」は54例の観察研究（Harindranath 2026）によるもので、GL の推奨ではない。体重減少や新しい糖尿病があれば、膵癌も調べる（このページの整理）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際・米国（IAP 2025・ASGE 2016）</p><div class="fc__group"><p class="fc__or">治療を考える所見（大きさの基準はない）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状</span><span class="fc__sub"><span class="addrs">続く痛み・体調不良、栄養不良</span></span></div><div class="fc__box"><span class="fc__t">圧迫</span><span class="fc__sub"><span class="addrs">消化管の閉塞、胆道の閉塞</span></span></div><div class="fc__box"><span class="fc__t">急な増大・感染</span><span class="fc__sub"><span class="addrs">急に大きくなる（ASGE だけ）<br>感染の疑い</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>1つでもある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">腫瘍と仮性動脈瘤を除く</span> <span class="fc__cls">ASGE・根拠 高</span><span class="fc__sub">瘤があれば先に塞栓</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">壁ができてからドレナージ</span> <span class="fc__cls">強・低</span><span class="fc__sub">経皮か内視鏡を、場所と技量で選ぶ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">経過観察</span><span class="fc__sub">壊死があれば見つけて3か月は特に注意</span></div><div class="fc__arrow"><span>新しい症状・出血・悪化</span></div><div class="fc__box fc__box--x"><span class="fc__t">図のはじめから見直す</span></div></div></div></div></div><p class="fc__foot">IAP は、感染の疑いがなくても、痛み・消化管閉塞・胆道閉塞・栄養不良が続く被包化壊死を介入の対象とする（Q36、強・低）。続く体調不良での介入は発症6〜8週が目安（同解説）。壁ができる時期は、IAP の推奨表では約3〜4週、本文では約4週。感染性壊死のドレナージは経皮か内視鏡のどちらか（Q41、強・高）で、両方できるなら内視鏡を好む（解説）。感染が疑われ、保存的治療が効かないときは、一部でも壁ができていれば4週未満でもドレナージしてよい（Q38、条件・低）。「見つけて3か月」は日本の列と同じ研究による。定期の CT に根拠はない（Q8 の解説）。ASGE の「高」は推奨の強さではなく根拠の質。体重減少や新しい糖尿病があれば、膵癌も調べる（このページの整理）。</p></div></div></figure><!--/FLOW:coll-->
+      <details class="more"><summary>くわしく：仮性嚢胞・被包化壊死・嚢胞性腫瘍の見分け方</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>仮性嚢胞</th><th>被包化壊死</th><th>嚢胞性腫瘍</th></tr></thead>
+          <tbody>
+            <tr><td><b>経過</b></td><td>間質性浮腫性膵炎のあと4週以降</td><td>壊死性膵炎のあと4週以降</td><td>膵炎の前から、または膵炎の既往がない</td></tr>
+            <tr><td><b>CT</b></td><td>均一な液体、明瞭な壁</td><td>不均一。液体だけに見えることもある</td><td>隔壁、壁の結節、石灰化</td></tr>
+            <tr><td><b>MRI</b></td><td>均一な T1 低・T2 高信号</td><td>不均一、分葉、厚い壁、腸間膜や傍結腸溝への広がり</td><td>内部の構造と主膵管との交通を見る</td></tr>
+            <tr><td><b>EUS</b></td><td>中はほぼ無エコー</td><td>固形の壊死が見える</td><td>壁の結節を確かめ、必要なら穿刺</td></tr>
+          </tbody></table></div>
+        <p class="derived">MRI での見分けは、日本が弱い推奨（非常に低）、国際は実践上の声明。嚢胞液のアミラーゼが 250 U/L 未満なら仮性嚢胞はほぼ否定できるが、高くても腫瘍は否定できない（欧州 2018）。腫瘍を疑ったら、精査の詳細は専門施設に任せる。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：大きさだけで決めない根拠と、資料ごとの違い</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>症状のない貯留の扱い</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本 慢性膵炎GL 2021</b></td><td>4 cm 未満か膵内に限るものは、経過観察もできる。症状があれば径に関係なく治療</td></tr>
+            <tr><td><b>日本 急性膵炎GL 2021</b></td><td>経過観察できる。消える兆しがなく増大傾向なら、ドレナージも検討</td></tr>
+            <tr><td><b>米国 ASGE 2016</b></td><td>大きさだけでは適応にしない。急に大きくなる仮性嚢胞は治療を提案（根拠の質は低）</td></tr>
+            <tr><td><b>国際 IAP 2025</b></td><td>大きさの基準の記載なし</td></tr>
+            <tr><td><b>欧州 HaPanEU 2017</b></td><td>5 cm を超えて3〜6か月消えなければ治療。同じ GL の別の解説は、無症状なら大きさによらず適応でないとし、食い違う</td></tr>
+          </tbody></table></div>
+        <p class="derived">保存的にみた68例では、重大な合併症は 9% だった（Vitas 1992、抄録）。経過観察の画像の間隔は、日本・国際とも決めていない。症状が出たら、間隔を待たずに撮る。感染も閉塞もない壊死で時期の目安が書かれているのは、国際が体調不良の続く人で発症6〜8週、米国 ASGE が、痛み・体調不良・食欲不振・体重減少が8週を超えて続くとき。<b>消化管や胆道の閉塞があれば、8週を待たない</b>（ASGE は4〜8週でも適応とする）。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：ドレナージの選び方と、金属ステントを入れたあと</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>方法</th><th>向く場面</th><th>気をつけること</th></tr></thead>
+          <tbody>
+            <tr><td><b>内視鏡（EUS 下・経消化管）</b></td><td>胃・十二指腸に接する貯留。日本は弱い推奨（中）。国際は、感染性壊死で経皮か内視鏡のどちらかを、場所と技量で選ぶとし（強・高）、両方できるなら内視鏡を好む（解説）</td><td>出血、穿孔、ステントの逸脱・埋没</td></tr>
+            <tr><td><b>経皮</b></td><td>傍結腸溝・骨盤に広がる、状態が悪く急ぐ</td><td>外瘻が残りやすい</td></tr>
+            <tr><td><b>外科</b></td><td>内視鏡・経皮で届かない、効かない</td><td>侵襲が大きい。膵石や狭窄も同時に治療するときは選択肢</td></tr>
+          </tbody></table></div>
+        <p class="derived">ステントの種類は、日本の急性膵炎GL では、壊死を取るなど追加の処置が要る人に LAMS（内腔をつなぐ金属ステント）、それ以外はプラスチックか LAMS（弱・低）。LAMS を使えるのは、講習会を受けた専門医だけ。慢性膵炎の仮性嚢胞では、日本の GL は金属ステントを第一選択として勧めていない。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>ステントを抜く時期</caption>
+          <thead><tr><th>ステント</th><th>日本</th><th>欧州・米国・国際</th></tr></thead>
+          <tbody>
+            <tr><td><b>内腔をつなぐ金属ステント（LAMS）</b></td><td>治療終了後2〜4週程度で抜くのが望ましい（急性膵炎GL の解説）</td><td>欧州 ESGE は4週以内に抜く（強・低）。IAP・AGA・ASGE は週数の記載なし</td></tr>
+            <tr><td><b>プラスチック</b></td><td>慢性膵炎の仮性嚢胞では6週以上おいて抜く</td><td>ESGE も6週以上（膵管断裂がないとき）。膵管断裂では長く留置（強・低）</td></tr>
+          </tbody></table></div>
+        <p class="derived">金属ステントを入れたら、抜く日と画像の予定をその場で決め、担当者を1人にする。抜く前の画像について、日本の GL に決まりはない。無作為化試験では、3週で CT を撮り、貯留が消えていれば抜く手順に変えたあと、有害事象の差がなくなった（Bang 2019）。留置中の急な Hb 低下、吐血・下血は、仮性動脈瘤を疑って当日に造影CT を撮る。出血は最初の3週以内にも起こる（Pawa 2023）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="vasc">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Vessels and ducts</span><span class="lg-secttl__jp">血管と膵管の合併症：遅れて起こる出血を見逃さない</span></div><span class="fd__sum fdx">急な Hb 低下、吐血・下血、急な腹痛は仮性動脈瘤として動き、動脈相を含む造影CT を当日に撮り、IVR に緊急で相談する。脾静脈だけの血栓に抗凝固薬をルーチンで使わない（国際 条件・低）。脾静脈が詰まった人の吐血は胃静脈瘤を考える。説明のつかない腹水・胸水はアミラーゼを測る。血栓と、膵管断裂・膵性腹水の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膵酵素と炎症は、近くの動脈・静脈・膵管を傷めます。出血は発症から1〜2か月たってからも起こるので、退院後の外来や救急で出会います。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>急な Hb 低下、吐血・下血、急な腹痛は、仮性動脈瘤として動く</b>：動脈相を含む造影CT を当日に撮り、IVR（血管内治療）に緊急で相談する。</li>
+          <li><b>内視鏡で出血源が見えなくても安心しない</b>：膵管を通って十二指腸乳頭から出ることがある。</li>
+          <li><b>脾静脈だけの血栓に、抗凝固薬をルーチンで使わない</b>：国際は勧めない（条件・低）。門脈・上腸間膜静脈に及べば考えてよい。</li>
+          <li><b>脾静脈が詰まった人の吐血は、胃静脈瘤を考える</b>：肝硬変がなくても起こる（左側門脈圧亢進症）。</li>
+          <li><b>説明のつかない腹水・胸水は、アミラーゼを測る</b>：膵管からの漏れでは、膵炎の既往がはっきりしないことも多い。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：仮性動脈瘤</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>時期</b></td><td>急性膵炎の前向き研究（363例）では 9% が出血し、中央値は59日目。急性膵炎の全体では 0.5〜1.2%</td></tr>
+            <tr><td><b>場所</b></td><td>脾動脈が最も多く、胃十二指腸動脈、膵十二指腸動脈が続く</td></tr>
+            <tr><td><b>慢性膵炎での頻度</b></td><td>約 10%（日本の GL）。2021年の全国調査では 3.2%</td></tr>
+            <tr><td><b>最初の検査</b></td><td>造影CT。急性膵炎の出血を見つける感度 94.7%、特異度 90%（日本の GL が引く報告）</td></tr>
+            <tr><td><b>治療</b></td><td>血管塞栓が第一選択（国際 強・低、日本も IVR が有用とする）。できない・止まらないときは手術など</td></tr>
+          </tbody></table></div>
+        <p class="derived">血行動態が不安定なら、CT を待たずに蘇生・輸血と、IVR・外科への連絡を同時に始める。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：脾静脈・門脈の血栓と、左側門脈圧亢進症</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>血栓の場所</th><th>日本</th><th>国際（IAP 2025）</th><th>国際 Delphi 2025 の賛成</th></tr></thead>
+          <tbody>
+            <tr><td><b>脾静脈だけ</b></td><td class="none">推奨の記載なし</td><td>抗凝固を勧めない（条件・低）</td><td>47.3%（合意なし）</td></tr>
+            <tr><td><b>門脈</b></td><td class="none">推奨の記載なし</td><td>使ってよい（条件・低）</td><td>89.1%</td></tr>
+            <tr><td><b>上腸間膜静脈</b></td><td class="none">推奨の記載なし</td><td>使ってよい（条件・低）</td><td>90.9%</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>抗凝固と静脈瘤で決めること</caption>
+          <thead><tr><th>決めること</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>始める前</b></td><td>仮性動脈瘤、静脈瘤、近い処置の予定を確かめる。腸の虚血を疑う症状があれば、当日に外科へ相談する</td></tr>
+            <tr><td><b>期間</b></td><td>膵炎に限った決まりはない。肝硬変のない人の新しい門脈血栓では、欧州 EASL 2026 が、できるだけ早く始めて少なくとも6か月とする（強。根拠は弱い）</td></tr>
+            <tr><td><b>薬</b></td><td>日本の直接経口抗凝固薬（DOAC）の静脈の効能は深部静脈血栓症と肺血栓塞栓症で、脾静脈・門脈の血栓は<b>適応外</b>。ワルファリンは、脂肪の吸収不全や慢性アルコール中毒で効きすぎることがある</td></tr>
+            <tr><td><b>静脈瘤の内視鏡</b></td><td>門脈血栓では、診断したときと、再開通しなければ1年後（EASL 2026 の解説）。脾静脈だけの血栓で時期を決めた推奨は見つからなかった</td></tr>
+          </tbody></table></div>
+        <p class="derived">脾静脈の閉塞か、画像で胃の周りの側副血行路があれば、消化器内科に相談する。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：膵管断裂、膵性腹水・膵性胸水</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>疑う手がかり</th><th>確かめ方</th><th>治療の考え方</th></tr></thead>
+          <tbody>
+            <tr><td><b>膵管断裂</b><span class="sub">膵の途中で主膵管が切れ、尾側の膵液が行き場を失う</span></td><td>中央部の壊死の尾側に生きた膵が残る、くり返す貯留、続く外瘻、尾側だけの膵炎</td><td>MRCP、EUS</td><td>日本は、症状がある人と再発が心配な人に、ERCP での膵管の評価と経乳頭的な処置を提案（弱・非常に低）。国際は、無症状なら治療せず、症状があり保存的治療で不十分なら内視鏡を先に（条件・低）</td></tr>
+            <tr><td><b>膵性腹水・胸水</b></td><td>慢性の飲酒、原因不明の腹水、くり返す左胸水</td><td>穿刺液のアミラーゼと蛋白が著しく高い。MRCP で漏れを探す</td><td>日本は膵管ステントを第一選択に提案（弱・C）。3〜6週で効かなければ手術</td></tr>
+          </tbody></table></div>
+        <p class="derived">穿刺液のアミラーゼの境目を決めた一次資料は、見つからなかった。血清アミラーゼは高いとは限らない。オクトレオチドは、膵性腹水・膵液瘻には日本で適応外。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosing chronic pancreatitis</span><span class="lg-secttl__jp">慢性膵炎の診断：膵癌を先に考え、画像で確かめる</span></div><span class="fd__sum fdx">くり返す上腹部痛・背部痛、体重減少、脂肪便、新しい糖尿病で疑う。膵癌を先に考え、超音波か CT から、MRCP、EUS の順に見る。日本は、画像の確診所見だけで確診とし、準確診所見は痛み・膵酵素・外分泌の異常が2つ以上で確診、早期は飲酒歴なども含む3つ以上と画像で決める。国際合意は、今の画像だけでは早期を診断できないとする。流れ図と、画像、原因、鑑別の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>慢性膵炎では、くり返す炎症で膵臓が線維に置きかわり、膵管が広がったり詰まったりします。血液の膵酵素は当てにならないので、形の変化を画像で探します。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>疑うのは、くり返す上腹部痛・背部痛、体重減少、脂肪便、新しい糖尿病</b>：痛みのない慢性膵炎もある。</li>
+          <li><b>膵酵素の低下は、あれば手がかりになる</b>：特異度は 92〜98% と高いが、感度は 20〜32% と低い。正常でも否定しない。</li>
+          <li><b>画像は、超音波か CT から始め、MRCP、EUS の順に細かく見る</b>：石は CT、膵管は MRCP、早い変化は EUS が見やすい。</li>
+          <li><b>日本には「早期慢性膵炎」の基準がある</b>：国際合意は、今の画像だけでは早期を診断できないとする。</li>
+          <li><b>原因を必ず探す</b>：飲酒と喫煙のほか、若い発症では遺伝、膵腫大では自己免疫性膵炎を考える。</li>
+        </ul>
+      </div>
+      <figure class="dgm" id="dgmDuct"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>石で詰まると、その上流の膵管が広がる。腫瘤でも同じ形になる</b><span>模式図。慢性膵炎GL 2021（p.22〜31）は、膵石は CT、膵管は MRCP、早期の細かい変化は EUS が見やすいとする</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="膵石の模式図。膵頭部の主膵管が石で詰まり、尾側の膵管が広がり、膵の実質がやせている"><path class="ch" d="M24 66C22 46 44 40 58 53C78 61 104 46 146 40C153 40 153 50 146 53C112 60 92 77 64 80C54 98 28 98 24 66z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 54 69" style="fill:none;stroke:var(--lg-green);stroke-width:2;stroke-linecap:round"/><path d="M62 67C88 60 112 50 142 46" style="fill:none;stroke:var(--lg-green);stroke-width:7;stroke-linecap:round"/><circle cx="58" cy="68" r="5" style="fill:var(--lg-ink)"/><text x="8" y="22">十二指腸</text><text x="58" y="122" class="e">膵石</text><path class="thin" d="M46 112L56 76"/><text x="84" y="28">広がった膵管</text></svg><b>膵石と上流の拡張</b><span>石で膵液がせき止められ、尾側の膵管が広がる</span><em class="dgm__chip" data-pre="見る検査：">CT と MRCP</em><small>石は CT、膵管は MRCP で見る</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="びまん性石灰化の模式図。膵全体に石灰化が散らばり、主膵管が不規則になっている"><path class="ch" d="M24 66C22 46 44 40 58 53C78 61 104 46 146 40C153 40 153 50 146 53C112 60 92 77 64 80C54 98 28 98 24 66z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 70 60 67C76 66 84 58 98 57C116 52 124 48 142 46" style="fill:none;stroke:var(--lg-green);stroke-width:3;stroke-linecap:round"/><circle cx="36" cy="62" r="2.6" style="fill:var(--lg-ink)"/><circle cx="44" cy="84" r="2.6" style="fill:var(--lg-ink)"/><circle cx="58" cy="58" r="2.4" style="fill:var(--lg-ink)"/><circle cx="74" cy="73" r="2.6" style="fill:var(--lg-ink)"/><circle cx="92" cy="66" r="2.2" style="fill:var(--lg-ink)"/><circle cx="108" cy="47" r="2.2" style="fill:var(--lg-ink)"/><circle cx="124" cy="54" r="2.2" style="fill:var(--lg-ink)"/><circle cx="138" cy="41" r="2" style="fill:var(--lg-ink)"/><text x="8" y="22">十二指腸</text><text x="60" y="122">膵全体の石灰化</text></svg><b>びまん性の石灰化</b><span>膵全体に石があり、実質はやせる</span><em class="dgm__chip" data-pre="見る検査：">CT</em><small>進んだ慢性膵炎。確診所見になる</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="早期の変化の模式図。主膵管はほぼ保たれ、分枝膵管の拡張と点状の高エコーだけがある"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:2.4;stroke-linecap:round"/><path d="M72 65L68 54" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><path d="M92 60L98 74" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><path d="M114 52L108 42" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><path d="M36 60h5" style="stroke:var(--lg-text-faint);stroke-width:2"/><path d="M44 88h5" style="stroke:var(--lg-text-faint);stroke-width:2"/><path d="M78 78h5" style="stroke:var(--lg-text-faint);stroke-width:2"/><path d="M126 42h5" style="stroke:var(--lg-text-faint);stroke-width:2"/><text x="8" y="22">十二指腸</text><text x="40" y="122">分枝拡張と高エコー</text></svg><b>早期の変化</b><span>主膵管は保たれ、分枝だけが変わる</span><em class="dgm__chip" data-pre="見る検査：">EUS と MRCP</em><small>加齢や飲酒でも似た所見が出る</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="膵癌の模式図。膵頭部の腫瘤で主膵管が途絶え、尾側の膵管が広がっている"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C30 75 38 74 44 73" style="fill:none;stroke:var(--lg-green);stroke-width:2;stroke-linecap:round"/><path d="M72 65C92 59 114 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:7;stroke-linecap:round"/><ellipse cx="58" cy="70" rx="13" ry="12" style="fill:color-mix(in srgb, var(--lg-amber) 55%, #fff);stroke:var(--lg-amber);stroke-width:1.2"/><text x="8" y="22">十二指腸</text><text x="50" y="122">腫瘤</text><path class="thin" d="M58 111V84"/><text x="100" y="26">途絶と拡張</text></svg><b>膵癌による途絶</b><span>石がないのに膵管が急に途絶える</span><em class="dgm__chip is-hot" data-pre="見る検査：">造影CT と EUS</em><small>慢性膵炎と決めずに専門施設へ</small></li></ol></figure>
+      <!--FLOW:dx--><figure class="fc fc--ch" id="fcDx"><figcaption class="fc__cap"><b>膵癌を先に考え、画像の所見と臨床の項目で決める</b><span>日本は所見の組み合わせで確診・準確診・早期に分ける。米国は CT か MRI の所見で診断し、早期は画像だけでは決めない。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__group"><p class="fc__or">疑う手がかり</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">痛み</span><span class="fc__sub"><span class="addrs">くり返す・続く上腹部痛、背部痛</span></span></div><div class="fc__box"><span class="fc__t">吸収不良</span><span class="fc__sub"><span class="addrs">脂肪便、体重減少</span></span></div><div class="fc__box"><span class="fc__t">糖尿病</span><span class="fc__sub"><span class="addrs">新しい発症、急な悪化</span></span></div><div class="fc__box"><span class="fc__t">背景</span><span class="fc__sub"><span class="addrs">飲酒・喫煙、膵炎の既往<br>家族の膵炎、若い発症</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急な強い痛み・発熱・ショック？</span><small>吐血・下血も</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">急性腹症として救急へ</span><span class="fc__sub">急性膵炎・穿孔・出血・虚血・大動脈・胆管炎</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>黄疸・体重減少・新しい糖尿病？</span><small>血糖の急な悪化、腫瘤、膵管の途絶も</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">膵癌を先に調べる</span><span class="fc__sub">造影CT か MRI、EUS。消化器内科へ</span></div></div></div><div class="fc__arrow"><span>どちらでも</span></div><div class="fc__box"><span class="fc__t">膵臓の画像を撮る</span><span class="fc__sub">膵酵素が正常でも否定しない</span></div><div class="fc__fork"><span>画像の所見で<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（臨床診断基準2019）</p><div class="fc__box"><span class="fc__t">超音波・CT、続いて MRCP か EUS</span><span class="fc__sub">MRCP・EUS は弱・B</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">画像の所見</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">確診所見</span> <span class="fc__cls">どれか</span><span class="fc__sub"><span class="addrs">膵管の中の結石<br>膵全体の複数・びまん性の石灰化<br>MRCP/ERCP：主膵管の不規則な拡張＋膵全体の分枝の不規則な拡張<br>ERCP：主膵管が石などで詰まるか狭くなり、乳頭側の主膵管と分枝が不規則に拡張</span></span></div><div class="fc__box"><span class="fc__t">準確診所見</span> <span class="fc__cls">どれか</span><span class="fc__sub"><span class="addrs">MRCP/ERCP：膵全体の分枝だけ、または主膵管だけの不規則な拡張、蛋白栓<br>CT：主膵管のびまん性の不規則な拡張＋変形・萎縮<br>US/EUS：石か蛋白栓らしい高エコー、または主膵管の不規則な拡張＋変形・萎縮</span></span></div><div class="fc__box"><span class="fc__t">早期の所見</span> <span class="fc__cls">どちらか</span><span class="fc__sub"><span class="addrs">EUS：点状・索状高エコー、分葉エコー、主膵管境界高エコー、分枝膵管拡張のうち2つ以上（はじめの2つのどちらかを含む）<br>MRCP/ERCP：3本以上の分枝膵管の不規則な拡張</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">臨床の項目（番号は診断基準のもの）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">痛み・酵素・外分泌</span> <span class="fc__cls">③④⑤</span><span class="fc__sub"><span class="addrs">③ くり返す上腹部痛か背部痛<br>④ 膵酵素の異常が連続して複数回<br>⑤ PFD 試験の排泄率 70%以下</span></span></div><div class="fc__box"><span class="fc__t">原因・既往</span> <span class="fc__cls">⑥⑦</span><span class="fc__sub"><span class="addrs">⑥ 1日 60 g 以上の飲酒の継続か、膵炎関連遺伝子異常<br>⑦ 急性膵炎の既往</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>確診所見がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">慢性膵炎 確診</span><span class="fc__sub">原因・合併症・機能を調べる</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>準確診所見がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">③④⑤の2つ以上なら確診</span><span class="fc__sub">1つ以下なら準確診</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">早期の所見＋③〜⑦の3つ以上</span><span class="fc__sub">早期慢性膵炎</span></div><div class="fc__arrow"><span>満たさない</span></div><div class="fc__box fc__box--x"><span class="fc__t">ほかの病気を探し直す</span><span class="fc__sub">疑いが残れば EUS、2〜3か月後に再検</span></div></div></div></div></div><p class="fc__foot">どの判定でも、膵癌と IPMN（膵管内乳頭粘液性腫瘍）との鑑別が先（診断基準の注1）。組織の所見（②）でも確診・準確診になる。③〜⑦が3つ以上あるのに画像の所見がなければ疑診例で、EUS を含む画像診断が望ましい。早期の所見に③〜⑦が2つだけなら早期慢性膵炎疑診例で、注意深い経過観察が要る（どちらもほかの病気を否定したうえで）。2〜3か月後の再検は慢性膵炎GL 2021 の図による。同じ GL の図は、臨床の項目に別の番号を付けている。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・国際（ACG 2020・国際合意 2018）</p><div class="fc__box"><span class="fc__t">CT か MRI</span> <span class="fc__cls">強・低</span><span class="fc__sub">最初の画像</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>石灰化・萎縮・膵管の変化がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">慢性膵炎</span><span class="fc__sub">原因と合併症を調べる</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">EUS</span> <span class="fc__cls">強・低</span><span class="fc__sub">疑わしさが残るときだけ</span></div><div class="fc__arrow"><span>決まらなければ</span></div><div class="fc__box"><span class="fc__t">セクレチン負荷 MRCP</span> <span class="fc__cls">条件・低</span><span class="fc__sub">日本では製剤がなく難しい</span></div><div class="fc__arrow"><span>なお決まらなければ</span></div><div class="fc__box"><span class="fc__t">組織は最後の手段</span> <span class="fc__cls">条件・最低</span><span class="fc__sub">疑いが強い人だけ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box fc__box--x"><span class="fc__t">早期は画像だけでは決めない</span><span class="fc__sub">国際合意 2018</span></div><p class="fc__foot">米国には点数や項目の数で決める基準がない。国際合意は「早期」を診断する基準をまだ作れないとし、日本の早期慢性膵炎とは考え方が違う。便中エラスターゼは膵機能の評価で、慢性膵炎の診断では補助。</p></div></div></figure><!--/FLOW:dx-->
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>日本：慢性膵炎臨床診断基準2019 の項目</caption>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 特徴的な画像所見</b></td><td>確診所見と準確診所見（流れ図の上の箱）</td></tr>
+          <tr><td><b>② 特徴的な組織所見</b></td><td>膵実質の脱落と線維化。小葉が結節状なら確診所見</td></tr>
+          <tr><td><b>③ 痛み</b></td><td>反復する上腹部痛または背部痛</td></tr>
+          <tr><td><b>④ 膵酵素の異常</b></td><td>血中で上昇か低下、尿中で上昇が、連続して複数回</td></tr>
+          <tr><td><b>⑤ 膵外分泌障害</b></td><td>BT-PABA（PFD）試験の6時間排泄率が 70%以下。複数回の確認が望ましい</td></tr>
+          <tr><td><b>⑥ 飲酒・遺伝子</b></td><td>純エタノールで1日 60 g 以上の持続する飲酒歴、または膵炎関連遺伝子異常（PRSS1、SPINK1）</td></tr>
+          <tr><td><b>⑦ 既往</b></td><td>急性膵炎の既往</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：判定のしかたと、早期慢性膵炎の EUS 所見</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>判定</th><th>条件</th></tr></thead>
+          <tbody>
+            <tr><td><b>確診</b></td><td>①か②の確診所見。または、①か②の準確診所見と、③④⑤のうち2項目以上</td></tr>
+            <tr><td><b>準確診</b></td><td>①か②の準確診所見</td></tr>
+            <tr><td><b>早期慢性膵炎</b></td><td>③〜⑦の3項目以上と、早期の画像所見</td></tr>
+            <tr><td><b>疑診例</b></td><td>①②も早期の画像所見もなく、③〜⑦が3項目以上で、ほかの病気が否定される。EUS を含む画像診断が望ましい</td></tr>
+            <tr><td><b>早期慢性膵炎疑診例</b></td><td>③〜⑦が2項目だけで早期の画像所見があり、ほかの病気が否定される。注意深く経過をみる</td></tr>
+          </tbody></table></div>
+        <p class="derived">早期の EUS 所見は、1）点状または索状高エコー、2）分葉エコー、3）主膵管境界高エコー、4）分枝膵管拡張の4項目。1）か 2）を含む2項目以上で陽性とする。MRCP・ERCP では、3本以上の分枝膵管の不規則な拡張。自己免疫性膵炎と閉塞性膵炎は、治療で戻ることがあるので、日本の基準では慢性膵炎と別に扱う。早期の人が必ず進むわけではない。日本の GL は、旧基準の早期から確実な慢性膵炎へ進んだのは 5% 程度とする。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：画像の使い分け</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>見えるもの</th><th>感度・特異度</th><th>弱点</th></tr></thead>
+          <tbody>
+            <tr><td><b>腹部超音波</b></td><td>石、膵管拡張、萎縮</td><td>感度 67%</td><td>体型とガスで見えないことがある</td></tr>
+            <tr><td><b>CT</b></td><td>石灰化、萎縮、合併症、腫瘤</td><td>75%・91%</td><td>早い変化は見えにくい</td></tr>
+            <tr><td><b>MRI・MRCP</b></td><td>主膵管と分枝の形、嚢胞</td><td>78%・96%</td><td>石は CT に劣る。正常でも軽い変化は否定できない</td></tr>
+            <tr><td><b>EUS</b></td><td>実質と膵管の細かい変化、小さい腫瘤</td><td>81%・90%</td><td>術者による差。加齢・飲酒でも似た所見が出る</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本は病期の判定に画像検査を強く勧め（C）、診断では MRCP と EUS をどちらも弱く勧める（B）。米国は CT か MRI を最初に強く推奨し（低）、EUS は疑いが残るときに限る。ERCP は診断だけの目的では慎重に考える（ERCP 後膵炎が 2.6〜15.1%）。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：原因の早見表（TIGAR-O の枠組み）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>区分</th><th>原因</th><th>確かめること</th></tr></thead>
+          <tbody>
+            <tr><td><b>T 中毒・代謝</b></td><td>アルコール、喫煙、高TG血症、高Ca血症、薬、末期腎不全</td><td>純エタノール量、喫煙年数、空腹時 TG、Ca</td></tr>
+            <tr><td><b>I 特発性</b></td><td>若年発症（35歳より前）と遅い発症</td><td>ほかの原因を除いたか</td></tr>
+            <tr><td><b>G 遺伝</b></td><td>PRSS1、SPINK1、CFTR、CTRC</td><td>若い発症、家族の膵炎</td></tr>
+            <tr><td><b>A 自己免疫</b></td><td>1型・2型の自己免疫性膵炎</td><td>膵腫大、IgG4、膵外の病変</td></tr>
+            <tr><td><b>R 再発性・重症急性膵炎</b></td><td>急性膵炎のくり返し、壊死のあと</td><td>回数と時期</td></tr>
+            <tr><td><b>O 閉塞性</b></td><td>膵管狭窄、膵石、腫瘤、膵管癒合不全</td><td>膵癌・IPMN（膵管内乳頭粘液性腫瘍）</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の2021年の全国調査では、アルコール性 69.6%、特発性 24.3%。喫煙は、慢性膵炎の発症を約2.3倍にする（日本の GL）。遺伝学的検査を考えるのは、日本では若年発症や家族歴があり原因が分からない人。米国は、原因不明、とくに若い人に強く勧める（低）。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：鑑別と、自己免疫性膵炎を疑うとき</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>病気</th><th>手がかり</th><th>先にする検査</th></tr></thead>
+          <tbody>
+            <tr><td><b>膵癌</b></td><td>体重減少、黄疸、新しい糖尿病、膵管の急な途絶</td><td>造影CT、EUS と組織</td></tr>
+            <tr><td><b>自己免疫性膵炎</b></td><td>軽い腹痛、動揺する黄疸、膵のびまん性腫大、上流の拡張が乏しい細い膵管、唾液腺の腫れ</td><td>IgG4、MRI、EUS と組織</td></tr>
+            <tr><td><b>IPMN</b></td><td>不規則でない膵管拡張、分枝の嚢胞</td><td>MRCP、EUS</td></tr>
+            <tr><td><b>消化性潰瘍</b></td><td>NSAIDs、食事との関係、黒色便</td><td>上部内視鏡</td></tr>
+            <tr><td><b>胆道疾患</b></td><td>食後の右上腹部痛、肝胆道系酵素の上昇</td><td>腹部超音波、MRCP</td></tr>
+            <tr><td><b>腸間膜虚血</b></td><td>食後の痛み、食べるのが怖くなり体重が減る、動脈硬化。急な強い痛みは救急へ</td><td>造影CT（動脈相）</td></tr>
+            <tr><td><b>機能性の腹痛</b></td><td>画像も栄養も正常、警告症状なし</td><td>ほかの病気を除いてから</td></tr>
+          </tbody></table></div>
+        <p class="derived">自己免疫性膵炎：IgG4 135 mg/dL 以上は日本の診断基準の1項目だが、高いだけでは膵癌を否定できず、低くても自己免疫性膵炎を否定できない。日本の GL と診断基準は、EUS 下の穿刺などで悪性を除いてからステロイドを使うよう求め、診断のための安易なステロイド投与を避けるとする。膵腫大か細い膵管に、黄疸・IgG4 高値・膵外の病変のどれかがあれば、ステロイドを始めずに、組織を採れる施設へ紹介する（紹介の組み合わせはこのページの整理）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="pain">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pain</span><span class="lg-secttl__jp">痛みの治療：変化は調べ、続く痛みは早めに外科と相談する</span></div><span class="fd__sum fdx">急な強い痛み・出血・発熱は当日に救急で造影CT。痛みの性質が変わったら、鎮痛薬を増やす前に合併症と膵癌を探す。続く痛みは早めに外科と相談し、内視鏡治療を2〜3年以上くり返さない（日本 弱・C）。強オピオイドは内視鏡も手術も向かない人に限る。膵酵素薬は痛みのためには使わない（日本 弱・C、米国 条件・低）。流れ図と、鎮痛薬の量の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>痛みは、膵管の圧、炎症、神経の過敏が重なって起こります。長く続くと神経の過敏が残り、あとから膵管の圧を下げても取れにくくなると考えられています。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>痛みが急に変わったら、鎮痛薬を増やす前に合併症と膵癌を探す</b>：仮性動脈瘤、急性増悪、仮性嚢胞、胆管・十二指腸の狭窄、潰瘍。</li>
+          <li><b>禁酒と禁煙は、痛みの治療でもある</b>：日本は禁煙指導を強く推奨する（強・C）。</li>
+          <li><b>内視鏡治療を2〜3年以上くり返さない</b>（弱・C）：日本は1〜2年以内に限って行うとし、効かなければ手術を強く推奨する（強・B）。</li>
+          <li><b>強オピオイドは最後</b>：内視鏡も手術も向かない人に限る。始める前に外科の意見を聞く。</li>
+          <li><b>膵酵素薬は、痛みのためには使わない</b>（日本 弱・C、米国 条件・低）。</li>
+        </ul>
+      </div>
+      <!--FLOW:pain--><figure class="fc fc--ch" id="fcPain"><figcaption class="fc__cap"><b>急な変化は合併症と膵癌を探し、続く痛みは早めに外科と相談する</b><span>日本は薬 → 内視鏡 → 手術の順。米国は、膵管が詰まっているなら内視鏡の前に外科の評価を勧める。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__group"><p class="fc__or">痛みが急に変わったら、先に探すもの</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">出血・穿孔・虚血</span><span class="fc__sub"><span class="addrs">仮性動脈瘤（Hb 低下、吐血・下血、画像で発見）<br>消化性潰瘍・穿孔、腸の虚血</span></span></div><div class="fc__box"><span class="fc__t">膵炎・嚢胞</span><span class="fc__sub"><span class="addrs">急性増悪<br>仮性嚢胞とその感染（発熱）</span></span></div><div class="fc__box"><span class="fc__t">狭窄</span><span class="fc__sub"><span class="addrs">胆管狭窄（黄疸・発熱）<br>十二指腸狭窄（嘔吐）</span></span></div><div class="fc__box"><span class="fc__t">膵癌</span><span class="fc__sub"><span class="addrs">体重減少、背部痛の増強<br>新しい糖尿病・急な悪化</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急な強い痛み・出血・発熱？</span><small>黄疸・嘔吐・ショック・仮性動脈瘤も</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">当日に救急で造影CT</span><span class="fc__sub">見つけた合併症の治療を先に</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>痛みが変わった・やせてきた？</span><small>新しい糖尿病・血糖の急な悪化も</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">膵癌を疑って画像を撮り直す</span><span class="fc__sub">造影CT か MRI、EUS。消化器内科へ</span></div></div></div><div class="fc__arrow"><span>どちらでも</span></div><div class="fc__box"><span class="fc__t">禁酒・禁煙の支援を続ける</span><span class="fc__sub">日本は禁煙指導を強く推奨（強・C）</span></div><div class="fc__fork"><span>痛みが続くとき<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（慢性膵炎GL 2021）</p><div class="fc__box"><span class="fc__t">アセトアミノフェン・NSAIDs</span><span class="fc__sub">NSAIDs は適応外。量は薬の表へ</span></div><div class="fc__arrow"><span>効かない</span></div><div class="fc__box"><span class="fc__t">弱オピオイド</span> <span class="fc__cls">弱・C</span><span class="fc__sub">トラマドールなど。便秘と依存に注意</span></div><div class="fc__arrow"><span>効かない・手放せない</span></div><div class="fc__q"><span>主膵管に膵石・狭窄がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">内視鏡治療（＋ESWL）</span><span class="fc__sub">長く反復しない。1〜2年以内</span></div><div class="fc__arrow"><span>無効・再発</span></div><div class="fc__box"><span class="fc__t">手術</span> <span class="fc__cls">強・B</span><span class="fc__sub">早い時期から外科と相談</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">手術を外科と検討</span><span class="fc__sub">膵頭部などに病変が限るとき</span></div><div class="fc__arrow"><span>適応がなければ</span></div><div class="fc__box"><span class="fc__t">強オピオイド</span> <span class="fc__cls">弱・D</span><span class="fc__sub">登録医・確認書。神経叢ブロックは短期</span></div></div></div></div></div><p class="fc__foot">GL の治療の図（xvii〜xix頁）と CQ から組んだ。GL は NSAIDs から始める。アセトアミノフェンを先に置いたのは、慢性膵炎の痛みに使える効能があり、NSAIDs が適応外で腎障害・潰瘍の危険があるため（このページの判断）。手術は、発症3年以内・内視鏡5回以内・オピオイドを使う前に成績が良いという報告がある（CQ4-5 の解説、CQ5-2）。内視鏡も手術もできなければ強オピオイドを考える。痛みがなければ、狭窄や膵石に内視鏡治療はしない（CQ5-1、弱・C）。過去に石や狭窄による痛みや急性膵炎があった人は対象になる（同解説）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（ACG 2020・AGA 2022・ASGE 2024）</p><div class="fc__box"><span class="fc__t">非オピオイドの鎮痛薬から</span><span class="fc__sub">オピオイドは他を尽くしたあとだけ</span></div><div class="fc__arrow"><span>続く</span></div><div class="fc__q"><span>主膵管が石・狭窄で詰まっている？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">内視鏡の前に外科の評価</span> <span class="fc__cls">条件・低〜中</span><span class="fc__sub">ASGE。AGA も長期の痛みは手術を優先</span></div><div class="fc__arrow"><span>手術できない・望まない</span></div><div class="fc__box"><span class="fc__t">内視鏡・ESWL</span> <span class="fc__cls">条件・低〜中</span><span class="fc__sub">ACG は先に行うのも妥当とする</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">抗酸化薬を考えてよい</span> <span class="fc__cls">条件・中</span><span class="fc__sub">利益は限られる</span></div><div class="fc__arrow"><span>なお続く</span></div><div class="fc__box"><span class="fc__t">腹腔神経叢ブロック</span> <span class="fc__cls">条件・最低</span><span class="fc__sub">AGA は定例にしない</span></div></div></div></div></div><p class="fc__foot">ACG の強さは GRADE。AGA の Clinical Practice Update は強さを付けていない。痛みのために膵酵素を使うことは、ACG も日本も勧めない。閉塞があるときの手術は、ACG も内視鏡で不十分なら強く推奨する（強・中）。</p></div></div></figure><!--/FLOW:pain-->
+      <details class="more"><summary>くわしく：鎮痛薬の段階と日本の量</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（主な商品名）</th><th>日本の添付文書の量</th><th>慢性膵炎の痛みへの効能と注意</th></tr></thead>
+          <tbody>
+            <tr><td><b>アセトアミノフェン</b>（カロナール）</td><td>1回 300〜1,000 mg、4〜6時間以上あけ、1日 4,000 mg まで</td><td>使える。重篤な肝障害には禁忌。空腹時は避ける。飲酒の多い人と低栄養の人は肝障害に注意し、少ない量から。1日 1,500 mg を超えて長く使うときは肝機能を測る</td></tr>
+            <tr><td><b>NSAIDs</b>（ロキソニン、ボルタレン、セレコックス）</td><td>このページで扱わない</td><td><b>適応外</b>。日本の GL は最初の薬に挙げる。潰瘍、腎障害に注意</td></tr>
+            <tr><td><b>トラマドール</b>（トラマール OD）</td><td>1回 25 mg から。1日 100〜300 mg を4回に分け、1日 400 mg まで。75歳以上は 300 mg まで</td><td>非オピオイドで治療困難な慢性疼痛に使える。4週で効かなければ見直す。便秘、眠気、依存</td></tr>
+            <tr><td><b>オキシコドン徐放</b>（オキシコンチン TR）</td><td>1日 10 mg から、10〜60 mg を2回に分ける</td><td>ほかの鎮痛薬で治療困難な中等度〜高度の慢性疼痛に使える。講習を終えた医師が、確認書を交わして処方する。<b>膵炎では症状が悪化するおそれ</b>（特定の背景の注意）</td></tr>
+          </tbody></table></div>
+        <p class="derived"><b>飲酒量を減らすナルメフェン（セリンクロ）は、オピオイドと併用禁忌</b>。投与中と中止後1週間以内は使えない。オピオイドには、便秘、痛みへの過敏、膵癌の痛みを隠すという問題もある。始めるなら目標と見直しの日を決める。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：神経の痛みの薬と、日本と海外で位置づけが違う薬</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>日本</th><th>海外と試験</th></tr></thead>
+          <tbody>
+            <tr><td><b>プレガバリン</b>（リリカ）</td><td>GL は鎮痛補助薬を推奨する根拠に乏しいとする。神経障害性疼痛と診断したときの効能：1日 150 mg から、300 mg へ増やし、600 mg まで。腎機能で減量</td><td>3週の試験で痛みが軽くなった（64例、抄録）。眠気・ふらつき</td></tr>
+            <tr><td><b>ミロガバリン</b>（タリージェ）</td><td>神経障害性疼痛の効能：1回 5 mg を1日2回から、1回 15 mg を1日2回まで。腎機能で減量</td><td class="none">慢性膵炎の試験は未確認</td></tr>
+            <tr><td><b>カモスタット</b>（フオイパン）</td><td>蛋白分解酵素阻害薬を提案（弱・D、無作為化試験なし）。効能は慢性膵炎の急性症状の緩解、1日 600 mg を3回に分ける。<b>絶食・絶飲や胃液の吸引が要る重い時期には使わない</b></td><td>4週の試験で、日本の量を含めてプラセボとの差なし（TACTIC、264例。米国・ウクライナ・ロシア）</td></tr>
+            <tr><td><b>膵酵素薬</b></td><td>痛みには行わないことを提案（弱・C）。外分泌機能不全による膨満・鼓腸には、効く可能性がある</td><td>米国も勧めない（条件・低）</td></tr>
+            <tr><td><b>抗酸化薬</b></td><td class="none">推奨の記載なし</td><td>米国は考えてよい（条件・中）、欧州 2017 は使わない。差はごく小さい</td></tr>
+          </tbody></table></div>
+        <p class="derived">カモスタットは、高カリウム血症に注意して電解質を測る。デュロキセチンは、慢性膵炎の痛みには適応外。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：内視鏡治療・ESWL・手術・神経叢ブロック</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>治療</th><th>向く人</th><th>限界</th></tr></thead>
+          <tbody>
+            <tr><td><b>内視鏡治療</b></td><td>主膵管の石・狭窄で痛みがある</td><td>6〜8週で効果を見る。無症状なら行わない（弱・C）。ただし、石や狭窄によると考えられる痛みや急性膵炎を過去に起こした人は、今は無症状でも対象になる。偽の治療と比べた試験では、12週の差は小さく、24週では差がなかった（SCHOKE、106例）</td></tr>
+            <tr><td><b>ESWL</b>（体外から石を砕く）</td><td>5 mm を超える主膵管の石</td><td>妊娠、腹部大動脈瘤、著しい出血傾向、ペースメーカーでは行わない（日本 2014）</td></tr>
+            <tr><td><b>手術</b></td><td>内視鏡で効かない・再発、膵頭部の腫大、狭窄の合併、癌を否定できない</td><td>術後の膵機能の低下</td></tr>
+            <tr><td><b>腹腔神経叢ブロック</b></td><td>ほかの治療が向かない人の短期の除痛</td><td>効果は中央値10週、半年でほぼ消える。米国 AGA は定例にしない</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>手術と内視鏡を比べた無作為化試験</caption>
+          <thead><tr><th>試験</th><th>痛みの点数（低いほど軽い）</th><th>読み方</th></tr></thead>
+          <tbody>
+            <tr><td><b>ESCAPE</b>（88例、18か月）</td><td>早い手術 37、内視鏡から 49（差 −12、−22〜−2）</td><td>痛みの軽減は 58% と 39% で、有意差なし。QOL と膵機能も差なし</td></tr>
+            <tr><td><b>ESCAPE の追跡</b>（平均98か月）</td><td>33 と 51</td><td>痛みの完全消失 45% と 20%。内視鏡で効かず手術へ移った人では 12% で、はじめから手術した人（この比較では 55%）より低い</td></tr>
+          </tbody></table></div>
+        <p class="derived"><b>手術の相談を遅らせない目安</b>：発症から3年以内、内視鏡治療が5回以内、オピオイドを使う前の手術は、成績が良いという報告がある（日本の GL の解説）。日本の GL は、早期の手術が進行を遅らせる可能性があるとし、手術をするかは症状と合併症を合わせて決めるよう提案する（弱・C）。国際の疼痛指針（2017年）も、診断か症状から2〜3年以内、内視鏡5回以下、オピオイドを必要とする前の手術を弱く勧める。ドイツの指針（2022年）は、膵管がはっきり広がった人では、オピオイドを6か月以上続ける前に手術を勧める。ESCAPE の対象は主膵管が広がり、オピオイドを使い始めて間もない人なので、膵管が広がっていない人には当てはめない。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：禁酒・禁煙を支える薬</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬（商品名）</th><th>使い方</th><th>慢性膵炎で特に気をつけること</th></tr></thead>
+          <tbody>
+            <tr><td><b>アカンプロサート</b>（レグテクト）</td><td>断酒の維持。1回 666 mg を1日3回食後</td><td>重度の腎機能障害は禁忌。離脱の治療を終えてから</td></tr>
+            <tr><td><b>ナルメフェン</b>（セリンクロ）</td><td>飲酒量の低減。飲酒の1〜2時間前に 10 mg、1日1回、20 mg まで</td><td><b>オピオイドと併用禁忌</b></td></tr>
+            <tr><td><b>バレニクリン</b>（チャンピックス）</td><td>禁煙。12週。1回 0.5 mg から 1 mg を1日2回へ</td><td>運転をしない。禁煙後は、インスリンやワルファリンの効き方が変わることがある</td></tr>
+          </tbody></table></div>
+        <p class="derived">アルコール性急性膵炎のあとに慢性化した割合は、断酒した人で 13.6%、飲酒が変わらない人で 40.9% だった（日本の GL が引く報告）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="pei">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Exocrine insufficiency &amp; nutrition</span><span class="lg-secttl__jp">膵外分泌機能不全と栄養：脂肪便を待たずに疑う</span></div><span class="fd__sum fdx">慢性膵炎、膵切除後、壊死性膵炎のあとの体重減少・低栄養・膨満で疑い、脂肪便か体重減少があれば膵酵素を始める（日本 強・A。1回 600 mg を1日3回、食直後）。体重減少では膵癌の画像も急ぐ。脂肪は一律に制限しない（日本 強・D）。効かなければ、飲み方、量、胃酸、腸内細菌、ほかの病気の順に確かめる。検査と保険、日本と海外の量の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膵酵素が健康な人の10〜15%以下に減ると、脂肪と蛋白を吸収できなくなります。脂肪を控えている人は脂肪便が出ないので、便だけを頼りにすると見逃します。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>慢性膵炎、膵切除後、壊死性膵炎のあとで、体重減少・低栄養・膨満があれば疑う</b>：脂肪便がなくてもよい。</li>
+          <li><b>脂肪便か体重減少があれば、膵酵素を始める</b>（日本 強・A）。1回 600 mg を1日3回、<b>食直後</b>。</li>
+          <li><b>脂肪を一律に制限しない</b>（日本 強・D）：やせと脂溶性ビタミンの欠乏を招く。痛みの強い時期だけ、短く減らす。</li>
+          <li><b>効かないときは、飲み方から確かめる</b>：次に量、胃酸、腸内細菌、ほかの病気の順。</li>
+          <li><b>骨と脂溶性ビタミンを忘れない</b>：慢性膵炎では、骨粗鬆症が約4〜5人に1人にある。</li>
+        </ul>
+      </div>
+      <figure class="steps" id="pertSteps"><figcaption><b>膵酵素が効かないとき：飲み方から順に確かめる</b><span>量を増やす前に、正しい時に飲めているかを見る。順番は日本と米国・欧州の記載からこのページで並べた</span></figcaption><ol><li><b>飲み方</b><span class="steps__q">食事と一緒に腸へ届いているか</span><span class="steps__d">飲み忘れ、食間の服用、噛んだ・砕いた、間食のとき飲んでいない</span></li><li><b>量</b><span class="steps__q">食事の量と脂肪に足りているか</span><span class="steps__d">日本の標準は1回 600 mg。食事量と症状で増減する</span></li><li><b>酸</b><span class="steps__q">胃酸で酵素が壊れていないか</span><span class="steps__d">酸分泌抑制薬を足す（日本 弱・C。この目的では保険適用がない）</span></li><li><b>細菌</b><span class="steps__q">小腸内細菌異常増殖がないか</span><span class="steps__d">膨満・下痢が残る人。日本に効能のある抗菌薬はない</span></li><li><b>ほかの病気</b><span class="steps__q">診断が合っているか</span><span class="steps__d">セリアック病、炎症性腸疾患、感染、胆汁酸性下痢、薬、膵癌</span></li></ol></figure>
+      <details class="more"><summary>くわしく：検査の境目と、日本で使える検査</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>境目</th><th>日本の保険</th><th>誤りやすい所</th></tr></thead>
+          <tbody>
+            <tr><td><b>BT-PABA（PFD）試験</b></td><td>6時間の尿中排泄率 70%以下</td><td>あり（100点）</td><td>消化酵素薬は3日前から中止。腎・肝・腸の病気で狂う。高度の腎機能低下、急性膵炎・急性肝炎の急性期は禁忌</td></tr>
+            <tr><td><b>便 Sudan III 染色</b></td><td>脂肪滴の有無（定性）</td><td>あり</td><td>脂肪を控えていると出ない</td></tr>
+            <tr><td><b>便中エラスターゼ</b></td><td>&lt;200 µg/g が目安。&lt;100 で確からしい。100〜200 は決められない</td><td>なし</td><td>水様便・慢性下痢・過敏性腸症候群で偽陽性。軽症は見逃す。膵酵素を飲んだまま測れる</td></tr>
+            <tr><td><b>便中脂肪排泄量</b></td><td>日本：脂肪 40〜70 g/日の食事で 5 g/日以上。欧米：100 g/日で 7 g/日以上</td><td>GL では保険未収載</td><td>蓄便が難しい</td></tr>
+          </tbody></table></div>
+        <p class="derived">血中エラスターゼ1 は別の検査で、外分泌の機能は分からない。日本の GL は、症状・栄養の指標・PFD 試験を組み合わせて診断する。欧州は、検査で決まらないとき、膵酵素への反応を参考にしてよいとする（専門家の意見）。米国 AGA は、反応での診断は当てにならないとする。画像だけでは診断しない。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：膵酵素の量と飲み方。日本と海外の違い</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>日本（リパクレオン）</th><th>欧州・米国</th></tr></thead>
+          <tbody>
+            <tr><td><b>始める量</b></td><td>1回 600 mg を1日3回。リパーゼとして1回 40,000〜64,000 FIP単位（製剤の規格からの計算）</td><td>1食 40,000〜50,000 単位</td></tr>
+            <tr><td><b>飲む時</b></td><td><b>食直後</b></td><td>食事の最中。カプセルが複数なら分けて飲む</td></tr>
+            <tr><td><b>間食</b></td><td class="none">添付文書に記載なし</td><td>食事の半分の量</td></tr>
+            <tr><td><b>増やし方</b></td><td>年齢、体重、食事量、食事の内容・回数で増減</td><td>脂肪便・体重を見て増やす</td></tr>
+            <tr><td><b>上限</b></td><td>数字の記載なし。国内の長期試験は1日 3,600 mg まで</td><td>米国の表示：1食 2,500 単位/kg、1日 10,000 単位/kg、脂肪 1 g あたり 4,000 単位</td></tr>
+            <tr><td><b>禁忌</b></td><td>成分とブタ蛋白質への過敏症</td><td>米国の表示に禁忌の記載なし（ブタ由来の過敏症は注意）</td></tr>
+          </tbody></table></div>
+        <p class="derived">リパーゼは FIP 単位と USP 単位が同じとされる（欧州 2017）ので、日本の標準量は海外の開始量と同じくらいになる。海外の「食事の最中に飲む」は、日本の用法と違う。噛まず、砕かず、口の中に残さない。パンクレアチンなどの古い消化酵素薬は、リパーゼの力がずっと弱い（リパクレオンは約8.4倍）。酸分泌抑制薬は、膵酵素で不十分なときに足す（日本 弱・C）。はじめから全員には使わない。小腸内細菌異常増殖に効能のある抗菌薬は、日本にない（リファキシミンは適応外）。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：食事、ビタミン・微量元素、骨</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>確かめること</th><th>目安と頻度</th></tr></thead>
+          <tbody>
+            <tr><td><b>食事</b></td><td>脂肪制限をしすぎていないか</td><td>痛い時期だけ脂肪 30〜35 g/日。外分泌機能が落ちた時期は、膵酵素を飲みながら 40〜70 g/日</td></tr>
+            <tr><td><b>低栄養</b></td><td>体重の変化、BMI、筋肉量・握力、アルブミン、総コレステロール</td><td>毎回の体重。BMI だけで判断しない</td></tr>
+            <tr><td><b>脂溶性ビタミン</b></td><td>A、D、E、K（PT）</td><td>欧州は少なくとも年1回。欠乏は A 16.8%、D 57.6%、E 29.2%。日本は、膵酵素の補充のあとに、必要に応じて補ってよいとする</td></tr>
+            <tr><td><b>ほかの栄養素</b></td><td>B12、葉酸、鉄、亜鉛、Mg、セレン</td><td>少なくとも年1回。低値か欠乏の症状があれば補い、吸収不良と分かっている人にも補充を提案する（欧州 ESPEN）。飲酒の多い人はビタミンB1 の不足も考える</td></tr>
+            <tr><td><b>骨密度</b></td><td>DXA。骨粗鬆症 23.4%、骨減少 39.8%</td><td>日本はスクリーニングを有用とし、間隔の記載なし。米国 AGA は診断時と1〜2年ごと、欧州は2年ごと</td></tr>
+          </tbody></table></div>
+        <p class="derived">極端な低栄養の人に栄養を急に入れるときは、<a href="../内科Overview/FD-22_リフィーディング症候群.html">リフィーディング症候群</a>に注意する。25-OH ビタミンD とセレンは保険で測れる条件が限られ、慢性膵炎というだけでは対象にならない。亜鉛製剤は、アミラーゼ・リパーゼを上げることがある。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="dm">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pancreatogenic diabetes</span><span class="lg-secttl__jp">膵性糖尿病：低血糖を避けながら治療する</span></div><span class="fd__sum fdx">慢性膵炎では年1回、血糖と HbA1c を調べる（米国 E、欧州 1C）。インスリンが足りない人はインスリンで治療し（日本 強・C）、低血糖を避けることを優先する。HbA1c 7.5% が指標になりうる（日本）。慢性膵炎や急性膵炎のあとの人の新しい糖尿病と急な悪化は、膵癌を疑い、ほかに症状がなくても急いで膵の画像を撮る。薬ごとの位置づけと注意、見分け方の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膵性糖尿病では、血糖を下げるインスリンと、上げるグルカゴンが両方減ります。高血糖になりやすいのに、下がり始めると止まりにくくなります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>2型と決める前に、膵臓の病気を思い出す</b>：膵炎の既往、やせ、脂肪便、膵の画像の異常、膵島自己抗体が陰性。</li>
+          <li><b>慢性膵炎では年1回、血糖と HbA1c を調べる</b>（米国 E、欧州 1C）。</li>
+          <li><b>インスリンが足りない人は、インスリンで治療する</b>（日本 強・C）。インスリン抵抗性が疑われるか、分泌が保たれている人には、経口薬も使える（弱・D）。</li>
+          <li><b>目標は高めに置く</b>：日本の GL は、HbA1c 7.5% が指標になりうるとする。低血糖を避けることを優先する。</li>
+          <li><b>目・腎臓・神経の合併症も調べる</b>：日本の GL は、2型などと同じように評価することを有用とする。眼科は少なくとも年1回、尿アルブミンと eGFR は定期的に。</li>
+          <li><b>新しい糖尿病と急な悪化は、膵癌の手がかり</b>：慢性膵炎や急性膵炎のあとの人では、ほかに症状がなくても、膵の画像を急いで撮る（慢性膵炎の人に糖尿病が出たら画像を撮るのは、ドイツ 2022 の推奨。急な悪化と、急性膵炎のあとの人にも広げ、急ぐとしたのはこのページの判断）。日本の膵癌GL は、糖尿病が新しく出た人や悪化した人に精査を提案する（弱・C）が、膵炎のない人を含めて全員に調べるという意味ではない（9章）。</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>薬ごとの位置づけと、膵炎のある人での注意</caption>
+        <thead><tr><th>薬</th><th>日本</th><th>米国・欧州と注意</th></tr></thead>
+        <tbody>
+          <tr><td><b>インスリン</b></td><td>インスリン依存状態なら強く推奨（C）。少量から</td><td>米国 ADA は、膵炎のある人で早めに考えるとする（解説）。下痢、食べられない日、飲酒で低血糖</td></tr>
+          <tr><td><b>メトホルミン</b></td><td>インスリン抵抗性が疑われるか、分泌が保たれた人で候補。<b>過度の飲酒、栄養不良、脱水、eGFR 30 未満は禁忌</b></td><td>欧州 2017 はインスリン抵抗性があるときに勧める。消化器症状で体重が減ることがある</td></tr>
+          <tr><td><b>SU薬・グリニド薬</b></td><td>慢性膵炎GL は可とするが、糖尿病GL 2024 は、β細胞機能が高度に低下した人では<b>使用してはならない</b>とする</td><td>低血糖が長引く</td></tr>
+          <tr><td><b>DPP-4 阻害薬</b></td><td>急性膵炎の注意があり、疑えば中止。膵炎の既往についての記載はない</td><td>ADA は、膵炎のある人では避けるとする（解説）</td></tr>
+          <tr><td><b>GLP-1 受容体作動薬、チルゼパチド</b></td><td>膵炎の既往は禁忌ではなく、注意が要る背景。<b>使用中に膵炎と診断されたら再投与しない</b></td><td>ADA は避けるとする（解説）。やせと食欲低下にも注意</td></tr>
+          <tr><td><b>SGLT2 阻害薬</b></td><td>インスリン不足、食事がとれない、飲酒、やせで<b>ケトアシドーシス</b>。血糖が高くなくても起こる</td><td>欧州 2017 は安全性が示されるまで処方しないとする</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：見分け方と、低血糖への備え</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>膵性糖尿病</th><th>1型</th><th>2型</th></tr></thead>
+          <tbody>
+            <tr><td><b>背景</b></td><td>慢性膵炎、膵切除、膵癌</td><td>急な発症が多い</td><td>肥満、家族歴</td></tr>
+            <tr><td><b>膵島自己抗体</b></td><td>陰性</td><td>陽性が多い</td><td>陰性</td></tr>
+            <tr><td><b>膵の画像・外分泌</b></td><td>異常がある</td><td>ふつう手がかりにならない</td><td>ふつう手がかりにならない</td></tr>
+            <tr><td><b>インスリン・グルカゴン</b></td><td>両方が減る</td><td>インスリンがほぼなくなる</td><td>抵抗性と分泌低下</td></tr>
+          </tbody></table></div>
+        <p class="derived">HbA1c が 6.5% 未満でも否定できず、空腹時血糖で確かめ、疑わしければ 75 g 負荷試験を行う（欧州 1A・1B）。日本の GL は、尿中C-ペプチド 20 µg/日以下か、グルカゴン負荷での C-ペプチドの増加 1.0 ng/mL 未満を、インスリン依存の目安とする。グルカゴン製剤は、アルコール性低血糖や飢餓状態では効きにくいので、低血糖時のブドウ糖と、家族への説明を先に準備する。</p>
+        <p class="derived"><b>膵酵素を始めたあとは、血糖が動くことがある</b>。糖質の吸収がよくなって上がることも、低血糖が出ることもある（リパクレオンの副作用に両方の記載）。血糖への影響は報告が割れるので、開始・中止・増量のときに血糖の測定を増やす。インスリンを使う人は、特に注意する。一律のカロリー制限は行わない（日本 強・D）。</p>
+        <p class="derived">日本の糖尿病GL は、膵性糖尿病を「ケトアシドーシスになりにくい」と書く。これを、SGLT2 阻害薬が安全という意味に取らない。やせ、飲酒、インスリン不足は、この薬のケトアシドーシスの危険因子と重なる。GLP-1 受容体作動薬で膵炎の再発が増えなかったという観察研究もあるが、処方された人の違いが大きく、安全の証明にはならない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="cancer">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Do not miss cancer</span><span class="lg-secttl__jp">膵癌を見落とさない：診断から2年と、症状が変わったとき</span></div><span class="fd__sum fdx">慢性膵炎の診断から2年以内を最も警戒する。体重減少、黄疸、新しい糖尿病や急な悪化、痛みの変化があれば、すぐ画像を撮る。症状のない人の定期の画像は、日本は経過観察を提案し（弱・C）、米国は有益という根拠がないとする。遺伝性膵炎は別に考え、40歳から専門施設で年1回の検査を相談する。CA19-9 だけで判断しない。日米欧の違いとリスクの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膵癌は膵管を詰まらせて、膵炎そっくりの痛みと画像を作ります。慢性膵炎と診断してすぐの時期に膵癌が多いのは、はじめから癌だった人が混じるためと考えられます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>慢性膵炎の診断から2年以内を、いちばん警戒する</b>：日本の1,110例では、膵癌は一般の人の 6.44倍、診断から2年以内では 29.73倍だった。</li>
+          <li><b>体重減少、黄疸、新しい糖尿病や急な悪化、痛みの変化があれば、すぐ画像を撮る</b>：慢性膵炎のせいと決めない。</li>
+          <li><b>定期の画像検査は、国によって考えが違う</b>：日本は経過観察を提案し、米国は利益の根拠がないとする。どちらも間隔は決めていない。</li>
+          <li><b>遺伝性膵炎は別に考える</b>：40歳から、専門施設で年1回の検査を相談する。</li>
+          <li><b>腫瘍マーカーだけで判断しない</b>：CA19-9 は早期では上がらないことが多く、胆管が詰まると癌でなくても上がる。</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>症状のない人に、膵癌を探す定期検査をするか</caption>
+        <thead><tr><th></th><th>日本</th><th>米国・国際・欧州</th></tr></thead>
+        <tbody>
+          <tr><td><b>慢性膵炎（遺伝性でない）</b></td><td>膵癌GL 2025 は、膵癌を考えた経過観察を提案（弱・C）。慢性膵炎GL 2021 は、検査法が確立していないとする</td><td>米国 ACG は、有益という根拠がないとする。欧州 2017 に間隔の記載なし</td></tr>
+          <tr><td><b>遺伝性膵炎</b></td><td>膵癌GL 2022 の表は、40歳からの検査を強く推奨する国際合意を載せている。検査法は合意なし</td><td>40歳から年1回、MRI か EUS（ASGE 条件・低〜非常に低）。発症20年後からとする意見もある</td></tr>
+          <tr><td><b>新しい糖尿病だけ</b><span class="sub">膵炎のない人。膵炎のある人は8章</span></td><td>膵癌の可能性を考えた精査を提案（弱・C）。全員に精密検査という意味ではない</td><td>体重減少や腹痛がなければ、定例の検査は勧めない（ADA の解説）</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>くわしく：リスクの大きさと、撮る検査</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>集団</th><th>膵癌のリスク</th></tr></thead>
+          <tbody>
+            <tr><td><b>慢性膵炎（日本、2026年）</b></td><td>一般の 6.44倍（4.64〜8.90）。2年以内 29.73倍、その後 4.93倍</td></tr>
+            <tr><td><b>急性膵炎のあと（デンマーク）</b></td><td>2年以内 19.28倍、2〜5年 2.43倍、5年を超えて 2.02倍。実際の割合は、2年で 0.70%。日本の急性膵炎GL は、急性膵炎を膵癌の明らかな危険因子とはせず、膵癌が急性膵炎で始まることがあるとする</td></tr>
+            <tr><td><b>遺伝性膵炎（日本）</b></td><td>50歳までに 7.1%、70歳までに 22.8%</td></tr>
+          </tbody></table></div>
+        <p class="derived">造影CT と MRI・MRCP で腫瘤と膵管の途絶を探し、決まらなければ EUS と組織へ進む。慢性膵炎があると、EUS 下の組織検査でも癌を見逃しやすい（感度 54〜74%、欧州）。陰性でも疑いが強ければ、くり返すか手術を相談する。日本の報告では、3か月以内の間隔で検査を受けていた人のほうが生存が長かったが、28例の比較で、早く見つけた分だけ長く見える影響を除けない。診断後も飲酒を続けた人は、膵癌が多かった（HR 5.07、抄録）。血液の APOA2 アイソフォーム検査は、慢性膵炎でも異常になるので、陽性だけで癌と決めない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="long">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Long-term follow-up</span><span class="lg-secttl__jp">長期フォローと紹介：毎回と年1回に分けて確かめる</span></div><span class="fd__sum fdx">毎回みるもの（痛み、体重、便、飲酒と喫煙、膵酵素、低血糖、黄疸・嘔吐・黒色便）と年1回みるもの（血糖、ビタミン、骨密度の時期、膵の画像の方針、ステントの残り）のチェックリスト。出血、発熱と黄疸、貯留のある人の発熱、急な強い腹痛、飲めないほどの嘔吐、重い低血糖、ケトアシドーシスの疑いは当日に救急へ。診療科ごとの紹介の目安と、胆管・十二指腸狭窄と骨の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>慢性膵炎の人の死因には、癌、肺炎などの感染症、糖尿病の合併症が挙がります。痛みが落ち着いても、通院をやめないことに意味があります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>外来のチェックリスト</caption>
+        <thead><tr><th>毎回</th><th>年1回</th></tr></thead>
+        <tbody>
+          <tr><td>□ 痛みの強さと、性質の変化</td><td>□ 血糖・HbA1c（糖尿病のない人）</td></tr>
+          <tr><td>□ 体重、食事量</td><td>□ 脂溶性ビタミン、B12、葉酸、鉄、亜鉛、Mg</td></tr>
+          <tr><td>□ 便の性状、膨満</td><td>□ 肝胆道系酵素、腎機能、血算、アルブミン</td></tr>
+          <tr><td>□ 飲酒と喫煙</td><td>□ 骨密度の時期か（1〜2年ごと）</td></tr>
+          <tr><td>□ 膵酵素の飲み方と残薬</td><td>□ 膵の画像をどうするか、専門医と決めたか</td></tr>
+          <tr><td>□ 低血糖、鎮痛薬・オピオイドの量</td><td>□ 家族の膵炎・膵癌の歴、遺伝学的検査が要るか</td></tr>
+          <tr><td>□ 足のしびれ・傷（糖尿病のある人）</td><td>□ 糖尿病のある人：眼科受診、尿アルブミンと eGFR、神経の診察</td></tr>
+          <tr><td>□ 黄疸、嘔吐、黒色便</td><td>□ ステントが残っていないか、抜去・交換の予定</td></tr>
+        </tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>紹介の目安</caption>
+        <thead><tr><th>いつ・どこへ</th><th>所見</th></tr></thead>
+        <tbody>
+          <tr><td><b>当日に救急へ</b></td><td>吐血・下血、急な Hb 低下、失神・ショック／発熱と黄疸、貯留のある人の発熱／急な強い腹痛／飲めないほどの嘔吐／重い低血糖、ケトアシドーシスの疑い</td></tr>
+          <tr><td><b>消化器内科へ急いで</b></td><td>体重減少、黄疸、新しい糖尿病や急な悪化、痛みの変化、膵の腫瘤、膵管の途絶</td></tr>
+          <tr><td><b>消化器内科へ</b></td><td>4週を過ぎて残る貯留、くり返す膵炎、慢性膵炎の疑い、自己免疫性膵炎の疑い、膵酵素で良くならない、胆道系酵素の上昇（慢性膵炎の胆管狭窄で1か月以上続けば、癌を除いたうえで日本ではドレナージの適応。続くのを待たずに相談してよい）</td></tr>
+          <tr><td><b>膵臓外科へ</b></td><td>オピオイドが要る痛み、内視鏡治療で不十分・再発、十二指腸狭窄、ステントで治らないか通院を続けにくい胆管狭窄、癌を否定できない</td></tr>
+          <tr><td><b>糖尿病内科へ</b></td><td>インスリンの開始、くり返す低血糖、血糖の大きな変動、膵切除の前後</td></tr>
+        </tbody></table></div>
+      <p class="derived">チェックリストと紹介の目安は、各国の推奨をもとにこのページで組んだ。日本の GL に、受診の間隔と紹介の基準をまとめた推奨はない。</p>
+      <details class="more"><summary>くわしく：胆管狭窄・十二指腸狭窄・脾静脈血栓・骨</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>合併症</th><th>手がかり</th><th>治療の考え方</th></tr></thead>
+          <tbody>
+            <tr><td><b>胆管狭窄</b><span class="sub">症状のあるものは慢性膵炎の 10〜30%（日本の GL、CQ4-15）</span></td><td>黄疸、ALP の上昇。発熱があれば胆管炎として当日に対応</td><td><b>先に膵癌・胆管癌を除く</b>。日本は、胆管炎、閉塞性黄疸、癌との区別が難しいときに治療し、症状のない狭窄は対象にしない。ただし、<b>症状のない胆道系酵素の上昇でも、1か月以上続けばドレナージの適応</b>とする。黄疸は、1か月待たずに原因を調べる（このページの整理）。プラスチックステント複数か、カバー付き金属ステントを提案し（弱・B）、期間は2年以内が適切とする。効かない人と、定期的な ERCP を続けにくい人は手術。欧州 2026 はカバー付き金属を6〜12か月（弱）、ドイツ 2022 は内視鏡治療を12か月までとする</td></tr>
+            <tr><td><b>十二指腸狭窄</b></td><td>食後の嘔吐、早い満腹、体重減少</td><td>膵癌と仮性嚢胞の圧迫を除き、手術を相談（国際 2020、条件つき）</td></tr>
+            <tr><td><b>仮性嚢胞</b></td><td>痛みの悪化、満腹感、黄疸</td><td>症状があれば内視鏡的ドレナージ（日本 強・C）。3章へ</td></tr>
+            <tr><td><b>脾静脈血栓</b></td><td>脾腫、胃静脈瘤、吐血</td><td>4章へ</td></tr>
+            <tr><td><b>骨粗鬆症</b></td><td>身長の低下、軽い転倒での骨折</td><td>DXA、ビタミンD と Ca の評価、禁煙。膵酵素の補充を見直す</td></tr>
+          </tbody></table></div>
+        <p class="derived">胆管ステントを入れた人は、抜去・交換の台帳で管理し、来なければ連絡する（欧州 強・低）。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">3問。発症7週で膵尾部に 7 cm の液体貯留があり症状のない人にドレナージをするか、膵石と膵管拡張があり NSAIDs で痛みが取れず弱オピオイドを始めた人を次に誰へ相談するか、膵酵素を飲んでいるのに体重が減り HbA1c が上がった人の膵酵素を増やすか。答えは、日本と海外の違いか、まずすることから始まり、教えるポイントで終わる。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>52歳。急性膵炎の発症から7週。CT で膵尾部に 7 cm の液体貯留がある。痛みも発熱もなく、食事もとれている。ドレナージをする？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：症状がないので、まず経過観察できる。大きさだけでは決めない。ただし増大傾向なら、ドレナージも検討する。</li>
+          <li><b>国際・米国・欧州</b>：国際に大きさの基準はなく、米国は大きさだけでは適応にしない。欧州には、5 cm を超えて3〜6か月消えなければ治療という記載もある。</li>
+          <li><b>教えるポイント</b>：待つ前に3つ確かめる。膵炎の前の画像に嚢胞がなかったか、MRI で壊死が混じっていないか、造影CT で仮性動脈瘤がないか。壊死が混じるなら、画像で見つけてから3か月は特に注意する。発熱、黄疸、嘔吐、吐血・下血があれば当日に受診するよう伝える（3章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>46歳、アルコール性慢性膵炎。主膵管が 8 mm に広がり、膵頭部に 7 mm の石がある。NSAIDs で痛みが取れず、トラマドールを始めて2か月になる。次に誰に相談する？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：薬で不十分なら、内視鏡治療（石が 5 mm を超えるので ESWL を併用）。1〜2年以内に限り、効かなければ手術を強く推奨する。</li>
+          <li><b>米国</b>：ASGE は、内視鏡の前に外科の評価を提案する（条件・低〜中）。AGA も長期の痛みには手術を優先する。ACG は、内視鏡を先に行うのも妥当とする。</li>
+          <li><b>教えるポイント</b>：どちらの国でも、強オピオイドへ進む前に、内視鏡医と外科医の両方に相談する。ESCAPE の追跡では、内視鏡から手術へ移った人は、最初から手術した人ほど痛みが取れなかった。やせてきたら、膵癌も調べ直す（6章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>63歳、慢性膵炎と診断されて1年。リパクレオンを1回 600 mg、1日3回飲んでいるが、半年で体重が 5 kg 減った。HbA1c は 6.2% から 8.4% に上がった。膵酵素を増やす？</summary><div>
+        <ul class="kp">
+          <li><b>まずすること</b>：膵癌を疑って、造影CT か MRI を急ぎ、消化器内科に紹介する。診断から2年以内で、体重減少と血糖の急な悪化がそろっている。</li>
+          <li><b>並行して確かめること</b>：膵酵素を食直後に飲めているか、脂肪を制限しすぎていないか、飲酒が続いていないか。</li>
+          <li><b>教えるポイント</b>：体重減少と血糖の悪化は、膵外分泌機能不全と膵性糖尿病でも説明できてしまう。説明がつくことと、膵癌がないことは別。画像の手配を、膵酵素の調整の結果が出るまで待たない（7・9章）。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本の慢性膵炎診療ガイドライン2021、診断基準2019、急性膵炎診療ガイドライン2021、膵癌診療ガイドライン、電子添文と、欧州の UEG・ESGE・ESPEN、米国の ACG・AGA・ASGE、国際の IAP 2025、ESCAPE などの試験、合わせて 28件。2026年12月に確認した版。本文を読めなかった資料も書いた。</span></summary><div class="fd__body">
+      <ol>
+        <li>日本消化器病学会. 慢性膵炎診療ガイドライン2021（改訂第3版）. 南江堂 2021（診断 p.2〜42、治療 p.56〜122、予後 p.126〜135、流れ図 xvi〜xix）。頁は本文の頁</li>
+        <li>日本膵臓学会. 慢性膵炎臨床診断基準2019. 膵臓 2019;34:279-281</li>
+        <li>急性膵炎診療ガイドライン2021改訂出版委員会. 急性膵炎診療ガイドライン2021 第5版. 金原出版 2021（CQ8・9 p.68・70、CQ24 p.125、CQ28〜34・BQ20〜23 p.135〜168）</li>
+        <li>日本膵臓学会・厚生労働省研究班. 自己免疫性膵炎臨床診断基準2018. 膵臓 2018;33:902-913／自己免疫性膵炎診療ガイドライン2020. 膵臓 2020;35（p.476〜547）</li>
+        <li>日本膵臓学会. 膵癌診療ガイドライン2025年版の英語要約：Abe T, et al. Pancreas 2026;55:e120-e133. doi:10.1097/MPA.0000000000002600（冊子の解説と表は読めていない）／膵癌診療ガイドライン2022年版（p.39〜42・78〜90・183、全文公開版）</li>
+        <li>膵石症の内視鏡治療ガイドライン2014. 膵臓 2014;29:121-148（ESWL を行わない条件 p.135）</li>
+        <li>日本糖尿病学会. 糖尿病診療ガイドライン2024（膵疾患に伴う糖尿病と SU薬・グリニド薬、SGLT2阻害薬の章）</li>
+        <li>厚生労働省. 令和8年度（2026年）医科点数表と留意事項通知（D289 膵機能テスト、D006-4 遺伝学的検査）／指定難病 298 遺伝性膵炎（概要・診断基準等）</li>
+        <li>Masamune A, et al. 日本の全国疫学調査（2021年の慢性膵炎）. J Gastroenterol 2026. doi:10.1007/s00535-026-02518-x</li>
+        <li>Matsumoto R, et al. 日本の28施設1,110例の悪性腫瘍と死亡. J Gastroenterol 2026;61:105-116. doi:10.1007/s00535-025-02321-0／Ueda J, et al. Surgery 2013;153:357-364. doi:10.1016/j.surg.2012.08.005（抄録）</li>
+        <li>PMDA 医療用医薬品 添付文書（膵酵素・消化器）：リパクレオン顆粒・カプセル（2025年3月）と審査報告書（2011年）・再審査報告書、パンクレアチン（2023年）、フオイパン錠（2026年9月）、PFD内服液（2026年4月）、リフキシマ錠（2024年3月）、サンドスタチン皮下注（2026年5月）</li>
+        <li>PMDA 添付文書（鎮痛・禁酒・禁煙）：カロナール錠（2026年8月）、トラマールOD錠（2024年6月）、オキシコンチンTR錠（2026年3月）、ロキソニン・ボルタレン・セレコックス（2024〜2025年）、リリカ（2026年10月）、タリージェ（2026年10月）、サインバルタ（2026年5月）、セリンクロ（2021年11月）、レグテクト（2020年8月）、チャンピックス（2020年10月）</li>
+        <li>PMDA 添付文書（糖尿病・血栓・栄養）：メトグルコ（2026年12月）、SGLT2阻害薬、DPP-4阻害薬、GLP-1受容体作動薬、マンジャロ、グルカゴンGノボ（2023年11月）、ワーファリン（2026年4月）、直接経口抗凝固薬、ノベルジン（2026年4月）</li>
+        <li>IAP/APA/EPC/IPC/JPS Working Group. International Association of Pancreatology Revised Guidelines on Acute Pancreatitis 2025. Pancreatology 2025;25:770-814. doi:10.1016/j.pan.2025.04.020（Q3・8・36〜42・49〜51・67・84〜96）</li>
+        <li>Gardner TB, et al. ACG Clinical Guideline: Chronic Pancreatitis. Am J Gastroenterol 2020;115:322-339. doi:10.14309/ajg.0000000000000535</li>
+        <li>Whitcomb DC, et al. AGA Clinical Practice Update: Exocrine Pancreatic Insufficiency. Gastroenterology 2023;165:1292-1301. doi:10.1053/j.gastro.2023.07.007（訂正 Gastroenterology 2027;172:204、doi:10.1053/j.gastro.2026.10.382 は中身を読めていない）</li>
+        <li>Strand DS, et al. AGA Clinical Practice Update: Endoscopic Approach to Recurrent Acute and Chronic Pancreatitis. Gastroenterology 2022;163:1107-1114. doi:10.1053/j.gastro.2022.07.079／Baron TH, et al. AGA Clinical Practice Update: Pancreatic Necrosis. Gastroenterology 2020;158:67-75</li>
+        <li>ASGE. 慢性膵炎の内視鏡 2024. doi:10.1016/j.gie.2024.05.016／炎症性の膵液貯留 2016. doi:10.1016/j.gie.2015.11.027／膵癌スクリーニング 2022. doi:10.1016/j.gie.2021.12.001</li>
+        <li>American Diabetes Association. Standards of Care in Diabetes 2027. Section 2・4・9. doi:10.2337/dc27-S002、dc27-S004、dc27-S009</li>
+        <li>Dominguez-Muñoz JE, et al. European guidelines for the diagnosis and treatment of pancreatic exocrine insufficiency（UEG ほか）. United European Gastroenterol J 2025;13:125-172. doi:10.1002/ueg2.12674</li>
+        <li>Löhr JM, et al. HaPanEU. United European Gastroenterol J 2017;5:153-199（PMC5349368）</li>
+        <li>Dumonceau JM, et al. Endoscopic treatment of chronic pancreatitis: ESGE Guideline. Endoscopy 2019;51:179-193／Arvanitakis M, et al. acute necrotizing pancreatitis: ESGE Guideline. Endoscopy 2018;50:524-546／Lemmers A, et al. 胆管狭窄: ESGE Guideline. Endoscopy 2026;58:1310-1344. doi:10.1055/a-2921-6492</li>
+        <li>Arvanitakis M, et al. ESPEN practical guideline on clinical nutrition in acute and chronic pancreatitis. Clin Nutr 2024;43:395-412／Beyer G, et al. ドイツ S3 膵炎. Dtsch Arztebl Int 2022;119:495-501／欧州の膵嚢胞性腫瘍 2018. Gut 2018;67:789-804／EASL. Vascular diseases of the liver. J Hepatol 2026;84:399-456</li>
+        <li>国際合意：早期慢性膵炎 Whitcomb DC, et al. Pancreatology 2018;18:516-527／疼痛 Drewes AM, et al. Pancreatology 2017;17:720-731／介入内視鏡 Kitano M, et al. Pancreatology 2020;20:1045-1055. doi:10.1016/j.pan.2020.05.022／TIGAR-O version 2. Clin Transl Gastroenterol 2019;10:e00027／膵炎に伴う内臓静脈血栓の Delphi. HPB 2025;27:343-351. doi:10.1016/j.hpb.2024.12.002</li>
+        <li>痛みの試験：ESCAPE（Issa Y, et al.）JAMA 2020;323:237-247、追跡 JAMA Surg 2025;160:126-133／SCHOKE. Ann Intern Med 2024;177:749-758. doi:10.7326/M24-0210（抄録と米国消化器病学会の解説）／TACTIC. Gastroenterology 2024;166:658-666. doi:10.1053/j.gastro.2023.12.008／プレガバリン Olesen SS, et al. Gastroenterology 2011;141:536-543（抄録）／抗酸化薬 Cochrane 2014（PMC10114264）</li>
+        <li>貯留と血管：Harindranath S, et al. United European Gastroenterol J 2026;14:e70189／Pawa R, et al. Endosc Int Open 2023（doi:10.1055/a-2197-3731）／Bang JY, et al. Gut 2019;68:1200-1209（PMC6582745、要旨）／Vitas GJ, Sarr MG. Surgery 1992;111:123-130（抄録）</li>
+        <li>急性膵炎のあと：Das SLM, et al. Gut 2014;63:818-831（抄録）／Eperjesi O, et al. Pancreatology 2026;26:404-411. doi:10.1016/j.pan.2026.03.001（抄録）／Kirkegård J, et al. Gastroenterology 2018;154:1729-1736／SHARP. JAMA 2026;335:682-692. doi:10.1001/jama.2025.23988</li>
+        <li>FDA. Creon（pancrelipase）prescribing information. 2024年2月／膵性腹水・胸水 Cameron JL, et al. Ann Surg 1976;184:587-593（抄録）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。「抄録」と書いた資料は、本文を読めていません。膵癌診療ガイドライン2025 の冊子（解説と表）、AGA の膵外分泌機能不全の Clinical Practice Update に 2026年11月に出た訂正の中身、国際合意 2020 の手術の時期と膵癌サーベイランスの本文は、読めませんでした。慢性膵炎診療ガイドラインの新しい版は、2026年12月の時点で見つかりませんでした。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
