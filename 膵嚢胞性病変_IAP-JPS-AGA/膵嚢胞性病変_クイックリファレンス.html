@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>膵嚢胞性病変 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* 図の中の項目 */
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .fc__group > .fc__box + .fc__box { margin-top: 8px; }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    .tbl caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="消化器・周術期" data-lg-page="膵嚢胞性病変">
+
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Pancreatic Cystic Lesions</span>
+      <h1 class="lg-pagehead__ttl">膵嚢胞性病変</h1>
+      <p class="lg-pagehead__sub">
+        偶然見つかった膵臓の嚢胞を、誰に、いつ紹介するのか。経過観察は何か月ごとに、いつまで続けるのか。なぜ嚢胞だけを見ていてはいけないのか。
+        日本で使われる京都ガイドラインを中心に、米国・欧州との違いを並べて、学ぶ・教えるための1枚です。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">危険な所見があれば紹介し、<br>なければ嚢胞と膵臓全体を追う</h2>
+      </div>
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">すぐ動く</span><span class="fdx">黄疸があれば、その日に救急・消化器内科へ。造影される 5 mm 以上の結節か充実成分、10 mm 以上の主膵管が1つでもあれば、膵臓外科のある施設へ急いで紹介する。手術を受けられる体か、本人が望むかも最初に確かめる。</span></li><li><span class="tag fdx">精査する</span><span class="fdx">30 mm 以上、主膵管 5 mm 以上、年 2.5 mm 以上の増大、1年以内の糖尿病、CA19-9 の上昇などは精査に回す。</span></li><li><span class="tag fdx">間隔</span><span class="fdx">危険な所見がない分枝型 IPMN（膵管内乳頭粘液性腫瘍）なら、最初の画像は6か月後に撮る。撮るたびに、嚢胞から離れた膵臓も見て、HbA1c と CA19-9 を確かめる。</span></li><li><span class="tag fdx">やめる</span><span class="fdx">危険な所見のない分枝型 IPMN が、20 mm 未満で5年変わらなければ、やめる選択がある（京都GL）。日本の膵癌診療GL 2022 は、5年で打ち切る方針に頼るのは危険だとしている。</span></li><li><span class="tag fdx">種類</span><span class="fdx">膵炎の既往がない人の嚢胞を、仮性嚢胞と決めない：腫瘍性の嚢胞が膵炎を起こし、仮性嚢胞に見えることがある。</span></li><li><span class="tag fdx">併存膵癌</span><span class="fdx">嚢胞が変わらなくても、膵癌は否定できない：日本の研究では、経過観察中に見つかる癌の約半分が、嚢胞とは別の場所にできていた。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">3ステップ（大きさより先に危険な所見を探す・危険な所見がなければ大きさで間隔を決める・やめる時期は年齢と体力と本人の希望で話し合う）と、落とし穴3つ（膵炎の既往がない人の嚢胞を仮性嚢胞と決めない・嚢胞が変わらなくても膵癌は否定できない・CA19-9 が正常でも癌は否定できない）、話す原稿</span></summary><div class="fd__body"><p class="kp1__lede">偶然見つかった膵嚢胞の外来は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>大きさより先に、危険な所見を探す</b><span>黄疸があれば、その日に救急・消化器内科へ。造影される 5 mm 以上の結節か充実成分、10 mm 以上の主膵管が1つでもあれば、膵臓外科のある施設へ急いで紹介する。手術を受けられる体か、本人が望むかも最初に確かめる。</span></li>
+        <li><span class="kp1__no">2</span><b>危険な所見がなければ、大きさで間隔を決める</b><span>30 mm 以上、主膵管 5 mm 以上、年 2.5 mm 以上の増大、1年以内の糖尿病、CA19-9 の上昇などは精査に回す。危険な所見がない分枝型 IPMN（膵管内乳頭粘液性腫瘍）なら、最初の画像は6か月後に撮る。撮るたびに、嚢胞から離れた膵臓も見て、HbA1c と CA19-9 を確かめる。</span></li>
+        <li><span class="kp1__no">3</span><b>やめる時期は、年齢と体力と本人の希望で話し合う</b><span>危険な所見のない分枝型 IPMN が、20 mm 未満で5年変わらなければ、やめる選択がある（京都GL）。日本の膵癌診療GL 2022 は、5年で打ち切る方針に頼るのは危険だとしている。</span></li>
+      </ol>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>膵炎の既往がない人の嚢胞を、仮性嚢胞と決めない</b>：腫瘍性の嚢胞が膵炎を起こし、仮性嚢胞に見えることがある。</li>
+          <li><b>嚢胞が変わらなくても、膵癌は否定できない</b>：日本の研究では、経過観察中に見つかる癌の約半分が、嚢胞とは別の場所にできていた。</li>
+          <li><b>CA19-9 が正常でも、癌は否定できない</b>：膵癌があっても上がらない人がいる。</li>
+        </ul>
+      </div></div></details>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>膵臓の嚢胞を見つけたら、大きさを測る前に、危険な所見を探してください。黄疸があれば、その日に救急か消化器内科へ送ります。造影される5ミリ以上の結節や充実成分、10ミリ以上に広がった主膵管があれば、膵臓外科のある施設へ急いで紹介します。30ミリ以上、5ミリ以上の主膵管、速い増大、新しい糖尿病、CA19-9 の上昇なども、専門施設で精査します。
+
+次に確かめるのは、手術を受けられる体か、ご本人がそれを望むかです。経過観察は、癌を早く見つけて手術するために続けます。手術ができない人に検査だけを重ねても、得るものは少なくなります。
+
+患者さんには、偶然見つかった人の数字で説明します。約1万3千人を追った米国の研究では、最初の半年に癌が見つからなかった人の約1パーセントに、5年で膵癌が見つかりました。手術した人の割合は、ずっと高く出ます。
+
+仮性嚢胞と決めるのは、膵炎の経過を確かめてからです。膵炎にかかったことがない人なら、まず腫瘍を考えます。
+
+危険な所見がない分枝型の IPMN は、国際的な京都ガイドラインでは大きさで間隔を決めます。20ミリ未満なら半年後に1回、変わりがなければその後は1年半ごとです。20ミリ以上30ミリ未満は、半年ごとに2回みてから年1回にします。30ミリ以上で、ほかに所見がない人は、精査をしたうえで半年ごとです。
+
+毎回の画像では、嚢胞から離れた場所も見てください。日本の研究では、経過観察中に見つかる癌の約半分が、嚢胞とは別の場所にできた膵癌でした。嚢胞が変わっていなくても、血糖が急に悪くなったり体重が減ったりしたら、次の予定を待たずに調べます。CA19-9 が正常でも、膵癌がないとは言えません。血液型の体質で、もともと上がらない人が約1割います。
+
+いつまで続けるかは、国や学会で考えが分かれます。京都ガイドラインは、20ミリ未満で5年変わらなければ、やめる選択もあるとします。ただ、若い方や家族性の危険がある方には、当てはまらないことがあります。手術に適さない方や、余命が10年に満たない方では、中止すべきだとしています。米国の2026年の提言は、75歳を超えて30ミリ未満なら、5年安定したところでやめてよいとしました。ただし、これは専門家の意見です。日本の膵癌診療ガイドライン2022年版は、5年で打ち切る方針に頼るのは危険だと書いています。日本の研究では、5年を過ぎてからも癌が見つかっているからです。
+
+ですから、5年たったら自動的に終わりにするのではなく、年齢、体力、ご本人の希望をもとに、続けるかどうかを一緒に決めてください。次に受診してほしい症状も、紙に書いて渡します。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。膵炎のあとの仮性嚢胞・被包化壊死の治療は<a href="../慢性膵炎_JSGE-IAP-ACG/慢性膵炎_クイックリファレンス.html#coll">慢性膵炎のページ</a>に、急性膵炎の原因の調べ方は<a href="../急性膵炎_JPN-IAP-ACG/急性膵炎_クイックリファレンス.html">急性膵炎のページ</a>にあります。膵癌の病期診断と治療、充実性の神経内分泌腫瘍、手術と EUS の手技、小児は扱いません。
+    </div>
+
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#first" data-short="最初に"><span class="n">2</span>最初に確かめること</a></li>
+      <li><a href="#types" data-short="種類"><span class="n">3</span>嚢胞の種類</a></li>
+      <li><a href="#risk" data-short="危険所見"><span class="n">4</span>危険な所見</a></li>
+      <li><a href="#eus" data-short="EUS"><span class="n">5</span>EUS と穿刺</a></li>
+      <li><a href="#surg" data-short="手術"><span class="n">6</span>手術を考えるとき</a></li>
+      <li><a href="#surv" data-short="間隔"><span class="n">7</span>経過観察の間隔</a></li>
+      <li><a href="#stop" data-short="やめる"><span class="n">8</span>経過観察をやめる判断</a></li>
+      <li><a href="#post" data-short="切除後"><span class="n">9</span>切除後と、IPMN 以外</a></li>
+      <li><a href="#talk" data-short="説明"><span class="n">10</span>患者への説明</a></li>
+      <li><a href="#refer" data-short="紹介"><span class="n">11</span>紹介と申し送り</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">12</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">全体の地図：見つかってから、最初の振り分けまで</span></div>
+      <p class="why"><b>なぜ</b>膵嚢胞の多くは癌になりませんが、危険な所見がある人では話が変わります。先に危険な所見を探し、残った人だけを経過観察に進めます。</p>
+      <p class="derived">京都GL 2024 は、国際膵臓学会の作業部会がまとめた IPMN の<b>国際</b>ガイドラインで、日本の学会だけで決めた推奨ではない。日本の診療で使われているので、このページでは日本の列に置いた。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>危険な所見を先に除き、残った人だけを経過観察に進める</b><span>上から順に見る。1つでも当てはまれば、経過観察には進まず紹介する。mm の境目は京都GL 2024 による。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__group"><p class="fc__or">その日に相談する症状</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">胆管・膵炎</span><span class="fc__sub"><span class="addrs">黄疸、発熱と右上腹部痛<br>急な強い上腹部痛</span></span></div><div class="fc__box"><span class="fc__t">全身</span><span class="fc__sub"><span class="addrs">飲めない、ショック、意識の変化</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>1つでもある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">当日に救急・消化器内科へ</span><span class="fc__sub">落ち着いても、嚢胞の精査まで申し送る</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">膵臓全体を MRI・MRCP で見る</span><span class="fc__sub">撮れなければ造影CT か EUS。過去の画像と比べる</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">すぐ紹介する所見</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">high-risk stigmata</span> <span class="fc__cls">1つでも</span><span class="fc__sub"><span class="addrs">膵頭部の嚢胞に伴う閉塞性黄疸<br>造影される壁在結節 5 mm 以上、充実成分<br>主膵管 10 mm 以上<br>細胞診が陽性か疑い（行った場合）</span></span></div><div class="fc__box"><span class="fc__t">膵癌を疑う所見</span> <span class="fc__cls">1つでも</span><span class="fc__sub"><span class="addrs">嚢胞とは別の場所も含めた膵の腫瘤<br>膵管の急な途絶、径の急な変化と尾側の萎縮<br>説明のつかない体重減少</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>1つでもある？</span><small>見えていない項目は「なし」にしない</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">膵臓外科のある専門施設へ急いで紹介</span><span class="fc__sub">手術できるかも、そこで決める</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__group"><p class="fc__or">worrisome features</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">症状・血液</span> <span class="fc__cls">3項目</span><span class="fc__sub"><span class="addrs">急性膵炎<br>CA19-9 の上昇<br>1年以内の糖尿病の発症か急な悪化</span></span></div><div class="fc__box"><span class="fc__t">画像</span> <span class="fc__cls">7項目</span><span class="fc__sub"><span class="addrs">嚢胞 30 mm 以上、増大が年 2.5 mm 以上<br>造影される壁在結節 5 mm 未満<br>嚢胞壁の肥厚・造影<br>主膵管 5 mm 以上 10 mm 未満<br>膵管径の急な変化と尾側の萎縮（上の枠で急いで紹介）<br>リンパ節腫大</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>1つでもある？</span><small>見えていない項目は「なし」にしない</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">専門施設で EUS を含む精査</span><span class="fc__sub">数が増えるほど癌の割合が上がる。手術できない人は、検査するかも相談</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>SPN・MCN・神経内分泌腫瘍を疑う？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">大きさによらず専門施設へ</span><span class="fc__sub">手術が基本になる種類がある。手術できない人は、検査するかも相談</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>手術を受けられる体で、本人も望む？</span><small>余命10年未満なら「いいえ」（京都GL の中止の目安を準用）</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">決まった経過観察は勧めない</span><span class="fc__sub">話し合って決める。症状が出たら受診</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">種類で次の一手を決める</span></div><div class="fc__fork"><span>種類と国で<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本で使う形（京都GL 2024 など）</p><div class="fc__q"><span>分枝型 IPMN らしい？</span><small>主膵管とつながる、ぶどうの房状、多発</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">6か月後に最初の画像</span> <span class="fc__cls">B</span><span class="fc__sub">以後は大きさで間隔を決める</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">経過観察の図へ</span><span class="fc__sub">7章</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ・不明</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">専門医と種類を確かめる</span><span class="fc__sub">日本に、この群の間隔の推奨はない</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">種類に合わせて決める</span><span class="fc__sub">3章の表</span></div></div></div></div></div><p class="fc__foot">京都GL は IPMN のガイドラインなので、種類が決まらない嚢胞に大きさ別の間隔をそのまま当てはめない。京都GL の図は、high-risk stigmata があれば「医学的に妥当なら手術を考慮」とし、worrisome features がある人の手術と経過観察の分け方まで描いている（6章）。総合内科と救急で使えるよう、このページでは手術の判断を専門施設への紹介に置き換え、当日に相談する症状、膵癌を疑う所見、種類の問い、手術できるかの問いを足した。膵管径の急な変化と尾側の萎縮は、京都GL では精査に進む所見だが、膵癌の手がかりなので急ぐ側にも置いた。B は推奨の強さ。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（ACG 2018・欧州 2018）</p><div class="fc__q"><span>IPMN・MCN か、種類が決まらない？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">最初の画像を大きさで決める</span> <span class="fc__cls">条件つき・最低</span><span class="fc__sub">ACG：1 cm 未満は2年後、1〜2 cm は1年後</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">欧州の IPMN は6か月後</span> <span class="fc__cls">1B</span><span class="fc__sub">大きさを問わない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">SCN と確かで無症状</span> <span class="fc__cls">条件つき・低</span><span class="fc__sub">ACG：追加の評価は不要</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">欧州は1年だけ追う</span> <span class="fc__cls">2C</span><span class="fc__sub">以後は症状が出たとき</span></div></div></div></div></div><p class="fc__foot">ACG では、2〜3 cm の IPMN・MCN は6〜12か月後、種類が決まらなければ EUS で精査する。欧州は、種類が決まらない 15 mm 未満なら1年後、15 mm 以上なら6か月後とする。ACG は、手術に適さない人に、大きさを問わず追加の評価をしないことを強く勧める（強・低）。欧州も、手術に適さない人は追わない。米国・欧州には、小さい MCN を追う選択もある。膵炎のあとの仮性嚢胞は3章へ。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec sec--fold" id="first">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">First look</span><span class="lg-secttl__jp">見つけたときに、最初に確かめること</span></div><span class="fd__sum fdx">手術を受けられる体か、本人が望むかを最初に聞く。京都GL は、手術に適さない人や余命10年未満の人では経過観察を中止すべきだとし、米国 ACG も手術に適さない人には追加の評価をしないよう勧める（強・低。症状のある人は別）。症状、糖尿病の始まった時期、過去の画像、膵癌の家族歴も確かめる。頻度と癌の割合、検査の使い分け、造影できないときの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>経過観察は、癌を早く見つけて手術につなげるために行います。手術を受けられない人や望まない人では、同じ検査を続けても利益が小さくなります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>手術を受けられる体か、本人が望むかを最初に聞く</b>：米国 ACG は、手術に適さない人には、嚢胞の大きさを問わず追加の評価をしないよう強く勧める（強・低。黄疸など、症状のある人は別）。日本で使う京都GL も、手術に適さない人や余命が10年未満の人では、経過観察を中止すべきだとする。</li>
+          <li><b>症状は、黄疸・膵炎・腹痛・体重減少を聞く</b>：腹痛をすぐ嚢胞のせいにしない（ACG、条件つき・最低）。</li>
+          <li><b>糖尿病は、いつ始まったかまで聞く</b>：1年以内の発症や急な悪化は、京都GL の worrisome features に入る。日本の膵癌診療GL 2025 も、膵癌を考えた精査を提案する（弱・C）。</li>
+          <li><b>過去の画像を取り寄せる</b>：胸部 CT や脊椎の MRI にも膵臓が写っていることがある。増える速さが分かれば、危険の見積もりが変わる。</li>
+          <li><b>膵癌の家族歴と遺伝性の素因を聞く</b>：経過観察をやめる条件が、この人たちには当てはまらないことがある。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：見つかる頻度と、癌になる割合（集団で数字が違う）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>偶然見つかった人・経過観察中の人</caption>
+          <thead><tr><th>集団</th><th>結果</th><th>研究</th></tr></thead>
+          <tbody>
+            <tr><td><b>日本の健診</b></td><td>嚢胞が見つかる割合は、3T の MRI で 13.7%、腹部超音波で 1.3%</td><td>Mizuno 2017（抄録）、Tanaka 2023</td></tr>
+            <tr><td><b>日本の専門施設の分枝型 IPMN</b> 1,404人</td><td>癌は5年 3.3%、10年 6.6%、15年 15.0%</td><td>Oyama 2020</td></tr>
+            <tr><td><b>米国で新しく見つかった膵嚢胞</b> 13,258人</td><td>膵癌は5年 1.1%、10年 2.0%</td><td>Wu 2026</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>手術で切除した人（危険だと考えて手術した人だけの割合）</caption>
+          <thead><tr><th>IPMN の型</th><th>高異型度異形成か浸潤癌</th><th>研究</th></tr></thead>
+          <tbody>
+            <tr><td><b>主膵管型</b></td><td class="num">79.2%</td><td rowspan="3">De Stefano 2026、773例（抄録）</td></tr>
+            <tr><td><b>混合型</b></td><td class="num">46.5%</td></tr>
+            <tr><td><b>分枝型</b></td><td class="num">33.9%</td></tr>
+          </tbody></table></div>
+        <p class="derived">高異型度異形成は、浸潤する手前の段階。偶然見つかった人への説明に、下の表の割合を使わない。米国の研究は、見つかってから6か月以内の癌と、膵炎の既往がある人を除いている。日本の研究は専門施設に集まった IPMN の人の値で、嚢胞とは別の場所にできた膵癌も含む。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：CT・MRI・EUS の使い分けと、造影できないとき</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>向いていること</th><th>弱い点</th></tr></thead>
+          <tbody>
+            <tr><td><b>MRI・MRCP</b></td><td>最初の精査と経過観察の中心。主膵管とのつながり、隔壁、多発が分かる</td><td>種類の正診率は 40〜50%（ACG）</td></tr>
+            <tr><td><b>造影CT</b></td><td>石灰化、膵癌、血管への広がり、急ぐとき</td><td>被曝。種類の正診率は約4割</td></tr>
+            <tr><td><b>EUS</b></td><td>結節と粘液の区別、小さな膵癌。危険な所見があるとき</td><td>鎮静と侵襲。術者の技量に左右される</td></tr>
+            <tr><td><b>腹部超音波</b></td><td>見つけるきっかけ</td><td>膵尾部が見えにくい。見えなければ「異常なし」にしない</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>造影できない・MRI を撮れないとき</caption>
+          <thead><tr><th>場面</th><th>すること</th></tr></thead>
+          <tbody>
+            <tr><td><b>ガドリニウム造影剤を避ける人</b><br>eGFR 30 未満の慢性腎障害、急性腎障害、長期透析（ガドビスト電子添文）</td><td>造影なしの MRI・MRCP で大きさと膵管を見る。結節が造影されるかは分からないので、疑わしければ EUS</td></tr>
+            <tr><td><b>気管支喘息</b></td><td>ガドビストは、やむを得ない場合を除き投与しない。ガドリニウム造影剤の過敏症の既往があれば禁忌。造影なしの MRI か EUS を考える</td></tr>
+            <tr><td><b>ヨード造影剤の過敏症の既往、重篤な甲状腺疾患</b></td><td>イオパミロンは禁忌。MRI か EUS にする</td></tr>
+            <tr><td><b>MRI を撮れない人</b>（対応していない体内の機器、閉所恐怖）</td><td>膵臓用の撮り方の造影CT か EUS（ACG、条件つき・最低）</td></tr>
+          </tbody></table></div>
+        <p class="derived">MRCP で消化管の液体を消す内服の造影剤（ボースデル）は、消化管穿孔とその疑いのある人に禁忌。セクレチンを使う MRCP は海外の文献に出てくるが、日本には使える製剤がない。日本の腹部超音波検診判定マニュアル（2021年）は、5 mm 以上の嚢胞と、体部で 3 mm 以上の主膵管を要精検とする。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="types">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Types</span><span class="lg-secttl__jp">嚢胞の種類を見分ける</span></div><span class="fd__sum fdx">膵炎の既往がない人の嚢胞は、まず腫瘍と考える。画像だけで種類を言い切らない（MRI の正診率は 40〜50%、ACG）。種類を決められなければ専門医に相談する。京都GL は、種類の決まらない嚢胞の間隔を決めていない。模式図と、8つの種類の早見表、仮性嚢胞と決める前のチェックリスト、種類を決められないときの日米欧の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>癌になりやすさは種類で大きく違います。主膵管とつながるか、体尾部か、小さな嚢胞の集まりかを見ると、見当がつきます。</p>
+      <figure class="dgm" id="dgmTypes"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg><figcaption><b>つながり・場所・中身で、種類の見当をつける</b><span>模式図。典型例の形で、画像だけでは決まらないことが多い。ACG 2018 は、MRI で種類が当たるのは 40〜50% とする</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="分枝型 IPMN の模式図。主膵管とつながる分枝が、ぶどうの房のように広がっている"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><text x="8" y="22">十二指腸</text><path d="M86 62L90 74" style="fill:none;stroke:var(--lg-green);stroke-width:2;stroke-linecap:round"/><circle cx="84" cy="80" r="6" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="93" cy="79" r="7" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="88" cy="88" r="5.5" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><text x="60" y="122">ぶどうの房状</text><path class="thin" d="M88 111V95"/></svg><b>分枝型 IPMN</b><span>主膵管とつながる</span><em class="dgm__chip" data-pre="無症状なら：">経過観察が基本</em><small>危険な所見があれば紹介</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="粘液性嚢胞腫瘍の模式図。膵尾部に厚い壁の嚢胞があり、主膵管とはつながらない"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><text x="8" y="22">十二指腸</text><circle cx="128" cy="62" r="17" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4;stroke-width:3.4"/><path d="M128 46V78" style="stroke:var(--lg-green);stroke-width:1.2"/><text x="84" y="122">厚い壁・隔壁</text><path class="thin" d="M124 111V81"/></svg><b>MCN</b><span>体尾部、ほぼ女性</span><em class="dgm__chip" data-pre="無症状なら：">専門施設へ</em><small>切除が基本。例外は専門医と</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="漿液性嚢胞腫瘍の模式図。小さな嚢胞が蜂の巣のように集まる"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><text x="8" y="22">十二指腸</text><circle cx="78" cy="72" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="86" cy="70" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="94" cy="68" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="82" cy="79" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="90" cy="77" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="98" cy="75" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="78" cy="86" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="86" cy="85" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="94" cy="83" r="4" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><text x="60" y="122">蜂の巣状</text><path class="thin" d="M86 111V91"/></svg><b>SCN</b><span>小さな嚢胞の集まり</span><em class="dgm__chip" data-pre="無症状なら：">確かなら手術しない</em><small>癌になるのはきわめてまれ</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="充実性偽乳頭状腫瘍の模式図。充実部と嚢胞が混じった腫瘤"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><text x="8" y="22">十二指腸</text><circle cx="120" cy="58" r="16" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><path d="M106 66A16 16 0 0 0 134 66Q120 54 106 66z" style="fill:color-mix(in srgb, var(--lg-amber) 55%, #fff);stroke:var(--lg-amber);stroke-width:1.2"/><text x="74" y="122">充実部と嚢胞</text><path class="thin" d="M120 111V73"/></svg><b>SPN</b><span>若い女性に多い</span><em class="dgm__chip is-hot" data-pre="無症状なら：">切除が基本</em><small>大きさによらず紹介</small></li></ol></figure>
+      <div class="box">
+        <ul class="kp">
+          <li><b>膵炎の既往がない人の嚢胞は、まず腫瘍と考える</b>：仮性嚢胞は膵炎や外傷のあとにできる。禁止の形で書いたガイドラインは見つからないが、米国 AGA の技術評価と ACG の解説は同じ考え方をとる。</li>
+          <li><b>画像だけで種類を言い切らない</b>：MRI の正診率は 40〜50%（ACG）。日本の集計では、手術した漿液性嚢胞腫瘍90例のうち57例が、術前に診断できていなかった。</li>
+          <li><b>種類を決められなければ、専門医に相談する</b>：京都GL は IPMN のガイドラインで、種類の決まらない嚢胞の間隔は決めていない。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：種類の早見表（年齢・場所・画像・悪性化・方針）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>種類</th><th>年齢・性別</th><th>場所と画像</th><th>膵管との交通</th><th>悪性化</th><th>基本の方針</th></tr></thead>
+          <tbody>
+            <tr><td><b>IPMN 分枝型</b></td><td>60代、男女同じ</td><td>ぶどうの房状。20〜40% で多発</td><td>あり</td><td>低い。年とともに積み重なる</td><td>危険な所見がなければ経過観察</td></tr>
+            <tr><td><b>IPMN 主膵管型・混合型</b></td><td>同上</td><td>ほかに原因のない、5 mm を超える主膵管の拡張</td><td>主膵管そのもの</td><td>高い</td><td>専門施設へ。10 mm 以上は急ぐ</td></tr>
+            <tr><td><b>MCN</b><br>粘液性嚢胞腫瘍</td><td>40〜60代、ほぼ女性</td><td>体尾部。厚い壁、隔壁、壁の石灰化</td><td>ふつうなし（約2割にあり）</td><td>切除例の約1割</td><td>日本は切除が基本。小さく壁在結節がなければ、専門施設で経過をみる選択もある（日本の集計・総説）。欧州は 40 mm 未満で所見も症状もなければ経過観察も可</td></tr>
+            <tr><td><b>SCN</b><br>漿液性嚢胞腫瘍</td><td>50代以降、女性に多い</td><td>小さな嚢胞が蜂の巣状。大きな嚢胞だけのこともある。中心の石灰化は 30〜40%</td><td>なし</td><td>約 0.1%</td><td>確かで無症状なら手術しない</td></tr>
+            <tr><td><b>SPN</b><br>充実性偽乳頭状腫瘍</td><td>若い女性に多い</td><td>充実部と嚢胞が混じる。小さいほど充実性</td><td>なし</td><td>転移することがある。切除後の5年生存は約99%（日本）</td><td>切除が基本。紹介する</td></tr>
+            <tr><td><b>嚢胞変性した神経内分泌腫瘍</b></td><td>40〜50代、男女同じ。MEN1 も</td><td>縁が強く造影される</td><td>なし</td><td>あり</td><td>専門施設へ。欧州は 20 mm を超えれば手術</td></tr>
+            <tr><td><b>仮性嚢胞</b></td><td>膵炎・外傷のあと</td><td>膵炎から4週以降。均一な液体</td><td>あることも</td><td>なし</td><td>症状で決める（<a href="../慢性膵炎_JSGE-IAP-ACG/慢性膵炎_クイックリファレンス.html#coll">慢性膵炎のページ</a>）</td></tr>
+            <tr><td><b>単純嚢胞</b></td><td>決まった傾向は言えない</td><td>薄い壁、中は液体だけ</td><td>なし</td><td>なし</td><td>画像では粘液性の腫瘍と見分けにくい。確かなときだけ終了を考える</td></tr>
+          </tbody></table></div>
+        <p class="derived">年齢・性別・画像は京都GL 2024 の表2、ACG 2018、日本膵臓学会の集計による。</p>
+        <p class="derived">京都GL は、主膵管とつながる 5 mm を超える嚢胞を分枝型 IPMN とし、5 mm 以下の無症状の嚢胞も、意見は分かれるが当面は追うとする。多発しているときは、最も危険な1つに合わせて方針を決める。日本に、MCN・SCN・SPN の経過観察の間隔を決めた推奨は見つからなかった。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：仮性嚢胞と決める前に確かめること</summary><div>
+        <ul class="kp">
+          <li>□ 膵炎か膵臓の外傷が、画像と血液で確かめられている</li>
+          <li>□ 膵炎より前の画像に、嚢胞が写っていない</li>
+          <li>□ 膵炎の発症から4週以上たっている</li>
+          <li>□ 隔壁、壁の結節、充実部がない</li>
+          <li>□ 膵炎の原因が説明できる（胆石、飲酒、高TG血症など）</li>
+        </ul>
+        <p class="derived">1つでも欠けたら、腫瘍を疑って専門医に相談する。ACG は、膵炎を起こした腫瘍性嚢胞の 44% が最初は仮性嚢胞と診断されていたとする。取り違えて消化管とつなぐと、腫瘍に管を入れることになる。嚢胞液のアミラーゼが 250 U/L 未満なら仮性嚢胞はほぼ否定できるが、高くても腫瘍は否定できない。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：種類を決められないとき（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>日本</th><th>米国 ACG 2018</th><th>欧州 2018</th></tr></thead>
+          <tbody>
+            <tr><td>種類の決まらない嚢胞に、間隔を決めた推奨は見つからない。膵嚢胞は膵癌の危険因子なので（膵癌診療GL 2022）、放置せず専門医と計画を立てる</td><td>IPMN・MCN を疑えば大きさで追う。2 cm 以上で種類が不明なら EUS と穿刺</td><td>15 mm 未満は1年後、3年安定なら2年ごと。15 mm 以上は最初の1年が6か月ごと、以後は年1回（2C）</td></tr>
+          </tbody></table></div>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec" id="risk">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">High-risk features</span><span class="lg-secttl__jp">危険な所見の早見（京都GL 2024）</span></div>
+      <p class="why"><b>なぜ</b>京都GL は危険な所見を2段に分けます。high-risk stigmata（高リスク所見）は1つで手術を考える所見、worrisome features（注意すべき所見）は精査に進む所見です。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>項目</th><th>すぐ紹介（high-risk stigmata）</th><th>精査に進む（worrisome features）</th></tr></thead>
+        <tbody>
+          <tr><td><b>黄疸</b></td><td>膵頭部の嚢胞に伴う閉塞性黄疸</td><td class="none">該当なし</td></tr>
+          <tr><td><b>造影される壁在結節</b></td><td>5 mm 以上、または充実成分</td><td>5 mm 未満</td></tr>
+          <tr><td><b>主膵管の太さ</b></td><td>10 mm 以上</td><td>5 mm 以上 10 mm 未満</td></tr>
+          <tr><td><b>細胞診</b>（行った場合）</td><td>陽性か、癌の疑い</td><td class="none">該当なし</td></tr>
+          <tr><td><b>嚢胞の大きさ</b></td><td class="none">該当なし</td><td>30 mm 以上</td></tr>
+          <tr><td><b>増大の速さ</b></td><td class="none">該当なし</td><td>年 2.5 mm 以上</td></tr>
+          <tr><td><b>嚢胞の壁</b></td><td class="none">該当なし</td><td>肥厚・造影</td></tr>
+          <tr><td><b>膵管の形</b></td><td class="none">該当なし</td><td>太さが急に変わり、尾側の膵臓が萎縮。膵癌の手がかりでもあるので、急いで紹介する</td></tr>
+          <tr><td><b>リンパ節</b></td><td class="none">該当なし</td><td>腫大</td></tr>
+          <tr><td><b>急性膵炎</b></td><td class="none">該当なし</td><td>あり</td></tr>
+          <tr><td><b>糖尿病</b></td><td class="none">該当なし</td><td>1年以内の発症か、急な悪化</td></tr>
+          <tr><td><b>血清 CA19-9</b></td><td class="none">該当なし</td><td>37 U/mL を超える</td></tr>
+        </tbody></table></div>
+      <p class="derived"><b>すぐ紹介する所見があっても、手術が自動的に決まるわけではない。</b>全身状態、併存疾患、余命、本人の意欲と合わせて決める。京都GL は「絶対適応・相対適応」という言葉を使わない。結節と主膵管の境目の推奨は弱い（C）。糖尿病の「急な悪化」に決まった定義はない。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>嚢胞が変わらなくても、膵臓全体を見る</b>：嚢胞とは別の場所にできる膵癌（IPMN 併存膵癌）は、worrisome features の数と関連しない。日本の膵癌診療GL 2025 は、IPMN の人に併存膵癌を考えた精査と経過観察を提案する（弱・C）。</li>
+          <li><b>worrisome features は、数が増えるほど癌の割合が上がる</b>：1つでも専門施設で精査し、重なっていれば急いで紹介する。</li>
+        </ul>
+      </div>
+      <figure class="dgm" id="dgmDuct"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg><figcaption><b>見るのは嚢胞だけではない：主膵管と、離れた場所の膵臓も見る</b><span>模式図。割合は手術を受けた人の値で、経過観察中の人の危険ではない。主膵管型は、ほかに原因のない、5 mm を超える拡張をさす</span></figcaption><ol class="dgm__l"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="分枝型 IPMN の模式図。主膵管とつながる分枝が、ぶどうの房のように広がっている"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><text x="8" y="22">十二指腸</text><path d="M86 62L90 74" style="fill:none;stroke:var(--lg-green);stroke-width:2;stroke-linecap:round"/><circle cx="84" cy="80" r="6" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="93" cy="79" r="7" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="88" cy="88" r="5.5" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><text x="60" y="122">ぶどうの房状</text><path class="thin" d="M88 111V95"/></svg><b>分枝型</b><span>分枝だけが広がる</span><em class="dgm__chip" data-pre="高異型度か癌：">切除例の 33.9%</em><small>危険な所見がなければ経過観察</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="混合型 IPMN の模式図。主膵管と分枝の両方が広がっている"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:7;stroke-linecap:round"/><path d="M86 62L90 74" style="fill:none;stroke:var(--lg-green);stroke-width:2;stroke-linecap:round"/><circle cx="84" cy="82" r="6" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="93" cy="80" r="7" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><text x="8" y="22">十二指腸</text><text x="50" y="122">両方が広がる</text><path class="thin" d="M88 111V90"/></svg><b>混合型</b><span>主膵管と分枝の両方</span><em class="dgm__chip" data-pre="高異型度か癌：">切除例の 46.5%</em><small>主膵管 5 mm 以上で紹介</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="主膵管型 IPMN の模式図。主膵管そのものが太く広がっている"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:10;stroke-linecap:round"/><text x="8" y="22">十二指腸</text><text x="50" y="122">太い主膵管</text><path class="thin" d="M80 111V71"/></svg><b>主膵管型</b><span>主膵管そのものが広がる</span><em class="dgm__chip" data-pre="高異型度か癌：">切除例の 79.2%</em><small>10 mm 以上は急いで紹介</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="IPMN 併存膵癌の模式図。嚢胞は膵尾部にあり、離れた膵頭部に膵癌がある"><path class="ch" d="M24 62C20 40 44 34 58 48C78 60 104 40 146 34C156 34 156 50 146 56C112 66 92 88 64 88C54 108 26 104 24 62z"/><path class="thin" d="M14 30V112"/><path d="M16 76C34 74 46 72 60 68C88 62 112 50 142 45" style="fill:none;stroke:var(--lg-green);stroke-width:2.2;stroke-linecap:round"/><text x="8" y="22">十二指腸</text><path d="M112 52L115 62" style="fill:none;stroke:var(--lg-green);stroke-width:2;stroke-linecap:round"/><circle cx="112" cy="68" r="5" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><circle cx="120" cy="66" r="5.5" style="fill:color-mix(in srgb, var(--lg-green) 18%, #fff);stroke:var(--lg-green);stroke-width:1.4"/><ellipse cx="46" cy="70" rx="11" ry="10" style="fill:color-mix(in srgb, var(--lg-amber) 55%, #fff);stroke:var(--lg-amber);stroke-width:1.2"/><text x="22" y="122">膵癌</text><path class="thin" d="M42 111V82"/><text x="102" y="26">嚢胞</text><path class="thin" d="M118 30V59"/></svg><b>IPMN 併存膵癌</b><span>嚢胞から離れてできる</span><em class="dgm__chip is-hot" data-pre="見落としやすい：">日本で癌の約半分</em><small>嚢胞が変わらなくても出る</small></li></ol></figure>
+      <details class="more"><summary>くわしく：worrisome features の数と、癌の割合</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>数</th><th>日本の専門施設の IPMN：診断から6か月以内の癌</th><th>手術で切除した人：高異型度か癌</th></tr></thead>
+          <tbody>
+            <tr><td><b>0</b></td><td class="num">0.05%</td><td class="none">61人中3人が高異型度</td></tr>
+            <tr><td><b>1つ</b></td><td class="num">0.4%</td><td class="num">22%</td></tr>
+            <tr><td><b>2つ</b></td><td class="num">2.1%</td><td class="num">34%</td></tr>
+            <tr><td><b>3つ</b></td><td rowspan="2">21%（3〜5つ）</td><td class="num">59%</td></tr>
+            <tr><td><b>4つ以上</b></td><td class="num">100%</td></tr>
+          </tbody></table></div>
+        <p class="derived">左は東京大学の3,336人の研究（Hamada 2024）で、high-risk stigmata がない人の値を示した。ある人では 49% だった。右は手術した810例の研究（Zelga 2022、抄録）で、京都GL が引用している。同じ「1つ」でも、手術した人だけを見ると割合が高く出る。</p>
+        <p class="derived">左の集団を長く追うと、癌の起こりやすさは、0個の人に比べて2つで 2.17倍、3〜4つで 10.1倍になった。1つでは 1.43倍で、差ははっきりしない。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：米国・欧州で境目が違う所見</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本で使う京都GL 2024</th><th>米国 ACG 2018（EUS か多職種へ紹介）</th><th>欧州 2018（手術の適応）</th></tr></thead>
+          <tbody>
+            <tr><td><b>大きさ</b></td><td>30 mm 以上で精査</td><td>3 cm 以上</td><td>40 mm 以上は相対適応</td></tr>
+            <tr><td><b>主膵管</b></td><td>5 mm 以上で精査、10 mm 以上で紹介</td><td>5 mm を超える</td><td>5〜9.9 mm は相対適応、10 mm 以上は絶対適応</td></tr>
+            <tr><td><b>結節</b></td><td>造影 5 mm 未満で精査、5 mm 以上で紹介</td><td>壁在結節か充実成分（大きさの記載なし）</td><td>造影 5 mm 未満は相対適応、5 mm 以上は絶対適応</td></tr>
+            <tr><td><b>増大</b></td><td>年 2.5 mm 以上</td><td>年 3 mm を超えれば短い間隔の MRI か EUS（図の脚注は 3 mm 以上）</td><td>年 5 mm 以上は相対適応</td></tr>
+            <tr><td><b>糖尿病</b></td><td>1年以内の発症・急な悪化で精査</td><td>新規・悪化で短い間隔の MRI か EUS</td><td>新規は相対適応</td></tr>
+          </tbody></table></div>
+        <p class="derived">ACG は、所見が1つあれば EUS（穿刺を含む場合がある）か多職種の膵臓グループへの紹介を強く勧める（強・最低）。手術の適応そのものではない。AGA 2015 は、3 cm 以上・主膵管の拡張・充実成分のうち2つ以上で EUS と穿刺を提案していた（条件つき）。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：併存膵癌が見つかりにくい理由</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>東京大学の3,437人から見つかった癌100人（Oyama 2023）</caption>
+          <thead><tr><th></th><th>IPMN から出た癌（50人）</th><th>別の場所の併存膵癌（50人）</th></tr></thead>
+          <tbody>
+            <tr><td><b>診断時に high-risk stigmata</b></td><td class="num">86%</td><td class="num">16%</td></tr>
+            <tr><td><b>CA19-9 の上昇</b></td><td class="num">30%</td><td class="num">60%</td></tr>
+            <tr><td><b>0期・I期で見つかった</b></td><td class="num">56%</td><td class="num">18%</td></tr>
+          </tbody></table></div>
+        <p class="derived">CA19-9 は、値のある47人と42人のうち、診断前の1年に、新しく基準を超えたか、基準を超えたうえでそれまでの平均の倍になった人の割合。</p>
+        <p class="derived">日本の前向き登録2,104人では、併存膵癌38例のうち25例（65.8%）が切除できた（Ohtsuka 2024、抄録）。併存膵癌の起こりやすさは嚢胞の大きさと関係がなかった。</p>
+        <p class="derived">日本の外の研究では、併存膵癌の起こりやすさは一般の人と変わらないとする報告があり、米国の1施設では、IPMN から出た癌と併存膵癌が 4対1 だった。調べ方の違いが影響している可能性がある（京都GL）。CA19-9 は、Lewis 式血液型が陰性の約10%の人では上がらない（膵癌診療GL 2022）。</p>
+      </div></details>
+    </section>
+
+    <section class="sec sec--fold" id="eus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">EUS &amp; FNA</span><span class="lg-secttl__jp">EUS と穿刺：何が分かり、日本ではどう使うか</span></div><span class="fd__sum fdx">worrisome features があれば、EUS のできる施設へ紹介する。日本では、播種の問題などから嚢胞そのものはほとんど刺さない（総説）。刺すのは、結果で方針が変わるときだけで、京都GL・ACG・欧州とも同じ考え方。嚢胞液で分かるのはおもに粘液性かどうかで、CEA が高くても癌かは判定できない。検査の成績と、合併症・播種の報告の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>EUS は、結節が本物か粘液の塊かを見分け、小さな膵癌も探せます。針を刺すと嚢胞液を調べられますが、中身が漏れて広がる心配が残ります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>worrisome features があれば、EUS のできる施設へ紹介する</b>：刺さない EUS だけでも、結節と膵臓全体の評価に役立つ。</li>
+          <li><b>日本では、嚢胞そのものはほとんど刺さない</b>：日本消化器内視鏡学会誌の総説は、播種の問題などから施行できない場合がほとんどとする。京都GL も、high-risk stigmata が CT や MRI で明らかで、結果によらず手術をするなら刺すべきでないとする。</li>
+          <li><b>刺すのは、結果で方針が変わるときだけ</b>：京都GL・ACG・欧州とも同じ考え方。</li>
+          <li><b>嚢胞液で分かるのは、おもに粘液性かどうか</b>：CEA が高くても、癌かどうかは判定できない。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：嚢胞液の検査の使い道と限界</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>検査</th><th>分かること</th><th>成績（感度／特異度）</th><th>限界</th></tr></thead>
+          <tbody>
+            <tr><td><b>CEA</b></td><td>粘液性（IPMN・MCN）か</td><td>192 ng/mL で 58%／87%（京都GL）、63%／93%（ACG）</td><td>癌の判定には使えない</td></tr>
+            <tr><td><b>グルコース</b></td><td>粘液性で低い</td><td>50 mg/dL 未満で 93%／89%（京都GL）</td><td>欧州 ESGE 2025 は CEA より優先する（条件つき・低）</td></tr>
+            <tr><td><b>アミラーゼ</b></td><td>250 U/L 未満なら仮性嚢胞をほぼ否定</td><td>44%／98%（抄録）</td><td>高くても腫瘍は否定できない</td></tr>
+            <tr><td><b>細胞診</b></td><td>癌・高異型度</td><td>感度は 28.7%（京都GL）</td><td>陰性でも否定できない。陽性なら方針が決まる</td></tr>
+            <tr><td><b>遺伝子</b>（KRAS・GNAS など）</td><td>粘液性か。TP53 などは進んだ病変</td><td>KRAS・GNAS で粘液性 79%／98%。TP53 などで進んだ病変 9〜39%／92〜98%（京都GL、B）</td><td>陰性でも進んだ病変は否定できない</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の保険（令和8年度）では、EUS は内視鏡の点数に 300点の加算、EUS を使った穿刺吸引生検法は D414-2 の 5,760点（300点の加算は含まれ、別に算定できない）。膵嚢胞液の CEA・アミラーゼ・グルコース・GNAS を名指しした条文は、点数表と留意事項通知に見つからなかった。算定できるかは施設で確かめる。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：穿刺の合併症と、播種の報告の食い違い</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>報告</th></tr></thead>
+          <tbody>
+            <tr><td><b>穿刺後の膵炎</b></td><td>1.4%、死亡なし（64研究 8,086人、抄録）</td></tr>
+            <tr><td><b>合併症の合計</b></td><td>2.66%、死亡 0.19%（40研究 5,124人、抄録）</td></tr>
+            <tr><td><b>播種：差がなかった</b></td><td>米国の切除した IPMN。刺した175人で 2.3%、刺さない68人で 4.4%（抄録）</td></tr>
+            <tr><td><b>播種：多かった</b></td><td>日本の、浸潤癌になった IPMN 70人。充実部を刺した17人で 52.9%、刺さない53人で 5.7%（抄録）</td></tr>
+          </tbody></table></div>
+        <p class="derived">2つの播種の研究は、刺した相手が違う。日本の報告は癌になった充実部を刺した少数例で、因果は言えず、嚢胞だけを刺した結果でもない。予防の抗菌薬は、欧州 ESGE 2025 が勧めない（強・中）一方、ポーランドの2025年の指針は勧めていて、割れている。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="surg">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Surgery</span><span class="lg-secttl__jp">手術を考えるとき：利益と、失うもの</span></div><span class="fd__sum fdx">京都GL は、high-risk stigmata があり手術に耐えられるなら手術を考慮する。worrisome features だけでも、くり返す急性膵炎で生活の質が下がる、複数ある、若くて手術に耐えられる、のどれかがあれば考慮する。手術を受けられ、必要なら望む人は、手術をしなくても経過観察を続ける。欧州は絶対・相対適応に分ける。死亡・合併症などの表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膵臓の手術は、癌を防げる代わりに、死亡・合併症・糖尿病・消化不良の危険があります。癌になる見込みと並べて、専門施設で決めます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>high-risk stigmata があり、手術に耐えられるなら、手術を考慮する</b>：日本で使う京都GL の考え方。すべての型の IPMN に当てはめる。</li>
+          <li><b>worrisome features だけでも、手術を考える人がいる</b>：京都GL は、くり返す急性膵炎で生活の質が下がる、worrisome features が複数ある、若くて手術に耐えられる、のどれかがあれば手術を考慮するとする。</li>
+          <li><b>手術を受けられる人では、手術をしないと決めても経過観察は終わらない</b>：京都GL は、30 mm 以上だけが理由の人は6か月ごと、ほかの worrisome features がある人は危険度に合わせて1〜6か月ごとに追うとする。手術に適さない人、望まない人、余命10年未満の人とは、癌を疑う所見がなければ、やめることも話し合う（8章）。</li>
+          <li><b>欧州は絶対適応と相対適応に分ける</b>：絶対適応は1つで手術（1B）。相対適応は、重い併存症がなければ1つ、あれば2つ以上で手術を考える。重い併存症があって1つだけなら、6か月ごとに追う。主膵管型と混合型は、手術に耐えられれば切除を勧める（1B・2C）。</li>
+          <li><b>手術は件数の多い施設で受ける</b>：日本の全国登録でも、件数の少ない施設ほど死亡が多かった（抄録）。AGA 2015 も強く勧める。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：手術の死亡・合併症と、術後の糖尿病・消化不良</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th></th><th>膵頭十二指腸切除</th><th>膵体尾部切除</th></tr></thead>
+          <tbody>
+            <tr><td><b>死亡（日本）</b></td><td>手術死亡 1.8%（NCD 2019〜2021、35,365例）</td><td>院内死亡 0.7%（DPC 2012〜2020、28,490例、抄録）</td></tr>
+            <tr><td><b>合併症（日本）</b></td><td>重いもの（Clavien-Dindo III 以上）24.2%（2019年）</td><td>27%（同上）</td></tr>
+            <tr><td><b>新しい糖尿病</b></td><td>14.1%</td><td>23.3%</td></tr>
+            <tr><td><b>膵外分泌機能不全</b></td><td>44.9%</td><td>17%</td></tr>
+          </tbody></table></div>
+        <p class="derived">日本の死亡と合併症は、膵癌などを含む全部の病気の手術の値で、嚢胞に限らない。下の2行は良性の腫瘍を切除した40研究のまとめ（Beger 2022、抄録、平均32か月）。術後は体重・便・血糖を続けて確かめる。治療は慢性膵炎のページの<a href="../慢性膵炎_JSGE-IAP-ACG/慢性膵炎_クイックリファレンス.html#pei">膵外分泌機能不全の章</a>へ。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec" id="surv">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Surveillance</span><span class="lg-secttl__jp">経過観察：間隔の早見と、毎回確かめること</span></div>
+      <p class="why"><b>なぜ</b>大きい嚢胞ほど進みやすいので間隔を短くします。小さい嚢胞でも膵臓全体を見るのは、別の場所の膵癌が大きさと関係なくできるからです。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>分枝型 IPMN で、危険な所見がない人（30 mm 以上は、大きさのほかに所見がない人）</caption>
+        <thead><tr><th>嚢胞の大きさ</th><th>日本で使う形（国際 京都GL 2024、B）</th><th>米国 ACG 2018（条件つき・最低）</th></tr></thead>
+        <tbody>
+          <tr><td><b>30 mm 以上</b></td><td>6か月ごと。大きさだけで worrisome features なので、精査を終えて経過観察を選んだ人</td><td>3 cm を超えれば紹介を考慮。MRI と EUS を交互に6か月ごと3年、以後は年1回を4年</td></tr>
+          <tr><td><b>20 mm 以上 30 mm 未満</b></td><td>6か月ごとに2回、以後12か月ごと</td><td>MRI か EUS を6〜12か月ごと3年、以後は年1回を4年</td></tr>
+          <tr><td><b>20 mm 未満</b></td><td>6か月後に1回、以後18か月ごと</td><td>1〜2 cm は年1回を3年、以後2年ごとを4年。1 cm 未満は2年ごとを4年</td></tr>
+        </tbody></table></div>
+      <p class="derived">ACG は、膵癌の強い家族歴や遺伝性の素因がある人を対象にしていない。予定の期間を安定して終えたら、間隔をさらに延ばすことを考える。欧州 2018 は、手術適応のない IPMN を大きさで分けず、最初の1年は6か月ごと、以後は年1回とする（1B）。日本の膵癌診療GL に、大きさ別の間隔の推奨は見つからなかった。</p>
+      <!--FLOW:surv--><figure class="fc fc--ch" id="fcSurv"><figcaption class="fc__cap"><b>毎回、危険な所見がないかを見てから、間隔とやめどきを決める</b><span>所見が変わったら最初の図に戻る。5年でやめる話は、危険な所見がないと確かめた人だけに進む。手術に適さない人・望まない人・余命10年未満の人とは、癌を疑う所見がなければ、前からの所見があっても、やめることを話し合う。種類が決まらない人は3章へ。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__group"><p class="fc__or">毎回確かめること</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">画像</span><span class="fc__sub"><span class="addrs">嚢胞の大きさ、前回と初回からの増大<br>主膵管の太さ、壁在結節<br>嚢胞から離れた膵の実質全体</span></span></div><div class="fc__box"><span class="fc__t">診察・血液</span><span class="fc__sub"><span class="addrs">腹痛、黄疸、体重、急性膵炎<br>HbA1c、CA19-9</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>危険な所見が1つでもある？</span><small>4章の表の項目、膵の腫瘤や膵管の途絶、説明のつかない体重減少。前からある所見も数える</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">大きさ別の間隔には進まず、専門施設へ</span><span class="fc__sub">新しい所見は予定を待たない。黄疸と急性膵炎は当日。手術を受けられる人が精査のうえ手術しないなら、30 mm 以上だけなら6か月ごと、ほかは1〜6か月ごと。手術に適さない人・望まない人・余命10年未満の人とは、癌を疑う所見がなければ、やめることも話し合う</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>手術を受けられる体で、本人も望む？</span><small>京都GL は、余命10年未満でも中止すべきとする</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box fc__box--x"><span class="fc__t">やめることを話し合う</span><span class="fc__sub">病気や体力が変わるたびに見直す</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">変化がなければ、大きさと年数で決める</span></div><div class="fc__fork"><span>変わらないとき<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本で使う形（京都GL 2024・膵癌GL）</p><div class="fc__group"><p class="fc__or">大きさで間隔を決める（分枝型 IPMN）</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">20 mm 以上 30 mm 未満</span><span class="fc__sub"><span class="addrs">6か月ごとに2回、以後12か月ごと</span></span></div><div class="fc__box"><span class="fc__t">20 mm 未満</span><span class="fc__sub"><span class="addrs">6か月後に1回、以後18か月ごと</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>20 mm 未満のまま5年変わらない？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box"><span class="fc__t">今の大きさの間隔で続ける</span><span class="fc__sub">6年目以降も併存膵癌を探す</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__qrow"><div class="fc__q"><span>若い、または家族性・遺伝性の危険がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">続ける方向で専門医と相談</span><span class="fc__sub">やめる条件が当てはまらないことがある</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">続けるか、やめるかを話し合う</span> <span class="fc__cls">C</span><span class="fc__sub">体の状態と余命で決める</span></div><p class="fc__foot">京都GL は国際ガイドライン。間隔は推奨の強さ B、中止の選択は C。「手術を受けられる体で、本人も望む？」の問いは、このページで足した。京都GL は、5年変わらない 20 mm 未満の分枝型 IPMN に「やめる」と「続ける」の2つを並べて示す。日本の膵癌診療GL 2022 は、5年での打ち切りに頼るのは危険だとし、2025年版も IPMN の人に併存膵癌を考えた精査と経過観察を提案する（弱・C）。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国の高齢者（AGA 2026）</p><div class="fc__qrow"><div class="fc__q"><span>5年安定している？</span><small>年 3 mm 以上も、2年で 6 mm 以上も増えていない</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box"><span class="fc__t">続ける</span><span class="fc__sub">間隔は ACG 2018 の大きさごと</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__group"><p class="fc__or">年齢と大きさで分ける</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">75歳を超え 30 mm 未満</span><span class="fc__sub"><span class="addrs">危険を理解していれば、やめてよい</span></span></div><div class="fc__box"><span class="fc__t">65歳を超え 15 mm 以下</span><span class="fc__sub"><span class="addrs">話し合ったうえで、やめることを検討</span></span></div><div class="fc__box"><span class="fc__t">どちらでもない</span><span class="fc__sub"><span class="addrs">続ける</span></span></div></div></div><p class="fc__foot">AGA 2026 は系統的レビューをしていない専門家の意見で、推奨の強さも根拠の質も付いていない。同じ文書の図は「65歳以上・75歳以上」と書いていて、文の「65歳超・75歳超」とずれる。このページは文に合わせた。重い併存症がある人には、年齢を問わず、決まった経過観察をしないよう説明する。欧州 2018 は年数でやめず、手術できる限り続ける（1B）。</p></div></div></figure><!--/FLOW:surv-->
+      <details class="more"><summary>くわしく：毎回確かめることと、変わったときに戻る場所</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>確かめること</th><th>変わったと考える目安</th><th>次にすること</th></tr></thead>
+          <tbody>
+            <tr><td><b>嚢胞の大きさと増える速さ</b></td><td>30 mm 以上になった、年 2.5 mm 以上</td><td>専門施設で EUS を含む精査</td></tr>
+            <tr><td><b>主膵管の太さ</b></td><td>5 mm 以上。前より太い</td><td>5 mm 以上は精査、10 mm 以上は急いで紹介</td></tr>
+            <tr><td><b>壁在結節・充実成分</b></td><td>新しく出た</td><td>造影で 5 mm 以上なら急いで紹介、未満なら精査</td></tr>
+            <tr><td><b>膵臓全体</b></td><td>腫瘤、膵管の急な途絶や径の変化、尾側の萎縮</td><td>膵癌を疑って急いで紹介</td></tr>
+            <tr><td><b>HbA1c</b></td><td>新しい糖尿病、急な悪化</td><td>膵臓を画像で調べ直し、紹介</td></tr>
+            <tr><td><b>CA19-9</b></td><td>基準値 37 U/mL を超えた</td><td>画像で調べ直す。胆管炎や黄疸でも上がる</td></tr>
+            <tr><td><b>症状</b></td><td>黄疸、急性膵炎、体重減少、続く腹痛・背部痛</td><td>黄疸・急性膵炎は当日。体重減少は急いで、続く腹痛・背部痛は早めに紹介</td></tr>
+          </tbody></table></div>
+        <p class="derived">どの項目でも、変わったら1章の流れ図に戻って振り分け直す。測るときは、前回だけでなく初回の画像とも比べる。検査は MRI・MRCP を続けて使うと比べやすい。CA19-9 の保険の条文は、悪性腫瘍を強く疑う人に、診断の確定か転帰の決定までに1回を限度とする。IPMN の経過観察のための例外は見つからなかった。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：間隔を延ばしてよいかの研究</summary><div>
+        <ul class="kp">
+          <li><b>間隔を比べた無作為化試験は見つからなかった</b>：どの間隔も、経過をみた研究と専門家の合意で決まっている。</li>
+          <li><b>延ばすと遅れる</b>：日本の登録1,234人の計算では、間隔を延ばすと、進んだ腫瘍の19人中13人で発見が遅れた（Ideno 2026、抄録）。</li>
+          <li><b>延ばしても得るものは近い</b>：米国の計算モデルでは、京都GL の間隔は前の版より受診が少なく、得られる生存年は多かった（White 2026）。膵癌の死亡を減らす効果は少し小さい。費用と生活の質は入っていない。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <section class="sec sec--fold" id="stop">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Stopping</span><span class="lg-secttl__jp">経過観察をやめる判断</span></div><span class="fd__sum fdx">手術ができなくなったら、やめることを話し合う。危険な所見がなく5年変わらない 20 mm 未満の分枝型 IPMN では、京都GL はやめるか続けるかを選択肢とし（C）、日本の膵癌診療GL 2022 は5年での打ち切りに頼るのは危険だとする。若い人、家族性・遺伝性の危険がある人には、やめる条件が当てはまらないことがある。年数だけで決めない。条件と研究の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>年齢が上がり、ほかの病気が重くなると、膵癌を早く見つけても手術で助かる見込みが減ります。一方で、嚢胞からも別の場所からも、癌は5年を過ぎて出ます。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>手術ができなくなったら、やめることを話し合う</b>：日米欧でそろっている。癌を疑う所見があれば、先に専門施設と相談する。日本で使う京都GL は、手術に適さない人と、余命が10年未満の人では中止すべきだとする。ACG も中止を強く勧める（強・最低）。</li>
+          <li><b>5年変わらない小さな嚢胞では、やめるか続けるかを一緒に決める</b>：京都GL は 20 mm 未満で選択肢とする（C）。日本の膵癌診療GL 2022 は、5年で打ち切る方針に頼るのは危険だとする。京都GL 2024 より前の記述で、2025年版の解説は確かめられていない。</li>
+          <li><b>若い人、家族性・遺伝性の危険がある人には、やめる条件が当てはまらないことがある</b>：京都GL の但し書き（C）。続ける方向で専門医と相談する。</li>
+          <li><b>5年という年数だけで、自動的に終わりにしない</b>：決めたことと理由を、本人と紹介元に書いて渡す。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：やめる条件の比較（日本｜米国・欧州）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>資料</th><th>大きさ・年齢・年数</th><th>条件</th><th>強さ</th></tr></thead>
+          <tbody>
+            <tr><td><b>京都GL 2024</b></td><td>20 mm 未満、5年変化なし</td><td>危険な所見なし。患者の状態と余命を考える。続ける選択と並べて示す。若い人、家族性・遺伝性の危険がある人には当てはまらないことがある</td><td>C</td></tr>
+            <tr><td><b>京都GL 2024</b><br>手術に適さない人、余命10年未満</td><td>年数を問わない</td><td>中止すべき</td><td>本文の記載</td></tr>
+            <tr><td><b>日本 膵癌診療GL 2022</b></td><td>年数で区切らない</td><td>5年以降の打ち切りに頼るのは危険（解説）</td><td>解説の文</td></tr>
+            <tr><td><b>米国 AGA 2026</b><br>75歳を超える人</td><td>30 mm 未満、5年安定</td><td>危険な所見なし。癌の小さな危険を理解していれば、やめてよい</td><td>格付けなし（専門家の意見）</td></tr>
+            <tr><td><b>米国 AGA 2026</b><br>65歳を超える人</td><td>15 mm 以下、5年安定</td><td>危険な所見なし。詳しく話し合い、やめることを検討する</td><td>格付けなし（専門家の意見）</td></tr>
+            <tr><td><b>米国 ACG 2018</b></td><td>75歳を超えたら見直す</td><td>76〜85歳は個別に話し合う。5年でやめる根拠は不十分</td><td>条件つき・最低</td></tr>
+            <tr><td><b>米国 AGA 2015</b></td><td>5年変化なし</td><td>続けないことを提案。強い家族歴がある人は続けてもよい</td><td>条件つき・最低</td></tr>
+            <tr><td><b>米国 ACR 2017</b></td><td>9〜10年安定、または80歳</td><td>手術の候補になる人が対象</td><td>格付けなし</td></tr>
+            <tr><td><b>欧州 2018</b></td><td>年数で区切らない</td><td>手術できる限り続ける</td><td>1B</td></tr>
+          </tbody></table></div>
+        <p class="derived">AGA 2026 の「安定」は、年 3 mm 以上も、2年で 6 mm 以上も増えていないこと。AGA は、重い併存症のある人には年齢を問わず、決まった経過観察をしないよう説明する。途中で切除が難しい体になった人には、以前から危険な所見があっても、高異型度や癌の証拠がなければ中止を話し合うとする。目安に使う年齢調整チャールソン併存疾患指数（3〜5点以上）は、70代なら年齢だけで3点になるので、点数だけで決めない。5点以上はやめる強い目安、3〜4点は話し合う目安とされる。</p>
+      </div></details>
+      <details class="more"><summary>くわしく：やめてよいとする研究と、やめないとする研究</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>研究</th><th>対象</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td><b>やめる側</b>：Marchegiani 2023</td><td>危険な所見のない分枝型が5年安定。75歳以上で 30 mm 未満</td><td>癌の起こりやすさは一般の人の 1.12倍（0.23〜3.39）</td></tr>
+            <tr><td>同上</td><td>65歳以上で 15 mm 以下</td><td>0.95倍（0.11〜3.42）</td></tr>
+            <tr><td><b>やめる側</b>：Han 2024</td><td>20 mm 未満で5年変化なしの553人</td><td>嚢胞が癌になった人は0人。著者が中止してよいとするのは、手術に適さない人か余命10年以下の人</td></tr>
+            <tr><td><b>続ける側</b>：Oyama 2020（日本）</td><td>5年を超えて追った804人</td><td>30人に癌。一般の人の 5.8倍（3.7〜7.9）</td></tr>
+            <tr><td>同上</td><td>初診時 15 mm 未満の732人</td><td>22人に癌。うち14人は併存膵癌</td></tr>
+            <tr><td><b>続ける側</b>：Pergolini 2017</td><td>5年の時点で危険な所見がない282人</td><td>その後 12人（4.3%）が悪性（高異型度を含む）。一般の人の 18.8倍（9.7〜32.8）</td></tr>
+            <tr><td>同上</td><td>5年を超えて追った363人のうち、15 mm 以下の108人</td><td>1人に癌。15 mm を超える255人では19人が悪性</td></tr>
+          </tbody></table></div>
+        <p class="derived">Marchegiani の2つの群は、癌が3人と2人だけで、信頼区間の上限は3倍を超える。「一般の人と同じ」と証明されたのではなく、差を見つけられなかった。同じ研究でも、65歳未満では 7.02倍（2.26〜16.38）だった。対象の選び方が違うので、倍率をそのまま比べない。続ける・やめるを比べた無作為化試験は見つからなかった。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="post">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">After resection</span><span class="lg-secttl__jp">切除後の経過観察と、IPMN 以外の追い方</span></div><span class="fd__sum fdx">IPMN の切除後は、残った膵臓を追い続ける。京都GL は年1回、高異型度か膵癌の家族歴があれば6か月ごととし、手術を受けられる限り続けるよう勧める（C）。浸潤癌は膵癌の術後と同じ。非浸潤で膵臓を全部取った人は、5年問題がなければ終えてよい。確かで無症状の SCN は、欧州では1年だけ追う（日本に間隔の推奨なし）。間隔と、IPMN 以外の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>IPMN は、残った膵臓に新しい病変が出ることがあります。MCN や SPN は、ふつう1か所だけの病気なので、切除後の追い方が変わります。</p>
+      <div class="box">
+        <ul class="kp">
+          <li><b>IPMN を切除した人は、残った膵臓を追い続ける</b>：日本の11施設の研究では、残膵の高リスク病変の 34.3% が5年を過ぎて見つかった（抄録）。</li>
+          <li><b>切除後は年1回、危険が高い人は6か月ごと</b>：京都GL は、高異型度異形成だった人と、膵癌の家族歴がある人を6か月ごととし、手術を受けられる限り続けるよう勧める（C）。非浸潤の IPMN で膵臓を全部取った人は、5年問題がなければ終えてよい。</li>
+          <li><b>SCN は、確かなら手術も長い経過観察も要らない</b>：欧州は1年追ったあと、症状が出たときだけ調べる（2C）。日本に間隔の推奨はない。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：切除後の間隔（病理の結果ごと）</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>病理</th><th>日本で使う形</th><th>米国</th><th>欧州 2018</th></tr></thead>
+          <tbody>
+            <tr><td><b>IPMN・浸潤癌</b></td><td>ふつうの膵癌の術後と同じ（京都GL）</td><td>膵癌に準じる（AGA 2026）</td><td>膵癌に準じる</td></tr>
+            <tr><td><b>IPMN・高異型度</b></td><td>6か月ごと。手術を受けられる限り続ける（京都GL、C）</td><td>MRI を6か月ごと2年、以後は年1回。手術を受けられる限り続け、5年安定で危険な所見がなければ、腫瘍の担当チームと中止を話し合う（AGA 2026、格付けなし）</td><td>6か月ごと2年、以後は年1回。主膵管型も同じ</td></tr>
+            <tr><td><b>IPMN・低異型度</b></td><td>年1回。膵癌の家族歴があれば6か月ごと。手術を受けられる限り続ける（京都GL、C）</td><td>残膵に嚢胞がなければ MRI を2年ごと、あれば残った最大の嚢胞の大きさに合わせる（ACG 2018）。5年安定（切除前の期間も数える）なら、年齢と大きさの条件に沿って中止を話し合う（AGA 2026）</td><td>切除していない IPMN と同じ。手術できる限り続ける</td></tr>
+            <tr><td><b>MCN・浸潤癌なし</b></td><td>推奨は見つからない</td><td>追跡は不要（ACG、強・低）</td><td>記載なし</td></tr>
+            <tr><td><b>SPN</b></td><td>推奨は見つからない。再発の報告はある</td><td>年1回、少なくとも5年（ACG、条件つき・最低）</td><td class="none">このページで扱わない</td></tr>
+          </tbody></table></div>
+      </div></details>
+      <details class="more"><summary>くわしく：切除していない SCN・MCN・SPN・神経内分泌腫瘍</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>種類</th><th>日本</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td><b>SCN と確か</b></td><td>間隔の推奨はない。172例の集計で SCN による死亡はなく、肝転移が2例（1.2%）あった。大きいか症状があれば手術を考える</td><td>ACG：無症状なら追加の評価は不要（条件つき・低）。欧州：1年追い、以後は症状が出たとき</td></tr>
+            <tr><td><b>MCN</b></td><td>切除が基本。小さく壁在結節がなければ、専門施設で経過をみる選択もある（156例の集計の抄録）。2025年の総説は、3 cm 未満で CA19-9 が正常な場合を挙げる。328例の研究は、経過観察より切除を勧めた（抄録）</td><td>欧州：40 mm 未満で症状も結節もなければ、最初の1年は6か月ごと、以後は年1回（2C）。40 mm 以上、症状、結節があれば手術（1B）</td></tr>
+            <tr><td><b>SPN</b></td><td>切除が基本。288例で5年生存 98.8%</td><td>欧州：全例で切除（1B）。ACG：多職種へ紹介（強・低）</td></tr>
+            <tr><td><b>嚢胞変性した神経内分泌腫瘍</b></td><td>専門施設で決める</td><td>欧州：20 mm を超えれば手術。20 mm 以下で無症状、悪性の所見がなければ経過観察を勧める（2C）</td></tr>
+          </tbody></table></div>
+        <p class="derived">SCN かどうかが不確かなら、欧州は分枝型 IPMN と同じように追う。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="talk">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Talking to patients</span><span class="lg-secttl__jp">偶然見つかった人への説明の例</span></div><span class="fd__sum fdx">危険な所見がなく、手術を受けられる分枝型 IPMN の人への答え方の例。癌か、いつまで検査が続くか、切れば安心か、自分で気をつけることの4つを表にした。5年の節目の話は 20 mm 未満の人に使う。20 mm 以上では、京都GL に5年でやめる選択肢はない。危険な所見がある人や、精査の途中の人には、このまま使わない。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>「膵臓に影がある」と聞くと、多くの人は膵癌を思い浮かべます。癌の割合、検査の目的、終わり方を先に伝えると、通い続けやすくなります。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>聞かれること</th><th>答え方の例</th></tr></thead>
+        <tbody>
+          <tr><td><b>癌ですか</b></td><td>今の画像で、癌を強く疑う所見はありません。偶然見つかった人を追った米国の研究では、最初の半年に癌が見つからなかった人では、5年で膵癌が出たのは100人に1人ほどでした。ただ、嚢胞のある人は、ない人より膵癌が起こりやすいので、定期的に膵臓全体を見ていきます。</td></tr>
+          <tr><td><b>いつまで検査が続きますか</b></td><td>まず半年後に撮り、変わりがなければ間隔をあけます。5年を一つの節目に、年齢と体調とご希望を合わせて、続けるかを一緒に決めます。</td></tr>
+          <tr><td><b>切ってしまえば安心では</b></td><td>膵臓の手術は体への負担が大きく、糖尿病や消化不良が残ることがあります。今は、手術の害のほうが大きいと考えています。危険な所見が出たら、すぐ外科の先生と相談します。</td></tr>
+          <tr><td><b>自分で気をつけることは</b></td><td>たばこをやめてください。皮膚や白目が黄色い、強い腹痛、体重が減る、血糖が急に上がる。このどれかがあれば、次の予約を待たずに連絡してください。</td></tr>
+        </tbody></table></div>
+      <p class="derived">危険な所見がなく、手術を受けられる分枝型 IPMN の人に向けて、日本で使う京都GL の間隔に合わせた例。危険な所見がある人や、精査の途中の人には、このまま使わない。5年の節目の話は 20 mm 未満の人に使う。20 mm 以上では、京都GL に5年でやめる選択肢はない。</p></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="refer">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Referral</span><span class="lg-secttl__jp">紹介の目安と、抜け落ちを防ぐ申し送り</span></div><span class="fd__sum fdx">当日、急いで、早めに、かかりつけで続けてよい、の4段で相談先を分けた表。黄疸、発熱と右上腹部痛、急性膵炎、ショックは当日に救急・消化器内科へ。急ぐ順番はこのページの整理で、ガイドラインに日数の決まりはない。紹介状に書く項目、抜け落ちを防ぐ申し送りのチェックリスト、禁煙・糖尿病・家族歴がある人の表。</span></summary><div class="fd__body">
+      <p class="why"><b>なぜ</b>膵嚢胞は、別の病気の検査で見つかることが多く、担当が決まらないまま忘れられます。米国の1施設では、約3割が予定の画像を受けていませんでした。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>いつ</th><th>所見</th><th>相談先</th></tr></thead>
+        <tbody>
+          <tr><td><b>当日</b></td><td>黄疸、発熱と右上腹部痛、急性膵炎、ショック</td><td>救急、消化器内科</td></tr>
+          <tr><td><b>急いで</b></td><td>黄疸以外の high-risk stigmata、膵の腫瘤、膵管の急な途絶や径の変化と尾側の萎縮、説明のつかない体重減少</td><td>膵臓外科のある専門施設</td></tr>
+          <tr><td><b>早めに</b></td><td>worrisome features、新しい糖尿病か急な悪化、SPN・MCN・神経内分泌腫瘍の疑い、種類が決まらない、若い人、家族性・遺伝性の危険</td><td>EUS のできる消化器内科</td></tr>
+          <tr><td><b>かかりつけで続けてよい</b></td><td>専門医が種類と計画を決め、危険な所見がなく、次の画像の日と担当が決まっている</td><td>変化があれば専門医へ戻す</td></tr>
+        </tbody></table></div>
+      <p class="derived">急ぐ順番はこのページの整理で、ガイドラインに日数の決まりはない。</p>
+      <details class="more"><summary>くわしく：紹介状に書く項目と、申し送りのチェックリスト</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>紹介状に書く</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><b>嚢胞</b></td><td>見つけた日と検査、場所、最大径、数、結節、壁、過去の画像との差</td></tr>
+            <tr><td><b>膵管と膵臓</b></td><td>主膵管の太さ、急な変化、萎縮、腫瘤</td></tr>
+            <tr><td><b>病歴</b></td><td>症状、膵炎の既往、糖尿病の始まった時期、体重の変化、膵癌の家族歴、喫煙</td></tr>
+            <tr><td><b>検査</b></td><td>HbA1c の推移、CA19-9、肝胆道系酵素、eGFR、造影剤の過敏症</td></tr>
+            <tr><td><b>手術の見通し</b></td><td>併存症、日常生活の様子、抗血栓薬、本人の希望</td></tr>
+          </tbody></table></div>
+        <ul class="kp">
+          <li>□ 病名の一覧に「膵嚢胞」と、見つけた日を書いた</li>
+          <li>□ 本人に、嚢胞があることと次の画像の月を紙で渡した</li>
+          <li>□ 次の画像を予約したか、予約する担当を決めた</li>
+          <li>□ 画像を頼む文に「嚢胞と膵臓全体の評価」と書いた</li>
+          <li>□ 結果を誰が確かめ、誰が本人に伝えるかを決めた</li>
+          <li>□ 転院・退院・担当の交代のとき、初回の大きさと次の予定を申し送った</li>
+          <li>□ やめるときは、理由と話し合った日、また受診する症状を書いた</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>くわしく：禁煙、糖尿病の管理、家族歴がある人</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>項目</th><th>日本の膵癌診療GL 2022 の危険の大きさ</th><th>すること</th></tr></thead>
+          <tbody>
+            <tr><td><b>喫煙</b></td><td>1.7〜1.8倍</td><td>禁煙を勧める。危険が下がると期待されるが、証拠は得られていない（同GL）</td></tr>
+            <tr><td><b>糖尿病</b></td><td>1.7〜1.9倍。発症1年未満は 5.4倍</td><td>治療を続け、HbA1c を並べて見る。急に悪化したら、薬を足す前に膵臓を調べる</td></tr>
+            <tr><td><b>家族に1人</b>（家族性でない）</td><td>1.5〜1.7倍</td><td>嚢胞の追い方は、ふつう変えない（欧州、弱）。京都GL は、併存膵癌の危険は上がるとし、切除後は6か月ごとにする</td></tr>
+            <tr><td><b>家族性膵癌の家系</b></td><td>1人 4.5倍、2人 6.4倍、3人以上 32倍</td><td>専門施設へ。遺伝の相談も考える</td></tr>
+          </tbody></table></div>
+        <p class="derived">家族性膵癌の家系は、親子か兄弟姉妹に2人以上の膵癌がいる家系をさす。膵嚢胞そのものの膵癌の危険は 3.0〜22.5倍とされる（同GL）。無症状の一般の成人に膵癌検診を勧めないという米国 USPSTF の文書は、見つかった嚢胞の経過観察の話ではない。</p>
+      </div></details></div></details>
+    </section>
+
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">3問。5年変わらない 12 mm の分枝型 IPMN がある72歳で経過観察をやめるか、膵炎の既往がない45歳の女性の膵尾部 55 mm の嚢胞に「仮性嚢胞の疑い」と書かれていたらどうするか、嚢胞は変わらないのに HbA1c が上がり体重が減った68歳で次の予定まで待つか。答えは、日本と米国・欧州の考え方と、教えるポイント。</span></summary><div class="fd__body">
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>72歳。12 mm の分枝型 IPMN が5年間変わらない。危険な所見はなく、手術も受けられる体で、家族歴もない。経過観察をやめる？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：やめる選択と続ける選択の両方を示して決める。京都GL は 20 mm 未満・5年変化なしで選択肢とするが、膵癌診療GL は5年での打ち切りに頼るのは危険だとする。</li>
+          <li><b>米国・欧州</b>：AGA 2026 では、65歳を超え 15 mm 以下なので、話し合ってやめることを検討する人に当たる。欧州は、手術できる限り続ける。</li>
+          <li><b>教えるポイント</b>：根拠の研究は「差を見つけられなかった」にとどまる。続けるなら、嚢胞より膵臓全体を見る目的だと伝える。やめるなら、また受診する症状を紙で渡す（8章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>45歳の女性。健診で膵尾部に 55 mm の単房性の嚢胞が見つかり、「仮性嚢胞の疑い」と書かれている。膵炎も外傷もなく、飲酒もしない。どうする？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：MCN をまず疑い、膵臓外科のある施設へ紹介する。日本の集計では、MCN の 98.1% が女性で、ほぼ体尾部にあった。</li>
+          <li><b>欧州</b>：40 mm 以上の MCN は手術の適応（1B）。</li>
+          <li><b>教えるポイント</b>：膵炎の既往がない人では、仮性嚢胞という診断の土台がない。中身を抜いたり消化管とつないだりする前に、腫瘍でないかを確かめる（3章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>68歳。18 mm の分枝型 IPMN で経過観察中。今回も嚢胞は変わらないが、半年で HbA1c が 6.0% から 8.1% に上がり、体重が 4 kg 減った。糖尿病の薬を始めて、次の予定まで待つ？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：待たずに膵臓全体を造影CT か MRI で調べ、専門施設へ紹介する。膵癌診療GL 2025 は、糖尿病の発症・悪化で膵癌を考えた精査を提案する（弱・C）。</li>
+          <li><b>米国</b>：ACG も、新しい糖尿病や悪化があれば、短い間隔の MRI か EUS を勧める（条件つき・最低）。</li>
+          <li><b>教えるポイント</b>：嚢胞が変わらないことは、膵臓の別の場所に癌がないことを意味しない。糖尿病の治療は並行して始めるが、血糖が下がるのを待って画像を遅らせない（4・7章）。</li>
+        </ul>
+      </div></details></div></details>
+    </section>
+
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">国際の京都ガイドライン2024、日本の膵癌診療ガイドライン2022・2025（英語要約）、電子添文、点数表と、米国の AGA 2026・ACG 2018・AGA 2015・ACR 2017、欧州 2018・ESGE 2025、間隔と中止の研究など、合わせて 21件。2026年12月に確認した版。本文を読めなかった資料には「抄録」と書いた。</span></summary><div class="fd__body">
+      <ol>
+        <li>国際 京都ガイドライン2024：Ohtsuka T, et al. International evidence-based Kyoto guidelines for the management of intraductal papillary mucinous neoplasm of the pancreas. Pancreatology 2024;24:255-270. doi:10.1016/j.pan.2023.12.009（表1・2、図3・5、p.255〜266）／日本語版：田中雅夫 訳. IPMN国際診療ガイドライン〈2024年版〉. 医学書院 2024</li>
+        <li>日本膵臓学会. 膵癌診療ガイドライン2025年版の英語要約：Pancreas 2026;55:e120-e133. doi:10.1097/MPA.0000000000002600（D1・D3）／膵癌診療ガイドライン2022年版（危険因子 p.39、CA19-9 p.42、D3 p.84-85）</li>
+        <li>日本消化器がん検診学会・日本超音波医学会・日本人間ドック学会. 腹部超音波検診判定マニュアル改訂版（2021年）（膵臓 p.16）</li>
+        <li>栗田. 日本消化器内視鏡学会雑誌 2025;67:116（IPMN の型、膵嚢胞の穿刺、MCN・SPN の扱い。総説）</li>
+        <li>日本の集計（いずれも抄録）：MCN Yamao S, et al. Pancreas 2011;40:67-71、Hozaka Y, et al. 2023. doi:10.1097/MPA.0000000000002254／SCN Kimura W, et al. Pancreas 2012;41:380-387／SPN Hanada K, et al. Pancreas 2018;47:1019-1026</li>
+        <li>厚生労働省. 令和8年度（2026年）医科点数表と留意事項通知（超音波内視鏡の加算、D414-2、D009 腫瘍マーカー）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：ガドビスト静注シリンジ（2024年9月 第3版）、イオパミロン注（2026年4月 第5版）、ボースデル内用液10（2025年7月 第3版）</li>
+        <li>厚生労働省. 医療上の必要性の高い未承認薬の要望書 IV-221（セクレチン）</li>
+        <li>米国 AGA 2026：Das KK, et al. Clin Gastroenterol Hepatol 2027;25:45-53（電子版 2026年9月）. doi:10.1016/j.cgh.2026.08.005（BPA 1〜6）</li>
+        <li>米国 ACG 2018：Elta GH, et al. Am J Gastroenterol 2018;113:464-479. doi:10.1038/ajg.2018.14</li>
+        <li>米国 AGA 2015：Vege SS, et al. Gastroenterology 2015;148:819-822. doi:10.1053/j.gastro.2015.01.015／技術評価 Scheiman JM, et al. 2015;148:824-848. doi:10.1053/j.gastro.2015.01.014</li>
+        <li>米国 ACR 2017：Megibow AJ, et al. J Am Coll Radiol 2017;14:911-923. doi:10.1016/j.jacr.2017.03.010（印刷前の版で確認）</li>
+        <li>欧州 2018：European Study Group on Cystic Tumours of the Pancreas. Gut 2018;67:789-804. doi:10.1136/gutjnl-2018-316027</li>
+        <li>欧州 ESGE 2025：Endoscopy 2025;57:390-418. doi:10.1055/a-2524-2596（推奨12・15）／ポーランド膵クラブ 2025. doi:10.5114/pg.2025.154686</li>
+        <li>米国 USPSTF 2019：膵癌検診. JAMA 2019. doi:10.1001/jama.2019.10232</li>
+        <li>頻度と癌の割合：Wu 2026 JAMA Netw Open 9:e2627103／Oyama 2020 Gastroenterology 158:226-237／De Stefano 2026 Ann Surg（抄録）／Mizuno 2017 Pancreas 46:801-805（抄録）／Tanaka 2023 Intern Med 62:335-344</li>
+        <li>危険な所見と併存膵癌：Hamada 2024 Clin Gastroenterol Hepatol 22:2413-2423／Zelga 2022 J Am Coll Surg 234:1021-1030（抄録）／Oyama 2023 J Gastroenterol 58:1068-1080／Ohtsuka 2024 Pancreatology 24:1141-1151（抄録）</li>
+        <li>間隔と中止：Marchegiani 2023 Gastroenterology 165:1016-1024／Han 2024 JAMA Surg 159:389-396／Pergolini 2017 Gastroenterology 153:1284-1294／Ideno 2026 Ann Surg doi:10.1097/SLA.0000000000007255（抄録）／White 2026 Gastroenterology 170:1058-1060</li>
+        <li>嚢胞液と穿刺：van der Waaij 2005 Gastrointest Endosc 62:383-389（抄録）／Magahis 2024 Am J Gastroenterol 119:2174-2186（抄録）／Zhu 2017 Dig Endosc 29:667-675（抄録）／Yoon 2014 Endoscopy 46:382-387（抄録）／Tada 2026 Eur J Surg Oncol 53:113246（抄録）</li>
+        <li>画像と追跡：Jones 2013 Pancreatology 13:436-442（抄録）／Canakis 2020 BMJ Open Gastroenterol 7</li>
+        <li>手術と術後：Mizuma 2025 Ann Gastroenterol Surg 9:559-568／Marubashi 2021 Ann Gastroenterol Surg doi:10.1002/ags3.12462／Konishi 2022 Int J Surg 104:106765（抄録）／Shindo 2026 J Hepatobiliary Pancreat Sci 33:805-813（抄録）／Beger 2022 Ann Surg 275:54-66（抄録）／Hirono 2020 J Gastroenterol 55:86-99（抄録）</li>
+      </ol>
+      <p>内容は 2026年12月に、上の版で確認しました。「抄録」と書いた資料は、本文を読めていません。膵癌診療ガイドライン2025 の冊子は読めず、学会の英語要約で確かめました。ACG の膵嚢胞のガイドラインは、2026年12月の時点で改訂作業中です。</p></div></details>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body>
+</html>
