@@ -661,6 +661,72 @@
     /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
     @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="循環器" data-lg-page="脂質異常症">
 <div id="lg-header"></div>
@@ -853,7 +919,7 @@
     </section>
 
     <section class="sec sec--fold" id="eval">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Evaluation</span><span class="lg-secttl__jp">評価</span></div><span class="fd__sum fdx">二次性と FH を先に考える。日本は空腹時採血が原則（スクリーニングなどは随時も可。随時か TG 400 以上は non-HDL）、米国は空腹でなくてよい（随時 TG 400 以上・家族歴では空腹時）。Lp(a) は大人で少なくとも1回（日本は考慮、米国は推奨）、125 nmol/L 以上は日本で高リスク・米国でリスク増強因子。FH の目印・黄色腫の表も</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Evaluation</span><span class="lg-secttl__jp">評価</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>まず、</i><i>二次性の原因と FH を</i><i>考える</i></span><span class="qk__s">二次性は、甲状腺機能低下症、コントロール不良の糖尿病、ネフローゼ症候群、薬など。日本は、随時の採血か TG 400 以上なら、LDL でなく non-HDL で見る</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.95fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国（2026）</span><span class="l">FH を疑う LDL</span><span class="c qk--warn">未治療 180 以上</span><span class="c qk--warn">190 以上</span><span class="l">採血</span><span class="c qk--mute">空腹時が原則</span><span class="c qk--mute">随時でもよい</span><span class="l">Lp(a) を<br>少なくとも1回</span><span class="c qk--ok">測定を考慮</span><span class="c qk--ok">推奨</span><span class="l">Lp(a) 125<br>nmol/L 以上</span><span class="c qk--warn">高リスク</span><span class="c qk--warn">リスク増強因子</span></span><span class="qk__lg">日本もスクリーニングなどは随時でよい。<br>米国も、随時の TG 400 以上と家族歴では空腹時に測る。<br>日本は、LDL 160 以上でも、腱黄色腫・皮膚結節性黄色腫か、第一度近親者の FH・早発冠動脈疾患があれば<br>FH を強く疑う</span></span></span><span class="qk__in"><b>開くと</b>FH を疑う目印と診断の日米の表、黄色腫5つの見分け方の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>動脈硬化を起こすのは、ApoB を持つリポ蛋白の粒（LDL など）です。<b>高さと、さらされた年数</b>の両方が効くので、早く気づいて低く保つほど得をします。</p>
       <div class="box">
         <ul class="kp">
@@ -888,7 +954,7 @@
     </section>
 
     <section class="sec sec--fold" id="primary">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Primary prevention</span><span class="lg-secttl__jp">一次予防</span></div><span class="fd__sum fdx">目標 LDL は日本が高リスク &lt;120（久山町 10% 以上か糖尿病・CKD・PAD）・中 &lt;140・低 &lt;160、米国が PREVENT 10% 以上で &lt;70・3〜10% 未満で &lt;100。始め方は日本がまず生活習慣の改善（原則3〜6か月）、米国は相談のうえスタチン。LDL がとても高い人・FH、non-HDL の目標、CAC・CKD（米国）の表も</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Primary prevention</span><span class="lg-secttl__jp">一次予防</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>先にリスクを測り、</i><i>その高さで</i><i>目標 LDL を決める</i></span><span class="qk__s">日本は、まず生活習慣の改善（原則3〜6か月）のあとに薬を考慮する。米国は、相談のうえスタチンを始める。米国の 3% 未満でも、30〜59歳で LDL 160〜189 か30年 10% 以上なら、中強度スタチンで &lt;100。FH の一次予防の目標は、日本で &lt;100</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.5fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（久山町）</span><span class="h">米国（PREVENT）</span><span class="l">高い</span><span class="c qk--warn">&lt;120<br>10% 以上など</span><span class="c qk--warn">&lt;70<br>10% 以上など</span><span class="l">中くらい</span><span class="c qk--ok">&lt;140<br>2〜10% 未満</span><span class="c qk--ok">&lt;100<br>3〜10% 未満など</span><span class="l">低い</span><span class="c qk--base">&lt;160<br>2% 未満</span><span class="c qk--base">生活習慣<br>3% 未満</span></span><span class="qk__lg">目標 LDL（mg/dL）と10年リスク。<br>日本は、糖尿病・CKD・PAD があれば高リスク。<br>糖尿病で PAD・細小血管症・喫煙のどれかがあれば<br>&lt;100 を考慮</span></span></span><span class="qk__in"><b>開くと</b>リスクと目標 LDL の日米の表（LDL がとても高い人・FH も）、米国の CAC と CKD の一覧</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>まだ病気がない人では、薬の利益は<b>その人のリスクの大きさ</b>で決まります。だから先にリスクを測り、本人と相談して始めます。</p>
       <div class="box">
         <h3><span class="en">JP · US</span>リスクと目標 LDL（mg/dL）</h3>
@@ -913,7 +979,7 @@
     </section>
 
     <section class="sec sec--fold" id="secondary">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Secondary prevention</span><span class="lg-secttl__jp">二次予防</span></div><span class="fd__sum fdx">日本は &lt;100、急性冠症候群・FH・糖尿病・2つの合併で &lt;70 を考慮し、その冠動脈疾患は推奨（A）。米国は &lt;70、超高リスク・CKD ステージ3以上・LDL 190 以上・FH は &lt;55。日本は冠動脈疾患で最大耐用量のストロングスタチン（A）、エゼチミブ→条件つきで PCSK9 阻害薬と足す。米国は高強度、足す薬はどちらからでも。超高リスクは本文に</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Secondary prevention</span><span class="lg-secttl__jp">二次予防</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>冠動脈疾患では、</i><i>発症早期から</i><i>最大耐用量の</i><i>ストロングスタチンを使う</i></span><span class="qk__s">日本はもとの LDL によらず推奨する（推奨A、承認用量の中で）。足りなければエゼチミブ、条件を満たせば PCSK9 阻害薬を足す。米国は、エゼチミブと PCSK9 抗体のどちらからでもよい</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（GL 2022）</span><span class="h">米国（2026）</span><span class="l">二次予防の<br>目標 LDL</span><span class="c qk--ok">&lt;100</span><span class="c qk--ok">&lt;70<br>（任意で &lt;55）</span><span class="l">さらに<br>低くする人</span><span class="c qk--warn">&lt;70 を考慮<br>（冠動脈疾患では<br>推奨A）</span><span class="c qk--warn">&lt;55</span></span><span class="qk__lg">さらに低くする人：日本は急性冠症候群・FH・糖尿病・<br>冠動脈疾患とアテローム血栓性脳梗塞の合併。<br>米国は超高リスク・CKD ステージ3以上・<br>LDL 190 以上・FH</span></span></span><span class="qk__in"><b>開くと</b>二次予防に入る病気・目標・薬の日米の表、米国の「超高リスク」の条件</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>一度起きた人は、また起きやすい。LDL を 1 mmol/L（約 39 mg/dL）下げるごとにリスクは約2割減り、もともと低い人でも同じように減ります。だから<b>「低いほどよい」</b>と考えます。</p>
       <div class="box">
         <h3><span class="en">JP · US</span>日米の違い</h3>
@@ -936,7 +1002,7 @@
     </section>
 
     <section class="sec sec--fold" id="drug">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Drugs</span><span class="lg-secttl__jp">薬の働きと強さ</span></div><span class="fd__sum fdx">日本の承認用量はアトルバスタチン最大 20 mg（FH は 40 mg）、ロスバスタチン最大 10 mg（FH などの重症例は 20 mg）で、通常の量は米国の中強度まで。二次予防の冠動脈疾患では最大耐用量まで使い、届くまで足す。米国の表で LDL の低下はスタチンに足したエゼチミブ約 25%、PCSK9 抗体 45〜64%。ほかのスタチンと日本の条件の表も</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Drugs</span><span class="lg-secttl__jp">薬の働きと強さ</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>日本の通常の量の</i><i>ストロングスタチンは、</i><i>米国の中強度までの</i><i>強さになる</i></span><span class="qk__s">二次予防の冠動脈疾患では最大耐用量まで使い、目標に届くまで薬を足す。ロスバスタチンは、CrCl 30 未満では 2.5 mg から最大 5 mg</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.05fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本の最大</span><span class="h">米国の高強度</span><span class="l">アトルバスタチン</span><span class="c qk--ok">重症は 20 mg<br>（FH の重症例は<br>40 mg）</span><span class="c qk--mute">40〜80 mg</span><span class="l">ロスバスタチン</span><span class="c qk--ok">10 mg<br>（重症 20 mg）</span><span class="c qk--mute">20〜40 mg</span><span class="l">ピタバスタチン</span><span class="c qk--ok">4 mg</span><span class="c qk--mute">—</span></span><span class="qk__lg">1日量。ロスバスタチンの重症は FH など。<br>高強度は LDL が 50% 以上下がる量</span></span></span><span class="qk__in"><b>開くと</b>薬が働く場所の図、スタチンの強さと日本の承認用量の表、ほかのスタチンと足す薬の日本の条件の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>働く場所は違っても、ゴールは1つ。<b>肝臓の LDL 受容体を増やして</b>、血液から LDL を取り込ませます。場所が違うので、足し算が効きます。</p>
       <div class="box">
         <h3><span class="en">Mechanism</span>どこに効いて、どうなるか</h3>
@@ -954,7 +1020,7 @@
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本の承認用量</th><th>米国の高強度（50% 以上低下）</th><th>米国の中強度（30〜49%）</th></tr></thead>
           <tbody>
-            <tr><td>アトルバスタチン</td><td>10 mg、最大 20 mg<span class="sub">FH は最大 40 mg</span></td><td>40〜80 mg</td><td>10〜20 mg</td></tr>
+            <tr><td>アトルバスタチン</td><td>10 mg、重症は最大 20 mg<span class="sub">FH の重症例は最大 40 mg</span></td><td>40〜80 mg</td><td>10〜20 mg</td></tr>
             <tr><td>ロスバスタチン</td><td>2.5 mg から、最大 10 mg<span class="sub">FH などの重症例は最大 20 mg</span></td><td>20〜40 mg</td><td>5〜10 mg</td></tr>
             <tr><td>ピタバスタチン</td><td>1〜2 mg、最大 4 mg</td><td>—</td><td>1〜4 mg</td></tr>
           </tbody></table></div>
@@ -977,7 +1043,7 @@
     </section>
 
     <section class="sec sec--fold" id="safety">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Safety</span><span class="lg-secttl__jp">副作用と経過観察</span></div><span class="fd__sum fdx">重い副作用はまれで、やめて失う利益のほうが大きいことが多い。日本は始めて半年に 2〜3回・その後 3〜6か月に1回、米国は 4〜12週後・落ち着けば 6〜12か月ごとに測る。CK が大きく上がらない筋症状のプラセボとの差は 1% 未満。肝機能は日本の添付文書では多くの薬で定期に測り、米国は症状がなければ定期測定を勧めない。日本のスタチン不耐・併用禁忌は本文に</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Safety</span><span class="lg-secttl__jp">副作用と経過観察</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>スタチンが</i><i>飲めないときは、</i><i>薬・量・間隔を変えて</i><i>続けられる形を探す</i></span><span class="qk__s">CK が大きく上がらない筋症状の、プラセボとの差は 1% 未満。横紋筋融解症を含む重い筋障害は 0.1% 未満。足りない分は、別の薬を足す</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.6fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国（2026）</span><span class="l">始めたあと</span><span class="c qk--ok">半年は 2〜3回</span><span class="c qk--ok">4〜12週後</span><span class="l">その後</span><span class="c qk--ok">3〜6か月に1回</span><span class="c qk--ok">6〜12か月ごと</span><span class="l">肝機能</span><span class="c qk--warn">多くの薬で定期に<br>測る（添付文書）</span><span class="c qk--mute">症状がなければ<br>定期には勧めない</span></span><span class="qk__lg">いつ測るか。併用禁忌はスタチンごとに違う</span></span></span><span class="qk__in"><b>開くと</b>肝機能を測る時期の日米の表、日本の「スタチン不耐」と併用禁忌の一覧</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>重い副作用はまれで、やめることで失う利益のほうが大きいことが多い。<b>訴えを受け止めつつ、続けられる形を探す</b>のが要点です。</p>
       <div class="box">
         <ul class="kp">
@@ -1002,7 +1068,7 @@
     </section>
 
     <section class="sec sec--fold" id="htg">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Hypertriglyceridemia</span><span class="lg-secttl__jp">高 TG 血症</span></div><span class="fd__sum fdx">TG 150〜499 は動脈硬化、500 以上は膵炎も、1000 以上はまず膵炎（500・1000 で治療を分けるのは米国。日本は空腹時 500 以上が専門医紹介の目安）。日本は LDL が先で、高リスクでスタチンで LDL が適切ならイコサペント酸エチル併用を推奨（A）。米国は 500〜999 で LDL の治療を土台にフィブラートか処方用オメガ3（2a）</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Hypertriglyceridemia</span><span class="lg-secttl__jp">高 TG 血症</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>TG 500 以上は膵炎も、</i><i>1000 以上は</i><i>まず膵炎を考える</i></span><span class="qk__s">日本は LDL の目標が先。冠動脈疾患や糖尿病など高リスクで、スタチンで LDL が適切なら、イコサペント酸エチルの併用を推奨する（A）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.55fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（GL 2022）</span><span class="h">米国（2026）</span><span class="l">150〜499</span><span class="c qk--ok">LDL の目標が先</span><span class="c qk--ok">LDL・non-HDL の<br>目標が先</span><span class="l">500〜999</span><span class="c qk--warn">専門医への紹介を<br>判断する目安</span><span class="c qk--warn">フィブラートか<br>処方用オメガ3</span><span class="l">1000 以上</span><span class="c qk--bad">原発性を疑えば<br>専門医へ</span><span class="c qk--bad">まず TG を下げる</span></span><span class="qk__lg">原発性高カイロミクロン血症では、<br>厳重な脂肪制限（1日 15〜20 g 以下）を行う。<br>日本の紹介の目安は、空腹時 500 以上。<br>500・1000 で治療を分けるのは米国の線で、<br>500〜999 も LDL の治療を土台にする（薬は 2a）</span></span></span><span class="qk__in"><b>開くと</b>TG の3つの段ごとに、目標・薬・紹介を日米で並べた表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>TG の高さで、心配するものが変わります。<b>150〜499 は動脈硬化、500 以上は膵炎も、1000 以上はまず膵炎</b>（500・1000 で治療を分けるのは米国の線。日本は空腹時 500 以上を専門医紹介の目安にする）。</p>
       <div class="box">
         <div class="tbl-wrap"><table class="tbl">
@@ -1010,7 +1076,7 @@
           <tbody>
             <tr><td class="num">150〜499</td><td>目標は空腹時 150 未満・随時 175 未満。LDL の目標が先<span class="sub">冠動脈疾患や脳梗塞の既往・糖尿病など高リスクで、スタチンで LDL が適切なら、イコサペント酸エチルの併用を推奨（A）。これとは別に、高 TG と低 HDL がそろえば、スタチンの有無によらず TG を下げる治療を推奨（A）。スタチンにフィブラートを足すのは、高 TG と低 HDL がそろうとき（提案、B）。どれも TG の上限は決めていない</span></td><td>LDL・non-HDL の目標が先。生活習慣と二次性（糖尿病・飲酒・甲状腺・薬）を正す<span class="sub">最大耐用量のスタチンで LDL&lt;100 の50歳以上（ASCVD か、糖尿病＋危険因子）に、イコサペント酸エチルを足してもよい（2b）</span></td></tr>
             <tr><td class="num">500〜999</td><td>空腹時 500 以上は、専門医への紹介を判断する目安（表3-13）</td><td>LDL の治療を土台に、膵炎の予防にフィブラートか処方用オメガ3（2a）</td></tr>
-            <tr><td class="num">1000 以上</td><td>原発性高カイロミクロン血症を疑えば専門医へ<span class="sub">しばしば急性膵炎の原因になるため、厳重な脂肪制限（1日 15〜20 g 以下）</span></td><td>まず TG を下げる。家族性カイロミクロン血症など原発性を疑えば、脂質の専門医へ</td></tr>
+            <tr><td class="num">1000 以上</td><td>原発性高カイロミクロン血症を疑えば専門医へ<span class="sub">しばしば急性膵炎の原因になるため、原発性高カイロミクロン血症では厳重な脂肪制限（1日 15〜20 g 以下）</span></td><td>まず TG を下げる。家族性カイロミクロン血症など原発性を疑えば、脂質の専門医へ</td></tr>
           </tbody></table></div>
         <p class="derived">日本のイコサペント酸エチルの量は、米国の試験の量（1日 4 g）と製剤によって違う。日本で使えるペマフィブラート（選択的 PPARα モジュレーター）は、スタチンに足して動脈硬化性疾患を減らすかを見た試験（PROMINENT）が、差が出ない見込みで中止された。</p>
         <p class="derived">高TG血症で急性膵炎を起こしたときの診断と、入院中に TG を下げる治療は<a href="../急性膵炎_JPN-IAP-ACG/急性膵炎_クイックリファレンス.html#tg">急性膵炎</a>のページにある。</p>
@@ -1018,7 +1084,7 @@
     </section>
 
     <section class="sec sec--fold" id="special">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Special populations</span><span class="lg-secttl__jp">特別な場面</span></div><span class="fd__sum fdx">妊娠は日本でスタチン・フィブラート3剤・ベムペド酸が禁忌（添付文書）、米国はスタチンを原則中止（FH・ASCVD では続けることも）。75歳超の一次予防は日本が84歳以下で「提案できる」・80歳以上は個別、米国は余命2.5年以上の見込みなら相談して中強度から（2b）。透析は日本でリスク低下が有意でなく、米国は新しく始める利益が示されていない。授乳は本文に</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Special populations</span><span class="lg-secttl__jp">特別な場面</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>日本では、</i><i>妊娠中のスタチンと</i><i>フィブラートは</i><i>禁忌とされる</i></span><span class="qk__s">ベムペド酸も禁忌（添付文書）。授乳中も、スタチンとフェノフィブラートは禁忌。米国は妊娠の 1〜2か月前にスタチンを原則中止し、FH・ASCVD では続けることもある</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.55fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国（2026）</span><span class="l">妊娠中の<br>スタチン</span><span class="c qk--bad">禁忌</span><span class="c qk--warn">原則中止</span><span class="l">75歳超の<br>一次予防</span><span class="c qk--ok">84歳以下で<br>「提案できる」</span><span class="c qk--ok">見込みの余命が<br>2.5年以上なら<br>相談（2b）</span><span class="l">透析</span><span class="c qk--warn">リスク低下が<br>有意でなかった</span><span class="c qk--warn">新しく始める利益は<br>示されていない</span></span><span class="qk__lg">日本は、80歳以上は個別に決める。<br>日本は、CKD のステージ G3 を含む早期から積極的に考える</span></span></span><span class="qk__in"><b>開くと</b>妊娠・75歳超・CKD・慢性炎症と HIV の日米の表、妊娠・授乳と薬の一覧</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>同じ数字でも、<b>残りの時間、胎児、腎臓</b>によって、利益と害のつり合いが変わります。</p>
       <div class="box">
         <div class="tbl-wrap"><table class="tbl">

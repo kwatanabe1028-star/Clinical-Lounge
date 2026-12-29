@@ -573,6 +573,72 @@
     /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
     @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="循環器" data-lg-page="急性肺塞栓症">
 <div id="lg-header"></div>
@@ -780,7 +846,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="ddimer">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">D-dimer</span><span class="lg-secttl__jp">D ダイマー</span></div><span class="fd__sum fdx">日本は確率が低い・中等度で D ダイマー陰性なら画像なしで否定し（I/A）、高い人には測らず画像へ進む。50歳以上の年齢調整（年齢×10 µg/L）は日本 GL が本文で紹介するだけ。米国は低〜中確率で年齢調整と YEARS を 2a/B-R、欧州は 50歳超の年齢調整と確率で境目を変える方法を IIa/B とする。違いは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">D-dimer</span><span class="lg-secttl__jp">D ダイマー</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>確率が</i><i>低い・中等度で </i><i>D ダイマーが</i><i>陰性なら、</i><i>画像なしで否定する</i></span><span class="qk__s">日本 I/A。確率が高い人は D ダイマーを測らず、画像へ進む。年齢調整の「年齢×10 µg/L」は、µg/mL なら「年齢÷100」にあたる</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(3,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国</span><span class="h">欧州</span><span class="l">固定の<br>境目</span><span class="c qk--ok">I/A</span><span class="c qk--mute">推奨の<br>行なし</span><span class="c qk--ok">I/A</span><span class="l">年齢調整</span><span class="c qk--mute">本文で紹介<br>だけ</span><span class="c qk--ok">2a/B-R</span><span class="c qk--ok">IIa/B</span><span class="l">YEARS</span><span class="c qk--mute">記載なし</span><span class="c qk--ok">2a/B-R</span><span class="c qk--ok">確率で調整<br>IIa/B</span></span><span class="qk__lg">年齢調整は、日本の紹介が50歳以上、欧州が50歳超、<br>米国が低〜中確率の人</span></span></span><span class="qk__in"><b>開くと</b>D ダイマーの使い方の要点、境目の変え方と妊婦の表（日本・米国・欧州）</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>D ダイマーは、固まった血栓が溶けるときに出るかけらです。血栓があればほぼ上がりますが、高齢・がん・妊娠・入院でも上がります。だから陰性で否定する検査として使い、境目を年齢や確率で上げて、画像の要らない人を増やす工夫がされてきました。</p>
       <div class="box">
         <ul class="kp">
@@ -805,7 +871,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="image">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Imaging</span><span class="lg-secttl__jp">造影 CT・シンチ・心エコー</span></div><span class="fd__sum fdx">診断の標準は造影 CT で、造影剤が使えなければ肺血流シンチ。心エコーは右室の負担を見る検査で、日本は右室拡大の感度 55% とし、異常がなくても否定できないとする。米国も心エコーで確定・否定しない（3: No Benefit）。妊婦の画像の推奨は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Imaging</span><span class="lg-secttl__jp">造影 CT・シンチ・心エコー</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>造影 CT で診断し、</i><i>心エコーが</i><i>正常でも </i><i>PE を否定しない</i></span><span class="qk__s">造影剤アレルギーや腎機能低下で CT が適さなければ、肺血流シンチが有用（日本）。心エコーは、右室の負担を見て重症度を考えるために使う</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">感度</span><span class="h">特異度</span><span class="l">造影 CT</span><span class="c qk--ok">約83%</span><span class="c qk--ok">96%</span><span class="l">心エコー<br>右室拡大</span><span class="c qk--warn">55%</span><span class="c qk--ok">86%</span><span class="l">心エコー<br>中隔の扁平化</span><span class="c qk--warn">26%</span><span class="c qk--ok">95%</span></span><span class="qk__lg">日本 GL の値。橙は、正常でも否定できない所見。<br>造影 CT が正常なら否定とするのは、<br>検査前確率が低〜中の人（欧州 I/A）</span></span></span><span class="qk__in"><b>開くと</b>心エコーの所見の模式図、画像の推奨と妊婦の画像の表（日本・米国・欧州）</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>診断を決めるのは造影 CT で、亜区域の枝まで血栓が見えます。心エコーは血栓そのものではなく、詰まった結果の右室の負担を見る検査です。だから心エコーは診断より重症度とショックの原因探しに向き、正常でも PE は否定できません。</p>
       <figure class="dgm" id="dgmRv"><figcaption><b>心エコーは血栓ではなく、詰まった結果の右室の負担を見る</b><span>模式図（縮尺は実際と違う）。右室は通常、左室の半分ほどの大きさで、右室/左室比が 0.9 以上で右室機能不全と判断する（日本 2025 GL p.32）。日本 GL は、心エコーの所見に異常がなくても PE は否定できないと書く（p.29）。感度と特異度は日本 GL p.29 の値</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="正常の四腔像の模式図。右室は左室より小さい"><ellipse class="rv" cx="36" cy="66" rx="22" ry="44"/><ellipse class="lv" cx="108" cy="66" rx="38" ry="44"/><text x="26" y="132">右室</text><text x="98" y="132">左室</text><text x="4" y="152">右室は左室より小さい</text></svg><b>正常（四腔像）</b><span>右室は左室の半分ほど</span><em class="dgm__chip" data-pre="見え方：">右室/左室比 &lt;0.9</em><small>肺動脈の圧は上がっていない</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="右室拡大の四腔像の模式図。右室が左室と同じか、それより大きい"><ellipse class="rv" cx="52" cy="66" rx="38" ry="44"/><ellipse class="lv" cx="120" cy="66" rx="26" ry="44"/><text x="42" y="132">右室</text><text x="110" y="132">左室</text><text x="4" y="152">右室が左室より大きい</text></svg><b>右室拡大（四腔像）</b><span>肺動脈の圧で右室が広がる</span><em class="dgm__chip is-hot" data-pre="見え方：">右室/左室比 0.9 以上</em><small>感度 55%・特異度 86%</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="傍胸骨短軸像の模式図。右室が広がり、中隔がまっすぐになって左室が D の字に見える"><path class="rv" d="M10 70C10 18 64 12 90 22L90 118C64 128 10 122 10 70z"/><path class="lv" d="M90 34C124 30 146 48 146 70C146 92 124 110 90 106z"/><text x="30" y="132">右室</text><text x="92" y="132">左室＝D の字</text><text x="4" y="152">中隔がまっすぐ</text></svg><b>中隔の扁平化（短軸像）</b><span>右室の圧が左室を押す</span><em class="dgm__chip" data-pre="見え方：">左室が D の字</em><small>感度 26%・特異度 95%</small></li></ol></figure>
       <div class="box">
@@ -885,7 +951,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="anticoag">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Anticoagulation</span><span class="lg-secttl__jp">抗凝固薬</span></div><span class="fd__sum fdx">日本は血行動態が安定していれば DOAC（I/A）。注射で始めるなら未分画ヘパリンかフォンダパリヌクスで、低分子ヘパリンに治療の効能はない。不安定な PE は DOAC で始めない。リバーロキサバンの維持量は日本 15 mg、米国 20 mg。日本の承認用量と米国ラベルの違いは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Anticoagulation</span><span class="lg-secttl__jp">抗凝固薬</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>血行動態が</i><i>安定していれば、</i><i>DOAC を</i><i>日本の承認用量で使う</i></span><span class="qk__s">不安定な PE は DOAC で始めない。注射で始めるなら、日本は未分画ヘパリンかフォンダパリヌクスで、低分子ヘパリンに治療の効能はない</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr))"><span class="h"></span><span class="h">初め</span><span class="h">維持</span><span class="h">禁忌の CrCl</span><span class="l">リバーロ<br>キサバン</span><span class="c qk--ok">15 mg<br>1日2回<br>3週間</span><span class="c qk--ok">15 mg<br>1日1回</span><span class="c qk--bad">30 mL/min 未満</span><span class="l">アピキサバン</span><span class="c qk--ok">10 mg<br>1日2回<br>7日</span><span class="c qk--ok">5 mg<br>1日2回</span><span class="c qk--bad">30 mL/min 未満</span><span class="l">エドキサバン</span><span class="c qk--warn">先に注射の<br>初期治療</span><span class="c qk--ok">60 mg<br>1日1回<br>減量あり</span><span class="c qk--bad">15 mL/min 未満</span></span><span class="qk__lg">日本の電子添文。リバーロキサバンの維持量は、米国では 20 mg。エドキサバンはヘパリンなどの初期治療のあとに使い、体重 60 kg 以下・CLcr 30〜50 mL/min などで 30 mg。15〜29 は適否を慎重に判断し、使うなら 30 mg</span></span></span><span class="qk__in"><b>開くと</b>未分画ヘパリンの調節の目標、薬8つの日本の用量・腎機能の禁忌・米国ラベルとの違いの表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>抗凝固薬は今ある血栓を溶かす薬ではなく、血栓が大きくなり再び飛ぶのを止める薬です。溶かすのは体の線溶に任せます。だから疑いが強ければ診断を待たずに始め、最初の数週間は量を多めにして再発を抑えます。</p>
       <div class="box">
         <ul class="kp">
@@ -915,7 +981,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="special">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Special populations</span><span class="lg-secttl__jp">がん・腎機能・妊娠</span></div><span class="fd__sum fdx">日本 GL はがんで DOAC を低分子ヘパリンと同等に位置づける。腎機能による日本の禁忌は、リバーロキサバン・アピキサバンが CrCl 30 未満、エドキサバンは 15 未満と薬で違う。妊娠は未分画ヘパリンで治療し、DOAC とワルファリンは使わない。抗リン脂質抗体症候群はワルファリン。授乳の扱いは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Special populations</span><span class="lg-secttl__jp">がん・腎機能・妊娠</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>妊娠中は</i><i>未分画ヘパリン、</i><i>抗リン脂質抗体症候群は</i><i>ワルファリンで</i><i>治療する</i></span><span class="qk__s">日本の腎機能の禁忌は、リバーロキサバン・アピキサバン・フォンダパリヌクスが CrCl 30 mL/min 未満、エドキサバンが 15 mL/min 未満</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">使う薬（日本）</span><span class="h">避ける・注意</span><span class="l">妊娠</span><span class="c qk--ok">未分画ヘパリン</span><span class="c qk--bad">DOAC・<br>ワルファリン</span><span class="l">抗リン脂質<br>抗体症候群</span><span class="c qk--ok">ワルファリン</span><span class="c qk--bad">DOAC。特に<br>3抗体陽性</span><span class="l">がん</span><span class="c qk--ok">DOAC（LMWH<br>と同等）</span><span class="c qk--warn">消化管の出血、<br>薬の相互作用</span></span><span class="qk__lg">LMWH＝低分子ヘパリン。日本では治療の保険適用がない</span></span></span><span class="qk__in"><b>開くと</b>がん・腎機能・妊娠の日本と米国・欧州の違い、妊婦と授乳の薬7つの表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>がんは再発も出血も多く、腎機能が落ちると DOAC がたまります。妊娠では薬が胎盤を通るかが問題になります。日本は低分子ヘパリンが使えないので、米欧と同じ薬を選べない場面が多いのがこの章の要点です。</p>
       <div class="box">
         <ul class="kp">
@@ -942,7 +1008,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="lysis">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Thrombolysis</span><span class="lg-secttl__jp">血栓溶解療法</span></div><span class="fd__sum fdx">日本はショックや低血圧が続けば血栓溶解を行い（I/B）、中［高］リスクは悪化したら考慮する（IIa/B）。日本で使えるのはモンテプラーゼだけで、アルテプラーゼに PE の効能はない。米国は E に 2a、C3 に 2b、A〜C2 には有害とする。禁忌と量は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Thrombolysis</span><span class="lg-secttl__jp">血栓溶解療法</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>ショックや</i><i>低血圧が続けば</i><i>血栓溶解を行い、</i><i>中［高］リスクは</i><i>悪化したら考慮する</i></span><span class="qk__s">日本で PE に使えるのはモンテプラーゼだけで、アルテプラーゼに効能はない。活動性出血や、原因不明の脳卒中の既往などは絶対禁忌</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">欧州</span><span class="l">ショック・<br>低血圧が続く</span><span class="c qk--ok">行う<br>I/B</span><span class="c qk--ok">行う（高リスク）<br>I/B</span><span class="l">中［高］が<br>悪化した</span><span class="c qk--ok">考慮<br>IIa/B</span><span class="c qk--ok">救済で行う<br>I/B</span><span class="l">中［高］に<br>最初から</span><span class="c qk--warn">抗凝固で始める</span><span class="c qk--bad">ルーチンに<br>しない III/B</span></span><span class="qk__lg">米国は E1〜E2 に考慮（2a）、C3 は利益が<br>不確か（2b）、A〜C2 は有害（3: Harm）</span></span></span><span class="qk__in"><b>開くと</b>モンテプラーゼの量と出血の頻度、禁忌の表、血栓溶解薬3つの表（日本と米国・欧州）</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>血栓溶解薬は右室の負担を数時間で下げますが、頭蓋内出血も増やします。血圧の保たれた中［高］リスクに最初から使った PEITHO 試験では、循環の破綻は減ったものの出血が増えました。だからショックの人には使い、血圧の保たれた人には、悪化したときの救済として考慮します。</p>
       <div class="box">
         <ul class="kp">
@@ -971,7 +1037,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="advanced">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Advanced therapy</span><span class="lg-secttl__jp">カテーテル・外科・ECMO</span></div><span class="fd__sum fdx">日本のカテーテル治療は血栓溶解薬を使わない形を推奨し、外科は肺動脈中枢に血栓がある高リスクで溶解が禁忌・不成功のとき（I/C）。V-A ECMO は IIa/C。米国は不安定な人を安定させる前に転院させない（3: Harm）。PERT は米国 1、日本 GL に語はない。米国の強さは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Advanced therapy</span><span class="lg-secttl__jp">カテーテル・外科・ECMO</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>血栓溶解が</i><i>使えない・効かない</i><i>ショックでは、</i><i>カテーテル・外科・</i><i>ECMO を考える</i></span><span class="qk__s">どれも施設と術者を選ぶので、早めに相談する。日本のカテーテル治療は、血栓溶解薬を使わない形で、熟練した術者・専門施設で行う</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">カテーテル</b><span>全身溶解が禁忌・無効か、抗凝固が禁忌の高リスク（IIa/C）</span><b class="qk--ok">外科</b><span>肺動脈中枢に血栓がある高リスクで、溶解が禁忌・不成功（I/C）</span><b class="qk--ok">V-A ECMO</b><span>蘇生が難しいとき、薬で安定しないとき（IIa/C）</span></span></span></span><span class="qk__in"><b>開くと</b>中リスクでの適応、昇圧薬と輸液、転院と PERT、呼吸の管理と高度な治療の表（日本と米国）</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>血栓溶解が使えない、または効かないショックでは、血栓を物理的に取るか、ECMO で循環を代わりに保つしかありません。どれも施設と術者を選ぶ治療なので、早めに相談できる体制が要ります。</p>
       <div class="box">
         <ul class="kp">
@@ -998,7 +1064,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="outpt">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Outpatient treatment</span><span class="lg-secttl__jp">外来治療</span></div><span class="fd__sum fdx">日本は、sPESI 0 かつ右心機能障害がなく、ほかに入院の理由がない・家族や社会のサポートがある・受診が容易の3条件がそろう低リスクに外来治療を考慮する（IIa/B）。Hestia は日本 GL では紹介だけ。日本 GL は DOAC での外来治療も妥当とする。米国は A・B の外来治療を 2a/B-R とする。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Outpatient treatment</span><span class="lg-secttl__jp">外来治療</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>外来治療は、</i><i>低リスクで</i><i>3つの条件が</i><i>そろう人に考慮する</i></span><span class="qk__s">日本 IIa/B、欧州は早期退院・在宅治療を考慮（IIa/A）。米国は、A・B の外来治療を入院の妥当な代わりとする（2a/B-R）</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">低リスク<small>sPESI 0 かつ右心機能障害なし</small></span><span class="qk--ok">3つの条件<small>ほかに入院の理由がない・家族や社会的なサポートがある・受診が容易</small></span><span class="qk--ok">そろえば外来<small>DOAC での治療も妥当</small></span><span class="qk--warn">1つでも欠ければ<small>入院で抗凝固を始める</small></span></span><span class="qk__lg">日本 GL の図9 と本文</span></span></span><span class="qk__in"><b>開くと</b>日本・欧州・米国の推奨の強さ、Hestia の位置づけ、がん患者の外来治療の一覧</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>低リスクの PE は、入院しても家で治療しても再発と死亡がほとんど変わらないことが分かってきました。ただし外来で安全なのは、薬がすぐ手に入り、悪くなったらすぐ受診できる人だけです。だから重症度に加えて生活の条件も確かめます。</p>
       <div class="box">
         <ul class="kp">
@@ -1011,7 +1077,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="ivc">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">IVC filter</span><span class="lg-secttl__jp">下大静脈フィルター</span></div><span class="fd__sum fdx">日本は抗凝固ができないとき（IIa/C）、十分な抗凝固中の再発・悪化（IIa/C）、残存血栓が致死的になりうる人や高度な治療で悪化が心配な人（IIa/C）にフィルターを考慮する。ルーチンの留置はしない（III/A）。入れたら抜く計画を立てる（I/C）。米国は回収型を選ぶ。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">IVC filter</span><span class="lg-secttl__jp">下大静脈フィルター</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>フィルターは、</i><i>抗凝固が</i><i>できないときに考慮し、</i><i>ルーチンには</i><i>入れない</i></span><span class="qk__s">入れたら抜く計画を立て、要らなくなったら早く抜く（日本 I/C）。日本は、残った血栓が飛ぶと命に関わる人などにも考慮する（IIa/C）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">欧州</span><span class="h">米国</span><span class="l">抗凝固が<br>できない</span><span class="c qk--ok">IIa/C</span><span class="c qk--ok">IIa/C</span><span class="c qk--ok">2a/B-R</span><span class="l">十分な<br>抗凝固中の<br>再発・悪化</span><span class="c qk--ok">IIa/C</span><span class="c qk--ok">IIa/C</span><span class="c qk--warn">2b/C-LD</span><span class="l">ルーチンの<br>留置</span><span class="c qk--bad">III/A<br>No benefit</span><span class="c qk--bad">III/A</span><span class="c qk--bad">3: Harm/A</span></span><span class="qk__lg">米国の 3: Harm は、治療量の抗凝固をしている人</span></span></span><span class="qk__in"><b>開くと</b>フィルターを考慮する場面と、抜去の推奨の一覧（日本・欧州・米国）</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>フィルターは下肢から飛ぶ血栓を受け止めますが、血栓そのものは治しません。長く入れておくと DVT が増えるので、抗凝固ができない間の橋渡しとして使います。抗凝固ができるようになったら抜きます。</p>
       <div class="box">
         <ul class="kp">
@@ -1025,7 +1091,7 @@ sPESI が 0 点で右室に異常がなく、ほかに入院の理由がなく�
     </section>
 
     <section class="sec sec--fold" id="duration">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Duration</span><span class="lg-secttl__jp">抗凝固の期間と誘因</span></div><span class="fd__sum fdx">日本は一過性のメジャーな誘因なら3か月（推奨表9 は IIa/B、表14 は I/B）、誘因がなければ出血リスクが高くない場合に可及的長期（IIa/C）、持続する誘因・活動性がんは長く続ける（IIa/B）。延長治療の減量 DOAC は日本で保険適用外。3〜6か月で臨床評価（I/B）。誘因の分け方と再発率は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Duration</span><span class="lg-secttl__jp">抗凝固の期間と誘因</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>一過性の</i><i>メジャーな誘因なら</i><i>3か月、</i><i>誘因がなければ</i><i>出血リスクを見て</i><i>長く続けるのを</i><i>考慮する</i></span><span class="qk__s">発症後3〜6か月に臨床評価を行い、延長を検討する（日本 I/B）。延長治療で DOAC を減量するのは、日本では保険適用外</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">期間（日本）</span><span class="h">中止後5年の再発</span><span class="l">一過性・メジャー</span><span class="c qk--ok">3か月</span><span class="c qk--ok">3.3%</span><span class="l">一過性・マイナー</span><span class="c qk--ok">付加的因子が<br>なければ3か月、<br>あれば<br>延長を考慮</span><span class="c qk--mute">11.0%</span><span class="l">誘因なし</span><span class="c qk--warn">出血リスクが<br>高くなければ<br>長期</span><span class="c qk--bad">24.9%</span><span class="l">持続性・がん以外</span><span class="c qk--warn">長期</span><span class="c qk--mute">17.5%</span><span class="l">活動性がん</span><span class="c qk--warn">がんの活動性が<br>続く限り長期</span><span class="c qk--mute">11.8%</span></span><span class="qk__lg">期間は日本 GL 表14 で、出血リスクが高くない場合。<br>再発は VTE で図10</span></span></span><span class="qk__in"><b>開くと</b>期間の日米欧の違い、誘因の例の表（日本と米国）、中止後1年と5年の再発率の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>やめたあとの再発の多さは、何がきっかけで血栓ができたかで決まります。手術のような一過性の大きな誘因は消えるので再発が少なく、誘因のない人やがんの続く人は再発が多いままです。だから期間は誘因で決め、長く続ける人は出血と比べて定期的に見直します。</p>
       <div class="box">
         <ul class="kp">

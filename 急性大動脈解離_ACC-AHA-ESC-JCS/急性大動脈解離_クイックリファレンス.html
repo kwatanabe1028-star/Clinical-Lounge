@@ -579,6 +579,72 @@
     /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
     @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="循環器" data-lg-page="急性大動脈解離">
 <div id="lg-header"></div>
@@ -712,7 +778,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="class">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Classification</span><span class="lg-secttl__jp">分類と病期</span></div><span class="fd__sum fdx">日米欧とも、上行大動脈に解離があれば Stanford A 型、なければ B 型とし、DeBakey は裂け目の場所で I・II・III 型に分ける。日本は偽腔の血流でも偽腔開存型・ULP 型・偽腔閉塞型に分ける。急性期は日米欧とも発症2週まで。TEM 分類は欧州が本文で紹介するだけ。定義の違いは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Classification</span><span class="lg-secttl__jp">分類と病期</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>上行に解離があれば </i><i>A 型、</i><i>なければ B 型と</i><i>分ける</i></span><span class="qk__s">裂け目の場所にはよらない。日本は偽腔の血流でも、偽腔開存型・ULP 型・偽腔閉塞型の3つに分ける。DeBakey は裂け目の場所で I・II・III 型に分ける</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--bad">急性期<small>発症2週以内</small></span><span class="qk--warn">亜急性期<small>2週〜3か月</small></span><span class="qk--ok">慢性期<small>3か月超</small></span></span><span class="qk__lg">日本の区切り。米欧は 1〜14日・15〜90日・90日超。<br>超急性期の時間は資料で違う</span></span></span><span class="qk__in"><b>開くと</b>範囲・偽腔の血流・病期・TEM 分類の定義を、日米欧で並べた表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>上行大動脈は心膜の中にあり、冠動脈と大動脈弁の根元でもあります。ここに解離があると、心タンポナーデ・大動脈弁逆流・冠動脈の閉塞で急に亡くなるので、裂け目の位置にかかわらず「上行に解離があるか」で分けます。偽腔に血流が残るかどうかは、破裂や拡大のしやすさに関わるので、日本はこれでも分けます。急性の大動脈弁逆流の見つけ方は<a href="../大動脈弁閉鎖不全症_ACC-AHA-ESC-JCS/大動脈弁閉鎖不全症_クイックリファレンス.html#acute">大動脈弁閉鎖不全症</a>のページにあります。</p>
       <div class="box">
         <ul class="kp">
@@ -736,7 +802,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="aas">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">IMH and PAU</span><span class="lg-secttl__jp">壁内血腫と穿通性潰瘍</span></div><span class="fd__sum fdx">日本は IMH を偽腔閉塞型の解離として扱い、PAU は解離とは別の病態とする。偽腔閉塞型の A 型は、上行径 50 mm 以上か血腫 11 mm 以上なら早期の手術が望ましく、内科治療なら収縮期 120 mmHg 以下・心拍数 60/分未満を目指す。米欧は A 型 IMH を手術、合併症のない B 型を内科治療から始める。高リスク所見は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">IMH and PAU</span><span class="lg-secttl__jp">壁内血腫と穿通性潰瘍</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>A 型の</i><i>偽腔閉塞型は、</i><i>上行径 50 mm 以上か</i><i>血腫 11 mm 以上なら</i><i>早期の手術を考える</i></span><span class="qk__s">日本は壁内血腫（IMH）を偽腔閉塞型の解離として扱い、PAU は別の病態とする。米欧は A 型の IMH を手術とし、合併症のない B 型は内科治療から始める</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--ok">内科治療<small>上行径 50 mm 未満かつ血腫 11 mm 未満なら、厳重な管理下で選べる。収縮期 120 mmHg 以下・心拍数 60/分未満が望ましい</small></span><span class="qk--warn">早期の手術<small>上行径 50 mm 以上か血腫 11 mm 以上、または上行の偽腔に血流が出てきた</small></span><span class="qk--bad">緊急手術<small>心筋虚血・大動脈弁逆流・心タンポナーデを合併</small></span></span><span class="qk__lg">日本の 2020 GL、A 型の偽腔閉塞型。径と血腫の条件だけなら、循環が安定していれば準緊急でよい</span></span></span><span class="qk__in"><b>開くと</b>解離・IMH・PAU を見分ける CT の模式図、IMH と PAU の高リスク所見と治療を日米欧で並べた表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>急性大動脈症候群は、古典的な解離・壁内血腫（IMH）・穿通性潰瘍（PAU）をまとめた呼び名で、どれも大動脈の壁が内側から壊れて破裂しうる病気です。壁内血腫では偽腔に血流がないので造影 CT ではかえって分かりにくく、単純 CT が要ります。日本では偽腔閉塞型が多いので、この見分けが大事になります。</p>
       <figure class="dgm" id="dgmAas"><figcaption><b>造影 CT の輪切りで、解離・壁内血腫・穿通性潰瘍を見分ける</b><span>模式図（縮尺は実際と違う）。白い所が造影される血液。日本 2020 GL は、裂け目が見えない壁内血腫を偽腔閉塞型の解離として扱い（表4、p.17）、穿通性潰瘍は解離とは別の病態とする（p.16）。壁内血腫は造影 CT ではかえって分かりにくいので、単純 CT で三日月状の高濃度域を探す（p.38）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="古典的な解離の造影 CT の模式図。内膜のフラップで、造影される真腔と偽腔の2つに分かれる"><circle class="wal" cx="80" cy="68" r="52"/><circle class="lum" cx="80" cy="68" r="40"/><path class="flp" d="M42 80C62 58 98 58 118 80"/><text x="4" y="146">2つの腔が造影される</text></svg><b>古典的な解離</b><span>内膜が裂け、2つの腔に血が流れる</span><em class="dgm__chip" data-pre="造影 CT：">フラップが見える</em><small>日本の偽腔開存型</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="壁内血腫の造影 CT の模式図。造影される内腔のまわりの壁に、造影されない三日月形の血腫がある"><circle class="wal" cx="80" cy="68" r="52"/><circle class="lum" cx="80" cy="74" r="36"/><path class="hem" d="M38 54A46 46 0 0 1 122 54"/><text x="4" y="146">三日月が造影されない</text></svg><b>壁内血腫（IMH）</b><span>壁の中に血がたまり、流れはない</span><em class="dgm__chip is-hot" data-pre="造影 CT：">造影されない三日月</em><small>日本の偽腔閉塞型。単純 CT で白く見える</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="穿通性潰瘍の造影 CT の模式図。造影される内腔から、壁の中へ潰瘍のくぼみが張り出す"><circle class="wal" cx="80" cy="68" r="52"/><circle class="lum" cx="80" cy="68" r="40"/><path class="lum" d="M116 58Q130 56 130 68Q130 80 116 78z"/><text x="4" y="146">潰瘍が壁にくい込む</text></svg><b>穿通性潰瘍（PAU）</b><span>動脈硬化の潰瘍が壁の奥まで掘れる</span><em class="dgm__chip" data-pre="造影 CT：">造影剤が壁にくい込む</em><small>解離とは別の病態</small></li></ol></figure>
       <div class="box">
@@ -762,7 +828,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="suspect">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">When to suspect</span><span class="lg-secttl__jp">疑う場面と非典型例</span></div><span class="fd__sum fdx">日本は両側の上下肢で血圧を測るとする。約6% は痛みがなく、9〜20% は典型的な痛みなしに失神で来る。脳卒中に見えたら t-PA の前に解離を考える（日本 p.43）。下肢の虚血・腹痛・対麻痺、妊娠中と産後の解離もある。見え方としくみと日本の頻度は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">When to suspect</span><span class="lg-secttl__jp">疑う場面と非典型例</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>胸背部痛が</i><i>なくても疑い、</i><i>両側の上下肢で</i><i>血圧を測る</i></span><span class="qk__s">日本は約6% が無痛性で、9〜20% が典型的な痛みなしに失神すると書く。妊娠中と産後にも起こる</span></span><span class="qk__f"><span class="qk__k"><b class="qk--bad">脳卒中</b><span>血栓溶解の前に解離を考える。解離に t-PA は致命的になりうる</span><b class="qk--bad">失神・ショック</b><span>心タンポナーデ・脳虚血など</span><b class="qk--warn">下肢の虚血・腹痛</b><span>腸骨動脈や腸の動脈がふさがる</span><b class="qk--warn">血圧の左右差</b><span>上肢で 20 mmHg 超。A 型の約半数（上肢の虚血も含めて）</span></span></span></span><span class="qk__in"><b>開くと</b>9つの見え方ごとに、しくみと日本の頻度の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>解離は、裂けた場所と、ふさがれた枝によって症状が変わります。頸動脈がふさがれば脳卒中、冠動脈なら ACS、腸骨動脈なら下肢の虚血に見えます。心膜の中で破れれば、痛みより先に失神やショックで来ます。<b>典型的な胸背部痛だけを探さず、脈と血圧の左右差・神経症状・心嚢水まで見ます。</b></p>
       <div class="box">
         <ul class="kp">
@@ -837,7 +903,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="image">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">POCUS and CT</span><span class="lg-secttl__jp">POCUS と造影 CT</span></div><span class="fd__sum fdx">日本の CT は単純と造影の早期相・後期相が基本で、偽腔閉塞型は単純 CT で探す。欧州は心電図同期で頸部から骨盤まで撮る（I/C）。POCUS で心嚢水・弁逆流・フラップを見るが、経食道心エコーは ER の最初の検査に向かない（日本）。eGFR 30 未満でも予防策をとって造影を考慮してよい（日本 IIb/C）。推奨の違いは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">POCUS and CT</span><span class="lg-secttl__jp">POCUS と造影 CT</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>単純 CT と、</i><i>造影の早期相・</i><i>後期相を撮る</i></span><span class="qk__s">日本の基本の撮り方。eGFR 30 未満でも、造影剤腎症の予防策をとったうえで造影 CT を考慮してもよい（日本 IIb/C）</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">単純 CT</b><span>三日月状の高濃度域で、偽腔閉塞型を探す</span><b class="qk--warn">POCUS</b><span>心嚢水・弁逆流・上行のフラップを見る。正常でも否定できない</span><b class="qk--bad">経食道心エコー</b><span>刺激で破裂を起こすことがあり、ER の最初の検査に向かない（日本）。欧州は CT に運べない不安定な人に推奨（I/B）</span></span></span></span><span class="qk__in"><b>開くと</b>CT・心エコー・胸部X線・MRI の推奨を、日米欧で並べた表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>心エコーはベッドサイドで、心嚢水・大動脈弁逆流・上行のフラップを数分で見られます。ただ、上行の遠い所・弓部・下行はよく見えないので、エコーが正常でも解離は否定できません。診断を決め、手術の計画を立てるのは造影 CT です。偽腔閉塞型は造影するとかえって分かりにくいので、単純 CT も一緒に撮ります。</p>
       <div class="box">
         <ul class="kp">
@@ -863,7 +929,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="acs">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">ACS or dissection</span><span class="lg-secttl__jp">ACS との見分けと抗血栓薬</span></div><span class="fd__sum fdx">A 型の 3〜15% に ACS を合併し、右冠動脈が多い（日本 ACS GL）。日本は解離の疑いだけで血栓溶解を絶対的禁忌とする。日本はカテーテル中に解離と分かれば、外科の準備と同時に再疎通を考慮する（IIa/C）。北欧の登録では、手術前の抗血小板薬2剤で大出血が多かった。日本の冠動脈の灌流障害の推奨は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">ACS or dissection</span><span class="lg-secttl__jp">ACS との見分けと抗血栓薬</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>ST が上がっていても、</i><i>抗血栓薬の前に</i><i>解離の所見を</i><i>数分で確かめる</i></span><span class="qk__s">A 型の 3〜15% に ACS を合併し、右冠動脈が多い（日本 ACS GL）。カテーテル中に解離と分かれば、外科手術の準備を始めると同時に再疎通を考慮する（日本 IIa/C）</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">確かめる</b><span>背部痛・血圧の左右差・弁逆流の雑音・心嚢水</span><b class="qk--bad">血栓溶解</b><span>解離の疑いだけで絶対的禁忌（日本 ACS GL）</span><b class="qk--warn">抗血小板薬2剤</b><span>A 型の手術前に飲んでいた人で大出血が多い。51.3% 対 39.3%（北欧の登録。30日死亡に差はない）</span></span></span></span><span class="qk__in"><b>開くと</b>冠動脈の灌流障害への日本の推奨5つの表、北欧の登録の結果</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>A 型の解離が冠動脈の入口に及ぶと、心電図は本物の STEMI になります。ACS の治療（抗血小板薬・ヘパリン・血栓溶解薬）は解離の出血を止めにくくし、手術の出血も増やします。だから、ST 上昇を見ても、背部痛・血圧の左右差・弁逆流の雑音・心嚢水がないかを数分で確かめます。</p>
       <div class="box">
         <ul class="kp">
@@ -889,7 +955,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="med">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Anti-impulse therapy</span><span class="lg-secttl__jp">降圧・心拍数・鎮痛の薬</span></div><span class="fd__sum fdx">日本は禁忌がなければ β遮断薬の静注から始め、心拍数を下げても血圧が高ければニカルジピン注などを足す。ジルチアゼム注は β遮断薬が使えないときの心拍数管理に使う。日本の静注 β遮断薬には降圧の効能がなく、ヒドララジン注は解離が禁忌で、ラベタロール注は日本で販売されていない。静注オピオイドで痛みを取る。日本の静注薬の効能と量は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Anti-impulse therapy</span><span class="lg-secttl__jp">降圧・心拍数・鎮痛の薬</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>β遮断薬の静注で</i><i>心拍数を下げてから、</i><i>血圧を下げる</i></span><span class="qk__s">禁忌がなければ早期に始める。日本の静注 β遮断薬には降圧の効能がなく、ラベタロール注は販売されていない。灌流障害があれば血圧を下げすぎない</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">痛み<small>静注オピオイド</small></span><span class="qk--ok">心拍数 60/分未満<small>β遮断薬の静注。<br>使えなければジルチアゼム注</small></span><span class="qk--ok">収縮期 100〜120 mmHg<small>まだ高ければニカルジピン注などを足す</small></span><span class="qk--bad">使わない<small>ヒドララジン注は解離で禁忌</small></span></span><span class="qk__lg">目標は日本の大動脈 GL（B 型の章）</span></span></span><span class="qk__in"><b>開くと</b>日本の静注薬10種類の、解離に関わる効能・用法用量・注意の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>解離を広げるのは、血圧の高さだけでなく、1回の拍動で圧が立ち上がる速さです。β遮断薬は心拍数と立ち上がりの速さの両方を下げます。血管拡張薬だけを先に使うと、反射で脈が速くなり、壁にかかる力がかえって強くなります。痛みは交感神経を高めて血圧と脈を上げるので、鎮痛も降圧の一部です。</p>
       <div class="box">
         <ul class="kp">
@@ -920,7 +986,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="typea">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Type A</span><span class="lg-secttl__jp">A 型：手術と待つ間の管理</span></div><span class="fd__sum fdx">偽腔開存型の A 型は日米欧とも緊急手術（日本 I/B）。日本は脳の虚血でも超急性期の修復を考慮する（IIa/C）。日本 GL に年齢の区切りはない。心タンポナーデの心膜穿刺は日本 GL・米国に記載がなく、欧州は心停止が迫るときの手術前の一時的な救命策として考慮するとする。待つ間は動脈ラインで監視する。推奨と灌流障害の違いは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Type A</span><span class="lg-secttl__jp">A 型：手術と待つ間の管理</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>A 型と分かったら、</i><i>すぐ心臓血管外科に</i><i>つなぐ</i></span><span class="qk__s">手術をしなければ、1時間に 1〜2% ずつ死亡が増える（日本）。年齢だけで手術を見送らない。待つ間は動脈ラインで監視し、抗血栓薬を使わない</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.7fr) repeat(3,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国</span><span class="h">欧州</span><span class="l">偽腔<br>開存型</span><span class="c qk--ok">緊急手術<br>I/B</span><span class="c qk--ok">すぐに手術<br>1/B-NR</span><span class="c qk--ok">すぐに手術<br>I/B</span><span class="l">偽腔<br>閉塞型</span><span class="c qk--warn">緊急手術も<br>内科治療も<br>考慮 IIa/C</span><span class="c qk--ok">速やかな手術<br>1/B-NR</span><span class="c qk--ok">緊急手術<br>I/C</span><span class="l">脳の<br>灌流障害</span><span class="c qk--ok">超急性期に<br>大動脈修復を<br>考慮 IIa/C</span><span class="c qk--ok">出血性で<br>なければ手術<br>2a/B-NR</span><span class="c qk--ok">手術を考慮<br>IIa/B</span><span class="l">心膜穿刺</span><span class="c qk--mute">記載なし</span><span class="c qk--mute">記載なし</span><span class="c qk--warn">心停止が<br>迫るとき、<br>手術前に考慮</span></span><span class="qk__lg">心膜穿刺は心タンポナーデのとき。偽腔閉塞型で手術リスクが高く、高リスクの画像所見がない人には、米国は内科治療、欧州は経過観察を考慮してもよい</span></span></span><span class="qk__in"><b>開くと</b>偽腔の型・灌流障害・心タンポナーデの6つの場面の、日米欧の推奨の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>A 型は、手術をしなければ1時間に1〜2% ずつ死亡が増え、48時間で約半数が亡くなります（日本 p.96）。死因で最も多いのは心膜の中への破裂による心タンポナーデです。ER の仕事は、診断したらすぐ心臓血管外科につなぐことです。手術室に入るまでは、破裂と臓器の虚血に目を配ります。</p>
       <div class="box">
         <ul class="kp">
@@ -949,7 +1015,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="typeb">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Type B</span><span class="lg-secttl__jp">B 型：合併症と TEVAR</span></div><span class="fd__sum fdx">日本は合併症のある B 型に TEVAR（I/C）、ない B 型に内科治療（I/C）を行い、1週間以内の CT を考慮する（IIa/C）。拡大しそうな例の予防的 TEVAR は亜急性期〜慢性早期が IIa/B、急性期が IIb/B。欧州は高リスクなら14〜90日の TEVAR を考慮（IIa/B）、米国は血管内治療を考慮してもよい（2b/B-R）。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Type B</span><span class="lg-secttl__jp">B 型：合併症と TEVAR</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>合併症があれば </i><i>TEVAR、</i><i>なければ内科治療と</i><i>1週間以内の CT</i></span><span class="qk__s">拡大しそうな例に、欧州は14〜90日の TEVAR を考慮し（IIa/B）、米国は血管内治療を考慮してもよい（2b/B-R）。日本では、急性期の予防的 TEVAR は IIb/B</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--bad">合併症あり<small>破裂・切迫破裂、灌流障害、続く痛みなど。急性・亜急性に TEVAR（I/C）</small></span><span class="qk--ok">合併症なし<small>急性期は内科治療（I/C）。1週間以内の造影 CT を考慮（IIa/C）</small></span><span class="qk--warn">拡大しそう<small>亜急性期〜慢性早期（発症1年以内）の予防的 TEVAR を考慮（IIa/B）</small></span></span><span class="qk__lg">日本の 2020 GL</span></span></span><span class="qk__in"><b>開くと</b>合併症の定義と、拡大しそうな高リスクの特徴を、日米欧で並べた表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>B 型は、まず合併症があるかどうかで分けます。急性期の内科治療による死亡は10% 程度と低く、急性期の手術にも危険があります（日本 p.109）。一方で、破裂や臓器の灌流障害などの合併症があると、命に関わる状態の例を除いても、内科治療の急性期死亡は23.2〜35.6% と報告されています（p.115）。合併症がなくても数日〜数週で変わることがあるので、画像をくり返します。</p>
       <div class="box">
         <ul class="kp">
@@ -972,7 +1038,7 @@ D ダイマーは、低ければ解離らしくないと言える検査です。
     </section>
 
     <section class="sec sec--fold" id="follow">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">After discharge</span><span class="lg-secttl__jp">退院後の降圧とフォロー</span></div><span class="fd__sum fdx">日本は慢性期の血圧を 130/80 mmHg 未満とし（I/C）、β遮断薬を中心に、スタチン・抗血小板薬・禁煙指導も行う（I/C）。内科治療の後は 1・3・6・12か月に CT。欧州は収縮期 120〜129 mmHg（I/A）、米国は急性大動脈症候群の節に数値の目標を置かない。家族歴も聞く。画像の間隔と内服薬の日本の量は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">After discharge</span><span class="lg-secttl__jp">退院後の降圧とフォロー</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>慢性期は </i><i>130/80 mmHg 未満に</i><i>保ち、</i><i>CT で拡大を追う</i></span><span class="qk__s">日本の目標（I/C）。慢性期の解離では、β遮断薬を中心に、スタチン・抗血小板薬・禁煙指導も行う（日本 I/C）。欧州の目標は収縮期 120〜129 mmHg（I/A）</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--ok">45 mm 未満<small>1年ごとに評価</small></span><span class="qk--warn">45〜55 mm<small>3〜6か月ごとに評価</small></span><span class="qk--bad">60 mm 以上など<small>半年で 5 mm 以上の拡大でも、侵襲的治療を検討</small></span></span><span class="qk__lg">日本の慢性期の径の目安。内科治療のあとは、発症後 1・3・6・12か月に CT</span></span></span><span class="qk__in"><b>開くと</b>降圧目標・画像の間隔・侵襲的治療の目安を日米欧で並べた表、内服薬4つの日本の効能と量の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>急性期を越えても、残った偽腔は何年もかけて広がり、瘤になって破れることがあります。血圧を下げると再解離が減り、拡大は CT でしか分かりません。家族に同じ病気が隠れていることもあるので、退院のときに家族歴を聞きます。</p>
       <div class="box">
         <ul class="kp">

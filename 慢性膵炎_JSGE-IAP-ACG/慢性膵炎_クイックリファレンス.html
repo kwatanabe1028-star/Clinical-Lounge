@@ -595,6 +595,72 @@
     /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
     @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="消化器・周術期" data-lg-page="慢性膵炎">
 
@@ -704,7 +770,7 @@
     </section>
 
     <section class="sec sec--fold" id="fu">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">After acute pancreatitis</span><span class="lg-secttl__jp">急性膵炎のあと：何を、いつ確かめるか</span></div><span class="fd__sum fdx">退院後は定期的に経過をみる（国際 強・中）。国際は間隔を決めず、日本の急性膵炎GL に時期の推奨はない。糖尿病は全例で、回復して3〜6か月から、その後は12か月ごとに血糖と HbA1c で調べる（国際 強・中）。胆石性なら胆嚢摘出が済んだかを毎回確かめ、原因不明なら EUS まで進める。時期ごとの診察・検査、ドイツの指針、再発予防の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">After acute pancreatitis</span><span class="lg-secttl__jp">急性膵炎のあと：何を、いつ確かめるか</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>軽症でも全例で、</i><i>回復して3〜6か月から</i><i>糖尿病を調べる</i></span><span class="qk__s">その後は12か月ごとに、血糖と HbA1c を測る（国際 強・中）。国際は定期的な経過観察を強く勧めるが、間隔は決めていない。日本の急性膵炎GL に時期の推奨はない</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">退院時<small>残った検査と、胆嚢摘出の予定を確かめる</small></span><span class="qk--warn">4週前後<small>壊死・貯留があった人と症状のある人は、MRI か造影CT</small></span><span class="qk--ok">3〜6か月<small>血糖と HbA1c。<br>原因不明なら EUS のできる施設へ</small></span><span class="qk--ok">その後<small>年1回、血糖と HbA1c、飲酒・喫煙・痛み</small></span></span><span class="qk__lg">糖尿病の検査を除き、時期の置き方はこのページの整理</span></span></span><span class="qk__in"><b>開くと</b>時期ごとの診察・検査・紹介、ドイツの指針、膵外分泌機能不全と糖尿病の頻度、再発予防の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>急性膵炎のあとは、再発が最大3人に1人、糖尿病が約4人に1人に起こり、約10人に1人は慢性膵炎へ進みます。どれも、症状がそろう前に見つけられます。</p>
       <div class="box">
         <ul class="kp">
@@ -762,7 +828,7 @@
     </section>
 
     <section class="sec sec--fold" id="coll">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Fluid collections after 4 weeks</span><span class="lg-secttl__jp">4週以降の液体貯留：治療するか、待つか</span></div><span class="fd__sum fdx">発熱、黄疸、くり返す嘔吐、出血は当日に救急へ。ほかは大きさだけで決めない。まず嚢胞性腫瘍でないかを疑い、MRI で壊死が混じるかを見る。感染・閉塞・続く症状があれば治療し、日本は増大傾向でも検討する。処置の前に造影CT で仮性動脈瘤を探す。無症状の被包化壊死は、見つけてから3か月を特に注意する。流れ図と、見分け方、ドレナージの選び方の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Fluid collections after 4 weeks</span><span class="lg-secttl__jp">4週以降の液体貯留：治療するか、待つか</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>大きさだけで決めず、</i><i>感染・閉塞・</i><i>続く症状があれば</i><i>治療する</i></span><span class="qk__s">日本は、症状がなくても増大傾向ならドレナージを検討する。処置の前に造影CT で仮性動脈瘤を探し、あれば先に塞栓を相談する。感染して臓器不全や敗血症が続けば、4週を待たない</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--bad">当日に救急へ<small>出血、急に強くなった腹痛、ショック、発熱、黄疸に発熱、飲めないほどの嘔吐</small></span><span class="qk--warn">先に専門施設へ<small>嚢胞性腫瘍を疑うとき。<br>ドレナージしない</small></span><span class="qk--ok">ドレナージ<small>続く症状、胆管や消化管の圧迫。<br>ふつう発症4週以降</small></span><span class="qk--base">経過観察<small>症状がないとき。<br>被包化壊死は、見つけて3か月を特に注意</small></span></span><span class="qk__lg">危険な所見から順に確かめる</span></span></span><span class="qk__in"><b>開くと</b>日本と国際・米国の流れ図、見分け方、資料ごとの違い、ドレナージの選び方、ステントを抜く時期の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>大きい嚢胞でも、症状がなければ消えることがあります。反対に、小さくても感染や閉塞を起こせば治療が要ります。だから、大きさではなく、症状・合併症・中身で決めます。</p>
       <div class="box">
         <ul class="kp">
@@ -818,7 +884,7 @@
     </section>
 
     <section class="sec sec--fold" id="vasc">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Vessels and ducts</span><span class="lg-secttl__jp">血管と膵管の合併症：遅れて起こる出血を見逃さない</span></div><span class="fd__sum fdx">急な Hb 低下、吐血・下血、急な腹痛は仮性動脈瘤として動き、動脈相を含む造影CT を当日に撮り、IVR に緊急で相談する。脾静脈だけの血栓に抗凝固薬をルーチンで使わない（国際 条件・低）。脾静脈が詰まった人の吐血は胃静脈瘤を考える。説明のつかない腹水・胸水はアミラーゼを測る。血栓と、膵管断裂・膵性腹水の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Vessels and ducts</span><span class="lg-secttl__jp">血管と膵管の合併症：遅れて起こる出血を見逃さない</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>急な Hb 低下、</i><i>吐血・下血、</i><i>急な腹痛は、</i><i>仮性動脈瘤として</i><i>当日に造影CT を撮る</i></span><span class="qk__s">動脈相を含めて撮り、IVR に緊急で相談する。血行動態が不安定なら、CT を待たずに蘇生・輸血と、IVR・外科への連絡を同時に始める</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">国際（IAP）</span><span class="l">脾静脈だけ</span><span class="c qk--mute">推奨の記載なし</span><span class="c qk--warn">勧めない<br>（条件・低）</span><span class="l">門脈・上腸間膜<br>静脈</span><span class="c qk--mute">推奨の記載なし</span><span class="c qk--ok">使ってよい<br>（条件・低）</span></span><span class="qk__lg">血栓に抗凝固薬を使うか。始める前に、仮性動脈瘤・静脈瘤・<br>近い処置の予定を確かめる。脾静脈・門脈の血栓は、<br>日本では DOAC の適応外</span></span></span><span class="qk__in"><b>開くと</b>仮性動脈瘤、血栓と抗凝固薬、膵管断裂と膵性腹水・胸水の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>膵酵素と炎症は、近くの動脈・静脈・膵管を傷めます。出血は発症から1〜2か月たってからも起こるので、退院後の外来や救急で出会います。</p>
       <div class="box">
         <ul class="kp">
@@ -872,7 +938,7 @@
     </section>
 
     <section class="sec sec--fold" id="dx">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosing chronic pancreatitis</span><span class="lg-secttl__jp">慢性膵炎の診断：膵癌を先に考え、画像で確かめる</span></div><span class="fd__sum fdx">くり返す上腹部痛・背部痛、体重減少、脂肪便、新しい糖尿病で疑う。膵癌を先に考え、超音波か CT から、MRCP、EUS の順に見る。日本は、画像の確診所見だけで確診とし、準確診所見は痛み・膵酵素・外分泌の異常が2つ以上で確診、早期は飲酒歴なども含む3つ以上と画像で決める。国際合意は、今の画像だけでは早期を診断できないとする。流れ図と、画像、原因、鑑別の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosing chronic pancreatitis</span><span class="lg-secttl__jp">慢性膵炎の診断：膵癌を先に考え、画像で確かめる</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>膵癌を先に考え、</i><i>画像の所見と</i><i>臨床の項目で</i><i>慢性膵炎を診断する</i></span><span class="qk__s">膵酵素が正常でも否定しない。日本には早期慢性膵炎の基準があるが、国際合意は、今の画像だけでは早期を診断できないとする</span></span><span class="qk__f"><span class="qk__k"><b class="qk--best">確診</b><span>確診所見（膵管の中の石など）がある。または、準確診所見に、痛み・膵酵素の異常・膵外分泌障害の2つ以上</span><b class="qk--ok">準確診</b><span>準確診所見（主膵管だけの不規則な拡張など）がある</span><b class="qk--warn">早期</b><span>早期の画像所見に、痛み・膵酵素・膵外分泌・飲酒か遺伝子・急性膵炎の既往の3つ以上</span></span><span class="qk__lg">日本の臨床診断基準2019。<br>どの判定でも、膵癌と IPMN との鑑別が先</span></span></span><span class="qk__in"><b>開くと</b>膵石と腫瘤の模式図、日本と米国・国際の診断の流れ図、診断基準の7項目、画像・原因・鑑別の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>慢性膵炎では、くり返す炎症で膵臓が線維に置きかわり、膵管が広がったり詰まったりします。血液の膵酵素は当てにならないので、形の変化を画像で探します。</p>
       <div class="box">
         <ul class="kp">
@@ -950,7 +1016,7 @@
     </section>
 
     <section class="sec sec--fold" id="pain">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pain</span><span class="lg-secttl__jp">痛みの治療：変化は調べ、続く痛みは早めに外科と相談する</span></div><span class="fd__sum fdx">急な強い痛み・出血・発熱は当日に救急で造影CT。痛みの性質が変わったら、鎮痛薬を増やす前に合併症と膵癌を探す。続く痛みは早めに外科と相談し、内視鏡治療を2〜3年以上くり返さない（日本 弱・C）。強オピオイドは内視鏡も手術も向かない人に限る。膵酵素薬は痛みのためには使わない（日本 弱・C、米国 条件・低）。流れ図と、鎮痛薬の量の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pain</span><span class="lg-secttl__jp">痛みの治療：変化は調べ、続く痛みは早めに外科と相談する</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>急に変わった痛みは</i><i>合併症と膵癌を探し、</i><i>続く痛みは早めに</i><i>外科と相談する</i></span><span class="qk__s">日本は禁煙指導を強く推奨する（強・C）。膵酵素薬は、痛みのためには使わない（日本 弱・C、米国 条件・低）</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">鎮痛薬<small>アセトアミノフェンか NSAIDs（適応外）。効かなければ弱オピオイド</small></span><span class="qk--ok">内視鏡治療<small>主膵管の膵石・狭窄に。長くくり返さず、1〜2年以内</small></span><span class="qk--ok">手術<small>内視鏡が無効か再発なら（強・B）。<br>早い時期から外科と相談</small></span><span class="qk--warn">強オピオイド<small>内視鏡も手術も向かない人に限る（弱・D）</small></span></span><span class="qk__lg">日本の慢性膵炎GL 2021 の順。ただし GL は NSAIDs から始め、アセトアミノフェンを先に置いたのはこのページの判断。<br>米国は、膵管が詰まっていれば内視鏡の前に外科の評価を勧める（条件・低〜中）</span></span></span><span class="qk__in"><b>開くと</b>日本と米国の流れ図、鎮痛薬の量、神経の痛みの薬、内視鏡・手術の向く人と試験、禁酒・禁煙の薬の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>痛みは、膵管の圧、炎症、神経の過敏が重なって起こります。長く続くと神経の過敏が残り、あとから膵管の圧を下げても取れにくくなると考えられています。</p>
       <div class="box">
         <ul class="kp">
@@ -1016,7 +1082,7 @@
     </section>
 
     <section class="sec sec--fold" id="pei">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Exocrine insufficiency &amp; nutrition</span><span class="lg-secttl__jp">膵外分泌機能不全と栄養：脂肪便を待たずに疑う</span></div><span class="fd__sum fdx">慢性膵炎、膵切除後、壊死性膵炎のあとの体重減少・低栄養・膨満で疑い、脂肪便か体重減少があれば膵酵素を始める（日本 強・A。1回 600 mg を1日3回、食直後）。体重減少では膵癌の画像も急ぐ。脂肪は一律に制限しない（日本 強・D）。効かなければ、飲み方、量、胃酸、腸内細菌、ほかの病気の順に確かめる。検査と保険、日本と海外の量の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Exocrine insufficiency &amp; nutrition</span><span class="lg-secttl__jp">膵外分泌機能不全と栄養：脂肪便を待たずに疑う</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>脂肪便がなくても</i><i>体重減少・低栄養・</i><i>膨満で疑う</i></span><span class="qk__s">慢性膵炎、膵切除後、壊死性膵炎のあとの人で疑う。脂肪便か体重減少があれば膵酵素を始め（日本 強・A）、1回 600 mg を1日3回、食直後に飲む。脂肪は一律に制限しない（強・D）</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--ok">飲み方<small>飲み忘れ、食間の服用、噛んだ・砕いた</small></span><span class="qk--ok">量<small>食事の量と脂肪に足りているか</small></span><span class="qk--warn">胃酸と細菌<small>酸分泌抑制薬を足す（保険適用なし）。<br>小腸内細菌異常増殖を疑う</small></span><span class="qk--warn">ほかの病気<small>膵癌、炎症性腸疾患、薬など</small></span></span><span class="qk__lg">膵酵素が効かないときに確かめる順。<br>体重減少があれば、膵癌の画像も急ぐ（膵癌の章へ）</span></span></span><span class="qk__in"><b>開くと</b>効かないときの5段の図、検査の境目と保険、膵酵素の日本と海外の量、食事・ビタミン・骨の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>膵酵素が健康な人の10〜15%以下に減ると、脂肪と蛋白を吸収できなくなります。脂肪を控えている人は脂肪便が出ないので、便だけを頼りにすると見逃します。</p>
       <div class="box">
         <ul class="kp">
@@ -1067,7 +1133,7 @@
     </section>
 
     <section class="sec sec--fold" id="dm">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pancreatogenic diabetes</span><span class="lg-secttl__jp">膵性糖尿病：低血糖を避けながら治療する</span></div><span class="fd__sum fdx">慢性膵炎では年1回、血糖と HbA1c を調べる（米国 E、欧州 1C）。インスリンが足りない人はインスリンで治療し（日本 強・C）、低血糖を避けることを優先する。HbA1c 7.5% が指標になりうる（日本）。慢性膵炎や急性膵炎のあとの人の新しい糖尿病と急な悪化は、膵癌を疑い、ほかに症状がなくても急いで膵の画像を撮る。薬ごとの位置づけと注意、見分け方の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Pancreatogenic diabetes</span><span class="lg-secttl__jp">膵性糖尿病：低血糖を避けながら治療する</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>インスリンが</i><i>足りない人は</i><i>インスリンで治療し、</i><i>低血糖を避けることを</i><i>優先する</i></span><span class="qk__s">日本は強・C で勧め、HbA1c 7.5% が指標になりうるとする。慢性膵炎や急性膵炎のあとの新しい糖尿病と急な悪化は、膵癌を疑って急いで画像を撮る</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.85fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国・欧州と注意</span><span class="l">SU薬・<br>グリニド薬</span><span class="c qk--bad">β細胞機能の高度<br>低下では使わない</span><span class="c qk--warn">低血糖が長引く</span><span class="l">DPP-4 阻害薬</span><span class="c qk--warn">急性膵炎を<br>疑えば中止</span><span class="c qk--bad">米国は避ける</span><span class="l">GLP-1 作動薬・<br>チルゼパチド</span><span class="c qk--warn">膵炎と診断したら<br>再投与しない</span><span class="c qk--bad">米国は避ける</span><span class="l">SGLT2 阻害薬</span><span class="c qk--warn">ケトアシドーシス<br>に注意</span><span class="c qk--bad">処方しない<br>（欧州 2017）</span></span><span class="qk__lg">米国は、膵炎のある人についての ADA の解説。<br>欧州 2017 は、SGLT2 阻害薬の安全性が示されるまで。<br>日本の GLP-1 作動薬は、膵炎の既往にも注意</span></span></span><span class="qk__in"><b>開くと</b>インスリンとメトホルミンを含む6種類の薬の位置づけと注意の表、1型・2型との見分け方の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>膵性糖尿病では、血糖を下げるインスリンと、上げるグルカゴンが両方減ります。高血糖になりやすいのに、下がり始めると止まりにくくなります。</p>
       <div class="box">
         <ul class="kp">
@@ -1106,7 +1172,7 @@
     </section>
 
     <section class="sec sec--fold" id="cancer">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Do not miss cancer</span><span class="lg-secttl__jp">膵癌を見落とさない：診断から2年と、症状が変わったとき</span></div><span class="fd__sum fdx">慢性膵炎の診断から2年以内を最も警戒する。体重減少、黄疸、新しい糖尿病や急な悪化、痛みの変化があれば、すぐ画像を撮る。症状のない人の定期の画像は、日本は経過観察を提案し（弱・C）、米国は有益という根拠がないとする。遺伝性膵炎は別に考え、40歳から専門施設で年1回の検査を相談する。CA19-9 だけで判断しない。日米欧の違いとリスクの表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Do not miss cancer</span><span class="lg-secttl__jp">膵癌を見落とさない：診断から2年と、症状が変わったとき</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>慢性膵炎の診断から</i><i>2年以内を</i><i>いちばん警戒し、</i><i>変化があれば</i><i>すぐ画像を撮る</i></span><span class="qk__s">体重減少、黄疸、新しい糖尿病や急な悪化、痛みの変化を、慢性膵炎のせいと決めない。CA19-9 だけで判断しない</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.85fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国</span><span class="l">慢性膵炎<br>（遺伝性以外）</span><span class="c qk--ok">経過観察を提案<br>（弱・C）</span><span class="c qk--mute">有益という<br>根拠がない</span><span class="l">遺伝性膵炎</span><span class="c qk--ok">国際合意を引用<br>（40歳から検査）</span><span class="c qk--ok">40歳から年1回、<br>MRI か EUS</span></span><span class="qk__lg">症状のない人に、膵癌を探す定期検査をするか。<br>慢性膵炎の間隔は、日本も米国も決めていない。<br>米国の遺伝性膵炎は ASGE（条件・低〜非常に低）</span></span></span><span class="qk__in"><b>開くと</b>定期検査の日本と米国・国際・欧州の違いと、膵癌のリスクの大きさの表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>膵癌は膵管を詰まらせて、膵炎そっくりの痛みと画像を作ります。慢性膵炎と診断してすぐの時期に膵癌が多いのは、はじめから癌だった人が混じるためと考えられます。</p>
       <div class="box">
         <ul class="kp">
@@ -1138,7 +1204,7 @@
     </section>
 
     <section class="sec sec--fold" id="long">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Long-term follow-up</span><span class="lg-secttl__jp">長期フォローと紹介：毎回と年1回に分けて確かめる</span></div><span class="fd__sum fdx">毎回みるもの（痛み、体重、便、飲酒と喫煙、膵酵素、低血糖、黄疸・嘔吐・黒色便）と年1回みるもの（血糖、ビタミン、骨密度の時期、膵の画像の方針、ステントの残り）のチェックリスト。出血、発熱と黄疸、貯留のある人の発熱、急な強い腹痛、飲めないほどの嘔吐、重い低血糖、ケトアシドーシスの疑いは当日に救急へ。診療科ごとの紹介の目安と、胆管・十二指腸狭窄と骨の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Long-term follow-up</span><span class="lg-secttl__jp">長期フォローと紹介：毎回と年1回に分けて確かめる</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>痛みが落ち着いても</i><i>通院をやめず、</i><i>毎回と年1回に分けて</i><i>確かめる</i></span><span class="qk__s">慢性膵炎の人の死因には、癌、肺炎などの感染症、糖尿病の合併症が挙がる。日本の GL に、受診の間隔と紹介の基準をまとめた推奨はない</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">毎回</b><span>痛み、体重、便、飲酒と喫煙、膵酵素の飲み方、低血糖、黄疸・嘔吐・黒色便</span><b class="qk--base">年1回</b><span>血糖・HbA1c、ビタミン、骨密度の時期、膵の画像の方針、ステントの残り</span><b class="qk--warn">消化器内科へ急ぐ</b><span>体重減少、黄疸、新しい糖尿病や急な悪化、痛みの変化、膵の腫瘤、膵管の途絶</span><b class="qk--bad">当日に救急へ</b><span>吐血・下血、急な Hb 低下、失神・ショック、発熱と黄疸、貯留のある人の発熱、急な強い腹痛、飲めないほどの嘔吐、重い低血糖、ケトアシドーシス疑い</span></span></span></span><span class="qk__in"><b>開くと</b>毎回と年1回のチェックリスト、診療科ごとの紹介の目安、胆管狭窄など5つの合併症の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>慢性膵炎の人の死因には、癌、肺炎などの感染症、糖尿病の合併症が挙がります。痛みが落ち着いても、通院をやめないことに意味があります。</p>
       <div class="tbl-wrap"><table class="tbl">
         <caption>外来のチェックリスト</caption>

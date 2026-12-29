@@ -581,6 +581,72 @@
     /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
     @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="循環器" data-lg-page="急性心不全">
 <div id="lg-header"></div>
@@ -737,7 +803,7 @@
     </section>
 
     <section class="sec sec--fold" id="dx">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：BNP・エコー・X線</span></div><span class="fd__sum fdx">日本は BNP・NT-proBNP で診断と除外をし（I/A）、入院・増悪時の境目は BNP 100、NT-proBNP 300 pg/mL。欧州 2026 も同じ値を除外に使い、NT-proBNP には年齢で変える「可能性が高い値」を置く。胸部X線は日米欧とも撮る。肺エコーは日本 IIa/B-NR。値の比べは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：BNP・エコー・X線</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>心不全を疑ったら </i><i>BNP か NT-proBNP を測り、</i><i>心電図と心エコーも</i><i>急いで行う</i></span><span class="qk__s">日本は、心電図で ACS と不整脈を速やかに確かめる（I/C-EO）。肺エコーでは、1つの視野に3本以上の B ラインを異常とする</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">BNP</span><span class="h">NT-proBNP</span><span class="l">日本<br>入院・増悪時の境目</span><span class="c qk--warn">100 以上</span><span class="c qk--warn">300 以上</span><span class="l">欧州 2026<br>可能性が低い</span><span class="c qk--ok">100 未満</span><span class="c qk--ok">300 未満</span><span class="l">欧州 2026<br>可能性が高い</span><span class="c qk--mute">値なし</span><span class="c qk--bad">450・900・<br>1800 超<br>（年齢の順）</span></span><span class="qk__lg">単位は pg/mL。年齢は50歳未満・50〜74歳・74歳超</span></span></span><span class="qk__in"><b>開くと</b>肺エコーの B ラインの模式図、検査ごとの日米欧の推奨、BNP・NT-proBNP の値の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>心不全の息切れは、左室の充満圧が上がり、肺の間質と肺胞に水がしみ出して起きます。ナトリウム利尿ペプチドは心室の壁が引き伸ばされると出るので、低ければ心不全らしくないと言えます。エコーと胸部X線は、水がどこにあるかと、原因の心臓病を見る検査です。</p>
       <figure class="dgm" id="dgmLus"><figcaption><b>胸膜から縦に伸びる B ラインが1つの視野に3本以上あれば異常とする</b><span>模式図（縮尺は実際と違う）。日本 2025 GL は、1つの視野に3本以上の B ラインを異常とし（p.40）、肺うっ血の評価に肺エコーを考慮する（IIa/B-NR、推奨表6）。B ラインは肺炎や非心原性肺水腫でも出るので、両側の複数の部位で見て、心エコー・ナトリウム利尿ペプチドと合わせて判断する</span></figcaption><ol class="dgm__l" style="--dgm-n:2"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="肺エコーの A ラインの模式図。胸膜の線の下に、胸膜と平行な横の線が繰り返す"><path class="us" d="M80 8L150 120H10z"/><path class="rb" d="M80 8L10 120H34L80 36zM80 8L150 120H126L80 36z"/><path class="pl" d="M58 44H102"/><path class="al" d="M44 70H116M30 92H130"/><text x="4" y="140">胸膜と平行な横の線</text></svg><b>A ライン</b><span>胸膜の反射が繰り返して見える</span><em class="dgm__chip" data-pre="意味：">空気が多い</em><small>正常の肺で見える</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="肺エコーの B ラインの模式図。胸膜から画面の下まで縦に伸びる明るい線が3本ある"><path class="us" d="M80 8L150 120H10z"/><path class="rb" d="M80 8L10 120H34L80 36zM80 8L150 120H126L80 36z"/><path class="pl" d="M58 44H102"/><path class="bln" d="M58 44L52 120M80 44V120M102 44L108 120"/><text x="4" y="140">胸膜から縦に3本</text></svg><b>B ライン（3本以上）</b><span>胸膜から画面の下まで届く縦の線</span><em class="dgm__chip is-hot" data-pre="意味：">間質に水がある</em><small>肺炎や非心原性肺水腫でも出る</small></li></ol></figure>
       <div class="box">
@@ -766,7 +832,7 @@
     </section>
 
     <section class="sec sec--fold" id="cause">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Precipitants</span><span class="lg-secttl__jp">原因と増悪因子</span></div><span class="fd__sum fdx">日本は MR.CHAMPH、欧州は CHAMPIT で、治療と並行してすぐ治すべき原因を探す。頻脈性心房細動は日本ではランジオロール（IIa/B-R）で心拍数を下げ、血行動態が破綻すれば緊急に電気的除細動（I/C-EO）。欧州 2026 も不安定なら緊急の除細動（I/C）。日欧の薬の比べは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Precipitants</span><span class="lg-secttl__jp">原因と増悪因子</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>うっ血の治療と並行して、</i><i>その場で治すべき引き金を</i><i>探す</i></span><span class="qk__s">日本の MR.CHAMPH は、心筋炎・右心不全・急性冠症候群・高血圧緊急症・不整脈・急性の機械的原因・急性肺血栓塞栓症・高拍出性心不全の頭文字</span></span><span class="qk__f"><span class="qk__k"><b class="qk--bad">ACS</b><span>疑えば、緊急 CAG と PCI/CABG の適応を検討する</span><b class="qk--warn">頻脈性心房細動</b><span>ランジオロールで心拍数を下げる（日⁠本 IIa）。血行動態が破綻すれば、すぐに電気的除細動（日⁠本 I）</span><b class="qk--bad">使わない薬</b><span>心機能が低下した頻脈性心房細動に、非ジヒドロピリジン系 Ca 拮抗薬の静注（日⁠本 III Harm）</span><b class="qk--mute">ほかの引き金</b><span>感染症・貧血・怠薬・塩分の取りすぎ・NSAIDs など</span></span></span></span><span class="qk__in"><b>開くと</b>日本の MR.CHAMPH と欧州の CHAMPIT、頻脈性心房細動の7つの治療を日本と欧州で並べた表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>非代償には引き金があります。引き金を治さないと、利尿薬でうっ血を取っても、すぐに戻ってきます。ACS・不整脈・高血圧緊急症・肺塞栓などは、その場で原因の治療が要るので、うっ血の治療と並行して最初の1〜2時間で探します。</p>
       <div class="box">
         <ul class="kp">
@@ -794,7 +860,7 @@
     </section>
 
     <section class="sec sec--fold" id="resp">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Oxygen &amp; NPPV</span><span class="lg-secttl__jp">酸素と NPPV</span></div><span class="fd__sum fdx">日本は呼吸数 25回/分超・SpO2 90%未満の呼吸不全に速やかに NPPV を始め（I/A）、酸素は SpO2 90%未満か PaO2 60 mmHg 未満で使う（I/C-EO）。欧州 2026 は NPPV IIa/B2・酸素 I/C、米国 2022 に推奨はない。モルヒネはルーチンに使わない。NPPV の適応と禁忌は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Oxygen &amp; NPPV</span><span class="lg-secttl__jp">酸素と NPPV</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>呼吸数 25回/分超・</i><i>SpO2 90% 未満の呼吸不全には、</i><i>速やかに NPPV を始める</i></span><span class="qk__s">日本は I/A。欧州 2026 は IIa/B2 で、低血圧などでは慎重に使う。ドレナージしていない気胸、嘔吐、大量の気道分泌物などでは NPPV は禁忌。心肺停止・意識の悪化・気道確保が要るとき・血行動態の不安定が続くときは、NPPV を経ずに挿管する</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--base">酸素<small>SpO2 90% 未満か PaO2 60 mmHg 未満のときだけ</small></span><span class="qk--ok">NPPV<small>CPAP が第一選択。高二酸化炭素や<br>呼吸困難が続けば bi-level</small></span><span class="qk--bad">挿管<small>治療しても PaO2 60 mmHg 未満・<br>PaCO2 50 mmHg 超・pH 7.35 未満が<br>改善しない</small></span></span><span class="qk__lg">日本 2025 GL</span></span></span><span class="qk__in"><b>開くと</b>酸素・NPPV・HFNC・挿管の日本と欧州の推奨、モルヒネをルーチンに使わない理由、NPPV の条件と禁忌の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>肺胞に水があふれると酸素を取り込めず、呼吸の仕事も増えます。陽圧は肺胞を開き、胸の中の圧を上げて静脈から戻る血液と左室の後負荷を減らすので、心原性肺水腫によく効きます。酸素は低酸素のときだけに使います。低酸素のない人に見境なく使うと、害になりうるからです（欧州 2026 GL p.5393）。</p>
       <div class="box">
         <ul class="kp">
@@ -819,7 +885,7 @@
     </section>
 
     <section class="sec sec--fold" id="diur">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diuretics</span><span class="lg-secttl__jp">利尿薬</span></div><span class="fd__sum fdx">日本は体液貯留があれば1時間以内にループ利尿薬を静注し（I/C-EO、フロセミド 20〜40 mg 以上か内服量の1〜2倍）、1〜2時間後に尿量と尿中 Na で判定し、足りなければ倍量か併用を考慮する（IIa/B-R）。欧州 2026 は2時間後の尿中 Na 70 以上か6時間の尿量 100 mL/時以上。承認用量は表に、DOSE 試験は表の下に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diuretics</span><span class="lg-secttl__jp">利尿薬</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>体液貯留があれば、</i><i>受診から1時間以内に</i><i>ループ利尿薬を静注し、</i><i>1〜2時間後に</i><i>効き方を測る</i></span><span class="qk__s">クレアチニンの 0.3 mg/dL までの上昇は、うっ血が残らなければ予後の悪化と関連せず、日本は安易に減量・中止しないとする。欧州 2026 は、2時間後の尿中 Na か6時間の尿量で判定する</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--ok">1時間以内に静注<small>フロセミド 20〜40 mg 以上か、<br>内服量の1〜2倍</small></span><span class="qk--base">1〜2時間後に判定<small>尿量 1.5〜2 mL/kg/時超、尿中 Na 50〜70 mEq/L 超、うっ血の改善</small></span><span class="qk--warn">足りなければ<small>初回量の2〜4倍まで増やすか、<br>ほかの利尿薬の併用を考慮</small></span><span class="qk--bad">24時間以内<small>くり返しても反応しなければ、<br>腎代替療法を考慮</small></span></span><span class="qk__lg">日本 2025 GL 図35</span></span></span><span class="qk__in"><b>開くと</b>日本と欧州の流れ図、利尿薬5つの日本の承認用量の表、DOSE 試験の結果</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>体に水がたまった心不全では、腎臓からナトリウムと水を出すことでしかうっ血は取れません。ループ利尿薬は尿細管に届いてから効くので、腎血流が落ちた人や腸がむくんだ人では効きが鈍ります。だから、決まった量を入れて終わりにせず、早く効き方を測って、足りなければ早く増やします。</p>
       <!--FLOW:diur--><figure class="fc fc--ch" id="fcDiur"><figcaption class="fc__cap"><b>ループ利尿薬は早く静注し、1〜6時間のうちに効き方を測って、足りなければ増やす</b><span>日本と欧州の図。どちらも尿量と尿中ナトリウムで効き方を見るが、尿量の物差し（体重あたりか、1時間あたりか）と、足す利尿薬（日本はトルバプタンも、欧州はアセタゾラミドも）が違う。くわしい量は下の表にある。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（JCS/JHFS 2025 GL 図35）</p><div class="fc__box"><span class="fc__t">1時間以内にループ利尿薬を静注</span> <span class="fc__cls">I/C-EO</span><span class="fc__sub">20〜40 mg 以上か、内服量の1〜2倍</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>1〜2時間後に反応がある？</span><small>尿量 1.5〜2 mL/kg/時超・尿中 Na 50〜70 超・うっ血の改善</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">同じ量を12時間ごと</span><span class="fc__sub">または同じ量を持続投与</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">2〜4倍まで倍量か、併用</span> <span class="fc__cls">IIa/B-R</span><span class="fc__sub">サイアザイド・トルバプタンなど</span></div><div class="fc__arrow"><span>6時間ごとに評価し増量・併用をくり返す。それでも反応しない</span></div><div class="fc__box fc__box--x"><span class="fc__t">腎代替療法</span> <span class="fc__cls">IIa/C-EO</span><span class="fc__sub">初回投与から24時間以内</span></div></div></div></div></div><p class="fc__foot">併用の候補のアセタゾラミドは、図35 で「国内適応外使用」とされる（注射剤に心不全の効能はない）。量はフロセミド相当量。尿中 Na の単位は mEq/L。原図の、6時間ごとの評価で改善したら同じ量の12時間ごとに戻る矢印と、改善しなければ増量・併用に戻る矢印は省いた。推奨クラスは図35 にはなく、推奨表43（I/C-EO・IIa/B-R）と推奨表48（IIa/C-EO）から足した。</p></div><div class="fc__col fc__col--us"><p class="fc__head">欧州（ESC 2026 Figure 15）。米国 2022 は図なし</p><div class="fc__box"><span class="fc__t">ループ利尿薬を静注</span> <span class="fc__cls">I/A</span><span class="fc__sub">未使用 40 mg、内服中は1日量の2倍</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>届いている？</span><small>2時間後の尿中 Na 70 以上か、6時間の尿量 100 mL/時以上</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>届く</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">同じ量を12時間ごと</span><span class="fc__sub">うっ血が完全に取れるまで</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>届かない</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">倍量にする</span><span class="fc__sub">使っていた人には非ループ利尿薬を足すことを考慮する（IIa/B1）</span></div><div class="fc__arrow"><span>それでも届かない</span></div><div class="fc__box fc__box--x"><span class="fc__t">上限まで増やし、ほかの利尿薬も</span><span class="fc__sub">取れなければ限外濾過を考慮</span></div></div></div></div></div><p class="fc__foot">推奨クラスは Figure 15 にはなく、推奨表9 から足した（静注 I/A、非ループ利尿薬を足すのは IIa/B1）。このページの図では、2回目の判定（2〜6時間後に同じ目安で、届けば12時間ごとに戻る）と、図の下の帯（並行して FMT を始めて増やす、低血圧・低灌流を頻回に確かめる）を省いた。CKD では初回の静注量を多めにする（注）。足す薬はアセタゾラミド 500 mg 静注か、eGFR に合わせたヒドロクロロチアジド内服（アセタゾラミドの静注は日本では心不全に保険適用外）。尿中 Na の単位は mmol/L。上限の目安はフロセミド 600 mg/日（高度の腎障害で 1000 mg）。クレアチニンと電解質を少なくとも24時間ごとに測る。米国 2022 は速やかな静注を推奨し（1/B-NR）、支持文で自宅の量の少なくとも2倍から始めることが多いと書く。足りなければ増量か2剤目を足し（2a/B-NR）、尿の数値の目標は置かない。</p></div></div></figure><!--/FLOW:diur-->
       <div class="box">
@@ -846,7 +912,7 @@
     </section>
 
     <section class="sec sec--fold" id="vaso">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Vasodilators</span><span class="lg-secttl__jp">血管拡張薬</span></div><span class="fd__sum fdx">日本は、主に起坐呼吸のある高度な肺うっ血・著明な高血圧・中等度以上の僧帽弁逆流で血管拡張薬を考慮し（IIb/B-NR）、低血圧・ショック・脱水・右室梗塞では使わない（III Harm）。カルペリチドはルーチンに使わない（本文）。欧州 2026 は SBP 110 超で IIb/C、米国は低血圧がなければ利尿薬の補助に 2b/B-NR。承認用量は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Vasodilators</span><span class="lg-secttl__jp">血管拡張薬</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>血圧が保たれた</i><i>高度な肺うっ血では、</i><i>血管拡張薬を考慮する</i></span><span class="qk__s">欧州 2026 は収縮期血圧 110 mmHg 超で IIb/C、米国は低血圧がなければ利尿薬の補助に 2b。ルーチンの使用で予後が良くなる証拠はない</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">考慮する</b><span>主に、起坐呼吸のある高度な肺うっ血、著明な高血圧、中等度以上の僧帽弁逆流（日⁠本 IIb）</span><b class="qk--bad">使わない</b><span>低血圧・ショック・脱水・右室梗塞（日⁠本 III Harm）</span><b class="qk--bad">併用禁忌</b><span>硝酸薬とニコランジルは、PDE5 阻害薬かリオシグアトを使っている人に禁忌</span><b class="qk--warn">カルペリチド</b><span>急性非代償性心不全に、ルーチンには使わない（日本の本文）</span></span></span></span><span class="qk__in"><b>開くと</b>血管拡張薬5つの、日本の承認用量と禁忌の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>急性肺水腫の多くは、体の水が大きく増えたというより、交感神経の緊張で腹部の静脈にたまっていた血液が中心へ移った状態です（日本 p.98〜99、欧州 2026 GL 7.3.3 の「水の再分布」）。静脈を広げると前負荷が、動脈を広げると後負荷が下がり、肺の水が引きます。血圧が低い人や右室梗塞では、下げた分だけ心拍出が落ちるので使いません。</p>
       <div class="box">
         <ul class="kp">
@@ -863,8 +929,8 @@
           <tbody>
             <tr><td>ニトログリセリン舌下錠（ニトロペン）</td><td>0.3〜0.6 mg（1〜2錠）を舌下。効能に心臓喘息がある</td><td>重篤な低血圧・心原性ショック、PDE5 阻害薬・リオシグアトで禁忌。舌下スプレー（ミオコール）の効能は狭心症発作だけ</td></tr>
             <tr><td>ニトログリセリン注（ミリスロール）</td><td>0.05〜0.1 µg/kg/分で始め、5〜15分ごとに 0.1〜0.2 µg/kg/分ずつ増やす</td><td>PDE5 阻害薬・リオシグアトで禁忌。塩化ビニル製の輸液セットに吸着する</td></tr>
-            <tr><td>硝酸イソソルビド注（ニトロール注）</td><td>1時間あたり 1.5〜8 mg を点滴静注。増量は1時間あたり 10 mg まで</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水・PDE5 阻害薬で禁忌</td></tr>
-            <tr><td>ニコランジル注（シグマート注）</td><td>0.2 mg/kg を5分ほどで静注し、続けて1時間あたり 0.2 mg/kg。1時間あたり 0.05〜0.2 mg/kg で調整</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水・PDE5 阻害薬で禁忌。急性心不全で48時間を超える使用経験は少ない</td></tr>
+            <tr><td>硝酸イソソルビド注（ニトロール注）</td><td>1時間あたり 1.5〜8 mg を点滴静注。増量は1時間あたり 10 mg まで</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水・PDE5 阻害薬・リオシグアトで禁忌</td></tr>
+            <tr><td>ニコランジル注（シグマート注）</td><td>0.2 mg/kg を5分ほどで静注し、続けて1時間あたり 0.2 mg/kg。1時間あたり 0.05〜0.2 mg/kg で調整</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水・重篤な肝・腎機能障害・PDE5 阻害薬・リオシグアトで禁忌。急性心不全で48時間を超える使用経験は少ない</td></tr>
             <tr><td>カルペリチド（ハンプ）</td><td>0.1 µg/kg/分で持続静注。0.2 µg/kg/分まで増量できる</td><td>重篤な低血圧・心原性ショック・右室梗塞・脱水で禁忌。60分で改善しなければほかの治療へ。投与前に PDE5 阻害薬を飲んでいないか確かめる</td></tr>
           </tbody></table></div>
         <p class="derived">米国で使われたネシリチドは、日本に添付文書がない。ミリスロール注の添付文書は、急性心不全ではスワン・ガンツカテーテルなどで血行動態をモニターしながら使うとする。</p>
@@ -872,7 +938,7 @@
     </section>
 
     <section class="sec sec--fold" id="ino">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Inotropes &amp; vasopressors</span><span class="lg-secttl__jp">強心薬と昇圧薬</span></div><span class="fd__sum fdx">日本は低灌流のない人に強心薬をルーチンに使わない（III Harm/C-EO）。低灌流と肺うっ血ならドブタミンを考え（IIa/C-LD）、適正な体液量でも低血圧ならノルアドレナリンを考慮する（IIa/B-R）。心原性ショックの強心薬は日本 IIa、米国 1、欧州 2026 は標準治療に反応しないときの IIb で、米国が最も強い。承認用量は表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Inotropes &amp; vasopressors</span><span class="lg-secttl__jp">強心薬と昇圧薬</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>低灌流もショックもない人に、</i><i>強心薬を</i><i>ルーチンに使わない</i></span><span class="qk__s">心原性ショックの強心薬は、日本が IIa、米国が 1、欧州 2026 は標準治療に反応しないときの IIb。ドブタミンと PDE III 阻害薬は、閉塞性肥大型心筋症で禁忌</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(1,minmax(0,1fr))"><span class="h"></span><span class="h">日本の推奨</span><span class="l">低心拍出・低灌流・<br>ショックがない</span><span class="c qk--bad">強心薬をルーチンに使わない<br>（III Harm）</span><span class="l">低灌流と肺うっ血</span><span class="c qk--ok">ドブタミンを考慮（IIa）</span><span class="l">適正な体液量でも<br>ショック・低血圧</span><span class="c qk--ok">ノルアドレナリンを考慮<br>（IIa）</span></span></span></span><span class="qk__in"><b>開くと</b>強心薬と昇圧薬5つの日本の承認用量と禁忌の表、日米欧の推奨の違い</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>強心薬は心筋の酸素消費と不整脈を増やすので、臓器に血が届いていない人だけに使います。血圧が低いままでは臓器に血が届かないので、体液量を整えても血圧が上がらなければ、まず昇圧薬で血圧を保ちます。</p>
       <div class="box">
         <ul class="kp">
@@ -898,7 +964,7 @@
     </section>
 
     <section class="sec sec--fold" id="shock">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Cardiogenic shock</span><span class="lg-secttl__jp">心原性ショック</span></div><span class="fd__sum fdx">日本は低血圧と組織低灌流の両方で心原性ショックとし、ICU/CCU へ運ぶ（I/C-EO）。体液貯留がなければ急速輸液を、薬で戻らなければ一時的 MCS を考慮する（IIa）。欧州 2026 は血圧の境目を置かず、乳酸 2 mmol/L 超などの持続する低灌流で判断する。SCAI 分類と MCS の日欧米の比べは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Cardiogenic shock</span><span class="lg-secttl__jp">心原性ショック</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>低血圧に組織低灌流が</i><i>加わったら、</i><i>心原性ショックとして </i><i>ICU/CCU へ運ぶ</i></span><span class="qk__s">日本の目安は、収縮期血圧 90 mmHg 未満などの低血圧に、尿量 30 mL/時未満・乳酸 2 mmol/L 超などが加わること。体液貯留がなければ、まず急速輸液を考慮する（日⁠本 IIa）。薬で戻らなければ一時的 MCS を考慮し（日⁠本 IIa）、ACS が原因なら緊急に冠動脈を開く</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:5"><span class="qk--base">A　3.0%<small>起きるおそれがある</small></span><span class="qk--warn">B　7.1%<small>低灌流はないが、<br>血行動態が不安定</small></span><span class="qk--warn">C　12.4%<small>低灌流があり、輸液のほかに<br>薬か機械の支持が1つ要る</small></span><span class="qk--bad">D　40.4%<small>最初の治療で良くならないか、<br>悪化している</small></span><span class="qk--bad">E　67.0%<small>循環の虚脱が<br>迫るか進んでいる</small></span></span><span class="qk__lg">SCAI 分類と院内死亡率（日⁠本 2025 GL 本文の値）</span></span></span><span class="qk__in"><b>開くと</b>SCAI 分類の目安の表、機械的補助循環と右心カテーテルの日本・欧州・米国の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>心原性ショックは、心臓のポンプが落ちて臓器に血が届かない状態です。時間がたつほど臓器障害が進み、薬が効きにくくなります。そのため段階を共通の言葉（SCAI 分類）で表し、薬で戻らなければ機械的補助循環（MCS）を早く考えます。原因が ACS なら、血行再建が治療の中心になります。</p>
       <div class="box">
         <ul class="kp">
@@ -937,7 +1003,7 @@
     </section>
 
     <section class="sec sec--fold" id="gdmt">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">In-hospital GDMT &amp; discharge</span><span class="lg-secttl__jp">入院中の内服と退院</span></div><span class="fd__sum fdx">日本は HFrEF の GDMT を忍容性に応じて続け（I/B-NR）、導入はできるだけ早く行い退院後も至適用量へ調整する（I/B-R）。退院前にうっ血を確かめ（I/B-NR）、14日以内の外来を考慮する（IIa/B-NR）。米国は7日以内（2a/B-NR）、欧州 2026 は退院後6週の頻回の受診（I/B2）。承認用量と退院の比べは表に。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">In-hospital GDMT &amp; discharge</span><span class="lg-secttl__jp">入院中の内服と退院</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>飲んでいる HFrEF の薬は</i><i>忍容性に応じて続け、</i><i>うっ血を確かめてから帰す</i></span><span class="qk__s">退院後の受診は、米国が7日以内、欧州 2026 は6週の間に頻回。日本の ARNI は ACE 阻害薬か ARB からの切り替えで使い、ACE 阻害薬の中止から36時間以内は禁忌</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--ok">入院中<small>続ける。中止・減量したら、早く再開する</small></span><span class="qk--ok">導入<small>安定したら早期に始め、<br>退院後も至適用量へ。<br>β遮断薬は、非代償期に新しく始めない</small></span><span class="qk--warn">退院前<small>うっ血を評価し、残っていれば薬を最適化</small></span><span class="qk--base">退院後14日以内<small>外来で診ることを考慮</small></span></span><span class="qk__lg">日本 2025 GL</span></span></span><span class="qk__in"><b>開くと</b>GDMT の薬7つの日本の承認用量と禁忌の表、退院の目安と移行期ケアの日本・欧州・米国の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>入院は、予後を良くする薬（GDMT）を始めて増やす機会です。退院後3〜6か月は再入院と死亡が多い「脆弱期」なので（日本 p.113）、退院前にうっ血を取りきってから帰します。退院後も早く外来で診て、薬の量を上げ続けます。</p>
       <div class="box">
         <ul class="kp">

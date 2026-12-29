@@ -546,6 +546,72 @@
     /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
     @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="呼吸器" data-lg-page="治療抵抗性肺炎">
 <div id="lg-header"></div>
@@ -649,7 +715,7 @@
     </section>
 
     <section class="sec sec--fold" id="def">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Definitions</span><span class="lg-secttl__jp">定義と時間の目安</span></div><span class="fd__sum fdx">日本の GL は無効の定義が統一されていないとし、重症例を除き3〜4日目に再評価する（院内肺炎は 48〜72 時間）。欧州は治療抵抗性と遷延性を分けるよう勧める（A3）。画像の完全な吸収は全体で6週 73%、70 歳以上で6週 60% で、週数はすべて米国・欧州の原著の数字。画像が消えるまでの研究の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Definitions</span><span class="lg-secttl__jp">定義と時間の目安</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>重症例を除き、</i><i>3〜4日目に</i><i>効果を判定する</i></span><span class="qk__s">熱型・呼吸状態・一般状態は早く改善し、CRP と画像は遅れる。院内肺炎は 48〜72 時間後に総合的に判定する（日本 2024）</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--ok">3〜4日目<small>日本の再評価の目安。重症例は除く</small></span><span class="qk--base">2〜4週<small>臨床が良ければ、影が変わらなくても許容される</small></span><span class="qk--warn">6週<small>影が一部も消えなければ、無症状でも閉塞や感染症でない病気を考える</small></span></span><span class="qk__lg">週数は欧米の数字で、日本の GL にはない。<br>70 歳以上では、12〜14 週待つ提案がある</span></span></span><span class="qk__in"><b>開くと</b>定義・判定の日・頻度を日本と米国・欧州・英国で並べた表、画像が消えるまでの4つの研究の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>同じ「治らない肺炎」でも、臨床が良くならない人と、臨床は良いのに画像だけ遅れる人では、次にすることがまるで違います。臨床が良くならなければ原因を探しますが、画像だけ遅い人の多くは待てます。時期でも原因の見当が変わり、早い失敗は病原体と宿主の側、遅い失敗は合併症と感染症でない病気が多くなります。</p>
       <div class="tbl-wrap"><table class="tbl">
         <caption>言葉と判定の日（日本が先、違う所だけ米国・欧州）</caption>
@@ -684,7 +750,7 @@
     </section>
 
     <section class="sec sec--fold" id="s1">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 1</span><span class="lg-secttl__jp">段1 本当に不応か：宿主と期待の速さ</span></div><span class="fd__sum fdx">回復の速さは主に菌より宿主で決まり（総説）、高齢・フレイル・COPD・重症では効いていても遅い。指標がずれたら、ずれ方で探す。欧州は CRP が4日目までに半分まで下がるかを見て、ICU の RCT では PCT の上昇を根拠に広げても生存は良くならなかった（Póvoa 2025）。日本の効果判定・切り替え・治療期間の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 1</span><span class="lg-secttl__jp">段1 本当に不応か：宿主と期待の速さ</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>熱が残るのか、</i><i>陰影と呼吸が</i><i>悪いのかで、</i><i>探す原因を分ける</i></span><span class="qk__s">欧州は、CRP が4日目までに半分まで下がるかを見る。PCT が下がらないことを、抗菌薬を広げる根拠にしない（国際の総説）</span></span><span class="qk__f"><span class="qk__k"><b class="qk--warn">熱と炎症が残る</b><span>陰影と呼吸は良い。肺外の感染巣・膿胸・薬剤熱・偽痛風・背景疾患の悪化を探す</span><b class="qk--bad">陰影と呼吸が悪い</b><span>熱と炎症は良い。心不全（輸液の過剰）か肺胞出血を考える</span><b class="qk--mute">回復の遅い宿主</b><span>高齢・フレイル・COPD などでは、効いていても遅い</span></span><span class="qk__lg">上の2つは日本 2024、3つ目は国際の総説</span></span></span><span class="qk__in"><b>開くと</b>回復を遅らせる宿主と菌の一覧、効果判定・経口への切り替え・治療期間を日本と米国・欧州で並べた表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>回復の速さを主に決めるのは、菌より宿主です（Póvoa 2025、総説）。フレイルのある高齢者や重症の肺炎では、効いている治療でも数字の動きが遅く、それを失敗と読むと抗菌薬が無駄に広がります。最初に「この人でこの日にここまで良くなるはずだったか」を確かめます。</p>
       <div class="box">
         <ul class="kp">
@@ -708,7 +774,7 @@
     </section>
 
     <section class="sec sec--fold" id="s2">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 2</span><span class="lg-secttl__jp">段2 抗菌薬と病原体</span></div><span class="fd__sum fdx">日本の表21 の感染性の原因を、薬剤・医療側、病原体側、宿主側に分けて並べた。日本は保険適用量が低めのことが多く、基礎疾患のある人ではできるだけ高用量を使う。レスピラトリーキノロンは結核の診断を遅らせるので、高齢者では抗酸菌検査で結核がないかを確かめる。NHCAP の耐性菌リスクとレジオネラの扱いの表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 2</span><span class="lg-secttl__jp">段2 抗菌薬と病原体</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>広域の薬に</i><i>替える前に、</i><i>量と回数、</i><i>狙っていない</i><i>病原体を見直す</i></span><span class="qk__s">日本の保険適用量は低めのことが多く、基礎疾患のある人ではできるだけ高用量を使う。レスピラトリーキノロンは肺結核の診断を遅らせるので、高齢者では喀痰の抗酸菌検査で確かめる</span></span><span class="qk__f"><span class="qk__k"><b class="qk--warn">薬剤・医療側</b><span>投与量の不足、経路・回数が不適切、開始の遅れ、薬剤熱</span><b class="qk--warn">病原体側</b><span>ウイルス・真菌・抗酸菌、非定型、耐性菌、入院後の二次感染</span><b class="qk--mute">宿主側</b><span>膿胸・肺膿瘍、肺外の感染巣、気道のドレナージの障害、免疫低下</span></span><span class="qk__lg">日本 2024 表21 から主なもの</span></span></span><span class="qk__in"><b>開くと</b>感染性の原因を3つの側に分けた表、日本の NHCAP の耐性菌リスクとレジオネラ・ノカルジアの扱いの表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>抗菌薬が効かない理由は、菌が耐性であることだけではありません。量が足りないか肺に届いていないこと、そして初めから狙っていない相手（結核・真菌・ニューモシスチスなど）だったことも、よくある理由です。広域の薬に替える前に、いまの薬がその人のその肺に届いているかを確かめます。</p>
       <div class="tbl-wrap"><table class="tbl">
         <caption>日本 2024 表21（感染性の原因）を、このページで段に分けて並べた</caption>
@@ -740,7 +806,7 @@
     </section>
 
     <section class="sec sec--fold" id="s3">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 3</span><span class="lg-secttl__jp">段3 合併症と感染源</span></div><span class="fd__sum fdx">治療に失敗した例の 12〜22% に膿胸が関わる（日本 2024）。日本は十分な量の胸水を伴う不応例で胸水検査を積極的に試みるとし、ドレナージの数値の基準は書いていない。英国 BTS 2023 は膿でない胸水で pH ≤7.2 なら、超音波で届く量があれば胸腔ドレーンとする（合意による強い推奨）。肺膿瘍・気道の閉塞・肺外の感染巣。胸水の pH の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 3</span><span class="lg-secttl__jp">段3 合併症と感染源</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>十分な量の胸水を</i><i>伴う不応例では、</i><i>胸水検査を</i><i>積極的に試みる</i></span><span class="qk__s">治療に失敗した例の 12〜22% に膿胸が関わる（日本 2024）。肺膿瘍、気道の閉塞、肺の外の感染巣も探す</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--ok">pH ≥7.4<small>すぐにはドレナージ不要</small></span><span class="qk--warn">pH 7.2 超 7.4 未満<small>胸水 LDH が 900 IU/L を超えれば、ドレーンを考える</small></span><span class="qk--bad">pH ≤7.2<small>超音波で届く量があれば、胸腔ドレーン</small></span></span><span class="qk__lg">英国 BTS 2023、膿でない胸水の場合。<br>日本の GL に数値の基準はない</span></span></span><span class="qk__in"><b>開くと</b>合併症と肺の外の感染巣の一覧、胸水の pH で分けたリスクとドレナージの表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>膿や閉じた腔の中には抗菌薬が届きにくく、量を増やしても治りません。治療に失敗した例の 12〜22% に膿胸が関わります（日本 2024 p.44）。こうした病巣は、流れ出させるか取り除かないと治らないので、早く見つけることが治療そのものになります。</p>
       <div class="box">
         <ul class="kp">
@@ -762,7 +828,7 @@
     </section>
 
     <section class="sec sec--fold" id="s4">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 4 · Non-infectious</span><span class="lg-secttl__jp">段4 感染症でない病気</span></div><span class="fd__sum fdx">日本の GL は非感染性で最も多い原因を心不全とし、表20 で CT・エコーで見分けるものと気管支鏡などが要るものに分ける。器質化肺炎は、ほかの原因を除いたうえで TBLB か TBLC で OP パターンがあり、臨床・画像が合えば特発性と診断できる（指定難病 85）。薬剤性を疑っても、まず BAL で感染を除く。表20 の病気と検査の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 4 · Non-infectious</span><span class="lg-secttl__jp">段4 感染症でない病気</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>感染症でない原因で</i><i>最も多いのは、</i><i>心不全である</i></span><span class="qk__s">薬剤性を疑っても、まず感染症を除く。厚労省マニュアルは、BAL にも画像にも薬剤性に特異な所見はないとする</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">CT・エコーで</b><span>心不全、肺塞栓・肺梗塞など</span><b class="qk--warn">気管支鏡などで</b><span>器質化肺炎、好酸球性肺炎、過敏性肺炎、薬剤性肺障害、肺胞出血など</span><b class="qk--bad">薬剤性の DAD</b><span>びまん性肺胞傷害の型は最も予後が悪い。まず被疑薬を止め、改善しないか呼吸不全ならステロイドを考慮する</span></span><span class="qk__lg">上の2つは日本 2024 表20 の分け方</span></span></span><span class="qk__in"><b>開くと</b>病気ごとの手がかりと確かめる検査の表、肺胞出血と血漿交換の日本の推奨</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>肺炎に似た影は、心不全の水、出血、炎症細胞の集まり（器質化肺炎・好酸球性肺炎・過敏性肺炎・薬剤性）でもでき、抗菌薬はどれにも効きません。日本の GL は、非感染性で最も多いのは心不全とし、免疫チェックポイント阻害薬による肺障害が増えていると書きます（2024 p.42）。遅い失敗ほど、この段の病気が多くなります。</p>
       <div class="tbl-wrap"><table class="tbl">
         <caption>日本 2024 表20 の分け方：CT・エコーで見分けるもの（A）と、気管支鏡などが要るもの（B）</caption>
@@ -789,7 +855,7 @@
     </section>
 
     <section class="sec sec--fold" id="tumor">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 4 · Neoplasm</span><span class="lg-secttl__jp">段4 肺炎に見える腫瘍</span></div><span class="fd__sum fdx">肺炎型の浸潤性粘液性腺癌、気管支内の腫瘍による閉塞、MALT リンパ腫は肺炎に見えることがある。治ったあとの画像は、米国は症状が5〜7日で消えた人にルーチンに撮らず（条件付き・低い）、英国は喫煙者・50 歳超などに約6週後の胸部写真を考える（NICE 2025、BTS 2009 は D）。日本の GL は時期と対象を書いていない。肺がんの頻度の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Step 4 · Neoplasm</span><span class="lg-secttl__jp">段4 肺炎に見える腫瘍</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>熱が出にくく、</i><i>ゆっくり残る影では、</i><i>肺炎に見える腫瘍を</i><i>考える</i></span><span class="qk__s">抗菌薬で一時的に良く見えることもある。発熱は、肺炎型の浸潤性粘液性腺癌で 14.2%、感染性肺炎で 55.1% だった</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.7fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">だれに</span><span class="h">治ったあとの画像</span><span class="l">日本 2024</span><span class="c qk--mute">対象の記載なし</span><span class="c qk--base">適宜追う。<br>時期は記載なし</span><span class="l">米国 2019</span><span class="c qk--mute">症状が5〜7日で<br>消えた人</span><span class="c qk--ok">ルーチンには<br>撮らない</span><span class="l">英国 2025</span><span class="c qk--mute">喫煙者・50 歳超・<br>症状の持続・<br>体重減少など</span><span class="c qk--warn">退院6週後に<br>考える</span></span><span class="qk__lg">米国は ATS/IDSA（条件付き）、英国は NICE</span></span></span><span class="qk__in"><b>開くと</b>肺炎に見える腫瘍ごとの手がかり、肺炎のあとに見つかる肺がんの頻度の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>肺がんの一部は、肺胞の壁をなぞるように広がったり（肺炎型の浸潤性粘液性腺癌）、気管支をふさいでその先に肺炎を起こしたりします。抗菌薬で一時的に良く見えることもあり、熱が出にくく、ゆっくり残る影がいちばんの手がかりになります。</p>
       <div class="box">
         <ul class="kp">
@@ -814,7 +880,7 @@
     </section>
 
     <section class="sec sec--fold" id="eval">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Work-up</span><span class="lg-secttl__jp">検査の順と抗菌薬の判断</span></div><span class="fd__sum fdx">原因は手元の病歴・培養・最初の画像から見つかることが多い。日本は CT を全例には行わず、非感染性の病変が疑われるときに気管支鏡に進むとし、適応基準は施設で違うとする。国際の総説（主に ICU）は、診断がはっきりせず悪化していなければ広げず、感染の診断がつかなければ止めて観察することを考える。日本と英国・国際の流れ図と、気管支鏡の診断率の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Work-up</span><span class="lg-secttl__jp">検査の順と抗菌薬の判断</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>検査を足す前に、</i><i>病歴・培養・</i><i>最初の画像を</i><i>読み直す</i></span><span class="qk__s">国際の総説（主に ICU）は、診断がはっきりせず悪化もしていなければ抗菌薬を広げず、感染の診断がつかなければ止めて注意深く観察することを考えるとする</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">読み直す<small>薬・曝露・免疫・結核の接触。<br>培養の陰性も手がかり</small></span><span class="qk--ok">胸水検査<small>十分な量の胸水があるとき</small></span><span class="qk--ok">胸部 CT<small>全例ではない。非感染性の病態・膿胸・肺膿瘍などを探す</small></span><span class="qk--warn">気管支鏡<small>非感染性の病変が疑われるとき。適応は施設で違う</small></span></span><span class="qk__lg">日本 2024 の項目を、このページで順に並べた</span></span></span><span class="qk__in"><b>開くと</b>日本と英国・国際の検査の流れ図、BAL に出すもの、気管支鏡の診断率の研究の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>不応の原因は、もう手元にある情報（病歴・培養・最初の画像）から見つかることが多く、検査を足す前に読み直す価値があります。72 時間以降に調べ直すと、原因は 65% で確定し 18% で推定できました（Arancibia 2000、抄録）。侵襲のある検査は、読み直しと CT で当たりをつけてから選びます。</p>
       <!--FLOW:eval--><figure class="fc fc--ch" id="fcEval"><figcaption class="fc__cap"><b>手元の情報を読み直してから、CT と気管支鏡に進む</b><span>日本の GL の再評価の項目をこのページで順に並べたものと、英国の GL・国際の総説の順。日本は十分な量の胸水があれば胸水を調べ、非感染性を疑えば気管支鏡に進む。国際の総説（集中治療）は、悪化していなければ抗菌薬を広げず、診断がつかなければ止めて観察することも考えるとする。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（2024 p.42〜44）</p><div class="fc__box"><span class="fc__t">病歴を取り直す</span><span class="fc__sub">薬・曝露・免疫・結核の接触</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">培養を読み直す</span><span class="fc__sub">陰性も読む。喀痰の抗酸菌も</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>十分な量の胸水がある？</span></div><div class="fc__side"><span class="fc__yes"><span>ある</span></span><div class="fc__box fc__box--x"><span class="fc__t">胸水検査を積極的に</span><span class="fc__sub">不応例の 12〜22% に膿胸</span></div></div></div><div class="fc__arrow"><span>ない</span></div><div class="fc__box"><span class="fc__t">胸部 CT</span><span class="fc__sub">全例ではない</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>非感染性の病変が疑われる？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">気管支鏡</span><span class="fc__sub">適応は施設で異なる</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">表21 の感染側を見直す</span><span class="fc__sub">量・経路・耐性菌・カバー外</span></div></div></div></div></div><p class="fc__foot">日本は、抗菌薬の変更・強化だけでなく初期判断の妥当性を見直すとし、CT は非感染性の病態・膿胸・肺膿瘍・中枢気道の異常の検出に役立つとする。BAL と TBLB の使い分けは書いていない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">英国・国際（BTS 2009・Póvoa 2025）</p><div class="fc__box"><span class="fc__t">経験のある医師が全体を見直す</span><span class="fc__sub">BTS 推奨 127（D）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">CRP・胸部写真・微生物を取り直す</span><span class="fc__sub">3日目の CRP と写真は B+</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">胸部 CT を撮る</span><span class="fc__sub">総説は強く勧める</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>臨床的に悪化している？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">BAL で検体、必要なら広げる</span><span class="fc__sub">耐性菌の危険があり未カバーなら</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">広げない。止めて観察も</span><span class="fc__sub">感染の診断がつかなければ</span></div></div></div></div></div><p class="fc__foot">Póvoa 2025 は主に ICU の重症肺炎を扱う国際の総説で、推奨の強さはない。抗菌薬を変える試験はなく、見直しは量の確認、耐性菌をカバーする広域化、別の系統の追加に分けて考えるとする。英国 BTS 2009 は呼吸器内科への紹介も考えるとする（D）。</p></div></div></figure><!--/FLOW:eval-->
       <div class="box">
@@ -839,7 +905,7 @@
     </section>
 
     <section class="sec sec--fold" id="ct">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">CT at a glance</span><span class="lg-secttl__jp">早見：CT 所見から鑑別を引く</span></div><span class="fd__sum fdx">日本の GL は CT 所見ごとの鑑別を表にしていないので、米国・欧州・国際の GL と総説で確かめた範囲だけを並べた。空洞、胸水、移動する陰影、逆ハロー、ハロー、モザイク、肺門リンパ節など 11 の所見から、まず考える病気とほかに考える病気を引く表。所見は単独で診断を決めず、宿主と経過と合わせて読む。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">CT at a glance</span><span class="lg-secttl__jp">早見：CT 所見から鑑別を引く</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>CT の所見から</i><i>鑑別を引き、</i><i>宿主と経過を</i><i>合わせて読む</i></span><span class="qk__s">所見だけで診断を決めない。日本の GL は所見ごとの鑑別を表にしていないので、米国・欧州・国際の GL と総説で確かめた範囲を並べた</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.75fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">まず考える</span><span class="h">ほかに考える</span><span class="l">空洞</span><span class="c qk--ok">肺膿瘍・<br>壊死性肺炎</span><span class="c qk--warn">結核・肺がん・<br>アスペルギルス</span><span class="l">移動する<br>陰影</span><span class="c qk--ok">器質化肺炎</span><span class="c qk--mute">慢性好酸球性肺炎</span><span class="l">逆ハロー</span><span class="c qk--ok">器質化肺炎</span><span class="c qk--bad">免疫不全なら<br>まず真菌症</span><span class="l">末梢優位・<br>胸膜下</span><span class="c qk--ok">慢性好酸球性<br>肺炎</span><span class="c qk--mute">器質化肺炎</span></span><span class="qk__lg">オレンジと赤は、感染症や腫瘍で見落とせないもの</span></span></span><span class="qk__in"><b>開くと</b>11 の CT 所見から、まず考える病気とほかに考える病気を引く表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="lede">日本の GL は CT の所見ごとの鑑別を表にしていません。下の表は、米国・欧州・国際の GL と総説で確かめた範囲だけを並べました。所見は単独で診断を決めず、宿主（免疫不全か）と経過と合わせて読みます。</p>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>CT 所見</th><th>まず考える</th><th>ほかに考える（資料）</th></tr></thead>
@@ -860,7 +926,7 @@
     </section>
 
     <section class="sec sec--fold" id="bal">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">BAL at a glance</span><span class="lg-secttl__jp">早見：BAL の読み方</span></div><span class="fd__sum fdx">BAL だけでは特定の間質性肺疾患は確定できず、役目は感染と悪性の除外と、型を示すこと。日本の資料はサルコイドーシス（指定難病 84）と肺胞蛋白症（指定難病 229）にだけ目安を書く。過敏性肺炎のリンパ球 &gt;30% は ATS/JRS/ALAT 2020 が経験から妥当とした目安。IPF と分ける境目ごとの感度・特異度の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">BAL at a glance</span><span class="lg-secttl__jp">早見：BAL の読み方</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>BAL は、</i><i>感染と悪性を除き、</i><i>病気の型を</i><i>示すために使う</i></span><span class="qk__s">BAL だけでは、特定の間質性肺疾患を確定できない。過敏性肺炎の 30% は、国際の委員会が経験から妥当とした目安である</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.7fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">考える病気</span><span class="h">目安</span><span class="l">リンパ球<br>（日本）</span><span class="c qk--ok">サルコイドーシス</span><span class="c qk--mute">非喫煙者 20%・<br>喫煙者 10%</span><span class="l">リンパ球<br>（国際）</span><span class="c qk--ok">過敏性肺炎</span><span class="c qk--mute">30% 超</span><span class="l">好酸球<br>（国際）</span><span class="c qk--ok">好酸球性肺炎</span><span class="c qk--mute">急性 25% 以上・<br>慢性 40% 以上</span><span class="l">白く濁る<br>（日本）</span><span class="c qk--ok">肺胞蛋白症</span><span class="c qk--mute">置くと沈む</span><span class="l">回を追って<br>血性</span><span class="c qk--warn">肺胞出血</span><span class="c qk--mute">日本の資料に<br>境目の記載なし</span></span></span></span><span class="qk__in"><b>開くと</b>6つの所見と日本・国際の境目の表、過敏性肺炎のリンパ球の境目ごとの感度と特異度の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="lede">BAL（気管支肺胞洗浄）だけで特定の間質性肺疾患は確定できず、役目は感染と悪性の除外と、好酸球性肺炎・過敏性肺炎などの型を示すことです（ATS 2020 サルコイドーシス GL）。健常な非喫煙者の分画は、マクロファージ約 85%、リンパ球約 10%、好中球約 5%、好酸球 1% 未満（Davidson 2020、総説）。</p>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>BAL の所見</th><th>考える病気</th><th>日本の資料の境目</th><th>米国・欧州・国際の境目</th></tr></thead>

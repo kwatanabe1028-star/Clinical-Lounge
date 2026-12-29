@@ -575,6 +575,72 @@
     /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
     @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="消化器・周術期" data-lg-page="急性膵炎">
 
@@ -715,7 +781,7 @@
     </section>
 
     <section class="sec sec--fold" id="dx">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：3つのうち2つ</span></div><span class="fd__sum fdx">上腹部の痛みと圧痛・膵酵素の上昇・画像の2つ以上で診断し、ほかの急性腹症を除く。酵素はリパーゼ（日本 強い・中）。境目は日本になく、国際は上限の3倍。造影CT は、日本では治療する施設で造影できる重症に初療後3時間以内、国際は発症72〜96時間以降（強・中）。診断が不確か、ほかの急性腹症を除けないなら待たない。鑑別・酵素の落とし穴・CT の時期の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Diagnosis</span><span class="lg-secttl__jp">診断：3つのうち2つ</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>痛み・膵酵素・画像の</i><i>3つのうち</i><i>2つ以上で診断し、</i><i>ほかの急性腹症を除く</i></span><span class="qk__s">酵素はリパーゼを選ぶ（日本 強い・中）。境目は日本になく、国際は上限の3倍。腹膜刺激症状・背部痛・ショックがあれば、造影CT を遅らせない</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（GL 2021）</span><span class="h">国際・米国</span><span class="l">診断が不確か</span><span class="c qk--warn">撮る</span><span class="c qk--warn">撮る</span><span class="l">診断が確かで<br>軽症</span><span class="c qk--mute">早く撮る推奨の<br>記載なし</span><span class="c qk--ok">ルーチンには<br>撮らない（米国）</span><span class="l">重症</span><span class="c qk--warn">初療後<br>3時間以内</span><span class="c qk--ok">発症72〜96時間<br>以降（国際）</span></span><span class="qk__lg">造影CT の時期。ほかの急性腹症を除けないときも撮る。<br>日本の3時間以内は、治療する施設で造影できる人</span></span></span><span class="qk__in"><b>開くと</b>見逃せない鑑別7つと最初の検査、膵酵素の落とし穴、造影CT を撮る場面の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>膵酵素は膵炎以外でも上がり、膵炎でも上がらないことがあります。だから痛み・酵素・画像を組み合わせます。上腹部の激痛には数時間で命に関わる病気が混じるので、膵酵素が高くても、ほかの急性腹症を除くまでが診断です。</p>
       <div class="box">
         <ul class="kp">
@@ -764,7 +830,7 @@
     </section>
 
     <section class="sec sec--fold" id="init">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">First 48 hours</span><span class="lg-secttl__jp">初期対応：輸液・鎮痛・栄養・抗菌薬</span></div><span class="fd__sum fdx">輸液は緩衝液で始め、数時間ごとに見直す。日本は過剰輸液の監視を条件に積極的輸液を提案し（弱い・非常に低）、国際は 1.5 mL/kg/時 で、低容量か低血圧があればボーラスを足す（強・中）。日本は禁忌のない重症例に入院後48時間以内の経腸栄養を強く推奨する（強い・高）。軽症に予防の抗菌薬は使わない。輸液の数字、鎮痛薬の量、指示の例の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">First 48 hours</span><span class="lg-secttl__jp">初期対応：輸液・鎮痛・栄養・抗菌薬</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>緩衝液の輸液と</i><i>鎮痛をすぐ始め、</i><i>輸液の量は</i><i>数時間ごとに見直す</i></span><span class="qk__s">日本は、禁忌のない重症例に、入院後48時間以内の経腸栄養を強く推奨する（強い・高）。予防の抗菌薬は、軽症には使わない（強い・高）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（GL 2021）</span><span class="h">国際・米国</span><span class="l">低容量なし</span><span class="c qk--ok">積極的輸液を<br>提案</span><span class="c qk--ok">1.5 mL/kg/時</span><span class="l">低容量・<br>低血圧</span><span class="c qk--ok">同じ提案<br>（分けていない）</span><span class="c qk--ok">ボーラスを足す</span><span class="l">体液過剰</span><span class="c qk--warn">防ぐための<br>監視が条件</span><span class="c qk--warn">減らすか止める</span></span><span class="qk__lg">輸液の速度。日本の第5版の提案は弱い・非常に低で、<br>低容量の有無で分けていない。<br>高齢者・心不全・腎不全では、とくに綿密に監視する</span></span></span><span class="qk__in"><b>開くと</b>輸液の日本と国際・米国の数字、鎮痛薬の量、栄養の始め方、抗菌薬、最初の指示の例の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>炎症で血管から水が漏れ、膵臓も腎臓も血流が足りなくなります。だから最初は輸液が要ります。ところが漏れやすい血管に入れすぎた水は、肺と腹腔にたまって呼吸を悪くし、腹腔内圧を上げます。不足しているあいだは補い、循環が戻ったら減らします。その切り替えのために、数時間ごとに見直します。</p>
       <div class="box">
         <ul class="kp">
@@ -874,7 +940,7 @@
     </section>
 
     <section class="sec sec--fold" id="cause">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Find the cause</span><span class="lg-secttl__jp">原因検索：初日に全例で、不明なら順番に</span></div><span class="fd__sum fdx">全例で病歴・肝胆道系酵素・TG・Ca・腹部超音波を確かめる（日本は診断後3時間以内）。ALT ≧150 IU/L は胆石性を疑う手がかり。初回で不明なら、日本は MRCP か EUS のどちらでもよく（確実性 低）、国際は超音波の再検、EUS、MRCP の順（強・中）。流れ図と、13の原因の早見表、「特発性」と書く前の確認の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Find the cause</span><span class="lg-secttl__jp">原因検索：初日に全例で、不明なら順番に</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>全例で</i><i>同じ検査をし、</i><i>胆石性かどうかを</i><i>最初に決める</i></span><span class="qk__s">TG は絶食と輸液で数日のうちに下がるので、来院時の採血で測る。中高年の原因不明では膵癌を疑う（国際は50歳、米国は40歳を超える人）</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--ok">全例で調べる<small>病歴・肝胆道系酵素・TG・Ca・腹部超音波。<br>日本は診断後3時間以内</small></span><span class="qk--warn">胆石性を疑う<small>ALT ≧150 IU/L が手がかり。<br>超音波で石が見えなくても否定できない</small></span><span class="qk--base">不明なら次へ<small>日本は MRCP か EUS のどちらでもよい（確実性 低）。<br>国際は超音波の再検、EUS、MRCP の順（強・中）</small></span></span></span></span><span class="qk__in"><b>開くと</b>日本と国際・米国の検査の流れ図、13の原因の早見表、「特発性」と書く前の確認の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>原因によって、その日の治療が変わります。胆管炎があれば胆管を開けます。高Ca血症では輸液の種類が変わり、薬が原因なら中止そのものが治療です。原因を残したまま帰すと再発します。TG のように、時間がたつと消える手がかりもあります。</p>
       <div class="box">
         <ul class="kp">
@@ -943,7 +1009,7 @@
     </section>
 
     <section class="sec sec--fold" id="bil">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Gallstone pancreatitis</span><span class="lg-secttl__jp">胆石性膵炎：ERCP と胆嚢摘出の時期</span></div><span class="fd__sum fdx">胆管炎があれば ERCP を急ぎ、胆管炎も閉塞もなければ早期にはしない。胆管炎のない閉塞は、日本は総胆管に結石・胆泥があれば早期 ERCP/EST を強く推奨し（強い・高）、米国は急がない（条件・低）。国際に閉塞だけの推奨はない。重症・中等症でビリルビンが上がり続ける例は表に。軽症の胆嚢摘出は日本は発症5日以内か同じ入院（強い・中）、国際・米国は初回入院中（強・中）。流れ図と表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Gallstone pancreatitis</span><span class="lg-secttl__jp">胆石性膵炎：ERCP と胆嚢摘出の時期</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>胆管炎があれば </i><i>ERCP を急ぎ、</i><i>胆管炎も閉塞も</i><i>なければ</i><i>早期にはしない</i></span><span class="qk__s">軽症の胆嚢摘出は、日本が発症5日以内か同じ入院（強い・中）、国際・米国は初回の入院中（強・中）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（GL 2021）</span><span class="h">国際・米国</span><span class="l">胆管炎あり</span><span class="c qk--warn">急ぐ。石が<br>見えなくても</span><span class="c qk--warn">行う。米国は<br>24時間以内</span><span class="l">胆管閉塞だけ</span><span class="c qk--warn">石・胆泥があれば<br>早期（強い・高）</span><span class="c qk--mute">急がない<br>（米国 条件・低）</span><span class="l">どちらもない</span><span class="c qk--ok">早期にはしない</span><span class="c qk--ok">早期にはしない</span></span><span class="qk__lg">早期の ERCP をするか。石・胆泥は総胆管のもの。<br>国際は閉塞だけを分けた推奨がなく、胆管炎が<br>なければ早期には勧めない。米国も、重症・中等症で<br>ビリルビンが上がり続ければ適応とする</span></span></span><span class="qk__in"><b>開くと</b>日本と国際・米国の流れ図、ERCP の適応（欧州も）、胆管炎の重症度（TG18）、胆嚢摘出の時期の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>石の多くは自然に十二指腸へ落ちるので、全員に ERCP をしても得はなく、ERCP そのものが膵炎を悪くすることがあります。急ぐのは、胆管に膿がたまって敗血症になる人です。胆嚢を残して帰すと、次の石がまた落ちます。</p>
       <div class="box">
         <ul class="kp">
@@ -1005,7 +1071,7 @@
     </section>
 
     <section class="sec sec--fold" id="tg">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Triglyceride &amp; drugs</span><span class="lg-secttl__jp">高TG血症と薬剤性</span></div><span class="fd__sum fdx">TG &gt;1,000 mg/dL なら原因と考える。土台は初期治療・栄養・薬で、血漿交換は、日本では反応しないときの補助として検討する（弱い・低、保険の対象外）。インスリンは国際が糖尿病のある人に推奨し、日本では糖尿病のない人に適応外。薬剤性は中止して再投与しない（どうしても必要な薬は処方した科と相談）。治療の日本と国際の違い、薬のクラス分類（証拠の強さ）の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Triglyceride &amp; drugs</span><span class="lg-secttl__jp">高TG血症と薬剤性</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>TG &gt;1,000 mg/dL なら</i><i>原因と考え、</i><i>ほかの膵炎と同じ</i><i>治療を土台にする</i></span><span class="qk__s">薬剤性なら、疑う薬を中止して再投与しない。バルプロ酸も膵炎を疑えば中止する薬だが、急にやめるとてんかん重積の危険があるので、代わりの薬を処方した科とすぐ相談する。どうしても必要な薬も、相談して決める</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.6fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">国際（IAP）</span><span class="l">インスリン</span><span class="c qk--warn">糖尿病のない人には<br>適応外</span><span class="c qk--ok">糖尿病で推奨。<br>なくても考えてよい</span><span class="l">血漿交換</span><span class="c qk--warn">反応しないときの<br>補助</span><span class="c qk--warn">臓器不全が続けば<br>考えてよい</span></span><span class="qk__lg">血漿交換は日本で弱い・低、国際で条件・低<br>（高TG も残っているとき）。<br>日本の診療報酬では、血漿交換の対象に<br>高TG血症も急性膵炎も入っていない</span></span></span><span class="qk__in"><b>開くと</b>薬と膵炎の証拠の強さ（クラス分類）、高TG血症の治療の日本と国際・米国の違い、疑う薬の添付文書の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>増えすぎた TG は膵臓の中で分解され、できた脂肪酸が膵臓を傷めます。絶食と輸液だけで TG は速く下がるので、特別な治療の上乗せ効果は見えにくくなります。薬剤性は決め手になる検査がなく、ほかの原因を除いた残りとして考えます。</p>
       <div class="box">
         <ul class="kp">
@@ -1094,7 +1160,7 @@
     </section>
 
     <section class="sec sec--fold" id="icu">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Critical care</span><span class="lg-secttl__jp">重症管理：ICU・転送と臓器ごとの対応</span></div><span class="fd__sum fdx">日本の重症なら ICU、なければ転送を診断後3時間以内に検討する（Bundles 2）。国際は改変 Marshall でどれか1臓器が2点以上なら ICU。尿が出ず呼吸が悪いときは、輸液を足す前に腹腔内圧を測る。日本は 12 mmHg 以上が続けば内科的治療を始め、15 mmHg 以下を目標にする（弱い・低）。転送を考える所見と、臓器ごとの対応の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Critical care</span><span class="lg-secttl__jp">重症管理：ICU・転送と臓器ごとの対応</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>日本の重症は </i><i>ICU で診て、</i><i>なければ転送を</i><i>診断後3時間以内に</i><i>検討する</i></span><span class="qk__s">日本の重症は、予後因子3点以上か CT Grade 2以上。国際は改変 Marshall で1臓器でも2点以上なら ICU。尿が出ず呼吸が悪いときは、輸液を足す前に腹腔内圧を測る</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:3"><span class="qk--warn">12 mmHg 以上<small>続けば内科的治療を始める。<br>目標は 15 mmHg 以下</small></span><span class="qk--bad">20 mmHg 超<small>新しい臓器障害があれば、<br>腹部コンパートメント症候群</small></span><span class="qk--bad">治療で下がらない<small>腹部コンパートメント症候群なら、<br>外科的減圧を考慮する</small></span></span><span class="qk__lg">腹腔内圧が高いまま続くときの境目。日本の推奨は、内科的治療が弱い・低、外科的減圧が弱い・非常に低</span></span></span><span class="qk__in"><b>開くと</b>相談・転送を考える所見、循環・呼吸・腎などの臓器ごとの対応、腹腔内圧の Grade の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>最初の1〜2週の死因は全身の炎症による臓器不全で、膵臓そのものを治す薬はありません。臓器を支えているあいだに炎症が引くのを待ちます。輸液を減らせなくなった人では、腹腔内圧が上がっていないかを必ず疑います。</p>
       <div class="box">
         <ul class="kp">
@@ -1139,7 +1205,7 @@
     </section>
 
     <section class="sec sec--fold" id="local">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Local complications</span><span class="lg-secttl__jp">急性期の局所合併症：感染・出血・虚血・血栓</span></div><span class="fd__sum fdx">感染性膵壊死は、抗菌薬で待ち、通常は発症4週以降にドレナージする。臓器不全や敗血症が続けば4週を待たない。FNA はルーチンにしない。介入は、まず管を入れ、足りないときだけ壊死を取る（国際 強・高、日本は Bundles 10）。急な Hb 低下は仮性動脈瘤を疑い、動脈相を含む造影CT。流れ図と、抗菌薬の承認用量、悪化したときの検査の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Local complications</span><span class="lg-secttl__jp">急性期の局所合併症：感染・出血・虚血・血栓</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>感染性膵壊死は</i><i>抗菌薬で待ち、</i><i>通常は発症4週以降に</i><i>ドレナージする</i></span><span class="qk__s">まず管を入れ、足りないときだけ壊死を取る（国際 強・高、日本は Bundles 10）。急な Hb 低下は仮性動脈瘤を疑い、動脈相を含む造影CT を撮る</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">感染を疑う<small>発症7〜10日で良くならない、熱がぶり返す</small></span><span class="qk--ok">抗菌薬で待つ<small>全身状態が保たれているあいだ</small></span><span class="qk--ok">ドレナージ<small>被包化を待って、ふつう発症4週以降</small></span><span class="qk--warn">4週を待たない<small>臓器不全や敗血症が続くとき</small></span></span></span></span><span class="qk__in"><b>開くと</b>日本と国際の流れ図、4つの貯留の分類、抗菌薬の承認用量、試験、悪化したときの検査の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>壊死した組織は、はじめ周りとの境目がありません。この時期に触ると出血し、取り残します。約4週で壁ができると、安全に中身を抜けます。だから感染しても、全身が持ちこたえていれば待ちます。</p>
       <div class="box">
         <ul class="kp">
@@ -1199,7 +1265,7 @@
     </section>
 
     <section class="sec sec--fold" id="bundle">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Bundles 2021</span><span class="lg-secttl__jp">Pancreatitis Bundles：時間の目標つきチェックリスト</span></div><span class="fd__sum fdx">日本の Pancreatitis Bundles 2021 の11項目を、時間の目標と対象つきのチェックリストにした表。転送の検討（重症）と成因の鑑別は診断後3時間以内、造影CT は治療する施設で造影できる重症に初療後3時間以内、経腸栄養は禁忌のない重症に診断後48時間以内。日本は遵守を強く推奨する（強い・低）。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Bundles 2021</span><span class="lg-secttl__jp">Pancreatitis Bundles：時間の目標つきチェックリスト</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>診断後3時間以内に、</i><i>重症は転送を検討し、</i><i>全例で成因を</i><i>鑑別する</i></span><span class="qk__s">日本の GL は、Bundles の遵守を強く推奨する（強い・低）。原則としてすべて実施し、したかどうかを診療録に書く</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--warn">診断後3時間以内<small>重症は転送を検討、<br>全例で成因を鑑別</small></span><span class="qk--warn">初療後3時間以内<small>造影できる重症に造影CT<br>（治療を行う施設）</small></span><span class="qk--ok">診断後48時間以内<small>禁忌のない重症に、<br>経腸栄養を少量から</small></span><span class="qk--base">沈静化したあと<small>胆石性で胆嚢結石があれば、<br>胆嚢摘出</small></span></span></span></span><span class="qk__in"><b>開くと</b>Pancreatitis Bundles 2021 の11項目を、時間の目標と対象つきで並べたチェックリストの表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>急性膵炎は、効く薬が1つあるわけではなく、早い評価と基本の積み重ねで差がつきます。日本の GL は、原則としてすべて実施し、したかどうかを診療録に書くよう求めています。</p>
       <div class="tbl-wrap"><table class="tbl">
         <caption>日本：Pancreatitis Bundles 2021（要約。時間の起点は項目で違う）</caption>
@@ -1221,7 +1287,7 @@
     </section>
 
     <section class="sec sec--fold" id="dc">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Before discharge</span><span class="lg-secttl__jp">退院まで：再発を防ぎ、残りの検査をつなぐ</span></div><span class="fd__sum fdx">退院の目安は、全身が安定して食べられ、発熱がなく、CRP・白血球が良くなり、鎮痛薬がなしか少量の非オピオイドで足りること（IAP 条件・低。日本の GL に基準の記載はない）。胆石性で胆嚢摘出がまだなら手術日を決め、原因不明なら残った検査と担当を紹介状に書く。外来への申し送りチェックリストと、高TG血症の薬の量の表。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Before discharge</span><span class="lg-secttl__jp">退院まで：再発を防ぎ、残りの検査をつなぐ</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>全身が安定し、</i><i>食べられて熱がなければ</i><i>退院を考え、</i><i>再発の予防を決めて帰す</i></span><span class="qk__s">CRP・白血球が良くなり、鎮痛薬がなしか少量の非オピオイドで足りることも目安に入る（IAP 条件・低）。日本の GL に基準の記載はない</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">胆石性</b><span>胆嚢摘出がまだなら、手術日を決めてから帰す</span><b class="qk--ok">アルコール性</b><span>入院中に短い禁酒介入をし（米国 AGA 強・中）、外来でくり返す</span><b class="qk--ok">高TG血症性</b><span>TG &lt;500 mg/dL を目標に、食事・糖尿病・薬を整える<br>（IAP 条件・低）</span><b class="qk--warn">原因不明</b><span>残った検査と担当を紹介状に書く</span></span></span></span><span class="qk__in"><b>開くと</b>外来への申し送りチェックリストと、高TG血症の薬3つの日本の量と注意の表</span></span><!--/QK--></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>原因が残っていれば膵炎はくり返します。再発を防ぐ処置の多くは、入院中か退院直後に予定を決めないと抜け落ちます。</p>
       <div class="box">
         <ul class="kp">

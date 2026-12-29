@@ -481,6 +481,106 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="低カリウム血症">
 <div id="lg-header"></div>
@@ -503,10 +603,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">K は飲めるなら飲み薬で、点滴なら薄めて決まった速さで補う。周期性四肢麻痺のような移動では補いすぎない。</h2>
-        <p class="kp1__lede">低カリウム血症の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">急ぐか</span><span class="fdx">脱力や麻痺、心電図の変化があれば急いで補う。その前に偽性低 K を除き、脱力・麻痺・便秘やイレウス・動悸を聞いて心電図をとる。</span></li><li><span class="tag fdx">補い方</span><span class="fdx">飲めるなら飲み薬で補い、点滴は薄めて決まった速さで入れる。点滴の濃度・速さ・1日量は、日本の KCl 注の電子添文の上限を守る。</span></li><li><span class="tag fdx">薄める</span><span class="fdx">K 製剤は必ず輸液で薄めて点滴で入れる。K.C.L. 点滴液の電子添文は、急速静注で不整脈や心停止を起こすので点滴だけに使うとし、KCL 注キットの電子添文は三方活栓や側管から直接静注しないとしている。</span></li><li><span class="tag fdx">Mg</span><span class="fdx">低 K の 40〜60% に低 Mg が合併するので、Mg も同時に測る（心不全 GL 2025）。</span></li><li><span class="tag fdx">甘草</span><span class="fdx">甘草による低 K では、まず甘草を含む薬を中止する。芍薬甘草湯の電子添文は低 K 血症を禁忌としている。</span></li><li><span class="tag fdx">周期性四肢麻痺</span><span class="fdx">周期性四肢麻痺では、回復の兆しが見えたら K を止める。細胞の中への移動なので体の K は足りていて、回復すると筋から K が出て高 K 血症になるからだ。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">本物か急ぐかを決める・薄めてゆっくり補い Mg を整える・原因を探し失う理由を止めるの3つと、落とし穴3つ（K 製剤を薄めずに入れない・周期性四肢麻痺で補いすぎない・甘草による低 K に K 製剤だけで済ませない）</span></summary><div class="fd__body"><p class="kp1__lede">低カリウム血症の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>本物か、急ぐかを決める</b><span>脱力や麻痺、心電図の変化があれば急いで補う。その前に偽性低 K を除き、脱力・麻痺・便秘やイレウス・動悸を聞いて心電図をとる。心電図では U 波・T 波の平低化・ST 低下が手がかりになる。低 K 血症の境目は日本の心不全 GL 2025 にあるが、重さの区分は日本の GL なしだ。境目と、ERC 2025 の重さの区分・12誘導心電図とモニターをつける値は、「日本と米国」の表の「定義と重さ」にある。</span></li>
         <li><span class="kp1__no">2</span><b>薄めてゆっくり補い、Mg を整える</b><span>飲めるなら飲み薬で補い、点滴は薄めて決まった速さで入れる。日本の心不全 GL 2025（心不全の患者が対象）は、心電図異常や筋力低下で急ぐときも経口とし、飲めなければ静注とする。厚労省のマニュアル（2018）は緊急時の点滴も挙げている。点滴の濃度・速さ・1日量は、日本の KCl 注の電子添文の上限を守る。製剤ごとの上限、濃度や1日量を上回るときの体制（マニュアル）、ERC 2025 の速さと目標は早見表にある。低 K の 40〜60% に低 Mg が合併するので、Mg も同時に測る（心不全 GL 2025）。</span></li>
         <li><span class="kp1__no">3</span><b>原因を探し、失う理由を止める</b><span>補うだけでなく、K を失わせている原因を探して止める。細胞の中への移動（インスリン・β 刺激薬・周期性四肢麻痺）か、体からの喪失（下痢・嘔吐・利尿薬・アルドステロンの過剰）かを分ける。厚労省のマニュアルは、尿 K で腎の外からの喪失かを見分ける（境目は早見表）。高血圧があれば原発性アルドステロン症を考え、甘草を含む漢方やグリチルリチン製剤を確かめる。</span></li>
@@ -516,10 +618,10 @@
         <p class="kp1__traps-ttl">落とし穴 3つ</p>
         <ul>
           <li><b>K 製剤を薄めずに入れない</b>：K 製剤は必ず輸液で薄めて点滴で入れる。K.C.L. 点滴液の電子添文は、急速静注で不整脈や心停止を起こすので点滴だけに使うとし、KCL 注キットの電子添文は三方活栓や側管から直接静注しないとしている。日本医療機能評価機構の医療安全情報 No.221（2025年4月）は、プレフィルドシリンジから注射器に原液を移し替え、中心静脈から急速静注して心停止になった事例を報告した。</li>
-          <li><b>周期性四肢麻痺で補いすぎない</b>：周期性四肢麻痺では、回復の兆しが見えたら K を止める。細胞の中への移動なので体の K は足りていて、回復すると筋から K が出て高 K 血症になるからだ。日本の遺伝性周期性四肢麻痺の手引き（案）は、徐放でない K を飲ませ（嚥下障害でも点滴より胃管）、K と心電図を見ながらくり返すとしている。1回の量と、回復後に高 K になった割合は早見表にある。</li>
+          <li><b>周期性四肢麻痺で補いすぎない</b>：周期性四肢麻痺では、回復の兆しが見えたら K を止める。細胞の中への移動なので体の K は足りていて、回復すると筋から K が出て高 K 血症になるからだ。日本の遺伝性周期性四肢麻痺の手引き（案）は、徐放でない K を飲ませ（嚥下障害でも点滴より胃管、嘔吐があれば静注）、K と心電図を見ながらくり返すとしている。1回の量と、回復後に高 K になった割合は早見表にある。</li>
           <li><b>甘草による低 K に K 製剤だけで済ませない</b>：甘草による低 K では、まず甘草を含む薬を中止する。厚労省の偽アルドステロン症のマニュアル（2022）は、原因薬の中止を第一とし、K 製剤は尿へ出るばかりであまり効かないとされ、スピロノラクトンの通常量が有効とする。甘草 1〜2 g/日の医療用漢方でも起こり、3か月以内の発症が約40% だった。芍薬甘草湯の電子添文は低 K 血症を禁忌としている。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -544,6 +646,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -566,87 +670,82 @@
             <tr><td><b>K.C.L. 点滴液15%</b></td><td>カリウム補給、低クロール性アルカローシス、電解質補液の電解質補正</td><td>40 mEq/L 以下、1分 8 mL まで（補正用に使うときは 20 mEq/時以下）、1日 100 mEq まで</td></tr>
             <tr><td><b>アスパラカリウム注10mEq</b></td><td>K の補給</td><td>40 mEq/L 以下、1分 8 mL まで、1日 100 mEq まで</td></tr>
           </tbody></table></div>
+        <p class="lede">K.C.L. 点滴液・アスパラカリウム注は、重い腎機能障害（前日の尿量 500 mL 以下、または投与直前の排尿が1時間 20 mL 以下）、高 K 血症、アジソン病、高 K 性周期性四肢麻痺、エプレレノン（高血圧症）・エサキセレノンの併用などが禁忌。KCL 注キットと KCL 補正液の電子添文には禁忌の項がない（使ってよいという意味ではない）。</p>
         <p class="lede">日本と欧州・米国：</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>日本</th><th>欧州・米国</th></tr></thead>
           <tbody>
             <tr><td>標準</td><td><b>電子添文</b>：上の表の上限を守る</td><td><b>欧州 ERC 2025</b>：40 mmol を生理食塩水 1 L に入れ、標準 10 mmol/時、最大 20 mmol/時（HDU・ICU）。K 4.0 を目標にする<br><b>米国 FDA</b>（濃縮 KCl の添付文書）：K 2.5 超で 10 mEq/時以下、40 mEq/L まで、1日 200 mEq 以下</td></tr>
+            <tr><td>投与経路</td><td><b>電子添文</b>：点滴静注だけ。末梢か中心静脈かの指定はない<br><b>厚労省マニュアル</b>（2018）の症例（1例の記載で、推奨ではない）：K 1.5 で CCU に入り、モニターのもと、中心静脈から KCl 20 mEq を生理食塩水 50 mL に入れて 50 mL/時（20 mEq/時）、1日 100 mEq（濃度は電子添文の上限 40 mEq/L を超える）</td><td><b>米国 FDA</b>（既製の高濃度 KCl の添付文書）：400 mEq/L は中心静脈だけ。どの濃度でも、できるだけ中心静脈から入れる<br><b>英国 NHS SPS</b>：末梢は、ふつう 40 mmol/L 以下</td></tr>
             <tr><td>急ぐとき・上限を上回るとき</td><td><b>厚労省マニュアル</b>（2018）：心不全・不整脈・腎不全などで濃度や1日量を上回る投与が必要なら、ICU などモニターできる体制で。速さの例外は書いていない<br>上限を超える投与を勧める日本の GL はない</td><td><b>欧州 ERC 2025</b>：心停止が迫れば、できれば中心静脈から、モニターのもとで 20 mmol を10分、続けて 10 mmol を10分。心停止では 20 mmol を2〜3分、続けて 10 mmol を2分<br><b>米国 FDA</b>：K 2.0 未満で心電図変化か筋の麻痺があるときに限り、持続心電図のもとで最大 40 mEq/時・1日 400 mEq</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>飲み薬の K</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">飲み薬の K</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>塩化カリウム徐放錠「St」と</i><i>グルコンサンK は、</i><i>消化管の通過障害が</i><i>あれば使わない</i></span><span class="qk__s">どちらも電子添文の禁忌で、<span class="qk__no">重い腎機能障害・高 K 血症も禁忌</span>。米国 FDA の添付文書は、K 2.5 未満なら静注に切り替える</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">1回の K</span><span class="h">1日の回数・量</span><span class="l">塩化カリウム徐放錠<br>600mg「St」</span><span class="c qk--base">16 mEq<br>（2錠）</span><span class="c qk--base">2回</span><span class="l">グルコンサンK</span><span class="c qk--base">10 mEq</span><span class="c qk--base">3〜4回</span><span class="l">米国 FDA（治療）</span><span class="c qk--mute">40 mEq まで</span><span class="c qk--mute">40〜100 mEq を<br>分けて</span></span></span></span><span class="qk__in"><b>開くと</b>日本の2つの製剤と米国の添付文書の、量（米国は予防の量も）と使わないとき</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本（電子添文）</th><th>米国 FDA（経口 KCl の添付文書）</th></tr></thead>
           <tbody>
             <tr><td>量</td><td><b>塩化カリウム徐放錠600mg「St」</b>（効能は低 K 血症の改善）：1錠 K 8 mEq。1回2錠（K 16 mEq）を1日2回<br><b>グルコンサンK</b>：1回 K 10 mEq を1日3〜4回</td><td>治療は 40〜100 mEq/日を分けて、予防は 20 mEq/日。1回 40 mEq まで</td></tr>
-            <tr><td>使わないとき</td><td><b>St・グルコンサンK</b>：どちらも消化管の通過障害は禁忌</td><td>K 2.5 未満は静注に切り替える</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>Mg</h3>
+            <tr><td>使わないとき</td><td><b>St・グルコンサンK</b>：どちらも、消化管の通過障害、重い腎機能障害（前日の尿量 500 mL 以下、または投与直前の排尿が1時間 20 mL 以下など）、高 K 血症、治療していないアジソン病、高 K 性周期性四肢麻痺、エプレレノン（高血圧症）・エサキセレノンの併用などは禁忌</td><td>K 2.5 未満は静注に切り替える</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">Mg</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>低 Mg を補正しないと、</i><i>低 K が治療に</i><i>抵抗することがある</i></span><span class="qk__s">心不全 GL 2025 の記載。注射の効能に低 Mg 血症があるのは、調べた範囲で硫酸マグネシウム「東海」（原末）だけ</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.5fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">欧州 ERC 2025</span><span class="l">低 K との<br>関係</span><span class="c qk--warn">低 K が治療に<br>抵抗することがある</span><span class="c qk--warn">Mg 0.6 mmol/L<br>未満で低 K は<br>悪くなる</span><span class="l">量</span><span class="c qk--mute">補正の量は GL なし<br>「東海」の用量は<br>1日 2〜4 g を<br>数回に分けて</span><span class="c qk--base">K を静注する場面で<br>Mg も要れば、<br>硫酸 Mg 2 g<br>（8 mmol）を<br>4時間で。<br>緊急なら10〜15分</span></span></span></span><span class="qk__in"><b>開くと</b>日本と ERC 2025 の、補う基準・量と、Mg と K の関係（K を静注したあとの測り直しも）</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>欧州 ERC 2025</th></tr></thead>
           <tbody>
-            <tr><td>補う基準と量</td><td>補正の量は日本の GL なし<br><b>硫酸マグネシウム「東海」</b>（原末）：注射の効能に低 Mg 血症があり、1日 2〜4 g。調べた範囲で、この効能をもつ注射用の Mg はこれだけ</td><td>K を静注する場面（中等度で症状がある・飲めない、または重度）で Mg も要れば、硫酸 Mg 2 g（8 mmol）を4時間で入れる。緊急なら10〜15分（1回まで繰り返してよい）。低 K は Mg 0.6 mmol/L 未満で悪くなる</td></tr>
+            <tr><td>補う基準と量</td><td>補正の量は日本の GL なし<br><b>硫酸マグネシウム「東海」</b>（原末）：注射の効能に低 Mg 血症があり、1日 2〜4 g を数回に分けて、筋注するか、ごくゆっくり静注する。調べた範囲で、この効能をもつ注射用の Mg はこれだけ</td><td>K を静注する場面（中等度で症状がある・飲めない、または重度）で Mg も要れば、硫酸 Mg 2 g（8 mmol）を4時間で入れる。緊急なら10〜15分（1回まで繰り返してよい）。低 K は Mg 0.6 mmol/L（約 1.5 mg/dL）未満で悪くなる</td></tr>
             <tr><td>K との関係</td><td><b>心不全 GL 2025</b>：低 Mg を補正しないと、低 K が治療に抵抗することがある</td><td>Mg を補うと低 K の補正が速くなる。K を静注したら、Mg を入れても入れなくても K と血糖を測る（目標 K 4.0）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>尿 K の境目</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">尿 K の境目</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>尿 K が 20 mEq/日</i><i>未満なら、</i><i>腎の外からの喪失として</i><i>扱う</i></span><span class="qk__s">KDIGO 2020 の会議報告は、尿 K/Cr 比は同じ人でもばらつきが大きいとし、TTKG は限界が多いので勧めない</span></span><span class="qk__f"><span class="qk__t" style="--n:2"><span class="qk--base">20 mEq/日 未満<small>腎の外からの喪失<br>低 K 血症の<br>マニュアル（2018）</small></span><span class="qk--warn">蓄尿 30 mEq/日 以上<small>腎からの喪失<br>随時尿なら<br>13 mEq/g Cr 以上<br>偽アルドステロン症の<br>マニュアル（2022）</small></span></span><span class="qk__lg">どちらも厚労省のマニュアルだが、<br>境目が 20 と 30 で違う。目安にとどめる</span></span></span><span class="qk__in"><b>開くと</b>厚労省の2つのマニュアル（境目の上と下の読み方）と、KDIGO 2020 の尿 K の見方</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>尿 K の見方</th></tr></thead>
           <tbody>
-            <tr><td><b>厚労省 低 K 血症のマニュアル</b>（2018）</td><td>20 mEq/日未満なら腎の外からの喪失として扱う</td></tr>
-            <tr><td><b>厚労省 偽アルドステロン症のマニュアル</b>（2022）</td><td>蓄尿 30 mEq/日以上、随時尿 13 mEq/g Cr 以上なら腎からの喪失</td></tr>
+            <tr><td><b>厚労省 低 K 血症のマニュアル</b>（2018）</td><td>20 mEq/日未満なら腎の外からの喪失、20 mEq/日以上なら腎からの喪失として扱う</td></tr>
+            <tr><td><b>厚労省 偽アルドステロン症のマニュアル</b>（2022）</td><td>蓄尿 30 mEq/日以上、随時尿 13 mEq/g Cr 以上なら腎からの喪失。蓄尿 30 mEq/日未満なら、腎の外からの喪失や細胞の中への移動などを考える</td></tr>
             <tr><td><b>KDIGO 2020 の会議報告</b></td><td>尿 K/Cr 比は同じ人でもばらつきが大きい。TTKG は限界が多いので勧めない</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>周期性四肢麻痺の補い方</h3>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-4"><summary class="qk"><span class="fd__ttl">周期性四肢麻痺の補い方</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>低 K 性の</i><i>周期性四肢麻痺では、</i><i>徐放でない K を飲ませ、</i><i>回復の兆しで止める</i></span><span class="qk__s">米国の観察研究（甲状腺中毒性周期性四肢麻痺の24発作）では、<span class="qk__no">42% で回復後に K が 5.0 を超えた</span></span></span><span class="qk__f"><span class="qk__t" style="--n:3"><span class="qk--base">K 25〜50 mEq<small>徐放でない<br>ものを<br>飲ませる</small></span><span class="qk--warn">数時間おき<small>K と心電図を<br>見ながら<br>くり返す</small></span><span class="qk--bad">回復の兆し<small>K を止める</small></span></span><span class="qk__lg">日本の遺伝性周期性四肢麻痺の手引き（案）<br>嚥下障害でも、点滴より胃管（嘔吐があれば静注）</span></span></span><span class="qk__in"><b>開くと</b>日本の手引き（案）と、米国の観察研究の記載</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>記載</th></tr></thead>
           <tbody>
-            <tr><td><b>日本の遺伝性周期性四肢麻痺の手引き（案）</b>（筋チャネル病 診療の手引き 第二版）</td><td>徐放でない K 25〜50 mEq を飲ませる（嚥下障害でも点滴より胃管）。K と心電図を見ながら数時間おきにくり返し、回復の兆しで止める</td></tr>
+            <tr><td><b>日本の遺伝性周期性四肢麻痺の手引き（案）</b>（筋チャネル病 診療の手引き 第二版）</td><td>徐放でない K 25〜50 mEq を飲ませる（糖を含まない飲み物に溶かしてよい。嚥下障害でも点滴より胃管、嘔吐があれば静注）。K と心電図を見ながら数時間おきにくり返し、回復の兆しで止める</td></tr>
             <tr><td><b>米国の観察研究</b>（甲状腺中毒性周期性四肢麻痺の24発作）</td><td>42% で回復後に K が 5.0 を超えた</td></tr>
-          </tbody></table></div>
-      </div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">低 K は、細胞の中への移動か体からの喪失かで治療が変わる。流れ図と、どれだけ足りないか・点滴の製剤と上限・飲み薬・Mg・原因の見分け・原発性アルドステロン症・K をどこまで上げるかの7つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>低 K は、細胞の中への移動か、体からの喪失かで治療が変わる。K のほとんどは細胞の中にあり、血清 K は細胞の内と外のあいだの移動と、体からの出入りの両方で決まるからだ。喪失なら体の不足は血清の値より大きく、移動なら補いすぎると高 K になる。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>喪失は飲み薬か薄めた点滴で補い、周期性四肢麻痺の移動では補いすぎない</b><span>共通の入口で周期性四肢麻痺（移動）を分けたあと、左は日本の電子添文・厚労省のマニュアル・心不全 GL、右は ERC 2025 の図と米国 FDA の添付文書を流れにしたもの。箱には要点だけを書いた。くわしい条件・量は早見表と「日本と米国」の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血清 K が低い（3.5 未満）</span><span class="fc__sub">偽性低 K を除き、K を下げる薬と甘草を確かめる</span></div><div class="fc__arrow"><span>本物らしい</span></div><div class="fc__box"><span class="fc__t">心電図をとり、Mg も測る</span><span class="fc__sub">U 波・T 波の平低化・ST 低下を見る</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>急な麻痺で、周期性四肢麻痺（細胞の中への移動）を疑う？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">補いすぎない</span><span class="fc__sub">体の K は足りている。回復の兆しで止める</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">体から失った K を補う</span><span class="fc__sub">下痢・嘔吐・利尿薬・甘草などの原因を探す</span></div><div class="fc__fork"><span>どう補うか<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（電子添文・厚労省マニュアル・心不全 GL）</p><div class="fc__qrow"><div class="fc__q"><span>緊急、または飲めない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">薄めて点滴で補う</span><span class="fc__sub">電子添文の濃度・速さ・1日量を守る</span></div></div></div><div class="fc__arrow"><span>いいえ、または点滴のあと</span></div><div class="fc__box fc__box--x"><span class="fc__t">飲み薬で補い、失う理由を止める</span><span class="fc__sub">急ぐときも飲めれば経口（心不全 GL 2025）</span></div><p class="fc__foot">低 K 血症そのものの日本の GL はなく、推奨の強さの記載もない。厚労省マニュアルは緊急時の点滴も挙げる。KCL キットと KCL 補正液の効能は「電解質補液の電解質補正」。濃度・速さ・1日量と ICU などで行う条件は早見表、甘草による低 K の扱いは落とし穴にある。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">欧州（ERC 2025）・米国（FDA）</p><div class="fc__qrow"><div class="fc__q"><span>K 2.4 以下、または 2.5〜2.9 で症状がある・飲めない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">KCl を薄めて静注する</span><span class="fc__sub">生理食塩水に薄め、標準 10 mmol/時</span></div></div></div><div class="fc__arrow"><span>いいえ、または静注のあと</span></div><div class="fc__q"><span>K を静注していて、Mg も要る？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">硫酸 Mg 2 g を4時間で、K も続ける</span><span class="fc__sub">Mg 0.6 mmol/L 未満で低 K は悪くなる</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">K 4.0 を目標に補う</span><span class="fc__sub">軽度や症状のない中等度は ERC の図の対象外</span></div></div></div></div></div><p class="fc__foot">ERC の図で Mg を入れるのは K を静注する場面の「要れば」で、急がない低 K 全体の話ではない。Mg を補うと K も早く戻る。ERC に推奨の強さの記号はない。重い腎機能障害では専門家に相談する。最大の速さ・心停止のときの量・米国の添付文書の上限は早見表にある。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
         <ul class="kp">
           <li><b>どれだけ足りないか</b>：不足量の計算は目安にとどめ、K を測りながら補う。KDIGO 2020 の会議報告は、血清 K が 0.3 mmol/L 低いごとに体の K が約 100 mmol 少ないとするが、続いている喪失は含まない。入院患者では、低 K のあと6人に1人が高 K になり、高 K になった人は補った K の量が多かった（オランダの観察研究）。</li>
           <li><b>点滴の製剤と上限</b>：日本では、点滴の速さは電子添文の上限を守り、濃度や1日量を上回るなら ICU などで行う。KCL 注キットと KCL 補正液の効能は「電解質補液の電解質補正」で、低 K 血症という効能はない。上限を超える投与を勧める日本の GL はない。米国の濃縮 KCl の添付文書は、K の値に心電図変化か筋の麻痺が加わるときに限り、持続心電図のもとで速さと1日量の上限を上げている。製剤ごとの効能と上限、米国の条件は早見表にある。</li>
-          <li><b>飲み薬</b>：飲み薬は製剤ごとに K の量が違うので、mEq で数えて処方する。日本の塩化カリウム徐放錠600mg「St」は低 K 血症の改善が効能で、グルコンサンK とともに消化管の通過障害には禁忌になっている。代謝性アシドーシスを伴えば、塩化物でなく塩基性の K 塩が望ましい（電子添文）。日本の電子添文の量と、米国の添付文書の量と静注に切り替える K の値は早見表にある。</li>
+          <li><b>飲み薬</b>：飲み薬は製剤ごとに K の量が違うので、mEq で数えて処方する。日本の塩化カリウム徐放錠600mg「St」は低 K 血症の改善が効能で、グルコンサンK とともに、消化管の通過障害、重い腎機能障害、高 K 血症などには禁忌になっている（くわしくは早見表）。代謝性アシドーシスを伴えば、塩化物でなく塩基性の K 塩が望ましい（電子添文）。日本の電子添文の量と、米国の添付文書の量と静注に切り替える K の値は早見表にある。</li>
           <li><b>Mg</b>：低 K のときは Mg も測り、低ければ補う。心不全 GL 2025 は、低 Mg を補正しないと低 K が治療に抵抗することがあると書いている。補正の量は日本の GL なしだ。日本で低 Mg 血症を効能にもつ注射用の Mg と、ERC 2025 の補う基準と量は早見表にある。</li>
           <li><b>原因の見分け</b>：尿 K で腎からか腎の外からかを分け、次に血圧・HCO3⁻・レニンとアルドステロンで原因を絞る（厚労省の低 K 血症のマニュアル）。尿 K の境目は資料で違うので、目安にとどめる。資料ごとの境目と、KDIGO 2020 が尿 K/Cr 比と TTKG をどうみるかは早見表にある。</li>
           <li><b>原発性アルドステロン症</b>：低 K を伴う高血圧では、原発性アルドステロン症を調べる。日本内分泌学会の GL 2021 は、高血圧の全員を調べるのが望ましく、特に有病率の高い群で調べることを推奨する（1B）。利尿薬を飲んでいるかによらない低 K の合併は、その群の特徴の一つ（C）とされる。検査は低 K の管理を最優先にした治療のもとで行う（1B）。エプレレノン（高血圧症）とエサキセレノンは K 製剤と併用禁忌で、スピロノラクトンは併用できる。</li>
           <li><b>K をどこまで上げるか</b>：K の目標は病気ごとに違う。日本の CKD診療ガイドライン2023 は CKD 患者の K の管理範囲を推奨し（1C）、不整脈薬物治療ガイドライン2020 は TdP（多形性心室頻拍）での目標を置く。冠動脈バイパス術後の RCT（TIGHT K）では、K を高めに保っても、低いときだけ補う方法より心房細動は減らなかった。資料ごとの値は「日本と米国」の表の「K の目標」にある。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">低 K 血症そのものの GL は日本にも米国・欧州にもない。主な指針・定義と重さ・点滴の濃度と速さ・飲み薬・Mg・原発性アルドステロン症・K の目標（CKD GL2023 は CKD 患者で 4.0 以上 5.5 未満 1C、ERC は 4.0）の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
             <tr><td>主な指針</td><td>低 K 血症そのものの GL なし。厚労省「重篤副作用疾患別対応マニュアル 低カリウム血症」（2018、日本腎臓学会の委員会が作成、推奨の強さなし）、電子添文、心不全 GL 2025 の1節、原発性アルドステロン症 GL 2021。JRC 2020 では未評価</td><td>学会の GL なし。ERC 2025（低 K の図）、KDIGO 2020 の会議報告、FDA の添付文書</td></tr>
             <tr><td>定義と重さ</td><td>心不全 GL：3.5 mEq/L 未満。重さの区分は日本の GL なし。厚労省マニュアル：軽度で無症状なら原因薬の中止だけでよいこともある</td><td>ERC：3.5 未満。軽度 3.0〜3.4・中等度 2.5〜2.9・重度 2.5 未満または症状あり（図は 2.4 以下）。3.0 未満で12誘導とモニター</td></tr>
             <tr><td>点滴の濃度と速さ</td><td>電子添文：40 mEq/L 以下、20 mEq/時以下、1日 100 mEq 以下（大塚の KCL 補正液には1日量の記載なし）。マニュアル：心不全・不整脈・腎不全などで濃度や1日量を上回るなら ICU などで（速さの例外は書いていない）</td><td>ERC：40 mmol を生理食塩水 1 L に、標準 10・最大 20 mmol/時（HDU・ICU）、心停止が迫ればできれば中心静脈から 20 mmol を10分→10 mmol を10分。FDA（濃縮 KCl）：K 2.5 超で 10 mEq/時・40 mEq/L・1日 200 mEq まで</td></tr>
-            <tr><td>飲み薬</td><td>塩化カリウム徐放錠「St」1回 K 16 mEq を1日2回、グルコンサンK 1回 K 10 mEq を1日3〜4回。消化管の通過障害は禁忌</td><td>FDA（経口 KCl）：治療 40〜100 mEq/日を分けて、予防 20 mEq/日、1回 40 mEq まで。K 2.5 未満は静注</td></tr>
+            <tr><td>飲み薬</td><td>塩化カリウム徐放錠「St」1回 K 16 mEq を1日2回、グルコンサンK 1回 K 10 mEq を1日3〜4回。消化管の通過障害、重い腎機能障害、高 K 血症などは禁忌</td><td>FDA（経口 KCl）：治療 40〜100 mEq/日を分けて、予防 20 mEq/日、1回 40 mEq まで。K 2.5 未満は静注</td></tr>
             <tr><td>Mg</td><td>心不全 GL：低 K の 40〜60% に低 Mg、同時に測る。補正の量は日本の GL なし</td><td>ERC：K を静注する場面で Mg も要れば硫酸 Mg 2 g（8 mmol）を4時間、緊急は10〜15分。低 K は Mg 0.6 mmol/L 未満で悪くなる</td></tr>
             <tr><td>原発性アルドステロン症</td><td>内分泌学会 GL 2021：有病率の高い群で調べることを推奨（1B）、低 K の合併はその群の特徴（C）、ARR 200 以上かつ PAC 60 pg/mL 以上で陽性（2C）</td><td>Endocrine Society 2025：高血圧の全員で調べることを提案（2）。陰性で低 K があれば、K を補正して測り直す</td></tr>
             <tr><td>K の目標</td><td>CKD GL2023：CKD 患者で 4.0 以上 5.5 未満に管理（1C）。不整脈 GL 2020：TdP の目標は節ごとに書かれ、そろっていない（二次性 QT 延長の節は 4.5〜5.0、先天性 QT 延長症候群の節は 4.0 以上）</td><td>ERC：4.0。TIGHT K（冠動脈バイパス術後の RCT、1,690例）：4.5 以上に保っても、3.6 未満のときだけ補う方法より心房細動は減らない</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（78歳・芍薬甘草湯を2か月とサイアザイド入りの配合薬・脱力・K 2.3・Mg 1.3 mg/dL・U 波と ST 低下）：最初の数時間と、落ち着いたあとの組み立て</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>78歳の女性。こむら返りに芍薬甘草湯を2か月、高血圧にサイアザイド入りの配合薬を飲んでいる。数日前からの脱力で受診した。血圧 168/96 mmHg、K 2.3 mEq/L、Mg 1.3 mg/dL、心電図は U 波と ST 低下。最初の数時間と、落ち着いたあとをどう組み立てるか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -661,13 +760,12 @@
             <tr><td>Mg 1.3 mg/dL</td><td>Mg は測って補うが、量は日本の GL なしとなっている</td><td><b>ERC 2025</b>：K を静注する場面で、Mg 1.3 mg/dL は約 0.53 mmol/L と 0.6 未満なので、硫酸 Mg 2 g を4時間で入れる</td></tr>
             <tr><td>落ち着いたあと：原発性アルドステロン症</td><td><b>内分泌学会 GL 2021</b>：有病率の高い群でのスクリーニングを推奨し（1B）、低 K の合併はその群の特徴の一つ（C）<br>甘草では、偽アルドステロン症（アルドステロンはむしろ低い）との見分けになる</td><td><b>Endocrine Society 2025</b>：陰性で低 K が残れば、K を補正して測り直す</td></tr>
           </tbody></table></div>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">マニュアル・指針・電子添文・試験など20件。2026年12月に確認した版</span></summary><div class="fd__body">
       <ol>
-        <li>厚生労働省. 重篤副作用疾患別対応マニュアル 低カリウム血症. 2018年6月（p.8-11）.</li>
+        <li>厚生労働省. 重篤副作用疾患別対応マニュアル 低カリウム血症. 2018年6月（p.8-12）.</li>
         <li>厚生労働省. 重篤副作用疾患別対応マニュアル 偽アルドステロン症. 2006年11月（2022年2月改定）（p.8-15）.</li>
         <li>日本循環器学会／日本心不全学会. 2025年改訂版 心不全診療ガイドライン（p.159-160）. 2025.</li>
         <li>日本内分泌学会. 原発性アルドステロン症診療ガイドライン2021（Minds 掲載版、p.15-16、p.32-33）. 2021.</li>
@@ -682,12 +780,13 @@
         <li>Lott C, Karageorgos V, et al. European Resuscitation Council Guidelines 2025 Special Circumstances in Resuscitation. Resuscitation 2025;215 Suppl 1:110753.</li>
         <li>Clase CM, Carrero JJ, Ellison DH, et al. Potassium homeostasis and management of dyskalemia in kidney diseases: conclusions from a KDIGO Controversies Conference. Kidney Int 2020;97(1):42-61.</li>
         <li>Adler GK, Stowasser M, Correa RR, et al. Primary Aldosteronism: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab 2025;110(9):2453-95.</li>
-        <li>米国 Potassium Chloride for Injection Concentrate 添付文書（Hospira, Revised 7/2026）、KLOR-CON 徐放錠 添付文書（Upsher-Smith, Revised 9/2025）. DailyMed.</li>
+        <li>米国 Potassium Chloride for Injection Concentrate 添付文書（Hospira, Revised 7/2026）、Potassium Chloride Injection（既製の高濃度製剤）添付文書（Baxter, Revised 1/2026）、KLOR-CON 徐放錠 添付文書（Upsher-Smith, Revised 9/2025）. DailyMed.</li>
         <li>O'Brien B, Campbell NG, Allen E, et al. Potassium supplementation and prevention of atrial fibrillation after cardiac surgery: the TIGHT K randomized clinical trial. JAMA 2024;332(12):979-88.</li>
         <li>Crop MJ, Hoorn EJ, Lindemans J, Zietse R. Hypokalaemia and subsequent hyperkalaemia in hospitalized patients. Nephrol Dial Transplant 2007;22(12):3471-7.</li>
         <li>Manoukian MA, Foote JA, Crapo LM. Clinical and metabolic features of thyrotoxic periodic paralysis in 24 episodes. Arch Intern Med 1999;159(6):601-6.</li>
+        <li>英国 NHS Specialist Pharmacy Service (SPS). Treating acute hypokalaemia in adults. 2024年8月公開、2026年11月更新.</li>
       </ol>
-      <p>内容は 2026年12月に、上の版で確認しました。</p>
+      <p>内容は 2026年12月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -710,6 +809,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>

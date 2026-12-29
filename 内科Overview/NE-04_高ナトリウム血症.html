@@ -481,6 +481,106 @@
     .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
     @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
   </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="高ナトリウム血症">
 <div id="lg-header"></div>
@@ -503,10 +603,12 @@
       <div class="kp1__hero">
         <span class="kp1__kicker" lang="en">1-minute brief</span>
         <h2 class="kp1__ttl" id="brief-ttl">水が足りないのか、塩が多いのか、水を保てないのか。原因を分けてから、下げる速さを決める。</h2>
-        <p class="kp1__lede">高ナトリウム血症の考え方は、この3ステップでほぼ説明できます。</p>
       </div>
 
-      <ol class="kp1__flow">
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">原因</span><span class="fdx">水が足りないのか、Na が入りすぎたのか、水を保てない（尿崩症）のかを分ける。Na が高いのに尿が薄ければ尿崩症を考える。</span></li><li><span class="tag fdx">輸液</span><span class="fdx">血圧が低ければまず等張液、そのあと経口・経管の水か 5% ブドウ糖液などの低張液に替える（オランダの GL）。自由水の不足は 0.6 × 除脂肪体重 ×（Na/140 − 1）でおおよそを見積もるが、式より Na をこまめに測って調整する。日本の GL なし。</span></li><li><span class="tag fdx">下げる速さ</span><span class="fdx">いつ始まったか分からない・48時間以上続いたものは、脳が濃い状態に慣れているので、24時間で 8〜10 mEq/L までにとどめる。48時間以内に起きた急性なら、最初はそれより速く下げてよいとする資料がある。どれも専門家の意見で、日本の GL はない。</span></li><li><span class="tag fdx">負荷試験</span><span class="fdx">日本の手引きは、Na 150 mEq/L 以上のような著しい脱水のとき、水制限試験も高張食塩水負荷試験も危険なので避けるとしている。</span></li><li><span class="tag fdx">中枢性尿崩症</span><span class="fdx">日本はデスモプレシンで治療する。手引きは口腔内崩壊錠か点鼻を1日1回から始め、導入の数日は尿量・尿浸透圧（または比重）・Na・体重などをなるべく毎日測り、Na が基準の下限を下回らないようにする。</span></li><li><span class="tag fdx">血糖</span><span class="fdx">高血糖は浸透圧利尿で高 Na の原因にもなる（オランダの GL）ので、水を足すあいだ血糖も一緒に測る。</span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">原因を3つに分ける・循環を先に戻してから水を足す・下げる速さに上限を置くの3つと、落とし穴3つ（Na 150 以上のような著しい脱水では負荷試験をしない・渇きを感じない尿崩症の再発・ブドウ糖液を入れるあいだの血糖）</span></summary><div class="fd__body"><p class="kp1__lede">高ナトリウム血症の考え方は、この3ステップでほぼ説明できます。</p>
+<ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>原因を3つに分ける</b><span>水が足りないのか、Na が入りすぎたのか、水を保てない（尿崩症）のかを分ける。どんな人や場面で起こるかは、早見表の「原因の3つ」にある。Na が高いのに尿が薄ければ尿崩症を考える。日本の手引きが検査所見に置く尿量と尿浸透圧の境目は、早見表の「尿崩症の確かめ方」にある。</span></li>
         <li><span class="kp1__no">2</span><b>循環を先に戻し、それから水を足す</b><span>血圧が低ければまず等張液、そのあと経口・経管の水か 5% ブドウ糖液などの低張液に替える（オランダの GL）。自由水の不足は 0.6 × 除脂肪体重 ×（Na/140 − 1）でおおよそを見積もるが、式より Na をこまめに測って調整する。日本の GL なし。</span></li>
         <li><span class="kp1__no">3</span><b>下げる速さに上限を置く</b><span>いつ始まったか分からない・48時間以上続いたものは、脳が濃い状態に慣れているので、24時間で 8〜10 mEq/L までにとどめる。48時間以内に起きた急性なら、最初はそれより速く下げてよいとする資料がある。資料ごとの値と急性の速さは早見表の「下げる速さ」にある。どれも専門家の意見で、日本の GL はない。</span></li>
@@ -519,7 +621,7 @@
           <li><b>渇きを感じない尿崩症は簡単に再発する</b>：渇感障害を伴う AVP 分泌低下症では、Na が上がっても水を飲まない。日本の手引きは、体重をもとに毎日の水分量を決めて Na を管理することを提案している（弱い推奨）。</li>
           <li><b>ブドウ糖液では血糖も測る</b>：Na の入れすぎによる急性の高 Na の症例報告のまとめでは、ブドウ糖液での治療中に高血糖がよく見られた。高血糖は浸透圧利尿で高 Na の原因にもなる（オランダの GL）ので、水を足すあいだ血糖も一緒に測る。</li>
         </ul>
-      </div>
+      </div></div></details>
 
       <details class="kp1__talk">
         <summary>話す原稿（約3分）</summary>
@@ -544,6 +646,8 @@
       <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。薬の量は日本の添付文書に従います（米国の量は、日本の承認用量を超えるものがあります）。
     </div>
 
+    <div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
     <ul class="toc" aria-label="目次">
       <li><a href="#quick" data-short="早見"><span class="n">1</span>早見表</a></li>
       <li><a href="#overview" data-short="要点"><span class="n">2</span>Overview</a></li>
@@ -555,27 +659,6 @@
     <section class="sec" id="quick">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
       <p class="lede">すぐ引くための表を集めた。日本と米国・欧州の違いは、下の「日本と米国」の表にもまとめた。</p>
-      <div class="box">
-        <h3>原因の3つ</h3>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>原因</th><th>主な例</th></tr></thead>
-          <tbody>
-            <tr><td>水の不足（水が飲めない・低張の体液を失う）</td><td>高齢者、意識障害、人工呼吸、下痢、発熱、糖尿による浸透圧利尿</td></tr>
-            <tr><td>Na の過剰</td><td>ICU での重炭酸 Na・高張食塩水</td></tr>
-            <tr><td>水を保てない（尿崩症）</td><td>AVP 分泌低下症、腎性尿崩症（リチウム・低 K・高 Ca・腎の病気・遺伝性）</td></tr>
-          </tbody></table></div>
-      </div>
-      <div class="box">
-        <h3>尿崩症の確かめ方</h3>
-        <p class="lede">著しい脱水のときに負荷試験を避ける日本の手引きの注意は、落とし穴の1つ目にある。</p>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>見るもの</th><th>日本（AVP 分泌低下症の手引き 2023）</th><th>米国・欧州</th></tr></thead>
-          <tbody>
-            <tr><td>疑う尿</td><td>口渇・多飲・多尿に、尿量 成人で 3,000 mL/日以上（または 40 mL/kg 以上）、尿浸透圧 300 mOsm/kg 以下</td><td><b>米国の総説</b>：Na &gt; 145 なのに尿が薄ければ、AVP が出ないか効かない</td></tr>
-            <tr><td>高張食塩水で刺激する</td><td>5% 食塩水を 0.05 mL/kg/分で 120分入れて、AVP が上がらない（回帰直線の傾き &lt; 0.1、または Na 149 のときの推定 AVP &lt; 1.0 pg/mL）。低張性多尿の鑑別に行うことを提案（CQ 4-1、弱い推奨）</td><td><b>Refardt 2023</b>：刺激したコペプチン（AVP と一緒に出る物質）が 4.9 pmol/L 以下なら AVP 分泌低下症。診断の正確さ 95.6%</td></tr>
-            <tr><td>水制限試験</td><td>水制限（3% の体重減少か 6.5時間で終了）でも尿浸透圧が 300 mOsm/kg を超えず、バソプレシン 5単位の負荷で 300 以上に上がる</td><td><b>Refardt 2024（総説）</b>：診断の正確さ 70〜77%</td></tr>
-          </tbody></table></div>
-      </div>
       <div class="box">
         <h3>下げる速さ</h3>
         <p class="lede">高 Na 血症の下げる速さを書いた日本の GL はない。オランダの GL と米国の総説の値は、どちらも専門家の意見で、オランダの GL には推奨の強さの記載がない。</p>
@@ -595,20 +678,36 @@
             <tr><td><b>メタ解析 2026</b></td><td>高 Na の成人</td><td>全体の死亡に差がなかった（OR 0.856）。探索的な解析で、ICU では速いほうが死亡が多かった（OR 1.390）</td></tr>
           </tbody></table></div>
       </div>
-      <div class="box">
-        <h3>デスモプレシン（日本の製剤）</h3>
+      <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">原因の3つ</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>高 Na は、水の不足・</i><i>Na の過剰・尿崩症の</i><i>3つに分ける</i></span></span><span class="qk__f"><span class="qk__k"><b class="qk--base">水の不足</b><span>水が飲めない・低張の体液を失う。高齢者、意識障害、人工呼吸、下痢、発熱、糖尿による浸透圧利尿</span><b class="qk--warn">Na の過剰</b><span>ICU での重炭酸 Na・高張食塩水</span><b class="qk--ok">尿崩症</b><span>水を保てない。AVP 分泌低下症、腎性尿崩症（リチウム・低 K・高 Ca・腎の病気・遺伝性）</span></span></span></span><span class="qk__in"><b>開くと</b>3つの原因と主な例の表</span></span><!--/QK--></summary><div class="fd__body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>原因</th><th>主な例</th></tr></thead>
+          <tbody>
+            <tr><td>水の不足（水が飲めない・低張の体液を失う）</td><td>高齢者、意識障害、人工呼吸、下痢、発熱、糖尿による浸透圧利尿</td></tr>
+            <tr><td>Na の過剰</td><td>ICU での重炭酸 Na・高張食塩水</td></tr>
+            <tr><td>水を保てない（尿崩症）</td><td>AVP 分泌低下症、腎性尿崩症（リチウム・低 K・高 Ca・腎の病気・遺伝性）</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">尿崩症の確かめ方</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>多尿で尿が薄ければ、</i><i>高張食塩水負荷試験を</i><i>考える（日本は弱い推奨）</i></span><span class="qk__s">日本の手引きは、低張性多尿の鑑別に行うことを提案（CQ 4-1）。<span class="qk__no">Na 150 mEq/L 以上のような著しい脱水のときは、高張食塩水負荷試験も水制限試験も避ける</span></span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.6fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国・欧州</span><span class="l">疑う尿</span><span class="c qk--base">尿量 3,000 mL/日<br>以上（または<br>40 mL/kg 以上）<br>尿浸透圧 300 以下</span><span class="c qk--base">Na 145 超なのに<br>尿が薄い</span><span class="l">高張食塩水</span><span class="c qk--ok">AVP が上がらない</span><span class="c qk--ok">コペプチンが<br>4.9 pmol/L 以下<br>（正確さ 95.6%）</span><span class="l">水制限試験</span><span class="c qk--base">尿浸透圧が 300 を<br>超えず、<br>バソプレシン負荷<br>で 300 以上に<br>上がる</span><span class="c qk--base">診断の正確さ<br>70〜77%</span></span><span class="qk__lg">尿量は成人、口渇・多飲を伴うとき。尿浸透圧は mOsm/kg<br>米国・欧州の列は総説と試験の値（GL ではない）</span></span></span><span class="qk__in"><b>開くと</b>日本と米国・欧州の試験のやり方（食塩水の濃度と速さ・止める条件）と、判定の境目・診断の正確さ</span></span><!--/QK--></summary><div class="fd__body">
+        <p class="lede">日本の手引きは、Na 150 mEq/L 以上のような著しい脱水のとき、高張食塩水負荷試験も水制限試験も避けるとしている（落とし穴の1つ目）。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>見るもの</th><th>日本（AVP 分泌低下症の手引き 2023）</th><th>米国・欧州</th></tr></thead>
+          <tbody>
+            <tr><td>疑う尿</td><td>口渇・多飲・多尿に、尿量 成人で 3,000 mL/日以上（または 40 mL/kg 以上）、尿浸透圧 300 mOsm/kg 以下</td><td><b>米国の総説</b>：Na &gt; 145 なのに尿が薄ければ、AVP が出ないか効かない</td></tr>
+            <tr><td>高張食塩水で刺激する</td><td>5% 食塩水を 0.05 mL/kg/分で 120分入れて、AVP が上がらない（回帰直線の傾き &lt; 0.1、または Na 149 のときの推定 AVP &lt; 1.0 pg/mL）。低張性多尿の鑑別に行うことを提案（CQ 4-1、弱い推奨）</td><td><b>Refardt 2023</b>：刺激したコペプチン（AVP と一緒に出る物質）が 4.9 pmol/L 以下なら AVP 分泌低下症。診断の正確さ 95.6%</td></tr>
+            <tr><td>水制限試験</td><td>水制限（3% の体重減少か 6.5時間で終了）でも尿浸透圧が 300 mOsm/kg を超えず、バソプレシン 5単位の負荷で 300 以上に上がる</td><td><b>Refardt 2024（総説）</b>：診断の正確さ 70〜77%</td></tr>
+          </tbody></table></div></div></details>
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">デスモプレシン（日本の製剤）</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>始める量は、</i><i>OD錠なら 60 µg、</i><i>点鼻なら 2.5 µg を</i><i>1日1回から</i></span><span class="qk__s">バソプレシン分泌低下症の日本の手引きの量。OD錠と点鼻で量が大きく違う</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">始める量<br>（手引き）</span><span class="h">添付文書の量</span><span class="l">ミニリン<br>メルト<br>OD錠</span><span class="c qk--ok">60 µg を<br>1日1回から</span><span class="c qk--base">1回 60〜120 µg<br>を1日1〜3回<br>上限は1回 240 µg<br>1日 720 µg</span><span class="l">点鼻スプレー<br>2.5 µg</span><span class="c qk--ok">2.5 µg を<br>1日1回から</span><span class="c qk--base">成人1回<br>5〜10 µg を<br>1日1〜2回</span></span></span></span><span class="qk__in"><b>開くと</b>2つの製剤の規格と、始める量・添付文書の量・上限、OD錠の禁忌（低 Na 血症など）</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>製剤</th><th>始める量（手引き）</th><th>添付文書の量</th></tr></thead>
           <tbody>
             <tr><td>ミニリンメルト OD錠 60・120・240 µg</td><td>60 µg を1日1回から</td><td>1回 60〜120 µg を1日1〜3回。上限は1回 240 µg・1日 720 µg</td></tr>
             <tr><td>デスモプレシン点鼻スプレー 2.5 µg「フェリング」</td><td>2.5 µg を1日1回から</td><td>成人1回 5〜10 µg を1日1〜2回</td></tr>
           </tbody></table></div>
-        <p class="lede">米国の添付文書の量は「日本と米国」の表にある。</p>
-      </div>
+        <p class="lede">ミニリンメルト OD錠は、低ナトリウム血症、中等度以上の腎機能障害（クレアチニンクリアランス 50 mL/分未満）、心不全（既往・疑いを含む）で利尿薬による治療が要る人などに禁忌。米国の添付文書の量は「日本と米国」の表にある。</p></div></details>
     </section>
 
-    <section class="sec" id="overview">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div>
+    <section class="sec sec--fold" id="overview">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Overview</span><span class="lg-secttl__jp">要点</span></div><span class="fd__sum fdx">高 Na 血症はいつも高張で、原因と経過の長さで水の入れ方と速さが変わる。流れ図と、定義と重さ・原因・尿での見分け・尿崩症の確かめ方・水の入れ方・下げる速さ・AVP 分泌低下症の治療・腎性尿崩症の8つ</span></summary><div class="fd__body">
       <p class="why"><b>なぜ</b>高 Na 血症はいつも高張。脳の細胞から水が抜けるので、急に起きれば症状が出て、長く続けば脳が慣れる。だから原因と経過の長さで、水の入れ方と速さが変わる。</p>
       <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>循環を戻し、水を足しながら原因を分ける</b><span>共通の入口のあと、左は日本の AVP 分泌低下症の手引き、右は米国の総説とオランダの GL を流れにしたもの。箱には要点だけを書いた。くわしい条件・量は早見表と「日本と米国」の表にある。入口の下げる速さはオランダの GL と米国の総説の値で、日本の GL はない（早見表の「下げる速さ」）。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血清 Na &gt; 145 mEq/L</span><span class="fc__sub">いつも高張。&gt; 150 を重症とする（米国の総説）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>血圧が低い・循環が悪い？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--info"><span class="fc__t">まず等張液で循環を戻す</span><span class="fc__sub">戻ったら下の流れへ（オランダの GL）</span></div></div></div><div class="fc__arrow"><span>いいえ、または循環が戻った</span></div><div class="fc__box"><span class="fc__t">水を足す</span><span class="fc__sub">低張液で。慢性は24時間で 8〜10 まで</span></div><div class="fc__fork"><span>並行して原因を探す<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（AVP 分泌低下症の手引き 2023）</p><div class="fc__q"><span>多尿と薄い尿？</span><small>尿量・尿浸透圧の境目は早見表</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">尿崩症以外の原因を考える</span><span class="fc__sub">原因の分け方と下げる速さは日本の GL なし</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">負荷試験は脱水の時期を避ける</span><span class="fc__sub">高張食塩水負荷か、水制限試験＋バソプレシン負荷</span></div></div></div></div></div><p class="fc__foot">Na 150 以上の脱水では、水制限試験も高張食塩水負荷試験も避ける（手引きの注1）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（総説 2015・オランダ GL）</p><div class="fc__q"><span>Na &gt; 145 なのに尿が薄い？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ（尿が濃い）</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">水の不足か Na の過剰</span><span class="fc__sub">飲めない・下痢・発熱、ICU の重炭酸 Na など</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box fc__box--x"><span class="fc__t">AVP 欠乏症か AVP 抵抗症</span><span class="fc__sub">コペプチンで見分ける（Refardt 2023）</span></div></div></div></div></div><p class="fc__foot">腎性（AVP 抵抗症）はリチウム・低 K・高 Ca・遺伝性（Refardt 2024）。</p></div></div></figure><!--/FLOW:map-->
       <div class="box">
@@ -622,11 +721,11 @@
           <li><b>AVP 分泌低下症の治療</b>：日本はデスモプレシンで治療する。手引きは口腔内崩壊錠か点鼻を1日1回から始め、導入の数日は尿量・尿浸透圧（または比重）・Na・体重などをなるべく毎日測り、Na が基準の下限を下回らないようにする。添付文書は、維持量が決まるまで入院が望ましいとする。始める量と添付文書の量・上限は早見表にある。</li>
           <li><b>腎性尿崩症</b>：日本の先天性腎性尿崩症の手引きは、水分摂取と塩分制限を治療の中心に置く。原因はリチウム、低 K、高 Ca、腎の病気と遺伝性（AVPR2・AQP2）がある。手引きは薬を「参考」として挙げ、いずれも保険適用外だ。薬の名前とオランダの GL の選び方は「日本と米国」の表を見る。</li>
         </ul>
-      </div>
+      </div></div></details>
     </section>
 
-    <section class="sec" id="jpus">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div>
+    <section class="sec sec--fold" id="jpus">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">高 Na 血症そのものの GL は日本になく、米国・欧州にも学会の正式な GL はない。主な指針・下げる速さ・尿崩症の診断・デスモプレシンの量・腎性尿崩症・病名（AVP-D・AVP-R）の違い</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -636,11 +735,11 @@
             <tr><td>デスモプレシン</td><td>手引き：錠 60 µg・点鼻 2.5 µg を1日1回から。添付文書：錠は1回 60〜120 µg を1日1〜3回、上限1回 240・1日 720 µg。点鼻は成人1回 5〜10 µg を1日1〜2回</td><td>米国の添付文書：錠は1日 0.1〜0.8 mg を分けて、点鼻は1日 10〜40 µg、注射は1日 2〜4 µg。低 Na の枠付き警告は注射にある</td></tr>
             <tr><td>腎性尿崩症</td><td>先天性：水分摂取と塩分制限。参考としてサイアザイド・NSAIDs・軽症でのデスモプレシン（いずれも保険適用外）</td><td>オランダ：サイアザイドかアミロライド。リチウムによるものはアミロライド</td></tr>
             <tr><td>病名</td><td>バソプレシン分泌低下症（中枢性尿崩症）。腎性は「先天性腎性尿崩症」のまま</td><td>2022年の国際声明で AVP 欠乏症（AVP-D）・AVP 抵抗症（AVP-R）へ。日本内分泌学会も賛同</td></tr>
-          </tbody></table></div>
+          </tbody></table></div></div></details>
     </section>
 
-    <section class="sec" id="quiz">
-      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+    <section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">症例1問（88歳・施設入所・3日前から発熱しほとんど飲めない・Na 164・血圧 86/50・尿は少なく濃い）：最初の24時間の組み立て</span></summary><div class="fd__body">
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>88歳の男性。施設に入所していて、3日前から熱があり、ほとんど飲めていない。Na 164 mEq/L、血圧 86/50 mmHg、呼びかけにやっと目を開ける。尿は少なく濃い。最初の24時間をどう組み立てるか（症例は架空）。</summary><div>
         <ul class="kp">
@@ -648,11 +747,10 @@
           <li><b>米国</b>：低血圧があるので、まず等張液で循環を戻し、そのあと低張液で水を足しながら Na を測る（オランダの GL）。いつからか分からないので慢性として扱い、24時間で 8〜10 mEq/L までの低下を目安にする（資料ごとの値は早見表の「下げる速さ」）。ICU では速い補正で死亡が多いという探索的な解析もあり、目安は守る。</li>
           <li><b>教えるポイント</b>：循環を戻すのが先、水を足すのはそのあと。原因（飲めない＋発熱）を見て、上限を決めてから下げる（3ステップの2と3）。</li>
         </ul>
-      </div></details>
+      </div></details></div></details>
     </section>
 
-    <div class="source-note" id="ref">
-      <h3>出典と、確認した版</h3>
+    <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">手引き・電子添文・オランダの GL・総説・観察研究など15件。2026年11月に確認した版</span></summary><div class="fd__body">
       <ol>
         <li>間脳下垂体機能障害と先天性腎性尿崩症および関連疾患の診療ガイドライン作成委員会, 日本内分泌学会ほか. 間脳下垂体機能障害と先天性腎性尿崩症および関連疾患の診療ガイドライン 2023年版（4 バソプレシン分泌低下症（中枢性尿崩症）の診断と治療の手引き p.18-20、6 先天性腎性尿崩症の診断と治療の手引き p.24-25、CQ 4-1 p.82、CQ 4-2 p.85）. 日本内分泌学会雑誌 2023;99(Suppl).</li>
         <li>PMDA 医療用医薬品 添付文書（電子添文）：ミニリンメルトOD錠60µg・120µg・240µg（デスモプレシン）2025年6月改訂（第5版）</li>
@@ -670,7 +768,7 @@
         <li>米国 desmopressin acetate 添付文書：錠剤（Nordic Pharma, Rev. 10/2024）、点鼻（Apotex）、注射（Fresenius Kabi, Revised 8/2023）。DailyMed.</li>
         <li>Goshima T, et al. Treatment of acute hypernatremia caused by sodium overload in adults: a systematic review. Medicine 2022;101(8):e28945.</li>
       </ol>
-      <p>内容は 2026年11月に、上の版で確認しました。</p>
+      <p>内容は 2026年11月に、上の版で確認しました。</p></div></details>
     </div>
   </div>
 </main>
@@ -693,6 +791,51 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
 })();
 </script>
 </body>
