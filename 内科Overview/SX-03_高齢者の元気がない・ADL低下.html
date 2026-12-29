@@ -530,6 +530,57 @@
       details::details-content { content-visibility: visible; display: block; }
     }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="精神・老年医療（評価）" data-lg-page="高齢者の「なんとなく元気がない」・ADL 低下">
 <div id="lg-header"></div>
@@ -632,7 +683,7 @@
           </tbody></table></div>
       </div>
       <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
-      <details class="fd" id="q-1"><summary><span class="fd__ttl">見落としやすい急性の原因</span><span class="fd__sum fdx">日本の ACS GL（2018 年改訂版）は、高齢者では全身倦怠感・食欲不振・失神・意識レベルの低下が唯一の症状のこともあるとする。敗血症 GL 2024 は意識障害（特に高齢者）や原因のわからない低体温を疑うきっかけに挙げ、厚労省の指針は新しい症状が出たらまず薬剤を疑う。スイスの研究では非特異的な訴えで救急に来た人の 58.7% に急性の病気があった</span></summary><div class="fd__body">
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">見落としやすい急性の原因</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>高齢者の ACS は、</i><i>全身倦怠感や</i><i>食欲不振が</i><i>唯一の症状の</i><i>こともある</i></span><span class="qk__s">非特異的な訴えで救急に来た人の 58.7% に、急性の病気があった（スイスの研究、1,210人）</span></span><span class="qk__f"><span class="qk__k"><b class="qk--warn">ACS</b><span>症状の性状だけで除外しない。失神・意識レベルの低下が唯一の症状のこともある（日本 ACS GL）</span><b class="qk--warn">敗血症</b><span>意識障害（特に高齢者）や、原因のわからない低体温が、疑うきっかけ（日本 敗血症 GL 2024）</span><b class="qk--warn">薬</b><span>新しい症状が出たら、まず薬剤が原因ではないかと疑う（厚労省の指針）</span></span></span></span><span class="qk__in"><b>開くと</b>日本の3つの資料の記載と、スイスの研究の結果</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>記載</th></tr></thead>
           <tbody>
@@ -641,7 +692,7 @@
             <tr><td><b>厚労省 高齢者の医薬品適正使用の指針 総論編</b></td><td>新しい症状が出たら、まず薬剤が原因ではないかと疑う</td></tr>
             <tr><td><b>スイス・バーゼルの研究</b>（Karakoumis 2015）</td><td>非特異的な訴えで救急に来た 1,210人の 58.7% に急性の病気があり、30日死亡は 6.4% だった</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-2"><summary><span class="fd__ttl">フレイルを測る CFS</span><span class="fd__sum fdx">日本語版の 5「軽度の虚弱」は金銭管理・交通機関の利用・重い家事に介助が要る。急な病気の前のふだんの状態（2週間前）で付け、作者らは 65歳以上だけに使う。J-CHS 2020 は5項目中3項目以上、World Falls は CFS 4 以上をフレイルとする。救急のメタ解析（Ku 2025）では CFS 5 以上で 30日死亡の AUC 0.82</span></summary><div class="fd__body">
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">フレイルを測る CFS</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>CFS は、</i><i>急な病気の前の</i><i>ふだんの状態</i><i>（2週間前）で付ける</i></span><span class="qk__s">2つの段階に当てはまれば、重い方にする。作者らは 65歳以上だけに使い、若い人や安定した単一の障害の人には使わない</span></span><span class="qk__f"><span class="qk__t" style="--n:4"><span class="qk--ok">1<small>非常に健常</small></span><span class="qk--warn">5<small>軽度の虚弱<br>重い家事に<br>介助が要る</small></span><span class="qk--bad">7<small>重度の虚弱<br>身の回りを<br>完全に依存</small></span><span class="qk--mute">9<small>人生の<br>最終段階</small></span></span><span class="qk__lg">日本老年医学会の日本語版。9段階のうち4つ。World Falls GL 2022 は 4 以上をフレイルとする</span></span></span><span class="qk__in"><b>開くと</b>段階の中身と付け方・フレイルの境目（J-CHS 2020 は5項目のうち3項目以上）・30日死亡の予測</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>CFS</th><th>中身</th></tr></thead>
           <tbody>
@@ -658,7 +709,7 @@
             <tr><td><b>World Falls GL 2022</b></td><td>CFS 4 以上をフレイルとする</td></tr>
             <tr><td><b>救急のメタ解析</b>（Ku 2025、抄録）</td><td>CFS 5 以上で 30日死亡の AUC 0.82</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-3"><summary><span class="fd__ttl">転倒の評価と、抗凝固中の頭部外傷</span><span class="fd__sum fdx">救急の転倒の評価は確かめた日本の資料になく、抗凝固中の CT の適応は頭部外傷 GL 第4版の本文を確かめられなかった。World Falls は原因のわからない転倒を失神と同じように調べる（1A）。ACEP 2023 は軽症頭部外傷で抗凝固薬かアスピリン以外の抗血小板薬を飲む人に判定ルールで CT を省かない（Level C）。NICE も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">転倒の評価と、抗凝固中の頭部外傷</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>抗凝固薬を飲む人の</i><i>軽症頭部外傷では、</i><i>判定ルールで </i><i>CT を省かない</i></span><span class="qk__s">米国 ACEP 2023（Level C）。アスピリン以外の抗血小板薬を飲む人も同じ。日本の頭部外傷ガイドライン 第4版は、CT の適応の本文を確かめられなかった</span></span><span class="qk__f"><span class="qk__k"><b class="qk--warn">高リスクの転倒</b><span>医療を要するけが・12か月に2回以上・1時間以上起き上がれない・フレイル・意識消失の疑いのどれか（World Falls GL 2022）</span><b class="qk--ok">原因のわから<br>ない転倒</b><span>失神と同じように調べる（World Falls GL 2022、1A）</span><b class="qk--mute">英国 NICE</b><span>抗凝固薬か、アスピリン単剤以外の抗血小板薬を飲む人には、受傷 8時間以内（過ぎて来たら1時間以内）の CT を考慮</span><b class="qk--mute">CT に出血なし</b><span>神経所見がふだんどおりなら、ルーチンで撮り直さない（ACEP、Level B）。帰宅時に、遅れて出る出血の症状を伝える（Level C）</span></span></span></span><span class="qk__in"><b>開くと</b>転倒の評価・CT を撮るか・CT のあとと帰すときの、3つの表</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">救急で転倒した人の評価と帰宅の基準を書いた日本の GL は、確かめた日本の資料にない（読めたのは介護施設内の転倒のステートメント 2021 だけ）。抗凝固中の頭部外傷の CT の適応を書いた頭部外傷治療・管理のガイドライン 第4版は、本文を確かめられなかった。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>誰に・場面</th><th>World Falls GL 2022</th></tr></thead>
@@ -685,7 +736,7 @@
             <tr><td><b>メタ解析</b>（Puzio 2021、抄録）</td><td>最初の CT が陰性だったあとに遅れて出る出血は、DOAC 2.43%、ワルファリン 2.31% とほぼ同じで、その 86% は臨床的な影響がなかった</td></tr>
             <tr><td><b>ワルファリンだけのメタ解析</b>（Chauny 2016、抄録）</td><td>24時間後の再 CT で遅れて出る出血は 0.60%、手術か死亡は 0.13% だった</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-4"><summary><span class="fd__ttl">抗凝固薬の中和</span><span class="fd__sum fdx">外傷でない脳出血で、日本の脳卒中治療 GL〔改訂2025〕はワルファリンに PT-INR 2.0 以上で PCC（B・高）とビタミン K（B・低）、Xa 阻害薬にアンデキサネット（B・低）、ダビガトランに条件つきでイダルシズマブ（B・低）を妥当とし、抗血小板薬に血小板輸血は勧められない（D・高）。外傷に当てはめるのは推論になる。日本の製剤の量も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-4"><summary class="qk"><span class="fd__ttl">抗凝固薬の中和</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>外傷でない脳出血で </i><i>PT-INR 2.0 以上なら、</i><i>PCC とビタミン K の</i><i>併用が妥当</i></span><span class="qk__s">ワルファリンを飲む人への日本の推奨。外傷の出血に当てはめるのは推論になる。抗血小板薬を飲む人に、血小板輸血は勧められない（D・高）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.85fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">脳卒中治療 GL<br>（外傷でない<br>脳出血）</span><span class="h">製剤の量</span><span class="l">ワルファリン</span><span class="c qk--mute">PCC（B・高）<br>＋ビタミン K<br>（B・低）</span><span class="c qk--mute">PCC は PT-INR<br>に応じて<br>25〜50 IU/kg</span><span class="l">ダビガトラン</span><span class="c qk--mute">イダルシズマブ<br>（B・低）</span><span class="c qk--mute">1回 5 g</span><span class="l">Xa 阻害薬</span><span class="c qk--mute">アンデキサネット<br>アルファ<br>（B・低）</span><span class="c qk--mute">時間と量で<br>A法か B法</span></span><span class="qk__lg">イダルシズマブは、最終内服から24時間以内（腎機能障害などでは48時間以内）で、血腫拡大で重くなるおそれが高いとき。アンデキサネット アルファは、抗凝固作用が残っていると推定される人だけに使い、血栓塞栓症に注意する</span></span></span><span class="qk__in"><b>開くと</b>飲んでいる薬ごとの推奨と、日本の製剤の量・効能（生命を脅かす出血か止血困難な出血など）</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">日本の推奨は、外傷でない脳出血についての脳卒中治療 GL 2021〔改訂2025〕の CQⅢ-b のものだ。外傷の出血に当てはめるのは推論になる。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>飲んでいる薬</th><th>脳卒中治療 GL〔改訂2025〕CQⅢ-b（外傷でない脳出血）</th><th>日本の製剤（電子添文）</th></tr></thead>
@@ -695,7 +746,7 @@
             <tr><td>Xa 阻害薬</td><td>アンデキサネット アルファ（B・低）を妥当とする</td><td><b>オンデキサ</b>（アンデキサネット アルファ）：最終投与からの時間と量で、A法（400 mg を 30 mg/分のあと 480 mg を2時間）か B法（800 mg を 30 mg/分のあと 960 mg を2時間）を選ぶ。効能は生命を脅かす出血か止血困難な出血での中和で、抗凝固作用が残っていると推定される人にだけ使い、血栓塞栓症に注意する</td></tr>
             <tr><td>抗血小板薬</td><td>血小板輸血は勧められない（D・高）</td><td>—</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-5"><summary><span class="fd__ttl">見直す薬と、日本の電子添文</span><span class="fd__sum fdx">厚労省の指針は降圧薬・睡眠薬・抗不安薬・抗うつ薬・抗精神病薬・抗ヒスタミン薬などをふらつき・転倒の原因に挙げる。Beers 2023 は転倒・骨折の既往がある人で抗コリン薬・抗精神病薬・ベンゾジアゼピン・Z-drug などを、より安全な代わりがなければ避け、中枢に作用する薬 3剤以上も避ける（High/Strong）。電子添文の記載も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-5"><summary class="qk"><span class="fd__ttl">見直す薬と、日本の電子添文</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>ふらつき・転倒では、</i><i>降圧薬・睡眠薬・</i><i>抗不安薬などを</i><i>見直す</i></span><span class="qk__s">せん妄は、ハロペリドール・クエチアピン・リスペリドンの効能に入っていない（電子添文）。厚労省の通知は、器質的疾患に伴うせん妄への使用を、原則として審査上認める</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">厚労省の指針</b><span>降圧薬・睡眠薬・抗不安薬・抗うつ薬・抗精神病薬（フェノチアジン系）・抗ヒスタミン薬などを、原因に挙げる</span><b class="qk--ok">STOPP-J 2015</b><span>ループ利尿薬は必要最小限にし、循環血漿量の減少が疑われれば中止か減量を考慮する</span><b class="qk--mute">Beers 2023</b><span>転倒・骨折の既往がある人では、抗コリン薬・ベンゾジアゼピンなどを、より安全な代わりがなければ避ける。中枢に作用する薬を 3剤以上使うことも避ける</span></span></span></span><span class="qk__in"><b>開くと</b>見直す薬を挙げた5つの記載と、9つの薬の電子添文（高齢者の量・禁忌）、せん妄への使用の通知</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>見直しの対象として挙げる薬</th></tr></thead>
           <tbody>

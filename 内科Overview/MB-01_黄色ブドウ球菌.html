@@ -573,6 +573,57 @@
       details::details-content { content-visibility: visible; display: block; }
     }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="微生物" data-lg-page="黄色ブドウ球菌">
 <div id="lg-header"></div>
@@ -597,13 +648,13 @@
         <h2 class="kp1__ttl" id="brief-ttl">血液から黄色ブドウ球菌が出たら、1本だけでも汚染と決めつけず、治療と感染巣探しを始める。</h2>
       </div>
 
-      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">1本でも</span><span class="fdx">血液培養の1ボトルだけでも、否定できるまで本物の菌血症として扱う（手引き 第四版）。汚染の可能性は 1〜1.5% 程度しかない。</span></li><li><span class="tag fdx">始めの薬</span><span class="fdx">感受性が出るまでは MRSA を念頭に、バンコマイシンなどの抗 MRSA 薬で始める。</span></li><li><span class="tag fdx">感染巣と再検</span><span class="fdx">心エコーは全員に行い、初回の陽性検体から2〜4日以内に血液培養を取り直し、陰性を確かめる（手引き 第四版）。</span></li><li><span class="tag fdx">感受性が出たら</span><span class="fdx">MSSA ならセファゾリンに変える。MRSA ならバンコマイシンかダプトマイシンを軸に選び、非複雑性ならリネゾリドも第一選択に入る。</span></li><li><span class="tag fdx">期間</span><span class="fdx">日本の手引きは、非複雑性でも点滴で最低2週間、複雑性なら最低4週間とする。</span></li></ul>
+      <ul class="kp1__keys" aria-label="要点"><li><span class="tag fdx">1本でも</span><span class="fdx">血液培養の1ボトルだけでも、否定できるまで本物の菌血症として扱う（手引き 第四版）。汚染の可能性は 1〜1.5% 程度しかない。</span></li><li><span class="tag fdx">始めの薬</span><span class="fdx">感受性が出るまでは MRSA を念頭に、バンコマイシンなどの抗 MRSA 薬で始める。</span></li><li><span class="tag fdx">感染巣と再検</span><span class="fdx">心エコーは全員に行い、初回の陽性検体から2〜4日以内に血液培養を取り直し、陰性を確かめる（手引き 第四版）。</span></li><li><span class="tag fdx">感受性が出たら</span><span class="fdx">MSSA ならセファゾリンに変える。MRSA ならバンコマイシンかダプトマイシンを軸に選び、非複雑性ならリネゾリドも第一選択に入る。</span></li><li><span class="tag fdx">期間</span><span class="fdx">日本の手引きは、非複雑性でも点滴で最低2週間、複雑性なら最低4週間とする。カテーテル感染では4週間が基本で、14日に縮められる可能性があるのは、糖尿病や免疫不全がないことなども全部満たすときだけ。</span></li></ul>
 
       <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">1本でも治療を始める理由、感染巣探しと再検、薬の絞り方と期間を3段で書く。落とし穴は3つ。尿から出たときに膀胱炎で終わらせない、ダプトマイシンを肺炎に使わない、重いβ-ラクタムアレルギーや髄膜炎・脳膿瘍がなければ MSSA にバンコマイシンを続けない。</span></summary><div class="fd__body"><p class="kp1__lede">黄色ブドウ球菌の考え方は、この3ステップでほぼ説明できます。</p>
 <ol class="kp1__flow">
         <li><span class="kp1__no">1</span><b>1本でも本物として治療を始める</b><span>血液培養の1ボトルだけでも、否定できるまで本物の菌血症として扱う（手引き 第四版）。汚染の可能性は 1〜1.5% 程度しかない。感受性が出るまでは MRSA を念頭に、バンコマイシンなどの抗 MRSA 薬で始める。</span></li>
         <li><span class="kp1__no">2</span><b>感染巣を探し、血液培養を取り直す</b><span>心エコーは全員に行い、初回の陽性検体から2〜4日以内に血液培養を取り直し、陰性を確かめる（手引き 第四版）。この菌は心臓の弁や骨、関節へ飛びやすく、転移巣の有無で治療期間が変わるからだ。抜去できるカテーテルは可能な限り抜く。</span></li>
-        <li><span class="kp1__no">3</span><b>感受性が出たら薬を絞り、期間を決める</b><span>MSSA ならセファゾリンに変える。MRSA ならバンコマイシンかダプトマイシンを軸に選び、非複雑性ならリネゾリドも第一選択に入る。日本の手引きは、非複雑性でも点滴で最低2週間、複雑性なら最低4週間とする。</span></li>
+        <li><span class="kp1__no">3</span><b>感受性が出たら薬を絞り、期間を決める</b><span>MSSA ならセファゾリンに変える。MRSA ならバンコマイシンかダプトマイシンを軸に選び、非複雑性ならリネゾリドも第一選択に入る。日本の手引きは、非複雑性でも点滴で最低2週間、複雑性なら最低4週間とする。カテーテル感染では4週間が基本で、14日に縮められる可能性があるのは、糖尿病や免疫不全がないことなども全部満たすときだけ。</span></li>
       </ol>
 
       <div class="kp1__traps">
@@ -627,7 +678,7 @@
 
 三つ目に、感受性が出たら薬を絞ります。MSSAならセファゾリンです。バンコマイシンのまま続けると、死亡が多かったという報告があります。2026年に出たSNAPという大きな試験で、海外の標準薬と比べて死亡は劣らず、腎障害は少ないと分かりました。日本の手引きは1回2グラムを8時間ごととしています。添付文書の上限は1日5グラムですが、重症例では原則として審査上認められます。MRSAなら、バンコマイシンかダプトマイシンを軸に選びます。ただし、ダプトマイシンは肺で効かなくなるので、肺炎には使えません。
 
-期間は、日本と海外で考え方が少し違います。日本の手引きは、心内膜炎がない、異物がない、再検が陰性、72時間以内に解熱、転移病巣がない、の5つがそろえば最低2週間、1つでも欠ければ最低4週間です。2026年のアメリカとヨーロッパの合意は、危険因子があっても、症状が消えて、よく調べても深い感染巣がなければ14日でよいとしました。短くできるのは、きちんと探した人だけです。
+期間は、日本と海外で考え方が少し違います。日本の手引きは、心内膜炎がない、異物がない、再検が陰性、72時間以内に解熱、転移病巣がない、の5つがそろえば最低2週間、1つでも欠ければ最低4週間です。ただし、カテーテルからの感染は4週間が基本です。2週間に縮められるかもしれないのは、糖尿病や免疫不全がなく、血管の中に人工物もないなど、条件を全部満たす人だけです。2026年のアメリカとヨーロッパの合意は、危険因子があっても、症状が消えて、よく調べても深い感染巣がなければ14日でよいとしました。短くできるのは、きちんと探した人だけです。
 
 熱が下がって元気になると、早く終えたくなります。でも、ここで止めると、背骨や弁に残った菌がまた血液に戻ってくることがあります。迷ったら、早めに感染症の専門医に相談してください。相談した患者さんのほうが死亡が少なかったという報告が、いくつも集まっています。
 
@@ -652,7 +703,7 @@
 
     <section class="sec" id="quick">
       <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Quick reference</span><span class="lg-secttl__jp">早見表</span></div>
-      <figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>1本でも治療を始め、感染巣を探しきってから期間を決める</b><span>上は日本と海外で共通の動き、下は期間の決め方の違い。くわしい条件と量は下の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血液培養から黄色ブドウ球菌</span><span class="fc__sub">1本だけでも本物として扱う</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">抗 MRSA 薬で始める</span><span class="fc__sub">バンコマイシンなど。感受性が出たら絞る</span></div><div class="fc__arrow"><span>同時に</span></div><div class="fc__box"><span class="fc__t">心エコーと感染巣探し</span><span class="fc__sub">抜けるカテーテルは抜く</span></div><div class="fc__arrow"><span>初回陽性の採取から2〜4日以内（米欧は48時間後）</span></div><div class="fc__box"><span class="fc__t">血液培養を取り直す</span><span class="fc__sub">陰性になるまで続ける</span></div><div class="fc__arrow"><span>感受性が出た</span></div><div class="fc__qrow"><div class="fc__q"><span>MSSA？</span><small>オキサシリン感性</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">セファゾリンに変える</span><span class="fc__sub">中枢神経の感染があれば専門医へ相談</span></div></div></div><div class="fc__arrow"><span>いいえ（MRSA）</span></div><div class="fc__box"><span class="fc__t">バンコマイシンかダプトマイシンを軸に</span><span class="fc__sub">非複雑性ならリネゾリドも第一選択。肺炎にダプトマイシンは使わない</span></div><div class="fc__fork"><span>どちらの菌も期間は<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（抗微生物薬適正使用の手引き 第四版）</p><div class="fc__qrow"><div class="fc__q"><span>5条件を全部満たす？</span><small>心内膜炎なし・異物なし・再検陰性・72時間以内に解熱・転移なし</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">非複雑性：最低2週間</span><span class="fc__sub">点滴で治療する</span></div></div></div><div class="fc__arrow"><span>1つでも欠ける</span></div><div class="fc__box fc__box--x"><span class="fc__t">複雑性：最低4週間</span><span class="fc__sub">感染巣のドレナージや除去も考える</span></div><p class="fc__foot">心内膜炎と分かったときの薬と期間は「感染性心内膜炎」のページにある。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（IDSA/ESCMID 2026）</p><div class="fc__qrow"><div class="fc__q"><span>深部・転移の感染巣がある？</span><small>危険因子があるほど念入りに探す</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">感染巣ごとの期間で治す</span><span class="fc__sub">14日では終えない</span></div></div></div><div class="fc__arrow"><span>よく調べてもない</span></div><div class="fc__qrow"><div class="fc__q"><span>菌血症が長引く、症状が残る、または評価が足りない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">14日より長くすることを考える</span> <span class="fc__cls">consensus</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box fc__box--x"><span class="fc__t">14日</span> <span class="fc__cls">consensus</span><span class="fc__sub">陽性に戻らない最初の陰性の日から数える</span></div><p class="fc__foot">声明は、すべて専門家の合意による「提案」。</p></div></div></figure>
+      <figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>1本でも治療を始め、感染巣を探しきってから期間を決める</b><span>上は日本と海外で共通の動き、下は期間の決め方の違い。くわしい条件と量は下の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">血液培養から黄色ブドウ球菌</span><span class="fc__sub">1本だけでも本物として扱う</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">抗 MRSA 薬で始める</span><span class="fc__sub">バンコマイシンなど。感受性が出たら絞る</span></div><div class="fc__arrow"><span>同時に</span></div><div class="fc__box"><span class="fc__t">心エコーと感染巣探し</span><span class="fc__sub">抜けるカテーテルは抜く</span></div><div class="fc__arrow"><span>初回陽性の採取から2〜4日以内（米欧は48時間後）</span></div><div class="fc__box"><span class="fc__t">血液培養を取り直す</span><span class="fc__sub">陰性になるまで続ける</span></div><div class="fc__arrow"><span>感受性が出た</span></div><div class="fc__qrow"><div class="fc__q"><span>MSSA？</span><small>オキサシリン感性</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">セファゾリンに変える</span><span class="fc__sub">中枢神経の感染があれば専門医へ相談</span></div></div></div><div class="fc__arrow"><span>いいえ（MRSA）</span></div><div class="fc__box"><span class="fc__t">バンコマイシンかダプトマイシンを軸に</span><span class="fc__sub">非複雑性ならリネゾリドも第一選択。肺炎にダプトマイシンは使わない</span></div><div class="fc__fork"><span>どちらの菌も期間は<em>（日本・米国それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（抗微生物薬適正使用の手引き 第四版）</p><div class="fc__qrow"><div class="fc__q"><span>5条件を全部満たす？</span><small>心内膜炎なし・異物なし・再検陰性・72時間以内に解熱・転移なし</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">非複雑性：最低2週間</span><span class="fc__sub">点滴で治療する。カテーテル感染は4週間が基本</span></div></div></div><div class="fc__arrow"><span>1つでも欠ける</span></div><div class="fc__box fc__box--x"><span class="fc__t">複雑性：最低4週間</span><span class="fc__sub">感染巣のドレナージや除去も考える</span></div><p class="fc__foot">心内膜炎と分かったときの薬と期間は「感染性心内膜炎」のページにある。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">米国・欧州（IDSA/ESCMID 2026）</p><div class="fc__qrow"><div class="fc__q"><span>深部・転移の感染巣がある？</span><small>危険因子があるほど念入りに探す</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">感染巣ごとの期間で治す</span><span class="fc__sub">14日では終えない</span></div></div></div><div class="fc__arrow"><span>よく調べてもない</span></div><div class="fc__qrow"><div class="fc__q"><span>菌血症が長引く、症状が残る、または評価が足りない？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">14日より長くすることを考える</span> <span class="fc__cls">consensus</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box fc__box--x"><span class="fc__t">14日</span> <span class="fc__cls">consensus</span><span class="fc__sub">陽性に戻らない最初の陰性の日から数える</span></div><p class="fc__foot">声明は、すべて専門家の合意による「提案」。</p></div></div></figure>
       <div class="box">
         <h3>出た検体ごとに、まずすること</h3>
         <div class="tbl-wrap"><table class="tbl">
@@ -674,7 +725,7 @@
         <figure class="bd" id="bdSau"><svg viewBox="-40 0 440 372" role="img" aria-label="黄色ブドウ球菌が血液から飛びやすい場所：脳、心臓の弁、肺、背骨、腹部の臓器、腸腰筋、関節、人工物"><g class="bd__b"><circle cx="180" cy="38" r="24"/><rect x="148" y="70" width="64" height="136" rx="22"/><rect x="118" y="76" width="22" height="118" rx="11"/><rect x="220" y="76" width="22" height="118" rx="11"/><rect x="150" y="200" width="26" height="164" rx="13"/><rect x="184" y="200" width="26" height="164" rx="13"/></g><line class="bd__l" x1="180" y1="40" x2="110" y2="34"/><circle class="bd__d" cx="180" cy="40" r="4.5"/><text class="bd__n" x="104" y="35" text-anchor="end">脳・髄膜</text><text class="bd__h" x="104" y="49" text-anchor="end">意識・麻痺</text><line class="bd__l" x1="188" y1="112" x2="250" y2="84"/><circle class="bd__d" cx="188" cy="112" r="4.5"/><text class="bd__n" x="256" y="85" text-anchor="start">心臓の弁 約12%</text><text class="bd__h" x="256" y="99" text-anchor="start">全員に心エコー</text><line class="bd__l" x1="166" y1="118" x2="110" y2="104"/><circle class="bd__d" cx="166" cy="118" r="4.5"/><text class="bd__n" x="104" y="105" text-anchor="end">肺（敗血症性塞栓）</text><text class="bd__h" x="104" y="119" text-anchor="end">咳・胸痛・CT</text><line class="bd__l" x1="180" y1="172" x2="250" y2="158"/><circle class="bd__d" cx="180" cy="172" r="4.5"/><text class="bd__n" x="256" y="159" text-anchor="start">背骨 約4%・硬膜外</text><text class="bd__h" x="256" y="173" text-anchor="start">背部痛→MRI</text><line class="bd__l" x1="164" y1="164" x2="110" y2="176"/><circle class="bd__d" cx="164" cy="164" r="4.5"/><text class="bd__n" x="104" y="177" text-anchor="end">肝臓・脾臓・腎臓</text><text class="bd__h" x="104" y="191" text-anchor="end">腹痛・CT</text><line class="bd__l" x1="170" y1="208" x2="110" y2="248"/><circle class="bd__d" cx="170" cy="208" r="4.5"/><text class="bd__n" x="104" y="249" text-anchor="end">腸腰筋</text><text class="bd__h" x="104" y="263" text-anchor="end">股関節を伸ばすと痛い</text><line class="bd__l" x1="200" y1="300" x2="250" y2="330"/><circle class="bd__d" cx="200" cy="300" r="4.5"/><text class="bd__n" x="256" y="331" text-anchor="start">関節 約7%</text><text class="bd__h" x="256" y="345" text-anchor="start">腫れ→穿刺</text><line class="bd__l" x1="236" y1="186" x2="250" y2="246"/><circle class="bd__d" cx="236" cy="186" r="4.5"/><text class="bd__n" x="256" y="247" text-anchor="start">カテーテル・人工物</text><text class="bd__h" x="256" y="261" text-anchor="start">管は抜く・人工物は相談</text></svg><figcaption>菌血症の3分の1を超える人で転移がある。割合は菌血症の人のうち、その場所に感染が見つかった人（JAMA 2025 の総説）。画像は症状のある場所から選ぶ。高リスクで巣が分からないとき、IDSA/ESCMID 2026 は PET/CT か部位別の画像の組み合わせを提案する。</figcaption></figure>
       </div>
       <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
-      <details class="fd" id="q-1"><summary><span class="fd__ttl">用量（腎機能が正常な成人の菌血症）</span><span class="fd__sum fdx">電子添文の量は、セファゾリンが特に重篤なら1日 5 g まで、バンコマイシンが1日 2 g を2〜4回（高齢者は1日 1 g を1〜2回）に分けて60分以上、ダプトマイシンが 6 mg/kg を1日1回、リネゾリドが 600 mg を12時間ごと。手引きの表は、電子添文を超える量を含む（保険の扱いは表に）。バンコマイシンは 1 g を超えたら点滴の時間を延ばす。</span></summary><div class="fd__body">
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">用量（腎機能が正常な成人の菌血症）</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>セファゾリン1回 2 g・</i><i>8時間ごとは、</i><i>電子添文の上限を超える</i></span><span class="qk__s">「現行の適応症の重症例」では、原則として審査上認められる。ダプトマイシンは 6 mg/kg を超えると保険適応外。バンコマイシンは60分以上かけ、1 g を超えるときは 500 mg あたり30分以上に延ばす</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">電子添文</span><span class="h">手引き 第四版</span><span class="l">セファゾリン</span><span class="c qk--mute">特に重篤なら<br>1日 5 g まで</span><span class="c qk--mute">1回 2 g<br>8時間ごと</span><span class="l">バンコマイシン</span><span class="c qk--mute">1日 2 g を分割<br>高齢者は1日 1 g</span><span class="c qk--mute">初回<br>25〜30 mg/kg<br>維持 20 mg/kg<br>12時間ごと</span><span class="l">ダプトマイシン</span><span class="c qk--mute">6 mg/kg<br>1日1回</span><span class="c qk--mute">6〜10 mg/kg<br>24時間ごと</span><span class="l">リネゾリド</span><span class="c qk--mute">600 mg<br>12時間ごと</span><span class="c qk--mute">量の記載なし</span></span><span class="qk__lg">リネゾリドのほかは、腎機能で調整が要る</span></span></span><span class="qk__in"><b>開くと</b>4つの薬の量と、点滴の時間・血中濃度・CK・血液検査の注意</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本の電子添文</th><th>手引き 第四版の表（海外の量を含む）</th><th>注意</th></tr></thead>
           <tbody>
@@ -683,18 +734,18 @@
             <tr><td>ダプトマイシン</td><td>6 mg/kg を1日1回</td><td>6〜10 mg/kg を24時間ごと</td><td>6 mg/kg を超える量は保険適応外。複雑性の菌血症では、MRSA 診療 GL 2024 が CK の上昇に注意しながら高用量を考慮するとする（B-II、CQ4）<br>CK を週1回以上測る<br>腎機能で調整が要る</td></tr>
             <tr><td>リネゾリド</td><td>600 mg を12時間ごと</td><td>量の記載なし</td><td>28日を超えないことが望ましい。血液検査を週1回を目処に行う</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-2"><summary><span class="fd__ttl">期間・再検・相談</span><span class="fd__sum fdx">日本の手引きは、心内膜炎・異物・転移病巣がなく、2〜4日以内の再検が陰性で、72時間以内に解熱すれば点滴で最低2週間、1つでも欠ければ最低4週間とする。米国・欧州は低リスクが14日。高リスクも、症状と所見が消え、検査と診察で深部・転移巣が見つからなければ14日とするが、菌血症が長引く、評価が足りないときは、より長くすることを考える。</span></summary><div class="fd__body">
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">期間・再検・相談</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>5つの条件を全部満たせば</i><i>最低2週間、</i><i>1つでも欠ければ</i><i>最低4週間（日本）</i></span><span class="qk__s">米国・欧州は、低リスクなら14日。高リスクも、症状と所見が消え、検査とその後の診察でも深部・転移巣が見つからなければ14日で、菌血症が長引く、評価が足りないときは、より長くすることを考える。数え始めは、最初に陰性になった血液培養の日</span></span><span class="qk__f"><span class="qk__k"><b class="qk--mute">5つの条件</b><span>心内膜炎がない／体内に異物がない／転移病巣がない／2〜4日以内の再検が陰性／治療開始から72時間以内に解熱</span><b class="qk--ok">全部満たす</b><span>点滴で最低2週間。血液培養が陰性になった日から数える</span><b class="qk--warn">1つでも欠ける</b><span>点滴で最低4週間</span><b class="qk--warn">カテーテル感染</b><span>4週間が基本。14日に縮められる可能性があるのは、糖尿病・免疫不全・血管内人工物もないなど、条件を全部満たすときだけ</span><b class="qk--warn">MRSA</b><span>感染源を除けなければ<br>4〜6週間（A-II）</span></span></span></span><span class="qk__in"><b>開くと</b>分け方・再検・期間・数え始める日・感染巣の処置・相談を、日本と米国・欧州で並べた表</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本（手引き 第四版・MRSA 診療 GL 2024）</th><th>米国・欧州（IDSA/ESCMID 2026）</th></tr></thead>
           <tbody>
             <tr><td>分け方</td><td>5つを全部満たせば<b>非複雑性</b>：①心内膜炎がない ②体内に異物がない ③2〜4日以内の再検が陰性 ④治療開始から72時間以内に解熱 ⑤転移病巣がない</td><td><b>低リスクと高リスク</b>に分け、評価しながら見直す。1つでもあれば高リスク：市中発症、初回陽性から48時間以上あとの陽性、心臓内デバイス、弁の病気、注射薬の使用、血管内グラフト、90日以内の既往、深部感染の症状や所見、塞栓、離れた2か所以上の感染巣、感染源不明</td></tr>
             <tr><td>血液培養の再検</td><td>初回陽性検体の採取から2〜4日以内。陰性化を必ず確かめる</td><td>初回陽性の採取から48時間後に2セット以上。その後は24〜48時間ごとに陰性まで<br>48時間以降も陽性なら、感染巣を探し直し、処置を見直す</td></tr>
-            <tr><td>期間</td><td>非複雑性は最低2週間、複雑性は最低4週間（点滴）<br>MRSA で感染源を除けなければ4〜6週間（A-II）</td><td>低リスクは14日<br>高リスクは、<b>症状と所見が消え、検査とその後の診察でも深部・転移巣が見つからなければ</b>14日。菌血症が長引く、評価が足りないときは、より長くすることを考える<br>巣があれば、その巣に応じた期間</td></tr>
-            <tr><td>数え始める日</td><td>菌血症では記載を確かめられなかった（心内膜炎は陰性化から数える）</td><td>最初に陰性になった血液培養の日（そのあと陽性に戻らないこと）</td></tr>
+            <tr><td>期間</td><td>非複雑性は最低2週間、複雑性は最低4週間（点滴）<br>MRSA で感染源を除けなければ4〜6週間（A-II）<br><b>カテーテル感染では4週間が基本</b>。72時間以内の解熱と陰性化、カテーテルの抜去、心内膜炎と化膿性血栓性静脈炎がないことに加え、糖尿病・免疫不全・血管内人工物・播種性病変を疑う所見がどれもないときに限り、陰性化から14日間に短縮できる可能性がある（手引き 医科・入院編 p.47）</td><td>低リスクは14日<br>高リスクは、<b>症状と所見が消え、検査とその後の診察でも深部・転移巣が見つからなければ</b>14日。菌血症が長引く、評価が足りないときは、より長くすることを考える<br>巣があれば、その巣に応じた期間</td></tr>
+            <tr><td>数え始める日</td><td>非複雑性は、血液培養が陰性になった日から数える（手引き 第四版 医科・入院編 表5）。心内膜炎も陰性化から。複雑性では、記載を確かめられなかった</td><td>最初に陰性になった血液培養の日（そのあと陽性に戻らないこと）</td></tr>
             <tr><td>感染巣の処置</td><td>カテーテルは原則抜去。膿はドレナージ、デブリードマン（どちらも A-II）</td><td>陰性化のあとに処置したら、処置の日から数えてもよい</td></tr>
             <tr><td>相談</td><td>感染症専門医への相談が勧められる</td><td>専門医への相談を強く勧める<br>別の観察研究のメタ解析（Vogel 2016）では、30日死亡は相談した群 12%、しない群 26%</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-3"><summary><span class="fd__ttl">感受性の読み方と、日本の割合</span><span class="fd__sum fdx">オキサシリン感性なら MSSA で、セファゾリンも感性とみなせる。耐性なら MRSA で、セファゾリンなどふつうのβ-ラクタム系薬は使えない。JANIS 2025年の入院検体では、検査に出た黄色ブドウ球菌の株の 44.4% が MRSA だった。MRSA でバンコマイシンの MIC が 1 μg/mL を超えるときの考え方は表にある。</span></summary><div class="fd__body">
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">感受性の読み方と、日本の割合</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>オキサシリン耐性なら </i><i>MRSA で、</i><i>セファゾリンは使えない</i></span><span class="qk__s">感性なら MSSA で、セファゾリンの判定がなくても感性とみなせる。バンコマイシンの MIC が 1 μg/mL を超える MRSA の菌血症では、感染源のリスクを評価したうえで、ダプトマイシンへの変更を弱く推奨する（MRSA 診療 GL 2024）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">MSSA</span><span class="h">MRSA</span><span class="l">黄色ブドウ球菌に<br>占める割合</span><span class="c qk--mute">55.5%</span><span class="c qk--mute">44.4%</span><span class="l">クリンダマイシン感性</span><span class="c qk--mute">96.5%</span><span class="c qk--mute">71.4%</span><span class="l">レボフロキサシン感性</span><span class="c qk--mute">79.3%</span><span class="c qk--mute">8.4%</span><span class="l">ST 合剤感性</span><span class="c qk--mute">99.7%</span><span class="c qk--mute">99.3%</span></span><span class="qk__lg">JANIS 2025年 年報（入院検体）。患者でなく株の割合</span></span></span><span class="qk__in"><b>開くと</b>4つの報告の読み方（バンコマイシンの MIC、ペニシリン G 感性も）と、JANIS の割合</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>報告</th><th>読み方</th></tr></thead>
           <tbody>
@@ -712,7 +763,7 @@
             <tr><td>ST 合剤感性</td><td>99.7%</td><td>99.3%</td></tr>
           </tbody></table></div>
         <p class="lede">割合は検査に出た株のもので、患者の割合ではない。</p></div></details>
-      <details class="fd" id="q-4"><summary><span class="fd__ttl">感染対策と届出</span><span class="fd__sum fdx">MRSA は、標準予防策と手指衛生に接触予防策を足す（A-I・A-II）。MRSA の届出は、指定された医療機関（基幹定点）が、感染症と診断した人を月ごとに出す。保菌だけなら要らない。バンコマイシン耐性（VRSA）は施設の感染対策チームへすぐ連絡し、診断から7日以内に全数を届け出る。</span></summary><div class="fd__body">
+      <details class="fd" id="q-4"><summary class="qk"><span class="fd__ttl">感染対策と届出</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>MRSA には、</i><i>標準予防策と手指衛生に</i><i>接触予防策を足す</i></span><span class="qk__s">推奨の強さは A-I・A-II。MRSA の届出は、感染症と診断した人が対象で、保菌だけなら要らない</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">病棟での対策</span><span class="h">届出</span><span class="l">MSSA</span><span class="c qk--mute">標準予防策</span><span class="c qk--mute">なし</span><span class="l">MRSA</span><span class="c qk--mute">接触予防策<br>を足す</span><span class="c qk--mute">基幹定点が<br>月ごとに</span><span class="l">バンコマイシン<br>耐性（VRSA）</span><span class="c qk--mute">感染対策チーム<br>へすぐ連絡</span><span class="c qk--mute">全数<br>診断から7日以内</span></span><span class="qk__lg">基幹定点は、指定された医療機関</span></span></span><span class="qk__in"><b>開くと</b>3つの菌の、病棟での対策と感染症法の届出</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>菌</th><th>病棟での対策</th><th>届出（感染症法）</th></tr></thead>
           <tbody>
@@ -739,12 +790,12 @@
     </section>
 
     <section class="sec sec--fold" id="jpus">
-      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">日本は非複雑性と複雑性に分け、期間を最低2週と最低4週で分ける。米国・欧州は深部・転移巣があるかを調べて期間を決める。始めの薬、MSSA、MRSA の薬も並べる。抗ブドウ球菌ペニシリンの単剤は国内になく、セフトビプロールは国内未承認。</span></summary><div class="fd__body">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en" lang="en">Japan &amp; US</span><span class="lg-secttl__jp">日本と米国</span></div><span class="fd__sum fdx">日本は非複雑性と複雑性に分け、期間を最低2週と最低4週で分ける（カテーテル感染は4週間が基本）。米国・欧州は深部・転移巣があるかを調べて期間を決める。始めの薬、MSSA、MRSA の薬も並べる。抗ブドウ球菌ペニシリンの単剤は国内になく、セフトビプロールは国内未承認。</span></summary><div class="fd__body">
       <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
             <tr><td>主な指針</td><td>抗微生物薬適正使用の手引き 第四版（2026）、MRSA 感染症の診療 GL 2024。黄色ブドウ球菌菌血症だけの GL はない</td><td>IDSA/ESCMID 2026 の第1部（リスク・検査・期間）。MSSA と MRSA の薬の部は、2026年12月の検索では見つからなかった</td></tr>
-            <tr><td>考え方</td><td>非複雑性と複雑性に分け、期間を最低2週と最低4週で分ける</td><td>「複雑性・非複雑性」をやめ、深部・転移巣があるかを調べて期間を決める（すべて専門家の合意による提案）</td></tr>
+            <tr><td>考え方</td><td>非複雑性と複雑性に分け、期間を最低2週と最低4週で分ける。カテーテル感染は4週間が基本</td><td>「複雑性・非複雑性」をやめ、深部・転移巣があるかを調べて期間を決める（すべて専門家の合意による提案）</td></tr>
             <tr><td>感受性が出る前</td><td>抗 MRSA 薬で始める。セファゾリンの併用は結論が出ていない</td><td>バンコマイシンかダプトマイシン。MRSA が5%未満の地域では、β-ラクタム系薬で始めることもある（JAMA 2025 の総説）</td></tr>
             <tr><td>MSSA</td><td>セファゾリン。オキサシリンなどの単剤は国内にない</td><td>セファゾリンか抗ブドウ球菌ペニシリン。2025〜2026年の2試験でセファゾリンが劣らず、腎障害が少なかった</td></tr>
             <tr><td>MRSA</td><td>バンコマイシン、ダプトマイシン、リネゾリド。菌血症では、テイコプラニンとアルベカシンは第二選択</td><td>バンコマイシン、ダプトマイシン、セフトビプロール（<b>国内未承認</b>）</td></tr>
@@ -756,7 +807,7 @@
       <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます。</p>
       <details class="more qa"><summary><b>Q</b>68歳の男性。糖尿病で通院中。3日前からの発熱と腰痛で救急外来に来た。体温 38.6℃、血圧 128/70 mmHg。血液培養2セットのうち1ボトルから、房状のグラム陽性球菌が出たと連絡があった。翌日、MSSA と分かった。汚染と考えてよいか。何を調べ、どの薬で、どのくらい治すか（症例は架空）。</summary><div>
         <ul class="kp">
-          <li><b>日本</b>：発熱と腰痛があるので汚染と決めつけず、血液培養を追加してバンコマイシンで始める。初回の採取から2〜4日以内にもう一度とり、陰性を確かめる。MSSA と分かればセファゾリンに変える。腰痛があるので脊椎の MRI で椎体炎と硬膜外膿瘍を探し、心エコーも行う。転移病巣があれば複雑性なので、点滴は最低4週間になる。椎体炎や膿瘍があればさらに長くなりうるので、専門医と決める。</li>
+          <li><b>日本</b>：発熱と腰痛があるので汚染と決めつけず、血液培養を追加してバンコマイシンで始める。初回の採取から2〜4日以内にもう一度とり、陰性を確かめる。MSSA と分かればセファゾリンに変える。腰痛があるので脊椎の MRI で椎体炎と硬膜外膿瘍を探し、心エコーも行う。転移病巣があれば複雑性なので、点滴は最低4週間になる。この人は糖尿病があるので、もしカテーテル感染だったとしても、14日に縮める条件を満たさない。椎体炎や膿瘍があればさらに長くなりうるので、専門医と決める。</li>
           <li><b>米国</b>：市中発症だけで高リスクに入り、腰痛は深部の感染巣を疑う症状になる。薬は MSSA ならセファゾリンか抗ブドウ球菌ペニシリンを使う。経胸壁エコーに加えて経食道エコーも考える。14日で終えてよいのは、症状が消え、調べて深部の感染巣がないときに限られる。</li>
           <li><b>教えるポイント</b>：腰痛を「年のせい」にしない。足の麻痺やしびれ、排尿の障害があれば、緊急に MRI を撮り、脊椎の外科に相談する。1ボトルの陽性と背中の痛みがつながれば、期間も処置も変わる（3ステップの1と2）。</li>
         </ul>
@@ -765,7 +816,7 @@
 
     <div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">厚生労働省の手引き 第四版、MRSA 感染症の診療 GL 2024、感染性心内膜炎の GL 2026、電子添文、JANIS、届出の基準、IDSA/ESCMID 2026、JAMA の総説、SNAP・CloCeBa・CAMERA2・SABATO などの試験。版と確認した時期も書いてある。</span></summary><div class="fd__body">
       <ol>
-        <li>厚生労働省. 抗微生物薬適正使用の手引き 第四版 薬剤耐性菌感染症の抗菌薬適正使用編（2026年。p.4-6、p.61）.</li>
+        <li>厚生労働省. 抗微生物薬適正使用の手引き 第四版 薬剤耐性菌感染症の抗菌薬適正使用編（2026年。p.4-6、p.61）、医科・入院編（2026年。p.31 表5、p.47）.</li>
         <li>日本化学療法学会・日本感染症学会 MRSA 感染症の診療ガイドライン作成委員会. MRSA 感染症の診療ガイドライン2024 Executive summary. 感染症学雑誌 2024;98(4):313-379.</li>
         <li>日本循環器学会ほか. 感染性心内膜炎の診療に関するガイドライン 2026年改訂版（3.2 ブドウ球菌、推奨表8）.</li>
         <li>PMDA 医療用医薬品 添付文書（電子添文）：セファメジンα注射用 2026年9月改訂（第3版）、塩酸バンコマイシン点滴静注用 2026年4月改訂（第2版）、キュビシン静注用 2024年2月改訂（第4版）、ザイボックス注射液 2026年6月改訂（第7版）、ロセフィン静注用 2026年6月改訂（第2版）、セフェピム塩酸塩静注用「サンド」 2024年2月改訂（第1版）、メロペン点滴用バイアル 2026年4月改訂（第4版）</li>

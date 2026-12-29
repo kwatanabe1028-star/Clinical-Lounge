@@ -551,6 +551,57 @@
       details::details-content { content-visibility: visible; display: block; }
     }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="腎・電解質" data-lg-page="マグネシウムの異常">
 <div id="lg-header"></div>
@@ -589,7 +640,7 @@
         <ul>
           <li><b>硫酸Mg補正液の1管を「2 g」と思わない</b>：不整脈 GL の「硫酸マグネシウム 2 g（1A）」の「1A」は推奨の強さではなく1アンプルと読め、マグネゾール1管（20 mL・2 g）に一致する。硫酸Mg補正液は同じ 20 mL でも硫酸 Mg 水和物 2.46 g（Mg 20 mEq）で、製品ごとに1管の量が違う。補正液には速さと1日量の記載がなく、必ず薄めて使う。</li>
           <li><b>酸化 Mg は腎機能が正常でも高 Mg を起こす</b>：日本の電子添文は、便秘症では腎機能が正常でも、通常量以下でも重篤な例があるとし、高齢者と長期投与では定期的に血清 Mg を測るよう求めている。2012〜2015年の報告29例（死亡4）のうち、1日 2 g 以下の例が15あった。日本の便秘の GL（便通異常症 GL 2023）も、浸透圧性下剤を勧める推奨（強、A）の但し書きで、Mg を含む下剤では定期的に血清 Mg を測るよう求めている。吐き気・徐脈・脱力・傾眠が出たら中止して測る。</li>
-          <li><b>高 Mg の解毒の Ca は、腎不全で添文の禁忌にぶつかる</b>：硫酸マグネシウム「東海」の電子添文は解毒に Ca 剤を静注すると書き、マグネゾール・マグセント・酸化 Mg はグルコン酸 Ca が有効との報告を挙げる（どれも量はない）。Mg 中毒症の効能をもつのは塩化 Ca 注 2% で、カルチコールにはない。どちらも重い腎障害は禁忌で、高 Mg は腎不全で起きやすい。この扱いを書いた日本の資料はなく、ERC 2025 は重い高 Mg に Ca の静注を挙げている。</li>
+          <li><b>高 Mg の解毒の Ca は、腎不全で添文の禁忌にぶつかる</b>：硫酸マグネシウム「東海」の電子添文は解毒に Ca 剤を静注すると書き、マグネゾール・マグセント・酸化 Mg はグルコン酸 Ca が有効との報告を挙げる（どれも量はない）。Mg 中毒症の効能をもつのは塩化 Ca 注 2% で、カルチコールにはない。どちらも重い腎障害は禁忌で、高 Mg は腎不全で起きやすい。確かめた範囲では、この扱いを書いた日本の資料はなく、ERC 2025 は重い高 Mg に Ca の静注を挙げている。</li>
         </ul>
       </div></div></details>
 
@@ -648,7 +699,7 @@
           </tbody></table></div>
       </div>
       <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
-      <details class="fd" id="q-1"><summary><span class="fd__ttl">低 Mg の原因と見分け方</span><span class="fd__sum fdx">見分け方を書いた日本の GL・手引きはない。腎機能が正常なら FEMg 4% 超で腎からの不適切な喪失（Elisaf 1997・KDIGO 2017）、腸からの喪失は平均 1.4%。24時間尿の Mg は腸から失う・足りないとき 10 mg/日未満、腎から失うとき 10〜30 mg/日超（総説）。日本の分け方も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">低 Mg の原因と見分け方</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>FEMg が 4% を超えれば、</i><i>腎臓から Mg を</i><i>失っている</i></span><span class="qk__s">腎機能が正常なときに使う（Elisaf 1997・KDIGO 2017）。見分け方を書いた日本の GL・手引きはない。薬剤性なら、まず中止・変更を検討する（CKD-MBD GL 2025）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.85fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">腸から失う・<br>足りない</span><span class="h">腎臓から失う</span><span class="l">FEMg</span><span class="c qk--mute">平均 1.4%<br>（0.5〜2.7%）</span><span class="c qk--mute">4% 超</span><span class="l">24時間尿の Mg</span><span class="c qk--mute">10 mg/日未満</span><span class="c qk--mute">10〜30 mg/日超</span><span class="l">主な薬</span><span class="c qk--mute">PPI・P-CAB</span><span class="c qk--mute">利尿薬<br>シスプラチン<br>抗 EGFR 抗体など</span><span class="l">ほかの原因</span><span class="c qk--mute">アルコール・下痢<br>吸収不良など</span><span class="c qk--mute">Gitelman 症候群</span></span><span class="qk__lg">24時間尿の値は総説（Papagiannidou 2026）</span></span></span><span class="qk__in"><b>開くと</b>原因・FEMg・24時間尿の Mg の表と、日本の CKD-MBD GL 2025 の分け方</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">原因と見分け方を書いた日本の GL・手引きはない。FEMg（尿へ出た Mg の割合）は、尿と血清の Mg・クレアチニンから計算し、腎機能が正常なときに使う。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>見るもの</th><th>腸から失う・足りない</th><th>腎臓から失う</th></tr></thead>
@@ -658,7 +709,7 @@
             <tr><td>24時間尿の Mg</td><td>10 mg/日未満（<b>Papagiannidou 2026</b>、総説）</td><td>10〜30 mg/日を超える（同）</td></tr>
             <tr><td>日本の分け方</td><td><b>CKD-MBD GL 2025</b>：経口摂取不足（神経性やせ症、refeeding）・腸管吸収障害（PPI、慢性膵炎、慢性下痢）・尿中排泄亢進（ループ利尿薬、抗 EGFR 抗体）に分け、薬剤性ならまず中止・変更を検討する。見分ける検査は書いていない</td><td>（左と同じ）</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-2"><summary><span class="fd__ttl">原因薬と監視</span><span class="fd__sum fdx">PPI・P-CAB は2026年7月の電子添文の改訂で低 Mg 血症が重大な副作用になり、長期投与では定期的に測る。FDA 2011 では多くが1年を超える使用で起こり、約4分の1は補うだけでは治らず PPI の中止が要った。抗 EGFR 抗体は日本の電子添文で開始前・投与中・終了後に Mg・K・Ca を測る。ほかの薬も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">原因薬と監視</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>PPI・P-CAB の</i><i>長期投与では、</i><i>血中 Mg を</i><i>定期的に測る</i></span><span class="qk__s">2026年7月の電子添文の改訂で、低 Mg 血症が重大な副作用に加わった。FDA 2011 では、約4分の1は Mg を補うだけでは治らず、PPI の中止が要った</span></span><span class="qk__f"><span class="qk__k"><b class="qk--warn">抗 EGFR 抗体</b><span>開始前・投与中・終了後に Mg・K・Ca を測る</span><b class="qk--warn">シクロスポリン</b><span>移植直後は血清 Mg に注意し、下がれば補う</span><b class="qk--mute">シスプラチン</b><span>Mg を名指しした監視の指示はない。予防しなければ低 Mg は最大 90%（総説）</span><b class="qk--mute">利尿薬</b><span>ループ・サイアザイドとも Mg の記載はない（電解質を定期的に検査、だけ）</span></span><span class="qk__lg">監視は日本の電子添文の記載</span></span></span><span class="qk__in"><b>開くと</b>5つの薬の種類ごとに、日本の電子添文と米国・欧州の記載を並べた表</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本の電子添文</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -668,7 +719,7 @@
             <tr><td>カルシニューリン阻害薬</td><td><b>タクロリムス</b>：低 Mg 血症 5% 以上（その他の副作用）<br><b>シクロスポリン</b>：移植直後は血清 Mg に注意し、下がれば補う（重要な基本的注意）</td><td>腎からの喪失（Liamis 2021、総説）</td></tr>
             <tr><td>ループ・サイアザイド利尿薬</td><td>Mg の記載はない（電解質を定期的に検査、だけ）</td><td>一般の人ではサイアザイドで低 Mg が2〜3倍、ループ利尿薬では増えなかった（総説の Liamis 2021 が引く観察研究）</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-3"><summary><span class="fd__ttl">日本の Mg 製剤</span><span class="fd__sum fdx">1管の量は製品ごとに違い、硫酸Mg補正液 20 mL は硫酸 Mg 水和物 2.46 g（Mg 20 mEq）、マグネゾール 20 mL は 2 g（16.2 mEq）。補正液は電解質補液に加えて必ず薄め（不足を補うのは用法どおり）、速さと1日量の記載はない。低 Mg 血症の効能は東海（原末）の注射にあり、酸化 Mg にはない。ほかの製剤も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">日本の Mg 製剤</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>硫酸Mg補正液は、</i><i>電解質補液に加えて</i><i>必ず薄めて使う</i></span><span class="qk__s">1管の Mg の量は製品ごとに違う。補正液の効能に低 Mg 血症の名前はないが、輸液に加えて不足を補うのは用法どおり</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">1管・1錠の Mg</span><span class="h">低 Mg 血症の<br>効能</span><span class="l">硫酸Mg補正液<br>20 mL</span><span class="c qk--mute">20 mEq<br>（水和物 2.46 g）</span><span class="c qk--mute">名前はない<br>（電解質補正）</span><span class="l">マグネゾール<br>20 mL</span><span class="c qk--mute">16.2 mEq<br>（水和物 2 g）</span><span class="c qk--mute">なし（子癇）</span><span class="l">マグセント<br>100 mL</span><span class="c qk--mute">81 mEq<br>（10 g）</span><span class="c qk--mute">なし（子癇・<br>切迫早産）</span><span class="l">「東海」<br>（原末）</span><span class="c qk--mute">溶液の調製が要る</span><span class="c qk--mute">あり（注射）</span><span class="l">酸化 Mg<br>330 mg 錠</span><span class="c qk--mute">約 16 mEq</span><span class="c qk--mute">なし<br>（便秘症など）</span></span><span class="qk__lg">マグセント 100 mL は、瓶のまま初回量に使わない</span></span></span><span class="qk__in"><b>開くと</b>7つの製剤の1管・1錠の量と、効能・用量・速さ・禁忌</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">1管の Mg の量は製品ごとに違う。換算は硫酸 Mg 水和物 1 g＝Mg 8.11 mEq（4.06 mmol）。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>製剤</th><th>1管・1錠の量</th><th>効能</th><th>用量・速さ・注意</th></tr></thead>
@@ -681,17 +732,17 @@
             <tr><td><b>アスパラ配合錠</b></td><td>Mg 0.52 mEq＋K 0.44 mEq</td><td>Mg 欠乏を合併している疑いがあるときの K の補給</td><td>1日 3〜10錠で Mg は 1.6〜5.2 mEq。低 Mg を補うには少ない。高 Mg 血症・重い腎機能障害は禁忌</td></tr>
             <tr><td><b>酸化マグネシウム</b>（マグミット錠 330 mg など）</td><td>330 mg 錠で Mg 約 16 mEq</td><td>制酸、便秘症、シュウ酸 Ca 結石の予防（低 Mg 血症の効能はない）</td><td>便秘症は1日 2 g。高齢者・長期投与では定期的に血清 Mg を測る</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-4"><summary><span class="fd__ttl">高 Mg の治療</span><span class="fd__sum fdx">日本の GL に治療を考える値はなく（電子添文は症状と腱反射で見る）、ERC 2025 は 1.75 mmol/L（約 4.3 mg/dL）超。日本は塩化 Ca 注 2% に Mg 中毒症の効能がある（20 mL を5〜10分）が、カルチコールとともに重い腎障害は禁忌。ERC の Ca の量、尿から出す方法、透析も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-4"><summary class="qk"><span class="fd__ttl">高 Mg の治療</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>日本で Mg 中毒症の</i><i>効能がある Ca は、</i><i>塩化 Ca 注 2%</i></span><span class="qk__s"><span class="qk__no">塩化 Ca 注もカルチコールも、高 Ca 血症・腎結石・重い腎障害（腎不全）は禁忌</span>。高 Mg は腎不全で起きやすいが、この扱いを書いた日本の資料は見つかっていない</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">ERC 2025</span><span class="l">治療を<br>考える値</span><span class="c qk--mute">GL なし。症状と<br>腱反射で見る</span><span class="c qk--mute">1.75 mmol/L 超<br>（約 4.3 mg/dL）</span><span class="l">Ca の静注</span><span class="c qk--mute">塩化 Ca 注 2%<br>20 mL を5〜10分</span><span class="c qk--mute">グルコン酸 Ca<br>（10%）10〜30 mL<br>または塩化 Ca<br>（10%）5〜10 mL</span><span class="l">尿から出す</span><span class="c qk--mute">GL なし</span><span class="c qk--mute">生食 150 mL/時と<br>フロセミド<br>1 mg/kg</span><span class="l">透析</span><span class="c qk--mute">有効（酸化 Mg<br>の電子添文）</span><span class="c qk--mute">腎機能が悪いか<br>症状が重いとき</span></span></span></span><span class="qk__in"><b>開くと</b>5つの項目を日本と米国・欧州で並べた表（子癇の Mg 中毒への Ca の量も）</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>治療</th><th>日本</th><th>米国・欧州</th></tr></thead>
           <tbody>
             <tr><td>治療を考える値</td><td>日本の GL なし。電子添文は症状と腱反射で見る</td><td><b>ERC 2025</b>：1.75 mmol/L（約 4.3 mg/dL）を超えたら治療を考える</td></tr>
-            <tr><td>Ca の静注</td><td><b>塩化 Ca 注 2%</b>：Mg 中毒症の効能がある。20 mL を5〜10分で<br><b>硫酸マグネシウム「東海」</b>：解毒には Ca 剤を静注する（量なし）<br><b>マグネゾール・マグセント・酸化 Mg</b>：グルコン酸 Ca が有効との報告（量なし）<br>塩化 Ca 注もカルチコールも重い腎障害（腎不全）は禁忌</td><td><b>ERC 2025</b>：10% グルコン酸 Ca 10〜30 mL か 10% 塩化 Ca 5〜10 mL、必要なら繰り返す<br><b>FDA</b>：5% の Ca 液 10〜20 mL（塩の種類は書いていない）</td></tr>
+            <tr><td>Ca の静注</td><td><b>塩化 Ca 注 2%</b>：Mg 中毒症の効能がある。20 mL を5〜10分で<br><b>硫酸マグネシウム「東海」</b>：解毒には Ca 剤を静注する（量なし）<br><b>マグネゾール・マグセント・酸化 Mg</b>：グルコン酸 Ca が有効との報告（量なし）<br>塩化 Ca 注もカルチコールも、高 Ca 血症・腎結石・重い腎障害（腎不全）は禁忌</td><td><b>ERC 2025</b>：10% グルコン酸 Ca 10〜30 mL か 10% 塩化 Ca 5〜10 mL、必要なら繰り返す<br><b>FDA</b>：5% の Ca 液 10〜20 mL（塩の種類は書いていない）</td></tr>
             <tr><td>尿から出す</td><td>日本の GL なし</td><td><b>ERC 2025</b>：生理食塩水 150 mL/時とフロセミド 1 mg/kg</td></tr>
             <tr><td>透析</td><td><b>酸化 Mg の電子添文</b>：Mg の除去に血液透析が有効。始める基準を書いた日本の資料はない</td><td><b>ERC 2025</b>：腎機能が悪いか症状が重いとき。低 Ca を起こしうる</td></tr>
             <tr><td>子癇の Mg 中毒</td><td><b>産科編2023</b>（旧版。産科編2026 の本文は未確認）：減量・一時中断と、グルコン酸 Ca 1 g を考慮<br><b>妊娠高血圧症候群の診療指針2021</b>：例えばカルチコール 10 mL を生理食塩水 100 mL に混ぜて30分で</td><td><b>AHA 2025</b>：硫酸 Mg を静注中の妊婦が心停止したら Ca を入れるのは妥当（2a, C-EO）<br><b>ERC 2025</b>：10% 塩化 Ca 10 mL</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-5"><summary><span class="fd__ttl">子癇の硫酸 Mg</span><span class="fd__sum fdx">日本の電子添文は初回 4 g を20分以上、毎時 1 g から最大毎時 2 g、48時間が原則で、産科編2023（旧版）は分娩後24時間続ける。NICE は 4 g を5〜15分、毎時 1 g を24時間。産科編2023・診療指針2021 は治療域を 4.8〜8.4 mg/dL と報告されてきたとし、至適濃度は分からないとする。監視も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-5"><summary class="qk"><span class="fd__ttl">子癇の硫酸 Mg</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>初回 4 g を</i><i>20分以上かけて入れ、</i><i>毎時 1 g から続ける</i></span><span class="qk__s">目的は発作の再発予防で、続くけいれんはジアゼパムで止める（診療指針2021）。量は電子添文（マグネゾール・マグセント）。膝蓋腱反射・呼吸数・尿量・血中 Mg を見る。尿が減ると Mg が上がりやすい</span></span><span class="qk__f"><span class="qk__t" style="--n:3"><span class="qk--base">初回 4 g<small>20分以上</small></span><span class="qk--warn">毎時 1 g から<small>最大 毎時 2 g</small></span><span class="qk--ok">48時間が原則<small>分娩後24時間<br>は続ける<br>（産科編2023）</small></span></span><span class="qk__lg">産科編2023 は旧版<br>NICE は 4 g を5〜15分、そのあと毎時 1 g を24時間</span></span></span><span class="qk__in"><b>開くと</b>量・期間・目標の濃度・発作への対応・監視を日本と NICE・FDA で並べた表（重い腎障害では、FDA は48時間で 20 g まで）</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">日本の産科の記載は産科編2023 による。2026年4月に産科編2026 が出たが、本文は確かめていない。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead>
@@ -731,7 +782,7 @@
             <tr><td>補う量と製剤</td><td>低 Mg 血症を効能にもつ注射は硫酸マグネシウム「東海」だけ（1日 2〜4 g を極めて徐々に）。低 Mg 血症を効能にもつ経口薬はない。補正液は輸液に混ぜて不足を補う</td><td>ERC：重い・症状ありは 2 g を15分。SPS：重度は 5 g から、経口は1日 10〜24 mmol。米国は 50% 製剤だけが低 Mg の効能をもち、経口の承認薬はない</td></tr>
             <tr><td>TdP</td><td>不整脈 GL：2 g を5〜10分、続けて 3〜20 mg/分（推奨クラスなし）。マグネゾールと硫酸 Mg 注の心室頻拍への使用は審査上認められている</td><td>ERC：2 g を1〜2分。ESC：I, C。AHA：再発に 2b</td></tr>
             <tr><td>腎機能が落ちているとき</td><td>血清 Mg を測って調整（不整脈 GL の TdP の項）。電子添文は高齢者で速さを緩めて減らすとし、減らす量の記載はない</td><td>SPS：CKD 1〜3 は静注を慎重に使い、初回量を 25〜50% 減らすことを考える。英国の添付文書：腎機能が落ちていれば初回量の 25〜50%、重い腎障害・腎不全・無尿は禁忌。FDA（子癇の量の項）：重い腎障害は48時間で 20 g まで</td></tr>
-            <tr><td>高 Mg の治療</td><td>塩化 Ca 注 2% に Mg 中毒症の効能（腎不全は禁忌）。東海は解毒に Ca を静注すると書く。透析は酸化 Mg の電子添文に「有効」</td><td>ERC：1.75 mmol/L 超で治療を考え、Ca 静注、生理食塩水とフロセミド、透析</td></tr>
+            <tr><td>高 Mg の治療</td><td>塩化 Ca 注 2% に Mg 中毒症の効能（高 Ca 血症・腎結石・重い腎障害は禁忌）。東海は解毒に Ca を静注すると書く。透析は酸化 Mg の電子添文に「有効」</td><td>ERC：1.75 mmol/L 超で治療を考え、Ca 静注、生理食塩水とフロセミド、透析</td></tr>
             <tr><td>子癇の硫酸 Mg</td><td>4 g を20分以上、毎時 1〜2 g、48時間が原則。Mg を再発予防に使う点は同じで、ボーラスと再発時の扱いが産科編と診療指針で違う</td><td>NICE：4 g を5〜15分、毎時 1 g を24時間。FDA：妊娠中は5〜7日を超えない</td></tr>
           </tbody></table></div></div></details>
     </section>

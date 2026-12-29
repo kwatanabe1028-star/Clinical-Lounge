@@ -530,6 +530,57 @@
       details::details-content { content-visibility: visible; display: block; }
     }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="循環器" data-lg-page="大動脈弁狭窄症">
 <div id="lg-header"></div>
@@ -623,7 +674,7 @@
           </tbody></table></div>
       </div>
       <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
-      <details class="fd" id="q-1"><summary><span class="fd__ttl">低流量低圧較差 AS の見分け方</span><span class="fd__sum fdx">LVEF 50% 未満は低用量ドブタミン負荷（日本 IIa/B、米国 2a/B-NR）で、日本は弁口面積 1.0 を超えず Vmax 4.0 以上か平均圧較差 30〜40 以上、米国は弁口面積の条件（表）を満たしたまま Vmax 4 以上なら真の重症。LVEF 50% 以上・SVi 35 未満は CT 石灰化などで総合して決める（日本）。石灰化の境目も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">低流量低圧較差 AS の見分け方</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>LVEF 50% 未満なら、</i><i>低用量のドブタミン負荷で</i><i>真の重症かを見る</i></span><span class="qk__s">日本では、負荷で弁口面積が 1.0 cm² を超えれば偽性重症。LVEF 50% 以上の型は、日本は CT の石灰化・左室肥大などから総合して決め、米国は血圧を整えてから測り直す</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国</span><span class="l">LVEF 50% 未満</span><span class="c qk--mute">ドブタミン負荷<br>IIa/B</span><span class="c qk--mute">ドブタミン負荷<br>2a/B-NR</span><span class="l">負荷で真の<br>重症とする値</span><span class="c qk--mute">弁口面積<br>1.0 を超えず<br>Vmax 4.0 以上か<br>平均圧較差<br>30〜40 以上</span><span class="c qk--mute">弁口面積<br>1.0 以下のまま<br>Vmax 4 以上</span><span class="l">LVEF 50% 以上で<br>SVi 35 未満</span><span class="c qk--mute">総合して決める<br>心臓 CT IIa/C</span><span class="c qk--mute">測り直す<br>1/B-NR<br>CT 石灰化<br>2a/B-NR</span></span><span class="qk__lg">弁口面積 cm²、Vmax m/秒、平均圧較差 mmHg、SVi mL/m²</span></span></span><span class="qk__in"><b>開くと</b>3つの型の見分け方と、CT の石灰化スコアで重症とみる値（日本・米国・欧州、男女別）</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>型</th><th>日本（弁膜症 GL 2020）</th><th>米国・欧州</th></tr></thead>
           <tbody>
@@ -639,7 +690,7 @@
             <tr><td><b>米国 ACC/AHA 2020</b></td><td>男性 2,000 AU・女性 1,300 AU</td></tr>
             <tr><td><b>欧州 ESC 2025</b></td><td>男性 2,000 AU 超・女性 1,200 AU 超</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-2"><summary><span class="fd__ttl">症状と予後（日本の弁膜症 GL 2020）</span><span class="fd__sum fdx">日本の弁膜症 GL 2020 は、症状が出てからの平均余命を2〜3年とする。出た症状ごとに挙げた報告では、そのあとの平均余命は狭心痛で 45か月、失神で 27か月、心不全で 11か月とされる。同じ GL は、症状のない重症 AS の突然死を年 1% 程度としている</span></summary><div class="fd__body">
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">症状と予後（日本の弁膜症 GL 2020）</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>症状が出てからの</i><i>平均余命は2〜3年</i></span><span class="qk__s">症状ごとの値は、日本の弁膜症 GL 2020 が挙げる報告のもの。症状のない重症 AS の突然死は、年 1% 程度としている</span></span><span class="qk__f"><span class="qk__t" style="--n:3"><span class="qk--base">狭心痛<small>45か月</small></span><span class="qk--warn">失神<small>27か月</small></span><span class="qk--bad">心不全<small>11か月</small></span></span><span class="qk__lg">出た症状ごとの、そのあとの平均余命</span></span></span><span class="qk__in"><b>開くと</b>症状ごとの平均余命と、症状のない人の突然死</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">日本の弁膜症 GL 2020 は、症状が出てからの平均余命を2〜3年とし、出た症状ごとに次の報告を挙げる。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>出た症状</th><th>そのあとの平均余命</th></tr></thead>
@@ -649,7 +700,7 @@
             <tr><td>心不全</td><td>11か月</td></tr>
           </tbody></table></div>
         <p class="lede">同じ GL は、症状のない重症 AS の突然死を年 1% 程度としている。</p></div></details>
-      <details class="fd" id="q-3"><summary><span class="fd__ttl">弁置換を勧める条件</span><span class="fd__sum fdx">有症状の重症 AS は日本 I/B、米国 1/A（低流量低圧較差 1/B-NR）。無症状で LVEF 50% 未満は日本 I/C・米国 1/B-NR、BNP 上昇は日本にクラスも値もなく米国は正常の3倍超 2a/B-NR。超重症などを除く無症状・低リスクは日本の GL になく（THT 協議会）、ESC 2025 は早期介入を考慮すべき（IIa/A）</span></summary><div class="fd__body">
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">弁置換を勧める条件</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>症状のある重症 AS は、</i><i>日米とも弁置換を勧める</i></span><span class="qk__s">症状がなくても、LVEF 50% 未満なら日米とも勧める。症状がなく、どの条件もない低リスクの人の治療は日本の GL になく（THT 協議会）、ESC 2025 は早期の介入を考慮すべきとする（IIa/A）。臨床的な手術禁忌や、予測予後1年未満なら、手術の推奨から除く（日本）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国</span><span class="l">症状あり</span><span class="c qk--mute">I/B</span><span class="c qk--mute">1/A<br>低流量低圧較差<br>1/B-NR</span><span class="l">症状なし<br>LVEF 50% 未満</span><span class="c qk--mute">I/C</span><span class="c qk--mute">1/B-NR</span><span class="l">症状なし・超重症で<br>手術リスクが低い</span><span class="c qk--mute">IIa/B</span><span class="c qk--mute">2a/B-R</span><span class="l">症状なし・<br>運動負荷で血圧低下</span><span class="c qk--mute">IIa/C</span><span class="c qk--mute">2a/B-NR<br>10 mmHg 以上</span><span class="l">症状なし・BNP 上昇</span><span class="c qk--mute">考慮してもよい<br>クラスも<br>値もない</span><span class="c qk--mute">2a/B-NR<br>正常の3倍超</span></span><span class="qk__lg">日本は弁膜症 GL 2020、米国は ACC/AHA 2020</span></span></span><span class="qk__in"><b>開くと</b>9つの条件ごとの推奨の強さ（日本と米国・欧州）と、術式の選び方・予後が短いとき</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>条件</th><th>日本（断りのない欄は弁膜症 GL 2020）</th><th>米国 ACC/AHA 2020・欧州 ESC 2025</th></tr></thead>
           <tbody>
@@ -665,7 +716,7 @@
             <tr><td>症状がない人の術式</td><td>手術を決めるときも、TAVI を含めて弁膜症チームで術式を決める</td><td><b>ACC/AHA</b>：運動負荷の異常・超重症・BNP 高値で弁置換をするなら、TAVI より SAVR（1/B-NR）</td></tr>
             <tr><td>予後が短いとき</td><td>臨床的な手術禁忌や予測予後 1年未満なら、手術の推奨から除く</td><td><b>ACC/AHA</b>：TAVI か SAVR のあとの予測生存が 12か月未満なら、共同の意思決定のうえで緩和ケア（1/C-EO）</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-4"><summary><span class="fd__ttl">TAVI と SAVR の目安と、日本の TAVI 弁</span><span class="fd__sum fdx">日本は 80歳以上 TAVI・75歳未満 SAVR を推奨クラスのない目安とし、75〜79歳は定めない。米国は 65歳未満か余命20年超で SAVR、65〜80歳は共同で決め、80歳超か余命10年未満で解剖が合えば経大腿 TAVI（1/A）。ESC 2025 は 70歳以上・三尖弁・解剖が合えば TAVI（I/A）。SAVR の条件と TAVI 弁も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-4"><summary class="qk"><span class="fd__ttl">TAVI と SAVR の目安と、日本の TAVI 弁</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>日本の目安は、</i><i>80歳以上なら TAVI、</i><i>75歳未満なら SAVR</i></span><span class="qk__s">推奨クラスのない「おおまかな目安」で、75〜79歳は弁膜症チームで決める。日本の TAVI 弁の表（開くと見える）で、症状のない重症 AS にも使えるのは SAPIEN 3 Ultra RESILIA だけで、THT 協議会は、この適応をより慎重に判断するよう求めている</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.5fr) repeat(3,minmax(0,1fr))"><span class="h"></span><span class="h">SAVR</span><span class="h">その間</span><span class="h">TAVI</span><span class="l">日本</span><span class="c qk--mute">75歳未満</span><span class="c qk--mute">75〜79歳<br>チームで判断</span><span class="c qk--mute">80歳以上</span><span class="l">米国</span><span class="c qk--mute">65歳未満か<br>余命20年超</span><span class="c qk--mute">65〜80歳<br>共同で決める</span><span class="c qk--mute">80歳超か<br>余命10年未満</span><span class="l">欧州</span><span class="c qk--mute">70歳未満で<br>低リスク</span><span class="c qk--mute">―</span><span class="c qk--mute">70歳以上で<br>三尖弁</span></span><span class="qk__lg">米国（経大腿）と欧州の TAVI は、解剖が合うとき</span></span></span><span class="qk__in"><b>開くと</b>資料ごとの年齢の目安と推奨の強さ、日本の TAVI 弁の対象（Navitor は慢性透析の人に使えない）</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>資料</th><th>年齢の目安</th></tr></thead>
           <tbody>
@@ -682,8 +733,8 @@
             <tr><td>Evolut FX+・Evolut PRO+</td><td>症候性</td><td><b>手術リスク</b>：条件なし<br><b>慢性透析の人</b>：外科手術ができない場合に限る</td></tr>
             <tr><td>Navitor</td><td>症候性</td><td><b>手術リスク</b>：外科手術ができない人に限る<br><b>慢性透析の人</b>：使えない</td></tr>
           </tbody></table></div>
-        <p class="lede">THT 協議会は、SAPIEN 3 で症状のない重症 AS への適応が加わったことについて、より慎重に判断するよう求めている（理由は「弁置換を勧める条件」の表の、症状がなく手術リスクが低い行の THT 協議会の欄）。</p></div></details>
-      <details class="fd" id="q-5"><summary><span class="fd__ttl">救急で血圧を下げる薬（日本の電子添文）</span><span class="fd__sum fdx">日本の電子添文では、硝酸薬4剤に AS の記載がなく禁忌でもないが、ペルジピン注は急性心不全の効能で高度な AS が禁忌で、ほかの効能でも AS に注意を求める。ACC/AHA・ESC は急性期の血管拡張薬に推奨も禁忌もない。肺水腫の硝酸薬の後ろ向き研究（Claveau 2015）で処置が必要な低血圧は変わらず、続いた低血圧は重症 AS で多め（有意差なし）</span></summary><div class="fd__body">
+        <p class="lede">THT 協議会は、SAPIEN 3 弁（この表で症状の条件がないのは SAPIEN 3 Ultra RESILIA だけ）に症状のない重症 AS の適応が加わったことについて、より慎重に判断するよう求めている（理由は「弁置換を勧める条件」の表の、症状がなく手術リスクが低い行の THT 協議会の欄）。</p></div></details>
+      <details class="fd" id="q-5"><summary class="qk"><span class="fd__ttl">救急で血圧を下げる薬（日本の電子添文）</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>ペルジピン注は、</i><i>急性心不全の効能で、</i><i>高度な AS に禁忌</i></span><span class="qk__s">米国 ACC/AHA と欧州 ESC には、AS の急性期の血管拡張薬に推奨も禁忌もない</span></span><span class="qk__f"><span class="qk__k"><b class="qk--bad">ペルジピン注</b><span>急性心不全の効能で、高度な AS は<span class="qk__no">禁忌</span>。ほかの効能でも、AS の患者は悪化のおそれがあり注意</span><b class="qk--mute">硝酸薬</b><span>電子添文に AS の記載がなく、禁忌でもない</span><b class="qk--warn">低血圧</b><span>硝酸薬を使った肺水腫の後ろ向き研究で、処置が必要な低血圧は AS の有無で変わらなかった。収縮期 90 mmHg 未満が30分以上続いた人は、重症 AS で 29.2%、AS なしで 13.8% と多めだった（有意差なし。195件と少ない）</span></span></span></span><span class="qk__in"><b>開くと</b>薬ごとの電子添文の記載と、硝酸薬の後ろ向き研究（195件）の結果</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本の電子添文の記載</th></tr></thead>
           <tbody>

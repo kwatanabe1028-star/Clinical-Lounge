@@ -530,6 +530,57 @@
       details::details-content { content-visibility: visible; display: block; }
     }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="感染症" data-lg-page="蜂窩織炎・丹毒">
 <div id="lg-header"></div>
@@ -582,7 +633,7 @@
 
 二つ目に、壊死性の手がかりがあれば、すぐ外科を呼びます。見た目に合わない強い痛みや木のような硬さ、水疱や皮膚の壊死があれば疑います。抗菌薬を使っているのに痛みが強まるときも同じです。LRINECスコアは6点以上でも感度が7割に届かないので、点数が低くても否定できません。日本の敗血症ガイドラインは、来院から12時間以内のデブリードマンで死亡率が低かった研究を挙げ、画像に所見がなくても外科で筋膜を直接見ることが最も重要だとしています。迷ったら、画像を待たずに外科に診てもらいます。
 
-三つ目に、典型例はレンサ球菌を狙って短く治します。日本の添付文書では、飲み薬ならセファレキシンを1回250ミリ、6時間ごとに使い、重症なら500ミリにできます。点滴ならセファゾリンで、通常は1日1グラムを2回、効果が足りなければ1日3グラムまでを3回に分けます。MRSAの薬を全員に足す必要はなく、日本のガイドラインは、βラクタムが効かないときにMRSAを疑うとしています。期間は、日本の手引きが非重症で5から6日、アメリカは5日で、良くならなければ延ばします。
+三つ目に、典型例はレンサ球菌を狙って短く治します。日本の添付文書では、飲み薬ならセファレキシンを1回250ミリ、6時間ごとに使い、重症なら500ミリにできます。点滴ならセファゾリンで、通常は1日1グラムを2回に分け、効果が足りなければ1日3グラムまでを3回に分けます。MRSAの薬を全員に足す必要はなく、日本のガイドラインは、βラクタムが効かないときにMRSAを疑うとしています。期間は、日本の手引きが非重症で5から6日、アメリカは5日で、良くならなければ延ばします。
 
 イギリスのNICEは、治療を始める前に赤みの範囲をマーカーで囲んでおくことを考慮するとしています。最初の1、2日は線を越えて広がることがありますが、熱と痛みが引いていれば、それだけで薬を広げなくてかまいません。2、3日たっても良くならなければ、診断と薬を見直します。
 
@@ -631,7 +682,7 @@
         <p class="lede">LRINEC は、Fernando 2019 のメタ解析で6点以上でも感度が 68.2% だった。WSES 2022 は、LRINEC の低い点数は否定にならないとする。</p>
       </div>
       <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
-      <details class="fd" id="q-1"><summary><span class="fd__ttl">偽性蜂窩織炎（赤い脚を見直す）</span><span class="fd__sum fdx">見分け方は確かめた日本の資料にない。Nightingale 2023 のメタ解析で、蜂窩織炎と診断された人の誤診は平均 41%（研究により 19〜83%）、誤診の中はうっ滞性皮膚炎 20.3%・湿疹性の皮膚炎 19.8%・浮腫やリンパ浮腫 13.9% が多い。ALT-70 は前向きの検証で特異度が 22.0% だった。Weng 2017 と NICE も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">偽性蜂窩織炎（赤い脚を見直す）</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>蜂窩織炎と診断された人の</i><i>平均 41% は誤診だった</i></span><span class="qk__s">Nightingale 2023 のメタ解析で、研究により 19〜83% と幅がある。見分け方は、確かめた日本の資料に書かれていない。ALT-70 は、前向きの検証で特異度が 22.0% にとどまった</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.7fr) repeat(1,minmax(0,1fr))"><span class="h"></span><span class="h">誤診の中の割合</span><span class="l">うっ滞性皮膚炎</span><span class="c qk--mute">20.3%</span><span class="l">湿疹性の皮膚炎</span><span class="c qk--mute">19.8%</span><span class="l">浮腫やリンパ浮腫</span><span class="c qk--mute">13.9%</span><span class="l">深部静脈血栓症</span><span class="c qk--mute">1.6%</span><span class="l">痛風</span><span class="c qk--mute">0.8%</span></span><span class="qk__lg">Nightingale 2023</span></span></span><span class="qk__in"><b>開くと</b>誤診の中身の割合と、4つの資料の記載（日本皮膚科学会・NICE・Weng 2017・ALT-70）</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">偽性蜂窩織炎の見分け方は、確かめた日本の資料には書かれていない。下の割合は Nightingale 2023 のメタ解析のもの。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>誤診の中身</th><th>割合</th></tr></thead>
@@ -651,7 +702,7 @@
             <tr><td><b>Weng 2017</b></td><td>救急から下肢の蜂窩織炎で入院した 259人のうち 79人（30.5%）が誤診。蜂窩織炎の治療のために入院した 52人の 84.6% は入院が要らなかった</td></tr>
             <tr><td><b>ALT-70</b></td><td>片側だけであることが一番点数の高い項目（3点）。前向きの検証では特異度が 22.0% にとどまった</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-2"><summary><span class="fd__ttl">日本の電子添文：膿のない蜂窩織炎の薬</span><span class="fd__sum fdx">内服はセファレキシン（1回 250 mg 6時間ごと、重症 500 mg）とクリンダマイシン、点滴はセファゾリン（通常1日 1 g を2回、特に重篤なら1日 5 g まで）とビクシリン（1日 1〜4 g）が効能に皮膚感染症をもつ。セフトリアキソンとクリンダマイシン注の皮膚の効能は「顎骨周辺の蜂巣炎」だけで、オーグメンチンは適応菌種にレンサ球菌属がない</span></summary><div class="fd__body">
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">日本の電子添文：膿のない蜂窩織炎の薬</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>内服はセファレキシン、</i><i>点滴はセファゾリンに、</i><i>皮膚感染症の効能がある</i></span><span class="qk__s">重症なら、セファレキシンは1回 500 mg、セファゾリンは特に重篤なら1日 5 g まで。アンピシリン・スルバクタムに皮膚感染症の効能はなく、オーグメンチンは適応菌種にレンサ球菌属がない</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">皮膚の効能</span><span class="h">ふつうの量</span><span class="l">セファレキシン<br>（内服）</span><span class="c qk--ok">○ ある</span><span class="c qk--mute">1回 250 mg<br>6時間ごと</span><span class="l">クリンダマイシン<br>（内服）</span><span class="c qk--ok">○ ある</span><span class="c qk--mute">1回 150 mg<br>6時間ごと</span><span class="l">セファゾリン<br>（点滴）</span><span class="c qk--ok">○ ある</span><span class="c qk--mute">1日 1 g を<br>2回に分ける</span><span class="l">アンピシリン<br>（点滴）</span><span class="c qk--ok">○ ある</span><span class="c qk--mute">1日 1〜4 g<br>適宜増減</span><span class="l">セフトリアキソン<br>クリンダマイシン注</span><span class="c qk--mute">顎骨周辺の<br>蜂巣炎だけ</span><span class="c qk--mute">―</span></span></span></span><span class="qk__in"><b>開くと</b>10の薬の効能と量（内服と注射は別に数える。重症のときの量も）</span></span><!--/QK--></summary><div class="fd__body">
         <p class="lede">米国 IDSA の表の量は、下の「日本と米国」の表の内服と点滴の行にある。</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>電子添文の記載</th></tr></thead>
@@ -660,13 +711,13 @@
             <tr><td>アモキシシリン（内服）</td><td>1回 250 mg を1日3〜4回</td></tr>
             <tr><td>クリンダマイシン（内服）</td><td>1回 150 mg を6時間ごと、重症なら1回 300 mg を8時間ごと。効能に表在性・深在性皮膚感染症</td></tr>
             <tr><td>オーグメンチン（内服）</td><td>適応菌種にレンサ球菌属がない</td></tr>
-            <tr><td>セファゾリン（点滴）</td><td>通常1日 1 g を2回。効果が足りなければ1日 1.5〜3 g を3回、特に重篤なら1日 5 g まで。効能に皮膚感染症</td></tr>
+            <tr><td>セファゾリン（点滴）</td><td>通常1日 1 g を2回に分ける。効果が足りなければ1日 1.5〜3 g を3回に分け、特に重篤なら1日 5 g まで。効能に皮膚感染症</td></tr>
             <tr><td>アンピシリン（ビクシリン、点滴）</td><td>点滴 1日 1〜4 g（適宜増減）。効能に表在性・深在性皮膚感染症</td></tr>
             <tr><td>セフトリアキソン、クリンダマイシン注</td><td>皮膚の効能は「顎骨周辺の蜂巣炎」だけ。敗血症の効能はある。クリンダマイシン注は1日 2,400 mg まで</td></tr>
             <tr><td>アンピシリン・スルバクタム</td><td>適応症は肺炎・肺膿瘍・膀胱炎・腹膜炎だけで、皮膚感染症も敗血症も入っていない</td></tr>
             <tr><td>ペニシリン G</td><td>皮膚感染症の量は筋注（1回 30〜60万単位を1日2〜4回）でしか書かれていない</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-3"><summary><span class="fd__ttl">MRSA を狙う条件と薬</span><span class="fd__sum fdx">MRSA 診療 GL 2024 は、β-ラクタム系薬に反応しない皮膚軟部組織感染症で MRSA を疑い、全身症状があればバンコマイシン・リネゾリド・ダプトマイシンのどれか（A-I）を原則1〜2週使う。IDSA は穿通外傷・他の部位の MRSA・鼻の保菌・注射薬物使用・SIRS で MRSA にも効く薬を勧める（strong, moderate）。内服も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">MRSA を狙う条件と薬</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>β-ラクタム系薬に反応しない</i><i>皮膚軟部組織感染症では、</i><i>MRSA を疑う（日本）</i></span><span class="qk__s">全身症状があれば、バンコマイシン・リネゾリド・ダプトマイシンのどれか（A-I）を、原則1〜2週。乳幼児の初期治療では、原則として抗 MRSA 薬を使わない（手引き）。米国 IDSA は、穿通外傷・他の部位の MRSA 感染・鼻の保菌・注射薬物使用・SIRS があれば、MRSA にも効く薬を勧める（strong, moderate）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">MRSA 診療<br>GL 2024 の量</span><span class="h">電子添文の<br>皮膚の効能</span><span class="l">バンコマイシン</span><span class="c qk--mute">15〜20 mg/kg<br>1日2回</span><span class="c qk--mute">二次感染に限る</span><span class="l">リネゾリド</span><span class="c qk--mute">600 mg<br>1日2回</span><span class="c qk--ok">○ 深在性<br>皮膚感染症</span><span class="l">ダプトマイシン</span><span class="c qk--mute">4 mg/kg<br>1日1回</span><span class="c qk--ok">○ 深在性<br>皮膚感染症</span></span><span class="qk__lg">二次感染は、MRSA の「外傷・熱傷及び手術創等の二次感染」</span></span></span><span class="qk__in"><b>開くと</b>狙う条件・薬と量・MRSA が分離されたときの内服・ST 合剤を足すかを、日本と米国で並べた表</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国</th></tr></thead>
           <tbody>
@@ -675,7 +726,7 @@
             <tr><td>MRSA が分離されたときの内服</td><td><b>MRSA 診療 GL 2024</b>：症状があれば ST 合剤（A-II、保険適応外）、ミノサイクリン（A-II）、クリンダマイシン（A-II）。ドキシサイクリンは、読めた範囲のこの GL に記載がない（電子添文の効能には皮膚感染症がある）</td><td>米国の内服の量は、このページに載せていない</td></tr>
             <tr><td>ST 合剤を足すか</td><td><b>電子添文</b>：ST 合剤は効能に皮膚感染症がなく、適応菌種にブドウ球菌もレンサ球菌もない</td><td><b>Pallin 2013・Moran 2017</b>（膿のない蜂窩織炎の RCT）：セファレキシンに ST 合剤を足しても、治癒は有意には増えなかった。ただし Moran 2017 は、修正 ITT 解析の信頼区間が臨床的に意味のある差を含むので、さらに研究が要るかもしれないとしている</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-4"><summary><span class="fd__ttl">壊死性・劇症型を疑うときの抗菌薬（日本の敗血症 GL 2024 の2つの表）</span><span class="fd__sum fdx">単一菌を疑えばセフトリアキソンかアンピシリン・スルバクタム、複数菌（糖尿病、フルニエ壊疽）ならメロペネムかタゾバクタム・ピペラシリンを使い、必要に応じてバンコマイシンを加える。β溶血性レンサ球菌でペニシリンに感受性があればペニシリン G かアンピシリンで、その量は電子添文の量の外か、通常量より多い。量、クリンダマイシンを加える場面、IDSA も表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-4"><summary class="qk"><span class="fd__ttl">壊死性・劇症型を疑うときの抗菌薬（日本の敗血症 GL 2024 の2つの表）</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>壊死性で複数菌を疑えば、</i><i>メロペネムか</i><i>タゾバクタム・</i><i>ピペラシリン</i></span><span class="qk__s">必要に応じて、単一菌ではバンコマイシンとクリンダマイシン、複数菌ではバンコマイシンを加える。レンサ球菌に使うペニシリン G とアンピシリンの量は、電子添文の量の外か、通常量より多い</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">単一菌を疑う</b><span>セフトリアキソン 2 g を24時間ごとか、アンピシリン・スルバクタム 3 g を6時間ごと</span><b class="qk--ok">複数菌を疑う</b><span>糖尿病、フルニエ壊疽。メロペネム 1 g か、タゾバクタム・ピペラシリン 4.5 g を、8時間ごと</span><b class="qk--mute">β溶血性<br>レンサ球菌</b><span>ペニシリンに感受性があれば、ペニシリン G かアンピシリン。トキシックショック症候群なら、クリンダマイシンを加える</span></span></span></span><span class="qk__in"><b>開くと</b>3つの場面の薬と量、電子添文の量との違い、米国 IDSA の推奨</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>日本の敗血症 GL 2024</th></tr></thead>
           <tbody>
@@ -684,7 +735,7 @@
             <tr><td>β溶血性レンサ球菌と分かり、ペニシリンに感受性がある（標的治療の表、表2-3-2）</td><td>ペニシリン G 200〜400万単位を4時間ごとか、アンピシリン 2 g を4〜6時間ごと。トキシックショック症候群ならクリンダマイシン 600 mg を8時間ごとを加える</td></tr>
           </tbody></table></div>
         <p class="lede">ペニシリン G の静注量は電子添文の皮膚感染症・敗血症の量の外にあり、アンピシリンの量（1日 8〜12 g）も電子添文の通常量（点滴 1日 1〜4 g、適宜増減）より多い。米国 IDSA は、壊死性を疑えば広い範囲に効く抗菌薬を始め（strong, low）、A 群レンサ球菌と分かればペニシリンとクリンダマイシンを勧める（strong, low）。</p></div></details>
-      <details class="fd" id="q-5"><summary><span class="fd__ttl">期間と、経過の見方</span><span class="fd__sum fdx">日本の手引き（入院編）は非重症の蜂窩織炎で短期 5〜6日、IDSA は5日で良くならなければ延ばし（strong, high）、NICE は5〜7日（計14日まで）とする。NICE は最初は印の線を越えて広がることがあり、2〜3日で良くなり始めなければ見直すとする。重症例の RCT、MRSA の期間、Bruun 2016 の経過、印をつけるかも表に</span></summary><div class="fd__body">
+      <details class="fd" id="q-5"><summary class="qk"><span class="fd__ttl">期間と、経過の見方</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>重症でない蜂窩織炎の</i><i>治療は5〜6日（日本の手引き）</i></span><span class="qk__s">重症例の RCT では、6日群で90日後の再燃が有意に多かった。MRSA で全身症状があれば原則1〜2週。米国 IDSA は5日で、良くならなければ延ばす。英国 NICE は5〜7日（計14日まで）</span></span><span class="qk__f"><span class="qk__t" style="--n:3"><span class="qk--base">治療の始め<small>印の線を越え<br>広がることも</small></span><span class="qk--warn">2〜3日<small>良くなり<br>始めなければ<br>見直す</small></span><span class="qk--ok">5〜7日<small>赤みが<br>全部消えるとは<br>期待しない</small></span></span><span class="qk__lg">経過の見方（英国 NICE）</span></span></span><span class="qk__in"><b>開くと</b>日本と米国・英国の期間、赤みに印をつけるか、治療を始めたあとの経過（3つの資料）</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・英国</th></tr></thead>
           <tbody>
@@ -698,7 +749,7 @@
             <tr><td><b>NICE</b></td><td>最初は印の線を越えて広がることがある。2〜3日で良くなり始めなければ見直す</td></tr>
             <tr><td><b>Bruun 2016</b>（前向き研究）</td><td>1日目に広がりが止まったのは 55%、3日目までに 90% が反応した。2日目までに薬を広げた人のうち、最初の薬が合っていなかったのは 5%</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-6"><summary><span class="fd__ttl">再発予防</span><span class="fd__sum fdx">確かめた日本の資料に記載はない。IDSA は患肢を挙上して浮腫などの素因を治し、下肢では趾の間（足白癬など）も診て治す（どちらも strong, moderate）。予防投与は IDSA が素因を治しても年3〜4回起こる人で考慮し（weak, moderate）、NICE は過去12か月に入院か専門医のもとで2回以上治療した人で専門医が試してよいとする</span></summary><div class="fd__body">
+      <details class="fd" id="q-6"><summary class="qk"><span class="fd__ttl">再発予防</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>患肢を挙上し、</i><i>浮腫や足白癬などの</i><i>素因を治す（米国 IDSA）</i></span><span class="qk__s">推奨の強さは strong, moderate。確かめた日本の資料には、再発予防の記載がない。予防投与の対象は、資料で違う</span></span><span class="qk__f"><span class="qk__k"><b class="qk--warn">IDSA</b><span>素因を治しても年3〜4回起こる人で、予防投与を考慮（weak, moderate）</span><b class="qk--warn">NICE</b><span>過去12か月に入院か専門医のもとで2回以上治療した人で、専門医が試してよい</span><b class="qk--mute">PATCH I</b><span>2回以上の人にペニシリン 250 mg を1日2回、12か月。<br>再発は 22% 対 37%、NNT は 5</span></span></span></span><span class="qk__in"><b>開くと</b>挙上と素因・予防投与の対象を、日本と米国・英国で並べた表</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本</th><th>米国・英国</th></tr></thead>
           <tbody>
@@ -732,7 +783,7 @@
             <tr><td>主な指針</td><td>蜂窩織炎・丹毒の GL はない（日本皮膚科学会と JAID/JSC の GL 一覧に該当なし）。抗微生物薬適正使用の手引き 第四版（2026）、MRSA 感染症の診療 GL 2024、日本版敗血症診療 GL 2024、電子添文。JAID/JSC 感染症治療ガイド2023 は皮膚軟部組織感染症の章があるが、会員限定で本文を確かめられず使っていない</td><td>IDSA 2014（2026年12月も現行）、WSES/SIS-E 2018・WSES ほか 2022、英国 NICE NG141（2019）</td></tr>
             <tr><td>偽性と壊死性</td><td>偽性蜂窩織炎の見分け方は、確かめた日本の資料にない。壊死性は早期の外科的デブリードマンが必要で、来院後12時間以内に行った群で死亡率が低かった観察研究を挙げる。画像に所見がなくても外科で筋膜を見ることが最も重要（敗血症 GL 2024）</td><td>IDSA：壊死性を疑えば外科へ早く相談（strong, low）。WSES：疑いが強ければ入院から12時間以内に外科的処置（1B）、画像で外科を遅らせない（1A）、LRINEC の低い点数は否定にならない（2022）</td></tr>
             <tr><td>内服</td><td>セファレキシン 1回 250 mg 6時間ごと（重症 500 mg）、アモキシシリン 1回 250 mg 1日3〜4回、クリンダマイシン 1回 150 mg 6時間ごと（重症 300 mg 8時間ごと）。オーグメンチンは適応菌種にレンサ球菌属がない</td><td>IDSA の表：セファレキシン 500 mg 6時間ごと、ペニシリン V 250〜500 mg 6時間ごと、クリンダマイシン 300〜450 mg 1日4回（MSSA の段。日本の重症量 1回 300 mg 8時間ごとを超える）。NICE：フルクロキサシリン 500 mg〜1 g 1日4回</td></tr>
-            <tr><td>点滴</td><td>セファゾリン 通常1日 1 g を2回、効果不十分なら1日 1.5〜3 g を3回（特に重篤なら 5 g まで）。アンピシリン（ビクシリン）点滴 1日 1〜4 g。セフトリアキソン・クリンダマイシン注は皮膚の効能が「顎骨周辺の蜂巣炎」だけで、敗血症の効能はある。アンピシリン・スルバクタムは皮膚も敗血症も効能なし。ペニシリン G は皮膚感染症では筋注の量だけ</td><td>IDSA の表：セファゾリン 1 g 8時間ごと、ペニシリン 200〜400万単位 4〜6時間ごと、クリンダマイシン 600〜900 mg 8時間ごと（900 mg 8時間ごとは日本の上限 1日 2,400 mg を超える）。図では全身徴候がある中等症を静注とし、ペニシリン・セフトリアキソン・セファゾリン・クリンダマイシンを並べる</td></tr>
+            <tr><td>点滴</td><td>セファゾリン 通常1日 1 g を2回に分け、効果不十分なら1日 1.5〜3 g を3回に分ける（特に重篤なら 5 g まで）。アンピシリン（ビクシリン）点滴 1日 1〜4 g。セフトリアキソン・クリンダマイシン注は皮膚の効能が「顎骨周辺の蜂巣炎」だけで、敗血症の効能はある。アンピシリン・スルバクタムは皮膚も敗血症も効能なし。ペニシリン G は皮膚感染症では筋注の量だけ</td><td>IDSA の表：セファゾリン 1 g 8時間ごと、ペニシリン 200〜400万単位 4〜6時間ごと、クリンダマイシン 600〜900 mg 8時間ごと（900 mg 8時間ごとは日本の上限 1日 2,400 mg を超える）。図では全身徴候がある中等症を静注とし、ペニシリン・セフトリアキソン・セファゾリン・クリンダマイシンを並べる</td></tr>
             <tr><td>MRSA を狙う場面</td><td>β-ラクタム系薬に反応しないときに疑う。全身症状があればバンコマイシン・リネゾリド・ダプトマイシン（A-I）。MRSA が分離されたら内服は ST 合剤（保険適応外）・ミノサイクリン・クリンダマイシン（A-II）。バンコマイシンの皮膚の効能は外傷・熱傷・手術創等の二次感染だけ</td><td>IDSA：穿通外傷・他の部位の MRSA・鼻の保菌・注射薬物使用・SIRS（strong, moderate）。バンコマイシン 30 mg/kg/日を2回に分ける</td></tr>
             <tr><td>外来か入院か</td><td>成人の基準は、確かめた日本の資料にない。乳幼児が対象の手引き 第四版（乳幼児編）は、重症なら入院して静注を考慮するとする</td><td>IDSA：SIRS・意識の変化・血行動態の不安定がなければ外来、深部感染の疑い・治療を続けられない・高度の免疫不全・外来の失敗で入院（strong, moderate）</td></tr>
             <tr><td>期間と印</td><td>非重症の蜂窩織炎は短期 5〜6日（手引き 入院編）、MRSA で全身症状があれば原則1〜2週。赤みに印をつけることは、確かめた日本の資料にない</td><td>IDSA：5日、良くならなければ延長（strong, high）。NICE：5〜7日（計14日まで）、治療の前に範囲を囲むことを考慮</td></tr>

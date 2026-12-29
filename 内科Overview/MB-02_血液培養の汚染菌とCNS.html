@@ -576,6 +576,57 @@
       details::details-content { content-visibility: visible; display: block; }
     }
   </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
 </head>
 <body data-lg-root=".." data-lg-desk="微生物" data-lg-page="血液培養の汚染菌と CNS">
 <div id="lg-header"></div>
@@ -678,20 +729,20 @@ CNSだからといって、いつも汚染とは限りません。気をつけ�
         <figure class="fd" id="fdCns"><p class="mx__leg"><span><b class="mx__sw mx__c--best">◎</b>まず選ぶ</span><span><b class="mx__sw mx__c--ok">○</b>使える</span><span><b class="mx__sw mx__c--care">△</b>条件つき・資料で分かれる</span><span><b class="mx__sw mx__c--no">×</b>使わない</span></p><div class="fd__grp"><p class="fd__gh">汚染か本物か、まだ分からない</p><details class="fd__row"><summary><span class="fd__nm"><b>1セットだけ陽性で、落ち着いている</b><small>強い免疫不全がなく、取り直しの結果を待てる</small></span><span class="fd__cnt"><span class="fd__n mx__c--no" aria-label="使わない 1">×1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--no" aria-label="使わない">×</b><div><p class="fd__cl">抗菌薬</p><p class="fd__why">カテーテルのある人の CNS では、始める前にカテーテルと末梢から取り直す（A-II）<span class="fd__src">（IDSA 2009）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>カテーテル感染を疑い、待てない</b><small>血液培養を2セット以上採ってから</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン</p><p class="fd__why">CNS も MRSA も念頭に始める。日本の GL は広域の抗菌薬を足すとする<span class="fd__src">（JAID/JSC 2017）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ダプトマイシン<small>MRSA のほかは保険適応外</small></p><p class="fd__why">GL はバンコマイシンと並べて挙げる。肺炎があれば使わない<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">リネゾリド<small>CNS は保険適応外・第二選択</small></p><p class="fd__why">日本の GL は、始めの治療で使う必要はないとし（A-I）、第二選択に置く<span class="fd__src">（JAID/JSC 2017）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">CNS の本物の感染</p><details class="fd__row"><summary><span class="fd__nm"><b>メチシリン感性の CNS</b></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">セファゾリン</p><p class="fd__why">日本の GL の第一選択。電子添文の適応菌種にブドウ球菌属が入っている<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">アンピシリン・スルバクタム<small>敗血症は保険適応外・第二選択</small></p><p class="fd__why">セファゾリンが使えないときに考える<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>メチシリン耐性の CNS</b><small>JANIS で6〜7割、IE GL 2026 は80%程度</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span><span class="fd__n mx__c--care" aria-label="条件つき・資料で分かれる 1">△1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>適応あり</small></p><p class="fd__why">日本の GL の第一選択。メチシリン耐性の CNS の適応がある<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">ダプトマイシン<small>保険適応外</small></p><p class="fd__why">GL はバンコマイシンと並べて第一選択に挙げるが、電子添文の適応菌種は MRSA だけ<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--care" aria-label="条件つき・資料で分かれる">△</b><div><p class="fd__cl">リネゾリド<small>保険適応外・第二選択</small></p><p class="fd__why">上の2剤が使えないときに考える。長く使うと骨髄抑制が問題になる<span class="fd__src">（JAID/JSC 2017、電子添文）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>CNS の心内膜炎</b><small>人工弁に多いが、自己弁でも起こる</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">黄色ブドウ球菌に準じた薬</p><p class="fd__why">感受性が分かるまでは MRSA に準じて選ぶ。くわしくは「感染性心内膜炎」のページ<span class="fd__src">（IE GL 2026）</span></p></div></li></ul></details></div><div class="fd__grp"><p class="fd__gh">ほかの皮膚の菌の、本物の感染</p><details class="fd__row"><summary><span class="fd__nm"><b>コリネバクテリウム</b><small>多剤耐性の株がある</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>保険適応外</small></p><p class="fd__why">日本の GL の第一選択。感受性の結果を必ず見る<span class="fd__src">（JAID/JSC 2017、IE GL 2026）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">リネゾリド<small>保険適応外・第二選択</small></p><p class="fd__why">バンコマイシンが使えないときに考える<span class="fd__src">（JAID/JSC 2017）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>バシラス（セレウス菌など）</b><small>カテーテルは抜く</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span><span class="fd__n mx__c--ok" aria-label="使える 1">○1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">バンコマイシン<small>保険適応外</small></p><p class="fd__why">日本の GL の第一選択。血液の病気の人176人の後ろ向き研究では、バンコマイシンなどのグリコペプチド系薬の使用が、感染による死亡の少なさと関連していた<span class="fd__src">（JAID/JSC 2017、Int J Hematol 2023）</span></p></div></li><li class="fd__it"><b class="fd__mk mx__c--ok" aria-label="使える">○</b><div><p class="fd__cl">クリンダマイシン<small>保険適応外・第二選択</small></p><p class="fd__why">GL の量は1回 600 mg を1日3回<span class="fd__src">（JAID/JSC 2017）</span></p></div></li></ul></details><details class="fd__row"><summary><span class="fd__nm"><b>C. acnes（アクネ菌）</b><small>人工物の感染</small></span><span class="fd__cnt"><span class="fd__n mx__c--best" aria-label="まず選ぶ 1">◎1</span></span></summary><ul class="fd__list"><li class="fd__it"><b class="fd__mk mx__c--best" aria-label="まず選ぶ">◎</b><div><p class="fd__cl">ペニシリン系薬<small>菌種の適応を確かめる</small></p><p class="fd__why">耐性菌は少なく、第一選択になる<span class="fd__src">（IE GL 2026）</span></p></div></li></ul></details></div><figcaption>JAID/JSC 2017 はカテーテル関連血流感染の GL。A〜C は推奨の強さ、I〜III は根拠の質。S. lugdunensis の薬は「黄色ブドウ球菌」のページにある。</figcaption></figure>
       </div>
       <p class="quick-more fdx">ほかの早見表<span>押すと開きます</span></p>
-      <details class="fd" id="q-1"><summary><span class="fd__ttl">用量（腎機能が正常な成人のカテーテル関連血流感染）</span><span class="fd__sum fdx">電子添文の量は、バンコマイシンが1日 2 g（高齢者は1日 1 g）で60分以上かけ、セファゾリンが特に重篤なら1日 5 g まで。JAID/JSC 2017 のセファゾリンは1回 2 g を1日3回で、添文の上限を超えるが、手引き 第四版は重症例なら審査上認められるとする。ダプトマイシンとリネゾリドは、CNS には保険適応外になる。</span></summary><div class="fd__body">
+      <details class="fd" id="q-1"><summary class="qk"><span class="fd__ttl">用量（腎機能が正常な成人のカテーテル関連血流感染）</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>ダプトマイシンと</i><i>リネゾリドは、</i><i>CNS には保険適応外</i></span><span class="qk__s">バンコマイシンの適応はメチシリン耐性の CNS で、コリネバクテリウムとバシラスは適応外。メチシリン感性に使うセファゾリンは、1日 6 g だと添文の上限を超えるが、「現行の適応症の重症例」なら原則として審査上認められる（手引き 第四版）</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">電子添文</span><span class="h">JAID/JSC 2017</span><span class="l">バンコマイシン</span><span class="c qk--mute">1日 2 g を分割<br>高齢者は1日 1 g</span><span class="c qk--mute">1回 1 g か<br>15 mg/kg<br>1日2回</span><span class="l">セファゾリン</span><span class="c qk--mute">特に重篤なら<br>1日 5 g まで</span><span class="c qk--mute">1回 2 g<br>1日3回</span><span class="l">ダプトマイシン</span><span class="c qk--mute">適応菌種は<br>MRSA だけ</span><span class="c qk--mute">1回 6 mg/kg<br>1日1回</span><span class="l">リネゾリド</span><span class="c qk--mute">CNS は適応菌種<br>にない</span><span class="c qk--mute">1回 600 mg<br>1日2回</span></span><span class="qk__lg">バンコマイシンは60分以上かける。リネゾリドのほかは腎機能で調整。<br>ダプトマイシンは肺炎には使わない</span></span></span><span class="qk__in"><b>開くと</b>4つの薬の量と、点滴の時間・血中濃度・CK などの注意</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>薬</th><th>日本の電子添文</th><th>JAID/JSC 2017 の量</th><th>注意</th></tr></thead>
           <tbody>
             <tr><td>バンコマイシン</td><td>1日 2 g を2〜4回に分ける。<b>高齢者は1日 1 g を1〜2回に分ける</b>。どちらも60分以上かける</td><td>1回 1 g（または 15 mg/kg）を1日2回</td><td>適応があるのはメチシリン耐性の CNS。コリネバクテリウムとバシラスは適応外<br>血中濃度を測る。初回の量と血中濃度の目標は「黄色ブドウ球菌」のページ<br>腎機能で調整が要る</td></tr>
-            <tr><td>セファゾリン</td><td>特に重篤なら1日 5 g まで</td><td>1回 2 g を1日3回</td><td>メチシリン感性の CNS に使う。1日 6 g は添文の上限を超える。手引き 第四版は、「現行の適応症の重症例」なら審査上認められるとする<br>腎機能で調整が要る</td></tr>
+            <tr><td>セファゾリン</td><td>特に重篤なら1日 5 g まで</td><td>1回 2 g を1日3回</td><td>メチシリン感性の CNS に使う。1日 6 g は添文の上限を超える。手引き 第四版は、「現行の適応症の重症例」なら原則として審査上認められるとする<br>腎機能で調整が要る</td></tr>
             <tr><td>ダプトマイシン</td><td>6 mg/kg を1日1回（適応菌種は MRSA だけ）</td><td>1回 6 mg/kg を1日1回</td><td><b>CNS には保険適応外</b>。肺炎には使わない<br>CK を週1回以上測る<br>腎機能で調整が要る</td></tr>
             <tr><td>リネゾリド</td><td>600 mg を12時間ごと（CNS は適応菌種にない）</td><td>1回 600 mg を1日2回</td><td><b>CNS には保険適応外</b>。28日を超えないことが望ましい</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-2"><summary><span class="fd__ttl">期間・再検・相談</span><span class="fd__sum fdx">合併症のない CNS のカテーテル感染は、日米とも抜いて5〜7日（日本は短期のカテーテル）、残すなら10〜14日に抗菌薬ロックを足す。治療を始めて72時間後の血液培養がまだ陽性なら抜く。心内膜炎と血栓性静脈炎は4〜6週間、骨髄炎は6〜8週間。抜いたあとも続く菌血症の期間は、日米で違う。</span></summary><div class="fd__body">
+      <details class="fd" id="q-2"><summary class="qk"><span class="fd__ttl">期間・再検・相談</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>合併症のない CNS の</i><i>カテーテル感染は、</i><i>抜いて5〜7日</i></span><span class="qk__s">日本の記載は短期のカテーテルで、ペースメーカー・悪性腫瘍・免疫低下も「合併症あり」に数える。残すなら抗菌薬ロックを足すが、日本では一般的でない（JAID/JSC 2017）。長期のカテーテルでも、敗血症（米国は重症敗血症）・心内膜炎・血栓性静脈炎があれば抜く</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国</span><span class="l">抜いた</span><span class="c qk--mute">5〜7日</span><span class="c qk--mute">5〜7日</span><span class="l">残す</span><span class="c qk--mute">10〜14日と<br>抗菌薬ロック</span><span class="c qk--mute">10〜14日と<br>抗菌薬ロック</span><span class="l">治療72時間後の<br>血液培養が陽性</span><span class="c qk--mute">抜く</span><span class="c qk--mute">抜く</span><span class="l">心内膜炎・<br>血栓性静脈炎</span><span class="c qk--mute">4〜6週間</span><span class="c qk--mute">4〜6週間</span><span class="l">抜いても72時間<br>菌血症が続く</span><span class="c qk--mute">6〜8週間</span><span class="c qk--mute">4〜6週間</span></span><span class="qk__lg">日本は JAID/JSC 2017、米国は IDSA 2009。<br>S. lugdunensis は黄色ブドウ球菌と同じ扱いで、5〜7日の対象でない</span></span></span><span class="qk__in"><b>開くと</b>8つの論点を日本と米国で並べた表（抗菌薬なしで見る条件、コリネバクテリウム・バシラスも）</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>論点</th><th>日本（JAID/JSC 2017）</th><th>米国（IDSA 2009）</th></tr></thead>
           <tbody>
-            <tr><td>カテーテルを抜いた CNS</td><td>短期のカテーテルで合併症がなければ <b>5〜7日</b></td><td>合併症がなければ <b>5〜7日</b>（B-III）</td></tr>
+            <tr><td>カテーテルを抜いた CNS</td><td>短期のカテーテルで合併症がなければ <b>5〜7日</b>。ペースメーカー、悪性腫瘍、免疫低下は「合併症あり」に数える</td><td>合併症がなければ <b>5〜7日</b>（B-III）</td></tr>
             <tr><td>残す CNS</td><td>短期は10〜14日に抗菌薬ロックを足す。長期のカテーテルやポートも、10〜14日の全身投与に抗菌薬ロックを足して残せる可能性がある。悪化や再発があれば抜く</td><td>10〜14日に抗菌薬ロックを足す（B-III）</td></tr>
             <tr><td>残すのをやめるとき</td><td><b>治療を始めて72時間後の血液培養がまだ陽性なら抜く</b>（B-II）。長期のカテーテルでも、敗血症・心内膜炎・血栓性静脈炎があるときや、72時間以上治療しても効果が乏しいときは抜く（A-II）</td><td><b>治療を始めて72時間後の血液培養がまだ陽性なら抜く</b>（B-II）。長期のカテーテルは、重症敗血症・心内膜炎・血栓性静脈炎でも抜く（A-II）</td></tr>
             <tr><td>抗菌薬なしで見る</td><td>成人の章に記載はない</td><td>血管内にも整形外科にも人工物がなく、カテーテルを抜き、抗菌薬なしで採った再検が陰性なら、経過観察も選べる（C-III）</td></tr>
@@ -700,8 +751,9 @@ CNSだからといって、いつも汚染とは限りません。気をつけ�
             <tr><td>コリネバクテリウム・バシラス</td><td>バシラスは、汚染でないと分かれば短期でも長期でも抜く（B-III）。コリネバクテリウムの抜去は名指しされていない。どちらも薬の記載はあるが、期間の記載はない</td><td>別々の場所から2回以上の陽性で診断する（A-II）。短期のカテーテルは抜く。長期も、ほかに血管の道がないとき以外は抜く（B-III）</td></tr>
             <tr><td>数え始める日</td><td>CNS では記載がない</td><td>最初に陰性になった血液培養の日（C-III）</td></tr>
           </tbody></table></div>
+        <p class="lede">S. lugdunensis は黄色ブドウ球菌と同じ扱いで、この表の5〜7日の対象ではない。期間は「黄色ブドウ球菌」のページで見る（カテーテル感染は4週間が基本）。</p>
         <p class="lede">抗菌薬ロックは、濃い抗菌薬をカテーテルの中に満たしておく方法。JAID/JSC 2017 は、日本では一般的でないと書いている。</p></div></details>
-      <details class="fd" id="q-3"><summary><span class="fd__ttl">短い治療と、抗菌薬を使わない選択の根拠</span><span class="fd__sum fdx">3つの研究を並べる。合併症のない CNS 菌血症を5日で治す群と医師に任せる群を比べた無作為化試験は1本で、この集団だけで優劣を決められる人数ではない。抗菌薬を使わなかった人の成績は、1セットだけ陽性で取り直しが陰性の人と、カテーテルを抜いた人で調べられたが、どちらも無作為の比較ではない。</span></summary><div class="fd__body">
+      <details class="fd" id="q-3"><summary class="qk"><span class="fd__ttl">短い治療と、抗菌薬を使わない選択の根拠</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>短い治療も抗菌薬なしも、</i><i>優劣はまだ</i><i>決められない</i></span><span class="qk__s">合併症のない CNS 菌血症の無作為化試験は1本で、この集団だけで優劣を決められる人数ではない。抗菌薬なしの比較は無作為でなく、Hebeisen 2019 の結論は、好中球減少も刺入部の感染所見もない人に限っている</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.8fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">短い・なし</span><span class="h">比べた相手</span><span class="l">5日か、医師に任せるか<br>（治療の成功）</span><span class="c qk--mute">87%</span><span class="c qk--mute">92%</span><span class="l">抗菌薬なしか、ありか<br>（治療の成功）</span><span class="c qk--mute">86%</span><span class="c qk--mute">86%</span><span class="l">抗菌薬なしか、5日以上か<br>（院内死亡）</span><span class="c qk--mute">19%</span><span class="c qk--mute">9%</span></span><span class="qk__lg">無作為化試験はいちばん上だけ。院内死亡の差は示されていない（p=0.17）</span></span></span><span class="qk__in"><b>開くと</b>4つの比較の対象・結果・読むときの注意</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>研究と対象</th><th>結果</th><th>読むときの注意</th></tr></thead>
           <tbody>
@@ -710,7 +762,7 @@ CNSだからといって、いつも汚染とは限りません。気をつけ�
             <tr><td><b>抗菌薬なしか、ありか</b>（Holland 2018 の中の比較）<br>1セットだけ陽性で、取り直しは陰性。刺入部の感染所見、転移巣の所見、血管内の人工物がどれもない人</td><td>治療の成功は、なしで84人中72人（86%）、ありで176人中152人（86%）</td><td>抗菌薬の有無は無作為に分けていない。汚染だった人を含むとみられる。失敗には、最後の判定ができなかった人も入る</td></tr>
             <tr><td><b>抗菌薬なしか、5日以上か</b>（Hebeisen 2019）<br>カテーテルを抜いた CNS のカテーテル感染184回。S. lugdunensis は除いている</td><td>抗菌薬なしの32回に、治りきらない感染も再発もなかった。院内死亡は、なしで32回中6回（19%）、5日以上で140回中12回（9%）で、差は示されていない（p=0.17）</td><td>後ろ向き研究。著者の結論は、好中球減少がなく、刺入部の感染所見もない人に限っている。抗菌薬なしの群は、もともと刺入部の所見（9% 対 40%）と発熱（53% 対 76%）が少なかった</td></tr>
           </tbody></table></div></div></details>
-      <details class="fd" id="q-4"><summary><span class="fd__ttl">感受性の読み方と、日本の割合</span><span class="fd__sum fdx">オキサシリン感性の CNS ならセファゾリンに変え、耐性ならバンコマイシンを続ける。JANIS 2025年の入院検体では、検査に出た表皮ブドウ球菌の株の 72.0%、そのほかの CNS の 62.5% がオキサシリン耐性だった。患者の割合ではなく、汚染で出た株を含む。</span></summary><div class="fd__body">
+      <details class="fd" id="q-4"><summary class="qk"><span class="fd__ttl">感受性の読み方と、日本の割合</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>オキサシリン感性の CNS なら、</i><i>セファゾリンに変える</i></span><span class="qk__s">耐性なら、セファゾリンなどふつうのβ-ラクタム系薬は使えず、バンコマイシンを続ける。2セットの CNS で菌種や感受性が違えば、汚染を考える</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">表皮<br>ブドウ球菌</span><span class="h">そのほかの<br>CNS</span><span class="l">オキサシリン感性</span><span class="c qk--mute">27.7%</span><span class="c qk--mute">36.9%</span><span class="l">オキサシリン耐性</span><span class="c qk--mute">72.0%</span><span class="c qk--mute">62.5%</span><span class="l">バンコマイシン感性</span><span class="c qk--mute">ほぼ100%</span><span class="c qk--mute">ほぼ100%</span><span class="l">テイコプラニン感性</span><span class="c qk--mute">98.2%</span><span class="c qk--mute">99.1%</span></span><span class="qk__lg">JANIS 2025年 年報（入院検体）。患者でなく株の割合で、汚染の株も含む</span></span></span><span class="qk__in"><b>開くと</b>3つの報告の読み方と、JANIS の割合</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>報告</th><th>読み方</th></tr></thead>
           <tbody>
@@ -727,7 +779,7 @@ CNSだからといって、いつも汚染とは限りません。気をつけ�
             <tr><td>テイコプラニン感性</td><td>98.2%</td><td>99.1%</td></tr>
           </tbody></table></div>
         <p class="lede">割合は検査に出た株のもので、患者の割合ではない。汚染で出た株も含まれる。IE GL 2026 は、日本の CNS のメチシリン耐性を全体の80%程度と書いている。</p></div></details>
-      <details class="fd" id="q-5"><summary><span class="fd__ttl">汚染を減らす採り方と届出</span><span class="fd__sum fdx">場所を変えて2セット以上、心内膜炎を疑えば3セット以上を、上肢の静脈から採る。皮膚は0.5%を超えるクロルヘキシジンアルコールで消毒する。カテーテル感染を疑うときだけ、カテーテルと末梢から1セットずつ採る。カテーテルからの採血は汚染しやすい。CNS の感染症は、届出の対象に見当たらない。</span></summary><div class="fd__body">
+      <details class="fd" id="q-5"><summary class="qk"><span class="fd__ttl">汚染を減らす採り方と届出</span><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>血液培養は、</i><i>場所を変えて2セット以上、</i><i>上肢の静脈から採る</i></span><span class="qk__s">大腿とカテーテルからの採血は汚染しやすい。CNS の感染症は、感染症法の届出の対象に見当たらない</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">セット数</b><span>2セット以上。心内膜炎を疑えば3セット以上（IE GL 2026）</span><b class="qk--ok">消毒</b><span>0.5%を超える<br>クロルヘキシジンアルコール。<br>使えなければポビドンヨード</span><b class="qk--warn">カテーテル</b><span>カテーテル感染を疑うときだけ、カテーテルと末梢から1セットずつ</span><b class="qk--mute">汚染率</b><span>3%以下が目安とされてきたが、根拠には議論がある</span></span></span></span><span class="qk__in"><b>開くと</b>セット数・消毒・採る場所・汚染率の目安・届出</span></span><!--/QK--></summary><div class="fd__body">
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>場面</th><th>すること</th></tr></thead>
           <tbody>
