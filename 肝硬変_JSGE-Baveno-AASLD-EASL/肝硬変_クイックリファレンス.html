@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>肝硬変 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+
+    .mcf__g { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; align-items: center; }
+    .mc { width: 100%; height: auto; display: block; }
+    .mc-t { font-size: 14px; fill: var(--lg-ink); font-weight: 700; }
+    .mc-k { font-size: 13.5px; fill: #fff; font-weight: 700; text-anchor: middle; }
+    .mc-n { fill: var(--lg-green); }
+    .mc-liver { fill: #e9d3c3; stroke: #a5765a; stroke-width: 1.6; } .mc-nod { fill: #d9b59c; stroke: #a5765a; stroke-width: 1; }
+    .mc-stom { fill: #f6e6dd; stroke: #b99580; stroke-width: 1.4; } .mc-spleen { fill: #d8b3bd; stroke: #94606f; stroke-width: 1.4; }
+    .mc-varix { fill: none; stroke: #3f6ea3; stroke-width: 6; stroke-linecap: round; }
+    .mc-pv { fill: none; stroke: #3f6ea3; stroke-width: 11; stroke-linecap: round; } .mc-pv--s { stroke-width: 6; }
+    .mc-gut { fill: none; stroke: #cf9c86; stroke-width: 13; stroke-linecap: round; }
+    .mc-kid { fill: #d6a08f; stroke: #93513f; stroke-width: 1.4; } .mc-asc { fill: #dbe9ee; }
+    .mcf ol { list-style: none; counter-reset: mc; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .mcf ol li { counter-increment: mc; position: relative; margin: 0; padding: 7px 10px 7px 38px; background: var(--lg-paper2); border-radius: 4px; font-size: .8125rem; line-height: 1.6; }
+    .mcf ol li::before { content: counter(mc); position: absolute; left: 9px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: var(--lg-green); color: #fff; font: 700 12px/20px var(--lg-en); text-align: center; }
+    .mcf ol b { display: block; color: var(--lg-ink); } .mcf ol span { color: var(--lg-text); }
+    @media (max-width: 760px) { .mcf__g { grid-template-columns: minmax(0, 1fr); } }
+    .fc--3 .fc__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .fc--3 .fc__entry { max-width: 330px; margin: 0 auto; text-align: center; }
+    .fc--3 .fc__head { font-size: 1rem; text-align: center; color: #fff; padding: 6px 8px; }
+    .fc--3 .fc__head small { display: block; font-size: .6875rem; font-weight: 400; }
+    .fc--3 .fc__col--var { --c: #8a3b3b; } .fc--3 .fc__col--asc { --c: #35577d; } .fc--3 .fc__col--he { --c: #1f5e4c; }
+    .fc--3 .fc__head { background: var(--c); }
+    .fc--3 .fc__box { background: color-mix(in srgb, var(--c) 7%, #fff); border-color: color-mix(in srgb, var(--c) 28%, #fff); }
+    .fc--3 .fc__entry .fc__box { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc--3 .fc__box--x { background: #f7dcdc; border-color: #e3b0b0; } .fc--3 .fc__box--x .fc__t { color: #a82a2a; }
+    .fc--3 .fc__box--x .fc__sub { color: var(--lg-text); }
+    .fc__fork3 { position: relative; height: 40px; }
+    .fc__fork3::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 32px; border-left: 2px solid var(--ln); }
+    .fc__fork3::after { content: ""; position: absolute; left: calc((100% - 32px) / 6 - 1px); right: calc((100% - 32px) / 6 - 1px); top: 16px; height: 16px; border: 2px solid var(--ln); border-bottom: 0; box-sizing: border-box; }
+    .fc__fork3 i { position: absolute; bottom: 0; margin-left: -5px; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork3 i:nth-child(1) { left: calc((100% - 32px) / 6); } .fc__fork3 i:nth-child(2) { left: 50%; } .fc__fork3 i:nth-child(3) { left: calc(100% - (100% - 32px) / 6); }
+    .cty2 { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 6px; align-items: baseline; margin-top: 4px; color: var(--lg-text); }
+    .cty { font-style: normal; font-weight: 700; font-size: .625rem; text-align: center; border-radius: 4px; padding: 1px 0; background: #1d332e; color: #fff; }
+    .cty--k { background: #fff; color: #1d332e; box-shadow: inset 0 0 0 1px #1d332e; }
+    @media (max-width: 760px) {
+      .fc--3 .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--3 .fc__entry { max-width: none; }
+      .fc__fork3 { height: 26px; } .fc__fork3::before { height: 20px; } .fc__fork3::after, .fc__fork3 i:nth-child(1), .fc__fork3 i:nth-child(3) { display: none; }
+    }
+
+    .fc--3 .fc__entry { max-width: 640px; }
+    .fc .addrs { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--lg-text); }
+    .fc__group > .fc__box + .fc__box { margin-top: 8px; }
+    .tbl td.none { color: var(--lg-text-faint); font-size: .9em; }
+    .tbl td.ok, .tbl th.ok { background: #e2efe6; } .tbl td.warn { background: #fbecd4; } .tbl td.bad { background: #f7dcdc; } .tbl td.mute { background: var(--lg-paper2); }
+    .tbl td b.mk { display: block; font-size: .75rem; }
+    .lgd { margin: 6px 0 0; font-size: .75rem; color: var(--lg-text-sub); }
+    .lgd i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 4px 0 10px; vertical-align: -1px; } .lgd i.ok { background: #bfdcc8; } .lgd i.warn { background: #f3cf94; } .lgd i.bad { background: #e9a9a9; }
+    .cpw { display: block; margin-top: 6px; } .cp { width: 100%; border-collapse: collapse; font-size: .6875rem; line-height: 1.45; table-layout: fixed; }
+    .cp th, .cp td { border: 1px solid var(--lg-line); padding: 3px 4px; text-align: center; background: #fff; font-weight: 400; } .cp tbody th { font-weight: 700; background: var(--lg-paper2); }
+    .cp thead th { font-weight: 700; background: #e2efe6; } .cp thead th:nth-child(3) { background: #fbecd4; } .cp thead th:nth-child(4) { background: #f7dcdc; }
+    .fc--3 .fc__entry .fc__arrow { text-align: left; }
+  </style>
+
+  <style>
+    /* ---- 畳む試作：要点と早見だけ見せ、残りは押すと開く ---- */
+    .kp1__keys { margin: 0; padding: 20px 28px 6px; list-style: none; display: grid; gap: 8px; }
+    .kp1__keys li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: .9375rem; line-height: 1.7; }
+    .kp1__keys .tag { justify-self: start; padding: .1em .7em; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--lg-white); background: var(--lg-green); border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kp1__keys { padding: 16px 16px 4px; }
+      .kp1__keys li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: .875rem; }
+    }
+    .fd { margin: 0 0 10px; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fd > summary { position: relative; display: block; padding: 12px 44px 12px 16px; cursor: pointer; list-style: none; }
+    .fd > summary::-webkit-details-marker { display: none; }
+    .fd > summary::after { content: "開く"; position: absolute; right: 12px; top: 12px; font-size: .6875rem; font-weight: 700; color: var(--lg-green); letter-spacing: .06em; }
+    .fd[open] > summary::after { content: "閉じる"; }
+    .fd > summary:hover { background: color-mix(in srgb, var(--lg-green-lt) 6%, var(--lg-white)); }
+    .fd > summary:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 2px; }
+    .fd__ttl { display: block; font-family: var(--lg-mincho); font-weight: 700; font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fd__sum { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--lg-text-sub); }
+    .fd__body { padding: 4px 16px 16px; }
+    .fd--in { margin: 14px 28px 0; }
+    @media (max-width: 520px) { .fd--in { margin-left: 16px; margin-right: 16px; } }
+    .fd--in .kp1__flow { padding: 12px 0 8px; }
+    .fd--in .kp1__traps { margin: 12px 0 0; }
+    .fd--in .kp1__lede { margin: 4px 0 0; opacity: 1; color: var(--lg-text-sub); }
+    .fd--rel { margin: 12px 0 0; border: 0; background: transparent; }
+    .fd--rel > summary { padding: 4px 44px 4px 0; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd--rel > summary::after { top: 5px; right: auto; margin-left: .8em; position: static; }
+    .fd--rel .lg-rel { margin: 6px 0 0 !important; }
+    .fd--sec { border-radius: var(--lg-r); }
+    .fd--sec > summary { padding: 18px 56px 16px 20px; }
+    .fd--sec > summary::after { top: 22px; right: 18px; font-size: .75rem; }
+    .fd--sec > summary .lg-secttl { margin: 0 !important; }
+    .fd--sec > .fd__body { padding: 8px 20px 20px; }
+    @media (max-width: 520px) { .fd--sec > .fd__body { padding: 8px 10px 16px; } .fd--sec > .fd__body > figure.fc { margin-left: -10px; margin-right: -10px; } }  /* 320px で図が元の幅に収まるように */
+    .source-note .fd--src h3.fd__ttl { margin: 0; font-size: 1rem; letter-spacing: .04em; }  /* 出典の見出しは元の h3 のまま畳む */
+    .sec.sec--fold { margin-bottom: 14px; }
+    .quick-more { margin: 26px 0 10px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .quick-more span { margin-left: .6em; font-family: var(--lg-gothic); font-weight: 400; font-size: .75rem; color: var(--lg-text-sub); }
+    .box > .fd--tbl { margin: 14px 0 0; }
+    .fd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .8125rem; color: var(--lg-text-sub); }
+    .fd-bar button { padding: .45em 1.1em; font: inherit; font-weight: 700; color: var(--lg-ink); background: var(--lg-white); border: 1px solid var(--lg-ink); border-radius: 999px; cursor: pointer; }
+    .fd-bar button:hover { color: var(--lg-white); background: var(--lg-ink); }
+    @media print {
+      .fd-bar { display: none !important; }
+      .fd > summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+
+  <style>
+    /* 各論の形：畳んだ章の内側の余白（520px 以下で左右 10px）のぶん図が縮まないように、章の直下の図はすべて元の幅に戻す（2026-12-13 肺保護換気の模式図） */
+    @media (max-width: 520px) { .fd--sec > .fd__body > figure:not(.fc) { margin-left: -10px; margin-right: -10px; } }
+  </style>
+
+  <style>
+    /* ---- 閉じた早見表：結論＋小さな図（2026-12-29〜） ---- */
+    .fd > summary.qk { padding: 14px 18px; }
+    .fd > summary.qk::after { right: 18px; top: 15px; font-size: .75rem; }
+    .qk .fd__ttl { font-family: var(--lg-gothic); font-size: .8125rem; color: var(--lg-green); padding-right: 56px; }
+    .qk .qk__w { margin: 0; font-size: .8125rem; color: var(--lg-text); }
+    .qk__x, .qk__b, .qk__s, .qk__in, .qk__f { display: block; }
+    .qk__b { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); }
+    .qk__b i { display: inline-block; font-style: normal; white-space: pre-wrap; }
+    .qk__s { margin-top: 5px; line-height: 1.65; }
+    .qk__in { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--lg-line); font-size: .75rem; line-height: 1.6; color: var(--lg-text-sub); }
+    .qk__in b { margin-right: .6em; color: var(--lg-green); }
+    .qk__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; margin-top: 3px; }
+    .qk__g--w { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .qk__m { display: grid; gap: 3px; font-size: .75rem; line-height: 1.45; }
+    .qk__m > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; padding: 4px 5px; border-radius: 5px; }
+    .qk__m > .h { padding: 1px; align-items: flex-end; font-size: .6875rem; color: var(--lg-text-sub); }
+    .qk__m > .l { justify-content: flex-start; text-align: left; padding-left: 0; font-weight: 700; color: var(--lg-ink); }
+    .qk__m > .l, .qk__m > .h, .qk__m > .c { display: block; align-self: stretch; align-content: center; }
+    .qk__m > .c { font-weight: 700; }
+    .qk__lg { display: block; margin-top: 5px; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); text-align: right; }
+    .qk__t { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; text-align: center; font-weight: 700; line-height: 1.4; }
+    .qk__t > span { padding: 9px 4px; align-content: center; }
+    .qk__t small { display: block; font-weight: 500; font-size: .75rem; }
+    .qk__t > :first-child { border-radius: 8px 0 0 8px; }
+    .qk__t > :last-child { border-radius: 0 8px 8px 0; }
+    .qk__k { display: grid; grid-template-columns: fit-content(9.5em) minmax(0, 1fr); gap: 5px 11px; line-height: 1.6; align-items: center; }
+    .qk__k b { padding: 2px 9px; border-radius: 5px; text-align: center; font-size: .75rem; }
+    .qk__no { color: var(--lg-danger); font-weight: 700; }
+    .qk--best { background: var(--lg-green); color: var(--lg-white); }
+    .qk--ok, .qk--base { background: color-mix(in srgb, var(--lg-green) 16%, var(--lg-white)); color: var(--lg-ink); }
+    .qk--base { background: color-mix(in srgb, var(--lg-green) 8%, var(--lg-white)); }
+    .qk--warn { background: color-mix(in srgb, var(--lg-amber) 16%, var(--lg-white)); color: #7a3c08; }
+    .qk--bad { background: color-mix(in srgb, var(--lg-danger) 14%, var(--lg-white)); color: var(--lg-danger); }
+    .qk--mute { background: #ecebe6; color: #5d6562; }
+    .qk--e4 { background: #1d332e; color: #fff; }
+    .qk--e3 { background: #4f6b63; color: #fff; }
+    .qk--e2 { background: #b9cac4; color: #1d332e; }
+    .qk--e1 { background: #e8eeeb; color: #1d332e; }
+    .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; }
+    .fd[open] > summary.qk .qk__g { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 640px) {
+      .fd > summary.qk { padding: 13px 14px; }
+      .fd > summary.qk::after { right: 14px; }
+      .qk__g { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .qk__b { font-size: 1rem; }
+      .qk__t--v { grid-template-columns: 1fr; }
+    }
+    @media print { .fd[open] > summary.qk :is(.qk__f, .qk__in) { display: none; } }
+  </style>
+
+  <style>
+    /* 各論の章のカード（2026-12-29〜）。内科Overview には入らない */
+    .fd--sec > summary.qk .lg-secttl { padding-right: 56px; }
+    .fd--sec > summary.qk .lg-secttl .lg-secttl__jp { text-wrap: balance; word-break: auto-phrase; }
+    .fd--sec > summary.qk .qk__w { margin-top: 10px; }
+    .fd--sec > summary.qk .qk__g { align-items: start; }
+    @media (max-width: 640px) {
+      .qk__t.qk__t--st { grid-template-columns: minmax(0, 1fr); }
+      .qk__t--st > span { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; text-align: left; }
+      .qk__t--st > span br { display: none; }
+      .qk__t--st > :first-child { border-radius: 8px 8px 0 0; }
+      .qk__t--st > :last-child { border-radius: 0 0 8px 8px; }
+    }
+  </style>
+  <style id="kp1-keys-e">
+    .kp1__keys.kp1__keys--e { gap: 0; padding: 14px 28px 8px; }
+    .kp1__keys--e li { grid-template-columns: 8.4em minmax(0, 1fr); gap: 14px; padding: 11px 0; line-height: 1.75; color: #4d5a56; border-bottom: 1px solid var(--lg-line-soft); }
+    .kp1__keys--e li:last-child { border-bottom: 0; }
+    .kp1__keys--e .tag { padding: 0; font-family: var(--lg-mincho); font-size: 1.0625rem; line-height: 1.5; color: var(--lg-green); background: none; border-radius: 0; white-space: normal; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .kp1__keys--e .kl { display: block; text-wrap: pretty; }
+    .kp1__keys--e .kl + .kl { margin-top: 4px; }
+    .kp1__keys--e b { font-size: 1.0625rem; font-weight: 700; color: var(--lg-ink); }
+    .kp1__keys--e small { font-size: .8125rem; color: #66736e; }
+    .kp1__keys--e .nw { white-space: nowrap; }
+    .kp1__keys--e .kc--sp { margin-right: 0; }
+    .kp1__keys--e .kc { display: inline-block; margin-right: .25em; padding: 0 .55em; font-size: .75rem; font-style: normal; font-weight: 700; line-height: 1.7; border-radius: 4px; color: #2b4a6b; background: #dfe6ee; }
+    .kp1__keys--e .kc--jp { color: var(--lg-white); background: var(--lg-green); }
+    @media (max-width: 720px) {
+      .kp1__keys.kp1__keys--e { padding: 8px 16px 4px; }
+      .kp1__keys--e li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .kp1__keys--e b { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="消化器・周術期" data-lg-page="肝硬変">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+<main><div class="container"><div id="lg-crumb"></div>
+<div class="lg-pagehead"><span class="lg-pagehead__en" lang="en">Cirrhosis</span><h1 class="lg-pagehead__ttl">肝硬変</h1>
+<p class="lg-pagehead__sub">見つける、合併症を防ぐ、悪くなったきっかけを治す、相談する。日本のガイドラインと、Baveno VIII・AASLD・EASL を並べて学ぶ</p><hr class="lg-pagehead__rule"></div>
+<section class="kp1" id="brief" aria-labelledby="brief-ttl">
+<div class="kp1__hero"><span class="kp1__kicker">1-minute brief</span><h2 class="kp1__ttl" id="brief-ttl">1分でわかる</h2></div>
+<ul class="kp1__keys kp1__keys--e" aria-label="要点"><li><span class="tag fdx">代償か非代償か</span><span class="fdx"><span class="kl"><b>腹水、静脈瘤出血、顕性の肝性脳症が、今または過去に1つでもあれば非代償性として扱う</b>。</span><span class="kl">日本では Child-Pugh スコア7点以上も目安にする。</span><span class="kl"><b>非代償性になった時点で移植施設への相談を始める</b>。</span></span></li><li><span class="tag fdx">腹水と感染</span><span class="fdx"><span class="kl"><b>腹水のある人が入院したら、熱がなくても穿刺する</b>。</span><span class="kl"><b>腹水の好中球が 250/mm³ 以上なら、培養を待たずに特発性細菌性腹膜炎（SBP）として治療する</b>。</span><span class="kl">アルブミンは、体液が多すぎる人には入れない。</span></span></li><li><span class="tag fdx">静脈瘤出血</span><span class="fdx"><span class="kl"><b>出血を疑ったら、輸血は Hb 7〜8 g/dL を目安に控えめにする</b>。</span><span class="kl"><b>日本で静脈瘤出血に適応がある血管作動薬はバソプレシンだけである</b>。<b>冠動脈硬化症、心不全、喘息などでは禁忌</b>なので、始める前に確かめる。</span><span class="kl">テルリプレシンは国内で承認されておらず、オクトレオチドは適応外になる。</span></span></li><li><span class="tag fdx">AKI</span><span class="fdx"><span class="kl"><b>最初に利尿薬・NSAIDs・ACE 阻害薬・ARB を中止し、感染と出血を探す</b>。</span><span class="kl">アルブミンは体液量を見てから入れる。</span><span class="kl"><b>体液が多すぎる人では、アルブミンも含めて輸液をすべて止め</b>、利尿薬か腎代替療法を考える<small class="nw">（ADQI/ICA 2024）</small>。</span></span></li><li><span class="tag fdx">肝性脳症</span><span class="fdx"><span class="kl"><b>アンモニアは、高いだけでは診断も重症度も決まらない</b>。</span><span class="kl">肝性脳症と決める前に、低血糖、頭蓋内の病変、薬、感染を除く。</span><span class="kl"><b>ラクツロースは軟便が1日2〜3回になる量に調節する</b>。</span><span class="kl">日本はリファキシミンを初発・再発とも強く推奨する<small class="nw">（2020年版、強・A）</small>。</span><span class="kl">タンパク質は原則として制限しない。</span></span></li><li><span class="tag fdx">ふだんの診療</span><span class="fdx"><span class="kl"><b>NSAIDs は避ける</b>。</span><span class="kl"><b>肝癌は、日本ではウイルス性の肝硬変なら3〜4か月ごと、非ウイルス性なら6か月ごとに、超音波と腫瘍マーカーで調べる</b><small class="nw">（肝癌診療ガイドライン2021）</small>。</span><span class="kl">米欧は6か月ごと。</span></span></li></ul>
+
+      <details class="fd fd--in"><summary><span class="fd__ttl fdx">3ステップと落とし穴（全文）</span><span class="fd__sum fdx">3ステップ（代償性か非代償性かを決める・悪くなったきっかけを探す・合併症ごとに治療しながら相談する）と、落とし穴3つ（腹水のある人の穿刺を後回しにする・体液量を見ずにアルブミンを入れる・アンモニアが高いだけで肝性脳症と決める）、話す原稿（約3分）</span></summary><div class="fd__body"><p class="kp1__lede">肝硬変では、代償性か非代償性かと、今回悪くなったきっかけの2つを最初に決める。</p>
+<ol class="kp1__flow">
+<li><span class="kp1__no">1</span><b>代償性か非代償性か</b><span>腹水、静脈瘤出血、顕性の肝性脳症が、今または過去に1つでもあれば非代償性として扱う。日本では Child-Pugh スコア7点以上も目安にする。</span></li>
+<li><span class="kp1__no">2</span><b>きっかけを探す</b><span>感染、消化管出血、飲酒、薬、脱水、電解質異常、便秘を確かめる。腹水のある人が入院したら、熱がなくても穿刺する。</span></li>
+<li><span class="kp1__no">3</span><b>合併症ごとに治療し、相談する</b><span>静脈瘤、腹水、肝性脳症をそれぞれ治療しながら、原因の治療を続ける。非代償性になった時点で移植施設への相談を始める。</span></li>
+</ol>
+
+      <div class="kp1__traps"><p class="kp1__traps-ttl">落とし穴 3つ</p><ul>
+<li>腹水のある人の穿刺を後回しにする。SBP は症状がなくても起きていることがある。</li>
+<li>クレアチニンが上がった人に、体液量を見ずにアルブミンを入れる。体液が多すぎる人では肺水腫を起こす。</li>
+<li>アンモニアが高いだけで肝性脳症と決める。低血糖や頭蓋内の出血を見逃す。</li></ul></div></div></details>
+
+      <details class="kp1__talk"><summary>話す原稿（約3分）</summary><div class="ex"><div class="ex__bar"><button type="button" class="copybtn">コピー</button></div><pre>今日は肝硬変の話をします。最初に決めたいのは2つです。代償性か非代償性か、そして今回悪くなったきっかけは何か、です。
+
+腹水、静脈瘤からの出血、はっきりした肝性脳症。このどれかが今あるか、過去に一度でもあれば、非代償性と考えます。日本では Child-Pugh スコア7点以上も目安です。非代償性になったら、合併症の治療と並行して、移植施設への相談を始めます。日本の脳死肝移植も、いまは7点から評価の対象になりました。
+
+次に、きっかけです。入院が必要なほど悪くなった人では、感染、消化管出血、お酒、薬、脱水、便秘を順に探します。腹水があれば、熱がなくても、その日のうちに穿刺してください。初めての腹水なら、血清と腹水のアルブミンの差も計算します。1.1以上なら門脈圧亢進による腹水、それより小さければ癌や結核を考えます。ただし例外もあるので、数値だけで決めません。好中球が250以上なら特発性細菌性腹膜炎として、培養を待たずに抗菌薬を始めます。INR が延びていても、穿刺の前に血漿を入れる必要は普通ありません。
+
+腹水の治療は日本と米国で違います。日本は利尿薬を少なめのままにして、早めにトルバプタンを足します。始めるときは入院です。米国や欧州は、スピロノラクトンを400ミリまで増やします。この量を日本でそのまま使わないでください。
+
+クレアチニンが上がったら、利尿薬と NSAIDs を止め、感染と出血を探します。アルブミンを入れる前に、肺と体液量を見てください。すでに水が多い人に入れると肺水腫になります。補っても戻らなければ肝腎症候群を考え、集中治療と移植の相談に進みます。日本ではノルアドレナリンを使いますが、効能の外での使用です。
+
+静脈瘤出血を疑ったら、輸血はヘモグロビン7から8を目安に控えめにします。血管作動薬と抗菌薬を先に始め、内視鏡につなぎます。日本で適応のある血管作動薬はバソプレシンだけで、テルリプレシンは未承認です。
+
+肝性脳症では、アンモニアが高いだけで決めつけないこと。低血糖や頭の中の出血を除き、きっかけを治しながら、軟便が1日2、3回になるようラクツロースを調節します。タンパク質は原則として制限しません。
+
+外来では、原因の治療を続け、肝癌を定期的に探します。ウイルス性の肝硬変なら3から4か月ごと、それ以外は6か月ごとです。痛み止めの NSAIDs は避け、寝る前に軽い補食をすすめます。
+
+一度非代償性になっても、原因を抑えれば戻る人がいます。だから原因の治療は、いつからでも始める価値があります。</pre></div></details>
+</section>
+<div class="notice"><b>このページは学習用の要約です。</b>日本の推奨は主に肝硬変診療ガイドライン2020年版（改訂第3版）による。2026年版（改訂第4版）は会員専用・書籍のため未照合。薬の適応と用量は電子添文で確かめてから使う。手術や処置の前のリスク評価は<a href="../周術期肝硬変_ACG/周術期肝硬変_ACG_周術期リスク補助ツール.html">周術期肝硬変のページ</a>にある。</div>
+<div class="fd-bar"><span class="fdx">詳しい表と解説は畳んであります</span><button type="button" class="fdx" data-fd="open">すべて開く</button><button type="button" class="fdx" data-fd="close">すべて閉じる</button></div>
+
+    <ul class="toc"><li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li><li><a href="#dx" data-short="診断"><span class="n">2</span>診断</a></li><li><a href="#sev" data-short="重症度"><span class="n">3</span>重症度と予後</a></li><li><a href="#cause" data-short="原因"><span class="n">4</span>原因の治療</a></li><li><a href="#var" data-short="静脈瘤"><span class="n">5</span>門脈圧亢進症と静脈瘤</a></li><li><a href="#asc" data-short="腹水"><span class="n">6</span>腹水</a></li><li><a href="#sbp" data-short="SBP"><span class="n">7</span>特発性細菌性腹膜炎（SBP）</a></li><li><a href="#aki" data-short="AKI"><span class="n">8</span>AKI と肝腎症候群</a></li><li><a href="#he" data-short="脳症"><span class="n">9</span>肝性脳症</a></li><li><a href="#nut" data-short="栄養"><span class="n">10</span>栄養とサルコペニア</a></li><li><a href="#drug" data-short="薬"><span class="n">11</span>薬の注意</a></li><li><a href="#coag" data-short="凝固"><span class="n">12</span>凝固と門脈血栓</a></li><li><a href="#opd" data-short="外来"><span class="n">13</span>外来で続けること</a></li><li><a href="#ref2" data-short="相談"><span class="n">14</span>専門医・移植施設への相談</a></li><li><a href="#quiz" data-short="問い"><span class="n">15</span>考えてみる</a></li><li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li></ul>
+<section class="sec" id="map"><div class="lg-secttl"><span class="lg-secttl__en">Overview</span><span class="lg-secttl__jp">全体の地図</span></div>
+<p class="why"><b>なぜ</b>同じ「肝硬変の悪化」でも、出血と感染と脳症では最初の1時間の動きが違う。日本と米欧で使える薬も違うので、先に全体を見ておく。</p>
+
+<!--FLOW:map--><figure class="fc fc--ch fc--3" id="fcMap"><figcaption class="fc__cap"><b>代償性か非代償性かを決め、合併症ごとに治療する</b><span>日本と米欧の札は、両方を並べた所。札のない箱は共通の考え方。原典にこの形の図はなく、このページの内容から作った。量と条件は各章の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">肝硬変と分かったら、原因の治療を始める</span><span class="fc__sub">ウイルス・飲酒・代謝・自己免疫</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>腹水・静脈瘤出血・顕性脳症がある？</span><small>今も過去も。日本では Child-Pugh 7点以上も目安</small></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box"><span class="fc__t">代償性</span><span class="fc__sub">非代償を防ぐ。静脈瘤と肝癌を定期的に調べる</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">非代償性</span><span class="fc__sub">合併症の治療と一緒に、移植施設への相談を始める</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">今回悪くなったきっかけを探す</span><span class="fc__sub">感染・出血・飲酒・薬・脱水・便秘。なければ肝癌と門脈血栓も</span></div></div><div class="fc__fork3" aria-hidden="true"><i></i><i></i><i></i></div><div class="fc__cols"><div class="fc__col fc__col--var"><p class="fc__head">静脈瘤<small>いま出血しているかで分かれる</small></p><div class="fc__q"><span>吐血・黒色便・急な貧血がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">輸血は Hb 7〜8 g/dL を目安に</span><span class="fc__sub">入れすぎない</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">疑った時点で薬を始める</span><span class="fc__sub"><span class="cty2"><i class="cty">日本</i><span>適応はバソプレシンだけ。抗菌薬は適応外</span></span><span class="cty2"><i class="cty cty--k">米欧</i><span>血管作動薬と抗菌薬</span></span></span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">内視鏡で止める</span><span class="fc__sub"><span class="cty2"><i class="cty">日本</i><span>時間の記載なし</span></span><span class="cty2"><i class="cty cty--k">米欧</i><span>12時間以内（ASGE は24時間以内）</span></span></span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">初めての出血を防ぐ</span><span class="fc__sub"><span class="cty2"><i class="cty">日本</i><span>F2 以上か RC2 以上なら内視鏡治療</span></span><span class="cty2"><i class="cty cty--k">米欧</i><span>門脈圧が高い人、腹水と静脈瘤がある人に β遮断薬</span></span></span></div></div></div></div></div></div><div class="fc__col fc__col--asc"><p class="fc__head">腹水<small>穿刺の結果で分かれる</small></p><div class="fc__box"><span class="fc__t">穿刺する</span><span class="fc__sub">初めての腹水と、腹水のある人の入院時</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>好中球が 250/mm³ 以上？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">SBP としてすぐ抗菌薬</span><span class="fc__sub">培養の結果を待たない。アルブミンも併用</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">腎機能を毎日みる</span><span class="fc__sub">Cr が上がれば AKI・肝腎症候群へ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">減塩と利尿薬</span><span class="fc__sub"><span class="cty2"><i class="cty">日本</i><span>少量のまま、早めにトルバプタン</span></span><span class="cty2"><i class="cty cty--k">米欧</i><span>スピロノラクトンを増やす</span></span></span></div><div class="fc__arrow"><span>効かない・使えない</span></div><div class="fc__box"><span class="fc__t">大量穿刺＋アルブミン</span><span class="fc__sub"><span class="cty2"><i class="cty">日本</i><span>CART も提案</span></span><span class="cty2"><i class="cty cty--k">米欧</i><span>TIPS を早めに相談</span></span></span></div></div></div></div></div></div><div class="fc__col fc__col--he"><p class="fc__head">肝性脳症<small>ほかの病気を除いてから治療する</small></p><div class="fc__q"><span>ほかの病気で説明できる？</span><small>低血糖、頭の中の病気、薬。アンモニアが正常なら特に疑う</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">その病気を治療する</span><span class="fc__sub">肝性脳症と決めつけない</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">きっかけを探して治す</span><span class="fc__sub">感染・出血・便秘・脱水・電解質・薬</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">ラクツロースなど</span><span class="fc__sub">軟便が1日2〜3回になる量に</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">リファキシミン</span><span class="fc__sub"><span class="cty2"><i class="cty">日本</i><span>初発・再発とも強く推奨</span></span><span class="cty2"><i class="cty cty--k">米欧</i><span>再発で追加（強）。米国は急性期の併用も提案</span></span></span></div></div></div></div></div></div></div><p class="fc__foot"><strong>読み方</strong>　3つの列は、代償性の人にも関係する（静脈瘤の予防）。1人に2つ以上重なることが多いので、当てはまる列を全部見る。日本の治療の推奨は肝硬変診療ガイドライン2020年版による。2026年版は未照合。</p></figure><!--/FLOW:map-->
+</section>
+<section class="sec sec--fold" id="dx">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Diagnosis</span><span class="lg-secttl__jp">診断</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>血小板の低下と</i><i>FIB-4 の上昇で疑い、</i><i>肝硬度で確かめる</i></span><span class="qk__s">AST・ALT が正常でも肝硬変は否定できない。原因は1つ見つけても止まらずに調べる。</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(3,minmax(0,1fr))"><span class="h"></span><span class="h">低い</span><span class="h">中間</span><span class="h">高い</span><span class="l">FIB-4（日本 MASLD）</span><span class="c qk--ok">1.3 未満（66歳以上は 2.0 未満）</span><span class="c qk--warn">1.3〜2.67（66歳以上は 2.0〜2.67）</span><span class="c qk--bad">2.67 超は専門医へ</span><span class="l">肝硬度（Baveno VIII）</span><span class="c qk--ok">10 kPa 未満で、ほかに疑う所見がない</span><span class="c qk--warn">10〜15 kPa</span><span class="c qk--bad">15 kPa 超は強く疑う</span></span><span class="qk__lg">緑＝可能性が低い、橙＝次の検査で確かめる、赤＝高リスク。FIB-4 は MASLD、肝硬度は高度の線維化から肝硬変までが対象</span></span></span><span class="qk__in"><b>開くと</b>疑う所見、病気ごとの境目、原因の検査の表</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>代償性の肝硬変は症状がなく、肝機能の数値も目立たない。合併症が出る前に見つけると、原因の治療で進行を止められる。</p>
+<div class="box"><ul class="kp"><li><b>血小板の低下と FIB-4 の上昇で疑い、肝硬度で確かめる</b>。AST・ALT が正常でも肝硬変は否定できない。</li>
+<li><b>FIB-4 は年齢で境目が変わる</b>。日本の MASLD 診療ガイドライン2026では 1.3 未満（66歳以上は 2.0 未満）が低リスク、2.67 を超えれば高リスクで専門医へ。</li>
+<li><b>肝硬度が 15 kPa を超えると、進行した慢性肝疾患（高度の線維化から肝硬変まで）を強く疑う</b>（Baveno VIII）。10 kPa 未満で、ほかに疑う所見がなければ、進行した慢性肝疾患は考えにくい。</li>
+<li><b>肝生検は、原因が決まらないときと検査が食い違うときに考える</b>。画像や合併症で肝硬変が明らかなら、診断のためだけには要らない。</li>
+<li><b>原因は1つ見つけても止まらずに調べる</b>。ウイルス、飲酒、代謝異常は重なることが多い。</li>
+</ul></div>
+<details class="more"><summary>くわしく：疑う所見、FIB-4 と肝硬度の境目、原因の検査</summary><div><div class="tbl-wrap"><table class="tbl"><caption>肝硬変を疑う所見</caption><thead><tr><th>見る所</th><th>所見</th></tr></thead><tbody><tr><td>診察</td><td>クモ状血管腫、手掌紅斑、女性化乳房、黄疸、腹水、脾腫、腹壁静脈の怒張、下腿浮腫、かゆみ</td></tr><tr><td>血液</td><td>血小板減少、アルブミン低下、PT 延長、ビリルビン上昇</td></tr><tr><td>画像</td><td>肝表面の凹凸、左葉の腫大、脾腫、側副血行路、腹水</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption>FIB-4 と血小板（日本は MASLD 診療ガイドライン2026）</caption><thead><tr><th>区分</th><th>日本</th><th>米国・欧州（NAFLD・MASLD）</th><th>次にすること（日本）</th></tr></thead><tbody><tr><td>低い</td><td class="ok">FIB-4 1.3 未満（66歳以上は 2.0 未満）、血小板 20万超</td><td>1.3 未満</td><td>毎年、FIB-4 と血小板を測り直す</td></tr><tr><td>中間</td><td class="warn">FIB-4 1.3〜2.67（66歳以上は 2.0〜2.67）、血小板 15〜20万</td><td>1.3〜2.67：肝硬度か、特許の血清検査へ</td><td>M2BPGi、IV型コラーゲン7S、オートタキシン、ELF などで2次評価。血小板 20万未満は専門医への紹介の目安でもある</td></tr><tr><td>高い</td><td class="bad">FIB-4 2.67 超、血小板 15万未満</td><td>2.67 以上</td><td>専門医で肝硬度。AST・ALT が上がり続ける人も専門医へ</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>低リスク<i class="warn"></i>中間<i class="bad"></i>高リスク（日本の列）</p>
+<div class="tbl-wrap"><table class="tbl"><caption>肝硬度（トランジェントエラストグラフィ。空腹で測る）</caption><thead><tr><th>病気・目的</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>C型</td><td>肝硬変 9.2〜17.3 kPa（2020年版）</td><td>病気を問わず、進行した慢性肝疾患（高度の線維化から肝硬変まで）を、10 kPa 未満は否定的、10〜15 kPa は疑い、15 kPa 超は強く疑う（Baveno VIII、LoE 3・強）。10 kPa 以上なら、測り直すか別の検査で確かめる</td></tr><tr><td>B型</td><td>肝硬変 9.4〜16.0 kPa（2020年版）</td><td>同じ</td></tr><tr><td>アルコール性</td><td>肝硬変 12.5 kPa（2020年版）</td><td>同じ</td></tr><tr><td>MASLD</td><td>F3 は 8 kPa で除外、12 kPa で確定（MASLD GL2026）</td><td>同じ</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption>原因の検索（重なりを前提に出す）</caption><thead><tr><th>原因</th><th>検査・問診</th></tr></thead><tbody><tr><td>B型・C型肝炎</td><td>HBs 抗原、HBc 抗体、HCV 抗体。陽性なら HBV DNA、HCV RNA</td></tr><tr><td>アルコール</td><td>量と期間、AUDIT-C、最後に飲んだ日</td></tr><tr><td>MASLD</td><td>肥満、2型糖尿病、脂質異常症、高血圧</td></tr><tr><td>自己免疫</td><td>IgG、抗核抗体（自己免疫性肝炎）。IgM、抗ミトコンドリア抗体（原発性胆汁性胆管炎）</td></tr><tr><td>若い人・家族歴</td><td>セルロプラスミン（ウィルソン病）、フェリチンとトランスフェリン飽和度（ヘモクロマトーシス）</td></tr><tr><td>うっ血・血管</td><td>心不全、収縮性心膜炎、バッド・キアリ症候群を、心エコーと肝静脈のドプラでみる</td></tr></tbody></table></div>
+<p class="derived">日本の2020年版は、肝硬変の診断に使う FIB-4 の境目を書いていない。上の日本の列は MASLD の線維化を拾う値で、ウイルス性や飲酒の人にそのまま当てはめない。肝硬度は、腹水・肥満・炎症・うっ血があると正しく測れないことがある（2020年版）。原因の検査の表は一般的な組み合わせで、2020年版は「それぞれの疾患に特有な検査が必要」とだけ書く。MASLD での肝生検は必須ではなく、治療対象の MASH の確定、非侵襲検査の食い違い、ほかの肝疾患との鑑別で価値がある（MASLD GL2026）。健診では ALT 30 U/L 超がかかりつけ医を受診する目安になる（奈良宣言2023）。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="sev">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Severity</span><span class="lg-secttl__jp">重症度と予後</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>非代償の既往があれば、</i><i>点数が低くても</i><i>非代償性として扱う</i></span><span class="qk__s">日本の2020年版の一般的な分け方。症状のない静脈瘤や脾腫だけなら、まだ代償性。</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">5〜6点</b><span>Child-Pugh A。1年生存 95%</span><b class="qk--warn">7〜9点</b><span>B。1年生存 80%。7点から脳死肝移植の評価の対象</span><b class="qk--bad">10〜15点</b><span>C。1年生存 45%</span></span><span class="qk__lg">色は1年生存（2020年版の引用）。緑＝高い、橙＝中くらい、赤＝低い</span></span></span><span class="qk__in"><b>開くと</b>Child-Pugh の付け方と流れ図、MELD、ACLF の定義、再代償の表</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>同じ肝硬変でも、代償性なら合併症の予防が中心で、非代償性なら移植の相談が要る。ACLF では日単位で臓器が悪くなる。</p>
+<div class="box"><ul class="kp"><li><b>非代償の既往があれば、今の点数が低くても非代償性として扱う</b>（日本の2020年版。明確な定義はないとしたうえで、一般的な分け方として示す）。</li>
+<li><b>症状のない静脈瘤や脾腫だけなら、まだ代償性</b>（2020年版）。画像でだけ見える腹水と不顕性の脳症も、非代償に数えない（Baveno VIII）。</li>
+<li><b>Child-Pugh と MELD に、腎障害・感染症・低ナトリウム血症の有無を足して予後をみる</b>（日本、強い推奨・A）。</li>
+<li><b>急に黄疸と凝固障害が進んだら ACLF を考える</b>。定義は資料で違うが、日本と世界合意2026 はビリルビン 5 mg/dL 以上を条件に含む。</li>
+<li><b>非代償性でも、原因を抑えると代償性に戻る人がいる</b>。戻っても肝癌のサーベイランスは続ける（Baveno VIII、LoE 2・強）。</li>
+</ul></div>
+<!--FLOW:sev--><figure class="fc fc--ch" id="fcSev"><figcaption class="fc__cap"><b>非代償の既往があれば、点数が低くても非代償性</b><span>日本は点数と既往、国際は起きた出来事で分ける。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（肝硬変GL 2020）</p><div class="fc__qrow"><div class="fc__q"><span>28日以内に急に悪くなり、T-Bil 5.0 以上？</span><small>かつ INR 1.5 以上か PT 40% 以下</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">ACLF を考える</span><span class="fc__sub">Child-Pugh 5〜9点だった人が対象</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__qrow"><div class="fc__q"><span>非代償の既往か治療歴がある？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">非代償性</span><span class="fc__sub">今の点数が低くても</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">Child-Pugh スコア（日本の表）</span><span class="fc__sub"><span class="cpw"><table class="cp"><thead><tr><th></th><th>1点</th><th>2点</th><th>3点</th></tr></thead><tbody><tr><th>脳症</th><td>なし</td><td>Ⅰ・Ⅱ度</td><td>Ⅲ度以上</td></tr><tr><th>腹水</th><td>なし</td><td>軽度</td><td>中等度以上</td></tr><tr><th>T-Bil<br>mg/dL</th><td>2 未満</td><td>2〜3</td><td>3 超</td></tr><tr><th>Alb<br>g/dL</th><td>3.5 超</td><td>2.8〜3.5</td><td>2.8 未満</td></tr><tr><th>PT 活性<br>INR</th><td>70% 超<br>1.7 未満</td><td>40〜70%<br>1.7〜2.3</td><td>40% 未満<br>2.3 超</td></tr></tbody></table></span></span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>Child-Pugh は合計何点？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>5〜6点</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">代償性</span><span class="fc__sub">症状のない静脈瘤や脾腫だけなら代償性</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>7点以上</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">非代償性</span><span class="fc__sub">脳死肝移植の適応評価の対象になる点数</span></div></div></div></div></div><p class="fc__foot">Child-Pugh は5項目を足す（合計5〜15点）。脳症は犬山分類。原発性胆汁性胆管炎などの胆汁うっ滞では、T-Bil 4.0 未満を1点、10.0 以上を3点にする。2020年版は、非代償性に「明確な指針は示されていない」としたうえで、Child-Pugh 7点以上か、非代償の既往・治療歴のある人とするのが一般的と書く。ACLF は、飲酒、感染、消化管出血、原疾患の増悪などの増悪要因が加わった場合。2020年版では診断基準（案）で、2022年に正式な基準になった（抄録で確認）。2026年版は未照合。</p></div><div class="fc__col fc__col--us fc__trunk"><p class="fc__head">国際（Baveno VIII・世界合意 2026）</p><div class="fc__qrow"><div class="fc__q"><span>急に悪くなり、Bil 5 以上かつ INR 1.5 以上？</span></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box"><span class="fc__t">ACLF（世界合意）</span> <span class="fc__cls">B1</span><span class="fc__sub">肝臓以外の臓器の障害もあるとき</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__q"><span>腹水・静脈瘤出血・顕性脳症がある？</span><small>今も過去も</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">代償性</span><span class="fc__sub">肝硬度で門脈圧の高さを推定する</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">非代償性</span><span class="fc__sub">1つでも起きたら移植施設に紹介</span></div></div></div></div></div><p class="fc__foot">Bil と INR を満たしても肝臓以外の臓器障害がなければ、下の問いへ進む。画像だけで分かる腹水と、不顕性の脳症は、非代償に数えない（Baveno VIII 3.4）。脳症は West Haven II 度以上を数える。ACLF の定義は資料で違い、欧州の EASL-CLIF はビリルビンの条件を必須にしない。下の表に並べた。移植施設への紹介は米国（AASLD/AST 2026、強・レベル4）。</p></div></div></figure><!--/FLOW:sev-->
+<details class="more"><summary>くわしく：Child-Pugh と MELD の予後、ACLF の定義、再代償</summary><div><div class="tbl-wrap"><table class="tbl"><caption>Child-Pugh と MELD からみた予後（2020年版が引用した数字）</caption><thead><tr><th>指標</th><th>区分</th><th>予後</th></tr></thead><tbody><tr><td>Child-Pugh</td><td>A（5〜6点）</td><td class="ok">1年生存 95%</td></tr><tr><td>Child-Pugh</td><td>B（7〜9点）</td><td class="warn">1年生存 80%</td></tr><tr><td>Child-Pugh</td><td>C（10〜15点）</td><td class="bad">1年生存 45%</td></tr><tr><td>MELD</td><td>9 未満</td><td class="ok">3か月死亡 1.9%</td></tr><tr><td>MELD</td><td>10〜19</td><td class="ok">3か月死亡 6.0%</td></tr><tr><td>MELD</td><td>20〜29</td><td class="warn">3か月死亡 19.6%</td></tr><tr><td>MELD</td><td>30〜39</td><td class="bad">3か月死亡 52.6%</td></tr><tr><td>MELD</td><td>40 以上</td><td class="bad">3か月死亡 71.3%</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>低い<i class="warn"></i>中くらい<i class="bad"></i>高い死亡リスク</p>
+<p class="derived">MELD は Cr・ビリルビン・INR から計算し、米国の MELD 3.0 は性別・Na・アルブミンも使う。計算は<a href="../周術期肝硬変_ACG/周術期肝硬変_ACG_周術期リスク補助ツール.html">周術期肝硬変のページ</a>でできる。</p>
+<div class="tbl-wrap"><table class="tbl"><caption>ACLF（慢性肝不全の急性増悪）の定義</caption><thead><tr><th>資料</th><th>対象</th><th>条件</th></tr></thead><tbody><tr><td>日本（2020年版の案。2022年に正式な基準）</td><td>Child-Pugh 5〜9点の肝硬変に、飲酒・感染・消化管出血・原疾患の増悪などが加わった人</td><td>28日以内に、INR 1.5 以上または PT 活性 40% 以下、かつ総ビリルビン 5.0 mg/dL 以上</td></tr><tr><td>世界合意 2026（AASLD・EASL・APASL など）</td><td>進行した慢性肝疾患</td><td>ビリルビン 5 mg/dL 以上かつ INR 1.5 以上に、肝臓以外の臓器の障害・不全が加わる</td></tr><tr><td>EASL-CLIF（欧州）</td><td>肝硬変の急性の非代償</td><td>臓器不全の数で決める。腎不全（Cr 2 mg/dL 以上）は1つでも ACLF。肝不全はビリルビン 12 mg/dL 以上</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption>再代償とみなす条件（Baveno VIII。全部そろう）</caption><thead><tr><th>条件</th><th>中身</th></tr></thead><tbody><tr><td>原因</td><td>取り除けた、または抑えられている</td></tr><tr><td>腹水・脳症</td><td>利尿薬なしで画像上の腹水がない。ラクツロースやリファキシミンなしで脳症がない</td></tr><tr><td>出血</td><td>静脈瘤から再出血していない（β遮断薬は続けていてよい）</td></tr><tr><td>期間</td><td>上の3つが続けて6か月を超える</td></tr><tr><td>肝機能</td><td>Child-Pugh A5・A6 相当まで戻る</td></tr></tbody></table></div>
+<p class="derived">TIPS のあとに腹水や出血がなくなっただけでは、再代償としない（Baveno VIII）。戻った人も6か月ごとに診る。日本の国内報告では、ACLF の誘因は飲酒 45.9%、細菌感染 23.9% だった（2020年版の引用）。2020年版に再代償の記載はなく、治療で症状が消えた人も非代償性に入れる。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="cause">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Etiology</span><span class="lg-secttl__jp">原因の治療</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>原因の治療は、</i><i>非代償性になった後でも</i><i>遅くない</i></span><span class="qk__s">C型の非代償性で Child-Pugh 13〜15点なら、治療するかを肝臓専門医が決める。C型はウイルスが消えた後も、肝癌のサーベイランスを続ける（2020年版、強・A）。</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">代償性</span><span class="h">非代償性</span><span class="l">B型（DNA 陽性）</span><span class="c qk--ok">核酸アナログ</span><span class="c qk--warn">核酸アナログを生涯。インターフェロンは禁忌</span><span class="l">C型</span><span class="c qk--ok">3つの組み合わせから12週</span><span class="c qk--warn">ソホスブビル・ベルパタスビル12週だけ</span><span class="l">アルコール</span><span class="c qk--ok">断酒</span><span class="c qk--warn">断酒。ジスルフィラムとシアナミドは重篤な肝機能障害で禁忌</span></span><span class="qk__lg">日本の推奨と承認。緑＝標準の治療、橙＝使える薬が限られる・禁忌がある</span></span></span><span class="qk__in"><b>開くと</b>原因ごとの薬と、使えない薬の表</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>線維化を進めている原因を止めることが、非代償への進行と肝癌を減らす一番の治療になる。非代償性になった後でも遅くない。</p>
+<div class="box"><ul class="kp"><li><b>B型は HBV DNA が陽性なら、ALT や DNA 量にかかわらず治療する</b>（日本の第6版、レベル6・グレードB）。非代償性では核酸アナログを生涯続けるのが基本で、インターフェロンは禁忌。</li>
+<li><b>C型は非代償性も治療の対象になる</b>（日本の第8.5版）。非代償性で使えるのはソホスブビル・ベルパタスビル12週で、プロテアーゼ阻害薬を含む薬は禁忌。</li>
+<li><b>アルコール性は減酒でなく断酒を目標にする</b>。効果が出るまで少なくとも1.5年ほど続ける必要があるという報告がある（2020年版）。</li>
+<li><b>代謝の治療は減量と運動が土台になる</b>。体重の 5% 以上で脂肪が、10% 以上で線維化がよくなる（MASLD GL2026）。腹水や筋肉の減少がある人に、減量を急がせない。</li>
+<li><b>原因を治した後も肝癌は起きる</b>。C型はウイルスが消えた後もサーベイランスを続ける（2020年版、強・A）。</li>
+</ul></div>
+<details class="more"><summary>くわしく：原因ごとの薬と、肝硬変で使えない薬</summary><div><div class="tbl-wrap"><table class="tbl"><caption>原因の治療（日本の推奨と承認）</caption><thead><tr><th>原因</th><th>代償性</th><th>非代償性</th></tr></thead><tbody><tr><td>B型（日本 第6版）</td><td class="ok">核酸アナログ（エンテカビル、テノホビル2剤）が第一選択（レベル1b・A）</td><td class="ok">核酸アナログを生涯続ける。インターフェロンは禁忌。MELD が高い人で乳酸アシドーシスの報告がある</td></tr><tr><td>C型（日本 第8.5版）</td><td class="ok">ソホスブビル・レジパスビル、グレカプレビル・ピブレンタスビル、ソホスブビル・ベルパタスビルのどれかを12週（レベル1a・A）</td><td class="warn">ソホスブビル・ベルパタスビル12週（レベル2a・B）。Child-Pugh 13〜15点は安全性が確かめられておらず、治療するかは肝臓専門医が決める</td></tr><tr><td>アルコール</td><td class="ok">断酒。アカンプロサートは肝の禁忌がない（重い腎機能障害は禁忌）</td><td class="warn">断酒。ジスルフィラムとシアナミドは「重篤な肝機能障害」で禁忌。ナルメフェンは減酒の薬で、Child-Pugh C は1日 10 mg まで。オピオイドを使用中・中止後1週間以内は禁忌</td></tr><tr><td>MASLD</td><td class="warn">減量、運動（週150分以上）、糖尿病・脂質・血圧の治療。セマグルチド（ウゴービ）は、肝硬変がなく、中等度か高度の線維化がある MASH に限り承認</td><td class="warn">栄養と筋肉を優先する。メトホルミンは重度の肝機能障害と過度の飲酒で禁忌</td></tr><tr><td>自己免疫性肝炎</td><td class="ok">活動性ならステロイドを提案（弱・B、2020年版）</td><td class="warn">感染に注意し、移植の相談と並行する</td></tr><tr><td>原発性硬化性胆管炎</td><td class="warn">ウルソデオキシコール酸は、効果が定まっていないことを理解したうえで個々に考慮（強さなし・C）。ステロイドは投与しない（強・A、2020年版）</td><td class="warn">同じ。移植の相談と並行する</td></tr><tr><td>原発性胆汁性胆管炎</td><td class="ok">ウルソデオキシコール酸 600 mg/日を提案（弱・B、2020年版）</td><td class="warn">移植の相談と並行する</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<p class="derived">C型の薬はどれも、始める前に HBV の感染と既往感染を確かめる（再活性化のため）。ソホスブビルを含む薬は、日本では eGFR 30 未満と透析で禁忌。米国の ACG 2024 はジスルフィラムをアルコール性肝疾患のどの段階でも使わないよう提案し、Baveno VIII は減酒より完全な断酒を勧める（LoE 2・強）。SGLT2 阻害薬と GLP-1 受容体作動薬は、承認された適応があれば代償性で使える（Baveno VIII、LoE 3・強）。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="var">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Portal hypertension & varices</span><span class="lg-secttl__jp">門脈圧亢進症と静脈瘤</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>出血を疑ったら、</i><i>輸血は控えめに、</i><i>薬を先に始めて内視鏡へ</i></span><span class="qk__s">輸血は Hb 7〜8 g/dL を目安にし、心血管疾患や続く出血、不安定な人では個別に決める。バソプレシンは冠動脈硬化症、心不全、喘息などで禁忌。</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国・欧州・国際</span><span class="l">予防の内視鏡治療</span><span class="c qk--ok">F2 以上か RC2 以上</span><span class="c qk--warn">β遮断薬を使えない人に</span><span class="l">予防の β遮断薬</span><span class="c qk--warn">提案（弱・B）。保険適用外</span><span class="c qk--ok">門脈圧が高い代償性の人、腹水と静脈瘤がある人</span><span class="l">血管作動薬</span><span class="c qk--warn">適応はバソプレシンだけ</span><span class="c qk--ok">テルリプレシン、オクトレオチドなど</span><span class="l">抗菌薬</span><span class="c qk--warn">提案（弱・B）。保険適用外</span><span class="c qk--ok">第3世代セフェム</span><span class="l">TIPS</span><span class="c qk--warn">保険適用外（2020年版）</span><span class="c qk--ok">再出血の危険が高い人に72時間以内</span></span><span class="qk__lg">緑＝標準の治療、橙＝条件や制限がある（保険適用外を含む）</span></span></span><span class="qk__in"><b>開くと</b>しくみの模式図、出血の流れ図、内視鏡を省ける人、β遮断薬の量と中止、TIPS の条件</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>静脈瘤は破れるまで症状がない。門脈圧の高い人を先に見つけて初めての出血を防ぎ、出血したら輸血を控えめにして止血につなぐ。</p>
+<div class="box"><ul class="kp"><li><b>日本では、F2 以上か、赤い所見（RC サイン）が RC2 以上の静脈瘤に予防の内視鏡治療をする</b>（日本消化器内視鏡学会 2006）。F1 でも RC サイン陽性なら適応と2020年版は紹介する。</li>
+<li><b>米欧は、門脈圧が高い代償性の人と、腹水と静脈瘤がある人に、まず β遮断薬を使う</b>。Baveno VIII は、飲んでいる代償性の人にスクリーニング内視鏡は要らないとする（LoE 2）。日本では静脈瘤の予防に保険適用がない。</li>
+<li><b>β遮断薬は、収縮期血圧 90 mmHg 未満か平均血圧 65 mmHg 未満が続くとき、肝腎症候群のときに減らすか中止する</b>（Baveno VIII、LoE 2・強）。血圧と腎機能が戻れば再開する。</li>
+<li><b>出血を疑ったら、輸血は Hb 7〜8 g/dL を目安に控えめにする</b>。日本の輸血療法実践ガイド2026（1A）と Baveno VIII（LoE 2・強）で同じ。</li>
+<li><b>日本で静脈瘤出血に適応がある血管作動薬はバソプレシンだけである</b>。冠動脈硬化症、心不全、喘息などでは禁忌なので、始める前に確かめる。テルリプレシンは国内で承認されておらず、オクトレオチドは適応外になる。</li>
+</ul></div>
+<figure class="dgm mcf" id="dgmMech"><figcaption><b>門脈圧が上がり、血管が広がり、腎臓が水をためる</b><span>模式図（実際の縮尺ではない）。肝硬変診療ガイドライン2020 の本文と、AASLD 2024 の図2の説明をもとにこのページで描いた</span></figcaption><div class="mcf__g"><svg class="mc" viewBox="0 0 360 366" role="img" aria-label="肝臓の線維化で門脈圧が上がり、静脈瘤と脾腫ができ、内臓の血管が広がって腎臓がナトリウムと水をため、腹水と肝腎症候群に至る模式図"><path class="mc-asc" d="M12 318C60 306 100 328 150 316S250 306 348 318V356H12z"/><path class="mc-liver" d="M22 92C20 60 60 44 104 46C142 48 176 54 186 70C178 92 150 98 132 112C108 130 84 146 58 144C34 142 24 118 22 92z"/><circle class="mc-nod" cx="46" cy="84" r="9"/><circle class="mc-nod" cx="70" cy="70" r="8"/><circle class="mc-nod" cx="66" cy="98" r="10"/><circle class="mc-nod" cx="92" cy="84" r="9"/><circle class="mc-nod" cx="96" cy="62" r="7"/><circle class="mc-nod" cx="118" cy="72" r="8"/><circle class="mc-nod" cx="112" cy="98" r="8"/><circle class="mc-nod" cx="142" cy="68" r="7"/><circle class="mc-nod" cx="48" cy="118" r="9"/><circle class="mc-nod" cx="78" cy="124" r="8"/><path class="mc-pv" d="M190 236C190 190 176 150 136 108"/><path class="mc-pv mc-pv--s" d="M306 122C270 160 220 168 184 164"/><path class="mc-stom" d="M214 8V66C214 84 206 90 210 112C216 142 268 146 278 112C284 88 262 72 236 72C230 72 230 66 230 60V8z"/><path class="mc-pv mc-pv--s" d="M176 146C196 132 204 104 222 80"/><path class="mc-varix" d="M222 78C214 66 230 60 220 50C212 42 232 36 222 26C216 20 226 14 222 8"/><path class="mc-spleen" d="M312 78C336 72 352 92 346 120C340 146 316 150 308 130C300 112 300 84 312 78z"/><path class="mc-gut" d="M150 262C150 240 176 240 176 262S202 284 202 262S228 240 228 262S254 284 254 262"/><path class="mc-kid" transform="translate(120 0) scale(-1 1)" d="M46 214C70 206 84 226 78 250C74 272 48 276 40 260C36 248 54 244 50 234C46 228 38 222 46 214z"/><path d="M23 40a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z" class="mc-n"/><text x="34" y="44.8" class="mc-k">1</text><text x="50" y="45" class="mc-t">肝臓</text><path d="M139 172a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z" class="mc-n"/><text x="150" y="176.8" class="mc-k">2</text><text x="134" y="177" class="mc-t" text-anchor="end">門脈</text><path d="M237 30a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z" class="mc-n"/><text x="248" y="34.8" class="mc-k">3</text><text x="264" y="35" class="mc-t">静脈瘤</text><text x="328" y="66" class="mc-t" text-anchor="middle">脾臓</text><path d="M265 240a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z" class="mc-n"/><text x="276" y="244.8" class="mc-k">4</text><text x="292" y="245" class="mc-t">腸の血管</text><path d="M89 214a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z" class="mc-n"/><text x="100" y="218.8" class="mc-k">5</text><text x="60" y="292" class="mc-t" text-anchor="middle">腎臓</text><path d="M169 338a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z" class="mc-n"/><text x="180" y="342.8" class="mc-k">6</text><text x="196" y="343" class="mc-t">腹水</text><path d="M11 240a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z" class="mc-n"/><text x="22" y="244.8" class="mc-k">7</text></svg><ol><li><b>線維化と結節で、肝臓の中を血が流れにくくなる</b><span>原因の治療がここに効く。早く始めるほど、非代償から戻る見込みがある。</span></li><li><b>門脈圧が上がる</b><span>肝静脈圧較差 10 mmHg 以上が、合併症が出始める目安になる。</span></li><li><b>血が脇道に逃げ、静脈瘤と脾腫ができる</b><span>β遮断薬は圧を下げ、内視鏡治療は静脈瘤をつぶす。脇道は脳症の原因にもなる。</span></li><li><b>内臓の血管が広がり、動脈を満たす血が足りなくなる</b><span>血管収縮薬とアルブミンは、ここを戻す治療である。</span></li><li><b>腎臓が脱水と受け取り、ナトリウムと水をためる</b><span>減塩と利尿薬がここに効く。</span></li><li><b>たまった水が腹水になる</b><span>穿刺で抜くと循環が崩れやすいので、多く抜くときはアルブミンを入れる。</span></li><li><b>さらに進むと腎臓の血管が縮み、肝腎症候群になる</b><span>NSAIDs や出血、感染は、この段階へ押し進める。</span></li></ol></div></figure>
+<!--FLOW:bleed--><figure class="fc fc--ch" id="fcBleed"><figcaption class="fc__cap"><b>輸血を控えめにしながら、薬を先に始めて内視鏡へ</b><span>このページは最初の対応まで。日本と米欧の大きな違いは、使える血管作動薬と TIPS。</span></figcaption><div class="fc__entry"><div class="fc__box"><span class="fc__t">静脈瘤出血を疑う</span><span class="fc__sub">肝硬変が分かっている、または疑う人の吐血・黒色便</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">同時に始める</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">気道と循環</span><span class="fc__sub"><span class="addrs">活動性の吐血・意識障害なら、内視鏡の前に挿管<br>循環が不安定なら、時間を待たず早く内視鏡へ</span></span></div><div class="fc__box"><span class="fc__t">輸血</span><span class="fc__sub"><span class="addrs">Hb 7〜8 g/dL を目安に<br>心血管疾患、続く出血、不安定なら個別に</span></span></div><div class="fc__box"><span class="fc__t">凝固の補正</span><span class="fc__sub"><span class="addrs">トラネキサム酸は使わない（国際）<br>INR を直すだけの FFP は入れない</span></span></div></div></div><div class="fc__fork"><span>薬と内視鏡は<em>（日本・米欧それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（肝硬変GL 2020・電子添文）</p><div class="fc__box"><span class="fc__t">血管作動薬</span><span class="fc__sub">適応があるのはバソプレシンだけ</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">予防の抗菌薬</span> <span class="fc__cls">弱・B</span><span class="fc__sub">合意率73%。保険適用外</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>内視鏡で見つかった場所は？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>食道</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">EVL か EIS で止める</span><span class="fc__sub">時間の目標は記載なし</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>胃穹窿部</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">シアノアクリレート注入</span><span class="fc__sub">または S-B チューブで圧迫</span></div><div class="fc__arrow"><span>止血したら</span></div><div class="fc__box"><span class="fc__t">BRTO</span> <span class="fc__cls">弱・C</span><span class="fc__sub">孤立性胃静脈瘤の再出血を防ぐ</span></div></div></div></div></div><p class="fc__foot">2020年版が使用を提案する血管作動薬はテルリプレシン・オクトレオチドなど（弱・B）で、どちらも日本では保険で使えない。バソプレシンは電子添文の適応による。2020年版は輸血の目標と内視鏡までの時間を書いていない。輸血の目安は輸血療法実践ガイド2026（消化管出血、1A）による。同じガイドは、活動性出血では血小板 5万/µL 以上の維持を目標に輸血するとし（2D）、国際の推奨と違う。急性の食道静脈瘤出血に EVL か EIS を選ぶ推奨文は見つからず、再発予防の推奨（CQ4-5）と国際の推奨から置いた。止まらないときの TIPS は、2020年版が保険適用外とし、2026年度の医科点数表にも項目がない。2026年版は未照合。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際・米国（Baveno VIII・AASLD 2024・ASGE 2026）</p><div class="fc__box"><span class="fc__t">血管作動薬を2〜5日</span> <span class="fc__cls">LoE 1・強</span><span class="fc__sub">止血して β遮断薬を始めれば24時間も可</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">来院時から予防の抗菌薬</span> <span class="fc__cls">LoE 1・強</span><span class="fc__sub">第3世代セフェム。米国は最長5日</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>12時間以内の内視鏡で止まった？</span><small>食道静脈瘤と、噴門部小弯の胃静脈瘤（GOV1）</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">再出血の危険が高ければ TIPS</span> <span class="fc__cls">LoE 1・強</span><span class="fc__sub">72時間以内。条件は表へ</span></div><div class="fc__arrow"><span>ほかの人は</span></div><div class="fc__box"><span class="fc__t">β遮断薬＋EVL</span> <span class="fc__cls">LoE 1・強</span><span class="fc__sub">再出血を防ぐ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">被覆金属ステントでつなぐ</span> <span class="fc__cls">LoE 4・強</span><span class="fc__sub">食道静脈瘤で。バルーンより優先</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">救済の TIPS</span> <span class="fc__cls">LoE 2・強</span></div></div></div></div></div><p class="fc__foot">胃穹窿部の静脈瘤（GOV2・IGV1）はこの枝に入らない。組織接着剤などで止血し、できるだけ早く TIPS±塞栓を考える（下の表）。内視鏡までの時間は、ASGE 2026 では24時間以内。循環が不安定なら時間を待たず、できるだけ早く行う（LoE 5・強）。抗菌薬の LoE 1・強は「来院時から予防の抗菌薬を使う」ことに付く。第3世代セフェムを選ぶことは LoE 2・強。Child-Pugh A では短縮や省略もありうる（弱）。エリスロマイシン 250 mg の静注を内視鏡の30〜90分前に使ってよい（QT 延長がないとき。LoE 2・弱）。挿管は Baveno VIII の推奨（LoE 5・強）。ASGE が勧めないのは、気道が保てている人への予防的な挿管で（条件・非常に低）、続く吐血や意識障害で気道を守れない人には挿管が必要とする。</p></div></div></figure><!--/FLOW:bleed-->
+<details class="more"><summary>くわしく：内視鏡をする人・省ける人、β遮断薬と EVL</summary><div><div class="tbl-wrap"><table class="tbl"><caption>内視鏡をする人・省ける人</caption><thead><tr><th>場面</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>肝硬変と分かったとき</td><td class="mute">誰に何年ごとに行うかの記載なし（2020年版・2006年版）</td><td>β遮断薬を使えない人に行う</td></tr><tr><td>省いてよい</td><td class="mute">条件の記載なし</td><td class="ok">肝硬度 20 kPa 未満かつ血小板 15万以上（LoE 1・強）。β遮断薬を飲んでいる代償性の人（LoE 2）</td></tr><tr><td>静脈瘤がなかったとき</td><td class="mute">記載なし</td><td>原因が続いていれば2年後、抑えられていれば3年後（LoE 4・強）</td></tr><tr><td>β遮断薬を飲んでいる人</td><td class="mute">記載なし</td><td class="warn">ASGE 2026 は、少なくとも12か月ごとに続けるとする（条件・低）</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>省ける<i class="warn"></i>資料で意見が違う。灰色は日本の資料に記載なし</p>
+<div class="tbl-wrap"><table class="tbl"><caption>初めての出血を防ぐ</caption><thead><tr><th>方法</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>門脈圧が高いとみる値</td><td>肝静脈圧較差 10 mmHg 以上（2020年版が Baveno VI を引用）</td><td>肝硬度 25 kPa 以上（ウイルス性・アルコール性と、肥満のない MASLD）、または予測モデルで 75% 以上（Baveno VIII）。15 kPa 以下かつ血小板 15万以上なら否定的</td></tr><tr><td>β遮断薬</td><td class="warn">使用を提案（弱・B）。静脈瘤の予防は保険適用外。量と中止条件の記載なし</td><td class="ok">代償性で門脈圧が高い人に。カルベジロールを特に勧める（LoE 2・強）。腹水と静脈瘤がある人にも（LoE 1・強）。門脈圧が高くない代償性の人には使わない（LoE 2・強）</td></tr><tr><td>カルベジロールの量</td><td class="warn">効能は高血圧・狭心症・慢性心不全・頻脈性心房細動だけ。肝硬変では血中濃度が上がる</td><td>6.25 mg/日で始め、最大 12.5 mg/日（AASLD 2024）。Child-Pugh B・C ではさらに少量から始めることがある。収縮期血圧 90 mmHg 以上を保つ</td></tr><tr><td>使えない人</td><td>喘息、高度の徐脈、房室ブロック、非代償性の心不全などは禁忌（電子添文）</td><td>大きい静脈瘤に EVL（LoE 1・強）。2〜4週ごとに消えるまで（AASLD）。腹水と静脈瘤がある人は、内視鏡治療だけを考慮（LoE 3・強）</td></tr><tr><td>内視鏡治療</td><td class="ok">EVL か EIS。適応は F2 以上か RC2 以上</td><td>一次予防では、β遮断薬を使えない人に EVL</td></tr><tr><td>EIS を避ける人</td><td class="bad">T-Bil 4.0 mg/dL 以上、Alb 2.5 g/dL 以下、血小板 2万以下、DIC、大量の腹水、高度の脳症・腎不全。治療の効果が上回ると判断した場合を除く（2006年版）</td><td class="mute">EIS は標準の治療に入っていない</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p></div></details>
+<details class="more"><summary>くわしく：静脈瘤出血の最初の対応（日本と米欧）</summary><div><div class="tbl-wrap"><table class="tbl"><caption>最初の24時間</caption><thead><tr><th>項目</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>輸血の目安</td><td>Hb 7〜8 g/dL（輸血療法実践ガイド2026、1A）</td><td>Hb 7〜8 g/dL（Baveno VIII、LoE 2・強）。心血管疾患、続く出血では個別に</td></tr><tr><td>血管作動薬</td><td class="warn">2020年版が提案するのはテルリプレシン・オクトレオチドなど（弱・B）だが、どちらも日本では保険で使えない。適応があるのはバソプレシン（電子添文）：20単位を 100〜200 mL に混ぜ 0.1〜0.4 単位/分。肝血流が減り、不可逆性の肝不全になるおそれがある</td><td class="ok">テルリプレシン、ソマトスタチン、オクトレオチド（50 µg 静注のあと 25〜50 µg/時、AASLD）。2〜5日</td></tr><tr><td>抗菌薬</td><td class="warn">予防投与を提案（弱・B、合意率73%）。薬と日数の指定はなく、保険適用外</td><td class="ok">第3世代セフェム。AASLD はセフトリアキソン 1 g/日を最長5日。抗菌薬の強さは資料で違う（Baveno VIII は LoE 1・強、ASGE は条件・非常に低）</td></tr><tr><td>内視鏡</td><td class="mute">時間の記載なし（2020年版）</td><td>来院から12時間以内（Baveno VIII・AASLD）。ASGE は24時間以内</td></tr><tr><td>脳症の予防</td><td class="mute">記載なし</td><td>ラクツロースを内服か浣腸で（LoE 2・強）</td></tr><tr><td>血小板</td><td class="warn">活動性出血では 5万/µL 以上の維持を目標に輸血（2D、輸血療法実践ガイド2026）</td><td class="warn">血小板数だけを見て一律には輸血しない（Baveno VIII）。止血できないときは考えてよい（LoE 5・弱）</td></tr><tr><td>FFP・トラネキサム酸</td><td class="warn">肝障害への FFP の適応は慎重に（輸血療法実践ガイド2026）。廃止された旧・血液製剤の使用指針は、複数の凝固因子が減り、出血傾向があるときに推奨していた（2C）。使うときも、効果は検査値の正常化でなく症状でみる</td><td class="bad">FFP を一律に使わない（LoE 4・強）。トラネキサム酸も使わない（LoE 2・強）</td></tr><tr><td>PPI</td><td>内視鏡治療の後は短期間を提案（弱・B）</td><td>静脈瘤出血と分かれば、強い適応がないかぎり中止（LoE 5・強）</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<div class="tbl-wrap"><table class="tbl"><caption>再出血を防ぐ・止まらないとき</caption><thead><tr><th>項目</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>食道静脈瘤の再発予防</td><td class="ok">EVL・EIS のどちらも提案（弱・C）。使える人には β遮断薬の併用も提案（解説文。保険適用なし）</td><td class="ok">β遮断薬＋EVL（LoE 1・強）</td></tr><tr><td>早い TIPS の対象</td><td class="mute">TIPS は保険適用外（2020年版）</td><td>72時間以内（できれば24時間以内）。Child-Pugh C 10〜13点、B で7点を超え内視鏡時に活動性出血、または肝静脈圧較差 20 mmHg 以上（LoE 1・強）</td></tr><tr><td>止まらないとき</td><td class="warn">S-B チューブ</td><td>Baveno VIII は被覆金属ステントをバルーンより優先し（LoE 4・強）、救済の TIPS へ（LoE 2・強）。ASGE と EASL はどちらも認める</td></tr><tr><td>孤立性胃静脈瘤</td><td class="ok">シアノアクリレートか S-B チューブで止血し、BRTO で再出血を防ぐ（弱・C）。出血歴のある穹窿部静脈瘤は BRTO を優先する</td><td>止血のあと TIPS±塞栓を早く。TIPS ができなければ BRTO など（LoE 2・強）</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<p class="derived">TIPS は2020年版が保険適用外とし、令和8年度（2026年度）の医科点数表にも TIPS の項目は見当たらない。BRTO は点数表の K668-2 にある。2026年版のガイドラインでは TIPS が推奨のある問いに変わったことが目次から分かるが、答えは未照合。テルリプレシンの国内治験（jRCT2051250072）は、公開の登録情報で「参加者募集中断」とされ（2026年4月22日更新）、理由は書かれていない。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="asc">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Ascites</span><span class="lg-secttl__jp">腹水</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>初めての腹水と、</i><i>腹水のある人の入院時は</i><i>穿刺する</i></span><span class="qk__s">SAAG 1.1 g/dL 以上なら門脈圧亢進による腹水と考える（例外もある）。INR や血小板を直してから、と待たない。</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本</span><span class="h">米国・欧州</span><span class="l">食塩</span><span class="c qk--mute">5〜7 g/日</span><span class="c qk--mute">4.6〜6.9 g/日（欧州）</span><span class="l">スピロノラクトン</span><span class="c qk--ok">25〜50 mg/日で開始</span><span class="c qk--warn">100 mg/日で開始、上限 400 mg/日</span><span class="l">足りないとき</span><span class="c qk--ok">フロセミド 20〜40 mg/日を足す</span><span class="c qk--warn">フロセミド 40 mg/日を足し、上限 160 mg/日</span><span class="l">まだ足りない</span><span class="c qk--ok">増量せず、腎機能が保たれているうちにトルバプタンを入院で（強・B）</span><span class="c qk--warn">2剤を上限まで増やす</span><span class="l">大量穿刺</span><span class="c qk--mute">アルブミン 1 L あたり 8 g</span><span class="c qk--mute">1 L あたり 6〜8 g</span></span><span class="qk__lg">緑＝日本で行う形、橙＝日本の通常量を超えるので、そのまま使わない、灰＝大きな差がない</span></span></span><span class="qk__in"><b>開くと</b>流れ図、利尿薬を中止する条件、トルバプタンの採血と禁忌、難治性の腹水、低ナトリウム血症</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>腹水は非代償の最初の合図になることが多く、癌や結核、感染でもたまる。穿刺しないと原因も感染も決められない。</p>
+<div class="box"><ul class="kp"><li><b>初めての腹水と、腹水のある人が入院したときは穿刺する</b>。細胞数と分画、アルブミン、総蛋白、培養を出す。INR や血小板を直してから、と待たない（AASLD 2021・BSG）。</li>
+<li><b>血清と腹水のアルブミンの差（SAAG）が 1.1 g/dL 以上なら、門脈圧亢進による腹水と考える</b>。日本も米欧も同じ境目を使う。1.1 未満なら癌や結核などを探すが、例外もあり、SBP や癌性腹膜炎が重なった肝硬変の腹水は否定できない。</li>
+<li><b>日本は利尿薬を少量のまま増やさず、腎機能が保たれた早い時期にトルバプタンを足す</b>（2020年版、強・B）。入院して始め、血清 Na を頻回に測る。</li>
+<li><b>米欧はスピロノラクトン 400 mg・フロセミド 160 mg まで増やす</b>。日本の電子添文の通常量を超えるので、そのまま使わない。</li>
+<li><b>大量に抜くときはアルブミンを入れる</b>。日本の2020年版は 1 L あたり 8 g、米欧は 6〜8 g。</li>
+</ul></div>
+<!--FLOW:asc--><figure class="fc fc--ch" id="fcAsc"><figcaption class="fc__cap"><b>穿刺で原因を決めてから、減塩と利尿薬を始める</b><span>好中球が 250 以上なら SBP の章へ。日本は少量のまま早めにトルバプタンを足し、米欧は2剤を増やす。中止の条件は下の表にある。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">腹水を見つけたら穿刺する</span><span class="fc__sub">初めての腹水、腹水のある人の入院時</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">最初の腹水で出すもの</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">細胞数と分画</span><span class="fc__sub"><span class="addrs">好中球 250/mm³ 以上なら SBP</span></span></div><div class="fc__box"><span class="fc__t">アルブミン・総蛋白</span><span class="fc__sub"><span class="addrs">血清アルブミンも同じ日に測る<br>SAAG ＝ 血清 − 腹水</span></span></div><div class="fc__box"><span class="fc__t">培養</span><span class="fc__sub"><span class="addrs">抗菌薬の前に<br>ベッドサイドで血液培養ボトルへ</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>SAAG が 1.1 g/dL 以上？</span></div><div class="fc__side"><span class="fc__yes"><span>いいえ</span></span><div class="fc__box"><span class="fc__t">ほかの原因を探す</span><span class="fc__sub">癌・結核・膵臓・ネフローゼ。肝硬変との合併もある</span></div></div></div><div class="fc__arrow"><span>はい</span></div><div class="fc__box"><span class="fc__t">門脈圧亢進による腹水</span><span class="fc__sub">総蛋白が高ければ心臓も調べる</span></div><div class="fc__fork"><span>好中球 250 未満なら<em>（日本・米欧それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（肝硬変GL 2020）</p><div class="fc__box"><span class="fc__t">食塩 5〜7 g/日</span><span class="fc__sub">食欲を落とさない範囲で</span></div><div class="fc__arrow"><span>Grade 2・3</span></div><div class="fc__box"><span class="fc__t">スピロノラクトン 25〜50 mg/日</span><span class="fc__sub">第一選択</span></div><div class="fc__arrow"><span>足りない</span></div><div class="fc__box"><span class="fc__t">フロセミド 20〜40 mg/日を足す</span></div><div class="fc__arrow"><span>足りない</span></div><div class="fc__box"><span class="fc__t">増量せず、早めにトルバプタン</span> <span class="fc__cls">強・B</span><span class="fc__sub">入院で開始。腎機能が保たれているうちに</span></div><div class="fc__arrow"><span>難治性</span></div><div class="fc__box"><span class="fc__t">大量穿刺＋アルブミン 8 g/L</span><span class="fc__sub">CART も提案（弱・B）</span></div><p class="fc__foot">Grade は超音波でだけ分かる 1、見て分かる 2、著明に張る 3。大量穿刺は通常 5 L 以上で、難治性腹水の治療に習熟した医師が行う。TIPS は保険適用外。2026年版では、トルバプタンの開始時期が「推奨のある問い（CQ）」から「今後の研究課題（FRQ）」に移ったことが目次から分かるが、答えは未照合。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・欧州（AASLD 2021・EASL 2018・Baveno VIII）</p><div class="fc__box"><span class="fc__t">Na 80〜120 mmol/日</span><span class="fc__sub">食塩 4.6〜6.9 g/日にあたる（欧州）</span></div><div class="fc__arrow"><span>Grade 2</span></div><div class="fc__box"><span class="fc__t">スピロノラクトン 100 mg/日から</span> <span class="fc__cls">I;1</span><span class="fc__sub">3日ごとに。上限 400 mg/日</span></div><div class="fc__arrow"><span>足りない</span></div><div class="fc__box"><span class="fc__t">フロセミド 40 mg/日を足す</span> <span class="fc__cls">I;1</span><span class="fc__sub">上限 160 mg/日</span></div><div class="fc__arrow"><span>難治性・再発性</span></div><div class="fc__box"><span class="fc__t">大量穿刺＋アルブミン 6〜8 g/L</span><span class="fc__sub">5 L を超えたら。Grade 3 は最初から</span></div><div class="fc__arrow"><span>くり返す</span></div><div class="fc__box"><span class="fc__t">TIPS を早めに相談</span> <span class="fc__cls">LoE 1・強</span><span class="fc__sub">移植の相談と一緒に</span></div><p class="fc__foot">長引く腹水や再発した腹水では、最初から2剤を一緒に始める（EASL・AASLD）。強さは、I;1 が EASL 2018（根拠 I・推奨は強い）、LoE が Baveno VIII と EASL TIPS 2025。この量は日本の電子添文の量（スピロノラクトン 50〜100 mg、フロセミド経口 40〜80 mg）を超えるので、そのまま使わない。</p></div></div></figure><!--/FLOW:asc-->
+<details class="more"><summary>くわしく：利尿薬の量と中止の条件</summary><div><div class="tbl-wrap"><table class="tbl"><caption>利尿薬の量</caption><thead><tr><th>薬</th><th>日本</th><th>米国・欧州</th></tr></thead><tbody><tr><td>スピロノラクトン</td><td>25〜50 mg/日で開始（2020年版）。電子添文は 50〜100 mg/日</td><td class="warn">100 mg/日で開始、上限 400 mg/日</td></tr><tr><td>フロセミド</td><td>20〜40 mg/日を追加（2020年版）、80 mg まで。肝性昏睡は禁忌</td><td class="warn">40 mg/日を追加、上限 160 mg/日</td></tr><tr><td>トルバプタン</td><td>3.75〜7.5 mg/日、上限 7.5 mg。入院で開始</td><td class="bad">欧州は治験に限る。米国は低 Na 血症に30日以内、慎重に</td></tr><tr><td>食塩</td><td>5〜7 g/日（2020年版）</td><td>Na 90 mmol/日（米国）、食塩 4.6〜6.9 g/日（欧州）</td></tr></tbody></table></div><p class="lgd"><i class="warn"></i>日本の通常量を超える<i class="bad"></i>この目的では使わない・限られる</p>
+<div class="tbl-wrap"><table class="tbl"><caption>利尿薬を減らす・中止する条件（EASL 2018。日本の2020年版に数値の記載なし）</caption><thead><tr><th>起きたこと</th><th>すること</th></tr></thead><tbody><tr><td>血清 Na 125 mmol/L 未満</td><td class="bad">利尿薬を全部中止</td></tr><tr><td>AKI、肝性脳症の悪化、耐えられないこむら返り</td><td class="bad">利尿薬を全部中止</td></tr><tr><td>K 3 mmol/L 未満</td><td class="warn">フロセミドを中止</td></tr><tr><td>K 6 mmol/L 超</td><td class="warn">スピロノラクトンを中止</td></tr><tr><td>体重の減りすぎ</td><td class="warn">浮腫がなければ 0.5 kg/日、浮腫があれば 1 kg/日までにする</td></tr></tbody></table></div><p class="lgd"><i class="bad"></i>全部中止<i class="warn"></i>一部を中止・減らす</p>
+<div class="tbl-wrap"><table class="tbl"><caption>トルバプタンを始めるとき（電子添文 2025年12月）</caption><thead><tr><th>項目</th><th>決まり</th></tr></thead><tbody><tr><td>対象</td><td>ほかの利尿薬で効果が足りない肝硬変の体液貯留。ほかの利尿薬と併用する</td></tr><tr><td>量</td><td>7.5 mg を1日1回。血清 Na 125 mEq/L 未満などでは 3.75 mg から</td></tr><tr><td>採血</td><td>開始の4〜8時間後、2日後、3〜5日後に Na を測る</td></tr><tr><td>中止</td><td class="bad">24時間に Na が 12 mEq/L を超えて上がったとき（開始前の値によらない）。吐血・黒色便など消化管出血の兆候が出たとき</td></tr><tr><td>肝機能</td><td class="bad">悪化させるおそれがある。投与中は肝機能を頻回に測る</td></tr><tr><td>禁忌</td><td class="bad">口渇を感じない・水分をとれない人、水分補給が難しい肝性脳症、無尿、高 Na 血症、妊婦</td></tr><tr><td>効果の目安</td><td>1週間で体重 1.5 kg 以上の減少と症状の改善（2020年版）。2週間を超える国内試験の経験はない</td></tr></tbody></table></div><p class="lgd"><i class="bad"></i>中止・禁忌</p></div></details>
+<details class="more"><summary>くわしく：難治性の腹水と大量穿刺、低ナトリウム血症</summary><div><div class="tbl-wrap"><table class="tbl"><caption>難治性の腹水</caption><thead><tr><th>方法</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>大量穿刺とアルブミン</td><td>5 L 以上で 1 L あたり 8 g（2020年版）。はじめは 1 L ほどから増やす。アルブミン GL 2024 は、4〜5 L 以下なら電解質液で対応でき、超えたら 6〜8 g（1A）</td><td>5 L を超えたら 1 L あたり 6〜8 g（米国）。欧州は 8 g で、5 L 以下でも入れる。米国も、低血圧・Na 130 mmol/L 未満・AKI があれば 5 L 以下でも考える</td></tr><tr><td>CART</td><td class="ok">提案（弱・B）。SBP の疑い、高度の脳症・黄疸、血性腹水では避けたい</td><td class="mute">標準の治療に入っていない</td></tr><tr><td>TIPS</td><td class="mute">保険適用外（2020年版）</td><td class="ok">くり返す・難治性で検討（LoE 1・強）。移植と一緒に話し合う。待機的な TIPS は、重い心機能障害、治療しても残る中等度以上の肺高血圧、未治療の重い弁膜症、制御できない感染、重いか難治性の顕性脳症（塞げる短絡路がないとき）、胆道閉塞では行わない（EASL 2025、LoE 2・強）</td></tr><tr><td>ドレーンを入れたままにする</td><td class="mute">記載なし</td><td class="warn">TIPS も移植もできない人で、在宅の留置カテーテルを考えてよい（LoE 3・弱）。肝性胸水に胸腔ドレーンは入れない（欧州・米国）</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<p class="derived">難治性は、減塩と利尿薬を1週間以上続けても減らないか、副作用で使えない腹水をいう。日本の2020年版は、アルブミンが 2.5 g/dL 未満ならアルブミン製剤を検討するとする（保険上の量の制限がある）。アルブミン GL 2024 は、利尿薬に長期のアルブミンを足すと腹水が消える割合が上がるとする（1A）。AASLD 2021 は、大量穿刺のときの補充を除き、難治性の腹水への長期投与は根拠が足りないとする。長く使うときも肺水腫に注意する。穿刺排液や CART が効かず、ほかに手段がない人では、慎重に評価したうえで腹腔-静脈シャントも考慮する。DIC や敗血症など致死的な合併症が多い（2020年版）。低ナトリウム血症は、血清 Na 125 mmol/L 前後から水分を1日 1 L ほどに制限し、補正は24時間で 4〜6 mEq/L、多くても 8 mEq/L までにする（AASLD 2021）。原因の分け方と補正の手順は<a href="../内科Overview/NE-03_低ナトリウム血症.html">低ナトリウム血症のページ</a>にある。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="sbp">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Spontaneous bacterial peritonitis</span><span class="lg-secttl__jp">特発性細菌性腹膜炎（SBP）</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>好中球 250/mm³ 以上なら、</i><i>培養を待たずに</i><i>治療を始める</i></span><span class="qk__s">アルブミンは、体液が多すぎる人には入れない。</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">抗菌薬の前<small>腹水を血液培養ボトルへ</small></span><span class="qk--ok">1日目<small>市中発症は第3世代セフェム、院内発症や最近抗菌薬を使った人は広域の薬。アルブミン 1.5 g/kg</small></span><span class="qk--warn">48時間後<small>好中球の減りが 25% 未満なら、薬を広げ、二次性腹膜炎を CT で探す</small></span><span class="qk--ok">3日目<small>アルブミン 1 g/kg</small></span></span><span class="qk__lg">時間の順に並べた。緑＝治療、橙＝効いているかの確認。薬は米国・欧州の記載で、日本の2020年版には書かれていない。アルブミンは日本では腎障害を伴う SBP に勧める（1A）</span></span></span><span class="qk__in"><b>開くと</b>日本の承認量と米欧の量、二次性腹膜炎の所見、予防の対象</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>腹膜刺激症状も発熱もないことがあり、腎不全の引き金になる。日本の2020年版は、発症から1年の生存率を約40%とする。</p>
+<div class="box"><ul class="kp"><li><b>腹水の好中球が 250/mm³ 以上なら、培養を待たずに特発性細菌性腹膜炎（SBP）として治療する</b>。日本の2020年版は培養陽性も診断に含める。培養だけ陽性のとき、米国は感染の徴候がなければ抗菌薬を使わず再穿刺し、韓国は症状や合併症があれば治療するとする。</li>
+<li><b>培養は抗菌薬の前に、ベッドサイドで血液培養ボトルに入れる</b>。</li>
+<li><b>市中発症なら第3世代セフェムを5〜7日</b>（米国・欧州）。院内発症や最近抗菌薬を使った人では、広域の薬から始める。</li>
+<li><b>アルブミンを1日目に 1.5 g/kg、3日目に 1 g/kg 加える</b>。日本のアルブミン使用ガイドライン2024は、腎障害を伴う SBP に勧める（1A）。アルブミンは、体液が多すぎる人には入れない。</li>
+<li><b>48時間後に好中球が 25% 以上減っていなければ、効いていないと考える</b>（米国・欧州）。薬を広げ、消化管の穿孔などの二次性腹膜炎を CT で探す。</li>
+</ul></div>
+<details class="more"><summary>くわしく：抗菌薬の量、二次性腹膜炎、予防の対象</summary><div><div class="tbl-wrap"><table class="tbl"><caption>治療（日本の承認量と米欧の量）</caption><thead><tr><th>項目</th><th>日本</th><th>米国・欧州</th></tr></thead><tbody><tr><td>セフォタキシム</td><td>腹膜炎に適応。1〜2 g/日、重症は 4 g/日まで</td><td>2 g を12時間ごと（AASLD 2021。1日 4 g）</td></tr><tr><td>セフトリアキソン</td><td>腹膜炎に適応。1〜2 g/日、重症は 4 g/日まで。高度の腎障害で血中濃度を測れなければ 1 g/日まで</td><td>量の指定なし（読んだ範囲）</td></tr><tr><td>日数</td><td class="mute">薬の名前・量・日数とも記載なし（2020年版）</td><td>5〜7日</td></tr><tr><td>アルブミンの対象</td><td>腎障害を伴う SBP に、診断から6時間以内と3日目（アルブミン GL 2024、1A）。2020年版は予後を改善するとし、量は米欧の引用</td><td>SBP の全員（AASLD・EASL）。英国 BSG は Cr が高い・上がっている人</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption>二次性腹膜炎を疑う所見</caption><thead><tr><th>見る所</th><th>所見</th></tr></thead><tbody><tr><td>症状と経過</td><td>腹部の一部に強い圧痛、治療に反応しない</td></tr><tr><td>培養</td><td>複数の菌が出る</td></tr><tr><td>腹水の生化学（韓国 KASL 2026）</td><td>総蛋白 1.0 g/dL 超、糖 50 mg/dL 以下、LDH が血清の基準上限を超える</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption>抗菌薬の予防</caption><thead><tr><th>場面</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>消化管出血</td><td class="warn">提案（弱・B、合意率73%）。保険適用外</td><td class="ok">セフトリアキソン 1 g/日。日数は AASLD 2024 が最長5日、EASL 2018 が最長7日</td></tr><tr><td>SBP を起こした後</td><td class="warn">同じ推奨に含む。薬は定まっていない</td><td class="ok">ノルフロキサシン（欧州）、なければシプロフロキサシン（米国）。再代償したら中止</td></tr><tr><td>起こす前</td><td class="warn">腹水を伴う重症の肝硬変が対象。腹水が消えるなど改善したら中止</td><td class="warn">米国は、腹水の蛋白 1.5 g/dL 未満に腎障害・低 Na・重い肝不全が加わる人で考慮。Baveno VIII は、さらなる非代償を防ぐ目的の長期投与を勧めない（LoE 2・強）</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<p class="derived">日本の電子添文に「特発性細菌性腹膜炎」という効能名はなく、2剤とも「腹膜炎」で承認されている。予防の効能はどの抗菌薬にもない。診断の境目は、日本と KASL が 250 以上、AASLD と EASL が 250 超と書く。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="aki">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">AKI & hepatorenal syndrome</span><span class="lg-secttl__jp">AKI と肝腎症候群</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>利尿薬・NSAIDs・</i><i>ACE 阻害薬・ARB を中止し、</i><i>感染と出血を探す</i></span><span class="qk__s">アルブミンは体液量を見てから決める。AKI は、Cr が48時間で 0.3 mg/dL 以上、または7日で 50% 以上の上昇。</span></span><span class="qk__f"><span class="qk__k"><b class="qk--ok">足りない</b><span>足りない分を補う</span><b class="qk--warn">はっきりしない</b><span>少量で試し、尿量・血圧・呼吸をみて決め直す</span><b class="qk--bad">多すぎる</b><span>アルブミンも晶質液も入れない。利尿薬か腎代替療法</span></span><span class="qk__lg">札は体液量。緑＝補う、橙＝試しながら、赤＝入れない。テルリプレシンは日本で未承認</span></span></span><span class="qk__in"><b>開くと</b>流れ図、アルブミンの量と肺水腫への注意、肝腎症候群の診断の新旧、血管収縮薬</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>クレアチニンは筋肉の少ない肝硬変では低く出るので、1.0 mg/dL 台でも腎機能は落ちている。小さな上昇のうちに動くと戻りやすい。</p>
+<div class="box"><ul class="kp"><li><b>クレアチニンが48時間で 0.3 mg/dL 以上、または7日で 50% 以上上がれば AKI と診断する</b>。日本の2020年版も国際の定義も、この数字を使う。</li>
+<li><b>最初に利尿薬・NSAIDs・ACE 阻害薬・ARB を中止し、感染と出血を探す</b>。腹水があれば穿刺する。</li>
+<li><b>アルブミンは体液量を見てから入れる</b>。体液が多すぎる人では、アルブミンも含めて輸液をすべて止め、利尿薬か腎代替療法を考える（ADQI/ICA 2024）。</li>
+<li><b>肝腎症候群と判断するまでの時間は、資料で違う</b>。ADQI/ICA 2024 は適切な補液のあと24時間、AASLD 2021・EASL 2018 はアルブミンを2日続けたあと。日本の2020年版も2日以上で、さらに Cr 1.5 mg/dL 超を条件にする。</li>
+<li><b>日本の2020年版が提案する血管収縮薬はノルアドレナリンである</b>（弱・B、合意率73%。電子添文の効能外）。テルリプレシンは未承認で使えない。どの薬を使っても、移植の相談を並行する。</li>
+</ul></div>
+<!--FLOW:aki--><figure class="fc fc--ch" id="fcAki"><figcaption class="fc__cap"><b>薬を止めて感染を探し、体液量を見てから補う</b><span>このページは最初の対応まで。肝腎症候群と判断するまでの時間は、資料で違う。</span></figcaption><div class="fc__entry fc__trunk"><div class="fc__box"><span class="fc__t">Cr が48時間で 0.3 mg/dL 以上上がった</span><span class="fc__sub">または7日以内に 50% 以上</span></div><div class="fc__arrow"><span></span></div><div class="fc__group"><p class="fc__or">その日のうちに</p><div class="fc__grid fc__grid--w"><div class="fc__box"><span class="fc__t">止める</span><span class="fc__sub"><span class="addrs">利尿薬、NSAIDs、ACE 阻害薬・ARB<br>腎毒性のある薬。β遮断薬も見直す</span></span></div><div class="fc__box"><span class="fc__t">探す</span><span class="fc__sub"><span class="addrs">腹水穿刺、血液・尿の培養、胸部X線<br>出血、下痢、尿路の閉塞（エコー）、尿所見</span></span></div><div class="fc__box"><span class="fc__t">体液量をみる</span><span class="fc__sub"><span class="addrs">呼吸数・SpO₂・頸静脈・浮腫・肺エコー<br>入れてよい人かを先に決める</span></span></div></div></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>体液が多すぎる？</span><small>肺水腫、低酸素</small></div><div class="fc__side"><span class="fc__yes"><span>はい</span></span><div class="fc__box fc__box--x"><span class="fc__t">アルブミンも輸液も入れない</span><span class="fc__sub">利尿薬か腎代替療法を相談</span></div></div></div><div class="fc__arrow"><span>いいえ</span></div><div class="fc__box"><span class="fc__t">足りない分だけ補う</span><span class="fc__sub">毎日、肺の所見を見直す</span></div><div class="fc__fork"><span>判断は<em>（日本・米欧それぞれ）</em></span><i></i><i></i></div></div><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（肝硬変GL 2020）</p><div class="fc__box"><span class="fc__t">アルブミン 1 g/kg/日で2日以上</span><span class="fc__sub">利尿薬を止めたうえで</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>改善せず、Cr 1.5 を超える？</span><small>ショック・腎毒性薬・腎実質の病気がない</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ノルアドレナリン＋アルブミン</span> <span class="fc__cls">弱・B</span><span class="fc__sub">合意率73%。電子添文の効能外</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">移植施設に相談</span><span class="fc__sub">肝移植で予後が改善する</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ほかの AKI として治療</span><span class="fc__sub">腎前性・急性尿細管壊死・腎後性</span></div></div></div></div></div><p class="fc__foot">2020年版は、アルブミン 1 g/kg/日を2日以上入れることを診断の条件にし、体液が足りている人をどうするかは書いていない。入れるときは肺水腫に注意する。2020年版の診断は 2007年の国際基準を参考にしたもので、今の国際の定義より遅く、狭い。同じ GL の AKI の定義は国際と同じ。ノルアドレナリンの量は書いていない。テルリプレシンは国内未承認。2026年版は未照合。</p></div><div class="fc__col fc__col--us"><p class="fc__head">国際・米国・欧州</p><div class="fc__box"><span class="fc__t">補液への反応をみる</span><span class="fc__sub">24時間（ADQI/ICA。足りていれば補わず判断）か48時間（AASLD・EASL）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>改善せず、主な原因がほかにない？</span><small>はいの人は全員、移植の評価を並行する</small></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>はい</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">テルリプレシン＋アルブミン</span> <span class="fc__cls">強・A</span><span class="fc__sub">SpO₂ 90% 未満では始めない</span></div><div class="fc__arrow"><span>使えない・禁忌</span></div><div class="fc__box"><span class="fc__t">ノルエピネフリン＋アルブミン</span><span class="fc__sub">量は表へ</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>いいえ</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">ほかの AKI として治療</span><span class="fc__sub">急性尿細管壊死なら血管収縮薬は使わない</span></div></div></div></div></div><p class="fc__foot">24時間で判断する ADQI/ICA 2024 は、48時間のアルブミンを必須にすることに反対する（強・D）。2025年に欧州などの専門家が48時間を守るべきと反論し、決着していない。テルリプレシンの強・A は ADQI/ICA 2024。Cr の下限はない。</p></div></div></figure><!--/FLOW:aki-->
+<details class="more"><summary>くわしく：アルブミンの入れ方と肺水腫、診断の新旧</summary><div><div class="tbl-wrap"><table class="tbl"><caption>アルブミンを入れる前と入れている間に見ること</caption><thead><tr><th>体液量</th><th>すること</th></tr></thead><tbody><tr><td>足りない（下痢、出血、利尿薬の使いすぎ）</td><td class="ok">足りない分を補う。ADQI/ICA 2024 は晶質液を第一選択にする（強・B）。出血なら輸血</td></tr><tr><td>はっきりしない</td><td class="warn">晶質液 250〜500 mL などで試し、尿量と血圧、呼吸をみて決め直す</td></tr><tr><td>多すぎる（肺水腫、低酸素、著明な浮腫と頸静脈怒張）</td><td class="bad">アルブミンも晶質液も入れない。利尿薬か腎代替療法</td></tr><tr><td>入れている間</td><td class="warn">呼吸数、SpO₂、肺の聴診をくり返す。悪くなれば直ちに中止</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>補う<i class="warn"></i>試しながら<i class="bad"></i>入れない</p>
+<div class="tbl-wrap"><table class="tbl"><caption>アルブミンの量</caption><thead><tr><th>資料</th><th>量</th><th>期間</th></tr></thead><tbody><tr><td>日本（2020年版）</td><td>1 g/kg/日</td><td>2日以上（診断のため）</td></tr><tr><td>日本（アルブミン GL 2024、1A）</td><td>初日 1 g/kg、以後 20〜40 g/日と血管収縮薬</td><td>—</td></tr><tr><td>AASLD 2021</td><td>1 g/kg/日</td><td>2日続ける</td></tr><tr><td>EASL 2018</td><td>1 g/kg/日（最大 100 g/日）</td><td>2日続ける</td></tr><tr><td>ADQI/ICA 2024</td><td>必要な人だけに補液</td><td>24時間で判断。48時間を必須にすることに反対（強・D）</td></tr><tr><td>KASL 2026（韓国）</td><td>1 g/kg/日（最大 100 g）か晶質液</td><td>1〜2日</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption>肝腎症候群の診断の新旧</caption><thead><tr><th>項目</th><th>日本（2020年版、2007年の国際基準を参考）</th><th>米国・欧州（ICA 2015）</th><th>ADQI/ICA 2024</th></tr></thead><tbody><tr><td>Cr の下限</td><td>1.5 mg/dL 超</td><td>なし（AKI の定義を満たす）</td><td>なし（AKI の定義。尿量の低下も含む）</td></tr><tr><td>補液への反応</td><td>2日以上で改善なし</td><td>2日で改善なし</td><td>24時間で改善なし</td></tr><tr><td>腎実質の病気</td><td>尿蛋白 500 mg/日超、血尿 50/視野 以上、エコーの異常がない</td><td>同じ</td><td>あってもよい。AKI の主な原因が別にあるという強い証拠がない</td></tr></tbody></table></div>
+<p class="derived">25% アルブミン 12.5 g は、血漿の量を約 250 mL 増やす（電子添文）。急に入れると肺水腫と心不全を起こす。日本の2020年版は、肝腎症候群の項に肺水腫への注意を書いていない。Cr の下限を待つと治療が遅れるので、日本の基準の 1.5 mg/dL に届く前から AKI として動く。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details>
+<details class="more"><summary>くわしく：血管収縮薬（日本で使えるものと、海外の量）</summary><div><div class="tbl-wrap"><table class="tbl"><caption>血管収縮薬</caption><thead><tr><th>薬</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>ノルアドレナリン</td><td class="warn">アルブミンとの併用を提案（弱・B）。量の記載なし。電子添文の効能は「急性低血圧またはショック時の補助治療」</td><td class="ok">0.5 mg/時で開始し、4時間ごとに 0.5 mg/時ずつ、最大 3 mg/時。平均血圧を 10 mmHg 以上上げる（テルリプレシンを使えないとき）</td></tr><tr><td>テルリプレシン</td><td class="bad">未承認で使えない</td><td class="ok">第一選択（ADQI/ICA、強・A）。持続静注 2〜3 mg/日で開始（Baveno VIII、LoE 2・強）</td></tr><tr><td>ミドドリン＋オクトレオチド</td><td class="bad">どちらも適応外</td><td class="warn">ほかの2つが使えないときだけ</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<div class="tbl-wrap"><table class="tbl"><caption>テルリプレシンの利益と害（海外）</caption><thead><tr><th>項目</th><th>中身</th></tr></thead><tbody><tr><td>効果（CONFIRM 試験）</td><td class="ok">肝腎症候群の改善 32%、プラセボ 17%</td></tr><tr><td>害（同）</td><td class="bad">90日以内の呼吸器の病気による死亡 11%、プラセボ 2%。90日の死亡は 51% と 45% で、減らなかった</td></tr><tr><td>始めない・避ける（米国の添付文書）</td><td class="bad">SpO₂ 90% 未満は始めず、使っている間に 90% を下回れば中止。体液が多すぎる人は先にそれを治す。低酸素、冠動脈・末梢・腸の虚血は禁忌。ACLF グレード3 は避ける。Cr 5 mg/dL 超は利益が見込みにくい</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>利益<i class="bad"></i>害・避ける</p>
+<p class="derived">2020年版は、ノルアドレナリンを「本病態に対し保険適用を有する」と書くが、電子添文の効能に肝腎症候群はない。使うときは施設の手順と保険の扱いを確かめる。腎毒性のある薬の避け方は<a href="../内科Overview/NE-38_CKDの腎毒性の予防.html">CKD の腎毒性の予防のページ</a>にある。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="he">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Hepatic encephalopathy</span><span class="lg-secttl__jp">肝性脳症</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>アンモニアが高いだけで、</i><i>肝性脳症と</i><i>決めない</i></span><span class="qk__s">低血糖、頭蓋内の病変、薬、感染を先に除く。タンパク質は原則として制限しない。</span></span><span class="qk__f"><span class="qk__t qk__t--st" style="--n:4"><span class="qk--base">まず<small>きっかけを治す：感染、消化管出血、利尿薬の使いすぎ、電解質異常、便秘</small></span><span class="qk--ok">一緒に<small>ラクツロース。軟便が1日2〜3回になる量に</small></span><span class="qk--ok">リファキシミン<small>日本は初発・再発とも推奨（強・A）。米欧はラクツロース中の再発で追加を強く推奨。米国は急性期の併用も提案</small></span><span class="qk--warn">48〜72時間<small>よくならなければ、診断ときっかけを見直す（ACG 2026）</small></span></span><span class="qk__lg">緑＝治療、橙＝見直す時点</span></span></span><span class="qk__in"><b>開くと</b>昏睡度の表、日本と海外の薬の量、再発の予防</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>ほとんどの脳症にはきっかけがあり、それを治すだけで多くがよくなる。一方で、肝硬変の人の意識障害には頭部外傷や低血糖も混ざる。</p>
+<div class="box"><ul class="kp"><li><b>肝性脳症と決める前に、低血糖、頭蓋内の病変、薬、感染を除く</b>。局所の神経所見、頭部外傷、治療に反応しないときは頭部画像を撮る。</li>
+<li><b>アンモニアは、高いだけでは診断も重症度も決まらない</b>。正常なら別の病気を考え直す（EASL 2022、LoE 4・強）。</li>
+<li><b>きっかけは感染、消化管出血、利尿薬の使いすぎ、電解質異常、便秘が多い</b>。鎮静薬とオピオイドも見直す。</li>
+<li><b>ラクツロースは軟便が1日2〜3回になる量に調節する</b>。出しすぎると脱水と高 Na 血症になり、脳症が悪くなる。</li>
+<li><b>日本はリファキシミンを初発・再発とも強く推奨する</b>（2020年版、強・A）。米欧が強く推奨するのは、ラクツロースを使っていて再発した人への追加で、米国の ACG 2026 は急性期にラクツロースと併用することも提案する（条件・低）。タンパク質は原則として制限しない。</li>
+</ul></div>
+<details class="more"><summary>くわしく：重症度、薬の量、再発の予防</summary><div><div class="tbl-wrap"><table class="tbl"><caption>昏睡度（West Haven 分類。日本の犬山分類はこれをⅠ〜Ⅴの5段階に分けたもの）</caption><thead><tr><th>グレード</th><th>見え方</th><th>扱い</th></tr></thead><tbody><tr><td>最小</td><td>症状なし。検査でだけ異常</td><td class="mute">不顕性</td></tr><tr><td>Ⅰ</td><td>わずかな注意の低下、多幸や不安、睡眠リズムの変化</td><td class="mute">不顕性</td></tr><tr><td>Ⅱ</td><td>無気力、日付や曜日を間違える、性格の変化、羽ばたき振戦</td><td class="warn">顕性。非代償に数える</td></tr><tr><td>Ⅲ</td><td>傾眠から半昏睡、場所も分からない</td><td class="bad">顕性。誤嚥の危険が高く ICU で治療する（EASL 2022、LoE 4・強）</td></tr><tr><td>Ⅳ</td><td>昏睡、痛みにも反応しない</td><td class="bad">顕性。同じ</td></tr></tbody></table></div><p class="lgd">灰色は不顕性<i class="warn"></i>顕性<i class="bad"></i>気道の管理が要る</p>
+<div class="tbl-wrap"><table class="tbl"><caption>薬の量</caption><thead><tr><th>薬</th><th>日本（電子添文）</th><th>米国・欧州</th></tr></thead><tbody><tr><td>ラクツロース</td><td>65% シロップ 30〜60 mL/日を3回に分ける。ゼリーは 12〜24 g を1日3回</td><td>急性期は 15〜30 mL を2時間ごと、軟便2回まで。その後1日2〜4回（ACG 2026）</td></tr><tr><td>ラクチトール</td><td>18〜36 g/日を3回に分ける。18 g から</td><td class="mute">同じ仲間の薬として扱う</td></tr><tr><td>リファキシミン</td><td class="ok">高アンモニア血症の改善に承認。400 mg を1日3回食後。12週を超える国内の使用経験はないので、続ける必要を見直す</td><td class="ok">550 mg を1日2回（米欧の量）。ラクツロース中の再発で追加（ACG 2026、強・高）。急性期の併用も提案（条件・低）</td></tr><tr><td>亜鉛・カルニチン</td><td class="warn">欠乏があるときだけ提案（弱・B）。脳症の効能はない</td><td class="warn">亜鉛は ACG が低い人に提案、EASL は一律には勧めない</td></tr><tr><td>BCAA</td><td>点滴は脳症の改善に適応。肝不全用の栄養剤は、脳症のある慢性肝不全に</td><td class="warn">食事でタンパクが足りないとき（ACG 2026）</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<div class="tbl-wrap"><table class="tbl"><caption>再発を防ぐ</caption><thead><tr><th>場面</th><th>日本</th><th>米国・欧州</th></tr></thead><tbody><tr><td>1回目の後</td><td>合成二糖類が第一選択。リファキシミンも推奨（強・A）</td><td>ラクツロースを続ける（強・高）。外来での再発予防にリファキシミンも提案（ACG 2026、条件・低）</td></tr><tr><td>ラクツロース中に再発</td><td>同じ</td><td>リファキシミンを足す。6か月の再発は 22.1%、プラセボ 45.9%</td></tr><tr><td>太い短絡路が原因</td><td>BRTO を提案（弱・C）。2020年6月の時点で脳症への保険適用なし</td><td>難治性で、MELD 11 未満なら塞栓を考える（EASL 2022、LoE 4・弱）</td></tr><tr><td>不顕性の脳症</td><td>悪化の危険が高い人に治療を提案（弱・B）</td><td>EASL 2022 は治療する（LoE 3・強）。ACG 2026 は提案</td></tr></tbody></table></div>
+<p class="derived">48〜72時間でよくならなければ、診断ときっかけを見直す（ACG 2026）。2020年版は、アンモニアの診断の境目ときっかけの一覧を書いていない。きっかけの並びは AASLD/EASL 2014 による。自動車の運転は、ACG 2026 が顕性脳症から3か月は控えるよう助言する。日本の法令は主治医と確かめる。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="nut">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Nutrition & sarcopenia</span><span class="lg-secttl__jp">栄養とサルコペニア</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>食事を減らさせず、</i><i>寝る前に</i><i>200 kcal ほどの補食をとる</i></span><span class="qk__s">1日の総量は増やさず、分けて食べる（2020年版、強・B）。耐糖能異常が悪くなることがあるので、始めた後に確かめる。脳症があってもタンパク質は原則として制限しない。</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（2020年版）</span><span class="h">米国・欧州</span><span class="l">エネルギー</span><span class="c qk--mute">25〜35 kcal/kg/日。耐糖能異常は 25</span><span class="c qk--mute">35 kcal/kg/日以上（肥満のない人）</span><span class="l">タンパク質</span><span class="c qk--mute">1.0〜1.5 g/kg/日</span><span class="c qk--mute">1.2〜1.5 g/kg/日</span><span class="l">蛋白不耐症</span><span class="c qk--warn">0.5〜0.7 g/kg/日に、肝不全用の栄養剤</span><span class="c qk--ok">制限しない</span></span><span class="qk__lg">橙＝この人だけ減らす、緑＝減らさない</span></span></span><span class="qk__in"><b>開くと</b>目標量、BCAA を使う人と使わない人、運動の注意</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>肝臓に糖をためられないので、一晩の絶食で筋肉が分解される。筋肉はアンモニアを処理する場所でもあり、減ると脳症も起きやすい。</p>
+<div class="box"><ul class="kp"><li><b>食事を減らさせない</b>。エネルギーは標準体重あたり 25〜35 kcal/kg/日、タンパク質は 1.0〜1.5 g/kg/日（日本の2020年版、耐糖能異常と蛋白不耐症がない人）。</li>
+<li><b>寝る前に 200 kcal ほどの補食をとる</b>（2020年版、強・B）。1日の総量を増やすのでなく、分けて食べる。耐糖能異常が悪くなることがあるので、始めた後に確かめる。</li>
+<li><b>脳症があっても、タンパク質は原則として制限しない</b>。日本の2020年版は、蛋白不耐症の人に限り 0.5〜0.7 g/kg/日に減らし、肝不全用の栄養剤で補う。</li>
+<li><b>BCAA 顆粒は、アルブミンが 3.5 g/dL 以下の非代償性で、食べられている人か、糖尿病や脳症で食事を制限している人に使う</b>。ビリルビン 3 mg/dL 以上と昏睡度Ⅲ以上には使わない（電子添文）。</li>
+<li><b>握力を測る</b>。男性 28 kg 未満、女性 18 kg 未満なら筋肉量も測り、サルコペニアを判定する（日本肝臓学会 第2版）。評価は強い推奨（強・A）。</li>
+</ul></div>
+<details class="more"><summary>くわしく：エネルギーとタンパク質の目標、BCAA、運動</summary><div><div class="tbl-wrap"><table class="tbl"><caption>目標量</caption><thead><tr><th>項目</th><th>日本（2020年版）</th><th>米国・欧州</th></tr></thead><tbody><tr><td>エネルギー</td><td>25〜35 kcal/kg/日。耐糖能異常があれば 25</td><td>35 kcal/kg/日以上（肥満のない人、AASLD・EASL）</td></tr><tr><td>タンパク質</td><td>標準体重あたり 1.0〜1.5 g/kg/日。低栄養・サルコペニアには、欧州の値（実体重あたり 1.2〜1.5 g/kg/日）を紹介</td><td>1.2〜1.5 g/kg/日</td></tr><tr><td>蛋白不耐症</td><td class="warn">0.5〜0.7 g/kg/日に、肝不全用の栄養剤を足す</td><td class="ok">制限しない</td></tr><tr><td>食間</td><td>分割食と就寝前の補食</td><td>起きている間は3〜4時間以上あけない（AASLD）</td></tr><tr><td>食塩</td><td>5〜7 g/日。食欲が落ちるなら緩める</td><td>同じ考え方</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<div class="tbl-wrap"><table class="tbl"><caption>BCAA を含む薬と栄養剤（日本の適応）</caption><thead><tr><th>製剤</th><th>使う人</th><th>使わない人</th></tr></thead><tbody><tr><td>BCAA 顆粒・ゼリー（リーバクト）</td><td class="ok">Alb 3.5 g/dL 以下で腹水・浮腫・脳症が今あるか過去にあり、食事が十分な人か、糖尿病や脳症で食事を制限している人</td><td class="bad">総ビリルビン 3 mg/dL 以上、昏睡度Ⅲ以上</td></tr><tr><td>肝不全用の栄養剤（アミノレバンEN、ヘパンED）</td><td class="ok">肝性脳症を伴う慢性肝不全。アミノレバンENは牛乳アレルギーで禁忌</td><td class="bad">脳症のない肝硬変（保険の審査で原則認められない）</td></tr><tr><td>BCAA 点滴（アミノレバン、モリヘパミン）</td><td class="ok">慢性肝障害の脳症</td><td class="bad">重い腎障害（透析・血液ろ過中を除く）、アミノ酸代謝異常</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>適応<i class="bad"></i>使わない</p>
+<p class="derived">運動は栄養と組み合わせて提案する（2020年版、弱・C）。始める前に静脈瘤の破裂と転倒の危険をみる。Child-Pugh C への運動の介入は、2020年版では勧められない。米国の AASLD 2021 は、BCAA をタンパク質の目標を満たす以上には勧めない。生の魚介類は、ビブリオによる敗血症と壊死性筋膜炎を起こすので避ける（2020年版）。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="drug">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Medication safety</span><span class="lg-secttl__jp">薬の注意</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>NSAIDs は避け、</i><i>痛み止めは</i><i>アセトアミノフェンを少なめに</i></span><span class="qk__s">ベンゾジアゼピンとオピオイドは脳症のきっかけになる。ただし重いアルコール離脱では、ベンゾジアゼピンが第一選択。</span></span><span class="qk__f"><span class="qk__k"><b class="qk--bad">NSAIDs</b><span>避ける。日本では重篤な肝障害で禁忌</span><b class="qk--warn">アセトアミノ<br>フェン</b><span>1日 2 g まで（AASLD 2022）。日本では重篤な肝障害で禁忌</span><b class="qk--bad">モルヒネ</b><span>日本では重篤な肝障害で禁忌</span><b class="qk--bad">ACE 阻害薬・ARB</b><span>腹水のある人では使わない</span><b class="qk--warn">PPI</b><span>適応を見直し、なければ中止</span></span><span class="qk__lg">赤＝避ける、橙＝条件つき</span></span></span><span class="qk__in"><b>開くと</b>鎮静薬、スタチン（ロスバスタチン・アトルバスタチンは日本では肝硬変で禁忌）、抗凝固薬の日本の禁忌と米欧の推奨</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>肝硬変では薬の分解が遅れ、腎臓の血流はプロスタグランジンに頼っている。いつもの痛み止めと睡眠薬が、AKI と脳症のきっかけになる。</p>
+<div class="box"><ul class="kp"><li><b>NSAIDs は避ける</b>。腎血流を落とし、腹水と肝腎症候群を悪くする。米欧は腹水のある人で避けるよう勧め、日本の電子添文は重篤な肝障害で禁忌。</li>
+<li><b>痛み止めはアセトアミノフェンを1日 2 g までにする</b>（AASLD 2022）。日本の電子添文は「重篤な肝障害」を禁忌とし、肝硬変での1日の上限は書いていない。</li>
+<li><b>ベンゾジアゼピンとオピオイドは脳症のきっかけになる</b>。モルヒネは、日本では重篤な肝障害に使えない。ただし重いアルコール離脱では、ベンゾジアゼピンを第一選択として使う。</li>
+<li><b>PPI は適応を見直し、なければ中止する</b>（Baveno VIII、非代償がさらに進んだ人で LoE 2・強）。日本の2020年版も、静脈瘤治療後の短期間だけを提案する。</li>
+<li><b>ACE 阻害薬と ARB は、腹水のある人では使わない</b>。2020年版は腎機能を悪くするため推奨しない。代償性では、ウイルス性肝硬変の線維化を抑える目的で考慮する（推奨の強さなし・C）。</li>
+</ul></div>
+<details class="more"><summary>くわしく：薬ごとの早見（日本の電子添文と米欧の推奨）</summary><div><div class="tbl-wrap"><table class="tbl"><caption>痛み止めと鎮静薬</caption><thead><tr><th>薬</th><th>日本の電子添文</th><th>米国・欧州の推奨</th></tr></thead><tbody><tr><td>NSAIDs（ロキソプロフェン）</td><td class="bad">重篤な肝障害、消化性潰瘍、重い腎障害は禁忌</td><td class="bad">腹水があれば避ける。AASLD は肝硬変で全身投与を避ける</td></tr><tr><td>アセトアミノフェン</td><td class="warn">重篤な肝障害は禁忌。1日 4000 mg まで。1500 mg/日を超えて長く使うなら肝機能を測る</td><td class="ok">第一選択。1日 2 g まで（AASLD 2022）。非代償性で 2〜3 g/日以内（KASL 2026）</td></tr><tr><td>モルヒネ</td><td class="bad">重篤な肝障害は禁忌</td><td class="bad">コデイン・トラマドールとともに概ね避ける（AASLD 2022）</td></tr><tr><td>トラマドール</td><td class="warn">間隔をあけて慎重に</td><td class="bad">概ね避ける（AASLD）。KASL は少量から可とし、意見が違う</td></tr><tr><td>フェンタニル注</td><td class="warn">血中濃度が上がるので慎重に</td><td class="mute">推奨文は確認していない</td></tr><tr><td>ベンゾジアゼピン</td><td class="warn">作用が強く長くなる。ジアゼパム注はアルコール離脱に適応</td><td class="warn">長期の使用を避ける。重い離脱では第一選択（ACG 2024、強・中）。肝機能の悪い人では、ロラゼパムかオキサゼパムがより安全</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<div class="tbl-wrap"><table class="tbl"><caption>いつもの内服薬</caption><thead><tr><th>薬</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>PPI</td><td class="warn">静脈瘤治療後の短期間を提案。長期で SBP の増加などの報告</td><td class="warn">明確な適応だけ。なければ中止</td></tr><tr><td>ACE 阻害薬・ARB</td><td class="warn">腹水のある非代償性で推奨されない。代償性では、ウイルス性の線維化を抑える目的で考慮（推奨の強さなし・C。2020年版）</td><td class="bad">腹水があれば避ける</td></tr><tr><td>ロスバスタチン・アトルバスタチン</td><td class="bad">「肝硬変」が禁忌に明記（代償性も含む）</td><td class="ok">通常の適応があれば使い、続ける。Child-Pugh C は毒性が出やすい（Baveno VIII、LoE 2・強）</td></tr><tr><td>シンバスタチン</td><td class="warn">重篤な肝障害は禁忌。肝硬変の名はない</td><td class="warn">Child-Pugh B・C は最大 20 mg/日（Baveno VII）</td></tr><tr><td>プラバスタチン</td><td class="warn">肝の禁忌はない。重篤な肝障害では悪化に注意</td><td class="ok">スタチン全体として上と同じ</td></tr><tr><td>アミノグリコシド</td><td class="mute">肝硬変での記載は確認していない</td><td class="bad">できるだけ避ける</td></tr><tr><td>造影剤</td><td class="mute">肝硬変での記載は確認していない</td><td class="ok">禁忌ではない。腎不全では注意</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<div class="tbl-wrap"><table class="tbl"><caption>抗凝固薬（日本の電子添文の禁忌）</caption><thead><tr><th>薬</th><th>肝臓についての禁忌</th><th>国際の目安（門脈血栓）</th></tr></thead><tbody><tr><td>リバーロキサバン</td><td class="bad">凝固障害を伴う肝疾患、Child-Pugh B・C</td><td>DOAC は A で使え、B は注意、C は勧めない（Baveno VIII、LoE 3・強）</td></tr><tr><td>アピキサバン・エドキサバン</td><td class="warn">凝固異常と出血リスクを伴う肝疾患。Child-Pugh の指定なし</td><td>同じ</td></tr><tr><td>ワルファリン</td><td class="bad">重篤な肝障害</td><td>INR がもともと延びている人では効き目を測りにくい</td></tr><tr><td>ヘパリン</td><td class="warn">重篤な肝障害では、やむを得ない場合を除き使わない</td><td>低分子ヘパリンがよく使われる</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<p class="derived">アセトアミノフェンの 2 g は米国の値で、日本に肝硬変向けの上限はない。飲酒を続ける人、食べられていない人では、少ない量でも肝障害が起きやすい（電子添文）。2020年版に、NSAIDs、アセトアミノフェン、鎮静薬、オピオイドの項目はない。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="coag">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Coagulation & portal vein thrombosis</span><span class="lg-secttl__jp">凝固と門脈血栓</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>PT-INR だけで</i><i>出血しやすさを</i><i>判断しない</i></span><span class="qk__s">INR が延びていても血栓はできる。入院中の静脈血栓の予防を一律にはやめない（ISTH・AGA）。</span></span><span class="qk__f"><span class="qk__k"><b class="qk--mute">処置前の FFP</b><span>INR を直す目的では入れない。重篤な凝固障害は別に考える</span><b class="qk--ok">血小板 5万以上</b><span>待機的な処置の前に、通常は補わない。出血傾向のある人と、出血リスクの高い手術は別に考える</span><b class="qk--warn">門脈血栓</b><span>移植の候補、最近できて広いもの、症状のある人で治療を考える</span><b class="qk--bad">腸管虚血を疑う</b><span>その日に緊急で抗凝固と外科の相談</span></span><span class="qk__lg">灰＝しない、緑＝通常は補わない、橙＝人を選ぶ、赤＝急ぐ</span></span></span><span class="qk__in"><b>開くと</b>血小板を増やす薬と避ける手技、門脈血栓の薬と期間</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>肝硬変では、止血を進める因子と抑える因子の両方が減っている。INR が延びていても血栓はできるし、FFP を入れても出血は減らない。</p>
+<div class="box"><ul class="kp"><li><b>PT-INR だけで出血しやすさを判断しない</b>。INR は処置後の出血を予測しない（EASL 2022）。日本の2020年版にこの点の推奨はない。</li>
+<li><b>処置の前に INR を直す目的で FFP を入れない</b>（EASL 2022、強い推奨）。容量が増えて門脈圧も上がる。腹水穿刺では、普通は血小板も補わない。</li>
+<li><b>血小板は5万/µL 以上あれば、待機的な処置の前に通常は補わない</b>（日本の旧・血液製剤の使用指針、2D。2026年3月に廃止）。EASL も同じ境目を使う。出血傾向のある人や出血リスクの高い手術は別に考える。</li>
+<li><b>INR が延びていても、入院中の静脈血栓の予防を一律にはやめない</b>（ISTH・AGA）。</li>
+<li><b>門脈血栓は全員を治療するのでなく、移植の候補か、最近できて広いか、症状があるかで決める</b>。強い腹痛や乳酸の上昇で腸管虚血を疑えば、その日に緊急で抗凝固と外科の相談を始める。</li>
+</ul></div>
+<details class="more"><summary>くわしく：処置の前の補正、門脈血栓の治療</summary><div><div class="tbl-wrap"><table class="tbl"><caption>処置の前</caption><thead><tr><th>項目</th><th>日本</th><th>米国・欧州・国際</th></tr></thead><tbody><tr><td>FFP</td><td class="bad">大量の輸血が要らない手術で、予防投与は推奨しない（2B、輸血療法実践ガイド2026）。旧使用指針は肝硬変を名指しし、重篤な凝固障害がある人を除いて推奨しないとした</td><td class="bad">INR を直す目的では使わない（EASL、強い推奨。AGA・AASLD・ISTH も同じ向き）</td></tr><tr><td>血小板 5万以上</td><td class="ok">通常は輸血が要らない（2D、旧使用指針）。出血傾向のある肝疾患の人の、出血リスクが高い手術では根拠が限られる</td><td class="ok">補わない（EASL、強い推奨）</td></tr><tr><td>血小板 5万未満で待機的な処置</td><td class="warn">トロンボポエチン受容体作動薬を推奨（2020年版、強・B）。開腹などの大きな手術では使わない。一般外科手術では、止血を確かめるまで血小板 5万以上を保つ（2D、輸血療法実践ガイド2026）</td><td class="warn">一律には使わない（AGA、条件・非常に低）。出血の危険が高い処置で個別に</td></tr><tr><td>直せる要因</td><td class="ok">抗血栓薬、感染、腎障害を先に確かめる</td><td class="ok">同じ（AASLD）</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>してよい・使える<i class="warn"></i>条件つき・注意<i class="bad"></i>避ける・禁忌</p>
+<div class="tbl-wrap"><table class="tbl"><caption>血小板を増やす薬（日本の承認）</caption><thead><tr><th>薬</th><th>量</th><th>注意</th></tr></thead><tbody><tr><td>ルストロンボパグ</td><td>3 mg/日を7日間。処置の8〜13日前から</td><td class="bad">Child-Pugh C は禁忌</td></tr><tr><td>アバトロンボパグ</td><td>4万以上5万未満は 40 mg/日、4万未満は 60 mg/日を5日間、食後。処置の10〜13日前から</td><td class="warn">Child-Pugh C は慎重に</td></tr></tbody></table></div><p class="lgd"><i class="bad"></i>禁忌<i class="warn"></i>慎重に使う</p>
+<div class="tbl-wrap"><table class="tbl"><caption>門脈血栓</caption><thead><tr><th>項目</th><th>日本（2020年版）</th><th>国際（Baveno VIII・AGA 2025）</th></tr></thead><tbody><tr><td>腸管虚血を疑う（強い腹痛、乳酸の上昇など）</td><td>上腸間膜静脈に及ぶ血栓は治療の対象（小腸梗塞の危険が高い）</td><td class="bad">緊急に抗凝固を始め、外科・IVR・血液内科と一緒に診る（AGA）</td></tr><tr><td>治療する人</td><td>移植待機中の急性血栓、症状のある急性閉塞、進行するもの、上腸間膜静脈に及ぶもの、凝固亢進状態が分かった人</td><td>移植の候補は全員に推奨（LoE 3・強）。候補でなければ、最近の門脈本幹の 50% 以上の閉塞か、症状のある人で考慮（LoE 3・強）</td></tr><tr><td>様子を見てよい人</td><td>全員が治療の対象とはいえない</td><td>腸管虚血がなく、6か月未満で、肝内の枝だけか 50% 未満の閉塞（AGA）。6週以内に画像、その後3か月ごとに画像で、進めば抗凝固（Baveno VIII）。6か月を超えて完全に詰まり側副路ができたものに、抗凝固は勧めない（AGA。移植の候補では個別に考える）</td></tr><tr><td>薬</td><td>抗凝固を提案（弱・B）。ワルファリンは経験的に INR 2〜3。AT 活性 70% 以下ならアンチトロンビン製剤（献血ノンスロン）に適応。この製剤は、完全閉塞と陳旧性には効果を期待できない（電子添文。抗凝固薬全体の話ではない）</td><td>DOAC は Child-Pugh A で使え、B は注意、C は勧めない</td></tr><tr><td>期間</td><td>定まっていない。中止後に 36% で再発した報告</td><td>最低6か月。移植の候補は移植まで</td></tr><tr><td>始める前</td><td class="mute">記載なし</td><td>静脈瘤を確かめるが、そのために抗凝固を遅らせない（AGA）</td></tr></tbody></table></div>
+<p class="derived">トロンボポエチン受容体作動薬は2剤とも、開腹・開胸・開心・開頭と、臓器切除を伴う手技では投与を避ける（電子添文）。血栓症、とくに門脈血栓にも注意する。日本で「門脈血栓症」を効能に持つのは、調べた薬の中では献血ノンスロンだけだった。DOAC の効能は深部静脈血栓症と肺塞栓症などで、門脈血栓の名はない。手術前の評価は<a href="../周術期肝硬変_ACG/周術期肝硬変_ACG_周術期リスク補助ツール.html">周術期肝硬変のページ</a>にある。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="opd">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Outpatient care</span><span class="lg-secttl__jp">外来で続けること</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g"><span class="qk__x"><span class="qk__b"><i>肝癌を定期的に探し、</i><i>初めての非代償を</i><i>防ぐ</i></span><span class="qk__s">根治も移植もできない Child-Pugh C では、サーベイランスを続けない（AASLD・EASL）。</span></span><span class="qk__f"><span class="qk__m" style="grid-template-columns:minmax(0,0.9fr) repeat(2,minmax(0,1fr))"><span class="h"></span><span class="h">日本（2021年版）</span><span class="h">米国・欧州</span><span class="l">ウイルス性の肝硬変</span><span class="c qk--e4">3〜4か月ごと</span><span class="c qk--e2">約6か月ごと</span><span class="l">非ウイルス性の肝硬変</span><span class="c qk--e2">6か月ごと</span><span class="c qk--e2">約6か月ごと</span></span><span class="qk__lg">超音波と腫瘍マーカーの間隔。色が濃いほど短い</span></span></span><span class="qk__in"><b>開くと</b>CT・MRI に進む条件、ワクチン、骨、かゆみ・こむら返りの薬</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>代償性の時期が一番長く、できることも多い。肝癌と初めての非代償を防ぐ診療を、毎回の外来に組み込む。</p>
+<div class="box"><ul class="kp"><li><b>肝癌は、日本ではウイルス性の肝硬変なら3〜4か月ごと、非ウイルス性なら6か月ごとに、超音波と腫瘍マーカーで調べる</b>（肝癌診療ガイドライン2021）。米欧は6か月ごと。</li>
+<li><b>根治も移植もできない Child-Pugh C では、サーベイランスを続けない</b>（AASLD・EASL）。</li>
+<li><b>ワクチンは B型・A型肝炎、インフルエンザ、肺炎球菌を確かめる</b>。日本の成人では、肝硬変を理由にした定期接種はない。</li>
+<li><b>骨折の危険をみる</b>。米国は骨粗鬆症があればビスホスホネートを提案する（ACG 2026、条件・低）。</li>
+<li><b>緩和ケアは終末期だけのものではない</b>。かゆみ、こむら返り、不眠、痛みは、病期を問わず治療や移植と並行してみる（AASLD 2022）。</li>
+</ul></div>
+<details class="more"><summary>くわしく：外来の早見（肝癌、ワクチン、骨、症状）</summary><div><div class="tbl-wrap"><table class="tbl"><caption>肝癌のサーベイランス</caption><thead><tr><th>対象</th><th>日本（2021年版。2025年版は未照合）</th><th>米国・欧州</th></tr></thead><tbody><tr><td>B型・C型の肝硬変</td><td>3〜4か月ごとに超音波と腫瘍マーカー。造影 CT か MRI を6〜12か月ごとに足してもよい</td><td>約6か月ごとに超音波と AFP（AASLD、欧州は AFP の併用を選択肢とする）</td></tr><tr><td>非ウイルス性の肝硬変</td><td>6か月ごとに超音波と腫瘍マーカー</td><td>同じ</td></tr><tr><td>CT・MRI に進む</td><td>AFP の持続上昇か 200 ng/mL 以上、PIVKA-Ⅱ 40 mAU/mL 以上、AFP-L3 15% 以上</td><td>1 cm 以上の病変。超音波の結果によらず AFP の上昇（米国では 20 ng/mL がよく使われる境目）。超音波で見えにくいとき</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><caption>ワクチン</caption><thead><tr><th>ワクチン</th><th>日本（2026年度）</th><th>米国（ACG 2026）</th></tr></thead><tbody><tr><td>B型・A型肝炎</td><td class="warn">成人は任意接種</td><td class="ok">免疫がなければ接種</td></tr><tr><td>インフルエンザ</td><td class="ok">毎年。65歳以上は定期接種</td><td class="ok">毎年</td></tr><tr><td>肺炎球菌</td><td class="warn">定期は65歳に PCV20。60〜64歳の対象に肝硬変は入らない。任意では肝疾患も対象に明記</td><td class="mute">この資料に推奨の記載なし</td></tr><tr><td>RSV</td><td class="warn">任意。60歳以上、アレックスビーは18歳以上の慢性肝疾患も対象</td><td class="ok">50歳以上</td></tr><tr><td>帯状疱疹</td><td class="warn">定期は65歳など。肝疾患の名はない</td><td class="mute">この資料に推奨の記載なし</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>勧める・定期<i class="warn"></i>任意・条件つき</p>
+<div class="tbl-wrap"><table class="tbl"><caption>症状と骨</caption><thead><tr><th>症状</th><th>日本</th><th>米国</th></tr></thead><tbody><tr><td>かゆみ</td><td>ナルフラフィン 2.5 µg/日、最大 5 µg（弱・B。ほかの治療で足りないとき）</td><td>コレスチラミンから（AASLD 2022）</td></tr><tr><td>こむら返り</td><td>芍薬甘草湯、カルニチン、BCAA、亜鉛から選ぶ（弱・C）</td><td>電解質を補い、だめならバクロフェンなど</td></tr><tr><td>不眠</td><td class="mute">2020年版に記載なし</td><td>ベンゾジアゼピンの長期使用を避ける</td></tr><tr><td>骨粗鬆症</td><td class="mute">治療の推奨なし。ビスホスホネートの内服は、食道の通過障害があれば禁忌（静脈瘤の名指しはない）</td><td>ビスホスホネート（条件・低）</td></tr><tr><td>息切れ、SpO₂ 96% 未満</td><td>肝肺症候群を疑う。血液ガスと造影心エコーへ</td><td class="mute">このページでは扱わない</td></tr></tbody></table></div>
+<p class="derived">入院した人は、退院後14日以内に外来で診る（ACG 2026、キーコンセプト）。緩和ケアとワクチンは2020年版に項目がなく、2026年版で緩和ケアが新しい問いになった（答えは未照合）。日本の芍薬甘草湯では低カリウム血症に注意する。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="ref2">
+      <details class="fd fd--sec"><summary class="qk"><div class="lg-secttl"><span class="lg-secttl__en">Referral</span><span class="lg-secttl__jp">専門医・移植施設への相談</span></div><!--QK--><span class="fd__sum fdx qk__w"><span class="qk__g qk__g--w"><span class="qk__x"><span class="qk__b"><i>最初の非代償が</i><i>起きた時点で、</i><i>移植施設に相談を始める</i></span><span class="qk__s">アルコール性では、日本は18か月の禁酒の確認が要る。早く断酒を始め、記録を残す。</span></span><span class="qk__f"><span class="qk__k"><b class="qk--bad">当日</b><span>消化器内科・ICU へ（移植の可能性があれば移植施設も）。静脈瘤出血、SBP、肝腎症候群、昏睡度Ⅲ以上、ACLF、腸管虚血の疑い</span><b class="qk--warn">数日〜数週</b><span>肝臓専門医と移植施設へ。初めての腹水・顕性脳症、静脈瘤出血を起こした人、Child-Pugh 7点以上、肝細胞癌の疑い</span><b class="qk--ok">数週以内</b><span>肝臓専門医へ。肝硬度 10 kPa 以上、FIB-4 2.67 超、原因が分からない肝障害</span></span><span class="qk__lg">赤＝当日、橙＝早めに、緑＝予定で。区切りはこのページで付けた</span></span></span><span class="qk__in"><b>開くと</b>相談先の表と、日本の脳死肝移植の適応基準</span></span><!--/QK--></summary><div class="fd__body">
+<p class="why"><b>なぜ</b>移植の評価には時間がかかる。点数が高くなってから紹介すると、感染や腎不全で間に合わなくなる。</p>
+<div class="box"><ul class="kp"><li><b>最初の非代償が起きた時点で、移植施設への相談を始める</b>。米国は、MELD の値だけを紹介の壁にしないとする（AASLD/AST 2026、強・レベル4）。</li>
+<li><b>日本の脳死肝移植は、Child-Pugh 7点以上が適応評価の対象になる</b>（2026年3月の基準）。以前の C（10点以上）から広がった。</li>
+<li><b>アルコール性では、日本は18か月の禁酒を医療機関が確認していることが絶対条件</b>。早く断酒を始め、記録を残す。</li>
+<li><b>肝硬度 10 kPa 以上や FIB-4 の高値で進行が疑われたら、代償性のうちに肝臓専門医へ</b>（Baveno VIII、LoE 3・強）。</li>
+<li><b>ACLF、肝腎症候群、難治性腹水、くり返す脳症は、入院中から移植施設に電話する</b>。</li>
+</ul></div>
+<details class="more"><summary>くわしく：だれを、どこに、いつ相談するか</summary><div><div class="tbl-wrap"><table class="tbl"><caption>相談の目安</caption><thead><tr><th>いつ</th><th>だれに</th><th>場面</th></tr></thead><tbody><tr><td>数週以内</td><td class="ok">肝臓専門医</td><td>肝硬度 10 kPa 以上、FIB-4 2.67 超、MASLD の人の血小板 20万未満（MASLD GL2026）、AST・ALT の上昇が続く、原因が分からない肝障害</td></tr><tr><td>数日〜数週</td><td class="warn">肝臓専門医と移植施設</td><td>初めての腹水・静脈瘤出血・顕性脳症、Child-Pugh 7点以上、肝細胞癌の疑い</td></tr><tr><td>当日</td><td class="bad">消化器内科・ICU。移植の可能性があれば移植施設</td><td>静脈瘤出血、SBP、肝腎症候群、昏睡度Ⅲ以上、ACLF、門脈血栓で腸管虚血を疑うとき</td></tr></tbody></table></div><p class="lgd"><i class="ok"></i>予定で<i class="warn"></i>早めに<i class="bad"></i>当日</p>
+<div class="tbl-wrap"><table class="tbl"><caption>日本の脳死肝移植の基準（2026年3月16日版）</caption><thead><tr><th>項目</th><th>条件</th></tr></thead><tbody><tr><td>肝機能</td><td>Child-Pugh 7点以上。待機の順位は MELD の高い順</td></tr><tr><td>7点未満でも登録できる例</td><td>治療の効かない大量の胸水、6か月に2回以上の難治性の静脈瘤出血、肝肺症候群、門脈肺高血圧</td></tr><tr><td>アルコール性</td><td>申請までの18か月の禁酒を医療機関が確認</td></tr><tr><td>肝細胞癌</td><td>登録時に Child-Pugh 7点以上で、ミラノ基準内、または 5 cm 以内・5個以内・AFP 500 ng/mL 以下</td></tr><tr><td>年齢</td><td>70歳未満。60歳以上は厳格に判断</td></tr></tbody></table></div>
+<p class="derived">相談の時期の表は、Baveno VIII、AASLD/AST 2026、日本の登録基準、MASLD GL2026 の条件をもとにこのページで並べた。「数週」「当日」の区切りは原典にない。日本の2020年版に、紹介の時期を1文で示した推奨はない。生体肝移植の条件は施設ごとに違うので、点数で諦めずに問い合わせる。「2020年版」は肝硬変診療ガイドライン2020（改訂第3版）を指す。2026年版（改訂第4版）は未照合。</p></div></details></div></details>
+    </section>
+<section class="sec sec--fold" id="quiz">
+      <details class="fd fd--sec"><summary><div class="lg-secttl"><span class="lg-secttl__en">Think it through</span><span class="lg-secttl__jp">考えてみる</span></div><span class="fd__sum fdx">3問。腹水のある人がぼんやりして入院し、熱がなくアンモニアが高いときに最初の日に何をするか、利尿薬で腹水が減らないとき日本と米欧で次の一手が違うのはなぜか、クレアチニンが上がり SpO₂ が低く浮腫のある人にアルブミンを入れるか。答えは結論から始まり、日本、米国・欧州、教えるポイントの順。</span></summary><div class="fd__body">
+<p class="lede">答えを開く前に、自分なら何を先にするかを言葉にしてみる。</p>
+<details class="more qa"><summary>Q1. 腹水のある60代の人が「なんとなくぼんやりする」と入院した。熱も腹痛もなく、アンモニアは高い。最初の日に何をするか？</summary><div>
+<p>まず腹水を穿刺する。血糖も測り、頭の中の病気がないかを確かめる。アンモニアが高いことは、きっかけの説明にならない。</p>
+<p><b>日本</b>：好中球 250/mm³ 以上か培養陽性で SBP と診断する（2020年版）。リファキシミンと合成二糖類を使い、タンパク質は原則として制限しない。</p>
+<p><b>米国・欧州</b>：腹水のある人が入院したら、症状がなくても穿刺する。アンモニアが正常なら別の病気を考え直す（EASL 2022）。</p>
+<p><b>教えるポイント</b>：脳症は結果で、感染や出血が原因のことが多い。「アンモニアが高い」で考えるのをやめない。</p></div></details>
+<details class="more qa"><summary>Q2. 利尿薬で腹水が減らない。日本と米欧で、次の一手が違うのはなぜか？</summary><div>
+<p>日本ではトルバプタンが使え、スピロノラクトンの通常の承認量が 50〜100 mg/日だからである。</p>
+<p><b>日本</b>：利尿薬を増やさず、腎機能が保たれているうちにトルバプタンを入院で始める（2020年版、強・B）。2026年版では、この問いの扱いが変わった。答えは未照合。</p>
+<p><b>米国・欧州</b>：スピロノラクトンを 400 mg/日まで増やし、フロセミドを足す。効かなければ大量穿刺か TIPS を考える。トルバプタンは、欧州では治験に限られる。</p>
+<p><b>教えるポイント</b>：どちらの道でも、AKI と低 Na 血症が出たら利尿薬を中止する。海外の量を日本でそのまま使わない。</p></div></details>
+<details class="more qa"><summary>Q3. Cr が 0.8 から 1.4 mg/dL に上がった。SpO₂ は 91%、両下腿に浮腫がある。アルブミンを 1 g/kg 入れるか？</summary><div>
+<p>先に体液量を確かめる。肺水腫があれば、アルブミンも輸液も入れない。</p>
+<p><b>日本</b>：この Cr では、2020年版の肝腎症候群の条件（1.5 mg/dL 超）をまだ満たさない。それでも AKI の定義は満たすので、薬を止めて感染を探す。</p>
+<p><b>米国・欧州・国際</b>：ADQI/ICA 2024 は、体液が多すぎる人では輸液をすべて止めるとする。AASLD と EASL の「2日のアルブミン」も、体液量を見ずに入れるという意味ではない。</p>
+<p><b>教えるポイント</b>：アルブミンは治療薬で、入れる条件と止める条件がある。25% 製剤 12.5 g で血漿は約 250 mL 増える。</p></div></details></div></details>
+    </section>
+<div class="source-note" id="ref"><details class="fd fd--src"><summary><h3 class="fd__ttl">出典と、確認した版</h3><span class="fd__sum fdx">日本の肝硬変診療ガイドライン2020（2026年版は未照合）、MASLD・B型・C型・肝癌の指針、輸血の指針、電子添文と、国際の Baveno VIII、米国の AASLD・ACG・AGA・ASGE、欧州の EASL、韓国・英国の指針、合わせて 26件。2026年12月に確認した版。読めなかった資料も書いた。</span></summary><div class="fd__body"><ol>        <li>日本消化器病学会・日本肝臓学会. 肝硬変診療ガイドライン2020（改訂第3版）. 南江堂 2020（再掲載版・正誤表・追補 v2。頁は印刷頁）。<b>2026年版（改訂第4版）は未照合</b></li>
+        <li>日本消化器病学会・日本肝臓学会. MASLD 診療ガイドライン2026（英語版 J Gastroenterol 2026. doi:10.1007/s00535-026-02408-2、Annual Review 版 2026年8月）</li>
+        <li>日本肝臓学会. B型肝炎治療ガイドライン 第6版（2026年10月）／C型肝炎治療ガイドライン 第8.5版（2026年10月）</li>
+        <li>日本肝臓学会. 肝癌診療ガイドライン2021年版（第5版）。2025年版（第6版）は未照合</li>
+        <li>日本消化器内視鏡学会. 食道・胃静脈瘤内視鏡治療ガイドライン 第3版（2006）</li>
+        <li>日本輸血・細胞治療学会. 輸血療法実践ガイド（2026）／科学的根拠に基づいたアルブミン製剤の使用ガイドライン 第3版（2024）／厚生労働省. 血液製剤の使用指針（平成31年3月。2026年3月24日に廃止）</li>
+        <li>日本肝臓学会. 肝疾患におけるサルコペニア判定基準 第2版／奈良宣言2023／脳死肝移植希望者（レシピエント）適応基準（2026年3月16日）</li>
+        <li>日本の ACLF 診断基準. Hepatol Res 2022. doi:10.1111/hepr.13763（抄録）／全国調査. J Gastroenterol 2021. doi:10.1007/s00535-021-01834-8（抄録）</li>
+        <li>PMDA 医療用医薬品 電子添文（循環・腹水）：ピトレシン（2022年12月）、ノルアドリナリン（2026年4月）、サンドスタチン（2026年5月）、メトリジン（2026年11月）、アーチスト（2024年4月）、インデラル（2025年8月）、アルダクトンA（2025年3月）、ラシックス（2026年4月）、サムスカ（2025年12月）、赤十字アルブミン25%（2025年1月）</li>
+        <li>PMDA 電子添文（感染・脳症・栄養）：クラフォラン（2025年6月）、ロセフィン（2026年6月）、リフキシマ（2024年3月）、モニラック（2025年12月）、ラグノス（2022年6月）、ポルトラック（2021年5月）、リーバクト（2024年12月）、アミノレバンEN（2021年8月）、ヘパンED（2023年12月）、アミノレバン点滴（2026年5月）、モリヘパミン（2026年4月）</li>
+        <li>PMDA 電子添文（鎮痛・鎮静・脂質・凝固・原因の治療）：カロナール（2026年8月）、ロキソニン（2025年3月）、トラマール（2024年6月）、モルヒネ塩酸塩（2025年4月）、フェンタニル（2025年4月）、ホリゾン注（2023年8月）、クレストール（2026年3月）、リピトール（2026年5月）、リポバス（2026年9月）、メバロチン（2023年7月）、イグザレルト（2026年10月）、エリキュース（2026年3月）、リクシアナ（2025年11月）、ワーファリン（2026年4月）、ヘパリンNa（2024年7月）、献血ノンスロン（2023年7月）、ムルプレタ、ドプテレット、エプクルーサ、マヴィレット、レグテクト、セリンクロ、ノックビン、シアナマイド、メトグルコ、レミッチOD</li>
+        <li>厚生労働省. 令和8年度 医科点数表（K533、K635、K668-2）／高齢者の肺炎球菌・帯状疱疹・RSウイルスの定期接種／臨床研究情報ポータル jRCT2051250072（2026年4月22日更新）</li>
+        <li>de Franchis R, et al. Baveno VIII. J Hepatol 2026;85:993-1018. doi:10.1016/j.jhep.2026.07.030／Baveno VII. J Hepatol 2022;76:959-974</li>
+        <li>AASLD. 門脈圧亢進症と静脈瘤出血 2024. doi:10.1097/HEP.0000000000000647／TIPS・塞栓 2024. doi:10.1097/HEP.0000000000000530／非侵襲検査 2025（血液・画像・門脈圧）. doi:10.1097/HEP.0000000000000843〜845</li>
+        <li>ASGE. 食道・胃静脈瘤の内視鏡. Gastrointest Endosc 2027;105:2-19（2026年公開）</li>
+        <li>AASLD. 腹水・SBP・肝腎症候群 2021. Hepatology 2021;74:1014-1048（訂正 2024年11月・2025年12月）／ACLF 2024. Hepatology 2024;79:1463-1502</li>
+        <li>EASL. 非代償性肝硬変 2018. J Hepatol 2018;69:406-460. doi:10.1016/j.jhep.2018.03.024／TIPS 2025. doi:10.1016/j.jhep.2025.01.029／ACLF 2023. J Hepatol 2023;79:461-491</li>
+        <li>ADQI/ICA. 肝硬変の AKI. J Hepatol 2024;81:163-183／反論 Angeli P, et al. J Hepatol 2025;83:800-802／AGA. AKI 2022（抄録）</li>
+        <li>KASL（韓国）. 腹水と合併症 2026. Clin Mol Hepatol 2026;32:961-1028／BSG（英国）. 腹水 2021. Gut 2021;70:9-29</li>
+        <li>ACLF の世界合意 2026. J Hepatol 2027;86:149-175</li>
+        <li>ACG. 肝性脳症 2026. Am J Gastroenterol 2026;121:588-618／EASL. 肝性脳症 2022. J Hepatol 2022;77:807-824／AASLD・EASL. 肝性脳症 2014. Hepatology 2014;60:715-735</li>
+        <li>ACG. 肝硬変の予防ケア 2026（PMC13836221）／アルコール性肝疾患 2024. Am J Gastroenterol 2024;119:30-54／栄養 2025（PMC12191863）</li>
+        <li>AASLD. 栄養・フレイル 2021（PMC9134787）／緩和ケア 2022（PMC9942270）／HCC 2023（PMC10663390）／EASL. 栄養 2019（PMC6657019）、HCC 2024</li>
+        <li>EASL. 出血と血栓 2022／AGA. 凝固 2021. doi:10.1053/j.gastro.2021.08.015、門脈血栓 2025. doi:10.1053/j.gastro.2024.10.038／ISTH 2022. doi:10.1111/jth.15562、10.1111/jth.15829／AASLD. 血管性肝疾患 2020. doi:10.1002/hep.31646</li>
+        <li>AASLD/AST. 肝移植候補の評価 2026（PMC13070310）／MELD 3.0. Gastroenterology 2021;161:1887-1895（PMC8608337）</li>
+        <li>試験（抄録）：CONFIRM. N Engl J Med 2021;384:818／リファキシミンの再発予防. N Engl J Med 2010;362:1071／Terlivaz 米国添付文書（2026年10月）</li></ol>
+<p>2026年12月31日に確認した。強さの表記は原典のまま：日本の2020年版は「強・弱」とエビデンス A〜D、Baveno VIII と EASL は LoE 1（高い）〜5 と「強・弱」、輸血の指針は 1A〜2D。AASLD の Practice Guidance には強さの等級がない。</p>
+<p><b>読めなかった資料</b>：肝硬変診療ガイドライン2026（改訂第4版、南江堂）は会員専用・書籍で、目次だけを確認した。このページの「2020年版」の記載は、2026年版と照合していない。肝細胞癌診療ガイドライン2025年版も本文を読めず、サーベイランスは2021年版による。CONFIRM などの試験は抄録で確かめた。</p></div></details>
+    </div>
+</div></main>
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script><script src="../assets/tocbar.js"></script><script>(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();</script>
+
+<script>
+/* 畳む試作：すべて開く／閉じる、目次で飛んだ先を開く、Ctrl+F と印刷で全部開く */
+(function () {
+  "use strict";
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("main details")); };
+  function setAll(v) { all().forEach(function (d) { d.open = v; }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fd]"), function (b) {
+    b.addEventListener("click", function () { setAll(b.getAttribute("data-fd") === "open"); });
+  });
+  function openFor(id) {
+    var e = id && document.getElementById(id); if (!e) return;
+    for (var d = e; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = e.querySelector(":scope > details.fd--sec"); if (inner) inner.open = true;
+  }
+  // 飛んだ直後に、上の中身があとから伸びたら（WebKit は開いた章の図のコンテナクエリを1コマ遅れて描き直し、28px 伸びる）、
+  // 飛び先が同じ位置に見えるように伸びた分だけ戻す。人がスクロールしていたら何もしない
+  function keep(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setTimeout(function () {
+      var s0 = window.scrollY, y0 = t.getBoundingClientRect().top, n = 0;
+      (function step() {
+        if (window.scrollY !== s0) return;
+        var d = t.getBoundingClientRect().top - y0;
+        if (Math.abs(d) > 1) { window.scrollBy(0, d); s0 = window.scrollY; }
+        if (++n < 6) requestAnimationFrame(step);
+      })();
+    }, 0);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#']"); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)); openFor(id); keep(id);
+  }, true);
+  window.addEventListener("hashchange", function () { openFor(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+  // ページ内検索：Chrome・Edge・Firefox は畳んだ中も探して開く。Safari などのため、Ctrl/⌘+F で全部開いておく
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "f" || ev.key === "F")) setAll(true);
+  });
+  // 印刷：全部開いて刷り、終わったら元に戻す
+  var saved = null;
+  window.addEventListener("beforeprint", function () { saved = all().map(function (d) { return d.open; }); setAll(true); });
+  window.addEventListener("afterprint", function () { if (saved) all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; });
+})();
+</script>
+</body></html>
